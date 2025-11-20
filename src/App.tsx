@@ -10,6 +10,18 @@ import NormalPeople from "./pages/NormalPeople";
 import Reviews from "./pages/Reviews";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
+import PerformanceDiagnostic from "./pages/services/PerformanceDiagnostic";
+import GymTraining from "./pages/services/GymTraining";
+import FootballTraining from "./pages/services/FootballTraining";
+import Nutrition from "./pages/services/Nutrition";
+import Psychology from "./pages/services/Psychology";
+import LactateTest from "./pages/services/LactateTest";
+import FatAnalysis from "./pages/services/FatAnalysis";
+import FullBodyWeight from "./pages/services/FullBodyWeight";
+import PrivateTraining from "./pages/services/PrivateTraining";
+import TeamTraining from "./pages/services/TeamTraining";
+import NormalPeopleCategory from "./pages/categories/NormalPeopleCategory";
+import EliteAthletesCategory from "./pages/categories/EliteAthletesCategory";
 
 const queryClient = new QueryClient();
 
@@ -26,6 +38,18 @@ const App = () => (
           <Route path="/normal-people" element={<NormalPeople />} />
           <Route path="/reviews" element={<Reviews />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/services/performance-diagnostic" element={<PerformanceDiagnostic />} />
+          <Route path="/services/gym-training" element={<GymTraining />} />
+          <Route path="/services/football-training" element={<FootballTraining />} />
+          <Route path="/services/nutrition" element={<Nutrition />} />
+          <Route path="/services/psychology" element={<Psychology />} />
+          <Route path="/services/lactate-test" element={<LactateTest />} />
+          <Route path="/services/fat-analysis" element={<FatAnalysis />} />
+          <Route path="/services/full-body-weight" element={<FullBodyWeight />} />
+          <Route path="/services/private-training" element={<PrivateTraining />} />
+          <Route path="/services/team-training" element={<TeamTraining />} />
+          <Route path="/categories/normal-people" element={<NormalPeopleCategory />} />
+          <Route path="/categories/elite-athletes" element={<EliteAthletesCategory />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
