@@ -13,16 +13,21 @@ import {
 import logo from "@/assets/logo.jpg";
 
 const services = [
-  "Fat Analysis",
-  "Football Training",
-  "Full Body Weight",
-  "Gym Training",
-  "Lactate Test",
-  "Nutrition",
-  "Performance Diagnostic",
-  "Private Training Session",
-  "Psychology",
-  "Team Training Session",
+  { title: "Fat Analysis", path: "/services/fat-analysis" },
+  { title: "Football Training", path: "/services/football-training" },
+  { title: "Full Body Weight", path: "/services/full-body-weight" },
+  { title: "Gym Training", path: "/services/gym-training" },
+  { title: "Lactate Test", path: "/services/lactate-test" },
+  { title: "Nutrition", path: "/services/nutrition" },
+  { title: "Performance Diagnostic", path: "/services/performance-diagnostic" },
+  { title: "Private Training Session", path: "/services/private-training" },
+  { title: "Psychology", path: "/services/psychology" },
+  { title: "Team Training Session", path: "/services/team-training" },
+];
+
+const viewPlanOptions = [
+  { title: "Fitness Enthusiasts", path: "/categories/normal-people" },
+  { title: "Elite Athletes", path: "/categories/elite-athletes" },
 ];
 
 export const Navigation = () => {
@@ -60,12 +65,11 @@ export const Navigation = () => {
                   <NavigationMenuContent>
                     <div className="grid w-[400px] gap-2 p-4">
                       {services.map((service) => (
-                        <NavigationMenuLink
-                          key={service}
-                          className="block px-4 py-2 rounded-md hover:bg-muted transition-colors text-foreground"
-                        >
-                          {service}
-                        </NavigationMenuLink>
+                        <Link key={service.title} to={service.path}>
+                          <NavigationMenuLink className="block px-4 py-2 rounded-md hover:bg-muted transition-colors text-foreground">
+                            {service.title}
+                          </NavigationMenuLink>
+                        </Link>
                       ))}
                     </div>
                   </NavigationMenuContent>
@@ -80,11 +84,25 @@ export const Navigation = () => {
                 </NavigationMenuItem>
 
                 <NavigationMenuItem>
-                  <Link to="/view-plans">
-                    <NavigationMenuLink className="px-4 py-2 text-foreground hover:text-primary transition-colors">
-                      View Plan
-                    </NavigationMenuLink>
-                  </Link>
+                  <NavigationMenuTrigger className="text-foreground hover:text-primary">
+                    View Plan
+                  </NavigationMenuTrigger>
+                  <NavigationMenuContent>
+                    <div className="grid w-[300px] gap-2 p-4">
+                      {viewPlanOptions.map((option) => (
+                        <Link key={option.title} to={option.path}>
+                          <NavigationMenuLink className="block px-4 py-2 rounded-md hover:bg-muted transition-colors text-foreground">
+                            {option.title}
+                          </NavigationMenuLink>
+                        </Link>
+                      ))}
+                      <Link to="/view-plans">
+                        <NavigationMenuLink className="block px-4 py-2 rounded-md hover:bg-muted transition-colors text-muted-foreground border-t border-border mt-2 pt-4">
+                          View All Plans
+                        </NavigationMenuLink>
+                      </Link>
+                    </div>
+                  </NavigationMenuContent>
                 </NavigationMenuItem>
               </NavigationMenuList>
             </NavigationMenu>
@@ -126,18 +144,28 @@ export const Navigation = () => {
                 <p className="text-sm font-semibold text-muted-foreground mb-2">What are we doing</p>
                 <div className="flex flex-col gap-1 pl-4">
                   {services.map((service) => (
-                    <a key={service} href="#" className="py-1 text-sm text-foreground hover:text-primary transition-colors">
-                      {service}
-                    </a>
+                    <Link key={service.title} to={service.path} className="py-1 text-sm text-foreground hover:text-primary transition-colors">
+                      {service.title}
+                    </Link>
                   ))}
                 </div>
               </div>
               <Link to="/reviews" className="px-4 py-2 text-foreground hover:bg-muted rounded-md transition-colors">
                 Review
               </Link>
-              <Link to="/view-plans" className="px-4 py-2 text-foreground hover:bg-muted rounded-md transition-colors">
-                View Plan
-              </Link>
+              <div className="px-4 py-2">
+                <p className="text-sm font-semibold text-muted-foreground mb-2">View Plan</p>
+                <div className="flex flex-col gap-1 pl-4">
+                  {viewPlanOptions.map((option) => (
+                    <Link key={option.title} to={option.path} className="py-1 text-sm text-foreground hover:text-primary transition-colors">
+                      {option.title}
+                    </Link>
+                  ))}
+                  <Link to="/view-plans" className="py-1 text-sm text-muted-foreground border-t border-border mt-2 pt-2">
+                    View All Plans
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         )}
