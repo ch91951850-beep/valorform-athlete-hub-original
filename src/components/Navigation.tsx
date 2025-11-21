@@ -28,6 +28,7 @@ const services = [
 const viewPlanOptions = [
   { title: "Fitness Enthusiasts", path: "/categories/normal-people" },
   { title: "Elite Athletes", path: "/categories/elite-athletes" },
+  { title: "Football Training", path: "/categories/football-training" },
 ];
 
 export const Navigation = () => {

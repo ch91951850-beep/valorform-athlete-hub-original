@@ -19,12 +19,16 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { MessageCircle } from "lucide-react";
+import { MessageCircle, Dumbbell, Trophy, Users } from "lucide-react";
+import { Link } from "react-router-dom";
 import logo from "@/assets/logo.jpg";
 import heroBg from "@/assets/hero-bg.jpg";
+import { Questionnaire } from "@/components/Questionnaire";
+import { useState } from "react";
 
 const Index = () => {
   const { toast } = useToast();
+  const [questionnaireOpen, setQuestionnaireOpen] = useState(false);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -56,9 +60,65 @@ const Index = () => {
           <h1 className="text-6xl md:text-8xl font-bold text-foreground mb-6 animate-in fade-in duration-1000">
             Built on Science.<br />Driven by You
           </h1>
-          <Button size="lg" className="shadow-accent-glow text-lg px-8 py-6">
+          <Button 
+            size="lg" 
+            className="shadow-accent-glow text-lg px-8 py-6"
+            onClick={() => setQuestionnaireOpen(true)}
+          >
             Get Started
           </Button>
+        </div>
+      </section>
+
+      {/* Category Selection Section */}
+      <section className="py-20 px-4">
+        <div className="container mx-auto max-w-6xl">
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-12 text-foreground">
+            Choose Your Path
+          </h2>
+          <div className="grid md:grid-cols-3 gap-8">
+            <Link to="/categories/normal-people">
+              <Card className="bg-card border-border hover:border-primary transition-all duration-300 group cursor-pointer h-full">
+                <CardContent className="p-8 text-center">
+                  <Dumbbell className="h-16 w-16 mx-auto mb-4 text-primary group-hover:scale-110 transition-transform" />
+                  <h3 className="text-2xl font-bold mb-3 text-foreground group-hover:text-primary transition-colors">
+                    Fitness Enthusiast
+                  </h3>
+                  <p className="text-muted-foreground">
+                    Balanced programs for sustainable health and fitness improvements
+                  </p>
+                </CardContent>
+              </Card>
+            </Link>
+
+            <Link to="/categories/elite-athletes">
+              <Card className="bg-card border-border hover:border-primary transition-all duration-300 group cursor-pointer h-full">
+                <CardContent className="p-8 text-center">
+                  <Trophy className="h-16 w-16 mx-auto mb-4 text-primary group-hover:scale-110 transition-transform" />
+                  <h3 className="text-2xl font-bold mb-3 text-foreground group-hover:text-primary transition-colors">
+                    Elite Athlete
+                  </h3>
+                  <p className="text-muted-foreground">
+                    Maximum performance optimization for committed athletes
+                  </p>
+                </CardContent>
+              </Card>
+            </Link>
+
+            <Link to="/categories/football-training">
+              <Card className="bg-card border-border hover:border-primary transition-all duration-300 group cursor-pointer h-full">
+                <CardContent className="p-8 text-center">
+                  <Users className="h-16 w-16 mx-auto mb-4 text-primary group-hover:scale-110 transition-transform" />
+                  <h3 className="text-2xl font-bold mb-3 text-foreground group-hover:text-primary transition-colors">
+                    Football Training
+                  </h3>
+                  <p className="text-muted-foreground">
+                    Sport-specific training for football excellence
+                  </p>
+                </CardContent>
+              </Card>
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -70,21 +130,27 @@ const Index = () => {
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { title: "Performance Diagnostic", desc: "Comprehensive analysis of your athletic capabilities" },
-              { title: "Gym Training", desc: "Structured strength and conditioning programs" },
-              { title: "Football Training", desc: "Sport-specific training for optimal performance" },
-              { title: "Nutrition", desc: "Science-based nutritional guidance" },
-              { title: "Psychology", desc: "Mental performance coaching" },
-              { title: "Lactate Test", desc: "Precision metabolic testing" },
+              { title: "Fat Analysis", path: "/services/fat-analysis", desc: "Body fat % measurement to optimize speed/endurance" },
+              { title: "Football Training", path: "/services/football-training", desc: "Sport-specific sessions" },
+              { title: "Full Body Weight", path: "/services/full-body-weight", desc: "Tracks body mass for training adjustments" },
+              { title: "Gym Training", path: "/services/gym-training", desc: "Strength and hypertrophy" },
+              { title: "Lactate Test", path: "/services/lactate-test", desc: "Measures anaerobic threshold" },
+              { title: "Nutrition", path: "/services/nutrition", desc: "Personalized meal adjustments" },
+              { title: "Performance Diagnostics", path: "/services/performance-diagnostic", desc: "Scientific testing" },
+              { title: "Private Training", path: "/services/private-training", desc: "1-on-1 individual coaching" },
+              { title: "Psychology", path: "/services/psychology", desc: "Mental performance support" },
+              { title: "Team Training", path: "/services/team-training", desc: "Group sessions" },
             ].map((service) => (
-              <Card key={service.title} className="bg-card border-border hover:border-primary transition-all duration-300 group">
-                <CardContent className="p-6">
-                  <h3 className="text-xl font-bold mb-2 text-foreground group-hover:text-primary transition-colors">
-                    {service.title}
-                  </h3>
-                  <p className="text-muted-foreground">{service.desc}</p>
-                </CardContent>
-              </Card>
+              <Link key={service.title} to={service.path}>
+                <Card className="bg-card border-border hover:border-primary transition-all duration-300 group h-full">
+                  <CardContent className="p-6">
+                    <h3 className="text-xl font-bold mb-2 text-foreground group-hover:text-primary transition-colors">
+                      {service.title}
+                    </h3>
+                    <p className="text-muted-foreground">{service.desc}</p>
+                  </CardContent>
+                </Card>
+              </Link>
             ))}
           </div>
         </div>
@@ -133,61 +199,117 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Contact Section */}
+      {/* Contact Section - Two Forms Side by Side */}
       <section className="py-20 px-4 bg-card-gradient">
-        <div className="container mx-auto max-w-2xl">
+        <div className="container mx-auto max-w-7xl">
           <h2 className="text-4xl md:text-5xl font-bold text-center mb-12 text-foreground">
             Contact Us
           </h2>
-          <Card className="bg-card border-border">
-            <CardContent className="p-8">
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">Name</label>
-                  <Input required className="bg-background border-border" />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">Email</label>
-                  <Input type="email" required className="bg-background border-border" />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">Training Type</label>
-                  <Select>
-                    <SelectTrigger className="bg-background border-border">
-                      <SelectValue placeholder="Select training type" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="personal">Personal Training</SelectItem>
-                      <SelectItem value="team">Team Training</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">Language</label>
-                  <Select>
-                    <SelectTrigger className="bg-background border-border">
-                      <SelectValue placeholder="Select language" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="english">English</SelectItem>
-                      <SelectItem value="german">German</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">Reason for Contact</label>
-                  <Input required className="bg-background border-border" placeholder="This will be the email subject" />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">Message</label>
-                  <Textarea required className="bg-background border-border min-h-32" />
-                </div>
-                <Button type="submit" className="w-full shadow-accent-glow" size="lg">
-                  Submit
-                </Button>
-              </form>
-            </CardContent>
-          </Card>
+          <div className="grid lg:grid-cols-2 gap-8">
+            {/* Fitness Enthusiast Contact Form */}
+            <Card className="bg-card border-border">
+              <CardContent className="p-8">
+                <h3 className="text-2xl font-bold mb-6 text-primary">Fitness Enthusiast</h3>
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">Name</label>
+                    <Input required className="bg-background border-border" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">Email</label>
+                    <Input type="email" required className="bg-background border-border" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">Training Type</label>
+                    <Select>
+                      <SelectTrigger className="bg-background border-border">
+                        <SelectValue placeholder="Select training type" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="personal">Personal Training</SelectItem>
+                        <SelectItem value="team">Team Training</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">Language</label>
+                    <Select>
+                      <SelectTrigger className="bg-background border-border">
+                        <SelectValue placeholder="Select language" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="english">English</SelectItem>
+                        <SelectItem value="german">German</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">Reason for Contact</label>
+                    <Input required className="bg-background border-border" placeholder="This will be the email subject" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">Message</label>
+                    <Textarea required className="bg-background border-border min-h-32" />
+                  </div>
+                  <Button type="submit" className="w-full shadow-accent-glow" size="lg">
+                    Submit
+                  </Button>
+                </form>
+              </CardContent>
+            </Card>
+
+            {/* Elite Athlete Contact Form */}
+            <Card className="bg-card border-border">
+              <CardContent className="p-8">
+                <h3 className="text-2xl font-bold mb-6 text-primary">Elite Athlete</h3>
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">Name</label>
+                    <Input required className="bg-background border-border" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">Email</label>
+                    <Input type="email" required className="bg-background border-border" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">Training Type</label>
+                    <Select>
+                      <SelectTrigger className="bg-background border-border">
+                        <SelectValue placeholder="Select training type" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="personal">Personal Training</SelectItem>
+                        <SelectItem value="team">Team Training</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">Language</label>
+                    <Select>
+                      <SelectTrigger className="bg-background border-border">
+                        <SelectValue placeholder="Select language" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="english">English</SelectItem>
+                        <SelectItem value="german">German</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">Reason for Contact</label>
+                    <Input required className="bg-background border-border" placeholder="This will be the email subject" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">Message</label>
+                    <Textarea required className="bg-background border-border min-h-32" />
+                  </div>
+                  <Button type="submit" className="w-full shadow-accent-glow" size="lg">
+                    Submit
+                  </Button>
+                </form>
+              </CardContent>
+            </Card>
+          </div>
         </div>
       </section>
 
@@ -199,6 +321,7 @@ const Index = () => {
         <MessageCircle className="h-6 w-6" />
       </button>
 
+      <Questionnaire open={questionnaireOpen} onOpenChange={setQuestionnaireOpen} />
       <ScrollToTop />
       <Footer />
     </div>

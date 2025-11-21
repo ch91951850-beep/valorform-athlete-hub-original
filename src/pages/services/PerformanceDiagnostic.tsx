@@ -18,17 +18,17 @@ const PerformanceDiagnostic = () => {
             <CardContent className="p-8">
               <h2 className="text-2xl font-bold mb-4 text-primary">What is it?</h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                Performance Diagnostic is a comprehensive assessment that measures your physical capabilities, strengths, and areas for improvement. Using state-of-the-art equipment and scientific methods, we analyze your current fitness level, movement patterns, and athletic potential.
+                Scientific testing.
               </p>
               
               <h2 className="text-2xl font-bold mb-4 text-primary">Why is it important?</h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                Understanding your baseline is crucial for creating effective, personalized training programs. Without proper diagnostics, training can be inefficient or even counterproductive. Our diagnostic reveals exactly where you are and provides a clear roadmap for where you need to go.
+                Comprehensive diagnostics provide objective data about your current capabilities, strengths, weaknesses, and physiological characteristics. This removes guesswork from program design.
               </p>
               
-              <h2 className="text-2xl font-bold mb-4 text-primary">What it's for</h2>
+              <h2 className="text-2xl font-bold mb-4 text-primary">What is it for?</h2>
               <p className="text-muted-foreground leading-relaxed">
-                This diagnostic serves as the foundation for all our training programs. It identifies your strengths to build upon, weaknesses to address, injury risks to prevent, and optimal training zones for maximum results. Whether you're an elite athlete or just starting your fitness journey, this assessment ensures your training is built on science, not guesswork.
+                Performance diagnostics create the baseline for individualized training programs and allow precise tracking of improvements over time.
               </p>
             </CardContent>
           </Card>

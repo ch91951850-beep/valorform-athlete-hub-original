@@ -18,17 +18,17 @@ const Nutrition = () => {
             <CardContent className="p-8">
               <h2 className="text-2xl font-bold mb-4 text-primary">What is it?</h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                Evidence-based nutritional guidance tailored to your goals, lifestyle, and training demands. We provide personalized meal plans, macronutrient targets, and supplement recommendations based on the latest sports nutrition research.
+                Personalized meal adjustments.
               </p>
               
               <h2 className="text-2xl font-bold mb-4 text-primary">Why is it important?</h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                You can't out-train a poor diet. Nutrition is responsible for recovery, performance, body composition, and overall health. Without proper fueling, even the best training program will fall short. Our nutrition coaching ensures your body has exactly what it needs to perform and recover optimally.
+                Nutrition directly impacts performance, recovery, body composition, and health. What you eat determines whether your training adaptations are maximized or limited.
               </p>
               
-              <h2 className="text-2xl font-bold mb-4 text-primary">What it's for</h2>
+              <h2 className="text-2xl font-bold mb-4 text-primary">What is it for?</h2>
               <p className="text-muted-foreground leading-relaxed">
-                Whether you're looking to lose fat, gain muscle, improve performance, or simply eat healthier, our nutrition programs provide sustainable, science-backed strategies. We focus on real food, practical approaches, and long-term behavior change—not quick fixes or restrictive diets.
+                Personalized nutrition guidance ensures you're fueling your body optimally for your training demands, recovery needs, and performance goals.
               </p>
             </CardContent>
           </Card>
