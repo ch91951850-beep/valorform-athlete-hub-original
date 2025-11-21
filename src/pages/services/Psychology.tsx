@@ -2,6 +2,7 @@ import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { Card, CardContent } from "@/components/ui/card";
+import psychologyImage from "@/assets/services/psychology.jpg";
 
 const Psychology = () => {
   return (
@@ -13,6 +14,12 @@ const Psychology = () => {
           <h1 className="text-5xl md:text-6xl font-bold mb-6 text-foreground">
             Psychology
           </h1>
+          
+          <img 
+            src={psychologyImage} 
+            alt="Psychology" 
+            className="w-full h-64 object-cover rounded-lg mb-8 shadow-lg"
+          />
           
           <Card className="bg-card border-border mb-8">
             <CardContent className="p-8">

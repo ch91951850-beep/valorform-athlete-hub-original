@@ -2,6 +2,7 @@ import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { Card, CardContent } from "@/components/ui/card";
+import teamTrainingImage from "@/assets/services/team-training.jpg";
 
 const TeamTraining = () => {
   return (
@@ -13,6 +14,12 @@ const TeamTraining = () => {
           <h1 className="text-5xl md:text-6xl font-bold mb-6 text-foreground">
             Team Training Session
           </h1>
+          
+          <img 
+            src={teamTrainingImage} 
+            alt="Team Training" 
+            className="w-full h-64 object-cover rounded-lg mb-8 shadow-lg"
+          />
           
           <Card className="bg-card border-border mb-8">
             <CardContent className="p-8">

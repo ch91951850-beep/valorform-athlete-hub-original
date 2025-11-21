@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ShoppingCart, User, Menu, X } from "lucide-react";
+import { User, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { CartDrawer } from "@/components/CartDrawer";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -33,7 +34,6 @@ const viewPlanOptions = [
 
 export const Navigation = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [cartItems] = useState(0);
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
@@ -111,14 +111,10 @@ export const Navigation = () => {
 
           {/* User Actions */}
           <div className="flex items-center gap-4">
+            <CartDrawer />
             <Link to="/login">
-              <Button variant="ghost" size="icon" className="relative">
+              <Button variant="ghost" size="icon">
                 <User className="h-5 w-5" />
-                {cartItems > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-primary text-primary-foreground text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold">
-                    {cartItems}
-                  </span>
-                )}
               </Button>
             </Link>
 

@@ -16,6 +16,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { Check } from "lucide-react";
 import { useState } from "react";
+import footballImage from "@/assets/services/football-training.jpg";
 
 const FootballTrainingCategory = () => {
   const { toast } = useToast();
@@ -55,6 +56,12 @@ const FootballTrainingCategory = () => {
           <h1 className="text-5xl md:text-6xl font-bold mb-6 text-foreground">
             Football Training
           </h1>
+          
+          <img 
+            src={footballImage} 
+            alt="Football Training" 
+            className="w-full h-64 object-cover rounded-lg mb-8 shadow-lg"
+          />
           
           <Card className="bg-card border-border mb-12">
             <CardContent className="p-8">
