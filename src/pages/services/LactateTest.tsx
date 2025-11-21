@@ -2,6 +2,7 @@ import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { Card, CardContent } from "@/components/ui/card";
+import lactateImage from "@/assets/services/lactate-test.jpg";
 
 const LactateTest = () => {
   return (
@@ -13,6 +14,12 @@ const LactateTest = () => {
           <h1 className="text-5xl md:text-6xl font-bold mb-6 text-foreground">
             Lactate Test
           </h1>
+          
+          <img 
+            src={lactateImage} 
+            alt="Lactate Test" 
+            className="w-full h-64 object-cover rounded-lg mb-8 shadow-lg"
+          />
           
           <Card className="bg-card border-border mb-8">
             <CardContent className="p-8">

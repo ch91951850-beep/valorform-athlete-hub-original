@@ -19,7 +19,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { MessageCircle, Dumbbell, Trophy, Users } from "lucide-react";
+import { MessageCircle, Dumbbell, Trophy, Circle } from "lucide-react";
 import { Link } from "react-router-dom";
 import logo from "@/assets/logo.jpg";
 import heroBg from "@/assets/hero-bg.jpg";
@@ -108,7 +108,12 @@ const Index = () => {
             <Link to="/categories/football-training">
               <Card className="bg-card border-border hover:border-primary transition-all duration-300 group cursor-pointer h-full">
                 <CardContent className="p-8 text-center">
-                  <Users className="h-16 w-16 mx-auto mb-4 text-primary group-hover:scale-110 transition-transform" />
+                  <div className="relative h-16 w-16 mx-auto mb-4">
+                    <Circle className="h-16 w-16 text-primary group-hover:scale-110 transition-transform fill-primary" />
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="h-10 w-10 border-4 border-background rounded-full"></div>
+                    </div>
+                  </div>
                   <h3 className="text-2xl font-bold mb-3 text-foreground group-hover:text-primary transition-colors">
                     Football Training
                   </h3>
@@ -199,13 +204,13 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Contact Section - Two Forms Side by Side */}
+      {/* Contact Section - Three Forms */}
       <section className="py-20 px-4 bg-card-gradient">
         <div className="container mx-auto max-w-7xl">
           <h2 className="text-4xl md:text-5xl font-bold text-center mb-12 text-foreground">
             Contact Us
           </h2>
-          <div className="grid lg:grid-cols-2 gap-8">
+          <div className="grid lg:grid-cols-3 gap-8">
             {/* Fitness Enthusiast Contact Form */}
             <Card className="bg-card border-border">
               <CardContent className="p-8">
@@ -262,6 +267,58 @@ const Index = () => {
             <Card className="bg-card border-border">
               <CardContent className="p-8">
                 <h3 className="text-2xl font-bold mb-6 text-primary">Elite Athlete</h3>
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">Name</label>
+                    <Input required className="bg-background border-border" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">Email</label>
+                    <Input type="email" required className="bg-background border-border" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">Training Type</label>
+                    <Select>
+                      <SelectTrigger className="bg-background border-border">
+                        <SelectValue placeholder="Select training type" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="personal">Personal Training</SelectItem>
+                        <SelectItem value="team">Team Training</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">Language</label>
+                    <Select>
+                      <SelectTrigger className="bg-background border-border">
+                        <SelectValue placeholder="Select language" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="english">English</SelectItem>
+                        <SelectItem value="german">German</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">Reason for Contact</label>
+                    <Input required className="bg-background border-border" placeholder="This will be the email subject" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">Message</label>
+                    <Textarea required className="bg-background border-border min-h-32" />
+                  </div>
+                  <Button type="submit" className="w-full shadow-accent-glow" size="lg">
+                    Submit
+                  </Button>
+                </form>
+              </CardContent>
+            </Card>
+
+            {/* Footballer Contact Form */}
+            <Card className="bg-card border-border">
+              <CardContent className="p-8">
+                <h3 className="text-2xl font-bold mb-6 text-primary">Footballer</h3>
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div>
                     <label className="block text-sm font-medium text-foreground mb-2">Name</label>
