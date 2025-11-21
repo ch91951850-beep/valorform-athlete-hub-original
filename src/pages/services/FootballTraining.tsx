@@ -18,17 +18,17 @@ const FootballTraining = () => {
             <CardContent className="p-8">
               <h2 className="text-2xl font-bold mb-4 text-primary">What is it?</h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                Sport-specific training designed to enhance football performance. We focus on speed, agility, power, endurance, and technical skills required to excel on the pitch.
+                Sport-specific sessions.
               </p>
               
               <h2 className="text-2xl font-bold mb-4 text-primary">Why is it important?</h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                Football demands a unique combination of physical attributes. Generic training won't develop the explosive speed, quick direction changes, and sustained high-intensity efforts required at competitive levels. Our sport-specific approach ensures every training session translates directly to on-field performance.
+                Football demands unique physical attributes—explosive speed, agility, endurance, and technical skills under fatigue. Generic training doesn't address these specific requirements effectively.
               </p>
               
-              <h2 className="text-2xl font-bold mb-4 text-primary">What it's for</h2>
+              <h2 className="text-2xl font-bold mb-4 text-primary">What is it for?</h2>
               <p className="text-muted-foreground leading-relaxed">
-                From youth players to professionals, our football training develops the physical foundation for success. We work on acceleration, deceleration, change of direction, jumping ability, and match-specific conditioning to give you a competitive edge.
+                Football-specific training prepares you for the exact demands of the game, improving your on-field performance and reducing injury risk through targeted physical development.
               </p>
             </CardContent>
           </Card>

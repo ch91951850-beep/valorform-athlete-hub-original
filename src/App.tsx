@@ -22,6 +22,7 @@ import PrivateTraining from "./pages/services/PrivateTraining";
 import TeamTraining from "./pages/services/TeamTraining";
 import NormalPeopleCategory from "./pages/categories/NormalPeopleCategory";
 import EliteAthletesCategory from "./pages/categories/EliteAthletesCategory";
+import FootballTrainingCategory from "./pages/categories/FootballTrainingCategory";
 
 const queryClient = new QueryClient();
 
@@ -50,6 +51,7 @@ const App = () => (
           <Route path="/services/team-training" element={<TeamTraining />} />
           <Route path="/categories/normal-people" element={<NormalPeopleCategory />} />
           <Route path="/categories/elite-athletes" element={<EliteAthletesCategory />} />
+          <Route path="/categories/football-training" element={<FootballTrainingCategory />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -18,17 +18,17 @@ const FatAnalysis = () => {
             <CardContent className="p-8">
               <h2 className="text-2xl font-bold mb-4 text-primary">What is it?</h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                Advanced body composition analysis that accurately measures your body fat percentage, muscle mass, and distribution. We use scientific methods to track changes in your physique over time.
+                Body fat % measurement to optimize speed/endurance.
               </p>
               
               <h2 className="text-2xl font-bold mb-4 text-primary">Why is it important?</h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                Scale weight tells you very little about your actual progress. You could be gaining muscle and losing fat while the scale stays the same. Fat analysis provides the real picture of body composition changes, helping you understand if your training and nutrition are working as intended.
+                Understanding your body composition helps tailor training and nutrition strategies for optimal athletic performance. Excess fat can impact speed and endurance, while insufficient fat can compromise health and recovery.
               </p>
               
-              <h2 className="text-2xl font-bold mb-4 text-primary">What it's for</h2>
+              <h2 className="text-2xl font-bold mb-4 text-primary">What is it for?</h2>
               <p className="text-muted-foreground leading-relaxed">
-                Essential for anyone with body composition goals—whether that's losing fat, building muscle, or optimizing athletic performance. Regular analysis allows us to adjust your program based on objective data, ensuring you're moving in the right direction efficiently.
+                This analysis provides precise data to guide your training and nutrition decisions, helping you achieve the ideal body composition for your sport and performance goals.
               </p>
             </CardContent>
           </Card>

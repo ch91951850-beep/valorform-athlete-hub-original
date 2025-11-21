@@ -18,17 +18,17 @@ const TeamTraining = () => {
             <CardContent className="p-8">
               <h2 className="text-2xl font-bold mb-4 text-primary">What is it?</h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                Small group or team training sessions designed to build collective fitness, team cohesion, and competitive spirit. We create challenging yet supportive environments where athletes push each other to new levels.
+                Group sessions.
               </p>
               
               <h2 className="text-2xl font-bold mb-4 text-primary">Why is it important?</h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                Team training builds camaraderie, competitive drive, and shared commitment. The group dynamic creates accountability and motivation that's difficult to replicate alone. For sports teams, unified physical preparation ensures everyone is on the same page physically and mentally.
+                Team training builds collective fitness, cohesion, and competitive culture. Training together creates shared standards, mutual accountability, and team chemistry that translates to better on-field performance.
               </p>
               
-              <h2 className="text-2xl font-bold mb-4 text-primary">What it's for</h2>
+              <h2 className="text-2xl font-bold mb-4 text-primary">What is it for?</h2>
               <p className="text-muted-foreground leading-relaxed">
-                Ideal for sports teams, training partners, or groups with similar goals. Team sessions combine the benefits of expert coaching with the motivational power of training alongside committed peers. It's an efficient, cost-effective way to access high-level coaching while building team unity.
+                Group sessions develop both individual capabilities and team dynamics, fostering the collective strength required for team sports success.
               </p>
             </CardContent>
           </Card>

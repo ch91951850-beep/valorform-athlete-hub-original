@@ -18,17 +18,17 @@ const FullBodyWeight = () => {
             <CardContent className="p-8">
               <h2 className="text-2xl font-bold mb-4 text-primary">What is it?</h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                Comprehensive full-body weight training programs that build balanced strength, muscle, and functional capacity. We integrate compound movements, isolation exercises, and progressive overload for complete physical development.
+                Tracks body mass for training adjustments.
               </p>
               
               <h2 className="text-2xl font-bold mb-4 text-primary">Why is it important?</h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                Balanced full-body training prevents muscle imbalances, reduces injury risk, and builds a complete physique. Unlike body-part splits, full-body training ensures functional strength that translates to real-world performance and athleticism.
+                Monitoring body weight changes helps assess training effectiveness, recovery status, and nutritional adequacy. Significant fluctuations can indicate the need for program adjustments.
               </p>
               
-              <h2 className="text-2xl font-bold mb-4 text-primary">What it's for</h2>
+              <h2 className="text-2xl font-bold mb-4 text-primary">What is it for?</h2>
               <p className="text-muted-foreground leading-relaxed">
-                Ideal for anyone looking to build overall strength and muscle mass efficiently. Our full-body programs are adaptable to all levels—from beginners learning fundamental movement patterns to advanced athletes seeking maximum strength gains.
+                Regular weight tracking provides essential feedback for fine-tuning your training load, nutrition intake, and recovery protocols to maintain optimal performance.
               </p>
             </CardContent>
           </Card>

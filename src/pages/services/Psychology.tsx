@@ -18,17 +18,17 @@ const Psychology = () => {
             <CardContent className="p-8">
               <h2 className="text-2xl font-bold mb-4 text-primary">What is it?</h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                Mental performance coaching to develop the psychological skills needed for peak performance. We work on mindset, motivation, stress management, visualization, and mental resilience.
+                Mental performance support.
               </p>
               
               <h2 className="text-2xl font-bold mb-4 text-primary">Why is it important?</h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                Physical ability is only part of the equation. Mental strength determines how you perform under pressure, overcome setbacks, and maintain consistency. Elite performers know that the mind is just as trainable as the body, and often the difference between good and great lies in mental preparation.
+                Mental strength, focus, confidence, and resilience are as critical as physical capabilities. Psychological skills separate good athletes from great ones, especially under pressure.
               </p>
               
-              <h2 className="text-2xl font-bold mb-4 text-primary">What it's for</h2>
+              <h2 className="text-2xl font-bold mb-4 text-primary">What is it for?</h2>
               <p className="text-muted-foreground leading-relaxed">
-                Our psychology coaching helps you develop confidence, focus, goal-setting skills, and emotional control. Whether you're preparing for competition, breaking through a plateau, or dealing with training anxiety, mental coaching provides the tools for sustainable success and enjoyment in your pursuit.
+                Psychology coaching develops mental tools to enhance performance, manage stress, maintain motivation, and build the mindset required for consistent excellence.
               </p>
             </CardContent>
           </Card>

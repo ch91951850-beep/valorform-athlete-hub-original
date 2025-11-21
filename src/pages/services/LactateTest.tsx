@@ -18,17 +18,17 @@ const LactateTest = () => {
             <CardContent className="p-8">
               <h2 className="text-2xl font-bold mb-4 text-primary">What is it?</h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                A precision metabolic test that measures lactate levels in your blood at different exercise intensities. This reveals your individual lactate threshold and optimal training zones for endurance development.
+                Measures anaerobic threshold.
               </p>
               
               <h2 className="text-2xl font-bold mb-4 text-primary">Why is it important?</h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                Training at the wrong intensity wastes time and limits progress. The lactate test provides objective data about your metabolism, allowing us to prescribe exact training intensities for maximum endurance improvement. This is crucial for anyone serious about endurance performance.
+                The lactate test identifies the intensity at which your body begins to accumulate lactate faster than it can clear it. This threshold is crucial for designing effective endurance training zones.
               </p>
               
-              <h2 className="text-2xl font-bold mb-4 text-primary">What it's for</h2>
+              <h2 className="text-2xl font-bold mb-4 text-primary">What is it for?</h2>
               <p className="text-muted-foreground leading-relaxed">
-                Endurance athletes, football players, and anyone looking to improve their cardiovascular fitness benefit from lactate testing. It removes the guesswork from training intensity, prevents overtraining, and ensures every session is optimized for your specific physiology.
+                Use this data to train at the right intensities, improve your lactate threshold, and maximize endurance performance without overtraining.
               </p>
             </CardContent>
           </Card>
