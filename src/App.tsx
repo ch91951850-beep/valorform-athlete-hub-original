@@ -11,6 +11,9 @@ import NormalPeople from "./pages/NormalPeople";
 import Reviews from "./pages/Reviews";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
+import Imprint from "./pages/Imprint";
+import Terms from "./pages/Terms";
+import Cookies from "./pages/Cookies";
 import PerformanceDiagnostic from "./pages/services/PerformanceDiagnostic";
 import GymTraining from "./pages/services/GymTraining";
 import FootballTraining from "./pages/services/FootballTraining";
@@ -41,6 +44,9 @@ const App = () => (
           <Route path="/normal-people" element={<NormalPeople />} />
           <Route path="/reviews" element={<Reviews />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/imprint" element={<Imprint />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="/cookies" element={<Cookies />} />
           <Route path="/services/performance-diagnostic" element={<PerformanceDiagnostic />} />
           <Route path="/services/gym-training" element={<GymTraining />} />
           <Route path="/services/football-training" element={<FootballTraining />} />
