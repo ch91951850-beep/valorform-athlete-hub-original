@@ -108,12 +108,18 @@ const Index = () => {
             <Link to="/categories/football-training">
               <Card className="bg-card border-border hover:border-primary transition-all duration-300 group cursor-pointer h-full">
                 <CardContent className="p-8 text-center">
-                  <div className="relative h-16 w-16 mx-auto mb-4">
-                    <Circle className="h-16 w-16 text-primary group-hover:scale-110 transition-transform fill-primary" />
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="h-10 w-10 border-4 border-background rounded-full"></div>
-                    </div>
-                  </div>
+                  <svg 
+                    className="h-16 w-16 mx-auto mb-4 text-primary group-hover:scale-110 transition-transform"
+                    viewBox="0 0 100 100"
+                    fill="currentColor"
+                  >
+                    <circle cx="50" cy="50" r="45" fill="currentColor"/>
+                    <path d="M 50,5 L 50,95 M 5,50 L 95,50" stroke="hsl(0 0% 10%)" strokeWidth="3" fill="none"/>
+                    <path d="M 17,17 Q 30,30 50,30 Q 70,30 83,17" stroke="hsl(0 0% 10%)" strokeWidth="3" fill="none"/>
+                    <path d="M 83,17 Q 70,30 70,50 Q 70,70 83,83" stroke="hsl(0 0% 10%)" strokeWidth="3" fill="none"/>
+                    <path d="M 83,83 Q 70,70 50,70 Q 30,70 17,83" stroke="hsl(0 0% 10%)" strokeWidth="3" fill="none"/>
+                    <path d="M 17,83 Q 30,70 30,50 Q 30,30 17,17" stroke="hsl(0 0% 10%)" strokeWidth="3" fill="none"/>
+                  </svg>
                   <h3 className="text-2xl font-bold mb-3 text-foreground group-hover:text-primary transition-colors">
                     Football Training
                   </h3>
@@ -186,13 +192,29 @@ const Index = () => {
             </AccordionItem>
             <AccordionItem value="item-3" className="bg-card border border-border rounded-lg px-6">
               <AccordionTrigger className="text-foreground hover:text-primary">
+                What happens if I miss a training session?
+              </AccordionTrigger>
+              <AccordionContent className="text-muted-foreground">
+                Unused training sessions within a week do not carry over. For example, if you're scheduled for 4 sessions per month and miss one week due to illness, you'll only complete 3 sessions that month. We recommend planning your schedule carefully to maximize your investment.
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-4" className="bg-card border border-border rounded-lg px-6">
+              <AccordionTrigger className="text-foreground hover:text-primary">
+                Can I train multiple times per week?
+              </AccordionTrigger>
+              <AccordionContent className="text-muted-foreground">
+                Yes! If you want to train multiple times per week across different focus areas (e.g., Training + Nutrition + Psychology), each plan needs to be purchased separately. This allows us to provide comprehensive support for all aspects of your development.
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-5" className="bg-card border border-border rounded-lg px-6">
+              <AccordionTrigger className="text-foreground hover:text-primary">
                 What languages do you offer consultations in?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
                 All our services are available in both English and German, ensuring clear communication and understanding throughout your journey with us.
               </AccordionContent>
             </AccordionItem>
-            <AccordionItem value="item-4" className="bg-card border border-border rounded-lg px-6">
+            <AccordionItem value="item-6" className="bg-card border border-border rounded-lg px-6">
               <AccordionTrigger className="text-foreground hover:text-primary">
                 How do I get started?
               </AccordionTrigger>

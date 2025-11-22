@@ -1,0 +1,164 @@
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { useToast } from "@/hooks/use-toast";
+
+interface ContactFormProps {
+  title: string;
+}
+
+export const ContactForm = ({ title }: ContactFormProps) => {
+  const { toast } = useToast();
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    
+    // Prevent links in form fields
+    const messageValue = formData.get('message') as string;
+    const improvementValue = formData.get('improvement') as string;
+    const whyValue = formData.get('why') as string;
+    
+    const urlPattern = /(https?:\/\/[^\s]+)|(www\.[^\s]+)|([a-zA-Z0-9]+-?[a-zA-Z0-9]+\.(com|org|net|edu|gov|co\.[a-z]{2}))/gi;
+    
+    if (urlPattern.test(messageValue) || urlPattern.test(improvementValue) || urlPattern.test(whyValue)) {
+      toast({
+        title: "Error",
+        description: "Links are not allowed in the contact form.",
+        variant: "destructive",
+      });
+      return;
+    }
+    
+    toast({
+      title: "Form submitted!",
+      description: "We'll get back to you soon.",
+    });
+    e.currentTarget.reset();
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-6">
+      <div>
+        <label className="block text-sm font-medium text-foreground mb-2">Name *</label>
+        <Input name="name" required className="bg-background border-border" />
+      </div>
+      
+      <div>
+        <label className="block text-sm font-medium text-foreground mb-2">Email *</label>
+        <Input name="email" type="email" required className="bg-background border-border" />
+      </div>
+      
+      <div>
+        <label className="block text-sm font-medium text-foreground mb-2">Language *</label>
+        <Select name="language" required>
+          <SelectTrigger className="bg-background border-border">
+            <SelectValue placeholder="Select language" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="english">English</SelectItem>
+            <SelectItem value="german">German</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+      
+      <div>
+        <label className="block text-sm font-medium text-foreground mb-2">Training Type *</label>
+        <Select name="trainingType" required>
+          <SelectTrigger className="bg-background border-border">
+            <SelectValue placeholder="Select training type" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="personal">Personal Training</SelectItem>
+            <SelectItem value="team">Team Training</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+      
+      <div className="grid grid-cols-2 gap-4">
+        <div>
+          <label className="block text-sm font-medium text-foreground mb-2">Current Training Frequency *</label>
+          <Select name="currentFrequency" required>
+            <SelectTrigger className="bg-background border-border">
+              <SelectValue placeholder="Times/week" />
+            </SelectTrigger>
+            <SelectContent>
+              {Array.from({ length: 14 }, (_, i) => i + 1).map((num) => (
+                <SelectItem key={num} value={num.toString()}>
+                  {num}/week
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        
+        <div>
+          <label className="block text-sm font-medium text-foreground mb-2">Desired Training Frequency *</label>
+          <Select name="desiredFrequency" required>
+            <SelectTrigger className="bg-background border-border">
+              <SelectValue placeholder="Times/week" />
+            </SelectTrigger>
+            <SelectContent>
+              {Array.from({ length: 14 }, (_, i) => i + 1).map((num) => (
+                <SelectItem key={num} value={num.toString()}>
+                  {num}/week
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+      
+      <div>
+        <label className="block text-sm font-medium text-foreground mb-2">What do you need to improve? *</label>
+        <Textarea 
+          name="improvement"
+          required 
+          className="bg-background border-border min-h-24"
+          placeholder="Describe the areas you want to focus on..."
+        />
+      </div>
+      
+      <div>
+        <label className="block text-sm font-medium text-foreground mb-2">Why do you want to improve? *</label>
+        <Textarea 
+          name="why"
+          required 
+          className="bg-background border-border min-h-24"
+          placeholder="Share your motivation and goals..."
+        />
+      </div>
+      
+      <div>
+        <label className="block text-sm font-medium text-foreground mb-2">Reason for Contact (Email Subject) *</label>
+        <Input 
+          name="subject"
+          required 
+          className="bg-background border-border" 
+          placeholder="This will be the email subject" 
+        />
+      </div>
+      
+      <div>
+        <label className="block text-sm font-medium text-foreground mb-2">Message *</label>
+        <Textarea 
+          name="message"
+          required 
+          className="bg-background border-border min-h-32"
+          placeholder="Any additional information..."
+        />
+      </div>
+      
+      <Button type="submit" className="w-full shadow-accent-glow" size="lg">
+        Submit
+      </Button>
+    </form>
+  );
+};

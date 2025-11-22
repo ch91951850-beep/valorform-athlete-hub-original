@@ -1,27 +1,67 @@
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
+import { ContactForm } from "@/components/ContactForm";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { Check } from "lucide-react";
+import { useCart } from "@/contexts/CartContext";
 import { useToast } from "@/hooks/use-toast";
+import eliteImage1 from "@/assets/elite-athlete-1.jpg";
+import eliteImage2 from "@/assets/elite-athlete-2.jpg";
 
 const EliteAthletesCategory = () => {
+  const { addItem } = useCart();
   const { toast } = useToast();
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const plans = [
+    {
+      name: "1-Pack (Choose One)",
+      description: "Choose either Training, Nutrition, OR Psychology. Elite-level focus on one critical performance area. Includes 1 intensive session per week with detailed tracking.",
+      prices: {
+        "1 Month": "£45",
+        "3 Months": "£120",
+        "6 Months": "£225",
+        "12 Months": "£420",
+      },
+      category: "elite" as const,
+    },
+    {
+      name: "2-Pack (Choose Two)",
+      description: "Select any two from Training, Nutrition, and Psychology. Comprehensive elite athlete development. Includes 1 intensive session per week for each selected area with performance analysis.",
+      prices: {
+        "1 Month": "£77",
+        "3 Months": "£204",
+        "6 Months": "£383",
+        "12 Months": "£714",
+      },
+      category: "elite" as const,
+    },
+    {
+      name: "3-Pack (All Three)",
+      description: "Complete elite package: Training, Nutrition, AND Psychology. Maximum professional-level support. Includes 1 intensive session per week for all three areas with comprehensive performance monitoring.",
+      prices: {
+        "1 Month": "£101.25",
+        "3 Months": "£270",
+        "6 Months": "£450",
+        "12 Months": "£840",
+      },
+      category: "elite" as const,
+    },
+  ];
+
+  const handleAddToCart = (planName: string, duration: string, price: string) => {
+    addItem({
+      id: `elite-${planName}-${duration}`,
+      name: `Elite Athlete - ${planName}`,
+      price: price,
+      duration: duration,
+      category: "elite",
+      packType: planName,
+    });
     toast({
-      title: "Form submitted!",
-      description: "We'll get back to you soon.",
+      title: "Added to cart!",
+      description: `${planName} (${duration}) has been added to your cart.`,
     });
   };
 
@@ -30,10 +70,15 @@ const EliteAthletesCategory = () => {
       <Navigation />
       
       <div className="pt-32 pb-20 px-4">
-        <div className="container mx-auto max-w-4xl">
+        <div className="container mx-auto max-w-6xl">
           <h1 className="text-5xl md:text-6xl font-bold mb-6 text-foreground">
             Elite Athletes
           </h1>
+          
+          <div className="grid md:grid-cols-2 gap-6 mb-8">
+            <img src={eliteImage1} alt="Elite Athlete Training" className="w-full h-64 object-cover rounded-lg shadow-lg" />
+            <img src={eliteImage2} alt="Elite Performance" className="w-full h-64 object-cover rounded-lg shadow-lg" />
+          </div>
           
           <Card className="bg-card border-border mb-12">
             <CardContent className="p-8">
@@ -54,115 +99,47 @@ const EliteAthletesCategory = () => {
             </CardContent>
           </Card>
 
+          <h2 className="text-4xl font-bold mb-8 text-center text-foreground">
+            Our Plans
+          </h2>
+
+          <div className="grid md:grid-cols-3 gap-6 mb-12">
+            {plans.map((plan) => (
+              <Card key={plan.name} className="bg-card border-border">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold mb-3 text-foreground">{plan.name}</h3>
+                  <p className="text-sm text-muted-foreground mb-4">{plan.description}</p>
+                  <div className="space-y-3">
+                    {Object.entries(plan.prices).map(([duration, price]) => (
+                      <div key={duration} className="flex items-center justify-between">
+                        <span className="text-muted-foreground">{duration}</span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-lg font-bold text-primary">{price}</span>
+                          <Button 
+                            size="sm"
+                            onClick={() => handleAddToCart(plan.name, duration, price)}
+                          >
+                            Add
+                          </Button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
           <h2 className="text-3xl font-bold mb-8 text-center text-foreground">
             Contact Us
           </h2>
 
-          <div className="grid lg:grid-cols-2 gap-8">
-            {/* Fitness Enthusiast Contact Form */}
-            <Card className="bg-card border-border">
-              <CardContent className="p-8">
-                <h3 className="text-2xl font-bold mb-6 text-primary">Fitness Enthusiast</h3>
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Name</label>
-                    <Input required className="bg-background border-border" />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Email</label>
-                    <Input type="email" required className="bg-background border-border" />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Language</label>
-                    <Select>
-                      <SelectTrigger className="bg-background border-border">
-                        <SelectValue placeholder="Select language" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="english">English</SelectItem>
-                        <SelectItem value="german">German</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Training Type</label>
-                    <Select>
-                      <SelectTrigger className="bg-background border-border">
-                        <SelectValue placeholder="Select training type" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="personal">Personal Training</SelectItem>
-                        <SelectItem value="team">Team Training</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Reason for Contact</label>
-                    <Input required className="bg-background border-border" placeholder="This will be the email subject" />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Message</label>
-                    <Textarea required className="bg-background border-border min-h-32" />
-                  </div>
-                  <Button type="submit" className="w-full shadow-accent-glow" size="lg">
-                    Submit
-                  </Button>
-                </form>
-              </CardContent>
-            </Card>
-
-            {/* Elite Athlete Contact Form */}
-            <Card className="bg-card border-border">
-              <CardContent className="p-8">
-                <h3 className="text-2xl font-bold mb-6 text-primary">Elite Athlete</h3>
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Name</label>
-                    <Input required className="bg-background border-border" />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Email</label>
-                    <Input type="email" required className="bg-background border-border" />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Language</label>
-                    <Select>
-                      <SelectTrigger className="bg-background border-border">
-                        <SelectValue placeholder="Select language" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="english">English</SelectItem>
-                        <SelectItem value="german">German</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Training Type</label>
-                    <Select>
-                      <SelectTrigger className="bg-background border-border">
-                        <SelectValue placeholder="Select training type" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="personal">Personal Training</SelectItem>
-                        <SelectItem value="team">Team Training</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Reason for Contact</label>
-                    <Input required className="bg-background border-border" placeholder="This will be the email subject" />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Message</label>
-                    <Textarea required className="bg-background border-border min-h-32" />
-                  </div>
-                  <Button type="submit" className="w-full shadow-accent-glow" size="lg">
-                    Submit
-                  </Button>
-                </form>
-              </CardContent>
-            </Card>
-          </div>
+          <Card className="bg-card border-border">
+            <CardContent className="p-8">
+              <h3 className="text-2xl font-bold mb-6 text-primary">Elite Athlete Contact</h3>
+              <ContactForm title="Elite Athlete" />
+            </CardContent>
+          </Card>
         </div>
       </div>
 

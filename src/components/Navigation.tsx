@@ -42,7 +42,7 @@ export const Navigation = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3 group">
             <img src={logo} alt="Valorform Logo" className="h-12 w-auto" />
-            <span className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors">
+            <span className="text-2xl font-bold text-primary transition-colors">
               Valorform
             </span>
           </Link>
@@ -53,14 +53,14 @@ export const Navigation = () => {
               <NavigationMenuList>
                 <NavigationMenuItem>
                   <Link to="/">
-                    <NavigationMenuLink className="px-4 py-2 text-foreground hover:text-primary transition-colors">
+                    <NavigationMenuLink className="px-4 py-2 text-primary hover:text-primary/80 transition-colors font-semibold">
                       Home
                     </NavigationMenuLink>
                   </Link>
                 </NavigationMenuItem>
                 
                 <NavigationMenuItem>
-                  <NavigationMenuTrigger className="text-foreground hover:text-primary">
+                  <NavigationMenuTrigger className="text-primary hover:text-primary/80 font-semibold">
                     What are we doing
                   </NavigationMenuTrigger>
                   <NavigationMenuContent>
@@ -78,15 +78,15 @@ export const Navigation = () => {
 
                 <NavigationMenuItem>
                   <Link to="/reviews">
-                    <NavigationMenuLink className="px-4 py-2 text-foreground hover:text-primary transition-colors">
+                    <NavigationMenuLink className="px-4 py-2 text-primary hover:text-primary/80 transition-colors font-semibold">
                       Review
                     </NavigationMenuLink>
                   </Link>
                 </NavigationMenuItem>
 
                 <NavigationMenuItem>
-                  <NavigationMenuTrigger className="text-foreground hover:text-primary">
-                    View Plan
+                  <NavigationMenuTrigger className="text-primary hover:text-primary/80 font-semibold">
+                    View Plans
                   </NavigationMenuTrigger>
                   <NavigationMenuContent>
                     <div className="grid w-[300px] gap-2 p-4">
@@ -113,7 +113,7 @@ export const Navigation = () => {
           <div className="flex items-center gap-4">
             <CartDrawer />
             <Link to="/login">
-              <Button variant="ghost" size="icon">
+              <Button variant="ghost" size="icon" className="text-primary hover:text-primary/80">
                 <User className="h-5 w-5" />
               </Button>
             </Link>
