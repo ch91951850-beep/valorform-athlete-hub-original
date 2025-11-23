@@ -35,7 +35,7 @@ const PrivateTraining = () => {
               
               <h2 className="text-2xl font-bold mb-4 text-primary">What is it for?</h2>
               <p className="text-muted-foreground leading-relaxed">
-                Private training accelerates progress through individualized focus, allowing for precise adjustments, immediate feedback, and maximum efficiency in every session.
+                One-on-one Training sessions completely personalized to your goals, needs, and current abilities. You receive 100% of your coach's attention, with every exercise, rep, and rest period optimized for your success.
               </p>
             </CardContent>
           </Card>

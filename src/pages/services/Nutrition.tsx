@@ -25,12 +25,12 @@ const Nutrition = () => {
             <CardContent className="p-8">
               <h2 className="text-2xl font-bold mb-4 text-primary">What is it?</h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                Personalized meal adjustments.
+                Evidence-based nutritional advice tailored to your goals, lifestyle, and training requirements. Personalized meal adjustments designed to fuel your performance and optimize your results.
               </p>
               
               <h2 className="text-2xl font-bold mb-4 text-primary">Why is it important?</h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                Nutrition directly impacts performance, recovery, body composition, and health. What you eat determines whether your training adaptations are maximized or limited.
+                Our nutrition coaching ensures that your body gets exactly what it needs to function and recover optimally. Proper nutrition directly impacts performance, recovery, body composition, and health—what you eat determines whether your training adaptations are maximized or limited.
               </p>
               
               <h2 className="text-2xl font-bold mb-4 text-primary">What is it for?</h2>

@@ -46,8 +46,11 @@ const Terms = () => {
 
                 <div>
                   <h2 className="text-2xl font-bold mb-4 text-primary">4. Cancellation Policy</h2>
-                  <p className="text-muted-foreground leading-relaxed">
+                  <p className="text-muted-foreground leading-relaxed mb-3">
                     Individual sessions must be cancelled at least 24 hours in advance to avoid charges. Monthly plans require 30 days notice for cancellation.
+                  </p>
+                  <p className="text-muted-foreground leading-relaxed">
+                    If an athlete arrives more than 10 minutes late for practice, the session will be cancelled. Any lateness will result in the late minutes being deducted from the session time.
                   </p>
                 </div>
 
