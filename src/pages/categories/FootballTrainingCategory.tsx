@@ -147,7 +147,10 @@ const FootballTrainingCategory = () => {
           <Card className="bg-card border-border mb-12">
             <CardContent className="p-8">
               <h3 className="text-2xl font-bold mb-6 text-foreground">Select Your Training Focus (1-8 Packs)</h3>
-              <p className="text-muted-foreground mb-6">Choose which areas you want to focus on:</p>
+              <p className="text-muted-foreground mb-4">Choose which areas you want to focus on:</p>
+              <p className="text-sm text-muted-foreground mb-6">
+                All training sessions are 45 minutes and occur 1/week per pack selected.
+              </p>
               <div className="grid md:grid-cols-2 gap-4 mb-6">
                 {trainingPacks.map((pack) => (
                   <div
@@ -168,6 +171,53 @@ const FootballTrainingCategory = () => {
               </p>
             </CardContent>
           </Card>
+
+          <h2 className="text-3xl font-bold mb-8 text-center text-foreground">
+            Training Pack Pricing
+          </h2>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+            {[
+              { packs: 1, price: "£80" },
+              { packs: 2, price: "£144" },
+              { packs: 3, price: "£208" },
+              { packs: 4, price: "£272" },
+              { packs: 5, price: "£336" },
+              { packs: 6, price: "£400" },
+              { packs: 7, price: "£464" },
+              { packs: 8, price: "£528" },
+            ].map((pack) => (
+              <Card 
+                key={pack.packs} 
+                className={`bg-card border-2 transition-all duration-300 ${
+                  selectedPacks.length === pack.packs 
+                    ? 'border-primary shadow-accent-glow' 
+                    : 'border-border'
+                }`}
+              >
+                <CardContent className="p-6 text-center">
+                  <h3 className="text-xl font-bold mb-2 text-foreground">
+                    {pack.packs}-Pack
+                  </h3>
+                  <p className="text-3xl font-bold text-primary mb-4">{pack.price}</p>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    {pack.packs} session{pack.packs !== 1 ? 's' : ''}/week
+                  </p>
+                  <Button 
+                    size="sm" 
+                    className="w-full"
+                    onClick={() => handleAddToCart(
+                      `${pack.packs}-Pack Training`,
+                      `${pack.packs} Pack`,
+                      pack.price
+                    )}
+                  >
+                    Add to Cart
+                  </Button>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
 
           <h2 className="text-3xl font-bold mb-8 text-center text-foreground">
             Contact Us

@@ -24,6 +24,7 @@ const services = [
   { title: "Private Training Session", path: "/services/private-training" },
   { title: "Psychology", path: "/services/psychology" },
   { title: "Team Training Session", path: "/services/team-training" },
+  { title: "VO2 Max", path: "/services/vo2-max" },
 ];
 
 const viewPlanOptions = [
@@ -61,7 +62,7 @@ export const Navigation = () => {
                 
                 <NavigationMenuItem>
                   <NavigationMenuTrigger className="text-primary hover:text-primary/80 font-semibold">
-                    What are we doing
+                    <Link to="/what-are-we-doing">What are we doing</Link>
                   </NavigationMenuTrigger>
                   <NavigationMenuContent>
                     <div className="grid w-[400px] gap-2 p-4">
@@ -138,7 +139,9 @@ export const Navigation = () => {
                 Home
               </Link>
               <div className="px-4 py-2">
-                <p className="text-sm font-semibold text-muted-foreground mb-2">What are we doing</p>
+                <Link to="/what-are-we-doing">
+                  <p className="text-sm font-semibold text-muted-foreground mb-2 hover:text-primary transition-colors">What are we doing</p>
+                </Link>
                 <div className="flex flex-col gap-1 pl-4">
                   {services.map((service) => (
                     <Link key={service.title} to={service.path} className="py-1 text-sm text-foreground hover:text-primary transition-colors">

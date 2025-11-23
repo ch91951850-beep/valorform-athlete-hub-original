@@ -56,8 +56,11 @@ export const CartDrawer = () => {
                 <Button onClick={clearCart} variant="outline" className="w-full">
                   Clear Cart
                 </Button>
-                <Button className="w-full shadow-accent-glow">
-                  Proceed to Checkout
+                <Button 
+                  className="w-full shadow-accent-glow"
+                  onClick={() => window.location.href = '/checkout'}
+                >
+                  Continue to Checkout
                 </Button>
               </div>
             </>

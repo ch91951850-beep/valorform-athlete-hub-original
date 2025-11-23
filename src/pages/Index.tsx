@@ -151,6 +151,7 @@ const Index = () => {
               { title: "Private Training", path: "/services/private-training", desc: "1-on-1 individual coaching" },
               { title: "Psychology", path: "/services/psychology", desc: "Mental performance support" },
               { title: "Team Training", path: "/services/team-training", desc: "Group sessions" },
+              { title: "VO2 Max", path: "/services/vo2-max", desc: "Maximum oxygen utilization testing" },
             ].map((service) => (
               <Link key={service.title} to={service.path}>
                 <Card className="bg-card border-border hover:border-primary transition-all duration-300 group h-full">
@@ -219,7 +220,7 @@ const Index = () => {
                 How do I get started?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                Simply fill out the contact form below or view our plans to select the package that best suits your goals. We'll guide you through the rest.
+                Simply fill out the contact form below or view our plans to select the package that best suits your goals. We'll take care of the rest.
               </AccordionContent>
             </AccordionItem>
           </Accordion>

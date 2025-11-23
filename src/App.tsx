@@ -24,9 +24,12 @@ import FatAnalysis from "./pages/services/FatAnalysis";
 import FullBodyWeight from "./pages/services/FullBodyWeight";
 import PrivateTraining from "./pages/services/PrivateTraining";
 import TeamTraining from "./pages/services/TeamTraining";
+import VO2Max from "./pages/services/VO2Max";
 import NormalPeopleCategory from "./pages/categories/NormalPeopleCategory";
 import EliteAthletesCategory from "./pages/categories/EliteAthletesCategory";
 import FootballTrainingCategory from "./pages/categories/FootballTrainingCategory";
+import WhatAreWeDoing from "./pages/WhatAreWeDoing";
+import Checkout from "./pages/Checkout";
 
 const queryClient = new QueryClient();
 
@@ -57,9 +60,12 @@ const App = () => (
           <Route path="/services/full-body-weight" element={<FullBodyWeight />} />
           <Route path="/services/private-training" element={<PrivateTraining />} />
           <Route path="/services/team-training" element={<TeamTraining />} />
+          <Route path="/services/vo2-max" element={<VO2Max />} />
           <Route path="/categories/normal-people" element={<NormalPeopleCategory />} />
           <Route path="/categories/elite-athletes" element={<EliteAthletesCategory />} />
           <Route path="/categories/football-training" element={<FootballTrainingCategory />} />
+          <Route path="/what-are-we-doing" element={<WhatAreWeDoing />} />
+          <Route path="/checkout" element={<Checkout />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
