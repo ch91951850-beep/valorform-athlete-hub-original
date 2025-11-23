@@ -3,9 +3,11 @@ import { Button } from "@/components/ui/button";
 import { ShoppingCart, X } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { Card, CardContent } from "@/components/ui/card";
+import { useNavigate } from "react-router-dom";
 
 export const CartDrawer = () => {
   const { items, removeItem, clearCart, itemCount } = useCart();
+  const navigate = useNavigate();
 
   return (
     <Sheet>
@@ -58,7 +60,7 @@ export const CartDrawer = () => {
                 </Button>
                 <Button 
                   className="w-full shadow-accent-glow"
-                  onClick={() => window.location.href = '/checkout'}
+                  onClick={() => navigate('/checkout')}
                 >
                   Continue to Checkout
                 </Button>
