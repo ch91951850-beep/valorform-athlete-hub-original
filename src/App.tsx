@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { CartProvider } from "@/contexts/CartContext";
+import { SupportChat } from "@/components/SupportChat";
 import Index from "./pages/Index";
 import ViewPlans from "./pages/ViewPlans";
 import EliteAthletes from "./pages/EliteAthletes";
@@ -39,6 +40,7 @@ const App = () => (
       <TooltipProvider>
         <Toaster />
         <Sonner />
+        <SupportChat />
         <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />

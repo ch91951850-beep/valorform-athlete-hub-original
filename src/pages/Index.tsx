@@ -19,24 +19,16 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { MessageCircle, Dumbbell, Trophy, Circle } from "lucide-react";
+import { Dumbbell, Trophy } from "lucide-react";
 import { Link } from "react-router-dom";
 import logo from "@/assets/logo.jpg";
 import heroBg from "@/assets/hero-bg.jpg";
 import { Questionnaire } from "@/components/Questionnaire";
+import { ContactForm } from "@/components/ContactForm";
 import { useState } from "react";
 
 const Index = () => {
-  const { toast } = useToast();
   const [questionnaireOpen, setQuestionnaireOpen] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    toast({
-      title: "Form submitted!",
-      description: "We'll get back to you soon.",
-    });
-  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -238,51 +230,7 @@ const Index = () => {
             <Card className="bg-card border-border">
               <CardContent className="p-8">
                 <h3 className="text-2xl font-bold mb-6 text-primary">Fitness Enthusiast</h3>
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Name</label>
-                    <Input required className="bg-background border-border" />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Email</label>
-                    <Input type="email" required className="bg-background border-border" />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Training Type</label>
-                    <Select>
-                      <SelectTrigger className="bg-background border-border">
-                        <SelectValue placeholder="Select training type" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="personal">Personal Training</SelectItem>
-                        <SelectItem value="team">Team Training</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Language</label>
-                    <Select>
-                      <SelectTrigger className="bg-background border-border">
-                        <SelectValue placeholder="Select language" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="english">English</SelectItem>
-                        <SelectItem value="german">German</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Reason for Contact</label>
-                    <Input required className="bg-background border-border" placeholder="This will be the email subject" />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Message</label>
-                    <Textarea required className="bg-background border-border min-h-32" />
-                  </div>
-                  <Button type="submit" className="w-full shadow-accent-glow" size="lg">
-                    Submit
-                  </Button>
-                </form>
+                <ContactForm title="Fitness Enthusiast" />
               </CardContent>
             </Card>
 
@@ -290,51 +238,7 @@ const Index = () => {
             <Card className="bg-card border-border">
               <CardContent className="p-8">
                 <h3 className="text-2xl font-bold mb-6 text-primary">Elite Athlete</h3>
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Name</label>
-                    <Input required className="bg-background border-border" />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Email</label>
-                    <Input type="email" required className="bg-background border-border" />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Training Type</label>
-                    <Select>
-                      <SelectTrigger className="bg-background border-border">
-                        <SelectValue placeholder="Select training type" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="personal">Personal Training</SelectItem>
-                        <SelectItem value="team">Team Training</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Language</label>
-                    <Select>
-                      <SelectTrigger className="bg-background border-border">
-                        <SelectValue placeholder="Select language" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="english">English</SelectItem>
-                        <SelectItem value="german">German</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Reason for Contact</label>
-                    <Input required className="bg-background border-border" placeholder="This will be the email subject" />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Message</label>
-                    <Textarea required className="bg-background border-border min-h-32" />
-                  </div>
-                  <Button type="submit" className="w-full shadow-accent-glow" size="lg">
-                    Submit
-                  </Button>
-                </form>
+                <ContactForm title="Elite Athlete" />
               </CardContent>
             </Card>
 
@@ -342,51 +246,7 @@ const Index = () => {
             <Card className="bg-card border-border">
               <CardContent className="p-8">
                 <h3 className="text-2xl font-bold mb-6 text-primary">Footballer</h3>
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Name</label>
-                    <Input required className="bg-background border-border" />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Email</label>
-                    <Input type="email" required className="bg-background border-border" />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Training Type</label>
-                    <Select>
-                      <SelectTrigger className="bg-background border-border">
-                        <SelectValue placeholder="Select training type" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="personal">Personal Training</SelectItem>
-                        <SelectItem value="team">Team Training</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Language</label>
-                    <Select>
-                      <SelectTrigger className="bg-background border-border">
-                        <SelectValue placeholder="Select language" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="english">English</SelectItem>
-                        <SelectItem value="german">German</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Reason for Contact</label>
-                    <Input required className="bg-background border-border" placeholder="This will be the email subject" />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Message</label>
-                    <Textarea required className="bg-background border-border min-h-32" />
-                  </div>
-                  <Button type="submit" className="w-full shadow-accent-glow" size="lg">
-                    Submit
-                  </Button>
-                </form>
+                <ContactForm title="Footballer" />
               </CardContent>
             </Card>
           </div>
@@ -394,13 +254,6 @@ const Index = () => {
       </section>
 
       {/* AI Chat Button */}
-      <button
-        className="fixed bottom-6 right-6 z-40 bg-primary hover:bg-primary/90 text-primary-foreground rounded-full p-4 shadow-accent-glow transition-transform hover:scale-110"
-        aria-label="Chat support"
-      >
-        <MessageCircle className="h-6 w-6" />
-      </button>
-
       <Questionnaire open={questionnaireOpen} onOpenChange={setQuestionnaireOpen} />
       <ScrollToTop />
       <Footer />
