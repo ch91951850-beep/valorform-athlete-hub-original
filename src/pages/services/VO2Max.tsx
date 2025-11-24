@@ -2,9 +2,29 @@ import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { useCart } from "@/contexts/CartContext";
+import { useToast } from "@/hooks/use-toast";
 import performanceImage from "@/assets/services/performance-diagnostic.jpg";
 
 const VO2Max = () => {
+  const { addItem } = useCart();
+  const { toast } = useToast();
+
+  const handleAddToCart = () => {
+    addItem({
+      id: "vo2max-test-single",
+      name: "VO2 Max Test",
+      price: "£60",
+      duration: "Single Session",
+      category: "service",
+    });
+    toast({
+      title: "Added to cart!",
+      description: "VO2 Max Test has been added to your cart.",
+    });
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
@@ -42,6 +62,24 @@ const VO2Max = () => {
               <p className="text-muted-foreground leading-relaxed">
                 With VO2 Max testing, we establish personalized training zones that ensure you're working at the right intensity for your goals. This data helps us track your cardiovascular improvements objectively, adjust your training load scientifically, and predict your performance potential in endurance activities. It takes the guesswork out of training and replaces it with precision.
               </p>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-card border-border mb-8">
+            <CardContent className="p-8">
+              <h2 className="text-2xl font-bold mb-4 text-primary">Pricing</h2>
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-muted-foreground mb-2">VO2 Max Test</p>
+                  <p className="text-sm text-muted-foreground">Professional cardiovascular fitness assessment</p>
+                </div>
+                <div className="flex items-center gap-4">
+                  <span className="text-4xl font-bold text-primary">£60</span>
+                  <Button onClick={handleAddToCart}>
+                    Add to Cart
+                  </Button>
+                </div>
+              </div>
             </CardContent>
           </Card>
         </div>
