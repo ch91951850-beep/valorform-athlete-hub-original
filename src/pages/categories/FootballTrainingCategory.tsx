@@ -129,8 +129,8 @@ const FootballTrainingCategory = () => {
                     <div key={plan.duration} className="flex justify-between items-center">
                       <span className="text-muted-foreground">{plan.duration}</span>
                       <div className="flex items-center gap-2">
-                        <span className="text-2xl font-bold text-foreground">{plan.price}</span>
-                        <Button 
+                        <span className="text-2xl font-bold text-primary">{plan.price}</span>
+                        <Button
                           size="sm"
                           onClick={() => handleAddToCart("Monthly Plan", plan.duration, plan.price)}
                         >

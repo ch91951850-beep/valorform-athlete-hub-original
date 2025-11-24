@@ -5,7 +5,7 @@ export interface CartItem {
   name: string;
   price: string;
   duration: string;
-  category: 'fitness' | 'elite' | 'football' | 'team';
+  category: 'fitness' | 'elite' | 'football' | 'team' | 'service';
   packType?: string;
 }
 
