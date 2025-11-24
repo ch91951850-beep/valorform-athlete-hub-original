@@ -201,7 +201,7 @@ const FootballTrainingCategory = () => {
                   </h3>
                   <p className="text-3xl font-bold text-primary mb-4">{pack.price}</p>
                   <p className="text-sm text-muted-foreground mb-4">
-                    {pack.packs} session{pack.packs !== 1 ? 's' : ''}/week
+                    {pack.packs} session{pack.packs !== 1 ? 's' : ''}
                   </p>
                   <Button 
                     size="sm" 
