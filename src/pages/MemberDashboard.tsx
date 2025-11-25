@@ -1,0 +1,196 @@
+import { Navigation } from "@/components/Navigation";
+import { Footer } from "@/components/Footer";
+import { ScrollToTop } from "@/components/ScrollToTop";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Calendar, Clock, TrendingUp, User, FileText, Settings } from "lucide-react";
+import { Link } from "react-router-dom";
+
+const MemberDashboard = () => {
+  // Mock data - in real app this would come from backend
+  const memberData = {
+    name: "John Athlete",
+    plan: "Elite Athlete - 3 Pack",
+    nextSession: "March 28, 2024 at 10:00 AM",
+    sessionsCompleted: 12,
+    sessionsTotal: 24,
+    memberSince: "January 2024"
+  };
+
+  const upcomingSessions = [
+    { date: "March 28, 2024", time: "10:00 AM", type: "Gym Training", coach: "Coach Smith" },
+    { date: "March 30, 2024", time: "2:00 PM", type: "Nutrition Consultation", coach: "Coach Johnson" },
+    { date: "April 1, 2024", time: "10:00 AM", type: "Psychology Session", coach: "Dr. Brown" },
+  ];
+
+  const recentProgress = [
+    { metric: "Strength", value: "+15%", trend: "up" },
+    { metric: "Endurance", value: "+22%", trend: "up" },
+    { metric: "Body Fat %", value: "-3.2%", trend: "down" },
+  ];
+
+  return (
+    <div className="min-h-screen bg-background">
+      <Navigation />
+      
+      <div className="pt-32 pb-20 px-4">
+        <div className="container mx-auto max-w-6xl">
+          <div className="flex justify-between items-center mb-8">
+            <h1 className="text-5xl md:text-6xl font-bold text-foreground">
+              My Dashboard
+            </h1>
+            <Link to="/settings">
+              <Button variant="outline" size="icon">
+                <Settings className="h-5 w-5" />
+              </Button>
+            </Link>
+          </div>
+
+          {/* Welcome Card */}
+          <Card className="bg-gradient-to-br from-primary/20 to-card border-primary mb-8">
+            <CardContent className="p-8">
+              <div className="flex items-center gap-4 mb-4">
+                <div className="h-16 w-16 rounded-full bg-primary/20 flex items-center justify-center">
+                  <User className="h-8 w-8 text-primary" />
+                </div>
+                <div>
+                  <h2 className="text-2xl font-bold text-foreground">Welcome back, {memberData.name}!</h2>
+                  <p className="text-muted-foreground">Member since {memberData.memberSince}</p>
+                </div>
+              </div>
+              <div className="grid md:grid-cols-3 gap-4 mt-6">
+                <div className="bg-background/50 p-4 rounded-lg">
+                  <p className="text-sm text-muted-foreground mb-1">Current Plan</p>
+                  <p className="font-bold text-foreground">{memberData.plan}</p>
+                </div>
+                <div className="bg-background/50 p-4 rounded-lg">
+                  <p className="text-sm text-muted-foreground mb-1">Next Session</p>
+                  <p className="font-bold text-foreground">{memberData.nextSession}</p>
+                </div>
+                <div className="bg-background/50 p-4 rounded-lg">
+                  <p className="text-sm text-muted-foreground mb-1">Sessions Progress</p>
+                  <p className="font-bold text-foreground">{memberData.sessionsCompleted}/{memberData.sessionsTotal}</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {/* Upcoming Sessions */}
+            <Card className="bg-card border-border">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-foreground">
+                  <Calendar className="h-5 w-5 text-primary" />
+                  Upcoming Sessions
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {upcomingSessions.map((session, index) => (
+                    <div key={index} className="p-4 bg-background rounded-lg border border-border">
+                      <div className="flex justify-between items-start mb-2">
+                        <h4 className="font-bold text-foreground">{session.type}</h4>
+                        <span className="text-xs text-muted-foreground">{session.coach}</span>
+                      </div>
+                      <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                        <span className="flex items-center gap-1">
+                          <Calendar className="h-4 w-4" />
+                          {session.date}
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <Clock className="h-4 w-4" />
+                          {session.time}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <Button className="w-full mt-4" variant="outline">
+                  Book New Session
+                </Button>
+              </CardContent>
+            </Card>
+
+            {/* Progress Metrics */}
+            <Card className="bg-card border-border">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-foreground">
+                  <TrendingUp className="h-5 w-5 text-primary" />
+                  Recent Progress
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {recentProgress.map((item, index) => (
+                    <div key={index} className="p-4 bg-background rounded-lg border border-border">
+                      <div className="flex justify-between items-center">
+                        <span className="text-foreground font-semibold">{item.metric}</span>
+                        <span className={`text-2xl font-bold ${
+                          item.trend === "up" ? "text-green-500" : "text-primary"
+                        }`}>
+                          {item.value}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <Button className="w-full mt-4" variant="outline">
+                  View Full Progress Report
+                </Button>
+              </CardContent>
+            </Card>
+
+            {/* Documents & Resources */}
+            <Card className="bg-card border-border">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-foreground">
+                  <FileText className="h-5 w-5 text-primary" />
+                  My Documents
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  <Button variant="outline" className="w-full justify-start">
+                    Training Plan PDF
+                  </Button>
+                  <Button variant="outline" className="w-full justify-start">
+                    Nutrition Guidelines
+                  </Button>
+                  <Button variant="outline" className="w-full justify-start">
+                    Progress Reports
+                  </Button>
+                  <Button variant="outline" className="w-full justify-start">
+                    Exercise Library
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Quick Actions */}
+            <Card className="bg-card border-border">
+              <CardHeader>
+                <CardTitle className="text-foreground">Quick Actions</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <Link to="/checkout">
+                  <Button className="w-full">Upgrade Plan</Button>
+                </Link>
+                <Link to="/">
+                  <Button variant="outline" className="w-full">Contact Coach</Button>
+                </Link>
+                <Link to="/view-plans">
+                  <Button variant="outline" className="w-full">Browse Services</Button>
+                </Link>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </div>
+
+      <ScrollToTop />
+      <Footer />
+    </div>
+  );
+};
+
+export default MemberDashboard;

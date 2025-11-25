@@ -59,6 +59,15 @@ export const Navigation = () => {
                     </NavigationMenuLink>
                   </Link>
                 </NavigationMenuItem>
+
+                <NavigationMenuItem>
+                  <NavigationMenuLink className="px-4 py-2 text-primary hover:text-primary/80 transition-colors font-semibold cursor-pointer" onClick={() => {
+                    const element = document.getElementById('who-are-we');
+                    element?.scrollIntoView({ behavior: 'smooth' });
+                  }}>
+                    Who are we
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
                 
                 <NavigationMenuItem>
                   <NavigationMenuTrigger className="text-primary hover:text-primary/80 font-semibold">
