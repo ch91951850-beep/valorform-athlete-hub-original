@@ -5,6 +5,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import { PricingCalculator } from "@/components/PricingCalculator";
 import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
 import { useCart } from "@/contexts/CartContext";
@@ -97,6 +98,17 @@ const FootballTrainingCategory = () => {
             Pricing & Training Plans
           </h2>
 
+          <Card className="bg-card border-border mb-8">
+            <CardContent className="p-6">
+              <p className="text-muted-foreground mb-2">
+                <strong className="text-foreground">Monthly Plans & Trial Sessions:</strong> Focus on general football development across all areas.
+              </p>
+              <p className="text-muted-foreground">
+                <strong className="text-foreground">1-8 Packs:</strong> For athletes who want specific, targeted training in particular areas (Speed, Agility, Conditioning, etc.).
+              </p>
+            </CardContent>
+          </Card>
+
           <div className="grid md:grid-cols-2 gap-6 mb-12">
             <Card className="bg-card border-border">
               <CardContent className="p-6">
@@ -144,12 +156,16 @@ const FootballTrainingCategory = () => {
             </Card>
           </div>
 
+          <div className="mb-12">
+            <PricingCalculator />
+          </div>
+
           <Card className="bg-card border-border mb-12">
             <CardContent className="p-8">
               <h3 className="text-2xl font-bold mb-6 text-foreground">Select Your Training Focus (1-8 Packs)</h3>
-              <p className="text-muted-foreground mb-4">Choose which areas you want to focus on:</p>
+              <p className="text-muted-foreground mb-4">Choose which specific areas you want to focus on:</p>
               <p className="text-sm text-muted-foreground mb-6">
-                All training sessions are 45 minutes and occur 1/week per pack selected.
+                All training sessions are 45 minutes. Each session must be used within a month.
               </p>
               <div className="grid md:grid-cols-2 gap-4 mb-6">
                 {trainingPacks.map((pack) => (
@@ -203,6 +219,9 @@ const FootballTrainingCategory = () => {
                   <p className="text-sm text-muted-foreground mb-4">
                     {pack.packs} session{pack.packs !== 1 ? 's' : ''}
                   </p>
+                  <p className="text-xs text-muted-foreground italic">
+                    Must be used within a month
+                  </p>
                   <Button 
                     size="sm" 
                     className="w-full"
@@ -225,8 +244,7 @@ const FootballTrainingCategory = () => {
           
           <Card className="bg-card border-border">
             <CardContent className="p-8">
-              <h3 className="text-2xl font-bold mb-6 text-primary">Footballer Contact</h3>
-              <ContactForm title="Footballer" />
+              <ContactForm showCategorySelection={true} />
             </CardContent>
           </Card>
         </div>

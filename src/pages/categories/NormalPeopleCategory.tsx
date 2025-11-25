@@ -129,8 +129,7 @@ const NormalPeopleCategory = () => {
 
           <Card className="bg-card border-border">
             <CardContent className="p-8">
-              <h3 className="text-2xl font-bold mb-6 text-primary">Fitness Enthusiast Contact</h3>
-              <ContactForm title="Fitness Enthusiast" />
+              <ContactForm showCategorySelection={true} />
             </CardContent>
           </Card>
         </div>

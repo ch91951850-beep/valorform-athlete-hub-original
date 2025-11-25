@@ -25,6 +25,7 @@ import logo from "@/assets/logo.jpg";
 import heroBg from "@/assets/hero-bg.jpg";
 import { Questionnaire } from "@/components/Questionnaire";
 import { ContactForm } from "@/components/ContactForm";
+import { WelcomePopup } from "@/components/WelcomePopup";
 import { useState } from "react";
 
 const Index = () => {
@@ -32,6 +33,7 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <WelcomePopup />
       <Navigation />
       
       {/* Hero Section */}
@@ -59,6 +61,182 @@ const Index = () => {
           >
             Get Started
           </Button>
+        </div>
+      </section>
+
+      {/* Who Are We Section */}
+      <section id="who-are-we" className="py-20 px-4 bg-card-gradient scroll-mt-20">
+        <div className="container mx-auto max-w-6xl">
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-12 text-foreground">
+            Who Are We
+          </h2>
+          
+          <Card className="bg-card border-border mb-8">
+            <CardContent className="p-8">
+              <p className="text-xl text-center text-foreground leading-relaxed mb-8 font-semibold">
+                We merge football performance, sports science, psychology, and precision nutrition into one integrated coaching system that upgrades every athlete's body, mind, and game intelligence at the same time.
+              </p>
+              
+              <div className="prose prose-lg max-w-none text-muted-foreground space-y-6">
+                <p className="text-lg leading-relaxed">
+                  We are a performance coaching company built to develop athletes on every level — physically, mentally, and technically.
+                </p>
+                
+                <p className="text-lg font-semibold text-foreground">Our system blends:</p>
+                <ul className="space-y-2 text-lg">
+                  <li><strong className="text-primary">Sport-specific skill training</strong></li>
+                  <li><strong className="text-primary">Elite strength, speed, and movement development</strong></li>
+                  <li><strong className="text-primary">Evidence-based nutrition coaching</strong></li>
+                  <li><strong className="text-primary">Performance psychology and mindset training</strong></li>
+                </ul>
+                
+                <p className="text-lg leading-relaxed">
+                  We work across sports, but we specialize in transforming footballers into complete athletes.
+                </p>
+                
+                <p className="text-lg leading-relaxed">
+                  Everything we do is grounded in science, data, and real coaching experience.
+                </p>
+                
+                <p className="text-xl font-bold text-center text-foreground my-8">
+                  We don't just train the body — we build high-performance individuals.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-card border-border mb-8">
+            <CardContent className="p-8">
+              <h3 className="text-3xl font-bold text-primary mb-6">Brand Story</h3>
+              
+              <div className="prose prose-lg max-w-none text-muted-foreground space-y-6">
+                <p className="text-lg leading-relaxed">
+                  This brand started with a problem seen across all sports:
+                </p>
+                
+                <p className="text-lg leading-relaxed font-semibold text-foreground">
+                  Most athletes train hard — but in separate pieces.
+                </p>
+                
+                <div className="space-y-2 text-lg">
+                  <p>One coach handles skills.</p>
+                  <p>Another handles strength.</p>
+                  <p>Someone else talks about nutrition.</p>
+                  <p>Mindset training gets ignored completely.</p>
+                </div>
+                
+                <div className="space-y-2 text-lg font-semibold text-foreground">
+                  <p>Nothing is connected.</p>
+                  <p>Nothing is individualized.</p>
+                  <p>Nothing is built for long-term performance.</p>
+                </div>
+                
+                <p className="text-xl font-bold text-primary my-6">
+                  So we created a system that fixes this.
+                </p>
+                
+                <p className="text-lg leading-relaxed">
+                  A system that unifies:
+                </p>
+                
+                <ul className="space-y-2 text-lg">
+                  <li><strong className="text-primary">technical skill development</strong></li>
+                  <li><strong className="text-primary">strength & speed training</strong></li>
+                  <li><strong className="text-primary">precision nutrition</strong></li>
+                  <li><strong className="text-primary">mental performance coaching</strong></li>
+                </ul>
+                
+                <div className="text-center my-8 space-y-2">
+                  <p className="text-xl font-bold text-foreground">One method.</p>
+                  <p className="text-xl font-bold text-foreground">One philosophy.</p>
+                  <p className="text-xl font-bold text-foreground">One performance standard.</p>
+                </div>
+                
+                <p className="text-lg leading-relaxed">
+                  We train athletes as whole systems — not separate parts.
+                </p>
+                
+                <p className="text-lg leading-relaxed">
+                  We focus on football because it's where we perform at the highest level, but the principles apply to any sport and any ambitious athlete.
+                </p>
+                
+                <p className="text-xl font-bold text-center text-primary my-8">
+                  This is performance engineered with purpose.
+                </p>
+                
+                <div className="text-center space-y-2 text-lg">
+                  <p>Not random training.</p>
+                  <p>Not outdated methods.</p>
+                  <p className="font-semibold text-foreground">Just a clear path to becoming elite.</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-card border-border mb-8">
+            <CardContent className="p-8">
+              <h3 className="text-3xl font-bold text-primary mb-6">Brand Positioning Statement</h3>
+              
+              <p className="text-lg text-muted-foreground leading-relaxed mb-6">
+                We position ourselves as a high-performance development system for athletes who want complete physical, mental, and technical growth.
+              </p>
+              
+              <p className="text-lg font-semibold text-foreground mb-4">Our brand stands for:</p>
+              <ul className="space-y-2 text-lg text-muted-foreground">
+                <li><strong className="text-primary">scientific precision</strong></li>
+                <li><strong className="text-primary">athlete-centered coaching</strong></li>
+                <li><strong className="text-primary">sport-specific intelligence</strong></li>
+                <li><strong className="text-primary">holistic development</strong></li>
+                <li><strong className="text-primary">measurable improvement</strong></li>
+              </ul>
+              
+              <p className="text-lg text-muted-foreground leading-relaxed mt-6">
+                We specialize in football performance, but our methodology elevates athletes across all sports.
+              </p>
+            </CardContent>
+          </Card>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <Card className="bg-card border-border">
+              <CardContent className="p-6">
+                <h4 className="text-xl font-bold text-primary mb-3">Football Training</h4>
+                <p className="text-muted-foreground">
+                  Sport-specific movement, technique, game intelligence, movement quality.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-card border-border">
+              <CardContent className="p-6">
+                <h4 className="text-xl font-bold text-primary mb-3">Gym Training</h4>
+                <p className="text-muted-foreground">
+                  Strength, power, speed, agility, injury-prevention.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-card border-border">
+              <CardContent className="p-6">
+                <h4 className="text-xl font-bold text-primary mb-3">Nutrition</h4>
+                <p className="text-muted-foreground">
+                  Fueling, recovery, body composition, performance habits.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-card border-border">
+              <CardContent className="p-6">
+                <h4 className="text-xl font-bold text-primary mb-3">Psychology</h4>
+                <p className="text-muted-foreground">
+                  Confidence, discipline, focus, high-pressure mindset, habits.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+
+          <p className="text-center text-xl font-bold text-foreground mt-12">
+            Together they create a <span className="text-primary">complete athlete</span>, not a one-dimensional player.
+          </p>
         </div>
       </section>
 
@@ -219,37 +397,17 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Contact Section - Three Forms */}
+      {/* Contact Section - Unified Form */}
       <section className="py-20 px-4 bg-card-gradient">
-        <div className="container mx-auto max-w-7xl">
+        <div className="container mx-auto max-w-3xl">
           <h2 className="text-4xl md:text-5xl font-bold text-center mb-12 text-foreground">
             Contact Us
           </h2>
-          <div className="grid lg:grid-cols-3 gap-8">
-            {/* Fitness Enthusiast Contact Form */}
-            <Card className="bg-card border-border">
-              <CardContent className="p-8">
-                <h3 className="text-2xl font-bold mb-6 text-primary">Fitness Enthusiast</h3>
-                <ContactForm title="Fitness Enthusiast" />
-              </CardContent>
-            </Card>
-
-            {/* Elite Athlete Contact Form */}
-            <Card className="bg-card border-border">
-              <CardContent className="p-8">
-                <h3 className="text-2xl font-bold mb-6 text-primary">Elite Athlete</h3>
-                <ContactForm title="Elite Athlete" />
-              </CardContent>
-            </Card>
-
-            {/* Footballer Contact Form */}
-            <Card className="bg-card border-border">
-              <CardContent className="p-8">
-                <h3 className="text-2xl font-bold mb-6 text-primary">Footballer</h3>
-                <ContactForm title="Footballer" />
-              </CardContent>
-            </Card>
-          </div>
+          <Card className="bg-card border-border">
+            <CardContent className="p-8">
+              <ContactForm showCategorySelection={true} />
+            </CardContent>
+          </Card>
         </div>
       </section>
 

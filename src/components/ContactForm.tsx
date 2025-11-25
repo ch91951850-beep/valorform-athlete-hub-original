@@ -11,10 +11,10 @@ import {
 import { useToast } from "@/hooks/use-toast";
 
 interface ContactFormProps {
-  title: string;
+  showCategorySelection?: boolean;
 }
 
-export const ContactForm = ({ title }: ContactFormProps) => {
+export const ContactForm = ({ showCategorySelection = false }: ContactFormProps) => {
   const { toast } = useToast();
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -55,6 +55,22 @@ export const ContactForm = ({ title }: ContactFormProps) => {
         <label className="block text-sm font-medium text-foreground mb-2">Email *</label>
         <Input name="email" type="email" required className="bg-background border-border" />
       </div>
+
+      {showCategorySelection && (
+        <div>
+          <label className="block text-sm font-medium text-foreground mb-2">I am interested in *</label>
+          <Select name="category" required>
+            <SelectTrigger className="bg-background border-border">
+              <SelectValue placeholder="Select category" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="football">Football Training</SelectItem>
+              <SelectItem value="fitness">Fitness Enthusiast</SelectItem>
+              <SelectItem value="elite">Elite Athlete</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+      )}
       
       <div>
         <label className="block text-sm font-medium text-foreground mb-2">Language *</label>
