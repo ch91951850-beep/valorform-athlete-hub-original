@@ -3,7 +3,8 @@ import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Droplet, Check } from "lucide-react";
+import { Target, TrendingUp, BarChart3 } from "lucide-react";
+import lactateTestImage from "@/assets/services/lactate-test.jpg";
 import { Link } from "react-router-dom";
 
 const LactateTest = () => {
@@ -13,68 +14,50 @@ const LactateTest = () => {
       
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-4xl">
-          {/* Icon */}
-          <div className="flex justify-center mb-8">
-            <div className="w-20 h-20 rounded-full bg-primary/20 flex items-center justify-center">
-              <Droplet className="w-10 h-10 text-primary" />
-            </div>
-          </div>
-
-          {/* Header */}
-          <div className="text-center mb-12">
-            <h1 className="text-5xl md:text-6xl font-bold mb-4 text-foreground">
-              Lactate Test
-            </h1>
-            <p className="text-xl text-muted-foreground">
-              Determine your anaerobic threshold for optimal training
-            </p>
-          </div>
+          <h1 className="text-5xl md:text-6xl font-bold mb-6 text-foreground">
+            Lactate Test
+          </h1>
           
-          {/* What It Is */}
-          <Card className="bg-card/50 border-border mb-6">
-            <CardContent className="p-8">
-              <h2 className="text-2xl font-bold mb-4 text-foreground">What It Is</h2>
-              <p className="text-muted-foreground leading-relaxed">
-                Assesses lactate levels in the blood during incremental exercise. This test measures when your body starts producing more lactate than it can clear, identifying your lactate threshold - a critical marker for endurance performance.
-              </p>
-            </CardContent>
-          </Card>
-
-          {/* Benefits in Sport */}
-          <Card className="bg-card/50 border-border mb-6">
-            <CardContent className="p-8">
-              <h2 className="text-2xl font-bold mb-4 text-foreground">Benefits in Sport</h2>
-              <p className="text-muted-foreground leading-relaxed">
-                Determines anaerobic threshold and endurance capacity. Understanding your lactate threshold allows for precise training zone identification, ensuring you train at the right intensity for maximum improvement without overtraining.
-              </p>
-            </CardContent>
-          </Card>
-
-          {/* How It Helps Performance */}
-          <Card className="bg-card/50 border-border mb-6">
-            <CardContent className="p-8">
-              <h2 className="text-2xl font-bold mb-4 text-foreground">How It Helps Performance</h2>
-              <p className="text-muted-foreground leading-relaxed mb-6">
-                Tailors conditioning intensity to maximize stamina, delay fatigue, and improve recovery during high-intensity matches. Athletes can train more effectively by working at precise intensities that push their threshold higher without causing excessive fatigue.
-              </p>
+          <img 
+            src={lactateTestImage} 
+            alt="Lactate Test - Anaerobic threshold testing" 
+            className="w-full h-64 object-cover rounded-lg mb-8 shadow-lg"
+          />
+          
+          <Card className="bg-card border-border mb-8">
+            <CardContent className="p-8 space-y-8">
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="bg-primary/10 p-2 rounded-lg">
+                    <Target className="h-6 w-6 text-primary" />
+                  </div>
+                  <h2 className="text-2xl font-bold text-foreground">What It Is</h2>
+                </div>
+                <p className="text-muted-foreground leading-relaxed">
+                  Assesses lactate levels in the blood during incremental exercise. This test measures when your body starts producing more lactate than it can clear, identifying your lactate threshold - a critical marker for endurance performance.
+                </p>
+              </div>
               
-              <div className="space-y-3">
-                <div className="flex items-center gap-3">
-                  <Check className="w-5 h-5 text-primary flex-shrink-0" />
-                  <span className="text-foreground">Identify precise training zones</span>
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <TrendingUp className="h-6 w-6 text-primary" />
+                  <h2 className="text-2xl font-bold text-foreground">Benefits in Sport</h2>
                 </div>
-                <div className="flex items-center gap-3">
-                  <Check className="w-5 h-5 text-primary flex-shrink-0" />
-                  <span className="text-foreground">Optimize endurance development</span>
+                <p className="text-muted-foreground leading-relaxed">
+                  Determines anaerobic threshold and endurance capacity. Understanding your lactate threshold allows for precise training zone identification, ensuring you train at the right intensity for maximum improvement without overtraining.
+                </p>
+              </div>
+              
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="bg-primary/10 p-2 rounded-lg">
+                    <BarChart3 className="h-6 w-6 text-primary" />
+                  </div>
+                  <h2 className="text-2xl font-bold text-foreground">Performance Impact</h2>
                 </div>
-                <div className="flex items-center gap-3">
-                  <Check className="w-5 h-5 text-primary flex-shrink-0" />
-                  <span className="text-foreground">Prevent overtraining</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Check className="w-5 h-5 text-primary flex-shrink-0" />
-                  <span className="text-foreground">Track aerobic fitness improvements</span>
-                </div>
+                <p className="text-muted-foreground leading-relaxed">
+                  Tailors conditioning intensity to maximize stamina, delay fatigue, and improve recovery during high-intensity matches. Athletes can train more effectively by working at precise intensities that push their threshold higher without causing excessive fatigue.
+                </p>
               </div>
             </CardContent>
           </Card>
