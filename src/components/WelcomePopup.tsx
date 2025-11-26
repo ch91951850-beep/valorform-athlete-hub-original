@@ -5,11 +5,7 @@ export const WelcomePopup = () => {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const hasVisited = localStorage.getItem("hasVisitedBefore");
-    if (!hasVisited) {
-      setTimeout(() => setOpen(true), 500);
-      localStorage.setItem("hasVisitedBefore", "true");
-    }
+    setTimeout(() => setOpen(true), 500);
   }, []);
 
   return (
