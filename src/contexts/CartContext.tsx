@@ -7,6 +7,7 @@ export interface CartItem {
   duration: string;
   category: 'fitness' | 'elite' | 'football' | 'team' | 'service';
   packType?: string;
+  quantity: number;
 }
 
 interface CartContextType {
@@ -25,8 +26,15 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   const addItem = (item: CartItem) => {
     setItems(prev => {
       // Check if item already exists
-      const exists = prev.find(i => i.id === item.id);
-      if (exists) return prev;
+      const existingIndex = prev.findIndex(i => i.id === item.id);
+      if (existingIndex !== -1) {
+        const updated = [...prev];
+        updated[existingIndex] = {
+          ...updated[existingIndex],
+          quantity: updated[existingIndex].quantity + item.quantity
+        };
+        return updated;
+      }
       return [...prev, item];
     });
   };
@@ -39,7 +47,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     setItems([]);
   };
 
-  const itemCount = items.length;
+  const itemCount = items.reduce((total, item) => total + item.quantity, 0);
 
   return (
     <CartContext.Provider value={{ items, addItem, removeItem, clearCart, itemCount }}>

@@ -56,6 +56,7 @@ const NormalPeopleCategory = () => {
       duration: duration,
       category: "fitness",
       packType: planName,
+      quantity: 1,
     });
     toast({
       title: "Added to cart!",
