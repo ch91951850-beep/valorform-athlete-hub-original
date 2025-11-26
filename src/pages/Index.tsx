@@ -19,7 +19,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { Dumbbell, Trophy, Target, Users, Award, Zap, TrendingUp, Activity, Heart, Scale, Droplet, UsersRound } from "lucide-react";
+import { Dumbbell, Trophy, Target, Users, Award, Zap, TrendingUp, Activity, Heart, Scale, Droplet, UsersRound, Brain, Apple } from "lucide-react";
 import { Link } from "react-router-dom";
 import logo from "@/assets/logo.jpg";
 import heroBg from "@/assets/hero-bg.jpg";
@@ -140,8 +140,8 @@ const Index = () => {
             {/* Fitness Enthusiast */}
             <Card className="bg-card/50 border-border/30 hover:border-border transition-all duration-300">
               <CardContent className="p-8">
-                <div className="w-16 h-16 rounded-full bg-muted/30 flex items-center justify-center mx-auto mb-6">
-                  <Heart className="h-8 w-8 text-primary" />
+                <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6">
+                  <Trophy className="h-8 w-8 text-primary" />
                 </div>
                 <h3 className="text-3xl font-bold text-center mb-4 text-foreground">
                   Fitness Enthusiast
@@ -168,8 +168,8 @@ const Index = () => {
                   </ul>
                 </div>
 
-                <Link to="/categories/normal-people">
-                  <Button className="w-full bg-muted hover:bg-muted/80 text-foreground">
+                <Link to="/categories/normal-people#pricing">
+                  <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground mt-[88px]">
                     View Plans
                   </Button>
                 </Link>
@@ -207,7 +207,7 @@ const Index = () => {
                   </ul>
                 </div>
 
-                <Link to="/categories/elite-athletes">
+                <Link to="/categories/elite-athletes#pricing">
                   <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground mt-[88px]">
                     View Plans
                   </Button>
@@ -257,7 +257,7 @@ const Index = () => {
                   </ul>
                 </div>
 
-                <Link to="/categories/football-training">
+                <Link to="/categories/football-training#pricing">
                   <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground mt-[88px]">
                     View Plans
                   </Button>
@@ -318,7 +318,18 @@ const Index = () => {
               <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
                 <CardContent className="p-6">
                   <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
-                    <Activity className="h-6 w-6 text-primary" />
+                    <svg 
+                      className="h-6 w-6 text-primary"
+                      viewBox="0 0 100 100"
+                      fill="currentColor"
+                    >
+                      <circle cx="50" cy="50" r="45" fill="currentColor"/>
+                      <path d="M 50,5 L 50,95 M 5,50 L 95,50" stroke="hsl(0 0% 10%)" strokeWidth="3" fill="none"/>
+                      <path d="M 17,17 Q 30,30 50,30 Q 70,30 83,17" stroke="hsl(0 0% 10%)" strokeWidth="3" fill="none"/>
+                      <path d="M 83,17 Q 70,30 70,50 Q 70,70 83,83" stroke="hsl(0 0% 10%)" strokeWidth="3" fill="none"/>
+                      <path d="M 83,83 Q 70,70 50,70 Q 30,70 17,83" stroke="hsl(0 0% 10%)" strokeWidth="3" fill="none"/>
+                      <path d="M 17,83 Q 30,70 30,50 Q 30,30 17,17" stroke="hsl(0 0% 10%)" strokeWidth="3" fill="none"/>
+                    </svg>
                   </div>
                   <h3 className="text-xl font-bold mb-3 text-foreground">
                     Football Training
@@ -335,7 +346,7 @@ const Index = () => {
               <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
                 <CardContent className="p-6">
                   <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
-                    <Heart className="h-6 w-6 text-primary" />
+                    <Apple className="h-6 w-6 text-primary" />
                   </div>
                   <h3 className="text-xl font-bold mb-3 text-foreground">
                     Nutrition
@@ -352,7 +363,7 @@ const Index = () => {
               <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
                 <CardContent className="p-6">
                   <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
-                    <Target className="h-6 w-6 text-primary" />
+                    <Brain className="h-6 w-6 text-primary" />
                   </div>
                   <h3 className="text-xl font-bold mb-3 text-foreground">
                     Psychology
