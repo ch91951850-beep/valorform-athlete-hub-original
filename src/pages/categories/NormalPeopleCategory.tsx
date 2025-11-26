@@ -93,7 +93,7 @@ const NormalPeopleCategory = () => {
             </CardContent>
           </Card>
 
-          <h2 className="text-4xl font-bold mb-8 text-center text-foreground">
+          <h2 id="pricing" className="text-4xl font-bold mb-8 text-center text-foreground">
             Our Plans
           </h2>
 

@@ -95,7 +95,7 @@ const FootballTrainingCategory = () => {
             </CardContent>
           </Card>
 
-          <h2 className="text-3xl font-bold mb-8 text-center text-foreground">
+          <h2 id="pricing" className="text-3xl font-bold mb-8 text-center text-foreground">
             Pricing & Training Plans
           </h2>
 
