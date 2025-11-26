@@ -40,6 +40,7 @@ export const CartDrawer = () => {
                         {item.packType && (
                           <p className="text-sm text-muted-foreground">{item.packType}</p>
                         )}
+                        <p className="text-sm text-muted-foreground mt-1">Quantity: {item.quantity}</p>
                         <p className="text-lg font-bold text-primary mt-2">{item.price}</p>
                       </div>
                       <Button

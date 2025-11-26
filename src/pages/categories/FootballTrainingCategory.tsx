@@ -52,6 +52,7 @@ const FootballTrainingCategory = () => {
       price: price,
       duration: duration,
       category: "football",
+      quantity: 1,
     });
     toast({
       title: "Added to cart!",

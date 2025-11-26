@@ -58,6 +58,7 @@ const EliteAthletesCategory = () => {
       duration: duration,
       category: "elite",
       packType: planName,
+      quantity: 1,
     });
     toast({
       title: "Added to cart!",

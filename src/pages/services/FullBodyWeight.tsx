@@ -3,7 +3,7 @@ import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Target, TrendingUp, BarChart3 } from "lucide-react";
+import { Target, TrendingUp, BarChart3, Weight } from "lucide-react";
 import bodyWeightImage from "@/assets/services/body-weight.jpg";
 import { Link } from "react-router-dom";
 
@@ -14,9 +14,12 @@ const FullBodyWeight = () => {
       
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-4xl">
-          <h1 className="text-5xl md:text-6xl font-bold mb-6 text-foreground">
-            Full Body Weight
-          </h1>
+          <div className="flex items-center gap-4 mb-6">
+            <Weight className="h-12 w-12 text-primary" />
+            <h1 className="text-5xl md:text-6xl font-bold text-foreground">
+              Full Body Weight
+            </h1>
+          </div>
           
           <img 
             src={bodyWeightImage} 

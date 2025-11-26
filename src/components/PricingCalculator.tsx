@@ -52,6 +52,7 @@ export const PricingCalculator = () => {
       price: price,
       duration: durationLabel,
       category: "football",
+      quantity: 1,
     });
     
     toast({

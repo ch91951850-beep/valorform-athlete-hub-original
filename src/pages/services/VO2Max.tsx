@@ -19,6 +19,7 @@ const VO2Max = () => {
       price: "£60",
       duration: "Single Session",
       category: "service",
+      quantity: 1,
     });
     toast({
       title: "Added to cart!",
@@ -33,9 +34,7 @@ const VO2Max = () => {
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-4xl">
           <div className="flex items-center gap-4 mb-6">
-            <div className="bg-primary/10 p-3 rounded-lg">
-              <Activity className="h-8 w-8 text-primary" />
-            </div>
+            <Activity className="h-12 w-12 text-primary" />
             <h1 className="text-5xl md:text-6xl font-bold text-foreground">
               VO2 Max Testing
             </h1>
