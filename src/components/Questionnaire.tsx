@@ -25,7 +25,9 @@ export const Questionnaire = ({ open, onOpenChange }: QuestionnaireProps) => {
     } else {
       // Determine which plan to recommend
       let recommendation = "/categories/normal-people";
-      if (answers.commitment === "fully" && answers.goals === "performance") {
+      if (answers.goals === "individual") {
+        recommendation = "/view-plans";
+      } else if (answers.commitment === "fully" && answers.goals === "performance") {
         recommendation = "/categories/elite-athletes";
       } else if (answers.goals === "football") {
         recommendation = "/categories/football-training";
@@ -74,6 +76,10 @@ export const Questionnaire = ({ open, onOpenChange }: QuestionnaireProps) => {
                 <div className="flex items-center space-x-2 p-3 rounded-md hover:bg-muted cursor-pointer">
                   <RadioGroupItem value="football" id="football" />
                   <Label htmlFor="football" className="cursor-pointer text-foreground">Football-specific training</Label>
+                </div>
+                <div className="flex items-center space-x-2 p-3 rounded-md hover:bg-muted cursor-pointer">
+                  <RadioGroupItem value="individual" id="individual" />
+                  <Label htmlFor="individual" className="cursor-pointer text-foreground">Just want to try individual sessions first</Label>
                 </div>
               </RadioGroup>
             </div>
