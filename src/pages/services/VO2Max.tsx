@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useCart } from "@/contexts/CartContext";
 import { useToast } from "@/hooks/use-toast";
 import { Activity, TrendingUp, Target, BarChart3 } from "lucide-react";
-import performanceImage from "@/assets/services/performance-diagnostic.jpg";
+import vo2MaxImage from "@/assets/services/vo2-max.jpg";
 
 const VO2Max = () => {
   const { addItem } = useCart();
@@ -42,7 +42,7 @@ const VO2Max = () => {
           </div>
           
           <img 
-            src={performanceImage} 
+            src={vo2MaxImage} 
             alt="VO2 Max Testing - Cardiovascular fitness assessment" 
             className="w-full h-64 object-cover rounded-lg mb-8 shadow-lg"
           />
@@ -51,7 +51,9 @@ const VO2Max = () => {
             <CardContent className="p-8 space-y-8">
               <div>
                 <div className="flex items-center gap-3 mb-4">
-                  <Target className="h-6 w-6 text-primary" />
+                  <div className="bg-primary/10 p-2 rounded-lg">
+                    <Target className="h-6 w-6 text-primary" />
+                  </div>
                   <h2 className="text-2xl font-bold text-foreground">What It Is</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
@@ -71,7 +73,9 @@ const VO2Max = () => {
               
               <div>
                 <div className="flex items-center gap-3 mb-4">
-                  <BarChart3 className="h-6 w-6 text-primary" />
+                  <div className="bg-primary/10 p-2 rounded-lg">
+                    <BarChart3 className="h-6 w-6 text-primary" />
+                  </div>
                   <h2 className="text-2xl font-bold text-foreground">Performance Impact</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">

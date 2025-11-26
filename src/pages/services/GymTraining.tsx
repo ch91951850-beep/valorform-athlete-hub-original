@@ -3,7 +3,8 @@ import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Dumbbell, Check } from "lucide-react";
+import { Target, TrendingUp, BarChart3 } from "lucide-react";
+import gymTrainingImage from "@/assets/services/gym-training.jpg";
 import { Link } from "react-router-dom";
 
 const GymTraining = () => {
@@ -13,68 +14,50 @@ const GymTraining = () => {
       
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-4xl">
-          {/* Icon */}
-          <div className="flex justify-center mb-8">
-            <div className="w-20 h-20 rounded-full bg-primary/20 flex items-center justify-center">
-              <Dumbbell className="w-10 h-10 text-primary" />
-            </div>
-          </div>
-
-          {/* Header */}
-          <div className="text-center mb-12">
-            <h1 className="text-5xl md:text-6xl font-bold mb-4 text-foreground">
-              Gym Training
-            </h1>
-            <p className="text-xl text-muted-foreground">
-              Strength, power, and conditioning workouts in the gym
-            </p>
-          </div>
+          <h1 className="text-5xl md:text-6xl font-bold mb-6 text-foreground">
+            Gym Training
+          </h1>
           
-          {/* What It Is */}
-          <Card className="bg-card/50 border-border mb-6">
-            <CardContent className="p-8">
-              <h2 className="text-2xl font-bold mb-4 text-foreground">What It Is</h2>
-              <p className="text-muted-foreground leading-relaxed">
-                Comprehensive strength, power, and conditioning workouts designed specifically for athletic performance. Programs include resistance training, plyometrics, Olympic lifts, and functional movements tailored to your sport and goals.
-              </p>
-            </CardContent>
-          </Card>
-
-          {/* Benefits in Sport */}
-          <Card className="bg-card/50 border-border mb-6">
-            <CardContent className="p-8">
-              <h2 className="text-2xl font-bold mb-4 text-foreground">Benefits in Sport</h2>
-              <p className="text-muted-foreground leading-relaxed">
-                Builds muscle, improves explosiveness, enhances stability, and reduces injury risk. Systematic strength training creates a robust physical foundation that supports all athletic movements and protects against common sports injuries.
-              </p>
-            </CardContent>
-          </Card>
-
-          {/* Performance Impact */}
-          <Card className="bg-card/50 border-border mb-6">
-            <CardContent className="p-8">
-              <h2 className="text-2xl font-bold mb-4 text-foreground">Performance Impact</h2>
-              <p className="text-muted-foreground leading-relaxed mb-6">
-                Stronger accelerations, better tackling and contact situations, improved jumping ability, and overall physical dominance on the field. Athletes with superior strength can outmuscle opponents and maintain performance late in games.
-              </p>
+          <img 
+            src={gymTrainingImage} 
+            alt="Gym Training - Strength and conditioning" 
+            className="w-full h-64 object-cover rounded-lg mb-8 shadow-lg"
+          />
+          
+          <Card className="bg-card border-border mb-8">
+            <CardContent className="p-8 space-y-8">
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="bg-primary/10 p-2 rounded-lg">
+                    <Target className="h-6 w-6 text-primary" />
+                  </div>
+                  <h2 className="text-2xl font-bold text-foreground">What It Is</h2>
+                </div>
+                <p className="text-muted-foreground leading-relaxed">
+                  Comprehensive strength, power, and conditioning workouts designed specifically for athletic performance. Programs include resistance training, plyometrics, Olympic lifts, and functional movements tailored to your sport and goals.
+                </p>
+              </div>
               
-              <div className="space-y-3">
-                <div className="flex items-center gap-3">
-                  <Check className="w-5 h-5 text-primary flex-shrink-0" />
-                  <span className="text-foreground">Increased power output and explosiveness</span>
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <TrendingUp className="h-6 w-6 text-primary" />
+                  <h2 className="text-2xl font-bold text-foreground">Benefits in Sport</h2>
                 </div>
-                <div className="flex items-center gap-3">
-                  <Check className="w-5 h-5 text-primary flex-shrink-0" />
-                  <span className="text-foreground">Enhanced muscular endurance</span>
+                <p className="text-muted-foreground leading-relaxed">
+                  Builds muscle, improves explosiveness, enhances stability, and reduces injury risk. Systematic strength training creates a robust physical foundation that supports all athletic movements and protects against common sports injuries.
+                </p>
+              </div>
+              
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="bg-primary/10 p-2 rounded-lg">
+                    <BarChart3 className="h-6 w-6 text-primary" />
+                  </div>
+                  <h2 className="text-2xl font-bold text-foreground">Performance Impact</h2>
                 </div>
-                <div className="flex items-center gap-3">
-                  <Check className="w-5 h-5 text-primary flex-shrink-0" />
-                  <span className="text-foreground">Improved joint stability and injury prevention</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Check className="w-5 h-5 text-primary flex-shrink-0" />
-                  <span className="text-foreground">Better body control and balance</span>
-                </div>
+                <p className="text-muted-foreground leading-relaxed">
+                  Stronger accelerations, better tackling and contact situations, improved jumping ability, and overall physical dominance on the field. Athletes with superior strength can outmuscle opponents and maintain performance late in games.
+                </p>
               </div>
             </CardContent>
           </Card>

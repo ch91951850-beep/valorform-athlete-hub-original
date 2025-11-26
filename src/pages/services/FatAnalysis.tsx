@@ -3,7 +3,8 @@ import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Scale, Check } from "lucide-react";
+import { Target, TrendingUp, BarChart3 } from "lucide-react";
+import fatAnalysisImage from "@/assets/services/fat-analysis.jpg";
 import { Link } from "react-router-dom";
 
 const FatAnalysis = () => {
@@ -13,68 +14,50 @@ const FatAnalysis = () => {
       
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-4xl">
-          {/* Icon */}
-          <div className="flex justify-center mb-8">
-            <div className="w-20 h-20 rounded-full bg-primary/20 flex items-center justify-center">
-              <Scale className="w-10 h-10 text-primary" />
-            </div>
-          </div>
-
-          {/* Header */}
-          <div className="text-center mb-12">
-            <h1 className="text-5xl md:text-6xl font-bold mb-4 text-foreground">
-              Fat Analysis
-            </h1>
-            <p className="text-xl text-muted-foreground">
-              Body composition testing for performance optimization
-            </p>
-          </div>
+          <h1 className="text-5xl md:text-6xl font-bold mb-6 text-foreground">
+            Fat Analysis
+          </h1>
           
-          {/* What It Is */}
-          <Card className="bg-card/50 border-border mb-6">
-            <CardContent className="p-8">
-              <h2 className="text-2xl font-bold mb-4 text-foreground">What It Is</h2>
-              <p className="text-muted-foreground leading-relaxed">
-                Measures body fat percentage and distribution, usually via bioelectrical impedance or skinfold measurements. This assessment provides detailed insights into your body composition beyond simple weight measurements.
-              </p>
-            </CardContent>
-          </Card>
-
-          {/* Benefits in Sport */}
-          <Card className="bg-card/50 border-border mb-6">
-            <CardContent className="p-8">
-              <h2 className="text-2xl font-bold mb-4 text-foreground">Benefits in Sport</h2>
-              <p className="text-muted-foreground leading-relaxed">
-                Identifies excess fat that can slow speed, reduce endurance, and affect agility. Understanding your body composition helps track progress more accurately than weight alone and ensures you're building muscle while managing body fat optimally.
-              </p>
-            </CardContent>
-          </Card>
-
-          {/* How It Helps Performance */}
-          <Card className="bg-card/50 border-border mb-6">
-            <CardContent className="p-8">
-              <h2 className="text-2xl font-bold mb-4 text-foreground">How It Helps Performance</h2>
-              <p className="text-muted-foreground leading-relaxed mb-6">
-                Optimizing body composition improves acceleration, agility, endurance, and overall energy efficiency on the field. Athletes with ideal body composition for their sport can move faster, jump higher, and sustain performance longer.
-              </p>
+          <img 
+            src={fatAnalysisImage} 
+            alt="Fat Analysis - Body composition testing" 
+            className="w-full h-64 object-cover rounded-lg mb-8 shadow-lg"
+          />
+          
+          <Card className="bg-card border-border mb-8">
+            <CardContent className="p-8 space-y-8">
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="bg-primary/10 p-2 rounded-lg">
+                    <Target className="h-6 w-6 text-primary" />
+                  </div>
+                  <h2 className="text-2xl font-bold text-foreground">What It Is</h2>
+                </div>
+                <p className="text-muted-foreground leading-relaxed">
+                  Measures body fat percentage and distribution, usually via bioelectrical impedance or skinfold measurements. This assessment provides detailed insights into your body composition beyond simple weight measurements.
+                </p>
+              </div>
               
-              <div className="space-y-3">
-                <div className="flex items-center gap-3">
-                  <Check className="w-5 h-5 text-primary flex-shrink-0" />
-                  <span className="text-foreground">Track progress beyond the scale</span>
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <TrendingUp className="h-6 w-6 text-primary" />
+                  <h2 className="text-2xl font-bold text-foreground">Benefits in Sport</h2>
                 </div>
-                <div className="flex items-center gap-3">
-                  <Check className="w-5 h-5 text-primary flex-shrink-0" />
-                  <span className="text-foreground">Optimize power-to-weight ratio</span>
+                <p className="text-muted-foreground leading-relaxed">
+                  Identifies excess fat that can slow speed, reduce endurance, and affect agility. Understanding your body composition helps track progress more accurately than weight alone and ensures you're building muscle while managing body fat optimally.
+                </p>
+              </div>
+              
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="bg-primary/10 p-2 rounded-lg">
+                    <BarChart3 className="h-6 w-6 text-primary" />
+                  </div>
+                  <h2 className="text-2xl font-bold text-foreground">Performance Impact</h2>
                 </div>
-                <div className="flex items-center gap-3">
-                  <Check className="w-5 h-5 text-primary flex-shrink-0" />
-                  <span className="text-foreground">Monitor muscle gain and fat loss separately</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Check className="w-5 h-5 text-primary flex-shrink-0" />
-                  <span className="text-foreground">Make data-driven nutrition adjustments</span>
-                </div>
+                <p className="text-muted-foreground leading-relaxed">
+                  Optimizing body composition improves acceleration, agility, endurance, and overall energy efficiency on the field. Athletes with ideal body composition for their sport can move faster, jump higher, and sustain performance longer.
+                </p>
               </div>
             </CardContent>
           </Card>

@@ -3,7 +3,8 @@ import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Activity, Check } from "lucide-react";
+import { Target, TrendingUp, BarChart3 } from "lucide-react";
+import bodyWeightImage from "@/assets/services/body-weight.jpg";
 import { Link } from "react-router-dom";
 
 const FullBodyWeight = () => {
@@ -13,68 +14,50 @@ const FullBodyWeight = () => {
       
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-4xl">
-          {/* Icon */}
-          <div className="flex justify-center mb-8">
-            <div className="w-20 h-20 rounded-full bg-primary/20 flex items-center justify-center">
-              <Activity className="w-10 h-10 text-primary" />
-            </div>
-          </div>
-
-          {/* Header */}
-          <div className="text-center mb-12">
-            <h1 className="text-5xl md:text-6xl font-bold mb-4 text-foreground">
-              Full Body Weight
-            </h1>
-            <p className="text-xl text-muted-foreground">
-              Comprehensive body mass tracking and monitoring
-            </p>
-          </div>
+          <h1 className="text-5xl md:text-6xl font-bold mb-6 text-foreground">
+            Full Body Weight
+          </h1>
           
-          {/* What It Is */}
-          <Card className="bg-card/50 border-border mb-6">
-            <CardContent className="p-8">
-              <h2 className="text-2xl font-bold mb-4 text-foreground">What It Is</h2>
-              <p className="text-muted-foreground leading-relaxed">
-                Measurement of total body mass, tracking changes over time to monitor your progress. Regular weight tracking provides essential data points to understand how your body is responding to training and nutrition.
-              </p>
-            </CardContent>
-          </Card>
-
-          {/* Benefits in Sport */}
-          <Card className="bg-card/50 border-border mb-6">
-            <CardContent className="p-8">
-              <h2 className="text-2xl font-bold mb-4 text-foreground">Benefits in Sport</h2>
-              <p className="text-muted-foreground leading-relaxed">
-                Helps monitor growth, strength gains, and balance between muscle and fat. Regular weight measurements allow you to track trends and make informed adjustments to your training and nutrition programs.
-              </p>
-            </CardContent>
-          </Card>
-
-          {/* How It Helps Performance */}
-          <Card className="bg-card/50 border-border mb-6">
-            <CardContent className="p-8">
-              <h2 className="text-2xl font-bold mb-4 text-foreground">How It Helps Performance</h2>
-              <p className="text-muted-foreground leading-relaxed mb-6">
-                Provides a baseline for adjusting training loads, nutrition, and conditioning programs. Understanding weight trends helps ensure you're progressing towards your goals and maintaining optimal performance weight for your sport.
-              </p>
+          <img 
+            src={bodyWeightImage} 
+            alt="Full Body Weight - Body mass tracking" 
+            className="w-full h-64 object-cover rounded-lg mb-8 shadow-lg"
+          />
+          
+          <Card className="bg-card border-border mb-8">
+            <CardContent className="p-8 space-y-8">
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="bg-primary/10 p-2 rounded-lg">
+                    <Target className="h-6 w-6 text-primary" />
+                  </div>
+                  <h2 className="text-2xl font-bold text-foreground">What It Is</h2>
+                </div>
+                <p className="text-muted-foreground leading-relaxed">
+                  Measurement of total body mass, tracking changes over time to monitor your progress. Regular weight tracking provides essential data points to understand how your body is responding to training and nutrition.
+                </p>
+              </div>
               
-              <div className="space-y-3">
-                <div className="flex items-center gap-3">
-                  <Check className="w-5 h-5 text-primary flex-shrink-0" />
-                  <span className="text-foreground">Establish baseline measurements</span>
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <TrendingUp className="h-6 w-6 text-primary" />
+                  <h2 className="text-2xl font-bold text-foreground">Benefits in Sport</h2>
                 </div>
-                <div className="flex items-center gap-3">
-                  <Check className="w-5 h-5 text-primary flex-shrink-0" />
-                  <span className="text-foreground">Track progress over time</span>
+                <p className="text-muted-foreground leading-relaxed">
+                  Helps monitor growth, strength gains, and balance between muscle and fat. Regular weight measurements allow you to track trends and make informed adjustments to your training and nutrition programs.
+                </p>
+              </div>
+              
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="bg-primary/10 p-2 rounded-lg">
+                    <BarChart3 className="h-6 w-6 text-primary" />
+                  </div>
+                  <h2 className="text-2xl font-bold text-foreground">Performance Impact</h2>
                 </div>
-                <div className="flex items-center gap-3">
-                  <Check className="w-5 h-5 text-primary flex-shrink-0" />
-                  <span className="text-foreground">Adjust training loads safely</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Check className="w-5 h-5 text-primary flex-shrink-0" />
-                  <span className="text-foreground">Monitor recovery and adaptation</span>
-                </div>
+                <p className="text-muted-foreground leading-relaxed">
+                  Provides a baseline for adjusting training loads, nutrition, and conditioning programs. Understanding weight trends helps ensure you're progressing towards your goals and maintaining optimal performance weight for your sport.
+                </p>
               </div>
             </CardContent>
           </Card>

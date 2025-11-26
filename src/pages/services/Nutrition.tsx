@@ -3,7 +3,8 @@ import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Apple, Check } from "lucide-react";
+import { Target, TrendingUp, BarChart3 } from "lucide-react";
+import nutritionImage from "@/assets/services/nutrition.jpg";
 import { Link } from "react-router-dom";
 
 const Nutrition = () => {
@@ -13,68 +14,50 @@ const Nutrition = () => {
       
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-4xl">
-          {/* Icon */}
-          <div className="flex justify-center mb-8">
-            <div className="w-20 h-20 rounded-full bg-primary/20 flex items-center justify-center">
-              <Apple className="w-10 h-10 text-primary" />
-            </div>
-          </div>
-
-          {/* Header */}
-          <div className="text-center mb-12">
-            <h1 className="text-5xl md:text-6xl font-bold mb-4 text-foreground">
-              Nutrition Coaching
-            </h1>
-            <p className="text-xl text-muted-foreground">
-              Personalized nutrition plans optimized for performance and recovery
-            </p>
-          </div>
+          <h1 className="text-5xl md:text-6xl font-bold mb-6 text-foreground">
+            Nutrition Coaching
+          </h1>
           
-          {/* What It Is */}
-          <Card className="bg-card/50 border-border mb-6">
-            <CardContent className="p-8">
-              <h2 className="text-2xl font-bold mb-4 text-foreground">What It Is</h2>
-              <p className="text-muted-foreground leading-relaxed">
-                Personalized nutrition plans, including macro/micronutrient tracking, hydration strategies, and meal timing optimization tailored to your training schedule and goals.
-              </p>
-            </CardContent>
-          </Card>
-
-          {/* Benefits in Sport */}
-          <Card className="bg-card/50 border-border mb-6">
-            <CardContent className="p-8">
-              <h2 className="text-2xl font-bold mb-4 text-foreground">Benefits in Sport</h2>
-              <p className="text-muted-foreground leading-relaxed">
-                Optimizes energy levels, accelerates recovery, and improves body composition. Proper nutrition ensures you have the fuel needed for high-intensity training and competition while supporting muscle repair and adaptation.
-              </p>
-            </CardContent>
-          </Card>
-
-          {/* Performance Impact */}
-          <Card className="bg-card/50 border-border mb-6">
-            <CardContent className="p-8">
-              <h2 className="text-2xl font-bold mb-4 text-foreground">Performance Impact</h2>
-              <p className="text-muted-foreground leading-relaxed mb-6">
-                Sustained energy during games, faster recovery between sessions, and maximized training adaptations. Proper nutrition can mean the difference between hitting a wall mid-game and maintaining peak performance throughout.
-              </p>
+          <img 
+            src={nutritionImage} 
+            alt="Nutrition Coaching - Personalized meal planning" 
+            className="w-full h-64 object-cover rounded-lg mb-8 shadow-lg"
+          />
+          
+          <Card className="bg-card border-border mb-8">
+            <CardContent className="p-8 space-y-8">
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="bg-primary/10 p-2 rounded-lg">
+                    <Target className="h-6 w-6 text-primary" />
+                  </div>
+                  <h2 className="text-2xl font-bold text-foreground">What It Is</h2>
+                </div>
+                <p className="text-muted-foreground leading-relaxed">
+                  Personalized nutrition plans, including macro/micronutrient tracking, hydration strategies, and meal timing optimization tailored to your training schedule and goals.
+                </p>
+              </div>
               
-              <div className="space-y-3">
-                <div className="flex items-center gap-3">
-                  <Check className="w-5 h-5 text-primary flex-shrink-0" />
-                  <span className="text-foreground">Enhanced endurance and stamina</span>
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <TrendingUp className="h-6 w-6 text-primary" />
+                  <h2 className="text-2xl font-bold text-foreground">Benefits in Sport</h2>
                 </div>
-                <div className="flex items-center gap-3">
-                  <Check className="w-5 h-5 text-primary flex-shrink-0" />
-                  <span className="text-foreground">Improved body composition and weight management</span>
+                <p className="text-muted-foreground leading-relaxed">
+                  Optimizes energy levels, accelerates recovery, and improves body composition. Proper nutrition ensures you have the fuel needed for high-intensity training and competition while supporting muscle repair and adaptation.
+                </p>
+              </div>
+              
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="bg-primary/10 p-2 rounded-lg">
+                    <BarChart3 className="h-6 w-6 text-primary" />
+                  </div>
+                  <h2 className="text-2xl font-bold text-foreground">Performance Impact</h2>
                 </div>
-                <div className="flex items-center gap-3">
-                  <Check className="w-5 h-5 text-primary flex-shrink-0" />
-                  <span className="text-foreground">Faster recovery and reduced muscle soreness</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Check className="w-5 h-5 text-primary flex-shrink-0" />
-                  <span className="text-foreground">Better focus and mental clarity</span>
-                </div>
+                <p className="text-muted-foreground leading-relaxed">
+                  Sustained energy during games, faster recovery between sessions, and maximized training adaptations. Proper nutrition can mean the difference between hitting a wall mid-game and maintaining peak performance throughout.
+                </p>
               </div>
             </CardContent>
           </Card>
