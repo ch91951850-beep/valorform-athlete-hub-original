@@ -139,9 +139,9 @@ const Index = () => {
           <div className="grid md:grid-cols-3 gap-8">
             {/* Fitness Enthusiast */}
             <Card className="bg-card/50 border-border/30 hover:border-border transition-all duration-300">
-              <CardContent className="p-8">
+              <CardContent className="p-8 flex flex-col h-full">
                 <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6">
-                  <Trophy className="h-8 w-8 text-primary" />
+                  <span className="text-4xl">🏋️‍♂️</span>
                 </div>
                 <h3 className="text-3xl font-bold text-center mb-4 text-foreground">
                   Fitness Enthusiast
@@ -150,7 +150,7 @@ const Index = () => {
                   For those ready to improve their health and fitness with flexible, science-backed programs
                 </p>
                 
-                <div className="mb-8">
+                <div className="mb-8 flex-grow">
                   <h4 className="text-sm font-bold text-muted-foreground mb-4">WHO THIS IS FOR:</h4>
                   <ul className="space-y-3 text-sm text-muted-foreground">
                     <li className="flex items-start">
@@ -168,8 +168,8 @@ const Index = () => {
                   </ul>
                 </div>
 
-                <Link to="/categories/normal-people#pricing">
-                  <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground mt-[88px]">
+                <Link to="/categories/normal-people#pricing" className="mt-auto">
+                  <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
                     View Plans
                   </Button>
                 </Link>
@@ -178,7 +178,7 @@ const Index = () => {
 
             {/* Elite Athletes */}
             <Card className="bg-card/50 border-primary hover:border-primary transition-all duration-300">
-              <CardContent className="p-8">
+              <CardContent className="p-8 flex flex-col h-full">
                 <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6">
                   <Trophy className="h-8 w-8 text-primary" />
                 </div>
@@ -189,7 +189,7 @@ const Index = () => {
                   For dedicated competitors pursuing peak performance and measurable results
                 </p>
                 
-                <div className="mb-8">
+                <div className="mb-8 flex-grow">
                   <h4 className="text-sm font-bold text-muted-foreground mb-4">WHO THIS IS FOR:</h4>
                   <ul className="space-y-3 text-sm text-muted-foreground">
                     <li className="flex items-start">
@@ -207,8 +207,8 @@ const Index = () => {
                   </ul>
                 </div>
 
-                <Link to="/categories/elite-athletes#pricing">
-                  <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground mt-[88px]">
+                <Link to="/categories/elite-athletes#pricing" className="mt-auto">
+                  <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
                     View Plans
                   </Button>
                 </Link>
@@ -217,7 +217,7 @@ const Index = () => {
 
             {/* Football Training */}
             <Card className="bg-card/50 border-border/30 hover:border-border transition-all duration-300">
-              <CardContent className="p-8">
+              <CardContent className="p-8 flex flex-col h-full">
                 <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6">
                   <svg 
                     className="h-8 w-8 text-primary"
@@ -239,7 +239,7 @@ const Index = () => {
                   For football players looking to elevate their game with specialized training
                 </p>
                 
-                <div className="mb-8">
+                <div className="mb-8 flex-grow">
                   <h4 className="text-sm font-bold text-muted-foreground mb-4">WHO THIS IS FOR:</h4>
                   <ul className="space-y-3 text-sm text-muted-foreground">
                     <li className="flex items-start">
@@ -257,8 +257,8 @@ const Index = () => {
                   </ul>
                 </div>
 
-                <Link to="/categories/football-training#pricing">
-                  <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground mt-[88px]">
+                <Link to="/categories/football-training#pricing" className="mt-auto">
+                  <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
                     View Plans
                   </Button>
                 </Link>
