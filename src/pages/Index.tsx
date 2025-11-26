@@ -168,24 +168,6 @@ const Index = () => {
                   </ul>
                 </div>
 
-                <div className="mb-8">
-                  <h4 className="text-sm font-bold text-muted-foreground mb-4">PRICING:</h4>
-                  <div className="flex justify-around">
-                    <div className="text-center">
-                      <div className="text-sm text-muted-foreground mb-1">1 Pack</div>
-                      <div className="text-lg font-bold text-primary">£30/mo</div>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-sm text-muted-foreground mb-1">2 Pack</div>
-                      <div className="text-lg font-bold text-primary">£51/mo</div>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-sm text-muted-foreground mb-1">3 Pack</div>
-                      <div className="text-lg font-bold text-primary">£67.5/mo</div>
-                    </div>
-                  </div>
-                </div>
-
                 <Link to="/categories/normal-people">
                   <Button className="w-full bg-muted hover:bg-muted/80 text-foreground">
                     View Plans
