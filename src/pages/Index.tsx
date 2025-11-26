@@ -437,58 +437,87 @@ const Index = () => {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-20 px-4">
+      <section className="py-20 px-4 bg-[hsl(0,0%,8%)]">
         <div className="container mx-auto max-w-4xl">
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-12 text-foreground">
-            Frequently Asked Questions
-          </h2>
-          <Accordion type="single" collapsible className="space-y-4">
+          <div className="text-center mb-4">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
+              Frequently Asked Questions
+            </h2>
+            <p className="text-muted-foreground text-lg">
+              Everything you need to know about our programs
+            </p>
+          </div>
+          
+          <Accordion type="single" collapsible className="space-y-4 mt-12">
             <AccordionItem value="item-1" className="bg-card border border-border rounded-lg px-6">
-              <AccordionTrigger className="text-foreground hover:text-primary">
-                What makes Valorform different?
+              <AccordionTrigger className="text-foreground hover:text-primary text-left">
+                What makes Valorform different from other training programs?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                We combine cutting-edge sports science with personalized coaching to deliver results that matter. Our data-driven approach ensures every training decision is backed by evidence.
+                We combine evidence-based sports science with personalized coaching. Every program is data-driven and tailored to your specific goals, whether you're an elite athlete or fitness enthusiast. Our multi-disciplinary approach covers training, nutrition, and psychology.
               </AccordionContent>
             </AccordionItem>
+            
             <AccordionItem value="item-2" className="bg-card border border-border rounded-lg px-6">
-              <AccordionTrigger className="text-foreground hover:text-primary">
-                Who are your programs suitable for?
+              <AccordionTrigger className="text-foreground hover:text-primary text-left">
+                How do I know which program is right for me?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                We cater to both elite athletes seeking performance optimization and everyday individuals wanting to improve their fitness and health. Our tiered programs ensure everyone gets the right level of support.
+                Start with our 'Get Started' questionnaire which will assess your goals, current fitness level, and commitment. Fitness Enthusiasts typically train 3-5 times per week with flexible scheduling, while Elite Athletes follow structured 5-7 day programs with detailed tracking.
               </AccordionContent>
             </AccordionItem>
+            
             <AccordionItem value="item-3" className="bg-card border border-border rounded-lg px-6">
-              <AccordionTrigger className="text-foreground hover:text-primary">
-                What happens if I miss a training session?
+              <AccordionTrigger className="text-foreground hover:text-primary text-left">
+                What's included in the 3-pack programs?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                Unused training sessions within a week do not carry over. For example, if you're scheduled for 4 sessions per month and miss one week due to illness, you'll only complete 3 sessions that month. We recommend planning your schedule carefully to maximize your investment.
+                The 3-pack combines Training/Gym sessions, Nutrition planning, and Psychology coaching. This comprehensive approach addresses all aspects of performance - physical training, fueling your body correctly, and developing the right mindset for success.
               </AccordionContent>
             </AccordionItem>
+            
             <AccordionItem value="item-4" className="bg-card border border-border rounded-lg px-6">
-              <AccordionTrigger className="text-foreground hover:text-primary">
-                Can I train multiple times per week?
+              <AccordionTrigger className="text-foreground hover:text-primary text-left">
+                Can I switch between programs?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                Yes! If you want to train multiple times per week across different focus areas (e.g., Training + Nutrition + Psychology), each plan needs to be purchased separately. This allows us to provide comprehensive support for all aspects of your development.
+                Yes! You can upgrade or adjust your program at any time. If you start as a Fitness Enthusiast and want to increase intensity, transitioning to Elite Athlete programs is seamless. Contact us to discuss your progression.
               </AccordionContent>
             </AccordionItem>
+            
             <AccordionItem value="item-5" className="bg-card border border-border rounded-lg px-6">
-              <AccordionTrigger className="text-foreground hover:text-primary">
-                What languages do you offer consultations in?
+              <AccordionTrigger className="text-foreground hover:text-primary text-left">
+                Do you offer team training?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                All our services are available in both English and German, ensuring clear communication and understanding throughout your journey with us.
+                Absolutely. We provide specialized team training for football/soccer clubs and sports teams. Programs include tactical training, conditioning, and team psychology sessions. Contact us for custom team packages.
               </AccordionContent>
             </AccordionItem>
+            
             <AccordionItem value="item-6" className="bg-card border border-border rounded-lg px-6">
-              <AccordionTrigger className="text-foreground hover:text-primary">
-                How do I get started?
+              <AccordionTrigger className="text-foreground hover:text-primary text-left">
+                How often will I meet with my coach?
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">
-                Simply fill out the contact form below or view our plans to select the package that best suits your goals. We'll take care of the rest.
+                This depends on your package. 1-pack programs typically include weekly check-ins, 2-packs include bi-weekly sessions, and 3-packs offer the most comprehensive support with multiple touchpoints per week across different disciplines.
+              </AccordionContent>
+            </AccordionItem>
+            
+            <AccordionItem value="item-7" className="bg-card border border-border rounded-lg px-6">
+              <AccordionTrigger className="text-foreground hover:text-primary text-left">
+                What testing services do you provide?
+              </AccordionTrigger>
+              <AccordionContent className="text-muted-foreground">
+                We offer comprehensive testing including: Fat Analysis (£30), Full Body Weight tracking (£20), Lactate Testing (£50), and VO2 Max Testing (£60). These assessments provide data to optimize your training and track progress.
+              </AccordionContent>
+            </AccordionItem>
+            
+            <AccordionItem value="item-8" className="bg-card border border-border rounded-lg px-6">
+              <AccordionTrigger className="text-foreground hover:text-primary text-left">
+                Are sessions available online or in-person?
+              </AccordionTrigger>
+              <AccordionContent className="text-muted-foreground">
+                We offer both! Many clients prefer hybrid models - in-person training sessions combined with online nutrition and psychology consultations. You'll discuss your preferences during the initial assessment.
               </AccordionContent>
             </AccordionItem>
           </Accordion>
