@@ -6,11 +6,16 @@ import { Button } from "@/components/ui/button";
 import { Target, TrendingUp, BarChart3, CircleDot } from "lucide-react";
 import footballTrainingImage from "@/assets/services/football-training.jpg";
 import { Link } from "react-router-dom";
+import { Questionnaire } from "@/components/Questionnaire";
+import { useState } from "react";
 
 const FootballTraining = () => {
+  const [questionnaireOpen, setQuestionnaireOpen] = useState(false);
+
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
+      <Questionnaire open={questionnaireOpen} onOpenChange={setQuestionnaireOpen} />
       
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-4xl">
@@ -103,9 +108,12 @@ const FootballTraining = () => {
             <CardContent className="p-6 text-center">
               <p className="text-muted-foreground">
                 Not sure which program is right for you?{" "}
-                <Link to="/" className="text-primary hover:underline font-semibold">
+                <button 
+                  onClick={() => setQuestionnaireOpen(true)}
+                  className="text-primary hover:underline font-semibold cursor-pointer bg-transparent border-none p-0"
+                >
                   Take our questionnaire
-                </Link>
+                </button>
               </p>
             </CardContent>
           </Card>
