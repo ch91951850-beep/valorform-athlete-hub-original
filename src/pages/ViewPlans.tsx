@@ -4,13 +4,15 @@ import { ScrollToTop } from "@/components/ScrollToTop";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Link } from "react-router-dom";
 import { Check } from "lucide-react";
 import { TeamTrainingRequestForm } from "@/components/TeamTrainingRequestForm";
 import { useState } from "react";
+import { useCart } from "@/contexts/CartContext";
+import { toast } from "@/hooks/use-toast";
 
 const ViewPlans = () => {
   const [teamFormOpen, setTeamFormOpen] = useState(false);
+  const { addItem } = useCart();
 
   const fitnessPlans = [
     { duration: "1 Month", pack1: "£65", pack2: "£110", pack3: "£130" },
@@ -34,24 +36,28 @@ const ViewPlans = () => {
   ];
 
   const footballSoloPacks = [
+    { sessions: "1 Session", price: "£35" },
     { sessions: "5 Sessions", price: "£170" },
     { sessions: "10 Sessions", price: "£310", popular: true },
     { sessions: "20 Sessions", price: "£590" },
   ];
 
   const footballDualPacks = [
+    { sessions: "1 Session", price: "£35" },
     { sessions: "5 Sessions", price: "£250" },
     { sessions: "10 Sessions", price: "£480", popular: true },
     { sessions: "20 Sessions", price: "£920" },
   ];
 
   const footballTrioPacks = [
+    { sessions: "1 Session", price: "£35" },
     { sessions: "5 Sessions", price: "£300" },
     { sessions: "10 Sessions", price: "£570", popular: true },
     { sessions: "20 Sessions", price: "£1,100" },
   ];
 
   const footballStrikerPacks = [
+    { sessions: "1 Session", price: "£35" },
     { sessions: "5 Sessions", price: "£315" },
     { sessions: "10 Sessions", price: "£620", popular: true },
     { sessions: "20 Sessions", price: "£1,190" },
@@ -103,11 +109,66 @@ const ViewPlans = () => {
                         <p className="text-2xl font-bold text-primary">{plan.pack3}</p>
                       </div>
                     </div>
-                    <Link to="/categories/normal-people">
-                      <Button className="w-full mt-6 shadow-accent-glow">
-                        View Details
-                      </Button>
-                    </Link>
+                    <Button 
+                      className="w-full mt-6 shadow-accent-glow"
+                      onClick={() => {
+                        addItem({
+                          id: `fitness-${plan.duration}-1pack`,
+                          name: `Fitness Enthusiast - ${plan.duration}`,
+                          price: plan.pack1,
+                          duration: plan.duration,
+                          category: 'fitness',
+                          packType: '1 Pack',
+                          quantity: 1
+                        });
+                        toast({
+                          title: "Added to cart",
+                          description: `${plan.duration} - 1 Pack added to your cart`,
+                        });
+                      }}
+                    >
+                      Add to Cart (1 Pack)
+                    </Button>
+                    <Button 
+                      className="w-full mt-2 shadow-accent-glow"
+                      onClick={() => {
+                        addItem({
+                          id: `fitness-${plan.duration}-2pack`,
+                          name: `Fitness Enthusiast - ${plan.duration}`,
+                          price: plan.pack2,
+                          duration: plan.duration,
+                          category: 'fitness',
+                          packType: '2 Packs',
+                          quantity: 1
+                        });
+                        toast({
+                          title: "Added to cart",
+                          description: `${plan.duration} - 2 Packs added to your cart`,
+                        });
+                      }}
+                    >
+                      Add to Cart (2 Packs)
+                    </Button>
+                    <Button 
+                      className="w-full mt-2 shadow-accent-glow"
+                      onClick={() => {
+                        addItem({
+                          id: `fitness-${plan.duration}-3pack`,
+                          name: `Fitness Enthusiast - ${plan.duration}`,
+                          price: plan.pack3,
+                          duration: plan.duration,
+                          category: 'fitness',
+                          packType: '3 Packs',
+                          quantity: 1
+                        });
+                        toast({
+                          title: "Added to cart",
+                          description: `${plan.duration} - 3 Packs added to your cart`,
+                        });
+                      }}
+                    >
+                      Add to Cart (3 Packs)
+                    </Button>
                   </CardContent>
                 </Card>
               ))}
@@ -150,11 +211,66 @@ const ViewPlans = () => {
                           <p className="text-2xl font-bold text-primary">{plan.pack3}</p>
                         </div>
                       </div>
-                      <Link to="/categories/elite-athletes#pricing">
-                        <Button className="w-full mt-6 shadow-accent-glow">
-                          View Details
-                        </Button>
-                      </Link>
+                      <Button 
+                        className="w-full mt-6 shadow-accent-glow"
+                        onClick={() => {
+                          addItem({
+                            id: `elite-${plan.duration}-1pack`,
+                            name: `Elite Training - ${plan.duration}`,
+                            price: plan.pack1,
+                            duration: plan.duration,
+                            category: 'elite',
+                            packType: '1 Pack (1 session/week)',
+                            quantity: 1
+                          });
+                          toast({
+                            title: "Added to cart",
+                            description: `${plan.duration} - 1 Pack added to your cart`,
+                          });
+                        }}
+                      >
+                        Add to Cart (1 Pack)
+                      </Button>
+                      <Button 
+                        className="w-full mt-2 shadow-accent-glow"
+                        onClick={() => {
+                          addItem({
+                            id: `elite-${plan.duration}-2pack`,
+                            name: `Elite Training - ${plan.duration}`,
+                            price: plan.pack2,
+                            duration: plan.duration,
+                            category: 'elite',
+                            packType: '2 Packs (1 session/week)',
+                            quantity: 1
+                          });
+                          toast({
+                            title: "Added to cart",
+                            description: `${plan.duration} - 2 Packs added to your cart`,
+                          });
+                        }}
+                      >
+                        Add to Cart (2 Packs)
+                      </Button>
+                      <Button 
+                        className="w-full mt-2 shadow-accent-glow"
+                        onClick={() => {
+                          addItem({
+                            id: `elite-${plan.duration}-3pack`,
+                            name: `Elite Training - ${plan.duration}`,
+                            price: plan.pack3,
+                            duration: plan.duration,
+                            category: 'elite',
+                            packType: '3 Packs (1 session/week)',
+                            quantity: 1
+                          });
+                          toast({
+                            title: "Added to cart",
+                            description: `${plan.duration} - 3 Packs added to your cart`,
+                          });
+                        }}
+                      >
+                        Add to Cart (3 Packs)
+                      </Button>
                     </CardContent>
                   </Card>
                 ))}
@@ -190,11 +306,66 @@ const ViewPlans = () => {
                           <p className="text-2xl font-bold text-primary">{plan.pack3}</p>
                         </div>
                       </div>
-                      <Link to="/categories/elite-athletes#pricing">
-                        <Button className="w-full mt-6 shadow-accent-glow">
-                          View Details
-                        </Button>
-                      </Link>
+                      <Button 
+                        className="w-full mt-6 shadow-accent-glow"
+                        onClick={() => {
+                          addItem({
+                            id: `premium-elite-${plan.duration}-1pack`,
+                            name: `Premium Elite - ${plan.duration}`,
+                            price: plan.pack1,
+                            duration: plan.duration,
+                            category: 'elite',
+                            packType: '1 Pack (2 sessions/component)',
+                            quantity: 1
+                          });
+                          toast({
+                            title: "Added to cart",
+                            description: `${plan.duration} - 1 Pack added to your cart`,
+                          });
+                        }}
+                      >
+                        Add to Cart (1 Pack)
+                      </Button>
+                      <Button 
+                        className="w-full mt-2 shadow-accent-glow"
+                        onClick={() => {
+                          addItem({
+                            id: `premium-elite-${plan.duration}-2pack`,
+                            name: `Premium Elite - ${plan.duration}`,
+                            price: plan.pack2,
+                            duration: plan.duration,
+                            category: 'elite',
+                            packType: '2 Packs (2 sessions/component)',
+                            quantity: 1
+                          });
+                          toast({
+                            title: "Added to cart",
+                            description: `${plan.duration} - 2 Packs added to your cart`,
+                          });
+                        }}
+                      >
+                        Add to Cart (2 Packs)
+                      </Button>
+                      <Button 
+                        className="w-full mt-2 shadow-accent-glow"
+                        onClick={() => {
+                          addItem({
+                            id: `premium-elite-${plan.duration}-3pack`,
+                            name: `Premium Elite - ${plan.duration}`,
+                            price: plan.pack3,
+                            duration: plan.duration,
+                            category: 'elite',
+                            packType: '3 Packs (2 sessions/component)',
+                            quantity: 1
+                          });
+                          toast({
+                            title: "Added to cart",
+                            description: `${plan.duration} - 3 Packs added to your cart`,
+                          });
+                        }}
+                      >
+                        Add to Cart (3 Packs)
+                      </Button>
                     </CardContent>
                   </Card>
                 ))}
@@ -223,11 +394,26 @@ const ViewPlans = () => {
                     <CardContent className="p-6">
                       <p className="text-sm text-muted-foreground mb-2 text-center">{pack.sessions}</p>
                       <p className="text-3xl font-bold text-primary text-center mb-4">{pack.price}</p>
-                      <Link to="/categories/football-training#pricing">
-                        <Button className="w-full shadow-accent-glow">
-                          View Details
-                        </Button>
-                      </Link>
+                      <Button 
+                        className="w-full shadow-accent-glow"
+                        onClick={() => {
+                          addItem({
+                            id: `football-solo-${pack.sessions}`,
+                            name: `Football Solo - ${pack.sessions}`,
+                            price: pack.price,
+                            duration: pack.sessions,
+                            category: 'football',
+                            packType: 'Solo Athlete Pack',
+                            quantity: 1
+                          });
+                          toast({
+                            title: "Added to cart",
+                            description: `${pack.sessions} Solo Pack added to your cart`,
+                          });
+                        }}
+                      >
+                        Add to Cart
+                      </Button>
                     </CardContent>
                   </Card>
                 ))}
@@ -248,11 +434,26 @@ const ViewPlans = () => {
                     <CardContent className="p-6">
                       <p className="text-sm text-muted-foreground mb-2 text-center">{pack.sessions}</p>
                       <p className="text-3xl font-bold text-primary text-center mb-4">{pack.price}</p>
-                      <Link to="/categories/football-training#pricing">
-                        <Button className="w-full shadow-accent-glow">
-                          View Details
-                        </Button>
-                      </Link>
+                      <Button 
+                        className="w-full shadow-accent-glow"
+                        onClick={() => {
+                          addItem({
+                            id: `football-dual-${pack.sessions}`,
+                            name: `Football Dual Force - ${pack.sessions}`,
+                            price: pack.price,
+                            duration: pack.sessions,
+                            category: 'football',
+                            packType: 'Dual Force Pack (2 athletes)',
+                            quantity: 1
+                          });
+                          toast({
+                            title: "Added to cart",
+                            description: `${pack.sessions} Dual Force Pack added to your cart`,
+                          });
+                        }}
+                      >
+                        Add to Cart
+                      </Button>
                     </CardContent>
                   </Card>
                 ))}
@@ -273,11 +474,26 @@ const ViewPlans = () => {
                     <CardContent className="p-6">
                       <p className="text-sm text-muted-foreground mb-2 text-center">{pack.sessions}</p>
                       <p className="text-3xl font-bold text-primary text-center mb-4">{pack.price}</p>
-                      <Link to="/categories/football-training#pricing">
-                        <Button className="w-full shadow-accent-glow">
-                          View Details
-                        </Button>
-                      </Link>
+                      <Button 
+                        className="w-full shadow-accent-glow"
+                        onClick={() => {
+                          addItem({
+                            id: `football-trio-${pack.sessions}`,
+                            name: `Football Elite Trio - ${pack.sessions}`,
+                            price: pack.price,
+                            duration: pack.sessions,
+                            category: 'football',
+                            packType: 'Elite Trio Pack (3 athletes)',
+                            quantity: 1
+                          });
+                          toast({
+                            title: "Added to cart",
+                            description: `${pack.sessions} Elite Trio Pack added to your cart`,
+                          });
+                        }}
+                      >
+                        Add to Cart
+                      </Button>
                     </CardContent>
                   </Card>
                 ))}
@@ -298,11 +514,26 @@ const ViewPlans = () => {
                     <CardContent className="p-6">
                       <p className="text-sm text-muted-foreground mb-2 text-center">{pack.sessions}</p>
                       <p className="text-3xl font-bold text-primary text-center mb-4">{pack.price}</p>
-                      <Link to="/categories/football-training#pricing">
-                        <Button className="w-full shadow-accent-glow">
-                          View Details
-                        </Button>
-                      </Link>
+                      <Button 
+                        className="w-full shadow-accent-glow"
+                        onClick={() => {
+                          addItem({
+                            id: `football-striker-${pack.sessions}`,
+                            name: `Football Striker Special - ${pack.sessions}`,
+                            price: pack.price,
+                            duration: pack.sessions,
+                            category: 'football',
+                            packType: 'Striker Special Pack',
+                            quantity: 1
+                          });
+                          toast({
+                            title: "Added to cart",
+                            description: `${pack.sessions} Striker Special Pack added to your cart`,
+                          });
+                        }}
+                      >
+                        Add to Cart
+                      </Button>
                     </CardContent>
                   </Card>
                 ))}
