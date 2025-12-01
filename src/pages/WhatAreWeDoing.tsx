@@ -13,9 +13,7 @@ const WhatAreWeDoing = () => {
     { title: "Lactate Test", path: "/services/lactate-test", desc: "Measures anaerobic threshold" },
     { title: "Nutrition", path: "/services/nutrition", desc: "Personalized meal adjustments" },
     { title: "Performance Diagnostics", path: "/services/performance-diagnostic", desc: "Scientific testing" },
-    { title: "Private Training", path: "/services/private-training", desc: "1-on-1 individual coaching" },
     { title: "Psychology", path: "/services/psychology", desc: "Mental performance support" },
-    { title: "Team Training", path: "/services/team-training", desc: "Group sessions" },
     { title: "VO2 Max", path: "/services/vo2-max", desc: "Maximum oxygen utilization testing" },
   ];
 

@@ -211,6 +211,212 @@ const FootballTrainingCategory = () => {
             </CardContent>
           </Card>
 
+          {/* Periodized Monthly Plans */}
+          <h2 className="text-3xl font-bold mb-4 text-center text-foreground">
+            Periodized Monthly Plans
+          </h2>
+          <p className="text-center text-muted-foreground mb-12 max-w-3xl mx-auto">
+            Comprehensive monthly programs with continuous support and professional guidance. All plans include weekly 30-minute check-ups where we review your progress, send detailed notes, and modify training loads based on your development. Long-term plans include monthly in-person sessions for enhanced performance optimization.
+          </p>
+
+          <div className="grid md:grid-cols-3 gap-6 mb-12">
+            {/* 1-Pack: Football Training */}
+            <Card className="bg-card border-border">
+              <CardContent className="p-8">
+                <div className="mb-4">
+                  <span className="text-sm font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">
+                    1-Pack
+                  </span>
+                </div>
+                <h3 className="text-2xl font-bold mb-4 text-foreground">Football Training</h3>
+                <p className="text-muted-foreground mb-6">
+                  Focused football-specific training with weekly progress reviews and tactical adjustments.
+                </p>
+                <ul className="space-y-2 text-sm text-muted-foreground mb-6">
+                  <li className="flex items-start">
+                    <span className="text-primary mr-2">✓</span>
+                    <span>Weekly 30-min check-ups</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-primary mr-2">✓</span>
+                    <span>Training load adjustments</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-primary mr-2">✓</span>
+                    <span>6mo: 1 in-person/month</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-primary mr-2">✓</span>
+                    <span>12mo: 2 in-person/month</span>
+                  </li>
+                </ul>
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center">
+                    <span className="text-foreground">1 Month</span>
+                    <span className="text-2xl font-bold text-primary">£65</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-foreground">3 Months</span>
+                    <span className="text-2xl font-bold text-primary">£175</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-foreground">6 Months</span>
+                    <span className="text-2xl font-bold text-primary">£320</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-foreground">12 Months</span>
+                    <span className="text-2xl font-bold text-primary">£620</span>
+                  </div>
+                </div>
+                <Button 
+                  className="w-full mt-6"
+                  onClick={() => handleAddToCart("Monthly 1-Pack", "1 Month", "£65")}
+                >
+                  Select Plan
+                </Button>
+              </CardContent>
+            </Card>
+
+            {/* 2-Pack: Football + One More */}
+            <Card className="bg-card border-primary border-2">
+              <CardContent className="p-8">
+                <div className="mb-4">
+                  <span className="text-sm font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">
+                    2-Pack
+                  </span>
+                </div>
+                <h3 className="text-2xl font-bold mb-4 text-foreground">Football + One More</h3>
+                <p className="text-muted-foreground mb-6">
+                  Combine football training with either Gym or Nutrition for enhanced performance development.
+                </p>
+                <ul className="space-y-2 text-sm text-muted-foreground mb-6">
+                  <li className="flex items-start">
+                    <span className="text-primary mr-2">✓</span>
+                    <span>Weekly 30-min check-ups</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-primary mr-2">✓</span>
+                    <span>Dual progress tracking</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-primary mr-2">✓</span>
+                    <span>6mo: 1 in-person/month</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-primary mr-2">✓</span>
+                    <span>12mo: 2 in-person/month</span>
+                  </li>
+                </ul>
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center">
+                    <span className="text-foreground">1 Month</span>
+                    <span className="text-2xl font-bold text-primary">£110</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-foreground">3 Months</span>
+                    <span className="text-2xl font-bold text-primary">£295</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-foreground">6 Months</span>
+                    <span className="text-2xl font-bold text-primary">£545</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-foreground">12 Months</span>
+                    <span className="text-2xl font-bold text-primary">£1050</span>
+                  </div>
+                </div>
+                <Button 
+                  className="w-full mt-6"
+                  onClick={() => handleAddToCart("Monthly 2-Pack", "1 Month", "£110")}
+                >
+                  Select Plan
+                </Button>
+              </CardContent>
+            </Card>
+
+            {/* 3-Pack: Complete Package */}
+            <Card className="bg-card border-border">
+              <CardContent className="p-8">
+                <div className="mb-4">
+                  <span className="text-sm font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">
+                    3-Pack
+                  </span>
+                </div>
+                <h3 className="text-2xl font-bold mb-4 text-foreground">Complete Package</h3>
+                <p className="text-muted-foreground mb-6">
+                  Total athlete development: Football, Gym, and Nutrition for maximum performance gains.
+                </p>
+                <ul className="space-y-2 text-sm text-muted-foreground mb-6">
+                  <li className="flex items-start">
+                    <span className="text-primary mr-2">✓</span>
+                    <span>Weekly 30-min check-ups</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-primary mr-2">✓</span>
+                    <span>Complete tracking</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-primary mr-2">✓</span>
+                    <span>6mo: 1 in-person/month</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-primary mr-2">✓</span>
+                    <span>12mo: 2 in-person/month</span>
+                  </li>
+                </ul>
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center">
+                    <span className="text-foreground">1 Month</span>
+                    <span className="text-2xl font-bold text-primary">£130</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-foreground">3 Months</span>
+                    <span className="text-2xl font-bold text-primary">£370</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-foreground">6 Months</span>
+                    <span className="text-2xl font-bold text-primary">£680</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-foreground">12 Months</span>
+                    <span className="text-2xl font-bold text-primary">£1200</span>
+                  </div>
+                </div>
+                <Button 
+                  className="w-full mt-6"
+                  onClick={() => handleAddToCart("Monthly 3-Pack", "1 Month", "£130")}
+                >
+                  Select Plan
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="bg-card border border-border rounded-lg p-6 mb-12">
+            <h3 className="text-xl font-bold mb-3 text-foreground">In-Person Session Benefits (6 & 12 Month Plans):</h3>
+            <p className="text-muted-foreground mb-4">
+              Long-term commitment plans include regular in-person sessions where you can use the time for:
+            </p>
+            <ul className="grid md:grid-cols-2 gap-3 text-muted-foreground">
+              <li className="flex items-start">
+                <span className="text-primary mr-2">•</span>
+                <span>Technique checks and form corrections</span>
+              </li>
+              <li className="flex items-start">
+                <span className="text-primary mr-2">•</span>
+                <span>Performance testing and assessments</span>
+              </li>
+              <li className="flex items-start">
+                <span className="text-primary mr-2">•</span>
+                <span>Motivation and goal-setting sessions</span>
+              </li>
+              <li className="flex items-start">
+                <span className="text-primary mr-2">•</span>
+                <span>Elite-level feedback and tactical insights</span>
+              </li>
+            </ul>
+          </div>
+
           <h2 className="text-3xl font-bold mb-8 text-center text-foreground">
             Contact Us
           </h2>
