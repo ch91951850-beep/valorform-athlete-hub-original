@@ -6,36 +6,55 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "react-router-dom";
 import { Check } from "lucide-react";
+import { TeamTrainingRequestForm } from "@/components/TeamTrainingRequestForm";
+import { useState } from "react";
 
 const ViewPlans = () => {
+  const [teamFormOpen, setTeamFormOpen] = useState(false);
+
   const fitnessPlans = [
-    { duration: "1 Month", pack1: "£30", pack2: "£51", pack3: "£67.50" },
-    { duration: "3 Months", pack1: "£80", pack2: "£136", pack3: "£180", popular: true },
-    { duration: "6 Months", pack1: "£150", pack2: "£255", pack3: "£300" },
-    { duration: "12 Months", pack1: "£280", pack2: "£476", pack3: "£560" },
+    { duration: "1 Month", pack1: "£65", pack2: "£110", pack3: "£130" },
+    { duration: "3 Months", pack1: "£175", pack2: "£295", pack3: "£370", popular: true },
+    { duration: "6 Months", pack1: "£320", pack2: "£545", pack3: "£680" },
+    { duration: "12 Months", pack1: "£620", pack2: "£1,050", pack3: "£1,200" },
   ];
 
-  const elitePlans = [
-    { duration: "1 Month", pack1: "£100", pack2: "£180", pack3: "£225" },
-    { duration: "3 Months", pack1: "£270", pack2: "£486", pack3: "£600", popular: true },
-    { duration: "6 Months", pack1: "£500", pack2: "£900", pack3: "£1,125" },
-    { duration: "12 Months", pack1: "£900", pack2: "£1,620", pack3: "£2,025" },
+  const eliteTrainingPlans = [
+    { duration: "1 Month", pack1: "£150", pack2: "£250", pack3: "£350" },
+    { duration: "3 Months", pack1: "£405", pack2: "£675", pack3: "£945", popular: true },
+    { duration: "6 Months", pack1: "£765", pack2: "£1,275", pack3: "£1,785" },
+    { duration: "12 Months", pack1: "£1,440", pack2: "£2,400", pack3: "£3,360" },
   ];
 
-  const footballPlans = [
-    { duration: "1 Month", price: "£80" },
-    { duration: "3 Months", price: "£150", popular: true },
-    { duration: "6 Months", price: "£350" },
-    { duration: "12 Months", price: "£700" },
+  const premiumElitePlans = [
+    { duration: "1 Month", pack1: "£260", pack2: "£450", pack3: "£650" },
+    { duration: "3 Months", pack1: "£702", pack2: "£1,215", pack3: "£1,755", popular: true },
+    { duration: "6 Months", pack1: "£1,326", pack2: "£2,295", pack3: "£3,315" },
+    { duration: "12 Months", pack1: "£2,496", pack2: "£4,320", pack3: "£6,240" },
   ];
 
-  const teamPlans = [
-    { type: "1 Training", price: "£210" },
-    { type: "1 Evaluation", price: "£280" },
-    { type: "1 Month", price: "£600", popular: true },
-    { type: "3 Months", price: "£1,600" },
-    { type: "6 Months", price: "£3,200" },
-    { type: "12 Months", price: "£6,000" },
+  const footballSoloPacks = [
+    { sessions: "5 Sessions", price: "£170" },
+    { sessions: "10 Sessions", price: "£310", popular: true },
+    { sessions: "20 Sessions", price: "£590" },
+  ];
+
+  const footballDualPacks = [
+    { sessions: "5 Sessions", price: "£250" },
+    { sessions: "10 Sessions", price: "£480", popular: true },
+    { sessions: "20 Sessions", price: "£920" },
+  ];
+
+  const footballTrioPacks = [
+    { sessions: "5 Sessions", price: "£300" },
+    { sessions: "10 Sessions", price: "£570", popular: true },
+    { sessions: "20 Sessions", price: "£1,100" },
+  ];
+
+  const footballStrikerPacks = [
+    { sessions: "5 Sessions", price: "£315" },
+    { sessions: "10 Sessions", price: "£620", popular: true },
+    { sessions: "20 Sessions", price: "£1,190" },
   ];
 
   return (
@@ -101,41 +120,85 @@ const ViewPlans = () => {
               <h2 className="text-4xl font-bold text-primary mb-2">Elite Athletes</h2>
               <p className="text-muted-foreground">Maximum performance optimization</p>
             </div>
-            
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-              {elitePlans.map((plan) => (
-                <Card key={plan.duration} className={`bg-card border-border ${plan.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
-                  {plan.popular && (
-                    <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground">
-                      Most Popular
-                    </Badge>
-                  )}
-                  <CardHeader>
-                    <CardTitle className="text-xl text-foreground">{plan.duration}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="grid grid-cols-3 gap-4">
-                      <div className="text-center">
-                        <p className="text-sm text-muted-foreground mb-2">1 Pack</p>
-                        <p className="text-2xl font-bold text-foreground">{plan.pack1}</p>
+
+            {/* Elite Training Plans (1 session/week) */}
+            <div className="mb-12">
+              <h3 className="text-2xl font-bold text-center mb-6 text-foreground">Elite Training Plans (1 In-Person Session/Week)</h3>
+              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+                {eliteTrainingPlans.map((plan) => (
+                  <Card key={plan.duration} className={`bg-card border-border ${plan.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
+                    {plan.popular && (
+                      <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground">
+                        Most Popular
+                      </Badge>
+                    )}
+                    <CardHeader>
+                      <CardTitle className="text-xl text-foreground">{plan.duration}</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="grid grid-cols-3 gap-4">
+                        <div className="text-center">
+                          <p className="text-sm text-muted-foreground mb-2">1 Pack</p>
+                          <p className="text-2xl font-bold text-primary">{plan.pack1}</p>
+                        </div>
+                        <div className="text-center">
+                          <p className="text-sm text-muted-foreground mb-2">2 Packs</p>
+                          <p className="text-2xl font-bold text-primary">{plan.pack2}</p>
+                        </div>
+                        <div className="text-center">
+                          <p className="text-sm text-muted-foreground mb-2">3 Packs</p>
+                          <p className="text-2xl font-bold text-primary">{plan.pack3}</p>
+                        </div>
                       </div>
-                      <div className="text-center">
-                        <p className="text-sm text-muted-foreground mb-2">2 Packs</p>
-                        <p className="text-2xl font-bold text-foreground">{plan.pack2}</p>
+                      <Link to="/categories/elite-athletes#pricing">
+                        <Button className="w-full mt-6 shadow-accent-glow">
+                          View Details
+                        </Button>
+                      </Link>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </div>
+
+            {/* Premium Elite Plans (2 sessions/component) */}
+            <div>
+              <h3 className="text-2xl font-bold text-center mb-6 text-foreground">Premium Elite Plans (2 In-Person Sessions/Component)</h3>
+              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+                {premiumElitePlans.map((plan) => (
+                  <Card key={plan.duration} className={`bg-card border-border ${plan.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
+                    {plan.popular && (
+                      <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground">
+                        Most Popular
+                      </Badge>
+                    )}
+                    <CardHeader>
+                      <CardTitle className="text-xl text-foreground">{plan.duration}</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="grid grid-cols-3 gap-4">
+                        <div className="text-center">
+                          <p className="text-sm text-muted-foreground mb-2">1 Pack</p>
+                          <p className="text-2xl font-bold text-primary">{plan.pack1}</p>
+                        </div>
+                        <div className="text-center">
+                          <p className="text-sm text-muted-foreground mb-2">2 Packs</p>
+                          <p className="text-2xl font-bold text-primary">{plan.pack2}</p>
+                        </div>
+                        <div className="text-center">
+                          <p className="text-sm text-muted-foreground mb-2">3 Packs</p>
+                          <p className="text-2xl font-bold text-primary">{plan.pack3}</p>
+                        </div>
                       </div>
-                      <div className="text-center">
-                        <p className="text-sm text-muted-foreground mb-2">3 Packs</p>
-                        <p className="text-2xl font-bold text-primary">{plan.pack3}</p>
-                      </div>
-                    </div>
-                    <Link to="/categories/elite-athletes">
-                      <Button className="w-full mt-6 shadow-accent-glow">
-                        View Details
-                      </Button>
-                    </Link>
-                  </CardContent>
-                </Card>
-              ))}
+                      <Link to="/categories/elite-athletes#pricing">
+                        <Button className="w-full mt-6 shadow-accent-glow">
+                          View Details
+                        </Button>
+                      </Link>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -143,50 +206,107 @@ const ViewPlans = () => {
           <div className="mb-20">
             <div className="text-center mb-8">
               <h2 className="text-4xl font-bold text-primary mb-2">Football / Soccer Training</h2>
-              <p className="text-muted-foreground">Sport-specific training programs</p>
+              <p className="text-muted-foreground">Sport-specific training programs (45min sessions, 1/week)</p>
             </div>
-            
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-              {footballPlans.map((plan) => (
-                <Card key={plan.duration} className={`bg-card border-border ${plan.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
-                  {plan.popular && (
-                    <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground">
-                      Most Popular
-                    </Badge>
-                  )}
-                  <CardHeader>
-                    <CardTitle className="text-xl text-foreground">{plan.duration}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-center mb-4">
-                      <p className="text-3xl font-bold text-primary">{plan.price}</p>
-                    </div>
-                    <Link to="/categories/football-training">
-                      <Button className="w-full shadow-accent-glow">
-                        View Details
-                      </Button>
-                    </Link>
-                  </CardContent>
-                </Card>
-              ))}
+
+            {/* Solo Athlete Pack */}
+            <div className="mb-8">
+              <h3 className="text-xl font-bold text-center mb-4 text-foreground">Solo Athlete Pack (£35/session)</h3>
+              <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                {footballSoloPacks.map((pack) => (
+                  <Card key={pack.sessions} className={`bg-card border-border ${pack.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
+                    {pack.popular && (
+                      <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground">
+                        Most Popular
+                      </Badge>
+                    )}
+                    <CardContent className="p-6">
+                      <p className="text-sm text-muted-foreground mb-2 text-center">{pack.sessions}</p>
+                      <p className="text-3xl font-bold text-primary text-center mb-4">{pack.price}</p>
+                      <Link to="/categories/football-training#pricing">
+                        <Button className="w-full shadow-accent-glow">
+                          View Details
+                        </Button>
+                      </Link>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
             </div>
-            
-            <div className="mt-8 max-w-2xl mx-auto">
-              <Card className="bg-card border-border">
-                <CardContent className="p-6">
-                  <h3 className="text-lg font-bold mb-4 text-foreground text-center">Individual Sessions</h3>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="text-center">
-                      <p className="text-sm text-muted-foreground mb-1">1 Training</p>
-                      <p className="text-2xl font-bold text-primary">£20</p>
-                    </div>
-                    <div className="text-center">
-                      <p className="text-sm text-muted-foreground mb-1">1 Evaluation</p>
-                      <p className="text-2xl font-bold text-primary">£15</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+
+            {/* Dual Force Pack */}
+            <div className="mb-8">
+              <h3 className="text-xl font-bold text-center mb-4 text-foreground">Dual Force Pack (£50/session, 2 athletes)</h3>
+              <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                {footballDualPacks.map((pack) => (
+                  <Card key={pack.sessions} className={`bg-card border-border ${pack.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
+                    {pack.popular && (
+                      <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground">
+                        Most Popular
+                      </Badge>
+                    )}
+                    <CardContent className="p-6">
+                      <p className="text-sm text-muted-foreground mb-2 text-center">{pack.sessions}</p>
+                      <p className="text-3xl font-bold text-primary text-center mb-4">{pack.price}</p>
+                      <Link to="/categories/football-training#pricing">
+                        <Button className="w-full shadow-accent-glow">
+                          View Details
+                        </Button>
+                      </Link>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </div>
+
+            {/* Elite Trio Pack */}
+            <div className="mb-8">
+              <h3 className="text-xl font-bold text-center mb-4 text-foreground">Elite Trio Pack (£60/session, 3 athletes)</h3>
+              <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                {footballTrioPacks.map((pack) => (
+                  <Card key={pack.sessions} className={`bg-card border-border ${pack.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
+                    {pack.popular && (
+                      <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground">
+                        Most Popular
+                      </Badge>
+                    )}
+                    <CardContent className="p-6">
+                      <p className="text-sm text-muted-foreground mb-2 text-center">{pack.sessions}</p>
+                      <p className="text-3xl font-bold text-primary text-center mb-4">{pack.price}</p>
+                      <Link to="/categories/football-training#pricing">
+                        <Button className="w-full shadow-accent-glow">
+                          View Details
+                        </Button>
+                      </Link>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </div>
+
+            {/* Striker Special Pack */}
+            <div>
+              <h3 className="text-xl font-bold text-center mb-4 text-foreground">Striker Special Pack (£65/session)</h3>
+              <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                {footballStrikerPacks.map((pack) => (
+                  <Card key={pack.sessions} className={`bg-card border-border ${pack.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
+                    {pack.popular && (
+                      <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground">
+                        Most Popular
+                      </Badge>
+                    )}
+                    <CardContent className="p-6">
+                      <p className="text-sm text-muted-foreground mb-2 text-center">{pack.sessions}</p>
+                      <p className="text-3xl font-bold text-primary text-center mb-4">{pack.price}</p>
+                      <Link to="/categories/football-training#pricing">
+                        <Button className="w-full shadow-accent-glow">
+                          View Details
+                        </Button>
+                      </Link>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -194,25 +314,29 @@ const ViewPlans = () => {
           <div className="mb-20">
             <div className="text-center mb-8">
               <h2 className="text-4xl font-bold text-primary mb-2">Team Training</h2>
-              <p className="text-muted-foreground">Group sessions and team development</p>
+              <p className="text-muted-foreground">Customized group sessions and team development</p>
             </div>
             
-            <div className="grid md:grid-cols-3 lg:grid-cols-6 gap-6 max-w-6xl mx-auto">
-              {teamPlans.map((plan) => (
-                <Card key={plan.type} className={`bg-card border-border ${plan.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
-                  {plan.popular && (
-                    <Badge className="absolute top-2 right-2 bg-primary text-primary-foreground text-xs">
-                      Popular
-                    </Badge>
-                  )}
-                  <CardContent className="p-4">
-                    <p className="text-sm text-muted-foreground mb-2 text-center">{plan.type}</p>
-                    <p className="text-2xl font-bold text-primary text-center">{plan.price}</p>
-                  </CardContent>
-                </Card>
-              ))}
+            <div className="max-w-2xl mx-auto">
+              <Card className="bg-card border-primary border-2">
+                <CardContent className="p-8 text-center">
+                  <h3 className="text-3xl font-bold text-primary mb-4">Upon Request</h3>
+                  <p className="text-muted-foreground mb-6">
+                    Get a customized team training plan tailored to your team's needs, level, and goals.
+                  </p>
+                  <Button 
+                    onClick={() => setTeamFormOpen(true)} 
+                    size="lg"
+                    className="shadow-accent-glow"
+                  >
+                    Request Team Training
+                  </Button>
+                </CardContent>
+              </Card>
             </div>
           </div>
+
+          <TeamTrainingRequestForm open={teamFormOpen} onOpenChange={setTeamFormOpen} />
 
           {/* Features Comparison */}
           <div className="mt-20 max-w-4xl mx-auto">
