@@ -409,22 +409,6 @@ const Index = () => {
               </Card>
             </Link>
 
-            {/* Team Sessions */}
-            <Link to="/services/team-training">
-              <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
-                <CardContent className="p-6">
-                  <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
-                    <UsersRound className="h-6 w-6 text-primary" />
-                  </div>
-                  <h3 className="text-xl font-bold mb-3 text-foreground">
-                    Team Sessions
-                  </h3>
-                  <p className="text-sm text-muted-foreground">
-                    Group training programs for teams and organizations
-                  </p>
-                </CardContent>
-              </Card>
-            </Link>
           </div>
         </div>
       </section>
