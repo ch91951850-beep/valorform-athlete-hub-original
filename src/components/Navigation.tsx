@@ -21,9 +21,7 @@ const services = [
   { title: "Lactate Test", path: "/services/lactate-test" },
   { title: "Nutrition", path: "/services/nutrition" },
   { title: "Performance Diagnostic", path: "/services/performance-diagnostic" },
-  { title: "Private Training Session", path: "/services/private-training" },
   { title: "Psychology", path: "/services/psychology" },
-  { title: "Team Training Session", path: "/services/team-training" },
   { title: "VO2 Max", path: "/services/vo2-max" },
 ];
 
