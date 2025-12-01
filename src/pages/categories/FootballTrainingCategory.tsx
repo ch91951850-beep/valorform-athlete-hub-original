@@ -33,6 +33,13 @@ const FootballTrainingCategory = () => {
     { name: "20 Pack", price: "£1100", priceNum: 1100, savings: "£670" },
   ];
 
+  const strikerSpecialPricing = [
+    { name: "1 Session", price: "£65", priceNum: 65 },
+    { name: "5 Pack", price: "£315", priceNum: 315 },
+    { name: "10 Pack", price: "£620", priceNum: 620 },
+    { name: "20 Pack", price: "£1190", priceNum: 1190 },
+  ];
+
   const handleAddToCart = (name: string, duration: string, price: string) => {
     addItem({
       id: `football-${name.replace(/\s+/g, '-')}-${duration}`,
@@ -164,6 +171,37 @@ const FootballTrainingCategory = () => {
                       size="sm" 
                       className="w-full"
                       onClick={() => handleAddToCart(`Elite Trio ${item.name}`, item.name, item.price)}
+                    >
+                      Add to Cart
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Striker Special Pack */}
+          <Card className="bg-card border-primary border-2 mb-8">
+            <CardContent className="p-8">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-2xl font-bold text-foreground">Striker Special</h3>
+                <div className="bg-primary text-primary-foreground px-4 py-1 rounded-full text-sm font-semibold">
+                  Elite Training
+                </div>
+              </div>
+              <p className="text-muted-foreground mb-6">
+                Specialized training designed specifically for strikers focusing on finishing, positioning, movement, and goal-scoring instincts. Training will focus on what the athlete prefers combined with my professional suggestions which the athlete can take as well. Perfect for forwards looking to maximize their goal-scoring ability.
+              </p>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {strikerSpecialPricing.map((item) => (
+                  <div key={item.name} className="bg-background/50 rounded-lg p-4 text-center border border-border">
+                    <h4 className="font-semibold text-foreground mb-2">{item.name}</h4>
+                    <p className="text-3xl font-bold text-primary mb-3">{item.price}</p>
+                    {item.name === "1 Session" && <p className="text-xs text-muted-foreground mb-3">per hour</p>}
+                    <Button 
+                      size="sm" 
+                      className="w-full"
+                      onClick={() => handleAddToCart(`Striker Special ${item.name}`, item.name, item.price)}
                     >
                       Add to Cart
                     </Button>

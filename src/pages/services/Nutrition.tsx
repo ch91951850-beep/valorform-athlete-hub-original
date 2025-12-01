@@ -65,36 +65,47 @@ const Nutrition = () => {
             </CardContent>
           </Card>
 
-          {/* Select Your Plan */}
+          {/* Periodized Monthly Plans */}
           <div className="mb-6">
-            <h2 className="text-3xl font-bold text-center mb-8 text-foreground">Select Your Plan</h2>
+            <h2 className="text-3xl font-bold text-center mb-8 text-foreground">Periodized Monthly Plans</h2>
+            <p className="text-center text-muted-foreground mb-8 max-w-3xl mx-auto">
+              Structured monthly programs with professional guidance and continuous support. All plans include weekly 30-minute check-ups where we review your progress, send detailed notes, and modify your nutrition based on results. Long-term plans include in-person sessions for enhanced accountability and guidance.
+            </p>
             
             <div className="grid md:grid-cols-3 gap-6">
-              {/* 1-Pack */}
+              {/* 1-Pack - Nutrition Only */}
               <Card className="bg-card/50 border-border hover:border-primary/50 transition-colors">
                 <CardContent className="p-6">
-                  <h3 className="text-2xl font-bold mb-2 text-foreground">1-Pack</h3>
+                  <h3 className="text-2xl font-bold mb-2 text-foreground">Nutrition</h3>
                   <div className="inline-block bg-primary/20 text-primary px-3 py-1 rounded-full text-sm font-semibold mb-4">
-                    Nutrition Only
+                    1-Pack
                   </div>
-                  <p className="text-muted-foreground mb-6">Nutrition coaching and meal planning</p>
+                  <p className="text-muted-foreground mb-4 text-sm">
+                    Professional nutrition coaching with personalized meal plans tailored to your goals. Includes weekly 30-minute virtual check-ups, progress tracking, and dietary adjustments based on your results.
+                  </p>
+                  <ul className="text-sm text-muted-foreground mb-4 space-y-1">
+                    <li>✓ Weekly 30-min check-ups</li>
+                    <li>✓ Progress notes & adjustments</li>
+                    <li>✓ 6-month: 1 in-person session/month</li>
+                    <li>✓ 12-month: 2 in-person sessions/month</li>
+                  </ul>
                   
                   <div className="space-y-2 mb-6">
                     <div className="flex justify-between">
                       <span className="text-foreground">1 Month</span>
-                      <span className="text-primary font-bold">£30</span>
+                      <span className="text-primary font-bold">£65</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-foreground">3 Months</span>
-                      <span className="text-primary font-bold">£80</span>
+                      <span className="text-primary font-bold">£175</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-foreground">6 Months</span>
-                      <span className="text-primary font-bold">£150</span>
+                      <span className="text-primary font-bold">£320</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-foreground">12 Months</span>
-                      <span className="text-primary font-bold">£280</span>
+                      <span className="text-primary font-bold">£620</span>
                     </div>
                   </div>
                 </CardContent>
@@ -108,28 +119,36 @@ const Nutrition = () => {
                   </div>
                 </div>
                 <CardContent className="p-6">
-                  <h3 className="text-2xl font-bold mb-2 text-foreground">2-Pack</h3>
+                  <h3 className="text-2xl font-bold mb-2 text-foreground">Nutrition + Training</h3>
                   <div className="inline-block bg-primary/20 text-primary px-3 py-1 rounded-full text-sm font-semibold mb-4">
-                    Most Popular
+                    2-Pack
                   </div>
-                  <p className="text-muted-foreground mb-6">Nutrition + Training or Psychology</p>
+                  <p className="text-muted-foreground mb-4 text-sm">
+                    Combined nutrition and training program for comprehensive athletic development. Choose between Gym or Football training. Includes weekly check-ups for both nutrition and training progress with continuous optimization.
+                  </p>
+                  <ul className="text-sm text-muted-foreground mb-4 space-y-1">
+                    <li>✓ Weekly 30-min check-ups</li>
+                    <li>✓ Dual progress tracking</li>
+                    <li>✓ 6-month: 1 in-person session/month</li>
+                    <li>✓ 12-month: 2 in-person sessions/month</li>
+                  </ul>
                   
                   <div className="space-y-2 mb-6">
                     <div className="flex justify-between">
                       <span className="text-foreground">1 Month</span>
-                      <span className="text-primary font-bold">£51</span>
+                      <span className="text-primary font-bold">£110</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-foreground">3 Months</span>
-                      <span className="text-primary font-bold">£136</span>
+                      <span className="text-primary font-bold">£295</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-foreground">6 Months</span>
-                      <span className="text-primary font-bold">£255</span>
+                      <span className="text-primary font-bold">£545</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-foreground">12 Months</span>
-                      <span className="text-primary font-bold">£476</span>
+                      <span className="text-primary font-bold">£1050</span>
                     </div>
                   </div>
                   
@@ -145,32 +164,50 @@ const Nutrition = () => {
               {/* 3-Pack */}
               <Card className="bg-card/50 border-border hover:border-primary/50 transition-colors">
                 <CardContent className="p-6">
-                  <h3 className="text-2xl font-bold mb-2 text-foreground">3-Pack</h3>
+                  <h3 className="text-2xl font-bold mb-2 text-foreground">Complete Package</h3>
                   <div className="inline-block bg-primary/20 text-primary px-3 py-1 rounded-full text-sm font-semibold mb-4">
-                    Complete Package
+                    3-Pack
                   </div>
-                  <p className="text-muted-foreground mb-6">Training + Nutrition + Psychology</p>
+                  <p className="text-muted-foreground mb-4 text-sm">
+                    All-inclusive program combining Football Training, Gym Training, and Nutrition for total athletic transformation. Weekly check-ups across all three pillars ensure synchronized progress and peak performance development.
+                  </p>
+                  <ul className="text-sm text-muted-foreground mb-4 space-y-1">
+                    <li>✓ Weekly 30-min check-ups</li>
+                    <li>✓ Comprehensive tracking</li>
+                    <li>✓ 6-month: 1 in-person session/month</li>
+                    <li>✓ 12-month: 2 in-person sessions/month</li>
+                  </ul>
                   
                   <div className="space-y-2 mb-6">
                     <div className="flex justify-between">
                       <span className="text-foreground">1 Month</span>
-                      <span className="text-primary font-bold">£67.5</span>
+                      <span className="text-primary font-bold">£130</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-foreground">3 Months</span>
-                      <span className="text-primary font-bold">£180</span>
+                      <span className="text-primary font-bold">£370</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-foreground">6 Months</span>
-                      <span className="text-primary font-bold">£300</span>
+                      <span className="text-primary font-bold">£680</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-foreground">12 Months</span>
-                      <span className="text-primary font-bold">£560</span>
+                      <span className="text-primary font-bold">£1200</span>
                     </div>
                   </div>
                 </CardContent>
               </Card>
+            </div>
+
+            <div className="mt-6 bg-card/50 rounded-lg p-6 border border-border">
+              <h4 className="font-semibold text-foreground mb-3">What's Included in In-Person Sessions:</h4>
+              <ul className="text-sm text-muted-foreground space-y-2">
+                <li>• <span className="font-semibold text-foreground">Technique Check:</span> Detailed form analysis and corrections</li>
+                <li>• <span className="font-semibold text-foreground">Performance Testing:</span> Measure progress with objective metrics</li>
+                <li>• <span className="font-semibold text-foreground">Motivation Boost:</span> Face-to-face accountability and encouragement</li>
+                <li>• <span className="font-semibold text-foreground">Elite Feedback:</span> Professional insights you can only get in person</li>
+              </ul>
             </div>
           </div>
 
