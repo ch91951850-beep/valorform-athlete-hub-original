@@ -65,43 +65,138 @@ const GymTraining = () => {
             </CardContent>
           </Card>
 
-          {/* Pricing */}
+          {/* Periodized Monthly Plans */}
           <Card className="bg-card border-primary/50 border-2 mb-6">
             <CardContent className="p-8">
-              <h2 className="text-2xl font-bold mb-6 text-foreground">Pricing</h2>
+              <h2 className="text-2xl font-bold mb-6 text-foreground">Periodized Monthly Plans</h2>
+              <p className="text-muted-foreground mb-6">
+                Professional gym training programs with structured progression and continuous support. All plans include weekly 30-minute check-ups where we review your training, send detailed notes, and adjust loads based on your progress and recovery. Long-term plans include in-person sessions for technique refinement and performance testing.
+              </p>
               
-              <div className="bg-background/50 rounded-lg p-6 mb-6">
-                <div className="flex justify-between items-center">
-                  <div>
-                    <h3 className="text-xl font-semibold text-foreground mb-1">Single Training Session</h3>
-                    <p className="text-muted-foreground">One-off gym training</p>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-4xl font-bold text-primary">£25</p>
-                    <p className="text-sm text-muted-foreground">per session</p>
-                  </div>
-                </div>
+              <div className="grid md:grid-cols-3 gap-6 mb-6">
+                {/* 1-Pack - Gym Only */}
+                <Card className="bg-background/50 border-border">
+                  <CardContent className="p-6">
+                    <h3 className="text-xl font-bold mb-2 text-foreground">Gym Training</h3>
+                    <div className="inline-block bg-primary/20 text-primary px-3 py-1 rounded-full text-sm font-semibold mb-3">
+                      1-Pack
+                    </div>
+                    <p className="text-sm text-muted-foreground mb-4">
+                      Structured strength and conditioning with weekly check-ups and progressive load adjustments.
+                    </p>
+                    <ul className="text-xs text-muted-foreground mb-4 space-y-1">
+                      <li>✓ Weekly 30-min check-ups</li>
+                      <li>✓ Load adjustments</li>
+                      <li>✓ 6mo: 1 in-person/month</li>
+                      <li>✓ 12mo: 2 in-person/month</li>
+                    </ul>
+                    
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span className="text-foreground">1 Month</span>
+                        <span className="text-primary font-bold">£65</span>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span className="text-foreground">3 Months</span>
+                        <span className="text-primary font-bold">£175</span>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span className="text-foreground">6 Months</span>
+                        <span className="text-primary font-bold">£320</span>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span className="text-foreground">12 Months</span>
+                        <span className="text-primary font-bold">£620</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* 2-Pack */}
+                <Card className="bg-background/50 border-primary border-2">
+                  <CardContent className="p-6">
+                    <h3 className="text-xl font-bold mb-2 text-foreground">Gym + One More</h3>
+                    <div className="inline-block bg-primary/20 text-primary px-3 py-1 rounded-full text-sm font-semibold mb-3">
+                      2-Pack
+                    </div>
+                    <p className="text-sm text-muted-foreground mb-4">
+                      Combine gym training with either Football or Nutrition for comprehensive development.
+                    </p>
+                    <ul className="text-xs text-muted-foreground mb-4 space-y-1">
+                      <li>✓ Weekly 30-min check-ups</li>
+                      <li>✓ Dual progress tracking</li>
+                      <li>✓ 6mo: 1 in-person/month</li>
+                      <li>✓ 12mo: 2 in-person/month</li>
+                    </ul>
+                    
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span className="text-foreground">1 Month</span>
+                        <span className="text-primary font-bold">£110</span>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span className="text-foreground">3 Months</span>
+                        <span className="text-primary font-bold">£295</span>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span className="text-foreground">6 Months</span>
+                        <span className="text-primary font-bold">£545</span>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span className="text-foreground">12 Months</span>
+                        <span className="text-primary font-bold">£1050</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* 3-Pack */}
+                <Card className="bg-background/50 border-border">
+                  <CardContent className="p-6">
+                    <h3 className="text-xl font-bold mb-2 text-foreground">Complete Package</h3>
+                    <div className="inline-block bg-primary/20 text-primary px-3 py-1 rounded-full text-sm font-semibold mb-3">
+                      3-Pack
+                    </div>
+                    <p className="text-sm text-muted-foreground mb-4">
+                      Full training ecosystem: Gym, Football, and Nutrition for total athletic transformation.
+                    </p>
+                    <ul className="text-xs text-muted-foreground mb-4 space-y-1">
+                      <li>✓ Weekly 30-min check-ups</li>
+                      <li>✓ Complete tracking</li>
+                      <li>✓ 6mo: 1 in-person/month</li>
+                      <li>✓ 12mo: 2 in-person/month</li>
+                    </ul>
+                    
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span className="text-foreground">1 Month</span>
+                        <span className="text-primary font-bold">£130</span>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span className="text-foreground">3 Months</span>
+                        <span className="text-primary font-bold">£370</span>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span className="text-foreground">6 Months</span>
+                        <span className="text-primary font-bold">£680</span>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span className="text-foreground">12 Months</span>
+                        <span className="text-primary font-bold">£1200</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
               </div>
 
-              <div className="mb-6">
-                <h3 className="text-lg font-semibold text-foreground mb-2">Monthly Programs</h3>
-                <p className="text-muted-foreground mb-4">Include gym training in your monthly plan for better value</p>
-                
-                <div className="grid grid-cols-2 gap-4">
-                  <Button 
-                    asChild
-                    variant="outline"
-                    className="border-border hover:bg-accent"
-                  >
-                    <Link to="/categories/normal-people">Fitness Enthusiast Plans</Link>
-                  </Button>
-                  <Button 
-                    asChild
-                    className="bg-primary text-primary-foreground hover:bg-primary/90"
-                  >
-                    <Link to="/categories/elite-athletes">Elite Athlete Plans</Link>
-                  </Button>
-                </div>
+              <div className="bg-card/50 rounded-lg p-6 border border-border">
+                <h4 className="font-semibold text-foreground mb-3">In-Person Session Benefits (6 & 12 Month Plans):</h4>
+                <ul className="text-sm text-muted-foreground space-y-2">
+                  <li>• <span className="font-semibold text-foreground">Technique Check:</span> Hands-on form corrections and movement optimization</li>
+                  <li>• <span className="font-semibold text-foreground">Performance Testing:</span> Strength assessments and progress benchmarks</li>
+                  <li>• <span className="font-semibold text-foreground">Motivation:</span> Personal accountability and goal reinforcement</li>
+                  <li>• <span className="font-semibold text-foreground">Elite Feedback:</span> Real-time coaching insights you can't get remotely</li>
+                </ul>
               </div>
             </CardContent>
           </Card>

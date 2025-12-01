@@ -23,8 +23,6 @@ import Psychology from "./pages/services/Psychology";
 import LactateTest from "./pages/services/LactateTest";
 import FatAnalysis from "./pages/services/FatAnalysis";
 import FullBodyWeight from "./pages/services/FullBodyWeight";
-import PrivateTraining from "./pages/services/PrivateTraining";
-import TeamTraining from "./pages/services/TeamTraining";
 import VO2Max from "./pages/services/VO2Max";
 import NormalPeopleCategory from "./pages/categories/NormalPeopleCategory";
 import EliteAthletesCategory from "./pages/categories/EliteAthletesCategory";
@@ -61,8 +59,6 @@ const App = () => (
           <Route path="/services/lactate-test" element={<LactateTest />} />
           <Route path="/services/fat-analysis" element={<FatAnalysis />} />
           <Route path="/services/full-body-weight" element={<FullBodyWeight />} />
-          <Route path="/services/private-training" element={<PrivateTraining />} />
-          <Route path="/services/team-training" element={<TeamTraining />} />
           <Route path="/services/vo2-max" element={<VO2Max />} />
           <Route path="/categories/normal-people" element={<NormalPeopleCategory />} />
           <Route path="/categories/elite-athletes" element={<EliteAthletesCategory />} />

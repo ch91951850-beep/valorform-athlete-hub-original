@@ -105,6 +105,142 @@ const FootballTraining = () => {
             </CardContent>
           </Card>
 
+          {/* Periodized Monthly Plans */}
+          <Card className="bg-card border-border mb-6">
+            <CardContent className="p-8">
+              <h2 className="text-2xl font-bold mb-4 text-foreground">Periodized Monthly Plans</h2>
+              <p className="text-muted-foreground mb-6">
+                Comprehensive monthly programs with continuous support and professional guidance. All plans include weekly 30-minute check-ups where we review your progress, send detailed notes, and modify training loads based on your development. Long-term plans include monthly in-person sessions for enhanced performance optimization.
+              </p>
+              
+              <div className="grid md:grid-cols-3 gap-6 mb-6">
+                {/* 1-Pack - Football Only */}
+                <Card className="bg-background/50 border-border">
+                  <CardContent className="p-6">
+                    <h3 className="text-xl font-bold mb-2 text-foreground">Football Training</h3>
+                    <div className="inline-block bg-primary/20 text-primary px-3 py-1 rounded-full text-sm font-semibold mb-3">
+                      1-Pack
+                    </div>
+                    <p className="text-sm text-muted-foreground mb-4">
+                      Focused football-specific training with weekly progress reviews and tactical adjustments.
+                    </p>
+                    <ul className="text-xs text-muted-foreground mb-4 space-y-1">
+                      <li>✓ Weekly 30-min check-ups</li>
+                      <li>✓ Training load adjustments</li>
+                      <li>✓ 6mo: 1 in-person/month</li>
+                      <li>✓ 12mo: 2 in-person/month</li>
+                    </ul>
+                    
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span className="text-foreground">1 Month</span>
+                        <span className="text-primary font-bold">£65</span>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span className="text-foreground">3 Months</span>
+                        <span className="text-primary font-bold">£175</span>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span className="text-foreground">6 Months</span>
+                        <span className="text-primary font-bold">£320</span>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span className="text-foreground">12 Months</span>
+                        <span className="text-primary font-bold">£620</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* 2-Pack */}
+                <Card className="bg-background/50 border-primary border-2">
+                  <CardContent className="p-6">
+                    <h3 className="text-xl font-bold mb-2 text-foreground">Football + One More</h3>
+                    <div className="inline-block bg-primary/20 text-primary px-3 py-1 rounded-full text-sm font-semibold mb-3">
+                      2-Pack
+                    </div>
+                    <p className="text-sm text-muted-foreground mb-4">
+                      Combine football training with either Gym or Nutrition for enhanced performance development.
+                    </p>
+                    <ul className="text-xs text-muted-foreground mb-4 space-y-1">
+                      <li>✓ Weekly 30-min check-ups</li>
+                      <li>✓ Dual progress tracking</li>
+                      <li>✓ 6mo: 1 in-person/month</li>
+                      <li>✓ 12mo: 2 in-person/month</li>
+                    </ul>
+                    
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span className="text-foreground">1 Month</span>
+                        <span className="text-primary font-bold">£110</span>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span className="text-foreground">3 Months</span>
+                        <span className="text-primary font-bold">£295</span>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span className="text-foreground">6 Months</span>
+                        <span className="text-primary font-bold">£545</span>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span className="text-foreground">12 Months</span>
+                        <span className="text-primary font-bold">£1050</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* 3-Pack */}
+                <Card className="bg-background/50 border-border">
+                  <CardContent className="p-6">
+                    <h3 className="text-xl font-bold mb-2 text-foreground">Complete Package</h3>
+                    <div className="inline-block bg-primary/20 text-primary px-3 py-1 rounded-full text-sm font-semibold mb-3">
+                      3-Pack
+                    </div>
+                    <p className="text-sm text-muted-foreground mb-4">
+                      Total athlete development: Football, Gym, and Nutrition for maximum performance gains.
+                    </p>
+                    <ul className="text-xs text-muted-foreground mb-4 space-y-1">
+                      <li>✓ Weekly 30-min check-ups</li>
+                      <li>✓ Complete tracking</li>
+                      <li>✓ 6mo: 1 in-person/month</li>
+                      <li>✓ 12mo: 2 in-person/month</li>
+                    </ul>
+                    
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span className="text-foreground">1 Month</span>
+                        <span className="text-primary font-bold">£130</span>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span className="text-foreground">3 Months</span>
+                        <span className="text-primary font-bold">£370</span>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span className="text-foreground">6 Months</span>
+                        <span className="text-primary font-bold">£680</span>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span className="text-foreground">12 Months</span>
+                        <span className="text-primary font-bold">£1200</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="bg-card/50 rounded-lg p-6 border border-border">
+                <h4 className="font-semibold text-foreground mb-3">In-Person Session Benefits (6 & 12 Month Plans):</h4>
+                <ul className="text-sm text-muted-foreground space-y-2">
+                  <li>• <span className="font-semibold text-foreground">Technique Check:</span> On-field analysis and technical corrections</li>
+                  <li>• <span className="font-semibold text-foreground">Performance Testing:</span> Speed, agility, and skill assessments</li>
+                  <li>• <span className="font-semibold text-foreground">Motivation Boost:</span> Personal connection and accountability</li>
+                  <li>• <span className="font-semibold text-foreground">Elite Feedback:</span> Professional insights from live observation</li>
+                </ul>
+              </div>
+            </CardContent>
+          </Card>
+
           {/* CTA */}
           <Card className="bg-card/50 border-border">
             <CardContent className="p-6 text-center">
