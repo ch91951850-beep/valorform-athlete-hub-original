@@ -75,8 +75,23 @@ const FootballTraining = () => {
             <CardContent className="p-8">
               <h2 className="text-2xl font-bold mb-4 text-foreground">Football Training Programs</h2>
               <p className="text-muted-foreground mb-6">
-                Choose from our specialized football training packages with customizable focus areas including Speed, Agility, Condition, Power, Skills, Tactics, Game Intelligence, and Mobility.
+                Personalized 1-on-1 football coaching tailored to your goals. Training focuses on what you want to improve, combined with my professional suggestions to maximize your development. Available as solo sessions or train with a partner/group for better value.
               </p>
+              
+              <div className="grid sm:grid-cols-3 gap-4 mb-6">
+                <div className="bg-background/50 rounded-lg p-4 text-center border border-border">
+                  <h4 className="font-semibold text-foreground mb-1">Solo Athlete</h4>
+                  <p className="text-xl font-bold text-primary">From £35/session</p>
+                </div>
+                <div className="bg-background/50 rounded-lg p-4 text-center border border-border">
+                  <h4 className="font-semibold text-foreground mb-1">Dual Force (2 athletes)</h4>
+                  <p className="text-xl font-bold text-primary">From £50/session</p>
+                </div>
+                <div className="bg-background/50 rounded-lg p-4 text-center border border-border">
+                  <h4 className="font-semibold text-foreground mb-1">Elite Trio (3 athletes)</h4>
+                  <p className="text-xl font-bold text-primary">From £60/session</p>
+                </div>
+              </div>
               
               <Button 
                 asChild
@@ -84,8 +99,7 @@ const FootballTraining = () => {
                 size="lg"
               >
                 <Link to="/categories/football-training">
-                  View Football Training Plans
-                  <span className="block text-xs mt-1 opacity-80">Individual programs from £80/month</span>
+                  View All Pricing & Packs
                 </Link>
               </Button>
             </CardContent>
