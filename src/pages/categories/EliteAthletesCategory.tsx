@@ -8,10 +8,22 @@ import { useCart } from "@/contexts/CartContext";
 import { useToast } from "@/hooks/use-toast";
 import eliteImage1 from "@/assets/elite-athlete-1.jpg";
 import eliteImage2 from "@/assets/elite-athlete-2.jpg";
+import { useEffect } from "react";
 
 const EliteAthletesCategory = () => {
   const { addItem } = useCart();
   const { toast } = useToast();
+
+  useEffect(() => {
+    if (window.location.hash === '#pricing') {
+      setTimeout(() => {
+        const element = document.getElementById('pricing');
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 100);
+    }
+  }, []);
 
   const handleAddToCart = (planName: string, duration: string, price: string) => {
     addItem({

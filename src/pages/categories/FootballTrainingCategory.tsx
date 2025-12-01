@@ -7,10 +7,22 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { useCart } from "@/contexts/CartContext";
 import footballImage from "@/assets/services/football-training.jpg";
+import { useEffect } from "react";
 
 const FootballTrainingCategory = () => {
   const { toast } = useToast();
   const { addItem } = useCart();
+
+  useEffect(() => {
+    if (window.location.hash === '#pricing') {
+      setTimeout(() => {
+        const element = document.getElementById('pricing');
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 100);
+    }
+  }, []);
 
   const soloPricing = [
     { name: "1 Session", price: "£35", priceNum: 35 },
