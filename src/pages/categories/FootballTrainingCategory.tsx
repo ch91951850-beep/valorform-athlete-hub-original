@@ -4,46 +4,34 @@ import { ScrollToTop } from "@/components/ScrollToTop";
 import { ContactForm } from "@/components/ContactForm";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import { PricingCalculator } from "@/components/PricingCalculator";
 import { useToast } from "@/hooks/use-toast";
-import { useState } from "react";
 import { useCart } from "@/contexts/CartContext";
 import footballImage from "@/assets/services/football-training.jpg";
 
 const FootballTrainingCategory = () => {
   const { toast } = useToast();
   const { addItem } = useCart();
-  const [selectedPacks, setSelectedPacks] = useState<string[]>([]);
 
-  const trainingPacks = [
-    "Speed",
-    "Agility & COD",
-    "Conditioning",
-    "Power",
-    "Skills",
-    "Tactics",
-    "Game Intelligence",
-    "Mobility",
+  const soloPricing = [
+    { name: "1 Session", price: "£35", priceNum: 35 },
+    { name: "5 Pack", price: "£170", priceNum: 170 },
+    { name: "10 Pack", price: "£310", priceNum: 310 },
+    { name: "20 Pack", price: "£590", priceNum: 590 },
   ];
 
-  const individualPricing = [
-    { name: "1 Training Session", price: "£20" },
-    { name: "1 Evaluation", price: "£15" },
+  const dualForcePricing = [
+    { name: "1 Session", price: "£50", priceNum: 50, savings: "£20" },
+    { name: "5 Pack", price: "£250", priceNum: 250, savings: "£90" },
+    { name: "10 Pack", price: "£480", priceNum: 480, savings: "£140" },
+    { name: "20 Pack", price: "£920", priceNum: 920, savings: "£260" },
   ];
 
-  const monthlyPlans = [
-    { duration: "1 Month", price: "£80" },
-    { duration: "3 Months", price: "£150" },
-    { duration: "6 Months", price: "£350" },
-    { duration: "12 Months", price: "£700" },
+  const eliteTrioPricing = [
+    { name: "1 Session", price: "£60", priceNum: 60, savings: "£45" },
+    { name: "5 Pack", price: "£300", priceNum: 300, savings: "£210" },
+    { name: "10 Pack", price: "£570", priceNum: 570, savings: "£360" },
+    { name: "20 Pack", price: "£1100", priceNum: 1100, savings: "£670" },
   ];
-
-  const togglePack = (pack: string) => {
-    setSelectedPacks(prev =>
-      prev.includes(pack) ? prev.filter(p => p !== pack) : [...prev, pack]
-    );
-  };
 
   const handleAddToCart = (name: string, duration: string, price: string) => {
     addItem({
@@ -99,145 +87,91 @@ const FootballTrainingCategory = () => {
             Pricing & Training Plans
           </h2>
 
+          {/* Solo Athlete Pack */}
           <Card className="bg-card border-border mb-8">
-            <CardContent className="p-6">
-              <p className="text-muted-foreground mb-2">
-                <strong className="text-foreground">Monthly Plans & Trial Sessions:</strong> Focus on general football development across all areas.
-              </p>
-              <p className="text-muted-foreground">
-                <strong className="text-foreground">1-8 Packs:</strong> For athletes who want specific, targeted training in particular areas (Speed, Agility, Conditioning, etc.).
-              </p>
-            </CardContent>
-          </Card>
-
-          <div className="grid md:grid-cols-2 gap-6 mb-12">
-            <Card className="bg-card border-border">
-              <CardContent className="p-6">
-                <h3 className="text-xl font-bold mb-4 text-foreground">Individual Sessions</h3>
-                <div className="space-y-3">
-                  {individualPricing.map((item) => (
-                    <div key={item.name} className="flex justify-between items-center">
-                      <span className="text-muted-foreground">{item.name}</span>
-                      <div className="flex items-center gap-2">
-                        <span className="text-2xl font-bold text-primary">{item.price}</span>
-                        <Button 
-                          size="sm"
-                          onClick={() => handleAddToCart(item.name, "Single Session", item.price)}
-                        >
-                          Add
-                        </Button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-card border-border">
-              <CardContent className="p-6">
-                <h3 className="text-xl font-bold mb-4 text-foreground">Monthly Plans</h3>
-                <p className="text-sm text-muted-foreground mb-4">Includes 1 session per week</p>
-                <div className="space-y-3">
-                  {monthlyPlans.map((plan) => (
-                    <div key={plan.duration} className="flex justify-between items-center">
-                      <span className="text-muted-foreground">{plan.duration}</span>
-                      <div className="flex items-center gap-2">
-                        <span className="text-2xl font-bold text-primary">{plan.price}</span>
-                        <Button
-                          size="sm"
-                          onClick={() => handleAddToCart("Monthly Plan", plan.duration, plan.price)}
-                        >
-                          Add
-                        </Button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          <div className="mb-12">
-            <PricingCalculator />
-          </div>
-
-          <Card className="bg-card border-border mb-12">
             <CardContent className="p-8">
-              <h3 className="text-2xl font-bold mb-6 text-foreground">Select Your Training Focus (1-8 Packs)</h3>
-              <p className="text-muted-foreground mb-4">Choose which specific areas you want to focus on:</p>
-              <p className="text-sm text-muted-foreground mb-6">
-                All training sessions are 45 minutes. Each session must be used within a month.
+              <h3 className="text-2xl font-bold mb-4 text-foreground">Solo Athlete Pack</h3>
+              <p className="text-muted-foreground mb-6">
+                Training will focus on what the athlete prefers, combined with my professional suggestions which the athlete can incorporate as well. Each session is tailored to your individual goals and development needs.
               </p>
-              <div className="grid md:grid-cols-2 gap-4 mb-6">
-                {trainingPacks.map((pack) => (
-                  <div
-                    key={pack}
-                    className="flex items-center space-x-3 p-4 rounded-md border border-border hover:border-primary transition-colors cursor-pointer"
-                    onClick={() => togglePack(pack)}
-                  >
-                    <Checkbox
-                      checked={selectedPacks.includes(pack)}
-                      onCheckedChange={() => togglePack(pack)}
-                    />
-                    <label className="cursor-pointer text-foreground">{pack}</label>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {soloPricing.map((item) => (
+                  <div key={item.name} className="bg-background/50 rounded-lg p-4 text-center border border-border">
+                    <h4 className="font-semibold text-foreground mb-2">{item.name}</h4>
+                    <p className="text-3xl font-bold text-primary mb-3">{item.price}</p>
+                    {item.name === "1 Session" && <p className="text-xs text-muted-foreground mb-3">per hour</p>}
+                    <Button 
+                      size="sm" 
+                      className="w-full"
+                      onClick={() => handleAddToCart(`Solo ${item.name}`, item.name, item.price)}
+                    >
+                      Add to Cart
+                    </Button>
                   </div>
                 ))}
               </div>
-              <p className="text-sm text-muted-foreground">
-                Selected: {selectedPacks.length} pack{selectedPacks.length !== 1 ? 's' : ''}
-              </p>
             </CardContent>
           </Card>
 
-          <h2 className="text-3xl font-bold mb-8 text-center text-foreground">
-            Training Pack Pricing
-          </h2>
+          {/* Dual Force Pack */}
+          <Card className="bg-card border-border mb-8">
+            <CardContent className="p-8">
+              <h3 className="text-2xl font-bold mb-2 text-foreground">Dual Force Pack</h3>
+              <p className="text-sm text-primary font-semibold mb-4">For 2 Athletes Training Together</p>
+              <p className="text-muted-foreground mb-4">
+                Train with a partner and save! Both athletes receive the same quality training, focusing on what they prefer plus my professional suggestions. Perfect for friends, teammates, or siblings looking to improve together.
+              </p>
+              <p className="text-sm text-muted-foreground mb-6 italic">
+                <strong>Requirements:</strong> Both athletes must be almost the same age (can vary by one year) and at the same skill level.
+              </p>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {dualForcePricing.map((item) => (
+                  <div key={item.name} className="bg-background/50 rounded-lg p-4 text-center border border-border">
+                    <h4 className="font-semibold text-foreground mb-2">{item.name}</h4>
+                    <p className="text-3xl font-bold text-primary mb-1">{item.price}</p>
+                    <p className="text-sm text-green-500 font-semibold mb-3">Save {item.savings} vs Solo</p>
+                    <Button 
+                      size="sm" 
+                      className="w-full"
+                      onClick={() => handleAddToCart(`Dual Force ${item.name}`, item.name, item.price)}
+                    >
+                      Add to Cart
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
-            {[
-              { packs: 1, price: "£80" },
-              { packs: 2, price: "£144" },
-              { packs: 3, price: "£208" },
-              { packs: 4, price: "£272" },
-              { packs: 5, price: "£336" },
-              { packs: 6, price: "£400" },
-              { packs: 7, price: "£464" },
-              { packs: 8, price: "£528" },
-            ].map((pack) => (
-              <Card 
-                key={pack.packs} 
-                className={`bg-card border-2 transition-all duration-300 ${
-                  selectedPacks.length === pack.packs 
-                    ? 'border-primary shadow-accent-glow' 
-                    : 'border-border'
-                }`}
-              >
-                <CardContent className="p-6 text-center">
-                  <h3 className="text-xl font-bold mb-2 text-foreground">
-                    {pack.packs}-Pack
-                  </h3>
-                  <p className="text-3xl font-bold text-primary mb-4">{pack.price}</p>
-                  <p className="text-sm text-muted-foreground mb-4">
-                    {pack.packs} session{pack.packs !== 1 ? 's' : ''}
-                  </p>
-                  <p className="text-xs text-muted-foreground italic">
-                    Must be used within a month
-                  </p>
-                  <Button 
-                    size="sm" 
-                    className="w-full"
-                    onClick={() => handleAddToCart(
-                      `${pack.packs}-Pack Training`,
-                      `${pack.packs} Pack`,
-                      pack.price
-                    )}
-                  >
-                    Add to Cart
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+          {/* Elite Trio Pack */}
+          <Card className="bg-card border-border mb-8">
+            <CardContent className="p-8">
+              <h3 className="text-2xl font-bold mb-2 text-foreground">Elite Trio Pack</h3>
+              <p className="text-sm text-primary font-semibold mb-4">For 3 Athletes Training Together</p>
+              <p className="text-muted-foreground mb-4">
+                Maximum savings with trio training! All three athletes receive premium quality training, focusing on their preferences plus my professional suggestions. Ideal for small groups of friends or teammates committed to improving together.
+              </p>
+              <p className="text-sm text-muted-foreground mb-6 italic">
+                <strong>Requirements:</strong> All 3 athletes must be almost the same age (can vary by one year) and at the same skill level.
+              </p>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {eliteTrioPricing.map((item) => (
+                  <div key={item.name} className="bg-background/50 rounded-lg p-4 text-center border border-border">
+                    <h4 className="font-semibold text-foreground mb-2">{item.name}</h4>
+                    <p className="text-3xl font-bold text-primary mb-1">{item.price}</p>
+                    <p className="text-sm text-green-500 font-semibold mb-3">Save {item.savings} vs Solo</p>
+                    <Button 
+                      size="sm" 
+                      className="w-full"
+                      onClick={() => handleAddToCart(`Elite Trio ${item.name}`, item.name, item.price)}
+                    >
+                      Add to Cart
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
 
           <h2 className="text-3xl font-bold mb-8 text-center text-foreground">
             Contact Us
