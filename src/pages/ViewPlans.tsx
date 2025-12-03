@@ -43,21 +43,21 @@ const ViewPlans = () => {
   ];
 
   const footballDualPacks = [
-    { sessions: "1 Session", price: "£35" },
+    { sessions: "1 Session", price: "£50" },
     { sessions: "5 Sessions", price: "£250" },
     { sessions: "10 Sessions", price: "£480", popular: true },
     { sessions: "20 Sessions", price: "£920" },
   ];
 
   const footballTrioPacks = [
-    { sessions: "1 Session", price: "£35" },
+    { sessions: "1 Session", price: "£60" },
     { sessions: "5 Sessions", price: "£300" },
     { sessions: "10 Sessions", price: "£570", popular: true },
     { sessions: "20 Sessions", price: "£1,100" },
   ];
 
   const footballStrikerPacks = [
-    { sessions: "1 Session", price: "£35" },
+    { sessions: "1 Session", price: "£65" },
     { sessions: "5 Sessions", price: "£315" },
     { sessions: "10 Sessions", price: "£620", popular: true },
     { sessions: "20 Sessions", price: "£1,190" },
@@ -382,7 +382,7 @@ const ViewPlans = () => {
 
             {/* Solo Athlete Pack */}
             <div className="mb-8">
-              <h3 className="text-xl font-bold text-center mb-4 text-foreground">Solo Athlete Pack (£35/session)</h3>
+              <h3 className="text-xl font-bold text-center mb-4 text-foreground">Solo Athlete Pack</h3>
               <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
                 {footballSoloPacks.map((pack) => (
                   <Card key={pack.sessions} className={`bg-card border-border ${pack.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
@@ -422,7 +422,7 @@ const ViewPlans = () => {
 
             {/* Dual Force Pack */}
             <div className="mb-8">
-              <h3 className="text-xl font-bold text-center mb-4 text-foreground">Dual Force Pack (£50/session, 2 athletes)</h3>
+              <h3 className="text-xl font-bold text-center mb-4 text-foreground">Dual Force Pack (2 athletes)</h3>
               <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
                 {footballDualPacks.map((pack) => (
                   <Card key={pack.sessions} className={`bg-card border-border ${pack.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
@@ -462,7 +462,7 @@ const ViewPlans = () => {
 
             {/* Elite Trio Pack */}
             <div className="mb-8">
-              <h3 className="text-xl font-bold text-center mb-4 text-foreground">Elite Trio Pack (£60/session, 3 athletes)</h3>
+              <h3 className="text-xl font-bold text-center mb-4 text-foreground">Elite Trio Pack (3 athletes)</h3>
               <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
                 {footballTrioPacks.map((pack) => (
                   <Card key={pack.sessions} className={`bg-card border-border ${pack.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
@@ -502,7 +502,7 @@ const ViewPlans = () => {
 
             {/* Striker Special Pack */}
             <div>
-              <h3 className="text-xl font-bold text-center mb-4 text-foreground">Striker Special Pack (£65/session)</h3>
+              <h3 className="text-xl font-bold text-center mb-4 text-foreground">Striker Special Pack</h3>
               <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
                 {footballStrikerPacks.map((pack) => (
                   <Card key={pack.sessions} className={`bg-card border-border ${pack.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
@@ -537,6 +537,125 @@ const ViewPlans = () => {
                     </CardContent>
                   </Card>
                 ))}
+              </div>
+            </div>
+
+            {/* Striker Mastery System */}
+            <div className="mb-8 mt-12">
+              <h3 className="text-xl font-bold text-center mb-4 text-foreground">Striker Mastery System</h3>
+              <div className="max-w-md mx-auto">
+                <Card className="bg-card border-primary border-2">
+                  <CardContent className="p-6">
+                    <p className="text-3xl font-bold text-primary text-center mb-4">£350<span className="text-lg text-muted-foreground">/month</span></p>
+                    <ul className="space-y-2 mb-6">
+                      <li className="flex items-start gap-2">
+                        <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                        <span className="text-muted-foreground">Full periodization</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                        <span className="text-muted-foreground">Weekly video breakdown (short clips)</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                        <span className="text-muted-foreground">Role-specific gym + pitch combo</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                        <span className="text-muted-foreground">Weak foot development</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                        <span className="text-muted-foreground">Bi-weekly performance testing</span>
+                      </li>
+                    </ul>
+                    <Button 
+                      className="w-full shadow-accent-glow"
+                      onClick={() => {
+                        addItem({
+                          id: 'striker-mastery-system',
+                          name: 'Striker Mastery System',
+                          price: '£350',
+                          duration: 'Monthly',
+                          category: 'football',
+                          packType: 'Striker Mastery System',
+                          quantity: 1
+                        });
+                        toast({
+                          title: "Added to cart",
+                          description: "Striker Mastery System added to your cart",
+                        });
+                      }}
+                    >
+                      Add to Cart
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+
+            {/* Elite No. 9 Blueprint */}
+            <div className="mb-8">
+              <h3 className="text-xl font-bold text-center mb-4 text-foreground">Elite No. 9 Blueprint</h3>
+              <div className="max-w-md mx-auto">
+                <Card className="bg-card border-primary border-2">
+                  <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground">
+                    Premium
+                  </Badge>
+                  <CardContent className="p-6">
+                    <p className="text-3xl font-bold text-primary text-center mb-4">£599<span className="text-lg text-muted-foreground">/month</span></p>
+                    <ul className="space-y-2 mb-6">
+                      <li className="flex items-start gap-2">
+                        <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                        <span className="text-muted-foreground">Full custom periodization</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                        <span className="text-muted-foreground">Full match video analysis every week</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                        <span className="text-muted-foreground">Gym + pitch testing</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                        <span className="text-muted-foreground">Nutrition guidance</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                        <span className="text-muted-foreground">Psychological performance routines</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                        <span className="text-muted-foreground">Unlimited coach feedback</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                        <span className="text-muted-foreground">Tactical identity building</span>
+                      </li>
+                    </ul>
+                    <Button 
+                      className="w-full shadow-accent-glow"
+                      onClick={() => {
+                        addItem({
+                          id: 'elite-no9-blueprint',
+                          name: 'Elite No. 9 Blueprint',
+                          price: '£599',
+                          duration: 'Monthly',
+                          category: 'football',
+                          packType: 'Elite No. 9 Blueprint',
+                          quantity: 1
+                        });
+                        toast({
+                          title: "Added to cart",
+                          description: "Elite No. 9 Blueprint added to your cart",
+                        });
+                      }}
+                    >
+                      Add to Cart
+                    </Button>
+                  </CardContent>
+                </Card>
               </div>
             </div>
           </div>
