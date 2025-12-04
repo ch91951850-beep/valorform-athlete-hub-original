@@ -36,10 +36,42 @@ export const ContactForm = ({ showCategorySelection = false }: ContactFormProps)
       });
       return;
     }
+
+    // Build email body
+    const name = formData.get('name') as string;
+    const email = formData.get('email') as string;
+    const category = formData.get('category') as string;
+    const language = formData.get('language') as string;
+    const trainingType = formData.get('trainingType') as string;
+    const currentFrequency = formData.get('currentFrequency') as string;
+    const desiredFrequency = formData.get('desiredFrequency') as string;
+    const subject = formData.get('subject') as string;
+
+    const emailBody = `
+Name: ${name}
+Email: ${email}
+${category ? `Category: ${category}` : ''}
+Language: ${language}
+Training Type: ${trainingType}
+Current Training Frequency: ${currentFrequency}/week
+Desired Training Frequency: ${desiredFrequency}/week
+
+What needs improvement:
+${improvementValue}
+
+Why:
+${whyValue}
+
+Message:
+${messageValue}
+    `.trim();
+
+    const mailtoLink = `mailto:startupidea2026@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+    window.location.href = mailtoLink;
     
     toast({
       title: "Form submitted!",
-      description: "We'll get back to you soon.",
+      description: "Your email client should open shortly.",
     });
     e.currentTarget.reset();
   };

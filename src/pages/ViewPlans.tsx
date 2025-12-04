@@ -7,12 +7,28 @@ import { Badge } from "@/components/ui/badge";
 import { Check } from "lucide-react";
 import { TeamTrainingRequestForm } from "@/components/TeamTrainingRequestForm";
 import { useState } from "react";
-import { useCart } from "@/contexts/CartContext";
-import { toast } from "@/hooks/use-toast";
+import { PlanDetailsDialog, getPlanFeatures } from "@/components/PlanDetailsDialog";
+
+interface PlanDetails {
+  id: string;
+  name: string;
+  price: string;
+  duration: string;
+  category: 'fitness' | 'elite' | 'football' | 'team' | 'service';
+  packType: string;
+  features: string[];
+}
 
 const ViewPlans = () => {
   const [teamFormOpen, setTeamFormOpen] = useState(false);
-  const { addItem } = useCart();
+  const [selectedPlan, setSelectedPlan] = useState<PlanDetails | null>(null);
+  const [dialogOpen, setDialogOpen] = useState(false);
+
+  const openPlanDetails = (plan: Omit<PlanDetails, 'features'>) => {
+    const features = getPlanFeatures(plan.category, plan.packType);
+    setSelectedPlan({ ...plan, features });
+    setDialogOpen(true);
+  };
 
   const fitnessPlans = [
     { duration: "1 Month", pack1: "£65", pack2: "£110", pack3: "£130" },
@@ -111,63 +127,45 @@ const ViewPlans = () => {
                     </div>
                     <Button 
                       className="w-full mt-6 shadow-accent-glow"
-                      onClick={() => {
-                        addItem({
-                          id: `fitness-${plan.duration}-1pack`,
-                          name: `Fitness Enthusiast - ${plan.duration}`,
-                          price: plan.pack1,
-                          duration: plan.duration,
-                          category: 'fitness',
-                          packType: '1 Pack',
-                          quantity: 1
-                        });
-                        toast({
-                          title: "Added to cart",
-                          description: `${plan.duration} - 1 Pack added to your cart`,
-                        });
-                      }}
+                      variant="outline"
+                      onClick={() => openPlanDetails({
+                        id: `fitness-${plan.duration}-1pack`,
+                        name: `Fitness Enthusiast - ${plan.duration}`,
+                        price: plan.pack1,
+                        duration: plan.duration,
+                        category: 'fitness',
+                        packType: '1 Pack',
+                      })}
                     >
-                      Add to Cart (1 Pack)
+                      View Details (1 Pack)
                     </Button>
                     <Button 
                       className="w-full mt-2 shadow-accent-glow"
-                      onClick={() => {
-                        addItem({
-                          id: `fitness-${plan.duration}-2pack`,
-                          name: `Fitness Enthusiast - ${plan.duration}`,
-                          price: plan.pack2,
-                          duration: plan.duration,
-                          category: 'fitness',
-                          packType: '2 Packs',
-                          quantity: 1
-                        });
-                        toast({
-                          title: "Added to cart",
-                          description: `${plan.duration} - 2 Packs added to your cart`,
-                        });
-                      }}
+                      variant="outline"
+                      onClick={() => openPlanDetails({
+                        id: `fitness-${plan.duration}-2pack`,
+                        name: `Fitness Enthusiast - ${plan.duration}`,
+                        price: plan.pack2,
+                        duration: plan.duration,
+                        category: 'fitness',
+                        packType: '2 Packs',
+                      })}
                     >
-                      Add to Cart (2 Packs)
+                      View Details (2 Packs)
                     </Button>
                     <Button 
                       className="w-full mt-2 shadow-accent-glow"
-                      onClick={() => {
-                        addItem({
-                          id: `fitness-${plan.duration}-3pack`,
-                          name: `Fitness Enthusiast - ${plan.duration}`,
-                          price: plan.pack3,
-                          duration: plan.duration,
-                          category: 'fitness',
-                          packType: '3 Packs',
-                          quantity: 1
-                        });
-                        toast({
-                          title: "Added to cart",
-                          description: `${plan.duration} - 3 Packs added to your cart`,
-                        });
-                      }}
+                      variant="outline"
+                      onClick={() => openPlanDetails({
+                        id: `fitness-${plan.duration}-3pack`,
+                        name: `Fitness Enthusiast - ${plan.duration}`,
+                        price: plan.pack3,
+                        duration: plan.duration,
+                        category: 'fitness',
+                        packType: '3 Packs',
+                      })}
                     >
-                      Add to Cart (3 Packs)
+                      View Details (3 Packs)
                     </Button>
                   </CardContent>
                 </Card>
@@ -184,7 +182,7 @@ const ViewPlans = () => {
 
             {/* Elite Training Plans (1 session/week) */}
             <div className="mb-12">
-              <h3 className="text-2xl font-bold text-center mb-6 text-foreground">Elite Training Plans (1 In-Person Session/Week)</h3>
+              <h3 className="text-2xl font-bold text-center mb-6 text-foreground">Elite Training Plan (1 In-Person Session/Component/Week)</h3>
               <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
                 {eliteTrainingPlans.map((plan) => (
                   <Card key={plan.duration} className={`bg-card border-border ${plan.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
@@ -213,63 +211,45 @@ const ViewPlans = () => {
                       </div>
                       <Button 
                         className="w-full mt-6 shadow-accent-glow"
-                        onClick={() => {
-                          addItem({
-                            id: `elite-${plan.duration}-1pack`,
-                            name: `Elite Training - ${plan.duration}`,
-                            price: plan.pack1,
-                            duration: plan.duration,
-                            category: 'elite',
-                            packType: '1 Pack (1 session/week)',
-                            quantity: 1
-                          });
-                          toast({
-                            title: "Added to cart",
-                            description: `${plan.duration} - 1 Pack added to your cart`,
-                          });
-                        }}
+                        variant="outline"
+                        onClick={() => openPlanDetails({
+                          id: `elite-${plan.duration}-1pack`,
+                          name: `Elite Training - ${plan.duration}`,
+                          price: plan.pack1,
+                          duration: plan.duration,
+                          category: 'elite',
+                          packType: '1 Pack (1 In-Person Session/Component/Week)',
+                        })}
                       >
-                        Add to Cart (1 Pack)
+                        View Details (1 Pack)
                       </Button>
                       <Button 
                         className="w-full mt-2 shadow-accent-glow"
-                        onClick={() => {
-                          addItem({
-                            id: `elite-${plan.duration}-2pack`,
-                            name: `Elite Training - ${plan.duration}`,
-                            price: plan.pack2,
-                            duration: plan.duration,
-                            category: 'elite',
-                            packType: '2 Packs (1 session/week)',
-                            quantity: 1
-                          });
-                          toast({
-                            title: "Added to cart",
-                            description: `${plan.duration} - 2 Packs added to your cart`,
-                          });
-                        }}
+                        variant="outline"
+                        onClick={() => openPlanDetails({
+                          id: `elite-${plan.duration}-2pack`,
+                          name: `Elite Training - ${plan.duration}`,
+                          price: plan.pack2,
+                          duration: plan.duration,
+                          category: 'elite',
+                          packType: '2 Packs (1 In-Person Session/Component/Week)',
+                        })}
                       >
-                        Add to Cart (2 Packs)
+                        View Details (2 Packs)
                       </Button>
                       <Button 
                         className="w-full mt-2 shadow-accent-glow"
-                        onClick={() => {
-                          addItem({
-                            id: `elite-${plan.duration}-3pack`,
-                            name: `Elite Training - ${plan.duration}`,
-                            price: plan.pack3,
-                            duration: plan.duration,
-                            category: 'elite',
-                            packType: '3 Packs (1 session/week)',
-                            quantity: 1
-                          });
-                          toast({
-                            title: "Added to cart",
-                            description: `${plan.duration} - 3 Packs added to your cart`,
-                          });
-                        }}
+                        variant="outline"
+                        onClick={() => openPlanDetails({
+                          id: `elite-${plan.duration}-3pack`,
+                          name: `Elite Training - ${plan.duration}`,
+                          price: plan.pack3,
+                          duration: plan.duration,
+                          category: 'elite',
+                          packType: '3 Packs (1 In-Person Session/Component/Week)',
+                        })}
                       >
-                        Add to Cart (3 Packs)
+                        View Details (3 Packs)
                       </Button>
                     </CardContent>
                   </Card>
@@ -279,7 +259,7 @@ const ViewPlans = () => {
 
             {/* Premium Elite Plans (2 sessions/component) */}
             <div>
-              <h3 className="text-2xl font-bold text-center mb-6 text-foreground">Premium Elite Plans (2 In-Person Sessions/Component)</h3>
+              <h3 className="text-2xl font-bold text-center mb-6 text-foreground">Premium Elite Plans (2 In-Person Sessions/Component/Week)</h3>
               <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
                 {premiumElitePlans.map((plan) => (
                   <Card key={plan.duration} className={`bg-card border-border ${plan.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
@@ -308,63 +288,45 @@ const ViewPlans = () => {
                       </div>
                       <Button 
                         className="w-full mt-6 shadow-accent-glow"
-                        onClick={() => {
-                          addItem({
-                            id: `premium-elite-${plan.duration}-1pack`,
-                            name: `Premium Elite - ${plan.duration}`,
-                            price: plan.pack1,
-                            duration: plan.duration,
-                            category: 'elite',
-                            packType: '1 Pack (2 sessions/component)',
-                            quantity: 1
-                          });
-                          toast({
-                            title: "Added to cart",
-                            description: `${plan.duration} - 1 Pack added to your cart`,
-                          });
-                        }}
+                        variant="outline"
+                        onClick={() => openPlanDetails({
+                          id: `premium-elite-${plan.duration}-1pack`,
+                          name: `Premium Elite - ${plan.duration}`,
+                          price: plan.pack1,
+                          duration: plan.duration,
+                          category: 'elite',
+                          packType: '1 Pack (2 In-Person Sessions/Component/Week)',
+                        })}
                       >
-                        Add to Cart (1 Pack)
+                        View Details (1 Pack)
                       </Button>
                       <Button 
                         className="w-full mt-2 shadow-accent-glow"
-                        onClick={() => {
-                          addItem({
-                            id: `premium-elite-${plan.duration}-2pack`,
-                            name: `Premium Elite - ${plan.duration}`,
-                            price: plan.pack2,
-                            duration: plan.duration,
-                            category: 'elite',
-                            packType: '2 Packs (2 sessions/component)',
-                            quantity: 1
-                          });
-                          toast({
-                            title: "Added to cart",
-                            description: `${plan.duration} - 2 Packs added to your cart`,
-                          });
-                        }}
+                        variant="outline"
+                        onClick={() => openPlanDetails({
+                          id: `premium-elite-${plan.duration}-2pack`,
+                          name: `Premium Elite - ${plan.duration}`,
+                          price: plan.pack2,
+                          duration: plan.duration,
+                          category: 'elite',
+                          packType: '2 Packs (2 In-Person Sessions/Component/Week)',
+                        })}
                       >
-                        Add to Cart (2 Packs)
+                        View Details (2 Packs)
                       </Button>
                       <Button 
                         className="w-full mt-2 shadow-accent-glow"
-                        onClick={() => {
-                          addItem({
-                            id: `premium-elite-${plan.duration}-3pack`,
-                            name: `Premium Elite - ${plan.duration}`,
-                            price: plan.pack3,
-                            duration: plan.duration,
-                            category: 'elite',
-                            packType: '3 Packs (2 sessions/component)',
-                            quantity: 1
-                          });
-                          toast({
-                            title: "Added to cart",
-                            description: `${plan.duration} - 3 Packs added to your cart`,
-                          });
-                        }}
+                        variant="outline"
+                        onClick={() => openPlanDetails({
+                          id: `premium-elite-${plan.duration}-3pack`,
+                          name: `Premium Elite - ${plan.duration}`,
+                          price: plan.pack3,
+                          duration: plan.duration,
+                          category: 'elite',
+                          packType: '3 Packs (2 In-Person Sessions/Component/Week)',
+                        })}
                       >
-                        Add to Cart (3 Packs)
+                        View Details (3 Packs)
                       </Button>
                     </CardContent>
                   </Card>
@@ -383,7 +345,7 @@ const ViewPlans = () => {
             {/* Solo Athlete Pack */}
             <div className="mb-8">
               <h3 className="text-xl font-bold text-center mb-4 text-foreground">Solo Athlete Pack</h3>
-              <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
                 {footballSoloPacks.map((pack) => (
                   <Card key={pack.sessions} className={`bg-card border-border ${pack.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
                     {pack.popular && (
@@ -396,23 +358,17 @@ const ViewPlans = () => {
                       <p className="text-3xl font-bold text-primary text-center mb-4">{pack.price}</p>
                       <Button 
                         className="w-full shadow-accent-glow"
-                        onClick={() => {
-                          addItem({
-                            id: `football-solo-${pack.sessions}`,
-                            name: `Football Solo - ${pack.sessions}`,
-                            price: pack.price,
-                            duration: pack.sessions,
-                            category: 'football',
-                            packType: 'Solo Athlete Pack',
-                            quantity: 1
-                          });
-                          toast({
-                            title: "Added to cart",
-                            description: `${pack.sessions} Solo Pack added to your cart`,
-                          });
-                        }}
+                        variant="outline"
+                        onClick={() => openPlanDetails({
+                          id: `football-solo-${pack.sessions}`,
+                          name: `Football Solo - ${pack.sessions}`,
+                          price: pack.price,
+                          duration: pack.sessions,
+                          category: 'football',
+                          packType: 'Solo Athlete Pack',
+                        })}
                       >
-                        Add to Cart
+                        View Details
                       </Button>
                     </CardContent>
                   </Card>
@@ -423,7 +379,7 @@ const ViewPlans = () => {
             {/* Dual Force Pack */}
             <div className="mb-8">
               <h3 className="text-xl font-bold text-center mb-4 text-foreground">Dual Force Pack (2 athletes)</h3>
-              <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
                 {footballDualPacks.map((pack) => (
                   <Card key={pack.sessions} className={`bg-card border-border ${pack.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
                     {pack.popular && (
@@ -436,23 +392,17 @@ const ViewPlans = () => {
                       <p className="text-3xl font-bold text-primary text-center mb-4">{pack.price}</p>
                       <Button 
                         className="w-full shadow-accent-glow"
-                        onClick={() => {
-                          addItem({
-                            id: `football-dual-${pack.sessions}`,
-                            name: `Football Dual Force - ${pack.sessions}`,
-                            price: pack.price,
-                            duration: pack.sessions,
-                            category: 'football',
-                            packType: 'Dual Force Pack (2 athletes)',
-                            quantity: 1
-                          });
-                          toast({
-                            title: "Added to cart",
-                            description: `${pack.sessions} Dual Force Pack added to your cart`,
-                          });
-                        }}
+                        variant="outline"
+                        onClick={() => openPlanDetails({
+                          id: `football-dual-${pack.sessions}`,
+                          name: `Football Dual Force - ${pack.sessions}`,
+                          price: pack.price,
+                          duration: pack.sessions,
+                          category: 'football',
+                          packType: 'Dual Force Pack (2 athletes)',
+                        })}
                       >
-                        Add to Cart
+                        View Details
                       </Button>
                     </CardContent>
                   </Card>
@@ -463,7 +413,7 @@ const ViewPlans = () => {
             {/* Elite Trio Pack */}
             <div className="mb-8">
               <h3 className="text-xl font-bold text-center mb-4 text-foreground">Elite Trio Pack (3 athletes)</h3>
-              <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
                 {footballTrioPacks.map((pack) => (
                   <Card key={pack.sessions} className={`bg-card border-border ${pack.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
                     {pack.popular && (
@@ -476,23 +426,17 @@ const ViewPlans = () => {
                       <p className="text-3xl font-bold text-primary text-center mb-4">{pack.price}</p>
                       <Button 
                         className="w-full shadow-accent-glow"
-                        onClick={() => {
-                          addItem({
-                            id: `football-trio-${pack.sessions}`,
-                            name: `Football Elite Trio - ${pack.sessions}`,
-                            price: pack.price,
-                            duration: pack.sessions,
-                            category: 'football',
-                            packType: 'Elite Trio Pack (3 athletes)',
-                            quantity: 1
-                          });
-                          toast({
-                            title: "Added to cart",
-                            description: `${pack.sessions} Elite Trio Pack added to your cart`,
-                          });
-                        }}
+                        variant="outline"
+                        onClick={() => openPlanDetails({
+                          id: `football-trio-${pack.sessions}`,
+                          name: `Football Elite Trio - ${pack.sessions}`,
+                          price: pack.price,
+                          duration: pack.sessions,
+                          category: 'football',
+                          packType: 'Elite Trio Pack (3 athletes)',
+                        })}
                       >
-                        Add to Cart
+                        View Details
                       </Button>
                     </CardContent>
                   </Card>
@@ -501,9 +445,9 @@ const ViewPlans = () => {
             </div>
 
             {/* Striker Special Pack */}
-            <div>
+            <div className="mb-8">
               <h3 className="text-xl font-bold text-center mb-4 text-foreground">Striker Special Pack</h3>
-              <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
                 {footballStrikerPacks.map((pack) => (
                   <Card key={pack.sessions} className={`bg-card border-border ${pack.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
                     {pack.popular && (
@@ -516,23 +460,17 @@ const ViewPlans = () => {
                       <p className="text-3xl font-bold text-primary text-center mb-4">{pack.price}</p>
                       <Button 
                         className="w-full shadow-accent-glow"
-                        onClick={() => {
-                          addItem({
-                            id: `football-striker-${pack.sessions}`,
-                            name: `Football Striker Special - ${pack.sessions}`,
-                            price: pack.price,
-                            duration: pack.sessions,
-                            category: 'football',
-                            packType: 'Striker Special Pack',
-                            quantity: 1
-                          });
-                          toast({
-                            title: "Added to cart",
-                            description: `${pack.sessions} Striker Special Pack added to your cart`,
-                          });
-                        }}
+                        variant="outline"
+                        onClick={() => openPlanDetails({
+                          id: `football-striker-${pack.sessions}`,
+                          name: `Football Striker Special - ${pack.sessions}`,
+                          price: pack.price,
+                          duration: pack.sessions,
+                          category: 'football',
+                          packType: 'Striker Special Pack',
+                        })}
                       >
-                        Add to Cart
+                        View Details
                       </Button>
                     </CardContent>
                   </Card>
@@ -571,23 +509,17 @@ const ViewPlans = () => {
                     </ul>
                     <Button 
                       className="w-full shadow-accent-glow"
-                      onClick={() => {
-                        addItem({
-                          id: 'striker-mastery-system',
-                          name: 'Striker Mastery System',
-                          price: '£350',
-                          duration: 'Monthly',
-                          category: 'football',
-                          packType: 'Striker Mastery System',
-                          quantity: 1
-                        });
-                        toast({
-                          title: "Added to cart",
-                          description: "Striker Mastery System added to your cart",
-                        });
-                      }}
+                      variant="outline"
+                      onClick={() => openPlanDetails({
+                        id: 'striker-mastery-system',
+                        name: 'Striker Mastery System',
+                        price: '£350',
+                        duration: 'Monthly',
+                        category: 'football',
+                        packType: 'Striker Mastery System',
+                      })}
                     >
-                      Add to Cart
+                      View Details
                     </Button>
                   </CardContent>
                 </Card>
@@ -598,7 +530,7 @@ const ViewPlans = () => {
             <div className="mb-8">
               <h3 className="text-xl font-bold text-center mb-4 text-foreground">Elite No. 9 Blueprint</h3>
               <div className="max-w-md mx-auto">
-                <Card className="bg-card border-primary border-2">
+                <Card className="bg-card border-primary border-2 relative">
                   <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground">
                     Premium
                   </Badge>
@@ -636,23 +568,17 @@ const ViewPlans = () => {
                     </ul>
                     <Button 
                       className="w-full shadow-accent-glow"
-                      onClick={() => {
-                        addItem({
-                          id: 'elite-no9-blueprint',
-                          name: 'Elite No. 9 Blueprint',
-                          price: '£599',
-                          duration: 'Monthly',
-                          category: 'football',
-                          packType: 'Elite No. 9 Blueprint',
-                          quantity: 1
-                        });
-                        toast({
-                          title: "Added to cart",
-                          description: "Elite No. 9 Blueprint added to your cart",
-                        });
-                      }}
+                      variant="outline"
+                      onClick={() => openPlanDetails({
+                        id: 'elite-no9-blueprint',
+                        name: 'Elite No. 9 Blueprint',
+                        price: '£599',
+                        duration: 'Monthly',
+                        category: 'football',
+                        packType: 'Elite No. 9 Blueprint',
+                      })}
                     >
-                      Add to Cart
+                      View Details
                     </Button>
                   </CardContent>
                 </Card>
@@ -687,10 +613,87 @@ const ViewPlans = () => {
           </div>
 
           <TeamTrainingRequestForm open={teamFormOpen} onOpenChange={setTeamFormOpen} />
+          <PlanDetailsDialog open={dialogOpen} onOpenChange={setDialogOpen} plan={selectedPlan} />
 
-          {/* Features Comparison */}
+          {/* Comparison Table */}
+          <div className="mt-20 max-w-6xl mx-auto">
+            <h3 className="text-3xl font-bold text-center mb-8 text-foreground">Plan Comparison</h3>
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse">
+                <thead>
+                  <tr className="border-b border-border">
+                    <th className="text-left p-4 text-foreground font-bold">Feature</th>
+                    <th className="text-center p-4 text-foreground font-bold">Fitness Enthusiast</th>
+                    <th className="text-center p-4 text-foreground font-bold">Elite Training</th>
+                    <th className="text-center p-4 text-foreground font-bold">Premium Elite</th>
+                    <th className="text-center p-4 text-foreground font-bold">Football Training</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-b border-border/50">
+                    <td className="p-4 text-muted-foreground">Weekly Check-ups</td>
+                    <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
+                    <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
+                    <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
+                    <td className="p-4 text-center text-muted-foreground">—</td>
+                  </tr>
+                  <tr className="border-b border-border/50">
+                    <td className="p-4 text-muted-foreground">Progress Notes</td>
+                    <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
+                    <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
+                    <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
+                    <td className="p-4 text-center text-muted-foreground">—</td>
+                  </tr>
+                  <tr className="border-b border-border/50">
+                    <td className="p-4 text-muted-foreground">Load Modifications</td>
+                    <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
+                    <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
+                    <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
+                    <td className="p-4 text-center text-muted-foreground">—</td>
+                  </tr>
+                  <tr className="border-b border-border/50">
+                    <td className="p-4 text-muted-foreground">In-Person Sessions</td>
+                    <td className="p-4 text-center text-muted-foreground">6mo+</td>
+                    <td className="p-4 text-center text-muted-foreground">1/component/week</td>
+                    <td className="p-4 text-center text-muted-foreground">2/component/week</td>
+                    <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
+                  </tr>
+                  <tr className="border-b border-border/50">
+                    <td className="p-4 text-muted-foreground">Nutrition Guidance</td>
+                    <td className="p-4 text-center text-muted-foreground">2-3 Pack</td>
+                    <td className="p-4 text-center text-muted-foreground">2-3 Pack</td>
+                    <td className="p-4 text-center text-muted-foreground">2-3 Pack</td>
+                    <td className="p-4 text-center text-muted-foreground">Elite No. 9</td>
+                  </tr>
+                  <tr className="border-b border-border/50">
+                    <td className="p-4 text-muted-foreground">Psychology Support</td>
+                    <td className="p-4 text-center text-muted-foreground">3 Pack</td>
+                    <td className="p-4 text-center text-muted-foreground">3 Pack</td>
+                    <td className="p-4 text-center text-muted-foreground">3 Pack</td>
+                    <td className="p-4 text-center text-muted-foreground">Elite No. 9</td>
+                  </tr>
+                  <tr className="border-b border-border/50">
+                    <td className="p-4 text-muted-foreground">Video Analysis</td>
+                    <td className="p-4 text-center text-muted-foreground">—</td>
+                    <td className="p-4 text-center text-muted-foreground">—</td>
+                    <td className="p-4 text-center text-muted-foreground">—</td>
+                    <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
+                  </tr>
+                  <tr className="border-b border-border/50">
+                    <td className="p-4 text-muted-foreground">Starting Price</td>
+                    <td className="p-4 text-center text-primary font-bold">£65/mo</td>
+                    <td className="p-4 text-center text-primary font-bold">£150/mo</td>
+                    <td className="p-4 text-center text-primary font-bold">£260/mo</td>
+                    <td className="p-4 text-center text-primary font-bold">£35/session</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* What's Included */}
           <div className="mt-20 max-w-4xl mx-auto">
-            <h3 className="text-2xl font-bold text-center mb-8 text-foreground">What's Included</h3>
+            <h3 className="text-2xl font-bold text-center mb-8 text-foreground">What's Included in Each Pack</h3>
             <div className="grid md:grid-cols-3 gap-6">
               <Card className="bg-card border-border">
                 <CardContent className="p-6">
@@ -734,11 +737,11 @@ const ViewPlans = () => {
                     </li>
                     <li className="flex items-start gap-2">
                       <Check className="h-5 w-5 text-primary mt-0.5" />
-                      <span className="text-muted-foreground">Psychology Coaching</span>
+                      <span className="text-muted-foreground">Psychology Support</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <Check className="h-5 w-5 text-primary mt-0.5" />
-                      <span className="text-muted-foreground">Priority Support</span>
+                      <span className="text-muted-foreground">Complete Tracking</span>
                     </li>
                   </ul>
                 </CardContent>

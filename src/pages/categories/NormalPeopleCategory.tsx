@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useCart } from "@/contexts/CartContext";
 import { useToast } from "@/hooks/use-toast";
 import { useEffect } from "react";
+import normalTraining1 from "@/assets/normal-training-1.jpg";
 
 const NormalPeopleCategory = () => {
   const { addItem } = useCart();
@@ -48,6 +49,14 @@ const NormalPeopleCategory = () => {
           <h1 className="text-5xl md:text-6xl font-bold mb-6 text-foreground">
             Fitness Enthusiasts
           </h1>
+
+          <div className="mb-12 rounded-xl overflow-hidden">
+            <img 
+              src={normalTraining1} 
+              alt="Fitness training session" 
+              className="w-full h-64 md:h-96 object-cover"
+            />
+          </div>
           
           <Card className="bg-card border-border mb-12">
             <CardContent className="p-8">
