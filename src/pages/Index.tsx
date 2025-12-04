@@ -19,7 +19,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { Dumbbell, Trophy, Target, Users, Award, Zap, TrendingUp, Activity, Heart, Scale, Droplet, UsersRound, Brain, Apple } from "lucide-react";
+import { Dumbbell, Trophy, Target, Users, Award, Zap, TrendingUp, Activity, Heart, Scale, Droplet, UsersRound, Brain, Apple, Wind } from "lucide-react";
 import { Link } from "react-router-dom";
 import logo from "@/assets/logo.jpg";
 import heroBg from "@/assets/hero-bg.jpg";
@@ -279,42 +279,25 @@ const Index = () => {
           </p>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {/* Performance Diagnostic */}
-            <Link to="/services/performance-diagnostic">
+            {/* Fat Analysis */}
+            <Link to="/services/fat-analysis" onClick={() => window.scrollTo(0, 0)}>
               <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
                 <CardContent className="p-6">
                   <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
-                    <TrendingUp className="h-6 w-6 text-primary" />
+                    <Scale className="h-6 w-6 text-primary" />
                   </div>
                   <h3 className="text-xl font-bold mb-3 text-foreground">
-                    Performance Diagnostic
+                    Fat Analysis
                   </h3>
                   <p className="text-sm text-muted-foreground">
-                    Comprehensive assessment of your physical capabilities and performance metrics
-                  </p>
-                </CardContent>
-              </Card>
-            </Link>
-
-            {/* Gym Training */}
-            <Link to="/services/gym-training">
-              <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
-                <CardContent className="p-6">
-                  <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
-                    <Dumbbell className="h-6 w-6 text-primary" />
-                  </div>
-                  <h3 className="text-xl font-bold mb-3 text-foreground">
-                    Gym Training
-                  </h3>
-                  <p className="text-sm text-muted-foreground">
-                    Strength and conditioning programs tailored to your goals and sport
+                    Body composition testing to track and optimize your physique
                   </p>
                 </CardContent>
               </Card>
             </Link>
 
             {/* Football Training */}
-            <Link to="/services/football-training">
+            <Link to="/services/football-training" onClick={() => window.scrollTo(0, 0)}>
               <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
                 <CardContent className="p-6">
                   <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
@@ -341,42 +324,42 @@ const Index = () => {
               </Card>
             </Link>
 
-            {/* Nutrition */}
-            <Link to="/services/nutrition">
+            {/* Full Body Weight */}
+            <Link to="/services/full-body-weight" onClick={() => window.scrollTo(0, 0)}>
               <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
                 <CardContent className="p-6">
                   <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
-                    <Apple className="h-6 w-6 text-primary" />
+                    <Activity className="h-6 w-6 text-primary" />
                   </div>
                   <h3 className="text-xl font-bold mb-3 text-foreground">
-                    Nutrition
+                    Full Body Weight
                   </h3>
                   <p className="text-sm text-muted-foreground">
-                    Personalized meal plans optimized for performance and recovery
+                    Tracks body mass for training adjustments
                   </p>
                 </CardContent>
               </Card>
             </Link>
 
-            {/* Psychology */}
-            <Link to="/services/psychology">
+            {/* Gym Training */}
+            <Link to="/services/gym-training" onClick={() => window.scrollTo(0, 0)}>
               <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
                 <CardContent className="p-6">
                   <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
-                    <Brain className="h-6 w-6 text-primary" />
+                    <Dumbbell className="h-6 w-6 text-primary" />
                   </div>
                   <h3 className="text-xl font-bold mb-3 text-foreground">
-                    Psychology
+                    Gym Training
                   </h3>
                   <p className="text-sm text-muted-foreground">
-                    Mental training for focus, confidence, and competitive mindset
+                    Strength and conditioning programs tailored to your goals and sport
                   </p>
                 </CardContent>
               </Card>
             </Link>
 
             {/* Lactate Test */}
-            <Link to="/services/lactate-test">
+            <Link to="/services/lactate-test" onClick={() => window.scrollTo(0, 0)}>
               <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
                 <CardContent className="p-6">
                   <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
@@ -392,18 +375,69 @@ const Index = () => {
               </Card>
             </Link>
 
-            {/* Fat Analysis */}
-            <Link to="/services/fat-analysis">
+            {/* Nutrition */}
+            <Link to="/services/nutrition" onClick={() => window.scrollTo(0, 0)}>
               <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
                 <CardContent className="p-6">
                   <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
-                    <Scale className="h-6 w-6 text-primary" />
+                    <Apple className="h-6 w-6 text-primary" />
                   </div>
                   <h3 className="text-xl font-bold mb-3 text-foreground">
-                    Fat Analysis
+                    Nutrition
                   </h3>
                   <p className="text-sm text-muted-foreground">
-                    Body composition testing to track and optimize your physique
+                    Personalized meal plans optimized for performance and recovery
+                  </p>
+                </CardContent>
+              </Card>
+            </Link>
+
+            {/* Performance Diagnostic */}
+            <Link to="/services/performance-diagnostic" onClick={() => window.scrollTo(0, 0)}>
+              <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
+                <CardContent className="p-6">
+                  <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
+                    <TrendingUp className="h-6 w-6 text-primary" />
+                  </div>
+                  <h3 className="text-xl font-bold mb-3 text-foreground">
+                    Performance Diagnostic
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    Comprehensive assessment of your physical capabilities and performance metrics
+                  </p>
+                </CardContent>
+              </Card>
+            </Link>
+
+            {/* Psychology */}
+            <Link to="/services/psychology" onClick={() => window.scrollTo(0, 0)}>
+              <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
+                <CardContent className="p-6">
+                  <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
+                    <Brain className="h-6 w-6 text-primary" />
+                  </div>
+                  <h3 className="text-xl font-bold mb-3 text-foreground">
+                    Psychology
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    Mental training for focus, confidence, and competitive mindset
+                  </p>
+                </CardContent>
+              </Card>
+            </Link>
+
+            {/* VO2 Max */}
+            <Link to="/services/vo2-max" onClick={() => window.scrollTo(0, 0)}>
+              <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
+                <CardContent className="p-6">
+                  <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
+                    <Wind className="h-6 w-6 text-primary" />
+                  </div>
+                  <h3 className="text-xl font-bold mb-3 text-foreground">
+                    VO2 Max
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    Maximum oxygen utilization testing
                   </p>
                 </CardContent>
               </Card>
