@@ -88,7 +88,7 @@ export const Navigation = () => {
                 <NavigationMenuItem>
                   <Link to="/reviews">
                     <NavigationMenuLink className="px-4 py-2 text-primary hover:text-primary/80 transition-colors font-semibold">
-                      Review
+                      Case Study
                     </NavigationMenuLink>
                   </Link>
                 </NavigationMenuItem>
@@ -163,7 +163,7 @@ export const Navigation = () => {
                 </div>
               </div>
               <Link to="/reviews" className="px-4 py-2 text-foreground hover:bg-muted rounded-md transition-colors">
-                Review
+                Case Study
               </Link>
               <div className="px-4 py-2">
                 <p className="text-sm font-semibold text-muted-foreground mb-2">View Plan</p>
