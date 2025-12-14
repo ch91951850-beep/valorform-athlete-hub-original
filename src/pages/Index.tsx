@@ -38,13 +38,6 @@ const Index = () => {
       
       {/* Hero Section */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden mt-20">
-        <div 
-          className="absolute inset-0 z-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${heroBg})` }}
-        >
-          <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/60 to-background"></div>
-        </div>
-        
         <div className="relative z-10 text-center px-4">
           <img 
             src={logo} 
@@ -65,8 +58,14 @@ const Index = () => {
       </section>
 
       {/* Who We Are Section */}
-      <section id="who-are-we" className="py-20 px-4 scroll-mt-20" style={{ background: 'hsl(0 0% 8%)' }}>
-        <div className="container mx-auto max-w-6xl">
+      <section id="who-are-we" className="relative py-20 px-4 scroll-mt-20 overflow-hidden">
+        <div 
+          className="absolute inset-0 z-0 bg-cover bg-center"
+          style={{ backgroundImage: `url(${heroBg})` }}
+        >
+          <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/60 to-background"></div>
+        </div>
+        <div className="container mx-auto max-w-7xl relative z-10">
           <h2 className="text-5xl md:text-6xl font-bold text-center mb-4 text-foreground">
             Who We Are
           </h2>
@@ -74,7 +73,7 @@ const Index = () => {
             Valorform is a performance-driven training company dedicated to helping individuals and athletes reach their full potential through science-backed methods and personalized programs.
           </p>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="relative z-10 grid md:grid-cols-2 lg:grid-cols-5 gap-6">
             <Card className="bg-card/50 border-border/30">
               <CardContent className="p-8 text-center">
                 <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6">
@@ -122,21 +121,36 @@ const Index = () => {
                 </p>
               </CardContent>
             </Card>
+
+            <Card className="bg-card/50 border-border/30">
+              <CardContent className="p-8 text-center">
+                <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6">
+                  <Brain className="h-8 w-8 text-primary" />
+                </div>
+                <h3 className="text-2xl font-bold mb-4 text-foreground">Psychology</h3>
+                <p className="text-muted-foreground">
+                  Mental performance coaching to build confidence, focus, and a winning mindset.
+                </p>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
 
-      {/* Choose Your Path Section */}
+      {/* Choose Your Path Section with Newsletter */}
       <section className="py-20 px-4">
         <div className="container mx-auto max-w-7xl">
-          <h2 className="text-5xl md:text-6xl font-bold text-center mb-4 text-foreground">
-            Choose Your Path
-          </h2>
-          <p className="text-center text-lg text-muted-foreground mb-16">
-            Select the program that matches your commitment level
-          </p>
-          
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid lg:grid-cols-4 gap-8">
+            {/* Plans Section - 3 columns */}
+            <div className="lg:col-span-3">
+              <h2 className="text-5xl md:text-6xl font-bold text-center mb-4 text-foreground">
+                Choose Your Path
+              </h2>
+              <p className="text-center text-lg text-muted-foreground mb-16">
+                Select the program that matches your commitment level
+              </p>
+              
+              <div className="grid md:grid-cols-3 gap-8">
             {/* Fitness Enthusiast */}
             <Card className="bg-card/50 border-border/30 hover:border-border transition-all duration-300">
               <CardContent className="p-8 flex flex-col h-full">
@@ -264,6 +278,38 @@ const Index = () => {
                 </Link>
               </CardContent>
             </Card>
+              </div>
+            </div>
+
+            {/* Newsletter Section - 1 column */}
+            <div className="lg:col-span-1">
+              <Card className="bg-card/50 border-primary h-full">
+                <CardContent className="p-8 flex flex-col h-full justify-center">
+                  <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6">
+                    <Heart className="h-8 w-8 text-primary" />
+                  </div>
+                  <h3 className="text-2xl font-bold text-center mb-4 text-foreground">
+                    Newsletter
+                  </h3>
+                  <p className="text-center text-muted-foreground mb-6">
+                    Get exclusive training tips, performance insights, and special offers delivered to your inbox.
+                  </p>
+                  <div className="space-y-4">
+                    <Input 
+                      type="email" 
+                      placeholder="Enter your email" 
+                      className="bg-background/50 border-border"
+                    />
+                    <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
+                      Subscribe
+                    </Button>
+                  </div>
+                  <p className="text-xs text-muted-foreground text-center mt-4">
+                    No spam. Unsubscribe anytime.
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
           </div>
         </div>
       </section>
@@ -447,12 +493,12 @@ const Index = () => {
         </div>
       </section>
 
-      {/* FAQ Section */}
+      {/* Case Study Section */}
       <section className="py-20 px-4 bg-[hsl(0,0%,8%)]">
         <div className="container mx-auto max-w-4xl">
           <div className="text-center mb-4">
             <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
-              Frequently Asked Questions
+              Case Study
             </h2>
             <p className="text-muted-foreground text-lg">
               Everything you need to know about our programs
