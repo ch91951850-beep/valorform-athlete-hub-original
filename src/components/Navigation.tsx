@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { User, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CartDrawer } from "@/components/CartDrawer";
+import { NewsletterPopover } from "@/components/NewsletterPopover";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -113,6 +114,10 @@ export const Navigation = () => {
                     </div>
                   </NavigationMenuContent>
                 </NavigationMenuItem>
+
+                <NavigationMenuItem>
+                  <NewsletterPopover />
+                </NavigationMenuItem>
               </NavigationMenuList>
             </NavigationMenu>
           </div>
@@ -172,6 +177,9 @@ export const Navigation = () => {
                     View All Plans
                   </Link>
                 </div>
+              </div>
+              <div className="px-4 py-2 border-t border-border">
+                <NewsletterPopover />
               </div>
             </div>
           </div>

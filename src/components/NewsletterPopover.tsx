@@ -1,0 +1,159 @@
+import { useState } from "react";
+import { Mail } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
+
+const motivationalQuotes = [
+  "Champions are made when no one is watching.",
+  "The only bad workout is the one that didn't happen.",
+  "Your body can stand almost anything. It's your mind you have to convince.",
+  "Success is what comes after you stop making excuses.",
+  "The pain you feel today will be the strength you feel tomorrow.",
+  "Train insane or remain the same.",
+  "Sweat is just fat crying.",
+  "Don't wish for it. Work for it.",
+  "The harder you work, the luckier you get.",
+  "Every champion was once a contender who refused to give up.",
+  "Push yourself because no one else is going to do it for you.",
+  "Strength doesn't come from what you can do. It comes from overcoming the things you once thought you couldn't.",
+  "Wake up with determination. Go to bed with satisfaction.",
+  "The difference between try and triumph is just a little umph!",
+  "Your limitation—it's only your imagination.",
+  "Great things never come from comfort zones.",
+  "Dream it. Wish it. Do it.",
+  "Success doesn't just find you. You have to go out and get it.",
+  "The harder the battle, the sweeter the victory.",
+  "Don't stop when you're tired. Stop when you're done.",
+];
+
+export const NewsletterPopover = () => {
+  const [email, setEmail] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [isSubscribed, setIsSubscribed] = useState(false);
+  const [currentQuote, setCurrentQuote] = useState(() => 
+    motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)]
+  );
+  const { toast } = useToast();
+
+  const handleOpenChange = (open: boolean) => {
+    if (open) {
+      // Change quote every time popover opens
+      setCurrentQuote(motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)]);
+    }
+  };
+
+  const handleSubscribe = async () => {
+    if (!email || !email.includes("@")) {
+      toast({
+        title: "Invalid email",
+        description: "Please enter a valid email address.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      // Insert subscriber into database
+      const { error: dbError } = await supabase
+        .from("newsletter_subscribers")
+        .insert({ email });
+
+      if (dbError) {
+        if (dbError.code === "23505") {
+          toast({
+            title: "Already subscribed",
+            description: "This email is already subscribed to our newsletter.",
+          });
+        } else {
+          throw dbError;
+        }
+        setIsLoading(false);
+        return;
+      }
+
+      // Send confirmation email via edge function
+      const { error: emailError } = await supabase.functions.invoke("send-newsletter-confirmation", {
+        body: { email },
+      });
+
+      if (emailError) {
+        console.error("Error sending confirmation:", emailError);
+      }
+
+      setIsSubscribed(true);
+      setEmail("");
+      toast({
+        title: "Successfully subscribed!",
+        description: "Check your inbox for a confirmation email.",
+      });
+    } catch (error) {
+      console.error("Subscription error:", error);
+      toast({
+        title: "Subscription failed",
+        description: "Something went wrong. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <Popover onOpenChange={handleOpenChange}>
+      <PopoverTrigger asChild>
+        <Button variant="ghost" className="text-primary hover:text-primary/80 font-semibold px-4 py-2">
+          <Mail className="h-4 w-4 mr-2" />
+          Newsletter
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent className="w-80 p-6" align="end">
+        <div className="space-y-4">
+          <div className="text-center">
+            <p className="text-sm italic text-muted-foreground mb-4">
+              "{currentQuote}"
+            </p>
+          </div>
+          
+          {isSubscribed ? (
+            <div className="text-center py-4">
+              <p className="text-primary font-semibold">Thank you for subscribing!</p>
+              <p className="text-sm text-muted-foreground mt-2">
+                You'll receive daily tips on psychology, nutrition, fitness, and football training.
+              </p>
+            </div>
+          ) : (
+            <>
+              <div className="space-y-2">
+                <Input
+                  type="email"
+                  placeholder="Enter your email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="bg-background border-border"
+                />
+              </div>
+              <Button 
+                onClick={handleSubscribe} 
+                disabled={isLoading}
+                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
+              >
+                {isLoading ? "Subscribing..." : "Subscribe"}
+              </Button>
+              <p className="text-xs text-muted-foreground text-center">
+                Get daily tips on psychology, nutrition, fitness & football training.
+              </p>
+            </>
+          )}
+        </div>
+      </PopoverContent>
+    </Popover>
+  );
+};
