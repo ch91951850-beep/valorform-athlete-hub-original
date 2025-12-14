@@ -137,20 +137,17 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Choose Your Path Section with Newsletter */}
+      {/* Choose Your Path Section */}
       <section className="py-20 px-4">
-        <div className="container mx-auto max-w-7xl">
-          <div className="grid lg:grid-cols-4 gap-8">
-            {/* Plans Section - 3 columns */}
-            <div className="lg:col-span-3">
-              <h2 className="text-5xl md:text-6xl font-bold text-center mb-4 text-foreground">
-                Choose Your Path
-              </h2>
-              <p className="text-center text-lg text-muted-foreground mb-16">
-                Select the program that matches your commitment level
-              </p>
-              
-              <div className="grid md:grid-cols-3 gap-8">
+        <div className="container mx-auto max-w-6xl">
+          <h2 className="text-5xl md:text-6xl font-bold text-center mb-4 text-foreground">
+            Choose Your Path
+          </h2>
+          <p className="text-center text-lg text-muted-foreground mb-16">
+            Select the program that matches your commitment level
+          </p>
+          
+          <div className="grid md:grid-cols-3 gap-8">
             {/* Fitness Enthusiast */}
             <Card className="bg-card/50 border-border/30 hover:border-border transition-all duration-300">
               <CardContent className="p-8 flex flex-col h-full">
@@ -278,38 +275,6 @@ const Index = () => {
                 </Link>
               </CardContent>
             </Card>
-              </div>
-            </div>
-
-            {/* Newsletter Section - 1 column */}
-            <div className="lg:col-span-1">
-              <Card className="bg-card/50 border-primary h-full">
-                <CardContent className="p-8 flex flex-col h-full justify-center">
-                  <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6">
-                    <Heart className="h-8 w-8 text-primary" />
-                  </div>
-                  <h3 className="text-2xl font-bold text-center mb-4 text-foreground">
-                    Newsletter
-                  </h3>
-                  <p className="text-center text-muted-foreground mb-6">
-                    Get exclusive training tips, performance insights, and special offers delivered to your inbox.
-                  </p>
-                  <div className="space-y-4">
-                    <Input 
-                      type="email" 
-                      placeholder="Enter your email" 
-                      className="bg-background/50 border-border"
-                    />
-                    <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
-                      Subscribe
-                    </Button>
-                  </div>
-                  <p className="text-xs text-muted-foreground text-center mt-4">
-                    No spam. Unsubscribe anytime.
-                  </p>
-                </CardContent>
-              </Card>
-            </div>
           </div>
         </div>
       </section>
@@ -493,12 +458,12 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Case Study Section */}
+      {/* FAQs Section */}
       <section className="py-20 px-4 bg-[hsl(0,0%,8%)]">
         <div className="container mx-auto max-w-4xl">
           <div className="text-center mb-4">
             <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
-              Case Study
+              FAQs
             </h2>
             <p className="text-muted-foreground text-lg">
               Everything you need to know about our programs
