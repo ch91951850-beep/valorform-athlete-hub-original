@@ -11,14 +11,6 @@ const Reviews = () => {
 
   const caseStudies = [
     {
-      name: "James Thompson",
-      role: "Aspiring Athlete",
-      achievement: "Lost 22kg, gained confidence",
-      duration: "12 months",
-      quote: "I started as a complete beginner feeling lost in the gym. The team at Valorform created a comprehensive plan covering training, nutrition, and mindset. The transformation has been life-changing.",
-      stats: { improvement: "22kg", metric: "Weight Lost" },
-    },
-    {
       name: "Elena Rodriguez",
       role: "Amateur Footballer",
       achievement: "Secured semi-pro contract",
