@@ -11,22 +11,6 @@ const Reviews = () => {
 
   const caseStudies = [
     {
-      name: "Marcus Johnson",
-      role: "Professional Football Player",
-      achievement: "Increased sprint speed by 12%",
-      duration: "6 months",
-      quote: "The performance diagnostics identified weaknesses I didn't know I had. The combination of targeted gym work and on-pitch training revolutionized my game. I'm now faster, stronger, and mentally sharper than ever.",
-      stats: { improvement: "12%", metric: "Sprint Speed" },
-    },
-    {
-      name: "Sarah Mitchell",
-      role: "Marathon Runner",
-      achievement: "Personal best by 18 minutes",
-      duration: "8 months",
-      quote: "Valorform transformed my approach to endurance training. The lactate testing and VO2 max analysis gave me precise training zones. Combined with their nutrition coaching, I smashed my personal record.",
-      stats: { improvement: "18min", metric: "Marathon Time" },
-    },
-    {
       name: "James Thompson",
       role: "Aspiring Athlete",
       achievement: "Lost 22kg, gained confidence",
@@ -36,11 +20,11 @@ const Reviews = () => {
     },
     {
       name: "Elena Rodriguez",
-      role: "Semi-Pro Footballer",
-      achievement: "Secured professional contract",
+      role: "Amateur Footballer",
+      achievement: "Secured semi-pro contract",
       duration: "10 months",
-      quote: "The psychology coaching was a game-changer. I learned to handle pressure situations and perform consistently at the highest level. The holistic approach prepared me for professional football.",
-      stats: { improvement: "Pro", metric: "Contract" },
+      quote: "The psychology coaching was a game-changer. I learned to handle pressure situations and perform consistently. The holistic approach prepared me to take my game to the next level.",
+      stats: { improvement: "Semi-Pro", metric: "Contract" },
     },
     {
       name: "David Chen",
@@ -57,6 +41,22 @@ const Reviews = () => {
       duration: "Season",
       quote: "Brought my entire team for training. The improvement in individual performance and team chemistry was remarkable. We went from mid-table to champions in one season.",
       stats: { improvement: "#1", metric: "Championship" },
+    },
+    {
+      name: "Tom Richards",
+      role: "Weekend Warrior",
+      achievement: "Injury-free for 2 years",
+      duration: "6 months",
+      quote: "After years of recurring injuries, the biomechanics analysis and corrective training finally solved my problems. I can now train consistently without setbacks.",
+      stats: { improvement: "2yrs", metric: "Injury Free" },
+    },
+    {
+      name: "Sophie Martinez",
+      role: "Gym Beginner",
+      achievement: "Built sustainable habits",
+      duration: "8 months",
+      quote: "The nutrition guidance and psychology support helped me build a healthy relationship with exercise. I've never felt stronger or more confident in my body.",
+      stats: { improvement: "100%", metric: "Consistency" },
     },
   ];
 
