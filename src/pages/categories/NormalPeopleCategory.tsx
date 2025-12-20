@@ -6,8 +6,15 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/contexts/CartContext";
 import { useToast } from "@/hooks/use-toast";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import normalTraining1 from "@/assets/normal-training-1.jpg";
+import { DurationSelectionDialog } from "@/components/DurationSelectionDialog";
+
+interface PlanConfig {
+  name: string;
+  packType: string;
+  options: { duration: string; price: string }[];
+}
 
 const NormalPeopleCategory = () => {
   const { addItem } = useCart();
@@ -24,19 +31,61 @@ const NormalPeopleCategory = () => {
     }
   }, []);
 
-  const handleAddToCart = (planName: string, duration: string, price: string) => {
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState<PlanConfig | null>(null);
+
+  const planConfigs: Record<string, PlanConfig> = {
+    "1-Pack": {
+      name: "Fitness Enthusiast - Training",
+      packType: "1-Pack: Training",
+      options: [
+        { duration: "1 Month", price: "£65" },
+        { duration: "3 Months", price: "£175" },
+        { duration: "6 Months", price: "£320" },
+        { duration: "12 Months", price: "£620" },
+      ],
+    },
+    "2-Pack": {
+      name: "Fitness Enthusiast - Training + One More",
+      packType: "2-Pack: Training + Nutrition OR Psychology",
+      options: [
+        { duration: "1 Month", price: "£110" },
+        { duration: "3 Months", price: "£295" },
+        { duration: "6 Months", price: "£545" },
+        { duration: "12 Months", price: "£1050" },
+      ],
+    },
+    "3-Pack": {
+      name: "Fitness Enthusiast - Complete Package",
+      packType: "3-Pack: Training + Nutrition + Psychology",
+      options: [
+        { duration: "1 Month", price: "£130" },
+        { duration: "3 Months", price: "£370" },
+        { duration: "6 Months", price: "£680" },
+        { duration: "12 Months", price: "£1200" },
+      ],
+    },
+  };
+
+  const handleOpenDialog = (packKey: string) => {
+    setSelectedPlan(planConfigs[packKey]);
+    setDialogOpen(true);
+  };
+
+  const handleAddToCart = (duration: string, price: string) => {
+    if (!selectedPlan) return;
     addItem({
-      id: `fitness-${planName}-${duration}`,
-      name: `Fitness Enthusiast - ${planName}`,
+      id: `fitness-${selectedPlan.name}-${duration}`,
+      name: selectedPlan.name,
       price: price,
       duration: duration,
       category: "fitness",
-      packType: planName,
+      packType: selectedPlan.packType,
       quantity: 1,
     });
     toast({
       title: "Added to cart!",
-      description: `${planName} (${duration}) has been added to your cart.`,
+      description: `${selectedPlan.name} (${duration}) has been added to your cart.`,
     });
   };
 
@@ -135,7 +184,7 @@ const NormalPeopleCategory = () => {
                 </div>
                 <Button 
                   className="w-full mt-6"
-                  onClick={() => handleAddToCart("Fitness Enthusiast Monthly 1-Pack", "1 Month", "£65")}
+                  onClick={() => handleOpenDialog("1-Pack")}
                 >
                   Select Plan
                 </Button>
@@ -192,7 +241,7 @@ const NormalPeopleCategory = () => {
                 </div>
                 <Button 
                   className="w-full mt-6"
-                  onClick={() => handleAddToCart("Fitness Enthusiast Monthly 2-Pack", "1 Month", "£110")}
+                  onClick={() => handleOpenDialog("2-Pack")}
                 >
                   Select Plan
                 </Button>
@@ -249,7 +298,7 @@ const NormalPeopleCategory = () => {
                 </div>
                 <Button 
                   className="w-full mt-6"
-                  onClick={() => handleAddToCart("Fitness Enthusiast Monthly 3-Pack", "1 Month", "£130")}
+                  onClick={() => handleOpenDialog("3-Pack")}
                 >
                   Select Plan
                 </Button>
@@ -293,6 +342,15 @@ const NormalPeopleCategory = () => {
           </Card>
         </div>
       </div>
+
+      <DurationSelectionDialog
+        open={dialogOpen}
+        onOpenChange={setDialogOpen}
+        planName={selectedPlan?.name || ""}
+        packType={selectedPlan?.packType || ""}
+        options={selectedPlan?.options || []}
+        onSelect={handleAddToCart}
+      />
 
       <ScrollToTop />
       <Footer />

@@ -7,7 +7,14 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { useCart } from "@/contexts/CartContext";
 import footballImage from "@/assets/services/football-training.jpg";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { DurationSelectionDialog } from "@/components/DurationSelectionDialog";
+
+interface PlanConfig {
+  name: string;
+  packType: string;
+  options: { duration: string; price: string }[];
+}
 
 const FootballTrainingCategory = () => {
   const { toast } = useToast();
@@ -52,10 +59,56 @@ const FootballTrainingCategory = () => {
     { name: "20 Pack", price: "£1190", priceNum: 1190 },
   ];
 
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState<PlanConfig | null>(null);
+
+  const planConfigs: Record<string, PlanConfig> = {
+    "1-Pack": {
+      name: "Football Training - Monthly 1-Pack",
+      packType: "1-Pack: Football Training",
+      options: [
+        { duration: "1 Month", price: "£65" },
+        { duration: "3 Months", price: "£175" },
+        { duration: "6 Months", price: "£320" },
+        { duration: "12 Months", price: "£620" },
+      ],
+    },
+    "2-Pack": {
+      name: "Football Training - Monthly 2-Pack",
+      packType: "2-Pack: Football + Gym OR Nutrition",
+      options: [
+        { duration: "1 Month", price: "£110" },
+        { duration: "3 Months", price: "£295" },
+        { duration: "6 Months", price: "£545" },
+        { duration: "12 Months", price: "£1050" },
+      ],
+    },
+    "3-Pack": {
+      name: "Football Training - Monthly 3-Pack",
+      packType: "3-Pack: Football + Gym + Nutrition",
+      options: [
+        { duration: "1 Month", price: "£130" },
+        { duration: "3 Months", price: "£370" },
+        { duration: "6 Months", price: "£680" },
+        { duration: "12 Months", price: "£1200" },
+      ],
+    },
+  };
+
+  const handleOpenDialog = (packKey: string) => {
+    setSelectedPlan(planConfigs[packKey]);
+    setDialogOpen(true);
+  };
+
+  const handleSelectPlan = (duration: string, price: string) => {
+    if (!selectedPlan) return;
+    handleAddToCart(selectedPlan.name, duration, price);
+  };
+
   const handleAddToCart = (name: string, duration: string, price: string) => {
     addItem({
       id: `football-${name.replace(/\s+/g, '-')}-${duration}`,
-      name: `Football Training - ${name}`,
+      name: name,
       price: price,
       duration: duration,
       category: "football",
@@ -282,7 +335,7 @@ const FootballTrainingCategory = () => {
                 </div>
                 <Button 
                   className="w-full mt-6"
-                  onClick={() => handleAddToCart("Monthly 1-Pack", "1 Month", "£65")}
+                  onClick={() => handleOpenDialog("1-Pack")}
                 >
                   Select Plan
                 </Button>
@@ -339,7 +392,7 @@ const FootballTrainingCategory = () => {
                 </div>
                 <Button 
                   className="w-full mt-6"
-                  onClick={() => handleAddToCart("Monthly 2-Pack", "1 Month", "£110")}
+                  onClick={() => handleOpenDialog("2-Pack")}
                 >
                   Select Plan
                 </Button>
@@ -396,7 +449,7 @@ const FootballTrainingCategory = () => {
                 </div>
                 <Button 
                   className="w-full mt-6"
-                  onClick={() => handleAddToCart("Monthly 3-Pack", "1 Month", "£130")}
+                  onClick={() => handleOpenDialog("3-Pack")}
                 >
                   Select Plan
                 </Button>
@@ -440,6 +493,15 @@ const FootballTrainingCategory = () => {
           </Card>
         </div>
       </div>
+
+      <DurationSelectionDialog
+        open={dialogOpen}
+        onOpenChange={setDialogOpen}
+        planName={selectedPlan?.name || ""}
+        packType={selectedPlan?.packType || ""}
+        options={selectedPlan?.options || []}
+        onSelect={handleSelectPlan}
+      />
 
       <ScrollToTop />
       <Footer />
