@@ -8,7 +8,14 @@ import { useCart } from "@/contexts/CartContext";
 import { useToast } from "@/hooks/use-toast";
 import eliteImage1 from "@/assets/elite-athlete-1.jpg";
 import eliteImage2 from "@/assets/elite-athlete-2.jpg";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { DurationSelectionDialog } from "@/components/DurationSelectionDialog";
+
+interface PlanConfig {
+  name: string;
+  packType: string;
+  options: { duration: string; price: string; discount?: string }[];
+}
 
 const EliteAthletesCategory = () => {
   const { addItem } = useCart();
@@ -25,19 +32,91 @@ const EliteAthletesCategory = () => {
     }
   }, []);
 
-  const handleAddToCart = (planName: string, duration: string, price: string) => {
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState<PlanConfig | null>(null);
+
+  const planConfigs: Record<string, PlanConfig> = {
+    "elite-1-pack": {
+      name: "Elite 1-Pack (1/week)",
+      packType: "Single Component - 1 in-person session/week",
+      options: [
+        { duration: "1 Month", price: "£150" },
+        { duration: "3 Months", price: "£405", discount: "10% off" },
+        { duration: "6 Months", price: "£765", discount: "15% off" },
+        { duration: "12 Months", price: "£1440", discount: "20% off" },
+      ],
+    },
+    "elite-2-pack": {
+      name: "Elite 2-Pack (1/week)",
+      packType: "Two Components - 2 in-person sessions/week",
+      options: [
+        { duration: "1 Month", price: "£250" },
+        { duration: "3 Months", price: "£675", discount: "10% off" },
+        { duration: "6 Months", price: "£1275", discount: "15% off" },
+        { duration: "12 Months", price: "£2400", discount: "20% off" },
+      ],
+    },
+    "elite-3-pack": {
+      name: "Elite 3-Pack (1/week)",
+      packType: "Complete Package - 3 in-person sessions/week",
+      options: [
+        { duration: "1 Month", price: "£350" },
+        { duration: "3 Months", price: "£945", discount: "10% off" },
+        { duration: "6 Months", price: "£1785", discount: "15% off" },
+        { duration: "12 Months", price: "£3360", discount: "20% off" },
+      ],
+    },
+    "premium-1-pack": {
+      name: "Premium Elite 1-Pack (2/week)",
+      packType: "Single Component - 2 in-person sessions/week",
+      options: [
+        { duration: "1 Month", price: "£260" },
+        { duration: "3 Months", price: "£702", discount: "10% off" },
+        { duration: "6 Months", price: "£1326", discount: "15% off" },
+        { duration: "12 Months", price: "£2496", discount: "20% off" },
+      ],
+    },
+    "premium-2-pack": {
+      name: "Premium Elite 2-Pack (2/week)",
+      packType: "Two Components - 4 in-person sessions/week",
+      options: [
+        { duration: "1 Month", price: "£450" },
+        { duration: "3 Months", price: "£1215", discount: "10% off" },
+        { duration: "6 Months", price: "£2295", discount: "15% off" },
+        { duration: "12 Months", price: "£4320", discount: "20% off" },
+      ],
+    },
+    "premium-3-pack": {
+      name: "Premium Elite 3-Pack (2/week)",
+      packType: "Complete Package - 6 in-person sessions/week",
+      options: [
+        { duration: "1 Month", price: "£620" },
+        { duration: "3 Months", price: "£1674", discount: "10% off" },
+        { duration: "6 Months", price: "£3162", discount: "15% off" },
+        { duration: "12 Months", price: "£5952", discount: "20% off" },
+      ],
+    },
+  };
+
+  const handleOpenDialog = (packKey: string) => {
+    setSelectedPlan(planConfigs[packKey]);
+    setDialogOpen(true);
+  };
+
+  const handleAddToCart = (duration: string, price: string) => {
+    if (!selectedPlan) return;
     addItem({
-      id: `elite-${planName}-${duration}`,
-      name: `Elite Athlete - ${planName}`,
+      id: `elite-${selectedPlan.name}-${duration}`,
+      name: `Elite Athlete - ${selectedPlan.name}`,
       price: price,
       duration: duration,
       category: "elite",
-      packType: planName,
+      packType: selectedPlan.packType,
       quantity: 1,
     });
     toast({
       title: "Added to cart!",
-      description: `${planName} (${duration}) has been added to your cart.`,
+      description: `${selectedPlan.name} (${duration}) has been added to your cart.`,
     });
   };
 
@@ -142,7 +221,7 @@ const EliteAthletesCategory = () => {
                 </div>
                 <Button 
                   className="w-full mt-6"
-                  onClick={() => handleAddToCart("Elite 1-Pack (1/week)", "1 Month", "£150")}
+                  onClick={() => handleOpenDialog("elite-1-pack")}
                 >
                   Select Plan
                 </Button>
@@ -208,7 +287,7 @@ const EliteAthletesCategory = () => {
                 </div>
                 <Button 
                   className="w-full mt-6"
-                  onClick={() => handleAddToCart("Elite 2-Pack (1/week)", "1 Month", "£250")}
+                  onClick={() => handleOpenDialog("elite-2-pack")}
                 >
                   Select Plan
                 </Button>
@@ -274,7 +353,7 @@ const EliteAthletesCategory = () => {
                 </div>
                 <Button 
                   className="w-full mt-6"
-                  onClick={() => handleAddToCart("Elite 3-Pack (1/week)", "1 Month", "£350")}
+                  onClick={() => handleOpenDialog("elite-3-pack")}
                 >
                   Select Plan
                 </Button>
@@ -349,7 +428,7 @@ const EliteAthletesCategory = () => {
                 </div>
                 <Button 
                   className="w-full mt-6"
-                  onClick={() => handleAddToCart("Elite Premium 1-Pack (2/week)", "1 Month", "£260")}
+                  onClick={() => handleOpenDialog("premium-1-pack")}
                 >
                   Select Plan
                 </Button>
@@ -415,7 +494,7 @@ const EliteAthletesCategory = () => {
                 </div>
                 <Button 
                   className="w-full mt-6"
-                  onClick={() => handleAddToCart("Elite Premium 2-Pack (2/week)", "1 Month", "£450")}
+                  onClick={() => handleOpenDialog("premium-2-pack")}
                 >
                   Select Plan
                 </Button>
@@ -481,7 +560,7 @@ const EliteAthletesCategory = () => {
                 </div>
                 <Button 
                   className="w-full mt-6"
-                  onClick={() => handleAddToCart("Elite Premium 3-Pack (2/week)", "1 Month", "£650")}
+                  onClick={() => handleOpenDialog("premium-3-pack")}
                 >
                   Select Plan
                 </Button>
@@ -500,6 +579,15 @@ const EliteAthletesCategory = () => {
           </Card>
         </div>
       </div>
+
+      <DurationSelectionDialog
+        open={dialogOpen}
+        onOpenChange={setDialogOpen}
+        planName={selectedPlan?.name || ""}
+        packType={selectedPlan?.packType || ""}
+        options={selectedPlan?.options || []}
+        onSelect={handleAddToCart}
+      />
 
       <ScrollToTop />
       <Footer />
