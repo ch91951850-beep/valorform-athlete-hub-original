@@ -34,8 +34,8 @@ export const Footer = () => {
               <Link to="/categories/elite-athletes" className="text-muted-foreground hover:text-primary transition-colors">
                 Elite Athlete Plans
               </Link>
-              <Link to="/reviews" className="text-muted-foreground hover:text-primary transition-colors">
-                Reviews
+              <Link to="/case-study" className="text-muted-foreground hover:text-primary transition-colors">
+                Case Study
               </Link>
             </div>
           </div>
