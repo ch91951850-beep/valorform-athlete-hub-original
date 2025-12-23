@@ -20,6 +20,7 @@ const VO2Max = () => {
       duration: "Single Session",
       category: "service",
       quantity: 1,
+      priceId: "price_1ShdfRCG0ladOQmHunc7yDVZ",
     });
     toast({
       title: "Added to cart!",

@@ -6,8 +6,29 @@ import { Button } from "@/components/ui/button";
 import { Target, TrendingUp, BarChart3, Droplet } from "lucide-react";
 import lactateTestImage from "@/assets/services/lactate-test.jpg";
 import { Link } from "react-router-dom";
+import { useCart } from "@/contexts/CartContext";
+import { useToast } from "@/hooks/use-toast";
 
 const LactateTest = () => {
+  const { addItem } = useCart();
+  const { toast } = useToast();
+
+  const handleAddToCart = () => {
+    addItem({
+      id: "lactate-test-single",
+      name: "Lactate Threshold Test",
+      price: "£50",
+      duration: "Single Session",
+      category: "service",
+      quantity: 1,
+      priceId: "price_1ShdfsCG0ladOQmHrZEtFxMt",
+    });
+    toast({
+      title: "Added to cart!",
+      description: "Lactate Threshold Test has been added to your cart.",
+    });
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
@@ -86,8 +107,9 @@ const LactateTest = () => {
               <Button 
                 className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
                 size="lg"
+                onClick={handleAddToCart}
               >
-                Book Lactate Test
+                Add to Cart
               </Button>
             </CardContent>
           </Card>
