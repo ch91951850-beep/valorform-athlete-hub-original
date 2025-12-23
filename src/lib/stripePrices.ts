@@ -9,67 +9,66 @@ export interface PriceMapping {
   };
 }
 
-// Note: These price IDs map to the Stripe products created
-// The prices in ViewPlans.tsx should match these Stripe products
+// Price IDs matching the actual website prices
 export const STRIPE_PRICES: PriceMapping = {
   fitness: {
     "1-Pack": {
-      "1 Month": "price_1ShdEuCG0ladOQmHq9X8RLJz",
-      "3 Months": "price_1ShdK6CG0ladOQmH6tmz2ZNQ",
-      "6 Months": "price_1ShdKkCG0ladOQmHn1epLJZL",
-      "12 Months": "price_1ShdL2CG0ladOQmHPgY3UtjV",
+      "1 Month": "price_1ShdYDCG0ladOQmHcRIN4Fer",      // £65
+      "3 Months": "price_1Shda4CG0ladOQmHJ1OH571B",     // £175
+      "6 Months": "price_1ShdaxCG0ladOQmHH3AL85gv",     // £320
+      "12 Months": "price_1ShdcFCG0ladOQmH87mvNyxS",    // £620
     },
     "2-Pack": {
-      "1 Month": "price_1ShdFbCG0ladOQmH3Dy6F3bD",
-      "3 Months": "price_1ShdLDCG0ladOQmHAg6H05af",
-      "6 Months": "price_1ShdLLCG0ladOQmHtMJkhytv",
-      "12 Months": "price_1ShdLXCG0ladOQmHVRKET20T",
+      "1 Month": "price_1ShdYOCG0ladOQmHqj2lWIGO",      // £110
+      "3 Months": "price_1ShdaKCG0ladOQmHCNkxf8oo",     // £295
+      "6 Months": "price_1ShdbKCG0ladOQmHDr7GYqDm",     // £545
+      "12 Months": "price_1ShdcTCG0ladOQmHq1MxUHjh",    // £1,050
     },
     "3-Pack": {
-      "1 Month": "price_1ShdGMCG0ladOQmH7sljJiDF",
-      "3 Months": "price_1ShdLkCG0ladOQmHaBNlT7GU",
-      "6 Months": "price_1ShdM0CG0ladOQmHUxIfnWkY",
-      "12 Months": "price_1ShdMBCG0ladOQmHliXEVT9W",
+      "1 Month": "price_1ShdZKCG0ladOQmHlb5h84Vp",      // £130
+      "3 Months": "price_1ShdaXCG0ladOQmHgKpq0aIz",     // £370
+      "6 Months": "price_1ShdbnCG0ladOQmHoWKJYAMR",     // £680
+      "12 Months": "price_1ShdcjCG0ladOQmHs1XMa9aL",    // £1,200
     },
   },
   elite: {
     "1-Pack": {
-      "1 Month": "price_1ShdGqCG0ladOQmHfsMhCXYp",
-      "3 Months": "price_1ShdMOCG0ladOQmHYSIpyAr6",
-      "6 Months": "price_1ShdMdCG0ladOQmHXhqFeULU",
-      "12 Months": "price_1ShdMzCG0ladOQmHKAApQSvG",
+      "1 Month": "price_1ShdGqCG0ladOQmHfsMhCXYp",      // £150
+      "3 Months": "price_1ShdMOCG0ladOQmHYSIpyAr6",     // £405
+      "6 Months": "price_1ShdMdCG0ladOQmHXhqFeULU",     // £765
+      "12 Months": "price_1ShdMzCG0ladOQmHKAApQSvG",    // £1,440
     },
     "2-Pack": {
-      "1 Month": "price_1ShdH6CG0ladOQmHOUqqSGPR",
-      "3 Months": "price_1ShdNACG0ladOQmH66REKVqr",
-      "6 Months": "price_1ShdNMCG0ladOQmHIsgxDR1e",
-      "12 Months": "price_1ShdNbCG0ladOQmHKsIjjN6Z",
+      "1 Month": "price_1ShdH6CG0ladOQmHOUqqSGPR",      // £250
+      "3 Months": "price_1ShdNACG0ladOQmH66REKVqr",     // £675
+      "6 Months": "price_1ShdNMCG0ladOQmHIsgxDR1e",     // £1,275
+      "12 Months": "price_1ShdNbCG0ladOQmHKsIjjN6Z",    // £2,400
     },
     "3-Pack": {
-      "1 Month": "price_1ShdHsCG0ladOQmHaQcCkpZp",
-      "3 Months": "price_1ShdNkCG0ladOQmHvSHlZP7m",
-      "6 Months": "price_1ShdNtCG0ladOQmHwCw9pPbT",
-      "12 Months": "price_1ShdO6CG0ladOQmHJjhdbOif",
+      "1 Month": "price_1ShdHsCG0ladOQmHaQcCkpZp",      // £350
+      "3 Months": "price_1ShdNkCG0ladOQmHvSHlZP7m",     // £945
+      "6 Months": "price_1ShdNtCG0ladOQmHwCw9pPbT",     // £1,785
+      "12 Months": "price_1ShdO6CG0ladOQmHJjhdbOif",    // £3,360
     },
   },
   football: {
     "1-Pack": {
-      "1 Month": "price_1ShdIHCG0ladOQmHACCLhS8M",
-      "3 Months": "price_1ShdOHCG0ladOQmHYmjAUXyb",
-      "6 Months": "price_1ShdOUCG0ladOQmH6pp7AqBz",
-      "12 Months": "price_1ShdOdCG0ladOQmHYsTwlDSW",
+      "1 Month": "price_1ShdIHCG0ladOQmHACCLhS8M",      // £150
+      "3 Months": "price_1ShdOHCG0ladOQmHYmjAUXyb",     // £405
+      "6 Months": "price_1ShdOUCG0ladOQmH6pp7AqBz",     // £765
+      "12 Months": "price_1ShdOdCG0ladOQmHYsTwlDSW",    // £1,440
     },
     "2-Pack": {
-      "1 Month": "price_1ShdIeCG0ladOQmHwwWArqJN",
-      "3 Months": "price_1ShdOsCG0ladOQmHnwW14dTy",
-      "6 Months": "price_1ShdP9CG0ladOQmHFKbpBuFl",
-      "12 Months": "price_1ShdPJCG0ladOQmHfnzqJCQq",
+      "1 Month": "price_1ShdIeCG0ladOQmHwwWArqJN",      // £250
+      "3 Months": "price_1ShdOsCG0ladOQmHnwW14dTy",     // £675
+      "6 Months": "price_1ShdP9CG0ladOQmHFKbpBuFl",     // £1,275
+      "12 Months": "price_1ShdPJCG0ladOQmHfnzqJCQq",    // £2,400
     },
     "3-Pack": {
-      "1 Month": "price_1ShdIsCG0ladOQmHePugqQ0Z",
-      "3 Months": "price_1ShdPTCG0ladOQmHbvkj0OvD",
-      "6 Months": "price_1ShdPlCG0ladOQmHkgS2CbTy",
-      "12 Months": "price_1ShdPuCG0ladOQmHEDKxwJqX",
+      "1 Month": "price_1ShdIsCG0ladOQmHePugqQ0Z",      // £350
+      "3 Months": "price_1ShdPTCG0ladOQmHbvkj0OvD",     // £945
+      "6 Months": "price_1ShdPlCG0ladOQmHkgS2CbTy",     // £1,785
+      "12 Months": "price_1ShdPuCG0ladOQmHEDKxwJqX",    // £3,360
     },
   },
 };
