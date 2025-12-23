@@ -3,11 +3,27 @@ import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Target, TrendingUp, BarChart3, Scale } from "lucide-react";
+import { Target, TrendingUp, BarChart3, Scale, ShoppingCart } from "lucide-react";
 import fatAnalysisImage from "@/assets/services/fat-analysis.jpg";
 import { Link } from "react-router-dom";
+import { useCart } from "@/contexts/CartContext";
+import { toast } from "sonner";
 
 const FatAnalysis = () => {
+  const { addItem } = useCart();
+
+  const handleAddToCart = () => {
+    addItem({
+      id: "fat-analysis",
+      name: "Fat Analysis Test",
+      price: "£30",
+      duration: "Single Session",
+      category: "service",
+      quantity: 1,
+      priceId: "price_1ShdioCG0ladOQmHKJLUSfzv",
+    });
+    toast.success("Fat Analysis Test added to cart!");
+  };
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
@@ -86,8 +102,10 @@ const FatAnalysis = () => {
               <Button 
                 className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
                 size="lg"
+                onClick={handleAddToCart}
               >
-                Book Fat Analysis
+                <ShoppingCart className="mr-2 h-5 w-5" />
+                Add to Cart
               </Button>
             </CardContent>
           </Card>

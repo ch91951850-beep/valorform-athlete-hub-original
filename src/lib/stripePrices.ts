@@ -79,6 +79,7 @@ export const SERVICE_PRICES: { [key: string]: string } = {
   "body-weight-test": "price_1ShdfeCG0ladOQmHr8FMCfy7",      // £20
   "lactate-test": "price_1ShdfsCG0ladOQmHrZEtFxMt",          // £50
   "performance-diagnostic": "price_1Shdg4CG0ladOQmHKhQ2iEPk", // £25
+  "fat-analysis": "price_1ShdioCG0ladOQmHKJLUSfzv",          // £30
 };
 export function getStripePriceId(
   category: string,
