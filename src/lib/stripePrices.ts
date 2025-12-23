@@ -9,6 +9,8 @@ export interface PriceMapping {
   };
 }
 
+// Note: These price IDs map to the Stripe products created
+// The prices in ViewPlans.tsx should match these Stripe products
 export const STRIPE_PRICES: PriceMapping = {
   fitness: {
     "1-Pack": {
@@ -81,10 +83,14 @@ export function getStripePriceId(
   const categoryPrices = STRIPE_PRICES[category.toLowerCase()];
   if (!categoryPrices) return null;
 
-  const packPrices = categoryPrices[packType];
+  // Normalize pack type
+  const normalizedPackType = normalizePackType(packType);
+  const packPrices = categoryPrices[normalizedPackType];
   if (!packPrices) return null;
 
-  return packPrices[duration] || null;
+  // Normalize duration
+  const normalizedDuration = normalizeDuration(duration);
+  return packPrices[normalizedDuration] || null;
 }
 
 // Helper function to normalize duration string
@@ -107,14 +113,21 @@ export function normalizeDuration(duration: string): string {
 
 // Helper function to normalize pack type
 export function normalizePackType(packType: string): string {
-  if (packType.includes("1") || packType.toLowerCase().includes("one")) {
+  // Handle various pack type formats
+  if (packType.includes("1") && (packType.toLowerCase().includes("pack") || packType.toLowerCase().includes("session"))) {
     return "1-Pack";
   }
-  if (packType.includes("2") || packType.toLowerCase().includes("two")) {
+  if (packType.includes("2") && (packType.toLowerCase().includes("pack") || packType.toLowerCase().includes("session"))) {
     return "2-Pack";
   }
-  if (packType.includes("3") || packType.toLowerCase().includes("three")) {
+  if (packType.includes("3") && (packType.toLowerCase().includes("pack") || packType.toLowerCase().includes("session"))) {
     return "3-Pack";
   }
+  
+  // Handle "1 Pack", "2 Packs", "3 Packs" format
+  if (packType === "1 Pack") return "1-Pack";
+  if (packType === "2 Packs") return "2-Pack";
+  if (packType === "3 Packs") return "3-Pack";
+  
   return packType;
 }

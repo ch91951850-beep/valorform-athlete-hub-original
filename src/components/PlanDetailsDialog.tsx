@@ -8,7 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Check } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { toast } from "@/hooks/use-toast";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { getStripePriceId } from "@/lib/stripePrices";
 
 interface PlanDetails {
   id: string;
@@ -33,6 +34,9 @@ export const PlanDetailsDialog = ({ open, onOpenChange, plan }: PlanDetailsDialo
   const handleAddToCart = () => {
     if (!plan) return;
     
+    // Get the Stripe price ID for this plan
+    const priceId = getStripePriceId(plan.category, plan.packType, plan.duration);
+    
     addItem({
       id: plan.id,
       name: plan.name,
@@ -41,6 +45,7 @@ export const PlanDetailsDialog = ({ open, onOpenChange, plan }: PlanDetailsDialo
       category: plan.category,
       packType: plan.packType,
       quantity: 1,
+      priceId: priceId || undefined,
     });
     
     onOpenChange(false);
