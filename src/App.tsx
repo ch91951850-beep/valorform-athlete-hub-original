@@ -30,6 +30,7 @@ import FootballTrainingCategory from "./pages/categories/FootballTrainingCategor
 import WhatAreWeDoing from "./pages/WhatAreWeDoing";
 import Checkout from "./pages/Checkout";
 import MemberDashboard from "./pages/MemberDashboard";
+import PaymentSuccess from "./pages/PaymentSuccess";
 
 const queryClient = new QueryClient();
 
@@ -66,6 +67,7 @@ const App = () => (
           <Route path="/categories/football-training" element={<FootballTrainingCategory />} />
           <Route path="/what-are-we-doing" element={<WhatAreWeDoing />} />
           <Route path="/checkout" element={<Checkout />} />
+          <Route path="/payment-success" element={<PaymentSuccess />} />
           <Route path="/dashboard" element={<MemberDashboard />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

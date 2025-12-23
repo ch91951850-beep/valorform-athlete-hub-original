@@ -4,34 +4,99 @@ import { ScrollToTop } from "@/components/ScrollToTop";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/contexts/CartContext";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { useNavigate } from "react-router-dom";
+import { supabase } from "@/integrations/supabase/client";
+import { Loader2, CreditCard, Trash2 } from "lucide-react";
+import { getStripePriceId, normalizeDuration, normalizePackType } from "@/lib/stripePrices";
 
 const Checkout = () => {
-  const { items, clearCart } = useCart();
-  const [paymentMethod, setPaymentMethod] = useState("");
+  const { items, clearCart, removeItem } = useCart();
+  const [email, setEmail] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
   const navigate = useNavigate();
 
-  const handleCheckout = () => {
-    if (!paymentMethod) {
+  const handleCheckout = async () => {
+    if (!email || !email.includes("@")) {
       toast({
-        title: "Please select a payment method",
+        title: "Please enter a valid email",
+        description: "We need your email to send you the confirmation.",
         variant: "destructive",
       });
       return;
     }
 
-    toast({
-      title: "Order Confirmed!",
-      description: `Your order has been placed. Payment method: ${paymentMethod}`,
+    // Build Stripe line items
+    const stripeItems = items.map(item => {
+      // Try to get the price ID from the item or look it up
+      let priceId = item.priceId;
+      
+      if (!priceId && item.packType && item.duration) {
+        const normalizedDuration = normalizeDuration(item.duration);
+        const normalizedPackType = normalizePackType(item.packType);
+        priceId = getStripePriceId(item.category, normalizedPackType, normalizedDuration) || undefined;
+      }
+
+      if (!priceId) {
+        console.warn(`No price ID found for item: ${item.name}`, item);
+      }
+
+      return {
+        priceId,
+        quantity: item.quantity,
+        name: item.name,
+      };
     });
-    
-    clearCart();
-    navigate("/");
+
+    // Check if all items have price IDs
+    const itemsWithoutPriceId = stripeItems.filter(item => !item.priceId);
+    if (itemsWithoutPriceId.length > 0) {
+      toast({
+        title: "Some items cannot be processed",
+        description: `Please contact support for: ${itemsWithoutPriceId.map(i => i.name).join(", ")}`,
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsLoading(true);
+
+    try {
+      const { data, error } = await supabase.functions.invoke("create-payment", {
+        body: {
+          items: stripeItems,
+          customerEmail: email,
+        },
+      });
+
+      if (error) {
+        throw error;
+      }
+
+      if (data?.url) {
+        // Open Stripe checkout in new tab
+        window.open(data.url, "_blank");
+        toast({
+          title: "Redirecting to payment",
+          description: "A new tab has been opened for secure payment.",
+        });
+      } else {
+        throw new Error("No checkout URL received");
+      }
+    } catch (error) {
+      console.error("Checkout error:", error);
+      toast({
+        title: "Checkout failed",
+        description: error instanceof Error ? error.message : "Please try again later.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   if (items.length === 0) {
@@ -52,7 +117,7 @@ const Checkout = () => {
   const calculateTotal = () => {
     return items.reduce((total, item) => {
       const price = parseFloat(item.price.replace(/[£,]/g, ''));
-      return total + price;
+      return total + price * item.quantity;
     }, 0);
   };
 
@@ -74,12 +139,24 @@ const Checkout = () => {
                 {items.map((item) => (
                   <Card key={item.id} className="bg-card border-border">
                     <CardContent className="p-4">
-                      <h3 className="font-bold text-foreground">{item.name}</h3>
-                      <p className="text-sm text-muted-foreground">{item.duration}</p>
-                      {item.packType && (
-                        <p className="text-sm text-muted-foreground">{item.packType}</p>
-                      )}
-                      <p className="text-lg font-bold text-primary mt-2">{item.price}</p>
+                      <div className="flex justify-between items-start">
+                        <div>
+                          <h3 className="font-bold text-foreground">{item.name}</h3>
+                          <p className="text-sm text-muted-foreground">{item.duration}</p>
+                          {item.packType && (
+                            <p className="text-sm text-muted-foreground">{item.packType}</p>
+                          )}
+                          <p className="text-lg font-bold text-primary mt-2">{item.price}</p>
+                        </div>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => removeItem(item.id)}
+                          className="text-muted-foreground hover:text-destructive"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
                     </CardContent>
                   </Card>
                 ))}
@@ -95,50 +172,53 @@ const Checkout = () => {
               </Card>
             </div>
 
-            {/* Payment Method */}
+            {/* Payment Section */}
             <div>
-              <h2 className="text-2xl font-bold mb-6 text-foreground">Payment Method</h2>
+              <h2 className="text-2xl font-bold mb-6 text-foreground">Your Details</h2>
               <Card className="bg-card border-border">
-                <CardContent className="p-6">
-                  <RadioGroup value={paymentMethod} onValueChange={setPaymentMethod}>
-                    <div className="space-y-4">
-                      <div className="flex items-center space-x-3 p-3 rounded-md border border-border hover:border-primary transition-colors cursor-pointer">
-                        <RadioGroupItem value="credit-card" id="credit-card" />
-                        <Label htmlFor="credit-card" className="cursor-pointer text-foreground">Credit Card</Label>
-                      </div>
-                      <div className="flex items-center space-x-3 p-3 rounded-md border border-border hover:border-primary transition-colors cursor-pointer">
-                        <RadioGroupItem value="debit-card" id="debit-card" />
-                        <Label htmlFor="debit-card" className="cursor-pointer text-foreground">Debit Card</Label>
-                      </div>
-                      <div className="flex items-center space-x-3 p-3 rounded-md border border-border hover:border-primary transition-colors cursor-pointer">
-                        <RadioGroupItem value="wise" id="wise" />
-                        <Label htmlFor="wise" className="cursor-pointer text-foreground">Wise</Label>
-                      </div>
-                      <div className="flex items-center space-x-3 p-3 rounded-md border border-border hover:border-primary transition-colors cursor-pointer">
-                        <RadioGroupItem value="revolut" id="revolut" />
-                        <Label htmlFor="revolut" className="cursor-pointer text-foreground">Revolut</Label>
-                      </div>
-                      <div className="flex items-center space-x-3 p-3 rounded-md border border-border hover:border-primary transition-colors cursor-pointer">
-                        <RadioGroupItem value="bank-transfer" id="bank-transfer" />
-                        <Label htmlFor="bank-transfer" className="cursor-pointer text-foreground">Bank Transfer</Label>
-                      </div>
-                      <div className="flex items-center space-x-3 p-3 rounded-md border border-border hover:border-primary transition-colors cursor-pointer">
-                        <RadioGroupItem value="google-pay" id="google-pay" />
-                        <Label htmlFor="google-pay" className="cursor-pointer text-foreground">Google Pay</Label>
-                      </div>
-                      <div className="flex items-center space-x-3 p-3 rounded-md border border-border hover:border-primary transition-colors cursor-pointer">
-                        <RadioGroupItem value="apple-pay" id="apple-pay" />
-                        <Label htmlFor="apple-pay" className="cursor-pointer text-foreground">Apple Pay</Label>
-                      </div>
+                <CardContent className="p-6 space-y-6">
+                  <div className="space-y-2">
+                    <Label htmlFor="email" className="text-foreground">Email Address</Label>
+                    <Input
+                      id="email"
+                      type="email"
+                      placeholder="your@email.com"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="bg-background"
+                    />
+                    <p className="text-xs text-muted-foreground">
+                      We'll send your confirmation and training details to this email.
+                    </p>
+                  </div>
+
+                  <div className="bg-muted/50 rounded-lg p-4">
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                      <CreditCard className="h-4 w-4" />
+                      <span>Secure payment powered by Stripe</span>
                     </div>
-                  </RadioGroup>
+                    <p className="text-xs text-muted-foreground mt-2">
+                      You'll be redirected to Stripe's secure payment page to complete your purchase.
+                    </p>
+                  </div>
 
                   <Button 
                     onClick={handleCheckout} 
-                    className="w-full mt-6 shadow-accent-glow"
+                    className="w-full shadow-accent-glow"
                     size="lg"
+                    disabled={isLoading}
                   >
-                    Complete Purchase
+                    {isLoading ? (
+                      <>
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        Processing...
+                      </>
+                    ) : (
+                      <>
+                        <CreditCard className="mr-2 h-4 w-4" />
+                        Proceed to Payment
+                      </>
+                    )}
                   </Button>
                 </CardContent>
               </Card>
