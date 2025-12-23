@@ -6,8 +6,29 @@ import { Button } from "@/components/ui/button";
 import { Target, TrendingUp, BarChart3, Zap } from "lucide-react";
 import performanceDiagnosticImage from "@/assets/services/performance-diagnostic.jpg";
 import { Link } from "react-router-dom";
+import { useCart } from "@/contexts/CartContext";
+import { useToast } from "@/hooks/use-toast";
 
 const PerformanceDiagnostic = () => {
+  const { addItem } = useCart();
+  const { toast } = useToast();
+
+  const handleAddToCart = () => {
+    addItem({
+      id: "performance-diagnostic-single",
+      name: "Performance Diagnostic Session",
+      price: "£25",
+      duration: "Single Session",
+      category: "service",
+      quantity: 1,
+      priceId: "price_1Shdg4CG0ladOQmHKhQ2iEPk",
+    });
+    toast({
+      title: "Added to cart!",
+      description: "Performance Diagnostic Session has been added to your cart.",
+    });
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
@@ -83,13 +104,22 @@ const PerformanceDiagnostic = () => {
                 </div>
               </div>
 
-              <div className="mb-6">
+              <Button 
+                className="w-full bg-primary text-primary-foreground hover:bg-primary/90 mb-4"
+                size="lg"
+                onClick={handleAddToCart}
+              >
+                Add to Cart
+              </Button>
+
+              <div>
                 <h3 className="text-lg font-semibold text-foreground mb-2">Monthly Programs</h3>
                 <p className="text-muted-foreground mb-4">Get the best value with our comprehensive monthly programs</p>
                 
                 <Button 
                   asChild
-                  className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
+                  variant="outline"
+                  className="w-full"
                   size="lg"
                 >
                   <Link to="/categories/elite-athletes">Elite Athlete Plans</Link>

@@ -6,8 +6,29 @@ import { Button } from "@/components/ui/button";
 import { Target, TrendingUp, BarChart3, Weight } from "lucide-react";
 import bodyWeightImage from "@/assets/services/body-weight.jpg";
 import { Link } from "react-router-dom";
+import { useCart } from "@/contexts/CartContext";
+import { useToast } from "@/hooks/use-toast";
 
 const FullBodyWeight = () => {
+  const { addItem } = useCart();
+  const { toast } = useToast();
+
+  const handleAddToCart = () => {
+    addItem({
+      id: "body-weight-test-single",
+      name: "Full Body Weight Test",
+      price: "£20",
+      duration: "Single Session",
+      category: "service",
+      quantity: 1,
+      priceId: "price_1ShdfeCG0ladOQmHr8FMCfy7",
+    });
+    toast({
+      title: "Added to cart!",
+      description: "Full Body Weight Test has been added to your cart.",
+    });
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
@@ -86,8 +107,9 @@ const FullBodyWeight = () => {
               <Button 
                 className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
                 size="lg"
+                onClick={handleAddToCart}
               >
-                Book Body Weight Test
+                Add to Cart
               </Button>
             </CardContent>
           </Card>
