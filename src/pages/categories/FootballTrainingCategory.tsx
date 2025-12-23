@@ -457,6 +457,17 @@ const FootballTrainingCategory = () => {
             </Card>
           </div>
 
+          <div className="text-center mb-12">
+            <Button 
+              variant="outline"
+              size="lg"
+              className="shadow-accent-glow"
+              onClick={() => window.location.href = '/view-plans#football'}
+            >
+              View All Pricing & Packs
+            </Button>
+          </div>
+
           <div className="bg-card border border-border rounded-lg p-6 mb-12">
             <h3 className="text-xl font-bold mb-3 text-foreground">In-Person Session Benefits (6 & 12 Month Plans):</h3>
             <p className="text-muted-foreground mb-4">
