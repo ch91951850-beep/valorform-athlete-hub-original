@@ -8,6 +8,7 @@ export interface CartItem {
   category: 'fitness' | 'elite' | 'football' | 'team' | 'service';
   packType?: string;
   quantity: number;
+  priceId?: string; // Stripe price ID
 }
 
 interface CartContextType {

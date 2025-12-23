@@ -1,1 +1,7 @@
 project_id = "xlsfqlezabkohyqoutac"
+
+[functions.send-newsletter-confirmation]
+verify_jwt = false
+
+[functions.create-payment]
+verify_jwt = false
