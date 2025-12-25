@@ -5,7 +5,7 @@ export interface CartItem {
   name: string;
   price: string;
   duration: string;
-  category: 'fitness' | 'elite' | 'football' | 'team' | 'service';
+  category: 'fitness' | 'elite' | 'football' | 'team' | 'service' | 'nutrition';
   packType?: string;
   quantity: number;
   priceId?: string; // Stripe price ID

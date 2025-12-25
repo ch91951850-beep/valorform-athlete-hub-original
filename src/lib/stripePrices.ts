@@ -81,6 +81,14 @@ export const SERVICE_PRICES: { [key: string]: string } = {
   "performance-diagnostic": "price_1Shdg4CG0ladOQmHKhQ2iEPk", // £25
   "fat-analysis": "price_1ShdioCG0ladOQmHKJLUSfzv",          // £30
 };
+
+// Football session pack prices
+export const FOOTBALL_SESSION_PRICES: { [key: string]: string } = {
+  "solo-session": "price_1ShoppCG0ladOQmH1eKhONb3",          // £35
+  "dual-force-session": "price_1ShppxCG0ladOQmHRSOWeLPP",    // £50
+  "elite-trio-session": "price_1SiEhzCG0ladOQmH5S5p1hWo",    // £60
+  "striker-session": "price_1SiFNsCG0ladOQmHT2ZolX29",       // £65
+};
 export function getStripePriceId(
   category: string,
   packType: string,
