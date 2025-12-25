@@ -80,6 +80,7 @@ export const SERVICE_PRICES: { [key: string]: string } = {
   "lactate-test": "price_1ShdfsCG0ladOQmHrZEtFxMt",          // £50
   "performance-diagnostic": "price_1Shdg4CG0ladOQmHKhQ2iEPk", // £25
   "fat-analysis": "price_1ShdioCG0ladOQmHKJLUSfzv",          // £30
+  "psychology-session": "price_1SiFUTCG0ladOQmHovE1npGG",    // £40
 };
 
 // Football session pack prices
