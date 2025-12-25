@@ -90,6 +90,44 @@ export const FOOTBALL_SESSION_PRICES: { [key: string]: string } = {
   "elite-trio-session": "price_1SiEhzCG0ladOQmH5S5p1hWo",    // £60
   "striker-session": "price_1SiFNsCG0ladOQmHT2ZolX29",       // £65
 };
+
+// Premium Elite prices (2 sessions/week per component)
+export const PREMIUM_ELITE_PRICES: PriceMapping = {
+  premium: {
+    "1-Pack": {
+      "1 Month": "price_1SiFYjCG0ladOQmHQYbAIIBx",      // £260
+      "3 Months": "price_1SiFZHCG0ladOQmHhju1NhnD",     // £702
+      "6 Months": "price_1SiFZTCG0ladOQmHgxgYktTC",     // £1,326
+      "12 Months": "price_1SiFdaCG0ladOQmHrrArdeQd",    // £2,496
+    },
+    "2-Pack": {
+      "1 Month": "price_1SiFdyCG0ladOQmHQBtYYMvY",      // £450
+      "3 Months": "price_1SiFeuCG0ladOQmH1gVeH5sz",     // £1,215
+      "6 Months": "price_1SiFfJCG0ladOQmHUvLLDo2A",     // £2,295
+      "12 Months": "price_1SiFfmCG0ladOQmH6oWiHmxN",    // £4,320
+    },
+    "3-Pack": {
+      "1 Month": "price_1SiFg8CG0ladOQmHrPSXRuVf",      // £620
+      "3 Months": "price_1SiFgsCG0ladOQmHzVEi4dul",     // £1,674
+      "6 Months": "price_1SiFh7CG0ladOQmHfYUdKRCo",     // £3,162
+      "12 Months": "price_1SiFhhCG0ladOQmHskLvlDez",    // £5,952
+    },
+  },
+};
+
+// Get Elite price ID
+export function getElitePriceId(packType: string, duration: string): string | null {
+  const normalizedPackType = normalizePackType(packType);
+  const normalizedDuration = normalizeDuration(duration);
+  return STRIPE_PRICES.elite[normalizedPackType]?.[normalizedDuration] || null;
+}
+
+// Get Premium Elite price ID
+export function getPremiumElitePriceId(packType: string, duration: string): string | null {
+  const normalizedPackType = normalizePackType(packType);
+  const normalizedDuration = normalizeDuration(duration);
+  return PREMIUM_ELITE_PRICES.premium[normalizedPackType]?.[normalizedDuration] || null;
+}
 export function getStripePriceId(
   category: string,
   packType: string,

@@ -10,10 +10,12 @@ import eliteImage1 from "@/assets/elite-athlete-1.jpg";
 import eliteImage2 from "@/assets/elite-athlete-2.jpg";
 import { useEffect, useState } from "react";
 import { DurationSelectionDialog } from "@/components/DurationSelectionDialog";
+import { getElitePriceId, getPremiumElitePriceId } from "@/lib/stripePrices";
 
 interface PlanConfig {
   name: string;
   packType: string;
+  isPremium: boolean;
   options: { duration: string; price: string; discount?: string }[];
 }
 
@@ -38,7 +40,8 @@ const EliteAthletesCategory = () => {
   const planConfigs: Record<string, PlanConfig> = {
     "elite-1-pack": {
       name: "Elite 1-Pack (1/week)",
-      packType: "Single Component - 1 in-person session/week",
+      packType: "1-Pack",
+      isPremium: false,
       options: [
         { duration: "1 Month", price: "£150" },
         { duration: "3 Months", price: "£405", discount: "10% off" },
@@ -48,7 +51,8 @@ const EliteAthletesCategory = () => {
     },
     "elite-2-pack": {
       name: "Elite 2-Pack (1/week)",
-      packType: "Two Components - 2 in-person sessions/week",
+      packType: "2-Pack",
+      isPremium: false,
       options: [
         { duration: "1 Month", price: "£250" },
         { duration: "3 Months", price: "£675", discount: "10% off" },
@@ -58,7 +62,8 @@ const EliteAthletesCategory = () => {
     },
     "elite-3-pack": {
       name: "Elite 3-Pack (1/week)",
-      packType: "Complete Package - 3 in-person sessions/week",
+      packType: "3-Pack",
+      isPremium: false,
       options: [
         { duration: "1 Month", price: "£350" },
         { duration: "3 Months", price: "£945", discount: "10% off" },
@@ -68,7 +73,8 @@ const EliteAthletesCategory = () => {
     },
     "premium-1-pack": {
       name: "Premium Elite 1-Pack (2/week)",
-      packType: "Single Component - 2 in-person sessions/week",
+      packType: "1-Pack",
+      isPremium: true,
       options: [
         { duration: "1 Month", price: "£260" },
         { duration: "3 Months", price: "£702", discount: "10% off" },
@@ -78,7 +84,8 @@ const EliteAthletesCategory = () => {
     },
     "premium-2-pack": {
       name: "Premium Elite 2-Pack (2/week)",
-      packType: "Two Components - 4 in-person sessions/week",
+      packType: "2-Pack",
+      isPremium: true,
       options: [
         { duration: "1 Month", price: "£450" },
         { duration: "3 Months", price: "£1215", discount: "10% off" },
@@ -88,7 +95,8 @@ const EliteAthletesCategory = () => {
     },
     "premium-3-pack": {
       name: "Premium Elite 3-Pack (2/week)",
-      packType: "Complete Package - 6 in-person sessions/week",
+      packType: "3-Pack",
+      isPremium: true,
       options: [
         { duration: "1 Month", price: "£620" },
         { duration: "3 Months", price: "£1674", discount: "10% off" },
@@ -105,6 +113,21 @@ const EliteAthletesCategory = () => {
 
   const handleAddToCart = (duration: string, price: string) => {
     if (!selectedPlan) return;
+    
+    // Get the correct price ID based on whether it's premium or standard elite
+    const priceId = selectedPlan.isPremium
+      ? getPremiumElitePriceId(selectedPlan.packType, duration)
+      : getElitePriceId(selectedPlan.packType, duration);
+    
+    if (!priceId) {
+      toast({
+        title: "Error",
+        description: "Price not found. Please try again.",
+        variant: "destructive",
+      });
+      return;
+    }
+    
     addItem({
       id: `elite-${selectedPlan.name}-${duration}`,
       name: `Elite Athlete - ${selectedPlan.name}`,
@@ -113,6 +136,7 @@ const EliteAthletesCategory = () => {
       category: "elite",
       packType: selectedPlan.packType,
       quantity: 1,
+      priceId,
     });
     toast({
       title: "Added to cart!",
