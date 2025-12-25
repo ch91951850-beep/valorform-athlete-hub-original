@@ -57,7 +57,7 @@ serve(async (req) => {
       }
     }
 
-    // Create a one-time payment session
+    // Create a one-time payment session with Google Pay and Apple Pay enabled
     const session = await stripe.checkout.sessions.create({
       customer: customerId,
       customer_email: customerId ? undefined : customerEmail,
@@ -66,6 +66,7 @@ serve(async (req) => {
       success_url: `${req.headers.get("origin")}/payment-success`,
       cancel_url: `${req.headers.get("origin")}/checkout`,
       billing_address_collection: "required",
+      payment_method_types: ["card", "link"],
     });
 
     logStep("Checkout session created", { sessionId: session.id, url: session.url });
