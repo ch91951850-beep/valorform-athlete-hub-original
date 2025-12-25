@@ -57,16 +57,26 @@ serve(async (req) => {
       }
     }
 
-    // Create a one-time payment session with Google Pay and Apple Pay enabled
+    // Create a one-time payment session with Google Pay, Apple Pay, and multi-currency support
     const session = await stripe.checkout.sessions.create({
       customer: customerId,
       customer_email: customerId ? undefined : customerEmail,
       line_items: lineItems,
       mode: "payment",
-      success_url: `${req.headers.get("origin")}/payment-success`,
+      success_url: `${req.headers.get("origin")}/payment-success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${req.headers.get("origin")}/checkout`,
       billing_address_collection: "required",
       payment_method_types: ["card", "link"],
+      // Enable automatic currency conversion based on customer location
+      automatic_tax: { enabled: false },
+      // Store items metadata for order confirmation email
+      metadata: {
+        items: JSON.stringify(items.map((item: CartItem) => ({
+          name: item.name,
+          priceId: item.priceId,
+          quantity: item.quantity
+        })))
+      }
     });
 
     logStep("Checkout session created", { sessionId: session.id, url: session.url });

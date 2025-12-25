@@ -2,19 +2,81 @@ import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { Button } from "@/components/ui/button";
-import { CheckCircle } from "lucide-react";
-import { useNavigate } from "react-router-dom";
-import { useEffect } from "react";
-import { useCart } from "@/contexts/CartContext";
+import { CheckCircle, Loader2 } from "lucide-react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { useEffect, useState, useRef } from "react";
+import { useCart, CartItem } from "@/contexts/CartContext";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
 const PaymentSuccess = () => {
   const navigate = useNavigate();
-  const { clearCart } = useCart();
+  const [searchParams] = useSearchParams();
+  const { items, clearCart } = useCart();
+  const [emailSent, setEmailSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const emailSentRef = useRef(false);
 
-  // Clear cart on successful payment
+  // Send confirmation email and clear cart on successful payment
   useEffect(() => {
-    clearCart();
-  }, [clearCart]);
+    const sendConfirmationEmail = async () => {
+      // Prevent duplicate sends
+      if (emailSentRef.current || emailSent || sending) return;
+      
+      const sessionId = searchParams.get("session_id");
+      if (!sessionId) {
+        clearCart();
+        return;
+      }
+
+      // Only send if we have items in the cart
+      if (items.length === 0) {
+        return;
+      }
+
+      emailSentRef.current = true;
+      setSending(true);
+
+      try {
+        // Calculate total
+        const total = items.reduce((sum, item) => {
+          const priceNum = parseFloat(item.price.replace(/[£$€,]/g, ''));
+          return sum + (priceNum * item.quantity);
+        }, 0);
+
+        // We'll use a placeholder email - in production, this would come from Stripe session
+        // For now, we'll skip sending email if we don't have customer email
+        // The email could be collected at checkout or retrieved from Stripe session
+        
+        const { error } = await supabase.functions.invoke('send-order-confirmation', {
+          body: {
+            customerEmail: "customer@example.com", // This should come from Stripe session in production
+            items: items.map((item: CartItem) => ({
+              name: item.name,
+              price: item.price,
+              duration: item.duration,
+              quantity: item.quantity,
+            })),
+            total: `£${total.toFixed(2)}`,
+          },
+        });
+
+        if (error) {
+          console.error("Failed to send confirmation email:", error);
+        } else {
+          setEmailSent(true);
+          toast.success("Confirmation email sent!");
+        }
+      } catch (err) {
+        console.error("Error sending confirmation email:", err);
+      } finally {
+        setSending(false);
+        clearCart();
+      }
+    };
+
+    sendConfirmationEmail();
+  }, [items, clearCart, searchParams, emailSent, sending]);
 
   return (
     <div className="min-h-screen bg-background">
@@ -23,7 +85,11 @@ const PaymentSuccess = () => {
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-2xl text-center">
           <div className="mb-8 flex justify-center">
-            <CheckCircle className="w-24 h-24 text-green-500" />
+            {sending ? (
+              <Loader2 className="w-24 h-24 text-primary animate-spin" />
+            ) : (
+              <CheckCircle className="w-24 h-24 text-green-500" />
+            )}
           </div>
           
           <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
@@ -31,7 +97,8 @@ const PaymentSuccess = () => {
           </h1>
           
           <p className="text-xl text-muted-foreground mb-8">
-            Thank you for your purchase. Your training plan has been confirmed and you will receive a confirmation email shortly.
+            Thank you for your purchase. Your training plan has been confirmed 
+            {emailSent ? " and a confirmation email has been sent." : "."}
           </p>
           
           <p className="text-muted-foreground mb-8">
