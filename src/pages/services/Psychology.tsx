@@ -3,11 +3,31 @@ import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Target, TrendingUp, BarChart3, Brain } from "lucide-react";
+import { Target, TrendingUp, BarChart3, Brain, ShoppingCart } from "lucide-react";
 import psychologyImage from "@/assets/services/psychology.jpg";
 import { Link } from "react-router-dom";
+import { useCart } from "@/contexts/CartContext";
+import { toast } from "sonner";
+import { SERVICE_PRICES } from "@/lib/stripePrices";
 
 const Psychology = () => {
+  const { addItem } = useCart();
+
+  const handleAddToCart = () => {
+    const priceId = SERVICE_PRICES["psychology-session"];
+    
+    addItem({
+      id: "psychology-session",
+      name: "Psychology Session",
+      price: "£40",
+      duration: "Single Session",
+      category: "service",
+      quantity: 1,
+      priceId,
+    });
+    toast.success("Psychology Session added to cart!");
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
@@ -76,9 +96,15 @@ const Psychology = () => {
                     <h3 className="text-xl font-semibold text-foreground mb-1">Single Psychology Session</h3>
                     <p className="text-muted-foreground">One-off mental training</p>
                   </div>
-                  <div className="text-right">
-                    <p className="text-4xl font-bold text-primary">£40</p>
-                    <p className="text-sm text-muted-foreground">per session</p>
+                  <div className="text-right flex items-center gap-4">
+                    <div>
+                      <p className="text-4xl font-bold text-primary">£40</p>
+                      <p className="text-sm text-muted-foreground">per session</p>
+                    </div>
+                    <Button onClick={handleAddToCart} size="lg">
+                      <ShoppingCart className="h-5 w-5 mr-2" />
+                      Add to Cart
+                    </Button>
                   </div>
                 </div>
               </div>

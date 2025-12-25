@@ -3,11 +3,35 @@ import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Target, TrendingUp, BarChart3, Dumbbell } from "lucide-react";
+import { Target, TrendingUp, BarChart3, Dumbbell, ShoppingCart } from "lucide-react";
 import gymTrainingImage from "@/assets/services/gym-training.jpg";
 import { Link } from "react-router-dom";
+import { useCart } from "@/contexts/CartContext";
+import { toast } from "sonner";
+import { STRIPE_PRICES } from "@/lib/stripePrices";
 
 const GymTraining = () => {
+  const { addItem } = useCart();
+
+  const handleAddToCart = (packType: string, duration: string, price: string) => {
+    const priceId = STRIPE_PRICES.fitness[packType]?.[duration];
+    if (!priceId) {
+      toast.error("Price not found");
+      return;
+    }
+    
+    addItem({
+      id: `gym-${packType.toLowerCase()}-${duration.toLowerCase().replace(" ", "-")}`,
+      name: `Gym Training ${packType}`,
+      price,
+      duration,
+      category: "fitness",
+      quantity: 1,
+      priceId,
+    });
+    toast.success(`Gym Training ${packType} (${duration}) added to cart!`);
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
@@ -92,21 +116,41 @@ const GymTraining = () => {
                     </ul>
                     
                     <div className="space-y-2">
-                      <div className="flex justify-between text-sm">
+                      <div className="flex justify-between items-center text-sm">
                         <span className="text-foreground">1 Month</span>
-                        <span className="text-primary font-bold">£65</span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-primary font-bold">£65</span>
+                          <Button size="sm" variant="outline" onClick={() => handleAddToCart("1-Pack", "1 Month", "£65")}>
+                            <ShoppingCart className="h-3 w-3" />
+                          </Button>
+                        </div>
                       </div>
-                      <div className="flex justify-between text-sm">
+                      <div className="flex justify-between items-center text-sm">
                         <span className="text-foreground">3 Months</span>
-                        <span className="text-primary font-bold">£175</span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-primary font-bold">£175</span>
+                          <Button size="sm" variant="outline" onClick={() => handleAddToCart("1-Pack", "3 Months", "£175")}>
+                            <ShoppingCart className="h-3 w-3" />
+                          </Button>
+                        </div>
                       </div>
-                      <div className="flex justify-between text-sm">
+                      <div className="flex justify-between items-center text-sm">
                         <span className="text-foreground">6 Months</span>
-                        <span className="text-primary font-bold">£320</span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-primary font-bold">£320</span>
+                          <Button size="sm" variant="outline" onClick={() => handleAddToCart("1-Pack", "6 Months", "£320")}>
+                            <ShoppingCart className="h-3 w-3" />
+                          </Button>
+                        </div>
                       </div>
-                      <div className="flex justify-between text-sm">
+                      <div className="flex justify-between items-center text-sm">
                         <span className="text-foreground">12 Months</span>
-                        <span className="text-primary font-bold">£620</span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-primary font-bold">£620</span>
+                          <Button size="sm" variant="outline" onClick={() => handleAddToCart("1-Pack", "12 Months", "£620")}>
+                            <ShoppingCart className="h-3 w-3" />
+                          </Button>
+                        </div>
                       </div>
                     </div>
                   </CardContent>
@@ -130,21 +174,41 @@ const GymTraining = () => {
                     </ul>
                     
                     <div className="space-y-2">
-                      <div className="flex justify-between text-sm">
+                      <div className="flex justify-between items-center text-sm">
                         <span className="text-foreground">1 Month</span>
-                        <span className="text-primary font-bold">£110</span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-primary font-bold">£110</span>
+                          <Button size="sm" variant="outline" onClick={() => handleAddToCart("2-Pack", "1 Month", "£110")}>
+                            <ShoppingCart className="h-3 w-3" />
+                          </Button>
+                        </div>
                       </div>
-                      <div className="flex justify-between text-sm">
+                      <div className="flex justify-between items-center text-sm">
                         <span className="text-foreground">3 Months</span>
-                        <span className="text-primary font-bold">£295</span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-primary font-bold">£295</span>
+                          <Button size="sm" variant="outline" onClick={() => handleAddToCart("2-Pack", "3 Months", "£295")}>
+                            <ShoppingCart className="h-3 w-3" />
+                          </Button>
+                        </div>
                       </div>
-                      <div className="flex justify-between text-sm">
+                      <div className="flex justify-between items-center text-sm">
                         <span className="text-foreground">6 Months</span>
-                        <span className="text-primary font-bold">£545</span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-primary font-bold">£545</span>
+                          <Button size="sm" variant="outline" onClick={() => handleAddToCart("2-Pack", "6 Months", "£545")}>
+                            <ShoppingCart className="h-3 w-3" />
+                          </Button>
+                        </div>
                       </div>
-                      <div className="flex justify-between text-sm">
+                      <div className="flex justify-between items-center text-sm">
                         <span className="text-foreground">12 Months</span>
-                        <span className="text-primary font-bold">£1050</span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-primary font-bold">£1050</span>
+                          <Button size="sm" variant="outline" onClick={() => handleAddToCart("2-Pack", "12 Months", "£1050")}>
+                            <ShoppingCart className="h-3 w-3" />
+                          </Button>
+                        </div>
                       </div>
                     </div>
                   </CardContent>
@@ -168,21 +232,41 @@ const GymTraining = () => {
                     </ul>
                     
                     <div className="space-y-2">
-                      <div className="flex justify-between text-sm">
+                      <div className="flex justify-between items-center text-sm">
                         <span className="text-foreground">1 Month</span>
-                        <span className="text-primary font-bold">£130</span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-primary font-bold">£130</span>
+                          <Button size="sm" variant="outline" onClick={() => handleAddToCart("3-Pack", "1 Month", "£130")}>
+                            <ShoppingCart className="h-3 w-3" />
+                          </Button>
+                        </div>
                       </div>
-                      <div className="flex justify-between text-sm">
+                      <div className="flex justify-between items-center text-sm">
                         <span className="text-foreground">3 Months</span>
-                        <span className="text-primary font-bold">£370</span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-primary font-bold">£370</span>
+                          <Button size="sm" variant="outline" onClick={() => handleAddToCart("3-Pack", "3 Months", "£370")}>
+                            <ShoppingCart className="h-3 w-3" />
+                          </Button>
+                        </div>
                       </div>
-                      <div className="flex justify-between text-sm">
+                      <div className="flex justify-between items-center text-sm">
                         <span className="text-foreground">6 Months</span>
-                        <span className="text-primary font-bold">£680</span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-primary font-bold">£680</span>
+                          <Button size="sm" variant="outline" onClick={() => handleAddToCart("3-Pack", "6 Months", "£680")}>
+                            <ShoppingCart className="h-3 w-3" />
+                          </Button>
+                        </div>
                       </div>
-                      <div className="flex justify-between text-sm">
+                      <div className="flex justify-between items-center text-sm">
                         <span className="text-foreground">12 Months</span>
-                        <span className="text-primary font-bold">£1200</span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-primary font-bold">£1200</span>
+                          <Button size="sm" variant="outline" onClick={() => handleAddToCart("3-Pack", "12 Months", "£1200")}>
+                            <ShoppingCart className="h-3 w-3" />
+                          </Button>
+                        </div>
                       </div>
                     </div>
                   </CardContent>
