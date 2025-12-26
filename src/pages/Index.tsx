@@ -19,7 +19,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { Dumbbell, Trophy, Target, Users, Award, Zap, TrendingUp, Activity, Heart, Scale, Droplet, UsersRound, Brain, Apple, Wind } from "lucide-react";
 import { Link } from "react-router-dom";
 import logo from "@/assets/logo.jpg";
 import heroBg from "@/assets/hero-bg.jpg";
@@ -77,7 +76,7 @@ const Index = () => {
             <Card className="bg-card/50 border-border/30">
               <CardContent className="p-8 text-center">
                 <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6">
-                  <Target className="h-8 w-8 text-primary" />
+                  <span className="text-3xl">🎯</span>
                 </div>
                 <h3 className="text-2xl font-bold mb-4 text-foreground">Our Mission</h3>
                 <p className="text-muted-foreground">
@@ -89,7 +88,7 @@ const Index = () => {
             <Card className="bg-card/50 border-border/30">
               <CardContent className="p-8 text-center">
                 <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6">
-                  <Users className="h-8 w-8 text-primary" />
+                  <span className="text-3xl">🤝</span>
                 </div>
                 <h3 className="text-2xl font-bold mb-4 text-foreground">Expert Team</h3>
                 <p className="text-muted-foreground">
@@ -101,7 +100,7 @@ const Index = () => {
             <Card className="bg-card/50 border-border/30">
               <CardContent className="p-8 text-center">
                 <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6">
-                  <Award className="h-8 w-8 text-primary" />
+                  <span className="text-3xl">🥇</span>
                 </div>
                 <h3 className="text-2xl font-bold mb-4 text-foreground">Proven Results</h3>
                 <p className="text-muted-foreground">
@@ -113,7 +112,7 @@ const Index = () => {
             <Card className="bg-card/50 border-border/30">
               <CardContent className="p-8 text-center">
                 <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6">
-                  <Zap className="h-8 w-8 text-primary" />
+                  <span className="text-3xl">🧬</span>
                 </div>
                 <h3 className="text-2xl font-bold mb-4 text-foreground">Science-Based</h3>
                 <p className="text-muted-foreground">
@@ -125,7 +124,7 @@ const Index = () => {
             <Card className="bg-card/50 border-border/30">
               <CardContent className="p-8 text-center">
                 <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6">
-                  <Brain className="h-8 w-8 text-primary" />
+                  <span className="text-3xl">🧠</span>
                 </div>
                 <h3 className="text-2xl font-bold mb-4 text-foreground">Psychology</h3>
                 <p className="text-muted-foreground">
@@ -152,7 +151,7 @@ const Index = () => {
             <Card className="bg-card/50 border-border/30 hover:border-border transition-all duration-300">
               <CardContent className="p-8 flex flex-col h-full">
                 <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6">
-                  <span className="text-4xl">🏋️‍♂️</span>
+                  <span className="text-4xl">💪</span>
                 </div>
                 <h3 className="text-3xl font-bold text-center mb-4 text-foreground">
                   Fitness Enthusiast
@@ -191,7 +190,7 @@ const Index = () => {
             <Card className="bg-card/50 border-primary hover:border-primary transition-all duration-300">
               <CardContent className="p-8 flex flex-col h-full">
                 <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6">
-                  <Trophy className="h-8 w-8 text-primary" />
+                  <span className="text-4xl">🏆</span>
                 </div>
                 <h3 className="text-3xl font-bold text-center mb-4 text-foreground">
                   Elite Athletes
@@ -230,18 +229,7 @@ const Index = () => {
             <Card className="bg-card/50 border-border/30 hover:border-border transition-all duration-300">
               <CardContent className="p-8 flex flex-col h-full">
                 <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6">
-                  <svg 
-                    className="h-8 w-8 text-primary"
-                    viewBox="0 0 100 100"
-                    fill="currentColor"
-                  >
-                    <circle cx="50" cy="50" r="45" fill="currentColor"/>
-                    <path d="M 50,5 L 50,95 M 5,50 L 95,50" stroke="hsl(0 0% 10%)" strokeWidth="3" fill="none"/>
-                    <path d="M 17,17 Q 30,30 50,30 Q 70,30 83,17" stroke="hsl(0 0% 10%)" strokeWidth="3" fill="none"/>
-                    <path d="M 83,17 Q 70,30 70,50 Q 70,70 83,83" stroke="hsl(0 0% 10%)" strokeWidth="3" fill="none"/>
-                    <path d="M 83,83 Q 70,70 50,70 Q 30,70 17,83" stroke="hsl(0 0% 10%)" strokeWidth="3" fill="none"/>
-                    <path d="M 17,83 Q 30,70 30,50 Q 30,30 17,17" stroke="hsl(0 0% 10%)" strokeWidth="3" fill="none"/>
-                  </svg>
+                  <span className="text-4xl">⚽</span>
                 </div>
                 <h3 className="text-3xl font-bold text-center mb-4 text-foreground">
                   Football Training
@@ -295,7 +283,7 @@ const Index = () => {
               <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
                 <CardContent className="p-6">
                   <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
-                    <Scale className="h-6 w-6 text-primary" />
+                    <span className="text-2xl">⚖️</span>
                   </div>
                   <h3 className="text-xl font-bold mb-3 text-foreground">
                     Fat Analysis
@@ -312,18 +300,7 @@ const Index = () => {
               <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
                 <CardContent className="p-6">
                   <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
-                    <svg 
-                      className="h-6 w-6 text-primary"
-                      viewBox="0 0 100 100"
-                      fill="currentColor"
-                    >
-                      <circle cx="50" cy="50" r="45" fill="currentColor"/>
-                      <path d="M 50,5 L 50,95 M 5,50 L 95,50" stroke="hsl(0 0% 10%)" strokeWidth="3" fill="none"/>
-                      <path d="M 17,17 Q 30,30 50,30 Q 70,30 83,17" stroke="hsl(0 0% 10%)" strokeWidth="3" fill="none"/>
-                      <path d="M 83,17 Q 70,30 70,50 Q 70,70 83,83" stroke="hsl(0 0% 10%)" strokeWidth="3" fill="none"/>
-                      <path d="M 83,83 Q 70,70 50,70 Q 30,70 17,83" stroke="hsl(0 0% 10%)" strokeWidth="3" fill="none"/>
-                      <path d="M 17,83 Q 30,70 30,50 Q 30,30 17,17" stroke="hsl(0 0% 10%)" strokeWidth="3" fill="none"/>
-                    </svg>
+                    <span className="text-2xl">⚽</span>
                   </div>
                   <h3 className="text-xl font-bold mb-3 text-foreground">
                     Football Training
@@ -340,7 +317,7 @@ const Index = () => {
               <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
                 <CardContent className="p-6">
                   <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
-                    <Activity className="h-6 w-6 text-primary" />
+                    <span className="text-2xl">🩻</span>
                   </div>
                   <h3 className="text-xl font-bold mb-3 text-foreground">
                     Full Body Weight
@@ -357,7 +334,7 @@ const Index = () => {
               <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
                 <CardContent className="p-6">
                   <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
-                    <Dumbbell className="h-6 w-6 text-primary" />
+                    <span className="text-2xl">🏋️</span>
                   </div>
                   <h3 className="text-xl font-bold mb-3 text-foreground">
                     Gym Training
@@ -374,7 +351,7 @@ const Index = () => {
               <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
                 <CardContent className="p-6">
                   <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
-                    <Droplet className="h-6 w-6 text-primary" />
+                    <span className="text-2xl">🩸</span>
                   </div>
                   <h3 className="text-xl font-bold mb-3 text-foreground">
                     Lactate Test
@@ -391,7 +368,7 @@ const Index = () => {
               <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
                 <CardContent className="p-6">
                   <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
-                    <Apple className="h-6 w-6 text-primary" />
+                    <span className="text-2xl">🥚</span>
                   </div>
                   <h3 className="text-xl font-bold mb-3 text-foreground">
                     Nutrition
@@ -408,7 +385,7 @@ const Index = () => {
               <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
                 <CardContent className="p-6">
                   <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
-                    <TrendingUp className="h-6 w-6 text-primary" />
+                    <span className="text-2xl">🫀</span>
                   </div>
                   <h3 className="text-xl font-bold mb-3 text-foreground">
                     Performance Diagnostic
@@ -425,7 +402,7 @@ const Index = () => {
               <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
                 <CardContent className="p-6">
                   <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
-                    <Brain className="h-6 w-6 text-primary" />
+                    <span className="text-2xl">🧠</span>
                   </div>
                   <h3 className="text-xl font-bold mb-3 text-foreground">
                     Psychology
@@ -442,7 +419,7 @@ const Index = () => {
               <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
                 <CardContent className="p-6">
                   <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
-                    <Wind className="h-6 w-6 text-primary" />
+                    <span className="text-2xl">💨</span>
                   </div>
                   <h3 className="text-xl font-bold mb-3 text-foreground">
                     VO2 Max
@@ -462,9 +439,12 @@ const Index = () => {
       <section className="py-20 px-4 bg-[hsl(0,0%,8%)]">
         <div className="container mx-auto max-w-4xl">
           <div className="text-center mb-4">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
-              FAQs
-            </h2>
+            <div className="flex items-center justify-center gap-3 mb-4">
+              <span className="text-4xl">🤔</span>
+              <h2 className="text-4xl md:text-5xl font-bold text-foreground">
+                FAQs
+              </h2>
+            </div>
             <p className="text-muted-foreground text-lg">
               Everything you need to know about our programs
             </p>
@@ -549,9 +529,12 @@ const Index = () => {
       {/* Contact Section - Unified Form */}
       <section className="py-20 px-4 bg-card-gradient">
         <div className="container mx-auto max-w-3xl">
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-12 text-foreground">
-            Contact Us
-          </h2>
+          <div className="flex items-center justify-center gap-3 mb-12">
+            <span className="text-4xl">📡</span>
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground">
+              Contact Us
+            </h2>
+          </div>
           <Card className="bg-card border-border">
             <CardContent className="p-8">
               <ContactForm showCategorySelection={true} />
