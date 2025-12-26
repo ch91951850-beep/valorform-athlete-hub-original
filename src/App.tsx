@@ -1,8 +1,9 @@
+import { useEffect } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { CartProvider } from "@/contexts/CartContext";
 import { SupportChat } from "@/components/SupportChat";
 import Index from "./pages/Index";
@@ -34,6 +35,17 @@ import PaymentSuccess from "./pages/PaymentSuccess";
 
 const queryClient = new QueryClient();
 
+// Global scroll to top on route change
+const ScrollToTopOnRouteChange = () => {
+  const { pathname } = useLocation();
+  
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  
+  return null;
+};
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <CartProvider>
@@ -42,38 +54,39 @@ const App = () => (
         <Sonner />
         <SupportChat />
         <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/view-plans" element={<ViewPlans />} />
-          <Route path="/elite-athletes" element={<EliteAthletes />} />
-          <Route path="/normal-people" element={<NormalPeople />} />
-          <Route path="/reviews" element={<Reviews />} />
-          <Route path="/case-study" element={<Reviews />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/imprint" element={<Imprint />} />
-          <Route path="/terms" element={<Terms />} />
-          <Route path="/cookies" element={<Cookies />} />
-          <Route path="/services/performance-diagnostic" element={<PerformanceDiagnostic />} />
-          <Route path="/services/gym-training" element={<GymTraining />} />
-          <Route path="/services/football-training" element={<FootballTraining />} />
-          <Route path="/services/nutrition" element={<Nutrition />} />
-          <Route path="/services/psychology" element={<Psychology />} />
-          <Route path="/services/lactate-test" element={<LactateTest />} />
-          <Route path="/services/fat-analysis" element={<FatAnalysis />} />
-          <Route path="/services/full-body-weight" element={<FullBodyWeight />} />
-          <Route path="/services/vo2-max" element={<VO2Max />} />
-          <Route path="/categories/normal-people" element={<NormalPeopleCategory />} />
-          <Route path="/categories/elite-athletes" element={<EliteAthletesCategory />} />
-          <Route path="/categories/football-training" element={<FootballTrainingCategory />} />
-          <Route path="/what-are-we-doing" element={<WhatAreWeDoing />} />
-          <Route path="/checkout" element={<Checkout />} />
-          <Route path="/payment-success" element={<PaymentSuccess />} />
-          <Route path="/dashboard" element={<MemberDashboard />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
+          <ScrollToTopOnRouteChange />
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/view-plans" element={<ViewPlans />} />
+            <Route path="/elite-athletes" element={<EliteAthletes />} />
+            <Route path="/normal-people" element={<NormalPeople />} />
+            <Route path="/reviews" element={<Reviews />} />
+            <Route path="/case-study" element={<Reviews />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/imprint" element={<Imprint />} />
+            <Route path="/terms" element={<Terms />} />
+            <Route path="/cookies" element={<Cookies />} />
+            <Route path="/services/performance-diagnostic" element={<PerformanceDiagnostic />} />
+            <Route path="/services/gym-training" element={<GymTraining />} />
+            <Route path="/services/football-training" element={<FootballTraining />} />
+            <Route path="/services/nutrition" element={<Nutrition />} />
+            <Route path="/services/psychology" element={<Psychology />} />
+            <Route path="/services/lactate-test" element={<LactateTest />} />
+            <Route path="/services/fat-analysis" element={<FatAnalysis />} />
+            <Route path="/services/full-body-weight" element={<FullBodyWeight />} />
+            <Route path="/services/vo2-max" element={<VO2Max />} />
+            <Route path="/categories/normal-people" element={<NormalPeopleCategory />} />
+            <Route path="/categories/elite-athletes" element={<EliteAthletesCategory />} />
+            <Route path="/categories/football-training" element={<FootballTrainingCategory />} />
+            <Route path="/what-are-we-doing" element={<WhatAreWeDoing />} />
+            <Route path="/checkout" element={<Checkout />} />
+            <Route path="/payment-success" element={<PaymentSuccess />} />
+            <Route path="/dashboard" element={<MemberDashboard />} />
+            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </BrowserRouter>
+      </TooltipProvider>
     </CartProvider>
   </QueryClientProvider>
 );
