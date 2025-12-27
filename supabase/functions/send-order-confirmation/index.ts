@@ -3,9 +3,32 @@ import { Resend } from "https://esm.sh/resend@2.0.0";
 
 const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+// Comprehensive HTML escape function
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#x27;');
+}
+
+// Allowed origins for CORS
+const ALLOWED_ORIGINS = [
+  'https://xlsfqlezabkohyqoutac.lovableproject.com',
+  'http://localhost:5173',
+  'http://localhost:3000',
+];
+
+// Helper to get CORS headers based on origin
+const getCorsHeaders = (origin: string | null) => {
+  const isAllowed = origin && ALLOWED_ORIGINS.some(allowed => 
+    origin === allowed || origin.endsWith('.lovableproject.com') || origin.endsWith('.lovable.app')
+  );
+  return {
+    "Access-Control-Allow-Origin": isAllowed ? origin : ALLOWED_ORIGINS[0],
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  };
 };
 
 // Helper to mask email for logging
@@ -39,6 +62,9 @@ interface OrderConfirmationRequest {
 }
 
 const handler = async (req: Request): Promise<Response> => {
+  const origin = req.headers.get("origin");
+  const corsHeaders = getCorsHeaders(origin);
+
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
@@ -68,7 +94,7 @@ const handler = async (req: Request): Promise<Response> => {
 
     // Sanitize inputs
     const sanitizedEmail = customerEmail.trim().toLowerCase();
-    const sanitizedName = customerName?.trim().slice(0, 100);
+    const sanitizedName = customerName ? escapeHtml(customerName.trim().slice(0, 100)) : '';
 
     logStep("Sending to", { maskedEmail: maskEmail(sanitizedEmail) });
 
@@ -81,15 +107,15 @@ const handler = async (req: Request): Promise<Response> => {
     const itemsHtml = items.slice(0, 50).map(item => `
       <tr>
         <td style="padding: 12px; border-bottom: 1px solid #e5e7eb;">
-          <strong>${String(item.name || '').slice(0, 200).replace(/</g, '&lt;').replace(/>/g, '&gt;')}</strong>
-          ${item.duration ? `<br><span style="color: #6b7280; font-size: 14px;">${String(item.duration).slice(0, 50).replace(/</g, '&lt;').replace(/>/g, '&gt;')}</span>` : ''}
+          <strong>${escapeHtml(String(item.name || '').slice(0, 200))}</strong>
+          ${item.duration ? `<br><span style="color: #6b7280; font-size: 14px;">${escapeHtml(String(item.duration).slice(0, 50))}</span>` : ''}
         </td>
         <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: center;">${Math.min(Math.max(1, Number(item.quantity) || 1), 100)}</td>
-        <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: right; font-weight: 600;">${String(item.price || '').slice(0, 20).replace(/</g, '&lt;').replace(/>/g, '&gt;')}</td>
+        <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: right; font-weight: 600;">${escapeHtml(String(item.price || '').slice(0, 20))}</td>
       </tr>
     `).join('');
 
-    const sanitizedTotal = String(total || '').slice(0, 20).replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const sanitizedTotal = escapeHtml(String(total || '').slice(0, 20));
 
     const emailHtml = `
       <!DOCTYPE html>
@@ -107,7 +133,7 @@ const handler = async (req: Request): Promise<Response> => {
           
           <div style="background-color: #ffffff; padding: 40px; border-radius: 0 0 16px 16px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
             <p style="color: #374151; font-size: 16px; line-height: 1.6;">
-              Hi${sanitizedName ? ` ${sanitizedName.replace(/</g, '&lt;').replace(/>/g, '&gt;')}` : ''},
+              Hi${sanitizedName ? ` ${sanitizedName}` : ''},
             </p>
             <p style="color: #374151; font-size: 16px; line-height: 1.6;">
               Your order has been successfully processed. Here's a summary of your purchase:
@@ -173,7 +199,7 @@ const handler = async (req: Request): Promise<Response> => {
     logStep("ERROR", { message: errorMessage });
     return new Response(
       JSON.stringify({ error: "Failed to send order confirmation" }),
-      { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      { status: 500, headers: { "Content-Type": "application/json", ...getCorsHeaders(req.headers.get("origin")) } }
     );
   }
 };
