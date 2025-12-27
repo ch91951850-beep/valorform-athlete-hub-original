@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { CartProvider } from "@/contexts/CartContext";
 import { SupportChat } from "@/components/SupportChat";
+import { ProtectedRoute } from "@/components/ProtectedRoute";
 import Index from "./pages/Index";
 import ViewPlans from "./pages/ViewPlans";
 import EliteAthletes from "./pages/EliteAthletes";
@@ -81,7 +82,7 @@ const App = () => (
             <Route path="/what-are-we-doing" element={<WhatAreWeDoing />} />
             <Route path="/checkout" element={<Checkout />} />
             <Route path="/payment-success" element={<PaymentSuccess />} />
-            <Route path="/dashboard" element={<MemberDashboard />} />
+            <Route path="/dashboard" element={<ProtectedRoute><MemberDashboard /></ProtectedRoute>} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
