@@ -12,6 +12,13 @@ import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Loader2, CreditCard, Trash2 } from "lucide-react";
 import { getStripePriceId, normalizeDuration, normalizePackType } from "@/lib/stripePrices";
+import { z } from "zod";
+
+// Email validation schema
+const emailSchema = z.string()
+  .trim()
+  .email({ message: "Please enter a valid email address" })
+  .max(254, { message: "Email must be less than 254 characters" });
 
 const Checkout = () => {
   const { items, clearCart, removeItem } = useCart();
@@ -21,14 +28,18 @@ const Checkout = () => {
   const navigate = useNavigate();
 
   const handleCheckout = async () => {
-    if (!email || !email.includes("@")) {
+    // Validate email with zod
+    const emailResult = emailSchema.safeParse(email);
+    if (!emailResult.success) {
       toast({
         title: "Please enter a valid email",
-        description: "We need your email to send you the confirmation.",
+        description: emailResult.error.errors[0]?.message || "We need your email to send you the confirmation.",
         variant: "destructive",
       });
       return;
     }
+
+    const validatedEmail = emailResult.data;
 
     // Build Stripe line items
     const stripeItems = items.map(item => {
@@ -69,7 +80,7 @@ const Checkout = () => {
       const { data, error } = await supabase.functions.invoke("create-payment", {
         body: {
           items: stripeItems,
-          customerEmail: email,
+          customerEmail: validatedEmail,
         },
       });
 
@@ -186,6 +197,7 @@ const Checkout = () => {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       className="bg-background"
+                      maxLength={254}
                     />
                     <p className="text-xs text-muted-foreground">
                       We'll send your confirmation and training details to this email.
