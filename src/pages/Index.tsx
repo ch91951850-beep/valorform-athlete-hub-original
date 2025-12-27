@@ -80,7 +80,7 @@ const Index = () => {
                 </div>
                 <h3 className="text-2xl font-bold mb-4 text-foreground">Our Mission</h3>
                 <p className="text-muted-foreground">
-                  To empower every individual with the tools and knowledge to transform their physical performance.
+                  To empower every individual with the tools and knowledge to transform their physical performance. We exist to cut through noise and deliver results that actually last.
                 </p>
               </CardContent>
             </Card>
@@ -92,7 +92,7 @@ const Index = () => {
                 </div>
                 <h3 className="text-2xl font-bold mb-4 text-foreground">Expert Team</h3>
                 <p className="text-muted-foreground">
-                  Our coaches bring years of experience in sports science, nutrition, and elite athletic training.
+                  Our coaches bring years of experience in sports science, nutrition, and elite athletic training. Experience-driven coaching with zero ego and zero shortcuts.
                 </p>
               </CardContent>
             </Card>
@@ -104,7 +104,7 @@ const Index = () => {
                 </div>
                 <h3 className="text-2xl font-bold mb-4 text-foreground">Proven Results</h3>
                 <p className="text-muted-foreground">
-                  Hundreds of clients have achieved their fitness goals through our structured programs.
+                  Hundreds of clients have achieved their fitness goals through our structured programs. Sustainable systems create repeatable results.
                 </p>
               </CardContent>
             </Card>
@@ -116,7 +116,7 @@ const Index = () => {
                 </div>
                 <h3 className="text-2xl font-bold mb-4 text-foreground">Science-Based</h3>
                 <p className="text-muted-foreground">
-                  Every program is built on the latest research in sports science and performance optimization.
+                  Every program is built on the latest research in sports science and performance optimization. Decisions based on data, not opinions.
                 </p>
               </CardContent>
             </Card>
@@ -128,7 +128,7 @@ const Index = () => {
                 </div>
                 <h3 className="text-2xl font-bold mb-4 text-foreground">Psychology</h3>
                 <p className="text-muted-foreground">
-                  Mental performance coaching to build confidence, focus, and a winning mindset.
+                  Mental performance coaching to build confidence, focus, and a winning mindset. We build habits that survive real life and make you disciplined.
                 </p>
               </CardContent>
             </Card>
