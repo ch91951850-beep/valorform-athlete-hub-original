@@ -9,6 +9,14 @@ import {
 } from "@/components/ui/popover";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import { z } from "zod";
+
+// Email validation schema
+const emailSchema = z.string()
+  .trim()
+  .toLowerCase()
+  .email({ message: "Please enter a valid email address" })
+  .max(254, { message: "Email must be less than 254 characters" });
 
 const motivationalQuotes = [
   "Champions are made when no one is watching.",
@@ -50,27 +58,39 @@ export const NewsletterPopover = () => {
   };
 
   const handleSubscribe = async () => {
-    if (!email || !email.includes("@")) {
+    // Validate email with zod
+    const validationResult = emailSchema.safeParse(email);
+    
+    if (!validationResult.success) {
       toast({
         title: "Invalid email",
-        description: "Please enter a valid email address.",
+        description: validationResult.error.errors[0]?.message || "Please enter a valid email address.",
         variant: "destructive",
       });
       return;
     }
 
+    const validatedEmail = validationResult.data;
     setIsLoading(true);
+    
     try {
-      // Insert subscriber into database
+      // Insert subscriber into database (server-side constraint also validates)
       const { error: dbError } = await supabase
         .from("newsletter_subscribers")
-        .insert({ email });
+        .insert({ email: validatedEmail });
 
       if (dbError) {
         if (dbError.code === "23505") {
           toast({
             title: "Already subscribed",
             description: "This email is already subscribed to our newsletter.",
+          });
+        } else if (dbError.code === "23514") {
+          // Check constraint violation (invalid email format)
+          toast({
+            title: "Invalid email format",
+            description: "Please enter a valid email address.",
+            variant: "destructive",
           });
         } else {
           throw dbError;
@@ -81,11 +101,12 @@ export const NewsletterPopover = () => {
 
       // Send confirmation email via edge function
       const { error: emailError } = await supabase.functions.invoke("send-newsletter-confirmation", {
-        body: { email },
+        body: { email: validatedEmail },
       });
 
       if (emailError) {
-        console.error("Error sending confirmation:", emailError);
+        // Log error without exposing email
+        console.error("Error sending confirmation email");
       }
 
       setIsSubscribed(true);
@@ -95,7 +116,7 @@ export const NewsletterPopover = () => {
         description: "Check your inbox for a confirmation email.",
       });
     } catch (error) {
-      console.error("Subscription error:", error);
+      console.error("Subscription error");
       toast({
         title: "Subscription failed",
         description: "Something went wrong. Please try again.",
@@ -138,6 +159,7 @@ export const NewsletterPopover = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="bg-background border-border"
+                  maxLength={254}
                 />
               </div>
               <Button 

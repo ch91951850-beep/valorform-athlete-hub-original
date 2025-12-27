@@ -8,6 +8,14 @@ import { useEffect, useState, useRef } from "react";
 import { useCart, CartItem } from "@/contexts/CartContext";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { z } from "zod";
+
+// Email validation schema
+const emailSchema = z.string()
+  .trim()
+  .toLowerCase()
+  .email()
+  .max(254);
 
 const PaymentSuccess = () => {
   const navigate = useNavigate();
@@ -24,10 +32,22 @@ const PaymentSuccess = () => {
       if (emailSentRef.current || emailSent || sending) return;
       
       const sessionId = searchParams.get("session_id");
+      const customerEmailParam = searchParams.get("email");
+      
       if (!sessionId) {
         clearCart();
         return;
       }
+
+      // Validate email from URL params
+      const emailResult = emailSchema.safeParse(customerEmailParam);
+      if (!emailResult.success) {
+        // No valid email available, just clear cart
+        clearCart();
+        return;
+      }
+
+      const customerEmail = emailResult.data;
 
       // Only send if we have items in the cart
       if (items.length === 0) {
@@ -44,13 +64,9 @@ const PaymentSuccess = () => {
           return sum + (priceNum * item.quantity);
         }, 0);
 
-        // We'll use a placeholder email - in production, this would come from Stripe session
-        // For now, we'll skip sending email if we don't have customer email
-        // The email could be collected at checkout or retrieved from Stripe session
-        
         const { error } = await supabase.functions.invoke('send-order-confirmation', {
           body: {
-            customerEmail: "customer@example.com", // This should come from Stripe session in production
+            customerEmail,
             items: items.map((item: CartItem) => ({
               name: item.name,
               price: item.price,
@@ -62,13 +78,13 @@ const PaymentSuccess = () => {
         });
 
         if (error) {
-          console.error("Failed to send confirmation email:", error);
+          console.error("Failed to send confirmation email");
         } else {
           setEmailSent(true);
           toast.success("Confirmation email sent!");
         }
       } catch (err) {
-        console.error("Error sending confirmation email:", err);
+        console.error("Error sending confirmation email");
       } finally {
         setSending(false);
         clearCart();
