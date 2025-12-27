@@ -12,6 +12,15 @@ interface ConfirmationRequest {
   email: string;
 }
 
+// Helper to mask email for logging
+const maskEmail = (email: string): string => {
+  if (!email || !email.includes("@")) return "[invalid]";
+  return email.replace(/(.{2})(.*)(@.*)/, "$1***$3");
+};
+
+// Email validation regex
+const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+
 const handler = async (req: Request): Promise<Response> => {
   // Handle CORS preflight requests
   if (req.method === "OPTIONS") {
@@ -20,7 +29,18 @@ const handler = async (req: Request): Promise<Response> => {
 
   try {
     const { email }: ConfirmationRequest = await req.json();
-    console.log("Sending confirmation email to:", email);
+    
+    // Validate email format and length
+    if (!email || typeof email !== "string" || email.length > 254 || !emailRegex.test(email)) {
+      console.log("[NEWSLETTER] Invalid email format received");
+      return new Response(
+        JSON.stringify({ error: "Invalid email format" }),
+        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    const sanitizedEmail = email.trim().toLowerCase();
+    console.log("[NEWSLETTER] Sending confirmation to:", maskEmail(sanitizedEmail));
 
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -30,7 +50,7 @@ const handler = async (req: Request): Promise<Response> => {
       },
       body: JSON.stringify({
         from: "Valorform <onboarding@resend.dev>",
-        to: [email],
+        to: [sanitizedEmail],
         subject: "Welcome to Valorform Newsletter! 🏆",
         html: `
           <!DOCTYPE html>
@@ -75,19 +95,20 @@ const handler = async (req: Request): Promise<Response> => {
     });
 
     const emailResponse = await response.json();
-    console.log("Confirmation email sent successfully:", emailResponse);
+    console.log("[NEWSLETTER] Email sent successfully");
 
-    return new Response(JSON.stringify({ success: true, emailResponse }), {
+    return new Response(JSON.stringify({ success: true }), {
       status: 200,
       headers: {
         "Content-Type": "application/json",
         ...corsHeaders,
       },
     });
-  } catch (error: any) {
-    console.error("Error in send-newsletter-confirmation function:", error);
+  } catch (error: unknown) {
+    const errorMessage = error instanceof Error ? error.message : "Unknown error";
+    console.error("[NEWSLETTER] Error:", errorMessage);
     return new Response(
-      JSON.stringify({ error: error.message }),
+      JSON.stringify({ error: "Failed to send confirmation email" }),
       {
         status: 500,
         headers: { "Content-Type": "application/json", ...corsHeaders },

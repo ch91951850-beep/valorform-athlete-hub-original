@@ -8,10 +8,20 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-const logStep = (step: string, details?: Record<string, unknown>) => {
-  const detailsStr = details ? ` - ${JSON.stringify(details)}` : '';
-  console.log(`[SEND-ORDER-CONFIRMATION] ${step}${detailsStr}`);
+// Helper to mask email for logging
+const maskEmail = (email: string): string => {
+  if (!email || !email.includes("@")) return "[invalid]";
+  return email.replace(/(.{2})(.*)(@.*)/, "$1***$3");
 };
+
+const logStep = (step: string, details?: Record<string, unknown>) => {
+  // Only log non-sensitive information
+  const safeDetails = details ? ` - ${JSON.stringify(details)}` : '';
+  console.log(`[SEND-ORDER-CONFIRMATION] ${step}${safeDetails}`);
+};
+
+// Email validation regex
+const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 
 interface OrderItem {
   name: string;
@@ -37,11 +47,30 @@ const handler = async (req: Request): Promise<Response> => {
     logStep("Function started");
 
     const { customerEmail, customerName, items, total, orderDate }: OrderConfirmationRequest = await req.json();
-    logStep("Request parsed", { customerEmail, itemCount: items.length });
+    logStep("Request parsed", { itemCount: items?.length });
 
-    if (!customerEmail || !items || items.length === 0) {
-      throw new Error("Missing required fields: customerEmail and items");
+    // Validate email format
+    if (!customerEmail || typeof customerEmail !== "string" || customerEmail.length > 254 || !emailRegex.test(customerEmail)) {
+      logStep("Invalid email format");
+      return new Response(
+        JSON.stringify({ error: "Invalid email format" }),
+        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
     }
+
+    if (!items || !Array.isArray(items) || items.length === 0) {
+      logStep("Missing items");
+      return new Response(
+        JSON.stringify({ error: "Missing required fields: items" }),
+        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    // Sanitize inputs
+    const sanitizedEmail = customerEmail.trim().toLowerCase();
+    const sanitizedName = customerName?.trim().slice(0, 100);
+
+    logStep("Sending to", { maskedEmail: maskEmail(sanitizedEmail) });
 
     const formattedDate = orderDate || new Date().toLocaleDateString('en-GB', {
       day: 'numeric',
@@ -49,16 +78,18 @@ const handler = async (req: Request): Promise<Response> => {
       year: 'numeric'
     });
 
-    const itemsHtml = items.map(item => `
+    const itemsHtml = items.slice(0, 50).map(item => `
       <tr>
         <td style="padding: 12px; border-bottom: 1px solid #e5e7eb;">
-          <strong>${item.name}</strong>
-          ${item.duration ? `<br><span style="color: #6b7280; font-size: 14px;">${item.duration}</span>` : ''}
+          <strong>${String(item.name || '').slice(0, 200).replace(/</g, '&lt;').replace(/>/g, '&gt;')}</strong>
+          ${item.duration ? `<br><span style="color: #6b7280; font-size: 14px;">${String(item.duration).slice(0, 50).replace(/</g, '&lt;').replace(/>/g, '&gt;')}</span>` : ''}
         </td>
-        <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: center;">${item.quantity}</td>
-        <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: right; font-weight: 600;">${item.price}</td>
+        <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: center;">${Math.min(Math.max(1, Number(item.quantity) || 1), 100)}</td>
+        <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: right; font-weight: 600;">${String(item.price || '').slice(0, 20).replace(/</g, '&lt;').replace(/>/g, '&gt;')}</td>
       </tr>
     `).join('');
+
+    const sanitizedTotal = String(total || '').slice(0, 20).replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
     const emailHtml = `
       <!DOCTYPE html>
@@ -76,7 +107,7 @@ const handler = async (req: Request): Promise<Response> => {
           
           <div style="background-color: #ffffff; padding: 40px; border-radius: 0 0 16px 16px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
             <p style="color: #374151; font-size: 16px; line-height: 1.6;">
-              Hi${customerName ? ` ${customerName}` : ''},
+              Hi${sanitizedName ? ` ${sanitizedName.replace(/</g, '&lt;').replace(/>/g, '&gt;')}` : ''},
             </p>
             <p style="color: #374151; font-size: 16px; line-height: 1.6;">
               Your order has been successfully processed. Here's a summary of your purchase:
@@ -101,7 +132,7 @@ const handler = async (req: Request): Promise<Response> => {
               <tfoot>
                 <tr>
                   <td colspan="2" style="padding: 16px 12px; text-align: right; font-weight: 700; font-size: 18px; color: #111827;">Total</td>
-                  <td style="padding: 16px 12px; text-align: right; font-weight: 700; font-size: 18px; color: #059669;">${total}</td>
+                  <td style="padding: 16px 12px; text-align: right; font-weight: 700; font-size: 18px; color: #059669;">${sanitizedTotal}</td>
                 </tr>
               </tfoot>
             </table>
@@ -126,14 +157,14 @@ const handler = async (req: Request): Promise<Response> => {
 
     const emailResponse = await resend.emails.send({
       from: "Elite Training <onboarding@resend.dev>",
-      to: [customerEmail],
+      to: [sanitizedEmail],
       subject: "Order Confirmation - Your Training Journey Begins! 🎯",
       html: emailHtml,
     });
 
-    logStep("Email sent successfully", { emailResponse });
+    logStep("Email sent successfully");
 
-    return new Response(JSON.stringify({ success: true, emailResponse }), {
+    return new Response(JSON.stringify({ success: true }), {
       status: 200,
       headers: { "Content-Type": "application/json", ...corsHeaders },
     });
@@ -141,7 +172,7 @@ const handler = async (req: Request): Promise<Response> => {
     const errorMessage = error instanceof Error ? error.message : String(error);
     logStep("ERROR", { message: errorMessage });
     return new Response(
-      JSON.stringify({ error: errorMessage }),
+      JSON.stringify({ error: "Failed to send order confirmation" }),
       { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
     );
   }

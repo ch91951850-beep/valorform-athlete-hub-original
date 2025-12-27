@@ -6,11 +6,20 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-// Helper logging function for debugging
+// Helper to mask email for logging
+const maskEmail = (email: string): string => {
+  if (!email || !email.includes("@")) return "[invalid]";
+  return email.replace(/(.{2})(.*)(@.*)/, "$1***$3");
+};
+
+// Helper logging function for debugging (without PII)
 const logStep = (step: string, details?: Record<string, unknown>) => {
   const detailsStr = details ? ` - ${JSON.stringify(details)}` : '';
   console.log(`[CREATE-PAYMENT] ${step}${detailsStr}`);
 };
+
+// Email validation regex
+const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 
 interface CartItem {
   priceId: string;
@@ -32,54 +41,75 @@ serve(async (req) => {
     logStep("Stripe key verified");
 
     const { items, customerEmail } = await req.json();
-    logStep("Request body parsed", { itemCount: items?.length, customerEmail });
+    logStep("Request body parsed", { itemCount: items?.length });
 
     if (!items || !Array.isArray(items) || items.length === 0) {
       throw new Error("No items provided");
     }
 
+    // Validate and limit items
+    if (items.length > 50) {
+      throw new Error("Too many items");
+    }
+
+    // Validate email if provided
+    let sanitizedEmail: string | undefined;
+    if (customerEmail) {
+      if (typeof customerEmail !== "string" || customerEmail.length > 254 || !emailRegex.test(customerEmail)) {
+        throw new Error("Invalid email format");
+      }
+      sanitizedEmail = customerEmail.trim().toLowerCase();
+      logStep("Customer email validated", { masked: maskEmail(sanitizedEmail) });
+    }
+
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
 
-    // Build line items for Stripe checkout
-    const lineItems = items.map((item: CartItem) => ({
-      price: item.priceId,
-      quantity: item.quantity || 1,
-    }));
-    logStep("Line items prepared", { lineItems });
+    // Build line items for Stripe checkout with validation
+    const lineItems = items.map((item: CartItem) => {
+      if (!item.priceId || typeof item.priceId !== "string") {
+        throw new Error("Invalid price ID");
+      }
+      const quantity = Math.min(Math.max(1, Number(item.quantity) || 1), 100);
+      return {
+        price: item.priceId,
+        quantity,
+      };
+    });
+    logStep("Line items prepared", { count: lineItems.length });
 
     // Check if customer exists
     let customerId: string | undefined;
-    if (customerEmail) {
-      const customers = await stripe.customers.list({ email: customerEmail, limit: 1 });
+    if (sanitizedEmail) {
+      const customers = await stripe.customers.list({ email: sanitizedEmail, limit: 1 });
       if (customers.data.length > 0) {
         customerId = customers.data[0].id;
-        logStep("Existing customer found", { customerId });
+        logStep("Existing customer found");
       }
     }
 
-    // Create a one-time payment session with Google Pay, Apple Pay, and multi-currency support
+    const origin = req.headers.get("origin") || "";
+    
+    // Create a one-time payment session
     const session = await stripe.checkout.sessions.create({
       customer: customerId,
-      customer_email: customerId ? undefined : customerEmail,
+      customer_email: customerId ? undefined : sanitizedEmail,
       line_items: lineItems,
       mode: "payment",
-      success_url: `${req.headers.get("origin")}/payment-success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${req.headers.get("origin")}/checkout`,
+      success_url: `${origin}/payment-success?session_id={CHECKOUT_SESSION_ID}${sanitizedEmail ? `&email=${encodeURIComponent(sanitizedEmail)}` : ''}`,
+      cancel_url: `${origin}/checkout`,
       billing_address_collection: "required",
       payment_method_types: ["card", "link"],
-      // Enable automatic currency conversion based on customer location
       automatic_tax: { enabled: false },
-      // Store items metadata for order confirmation email
       metadata: {
-        items: JSON.stringify(items.map((item: CartItem) => ({
-          name: item.name,
+        items: JSON.stringify(items.slice(0, 10).map((item: CartItem) => ({
+          name: String(item.name || '').slice(0, 100),
           priceId: item.priceId,
           quantity: item.quantity
         })))
       }
     });
 
-    logStep("Checkout session created", { sessionId: session.id, url: session.url });
+    logStep("Checkout session created");
 
     return new Response(JSON.stringify({ url: session.url }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
