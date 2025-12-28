@@ -73,61 +73,76 @@ const Index = () => {
           </p>
           
           <div className="relative z-10 grid md:grid-cols-2 lg:grid-cols-5 gap-6">
-            <Card className="bg-card/50 border-border/30">
-              <CardContent className="p-8 text-center">
-                <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6">
-                  <span className="text-3xl">🎯</span>
+            {/* Our Mission Card */}
+            <Card className="group bg-gradient-to-br from-card via-card/80 to-primary/5 border-border/30 hover:border-primary/50 transition-all duration-500 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-1 overflow-hidden relative">
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary/50 via-primary to-primary/50" />
+              <CardContent className="p-8 text-center relative z-10">
+                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-primary/30 to-primary/10 flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300 rotate-3 group-hover:rotate-0">
+                  <span className="text-4xl">🎯</span>
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground">Our Mission</h3>
-                <p className="text-muted-foreground">
+                <h3 className="text-2xl font-bold mb-4 text-foreground group-hover:text-primary transition-colors">Our Mission</h3>
+                <p className="text-muted-foreground leading-relaxed">
                   To empower every individual with the tools and knowledge to transform their physical performance. We exist to cut through noise and deliver results that actually last.
                 </p>
               </CardContent>
             </Card>
 
-            <Card className="bg-card/50 border-border/30">
-              <CardContent className="p-8 text-center">
-                <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6">
-                  <span className="text-3xl">🤝</span>
+            {/* Expert Team Card */}
+            <Card className="group bg-gradient-to-br from-card via-card/80 to-amber-500/5 border-border/30 hover:border-amber-500/50 transition-all duration-500 hover:shadow-xl hover:shadow-amber-500/10 hover:-translate-y-1 overflow-hidden relative">
+              <div className="absolute inset-0 bg-gradient-to-br from-amber-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-500/50 via-amber-500 to-amber-500/50" />
+              <CardContent className="p-8 text-center relative z-10">
+                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-500/30 to-amber-500/10 flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300 -rotate-3 group-hover:rotate-0">
+                  <span className="text-4xl">🤝</span>
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground">Expert Team</h3>
-                <p className="text-muted-foreground">
+                <h3 className="text-2xl font-bold mb-4 text-foreground group-hover:text-amber-500 transition-colors">Expert Team</h3>
+                <p className="text-muted-foreground leading-relaxed">
                   Our coaches bring years of experience in sports science, nutrition, and elite athletic training. Experience-driven coaching with zero ego and zero shortcuts.
                 </p>
               </CardContent>
             </Card>
 
-            <Card className="bg-card/50 border-border/30">
-              <CardContent className="p-8 text-center">
-                <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6">
-                  <span className="text-3xl">🥇</span>
+            {/* Proven Results Card */}
+            <Card className="group bg-gradient-to-br from-card via-card/80 to-emerald-500/5 border-border/30 hover:border-emerald-500/50 transition-all duration-500 hover:shadow-xl hover:shadow-emerald-500/10 hover:-translate-y-1 overflow-hidden relative">
+              <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-500/50 via-emerald-500 to-emerald-500/50" />
+              <CardContent className="p-8 text-center relative z-10">
+                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-emerald-500/30 to-emerald-500/10 flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300 rotate-3 group-hover:rotate-0">
+                  <span className="text-4xl">🥇</span>
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground">Proven Results</h3>
-                <p className="text-muted-foreground">
+                <h3 className="text-2xl font-bold mb-4 text-foreground group-hover:text-emerald-500 transition-colors">Proven Results</h3>
+                <p className="text-muted-foreground leading-relaxed">
                   Hundreds of clients have achieved their fitness goals through our structured programs. Sustainable systems create repeatable results.
                 </p>
               </CardContent>
             </Card>
 
-            <Card className="bg-card/50 border-border/30">
-              <CardContent className="p-8 text-center">
-                <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6">
-                  <span className="text-3xl">🧬</span>
+            {/* Science-Based Card */}
+            <Card className="group bg-gradient-to-br from-card via-card/80 to-blue-500/5 border-border/30 hover:border-blue-500/50 transition-all duration-500 hover:shadow-xl hover:shadow-blue-500/10 hover:-translate-y-1 overflow-hidden relative">
+              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500/50 via-blue-500 to-blue-500/50" />
+              <CardContent className="p-8 text-center relative z-10">
+                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-500/30 to-blue-500/10 flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300 -rotate-3 group-hover:rotate-0">
+                  <span className="text-4xl">🧬</span>
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground">Science-Based</h3>
-                <p className="text-muted-foreground">
+                <h3 className="text-2xl font-bold mb-4 text-foreground group-hover:text-blue-500 transition-colors">Science-Based</h3>
+                <p className="text-muted-foreground leading-relaxed">
                   Every program is built on the latest research in sports science and performance optimization. Decisions based on data, not opinions.
                 </p>
               </CardContent>
             </Card>
 
-            <Card className="bg-card/50 border-border/30">
-              <CardContent className="p-8 text-center">
-                <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6">
-                  <span className="text-3xl">🧠</span>
+            {/* Psychology Card */}
+            <Card className="group bg-gradient-to-br from-card via-card/80 to-purple-500/5 border-border/30 hover:border-purple-500/50 transition-all duration-500 hover:shadow-xl hover:shadow-purple-500/10 hover:-translate-y-1 overflow-hidden relative">
+              <div className="absolute inset-0 bg-gradient-to-br from-purple-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-purple-500/50 via-purple-500 to-purple-500/50" />
+              <CardContent className="p-8 text-center relative z-10">
+                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-purple-500/30 to-purple-500/10 flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300 rotate-3 group-hover:rotate-0">
+                  <span className="text-4xl">🧠</span>
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground">Psychology</h3>
-                <p className="text-muted-foreground">
+                <h3 className="text-2xl font-bold mb-4 text-foreground group-hover:text-purple-500 transition-colors">Psychology</h3>
+                <p className="text-muted-foreground leading-relaxed">
                   Mental performance coaching to build confidence, focus, and a winning mindset. We build habits that survive real life and make you disciplined.
                 </p>
               </CardContent>
