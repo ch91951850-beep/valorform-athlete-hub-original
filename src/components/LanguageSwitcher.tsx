@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import flagEn from "@/assets/flags/flag-en.png";
 import flagDe from "@/assets/flags/flag-de.png";
 import flagPl from "@/assets/flags/flag-pl.png";
@@ -8,7 +9,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 type Language = "en" | "de" | "pl" | "nl";
@@ -21,16 +21,15 @@ const languages = [
 ];
 
 export const LanguageSwitcher = () => {
-  const [currentLanguage, setCurrentLanguage] = useState<Language>("en");
+  const { i18n } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
 
   const handleLanguageChange = (lang: Language) => {
-    setCurrentLanguage(lang);
+    i18n.changeLanguage(lang);
     setIsOpen(false);
-    // Future: Implement actual language switching logic
   };
 
-  const currentLang = languages.find((l) => l.code === currentLanguage);
+  const currentLang = languages.find((l) => l.code === i18n.language) || languages[0];
 
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>
@@ -54,7 +53,7 @@ export const LanguageSwitcher = () => {
           <button
             onClick={() => handleLanguageChange("en")}
             className={`flex items-center justify-center p-2 rounded-lg transition-all hover:bg-primary/10 ${
-              currentLanguage === "en" ? "ring-2 ring-primary bg-primary/5" : ""
+              i18n.language === "en" ? "ring-2 ring-primary bg-primary/5" : ""
             }`}
             aria-label="English"
           >
@@ -67,7 +66,7 @@ export const LanguageSwitcher = () => {
           <button
             onClick={() => handleLanguageChange("pl")}
             className={`flex items-center justify-center p-2 rounded-lg transition-all hover:bg-primary/10 ${
-              currentLanguage === "pl" ? "ring-2 ring-primary bg-primary/5" : ""
+              i18n.language === "pl" ? "ring-2 ring-primary bg-primary/5" : ""
             }`}
             aria-label="Polski"
           >
@@ -81,7 +80,7 @@ export const LanguageSwitcher = () => {
           <button
             onClick={() => handleLanguageChange("de")}
             className={`flex items-center justify-center p-2 rounded-lg transition-all hover:bg-primary/10 ${
-              currentLanguage === "de" ? "ring-2 ring-primary bg-primary/5" : ""
+              i18n.language === "de" ? "ring-2 ring-primary bg-primary/5" : ""
             }`}
             aria-label="Deutsch"
           >
@@ -94,7 +93,7 @@ export const LanguageSwitcher = () => {
           <button
             onClick={() => handleLanguageChange("nl")}
             className={`flex items-center justify-center p-2 rounded-lg transition-all hover:bg-primary/10 ${
-              currentLanguage === "nl" ? "ring-2 ring-primary bg-primary/5" : ""
+              i18n.language === "nl" ? "ring-2 ring-primary bg-primary/5" : ""
             }`}
             aria-label="Nederlands"
           >
