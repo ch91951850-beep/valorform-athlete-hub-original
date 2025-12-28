@@ -4,6 +4,7 @@ import { User, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CartDrawer } from "@/components/CartDrawer";
 import { NewsletterPopover } from "@/components/NewsletterPopover";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -123,7 +124,8 @@ export const Navigation = () => {
           </div>
 
           {/* User Actions */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
+            <LanguageSwitcher />
             <CartDrawer />
             <Link to="/login">
               <Button variant="ghost" size="icon" className="text-primary hover:text-primary/80">
