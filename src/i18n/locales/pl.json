@@ -1,0 +1,171 @@
+{
+  "nav": {
+    "home": "Strona główna",
+    "whoAreWe": "Kim jesteśmy",
+    "whatAreWeDoing": "Co robimy",
+    "caseStudy": "Studium przypadku",
+    "viewPlans": "Zobacz plany",
+    "viewAllPlans": "Zobacz wszystkie plany",
+    "newsletter": "Newsletter",
+    "fitnessEnthusiasts": "Entuzjaści fitness",
+    "eliteAthletes": "Elitarni sportowcy",
+    "footballTraining": "Trening piłkarski"
+  },
+  "services": {
+    "fatAnalysis": "Analiza tkanki tłuszczowej",
+    "footballTraining": "Trening piłkarski",
+    "fullBodyWeight": "Masa całego ciała",
+    "gymTraining": "Trening siłowy",
+    "lactateTest": "Test mleczanowy",
+    "nutrition": "Żywienie",
+    "performanceDiagnostic": "Diagnostyka wydolności",
+    "psychology": "Psychologia",
+    "vo2Max": "VO2 Max"
+  },
+  "hero": {
+    "title": "Zbudowane na nauce.",
+    "subtitle": "Napędzane przez Ciebie",
+    "cta": "Rozpocznij"
+  },
+  "whoWeAre": {
+    "title": "Kim Jesteśmy",
+    "description": "Valorform to firma treningowa nastawiona na wyniki, poświęcona pomaganiu osobom i sportowcom w osiągnięciu pełnego potencjału poprzez metody oparte na nauce i spersonalizowane programy.",
+    "mission": {
+      "title": "Nasza Misja",
+      "text": "Wyposażenie każdej osoby w narzędzia i wiedzę do transformacji wydolności fizycznej. Istniejemy, aby przebić się przez szum i dostarczać wyniki, które naprawdę trwają."
+    },
+    "team": {
+      "title": "Zespół Ekspertów",
+      "text": "Nasi trenerzy wnoszą wieloletnie doświadczenie w naukach o sporcie, żywieniu i treningu elitarnych sportowców. Coaching oparty na doświadczeniu bez ego i bez skrótów."
+    },
+    "results": {
+      "title": "Potwierdzone Wyniki",
+      "text": "Setki klientów osiągnęło swoje cele fitness dzięki naszym ustrukturyzowanym programom. Zrównoważone systemy tworzą powtarzalne wyniki."
+    },
+    "science": {
+      "title": "Oparte na Nauce",
+      "text": "Każdy program jest zbudowany na najnowszych badaniach w naukach o sporcie i optymalizacji wydajności. Decyzje oparte na danych, nie opiniach."
+    },
+    "psychology": {
+      "title": "Psychologia",
+      "text": "Coaching wydolności mentalnej dla budowania pewności siebie, skupienia i zwycięskiej mentalności. Budujemy nawyki, które przetrwają w prawdziwym życiu i uczynią cię zdyscyplinowanym."
+    }
+  },
+  "choosePath": {
+    "title": "Wybierz Swoją Drogę",
+    "description": "Wybierz program, który pasuje do twojego poziomu zaangażowania",
+    "whoThisIsFor": "DLA KOGO TO JEST:",
+    "viewPlans": "Zobacz plany",
+    "fitnessEnthusiast": {
+      "title": "Entuzjasta Fitness",
+      "description": "Dla tych, którzy są gotowi poprawić swoje zdrowie i kondycję za pomocą elastycznych, opartych na nauce programów",
+      "point1": "Osoby szukające poprawy stylu życia i zrównoważonych nawyków",
+      "point2": "Ci, którzy balansują fitness z pracą i osobistymi zobowiązaniami",
+      "point3": "Osoby chcące eksperckiego wsparcia bez elitarnej intensywności"
+    },
+    "eliteAthletes": {
+      "title": "Elitarni Sportowcy",
+      "description": "Dla oddanych zawodników dążących do szczytowej wydolności i mierzalnych wyników",
+      "point1": "Sportowcy na poziomie amatorskim lub zawodowym",
+      "point2": "Osoby oddane rygorystycznemu treningowi i szczegółowemu śledzeniu",
+      "point3": "Ci, którzy szukają kompleksowej optymalizacji wydajności we wszystkich obszarach"
+    },
+    "footballTraining": {
+      "title": "Trening Piłkarski",
+      "description": "Dla piłkarzy chcących podnieść poziom gry poprzez specjalistyczny trening",
+      "point1": "Piłkarze na każdym poziomie umiejętności chcący się doskonalić",
+      "point2": "Ci, którzy skupiają się na szybkości, zwinności i świadomości taktycznej",
+      "point3": "Gracze szukający inteligencji gry i rozwoju umiejętności technicznych"
+    }
+  },
+  "whatWeDo": {
+    "title": "Co Robimy",
+    "description": "Kompleksowe rozwiązania treningowe łączące nowoczesne nauki o sporcie ze spersonalizowanym coachingiem",
+    "fatAnalysis": {
+      "title": "Analiza Tkanki Tłuszczowej",
+      "description": "Testy składu ciała do śledzenia i optymalizacji sylwetki"
+    },
+    "footballTraining": {
+      "title": "Trening Piłkarski",
+      "description": "Ćwiczenia specyficzne dla sportu, taktyka i rozwój umiejętności technicznych"
+    },
+    "fullBodyWeight": {
+      "title": "Masa Całego Ciała",
+      "description": "Śledzi masę ciała dla dostosowań treningowych"
+    },
+    "gymTraining": {
+      "title": "Trening Siłowy",
+      "description": "Programy siły i kondycji dostosowane do twoich celów i sportu"
+    },
+    "lactateTest": {
+      "title": "Test Mleczanowy",
+      "description": "Zmierz swój próg beztlenowy, aby zoptymalizować intensywność treningu"
+    },
+    "nutrition": {
+      "title": "Żywienie",
+      "description": "Spersonalizowane plany posiłków zoptymalizowane pod kątem wydajności i regeneracji"
+    },
+    "performanceDiagnostic": {
+      "title": "Diagnostyka Wydolności",
+      "description": "Kompleksowa ocena twoich możliwości fizycznych i wskaźników wydolności"
+    },
+    "psychology": {
+      "title": "Psychologia",
+      "description": "Trening mentalny dla skupienia, pewności siebie i mentalności zawodnika"
+    },
+    "vo2Max": {
+      "title": "VO2 Max",
+      "description": "Test maksymalnego wykorzystania tlenu"
+    }
+  },
+  "faq": {
+    "title": "Najczęstsze Pytania",
+    "description": "Wszystko, co musisz wiedzieć o naszych programach",
+    "q1": {
+      "question": "Co wyróżnia Valorform spośród innych programów treningowych?",
+      "answer": "Łączymy naukę o sporcie opartą na dowodach ze spersonalizowanym coachingiem. Każdy program jest oparty na danych i dostosowany do twoich konkretnych celów, niezależnie od tego, czy jesteś elitarnym sportowcem, czy entuzjastą fitness. Nasze wielodyscyplinarne podejście obejmuje trening, żywienie i psychologię."
+    },
+    "q2": {
+      "question": "Jak mam wiedzieć, który program jest dla mnie odpowiedni?",
+      "answer": "Zacznij od naszego kwestionariusza 'Rozpocznij', który oceni twoje cele, aktualny poziom sprawności i zaangażowanie. Entuzjaści fitness zwykle trenują 3-5 razy w tygodniu z elastycznym harmonogramem, podczas gdy elitarni sportowcy przestrzegają ustrukturyzowanych programów 5-7-dniowych ze szczegółowym śledzeniem."
+    },
+    "q3": {
+      "question": "Co zawierają programy 3-pakowe?",
+      "answer": "3-pak łączy sesje treningowe/siłownie, planowanie żywienia i coaching psychologiczny. To kompleksowe podejście odnosi się do wszystkich aspektów wydajności - treningu fizycznego, prawidłowego odżywiania i rozwijania właściwej mentalności do sukcesu."
+    },
+    "q4": {
+      "question": "Czy mogę przełączać się między programami?",
+      "answer": "Tak! Możesz ulepszyć lub dostosować swój program w dowolnym momencie. Jeśli zaczynasz jako entuzjasta fitness i chcesz zwiększyć intensywność, przejście do programów dla elitarnych sportowców jest bezproblemowe. Skontaktuj się z nami, aby omówić swoją progresję."
+    },
+    "q5": {
+      "question": "Czy oferujecie trening zespołowy?",
+      "answer": "Oczywiście. Oferujemy specjalistyczny trening zespołowy dla klubów piłkarskich i drużyn sportowych. Programy obejmują trening taktyczny, kondycję i sesje psychologii zespołowej. Skontaktuj się z nami po niestandardowe pakiety zespołowe."
+    },
+    "q6": {
+      "question": "Jak często będę spotykać się z trenerem?",
+      "answer": "To zależy od twojego pakietu. Programy 1-pakowe zazwyczaj obejmują cotygodniowe check-iny, 2-paki obejmują sesje co dwa tygodnie, a 3-paki oferują najbardziej kompleksowe wsparcie z wieloma punktami kontaktowymi w tygodniu w różnych dyscyplinach."
+    },
+    "q7": {
+      "question": "Jakie usługi testowe oferujecie?",
+      "answer": "Oferujemy kompleksowe testy, w tym: Analizę tkanki tłuszczowej (150 zł), Śledzenie masy ciała (100 zł), Test mleczanowy (250 zł) i Test VO2 Max (300 zł). Te oceny dostarczają danych do optymalizacji twojego treningu i śledzenia postępów."
+    },
+    "q8": {
+      "question": "Czy sesje są dostępne online czy osobiście?",
+      "answer": "Oferujemy jedno i drugie! Wielu klientów preferuje modele hybrydowe - osobiste sesje treningowe połączone z konsultacjami żywieniowymi i psychologicznymi online. Omówisz swoje preferencje podczas wstępnej oceny."
+    }
+  },
+  "contact": {
+    "title": "Skontaktuj Się"
+  },
+  "footer": {
+    "tagline": "Zbudowane na nauce. Napędzane przez Ciebie",
+    "description": "Elitarne programy treningowe łączące nauki o sporcie ze spersonalizowanym coachingiem dla szczytowej wydolności.",
+    "quickLinks": "Szybkie Linki",
+    "home": "Strona główna",
+    "fitnessEnthusiastPlans": "Plany Entuzjastów Fitness",
+    "eliteAthletePlans": "Plany Elitarnych Sportowców",
+    "caseStudy": "Studium przypadku",
+    "followUs": "Obserwuj Nas",
+    "copyright": "© {{year}} Valorform. Wszelkie prawa zastrzeżone."
+  }
+}

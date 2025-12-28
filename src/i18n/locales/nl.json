@@ -1,0 +1,171 @@
+{
+  "nav": {
+    "home": "Home",
+    "whoAreWe": "Wie zijn wij",
+    "whatAreWeDoing": "Wat doen wij",
+    "caseStudy": "Case Study",
+    "viewPlans": "Bekijk plannen",
+    "viewAllPlans": "Bekijk alle plannen",
+    "newsletter": "Nieuwsbrief",
+    "fitnessEnthusiasts": "Fitness enthousiasten",
+    "eliteAthletes": "Elite sporters",
+    "footballTraining": "Voetbaltraining"
+  },
+  "services": {
+    "fatAnalysis": "Vetanalyse",
+    "footballTraining": "Voetbaltraining",
+    "fullBodyWeight": "Lichaamsgewicht",
+    "gymTraining": "Gym training",
+    "lactateTest": "Lactaattest",
+    "nutrition": "Voeding",
+    "performanceDiagnostic": "Prestatiediagnostiek",
+    "psychology": "Psychologie",
+    "vo2Max": "VO2 Max"
+  },
+  "hero": {
+    "title": "Gebouwd op wetenschap.",
+    "subtitle": "Aangedreven door jou",
+    "cta": "Begin nu"
+  },
+  "whoWeAre": {
+    "title": "Wie Wij Zijn",
+    "description": "Valorform is een prestatiegerichte trainingsbedrijf dat zich toelegt op het helpen van individuen en atleten om hun volledige potentieel te bereiken door wetenschappelijk onderbouwde methoden en gepersonaliseerde programma's.",
+    "mission": {
+      "title": "Onze Missie",
+      "text": "Elk individu de tools en kennis geven om hun fysieke prestaties te transformeren. Wij bestaan om door de ruis heen te snijden en resultaten te leveren die echt blijven."
+    },
+    "team": {
+      "title": "Expert Team",
+      "text": "Onze coaches brengen jarenlange ervaring in sportwetenschappen, voeding en elite atletische training. Ervaringsgerichte coaching zonder ego en zonder shortcuts."
+    },
+    "results": {
+      "title": "Bewezen Resultaten",
+      "text": "Honderden klanten hebben hun fitnessdoelen bereikt door onze gestructureerde programma's. Duurzame systemen creëren herhaalbare resultaten."
+    },
+    "science": {
+      "title": "Wetenschappelijk Onderbouwd",
+      "text": "Elk programma is gebouwd op het laatste onderzoek in sportwetenschappen en prestatieoptimalisatie. Beslissingen gebaseerd op data, niet op meningen."
+    },
+    "psychology": {
+      "title": "Psychologie",
+      "text": "Mentale prestatiecoaching om vertrouwen, focus en een winnende mindset op te bouwen. Wij bouwen gewoontes die het echte leven overleven en je gedisciplineerd maken."
+    }
+  },
+  "choosePath": {
+    "title": "Kies Jouw Pad",
+    "description": "Selecteer het programma dat past bij jouw toewijdingsniveau",
+    "whoThisIsFor": "VOOR WIE IS DIT:",
+    "viewPlans": "Bekijk plannen",
+    "fitnessEnthusiast": {
+      "title": "Fitness Enthousiasteling",
+      "description": "Voor degenen die klaar zijn om hun gezondheid en fitness te verbeteren met flexibele, wetenschappelijk onderbouwde programma's",
+      "point1": "Mensen die levensstijlverbeteringen en duurzame gewoontes zoeken",
+      "point2": "Degenen die fitness balanceren met werk en persoonlijke verplichtingen",
+      "point3": "Individuen die deskundige begeleiding willen zonder elite-niveau intensiteit"
+    },
+    "eliteAthletes": {
+      "title": "Elite Sporters",
+      "description": "Voor toegewijde competiteurs die streven naar topprestaties en meetbare resultaten",
+      "point1": "Competitieve atleten op amateur- of professioneel niveau",
+      "point2": "Individuen toegewijd aan rigoureuze training en gedetailleerde tracking",
+      "point3": "Degenen die uitgebreide prestatieoptimalisatie zoeken op alle gebieden"
+    },
+    "footballTraining": {
+      "title": "Voetbaltraining",
+      "description": "Voor voetballers die hun spel willen verbeteren met gespecialiseerde training",
+      "point1": "Voetballers op elk niveau die willen verbeteren",
+      "point2": "Degenen gericht op snelheid, behendigheid en tactisch bewustzijn",
+      "point3": "Spelers die spelintelligentie en technische vaardigheden willen ontwikkelen"
+    }
+  },
+  "whatWeDo": {
+    "title": "Wat Wij Doen",
+    "description": "Uitgebreide trainingsoplossingen die geavanceerde sportwetenschappen combineren met gepersonaliseerde coaching",
+    "fatAnalysis": {
+      "title": "Vetanalyse",
+      "description": "Lichaamssamenstelling testen om je fysiek te volgen en te optimaliseren"
+    },
+    "footballTraining": {
+      "title": "Voetbaltraining",
+      "description": "Sportspecifieke oefeningen, tactiek en technische vaardigheidsontwikkeling"
+    },
+    "fullBodyWeight": {
+      "title": "Lichaamsgewicht",
+      "description": "Volgt lichaamsmassa voor trainingsaanpassingen"
+    },
+    "gymTraining": {
+      "title": "Gym Training",
+      "description": "Kracht- en conditioneringsprogramma's afgestemd op jouw doelen en sport"
+    },
+    "lactateTest": {
+      "title": "Lactaattest",
+      "description": "Meet je anaerobe drempel om trainingsintensiteit te optimaliseren"
+    },
+    "nutrition": {
+      "title": "Voeding",
+      "description": "Gepersonaliseerde maaltijdplannen geoptimaliseerd voor prestatie en herstel"
+    },
+    "performanceDiagnostic": {
+      "title": "Prestatiediagnostiek",
+      "description": "Uitgebreide beoordeling van je fysieke capaciteiten en prestatiegegevens"
+    },
+    "psychology": {
+      "title": "Psychologie",
+      "description": "Mentale training voor focus, vertrouwen en competitieve mindset"
+    },
+    "vo2Max": {
+      "title": "VO2 Max",
+      "description": "Test maximale zuurstofopname"
+    }
+  },
+  "faq": {
+    "title": "Veelgestelde Vragen",
+    "description": "Alles wat je moet weten over onze programma's",
+    "q1": {
+      "question": "Wat maakt Valorform anders dan andere trainingsprogramma's?",
+      "answer": "Wij combineren evidence-based sportwetenschappen met gepersonaliseerde coaching. Elk programma is datagedreven en afgestemd op jouw specifieke doelen, of je nu een elite atleet of fitness enthousiasteling bent. Onze multidisciplinaire aanpak omvat training, voeding en psychologie."
+    },
+    "q2": {
+      "question": "Hoe weet ik welk programma geschikt voor mij is?",
+      "answer": "Begin met onze 'Begin nu' vragenlijst die je doelen, huidige fitnessniveau en toewijding beoordeelt. Fitness enthousiastelingen trainen doorgaans 3-5 keer per week met flexibele planning, terwijl elite atleten gestructureerde 5-7 dagen programma's volgen met gedetailleerde tracking."
+    },
+    "q3": {
+      "question": "Wat zit er in de 3-pack programma's?",
+      "answer": "Het 3-pack combineert Training/Gym sessies, Voedingsplanning en Psychologie coaching. Deze uitgebreide aanpak behandelt alle aspecten van prestatie - fysieke training, je lichaam correct voeden en de juiste mindset ontwikkelen voor succes."
+    },
+    "q4": {
+      "question": "Kan ik wisselen tussen programma's?",
+      "answer": "Ja! Je kunt je programma op elk moment upgraden of aanpassen. Als je begint als fitness enthousiasteling en de intensiteit wilt verhogen, is de overgang naar elite atleet programma's naadloos. Neem contact met ons op om je progressie te bespreken."
+    },
+    "q5": {
+      "question": "Bieden jullie teamtraining aan?",
+      "answer": "Absoluut. Wij bieden gespecialiseerde teamtraining voor voetbalclubs en sportteams. Programma's omvatten tactische training, conditietraining en team psychologie sessies. Neem contact met ons op voor aangepaste teampakketten."
+    },
+    "q6": {
+      "question": "Hoe vaak zal ik mijn coach ontmoeten?",
+      "answer": "Dit hangt af van je pakket. 1-pack programma's bevatten doorgaans wekelijkse check-ins, 2-packs bevatten tweewekelijkse sessies, en 3-packs bieden de meest uitgebreide ondersteuning met meerdere contactmomenten per week over verschillende disciplines."
+    },
+    "q7": {
+      "question": "Welke testdiensten bieden jullie aan?",
+      "answer": "Wij bieden uitgebreide tests aan, waaronder: Vetanalyse (€35), Lichaamsgewicht tracking (€25), Lactaattest (€60) en VO2 Max Test (€70). Deze beoordelingen leveren data om je training te optimaliseren en voortgang te volgen."
+    },
+    "q8": {
+      "question": "Zijn sessies online of persoonlijk beschikbaar?",
+      "answer": "Wij bieden beide! Veel klanten geven de voorkeur aan hybride modellen - persoonlijke trainingssessies gecombineerd met online voedings- en psychologie consultaties. Je bespreekt je voorkeuren tijdens de eerste beoordeling."
+    }
+  },
+  "contact": {
+    "title": "Neem Contact Op"
+  },
+  "footer": {
+    "tagline": "Gebouwd op wetenschap. Aangedreven door jou",
+    "description": "Elite trainingsprogramma's die sportwetenschappen combineren met gepersonaliseerde coaching voor topprestaties.",
+    "quickLinks": "Snelle Links",
+    "home": "Home",
+    "fitnessEnthusiastPlans": "Fitness Enthousiasteling Plannen",
+    "eliteAthletePlans": "Elite Atleet Plannen",
+    "caseStudy": "Case Study",
+    "followUs": "Volg Ons",
+    "copyright": "© {{year}} Valorform. Alle rechten voorbehouden."
+  }
+}

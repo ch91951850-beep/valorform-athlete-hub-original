@@ -1,0 +1,171 @@
+{
+  "nav": {
+    "home": "Home",
+    "whoAreWe": "Who are we",
+    "whatAreWeDoing": "What are we doing",
+    "caseStudy": "Case Study",
+    "viewPlans": "View Plans",
+    "viewAllPlans": "View All Plans",
+    "newsletter": "Newsletter",
+    "fitnessEnthusiasts": "Fitness Enthusiasts",
+    "eliteAthletes": "Elite Athletes",
+    "footballTraining": "Football Training"
+  },
+  "services": {
+    "fatAnalysis": "Fat Analysis",
+    "footballTraining": "Football Training",
+    "fullBodyWeight": "Full Body Weight",
+    "gymTraining": "Gym Training",
+    "lactateTest": "Lactate Test",
+    "nutrition": "Nutrition",
+    "performanceDiagnostic": "Performance Diagnostic",
+    "psychology": "Psychology",
+    "vo2Max": "VO2 Max"
+  },
+  "hero": {
+    "title": "Built on Science.",
+    "subtitle": "Driven by You",
+    "cta": "Get Started"
+  },
+  "whoWeAre": {
+    "title": "Who We Are",
+    "description": "Valorform is a performance-driven training company dedicated to helping individuals and athletes reach their full potential through science-backed methods and personalized programs.",
+    "mission": {
+      "title": "Our Mission",
+      "text": "To empower every individual with the tools and knowledge to transform their physical performance. We exist to cut through noise and deliver results that actually last."
+    },
+    "team": {
+      "title": "Expert Team",
+      "text": "Our coaches bring years of experience in sports science, nutrition, and elite athletic training. Experience-driven coaching with zero ego and zero shortcuts."
+    },
+    "results": {
+      "title": "Proven Results",
+      "text": "Hundreds of clients have achieved their fitness goals through our structured programs. Sustainable systems create repeatable results."
+    },
+    "science": {
+      "title": "Science-Based",
+      "text": "Every program is built on the latest research in sports science and performance optimization. Decisions based on data, not opinions."
+    },
+    "psychology": {
+      "title": "Psychology",
+      "text": "Mental performance coaching to build confidence, focus, and a winning mindset. We build habits that survive real life and make you disciplined."
+    }
+  },
+  "choosePath": {
+    "title": "Choose Your Path",
+    "description": "Select the program that matches your commitment level",
+    "whoThisIsFor": "WHO THIS IS FOR:",
+    "viewPlans": "View Plans",
+    "fitnessEnthusiast": {
+      "title": "Fitness Enthusiast",
+      "description": "For those ready to improve their health and fitness with flexible, science-backed programs",
+      "point1": "People seeking lifestyle improvements and sustainable habits",
+      "point2": "Those balancing fitness with work and personal commitments",
+      "point3": "Individuals wanting expert guidance without elite-level intensity"
+    },
+    "eliteAthletes": {
+      "title": "Elite Athletes",
+      "description": "For dedicated competitors pursuing peak performance and measurable results",
+      "point1": "Competitive athletes at amateur or professional levels",
+      "point2": "Individuals committed to rigorous training and detailed tracking",
+      "point3": "Those seeking comprehensive performance optimization across all areas"
+    },
+    "footballTraining": {
+      "title": "Football Training",
+      "description": "For football players looking to elevate their game with specialized training",
+      "point1": "Football players at any skill level wanting to improve",
+      "point2": "Those focused on speed, agility, and tactical awareness",
+      "point3": "Players seeking game intelligence and technical skills development"
+    }
+  },
+  "whatWeDo": {
+    "title": "What We Do",
+    "description": "Comprehensive training solutions combining cutting-edge sports science with personalized coaching",
+    "fatAnalysis": {
+      "title": "Fat Analysis",
+      "description": "Body composition testing to track and optimize your physique"
+    },
+    "footballTraining": {
+      "title": "Football Training",
+      "description": "Sport-specific drills, tactics, and technical skill development"
+    },
+    "fullBodyWeight": {
+      "title": "Full Body Weight",
+      "description": "Tracks body mass for training adjustments"
+    },
+    "gymTraining": {
+      "title": "Gym Training",
+      "description": "Strength and conditioning programs tailored to your goals and sport"
+    },
+    "lactateTest": {
+      "title": "Lactate Test",
+      "description": "Measure your anaerobic threshold to optimize training intensity"
+    },
+    "nutrition": {
+      "title": "Nutrition",
+      "description": "Personalized meal plans optimized for performance and recovery"
+    },
+    "performanceDiagnostic": {
+      "title": "Performance Diagnostic",
+      "description": "Comprehensive assessment of your physical capabilities and performance metrics"
+    },
+    "psychology": {
+      "title": "Psychology",
+      "description": "Mental training for focus, confidence, and competitive mindset"
+    },
+    "vo2Max": {
+      "title": "VO2 Max",
+      "description": "Maximum oxygen utilization testing"
+    }
+  },
+  "faq": {
+    "title": "FAQs",
+    "description": "Everything you need to know about our programs",
+    "q1": {
+      "question": "What makes Valorform different from other training programs?",
+      "answer": "We combine evidence-based sports science with personalized coaching. Every program is data-driven and tailored to your specific goals, whether you're an elite athlete or fitness enthusiast. Our multi-disciplinary approach covers training, nutrition, and psychology."
+    },
+    "q2": {
+      "question": "How do I know which program is right for me?",
+      "answer": "Start with our 'Get Started' questionnaire which will assess your goals, current fitness level, and commitment. Fitness Enthusiasts typically train 3-5 times per week with flexible scheduling, while Elite Athletes follow structured 5-7 day programs with detailed tracking."
+    },
+    "q3": {
+      "question": "What's included in the 3-pack programs?",
+      "answer": "The 3-pack combines Training/Gym sessions, Nutrition planning, and Psychology coaching. This comprehensive approach addresses all aspects of performance - physical training, fueling your body correctly, and developing the right mindset for success."
+    },
+    "q4": {
+      "question": "Can I switch between programs?",
+      "answer": "Yes! You can upgrade or adjust your program at any time. If you start as a Fitness Enthusiast and want to increase intensity, transitioning to Elite Athlete programs is seamless. Contact us to discuss your progression."
+    },
+    "q5": {
+      "question": "Do you offer team training?",
+      "answer": "Absolutely. We provide specialized team training for football/soccer clubs and sports teams. Programs include tactical training, conditioning, and team psychology sessions. Contact us for custom team packages."
+    },
+    "q6": {
+      "question": "How often will I meet with my coach?",
+      "answer": "This depends on your package. 1-pack programs typically include weekly check-ins, 2-packs include bi-weekly sessions, and 3-packs offer the most comprehensive support with multiple touchpoints per week across different disciplines."
+    },
+    "q7": {
+      "question": "What testing services do you provide?",
+      "answer": "We offer comprehensive testing including: Fat Analysis (£30), Full Body Weight tracking (£20), Lactate Testing (£50), and VO2 Max Testing (£60). These assessments provide data to optimize your training and track progress."
+    },
+    "q8": {
+      "question": "Are sessions available online or in-person?",
+      "answer": "We offer both! Many clients prefer hybrid models - in-person training sessions combined with online nutrition and psychology consultations. You'll discuss your preferences during the initial assessment."
+    }
+  },
+  "contact": {
+    "title": "Contact Us"
+  },
+  "footer": {
+    "tagline": "Built on Science. Driven by You",
+    "description": "Elite training programs combining sports science with personalized coaching for peak performance.",
+    "quickLinks": "Quick Links",
+    "home": "Home",
+    "fitnessEnthusiastPlans": "Fitness Enthusiast Plans",
+    "eliteAthletePlans": "Elite Athlete Plans",
+    "caseStudy": "Case Study",
+    "followUs": "Follow Us",
+    "copyright": "© {{year}} Valorform. All rights reserved."
+  }
+}
