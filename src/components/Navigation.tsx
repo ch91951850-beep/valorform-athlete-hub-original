@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { CartDrawer } from "@/components/CartDrawer";
 import { NewsletterPopover } from "@/components/NewsletterPopover";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { useTranslation } from "react-i18next";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -15,26 +16,27 @@ import {
 } from "@/components/ui/navigation-menu";
 import logo from "@/assets/logo.jpg";
 
-const services = [
-  { title: "Fat Analysis", path: "/services/fat-analysis" },
-  { title: "Football Training", path: "/services/football-training" },
-  { title: "Full Body Weight", path: "/services/full-body-weight" },
-  { title: "Gym Training", path: "/services/gym-training" },
-  { title: "Lactate Test", path: "/services/lactate-test" },
-  { title: "Nutrition", path: "/services/nutrition" },
-  { title: "Performance Diagnostic", path: "/services/performance-diagnostic" },
-  { title: "Psychology", path: "/services/psychology" },
-  { title: "VO2 Max", path: "/services/vo2-max" },
-];
-
-const viewPlanOptions = [
-  { title: "Fitness Enthusiasts", path: "/categories/normal-people" },
-  { title: "Elite Athletes", path: "/categories/elite-athletes" },
-  { title: "Football Training", path: "/categories/football-training" },
-];
-
 export const Navigation = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { t } = useTranslation();
+
+  const services = [
+    { titleKey: "services.fatAnalysis", path: "/services/fat-analysis" },
+    { titleKey: "services.footballTraining", path: "/services/football-training" },
+    { titleKey: "services.fullBodyWeight", path: "/services/full-body-weight" },
+    { titleKey: "services.gymTraining", path: "/services/gym-training" },
+    { titleKey: "services.lactateTest", path: "/services/lactate-test" },
+    { titleKey: "services.nutrition", path: "/services/nutrition" },
+    { titleKey: "services.performanceDiagnostic", path: "/services/performance-diagnostic" },
+    { titleKey: "services.psychology", path: "/services/psychology" },
+    { titleKey: "services.vo2Max", path: "/services/vo2-max" },
+  ];
+
+  const viewPlanOptions = [
+    { titleKey: "nav.fitnessEnthusiasts", path: "/categories/normal-people" },
+    { titleKey: "nav.eliteAthletes", path: "/categories/elite-athletes" },
+    { titleKey: "nav.footballTraining", path: "/categories/football-training" },
+  ];
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
@@ -55,7 +57,7 @@ export const Navigation = () => {
                 <NavigationMenuItem>
                   <Link to="/">
                     <NavigationMenuLink className="px-4 py-2 text-primary hover:text-primary/80 transition-colors font-semibold">
-                      Home
+                      {t('nav.home')}
                     </NavigationMenuLink>
                   </Link>
                 </NavigationMenuItem>
@@ -65,20 +67,20 @@ export const Navigation = () => {
                     const element = document.getElementById('who-are-we');
                     element?.scrollIntoView({ behavior: 'smooth' });
                   }}>
-                    Who are we
+                    {t('nav.whoAreWe')}
                   </NavigationMenuLink>
                 </NavigationMenuItem>
                 
                 <NavigationMenuItem>
                   <NavigationMenuTrigger className="text-primary hover:text-primary/80 font-semibold">
-                    <Link to="/what-are-we-doing">What are we doing</Link>
+                    <Link to="/what-are-we-doing">{t('nav.whatAreWeDoing')}</Link>
                   </NavigationMenuTrigger>
                   <NavigationMenuContent>
                     <div className="grid w-[400px] gap-2 p-4">
                       {services.map((service) => (
-                        <Link key={service.title} to={service.path}>
+                        <Link key={service.titleKey} to={service.path}>
                           <NavigationMenuLink className="block px-4 py-2 rounded-md hover:bg-muted transition-colors text-foreground">
-                            {service.title}
+                            {t(service.titleKey)}
                           </NavigationMenuLink>
                         </Link>
                       ))}
@@ -89,27 +91,27 @@ export const Navigation = () => {
                 <NavigationMenuItem>
                   <Link to="/reviews">
                     <NavigationMenuLink className="px-4 py-2 text-primary hover:text-primary/80 transition-colors font-semibold">
-                      Case Study
+                      {t('nav.caseStudy')}
                     </NavigationMenuLink>
                   </Link>
                 </NavigationMenuItem>
 
                 <NavigationMenuItem>
                   <NavigationMenuTrigger className="text-primary hover:text-primary/80 font-semibold">
-                    View Plans
+                    {t('nav.viewPlans')}
                   </NavigationMenuTrigger>
                   <NavigationMenuContent>
                     <div className="grid w-[300px] gap-2 p-4">
                       {viewPlanOptions.map((option) => (
-                        <Link key={option.title} to={option.path}>
+                        <Link key={option.titleKey} to={option.path}>
                           <NavigationMenuLink className="block px-4 py-2 rounded-md hover:bg-muted transition-colors text-foreground">
-                            {option.title}
+                            {t(option.titleKey)}
                           </NavigationMenuLink>
                         </Link>
                       ))}
                       <Link to="/view-plans">
                         <NavigationMenuLink className="block px-4 py-2 rounded-md hover:bg-muted transition-colors text-muted-foreground border-t border-border mt-2 pt-4">
-                          View All Plans
+                          {t('nav.viewAllPlans')}
                         </NavigationMenuLink>
                       </Link>
                     </div>
@@ -150,33 +152,33 @@ export const Navigation = () => {
           <div className="md:hidden py-4 border-t border-border">
             <div className="flex flex-col gap-2">
               <Link to="/" className="px-4 py-2 text-foreground hover:bg-muted rounded-md transition-colors">
-                Home
+                {t('nav.home')}
               </Link>
               <div className="px-4 py-2">
                 <Link to="/what-are-we-doing">
-                  <p className="text-sm font-semibold text-muted-foreground mb-2 hover:text-primary transition-colors">What are we doing</p>
+                  <p className="text-sm font-semibold text-muted-foreground mb-2 hover:text-primary transition-colors">{t('nav.whatAreWeDoing')}</p>
                 </Link>
                 <div className="flex flex-col gap-1 pl-4">
                   {services.map((service) => (
-                    <Link key={service.title} to={service.path} className="py-1 text-sm text-foreground hover:text-primary transition-colors">
-                      {service.title}
+                    <Link key={service.titleKey} to={service.path} className="py-1 text-sm text-foreground hover:text-primary transition-colors">
+                      {t(service.titleKey)}
                     </Link>
                   ))}
                 </div>
               </div>
               <Link to="/reviews" className="px-4 py-2 text-foreground hover:bg-muted rounded-md transition-colors">
-                Case Study
+                {t('nav.caseStudy')}
               </Link>
               <div className="px-4 py-2">
-                <p className="text-sm font-semibold text-muted-foreground mb-2">View Plan</p>
+                <p className="text-sm font-semibold text-muted-foreground mb-2">{t('nav.viewPlans')}</p>
                 <div className="flex flex-col gap-1 pl-4">
                   {viewPlanOptions.map((option) => (
-                    <Link key={option.title} to={option.path} className="py-1 text-sm text-foreground hover:text-primary transition-colors">
-                      {option.title}
+                    <Link key={option.titleKey} to={option.path} className="py-1 text-sm text-foreground hover:text-primary transition-colors">
+                      {t(option.titleKey)}
                     </Link>
                   ))}
                   <Link to="/view-plans" className="py-1 text-sm text-muted-foreground border-t border-border mt-2 pt-2">
-                    View All Plans
+                    {t('nav.viewAllPlans')}
                   </Link>
                 </div>
               </div>

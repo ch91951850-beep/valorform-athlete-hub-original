@@ -1,8 +1,11 @@
 import { Youtube, Instagram } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import logo from "@/assets/logo.jpg";
 
 export const Footer = () => {
+  const { t } = useTranslation();
+
   return (
     <footer className="bg-card border-t border-border">
       <div className="container mx-auto px-4 py-12">
@@ -14,35 +17,35 @@ export const Footer = () => {
               <span className="text-xl font-bold text-foreground">VALORFORM</span>
             </div>
             <p className="text-sm text-muted-foreground mb-2 text-center md:text-left">
-              Built on Science. Driven by You
+              {t('footer.tagline')}
             </p>
             <p className="text-sm text-muted-foreground text-center md:text-left">
-              Elite training programs combining sports science with personalized coaching for peak performance.
+              {t('footer.description')}
             </p>
           </div>
 
           {/* Center - Quick Links */}
           <div className="flex flex-col items-center">
-            <h3 className="text-lg font-bold text-foreground mb-4">Quick Links</h3>
+            <h3 className="text-lg font-bold text-foreground mb-4">{t('footer.quickLinks')}</h3>
             <div className="flex flex-col gap-2 text-sm">
               <Link to="/" className="text-muted-foreground hover:text-primary transition-colors">
-                Home
+                {t('footer.home')}
               </Link>
               <Link to="/categories/normal-people" className="text-muted-foreground hover:text-primary transition-colors">
-                Fitness Enthusiast Plans
+                {t('footer.fitnessEnthusiastPlans')}
               </Link>
               <Link to="/categories/elite-athletes" className="text-muted-foreground hover:text-primary transition-colors">
-                Elite Athlete Plans
+                {t('footer.eliteAthletePlans')}
               </Link>
-              <Link to="/case-study" className="text-muted-foreground hover:text-primary transition-colors">
-                Case Study
+              <Link to="/reviews" className="text-muted-foreground hover:text-primary transition-colors">
+                {t('footer.caseStudy')}
               </Link>
             </div>
           </div>
 
           {/* Right - Follow Us */}
           <div className="flex flex-col items-center md:items-end">
-            <h3 className="text-lg font-bold text-foreground mb-4">Follow Us</h3>
+            <h3 className="text-lg font-bold text-foreground mb-4">{t('footer.followUs')}</h3>
             <div className="flex gap-4">
               <a
                 href="https://youtube.com"
@@ -79,7 +82,7 @@ export const Footer = () => {
 
         {/* Copyright */}
         <div className="mt-12 pt-8 border-t border-border text-center text-sm text-muted-foreground">
-          © {new Date().getFullYear()} Valorform. All rights reserved.
+          {t('footer.copyright', { year: new Date().getFullYear() })}
         </div>
       </div>
     </footer>
