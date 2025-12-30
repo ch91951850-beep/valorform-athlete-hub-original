@@ -13,6 +13,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Loader2, CreditCard, Trash2 } from "lucide-react";
 import { getStripePriceId, normalizeDuration, normalizePackType } from "@/lib/stripePrices";
 import { z } from "zod";
+import { useTranslation } from "react-i18next";
 
 // Email validation schema
 const emailSchema = z.string()
@@ -21,6 +22,7 @@ const emailSchema = z.string()
   .max(254, { message: "Email must be less than 254 characters" });
 
 const Checkout = () => {
+  const { t } = useTranslation();
   const { items, clearCart, removeItem } = useCart();
   const [email, setEmail] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -28,12 +30,11 @@ const Checkout = () => {
   const navigate = useNavigate();
 
   const handleCheckout = async () => {
-    // Validate email with zod
     const emailResult = emailSchema.safeParse(email);
     if (!emailResult.success) {
       toast({
-        title: "Please enter a valid email",
-        description: emailResult.error.errors[0]?.message || "We need your email to send you the confirmation.",
+        title: t("checkout.validEmail"),
+        description: emailResult.error.errors[0]?.message || t("checkout.emailHelp"),
         variant: "destructive",
       });
       return;
@@ -41,9 +42,7 @@ const Checkout = () => {
 
     const validatedEmail = emailResult.data;
 
-    // Build Stripe line items
     const stripeItems = items.map(item => {
-      // Try to get the price ID from the item or look it up
       let priceId = item.priceId;
       
       if (!priceId && item.packType && item.duration) {
@@ -63,7 +62,6 @@ const Checkout = () => {
       };
     });
 
-    // Check if all items have price IDs
     const itemsWithoutPriceId = stripeItems.filter(item => !item.priceId);
     if (itemsWithoutPriceId.length > 0) {
       toast({
@@ -89,11 +87,10 @@ const Checkout = () => {
       }
 
       if (data?.url) {
-        // Open Stripe checkout in new tab
         window.open(data.url, "_blank");
         toast({
-          title: "Redirecting to payment",
-          description: "A new tab has been opened for secure payment.",
+          title: t("checkout.redirecting"),
+          description: t("checkout.newTabOpened"),
         });
       } else {
         throw new Error("No checkout URL received");
@@ -101,8 +98,8 @@ const Checkout = () => {
     } catch (error) {
       console.error("Checkout error:", error);
       toast({
-        title: "Checkout failed",
-        description: error instanceof Error ? error.message : "Please try again later.",
+        title: t("checkout.checkoutFailed"),
+        description: error instanceof Error ? error.message : t("checkout.tryAgain"),
         variant: "destructive",
       });
     } finally {
@@ -116,8 +113,8 @@ const Checkout = () => {
         <Navigation />
         <div className="pt-32 pb-20 px-4">
           <div className="container mx-auto max-w-2xl text-center">
-            <h1 className="text-4xl font-bold mb-6 text-foreground">Your cart is empty</h1>
-            <Button onClick={() => navigate("/view-plans")}>View Plans</Button>
+            <h1 className="text-4xl font-bold mb-6 text-foreground">{t("checkout.cartEmpty")}</h1>
+            <Button onClick={() => navigate("/view-plans")}>{t("checkout.viewPlans")}</Button>
           </div>
         </div>
         <Footer />
@@ -139,13 +136,12 @@ const Checkout = () => {
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-4xl">
           <h1 className="text-5xl md:text-6xl font-bold mb-12 text-foreground">
-            Checkout
+            {t("checkout.title")}
           </h1>
 
           <div className="grid md:grid-cols-2 gap-8">
-            {/* Order Summary */}
             <div>
-              <h2 className="text-2xl font-bold mb-6 text-foreground">Order Summary</h2>
+              <h2 className="text-2xl font-bold mb-6 text-foreground">{t("checkout.orderSummary")}</h2>
               <div className="space-y-4">
                 {items.map((item) => (
                   <Card key={item.id} className="bg-card border-border">
@@ -176,41 +172,40 @@ const Checkout = () => {
               <Card className="bg-card border-border mt-6">
                 <CardContent className="p-6">
                   <div className="flex justify-between items-center text-xl font-bold">
-                    <span className="text-foreground">Total:</span>
+                    <span className="text-foreground">{t("checkout.total")}:</span>
                     <span className="text-primary">£{calculateTotal().toFixed(2)}</span>
                   </div>
                 </CardContent>
               </Card>
             </div>
 
-            {/* Payment Section */}
             <div>
-              <h2 className="text-2xl font-bold mb-6 text-foreground">Your Details</h2>
+              <h2 className="text-2xl font-bold mb-6 text-foreground">{t("checkout.yourDetails")}</h2>
               <Card className="bg-card border-border">
                 <CardContent className="p-6 space-y-6">
                   <div className="space-y-2">
-                    <Label htmlFor="email" className="text-foreground">Email Address</Label>
+                    <Label htmlFor="email" className="text-foreground">{t("checkout.emailAddress")}</Label>
                     <Input
                       id="email"
                       type="email"
-                      placeholder="your@email.com"
+                      placeholder={t("checkout.emailPlaceholder")}
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       className="bg-background"
                       maxLength={254}
                     />
                     <p className="text-xs text-muted-foreground">
-                      We'll send your confirmation and training details to this email.
+                      {t("checkout.emailHelp")}
                     </p>
                   </div>
 
                   <div className="bg-muted/50 rounded-lg p-4">
                     <div className="flex items-center gap-2 text-sm text-muted-foreground">
                       <CreditCard className="h-4 w-4" />
-                      <span>Secure payment powered by Stripe</span>
+                      <span>{t("checkout.securePayment")}</span>
                     </div>
                     <p className="text-xs text-muted-foreground mt-2">
-                      You'll be redirected to Stripe's secure payment page to complete your purchase.
+                      {t("checkout.stripeRedirect")}
                     </p>
                   </div>
 
@@ -223,12 +218,12 @@ const Checkout = () => {
                     {isLoading ? (
                       <>
                         <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                        Processing...
+                        {t("checkout.processing")}
                       </>
                     ) : (
                       <>
                         <CreditCard className="mr-2 h-4 w-4" />
-                        Proceed to Payment
+                        {t("checkout.proceedToPayment")}
                       </>
                     )}
                   </Button>

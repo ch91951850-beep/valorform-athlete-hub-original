@@ -7,15 +7,17 @@ import { useCart } from "@/contexts/CartContext";
 import { useToast } from "@/hooks/use-toast";
 import { Activity, TrendingUp, Target, BarChart3 } from "lucide-react";
 import vo2MaxImage from "@/assets/services/vo2-max.jpg";
+import { useTranslation } from "react-i18next";
 
 const VO2Max = () => {
+  const { t } = useTranslation();
   const { addItem } = useCart();
   const { toast } = useToast();
 
   const handleAddToCart = () => {
     addItem({
       id: "vo2max-test-single",
-      name: "VO2 Max Test",
+      name: t("services.vo2Max"),
       price: "£60",
       duration: "Single Session",
       category: "service",
@@ -23,8 +25,8 @@ const VO2Max = () => {
       priceId: "price_1ShdfRCG0ladOQmHunc7yDVZ",
     });
     toast({
-      title: "Added to cart!",
-      description: "VO2 Max Test has been added to your cart.",
+      title: t("common.addedToCart"),
+      description: `${t("services.vo2Max")} ${t("common.hasBeenAdded")}`,
     });
   };
 
@@ -37,13 +39,13 @@ const VO2Max = () => {
           <div className="flex items-center gap-4 mb-6">
             <Activity className="h-12 w-12 text-primary" />
             <h1 className="text-5xl md:text-6xl font-bold text-foreground">
-              VO2 Max Testing
+              {t("services.vo2Max")}
             </h1>
           </div>
           
           <img 
             src={vo2MaxImage} 
-            alt="VO2 Max Testing - Cardiovascular fitness assessment" 
+            alt={t("services.vo2Max")} 
             className="w-full h-64 object-cover rounded-lg mb-8 shadow-lg"
           />
           
@@ -54,20 +56,20 @@ const VO2Max = () => {
                   <div className="bg-primary/10 p-2 rounded-lg">
                     <Target className="h-6 w-6 text-primary" />
                   </div>
-                  <h2 className="text-2xl font-bold text-foreground">What It Is</h2>
+                  <h2 className="text-2xl font-bold text-foreground">{t("servicePages.whatItIs")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  VO2 Max testing measures the maximum amount of oxygen your body can utilize during intense exercise. It's the gold standard assessment of cardiovascular fitness and aerobic capacity, providing a precise metric of your endurance potential.
+                  {t("whatWeDo.vo2Max.description")}
                 </p>
               </div>
               
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <TrendingUp className="h-6 w-6 text-primary" />
-                  <h2 className="text-2xl font-bold text-foreground">Benefits in Sport</h2>
+                  <h2 className="text-2xl font-bold text-foreground">{t("servicePages.benefitsInSport")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  Your VO2 Max is one of the strongest predictors of endurance performance and overall cardiovascular health. Understanding this metric allows us to identify your current fitness level, track improvements over time, and detect potential health risks. It's essential for optimizing training intensity and preventing overtraining.
+                  Your VO2 Max is one of the strongest predictors of endurance performance and overall cardiovascular health.
                 </p>
               </div>
               
@@ -76,10 +78,10 @@ const VO2Max = () => {
                   <div className="bg-primary/10 p-2 rounded-lg">
                     <BarChart3 className="h-6 w-6 text-primary" />
                   </div>
-                  <h2 className="text-2xl font-bold text-foreground">Performance Impact</h2>
+                  <h2 className="text-2xl font-bold text-foreground">{t("servicePages.performanceImpact")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  With VO2 Max testing, we establish personalized training zones that ensure you're working at the right intensity for your goals. This data helps us track your cardiovascular improvements objectively, adjust your training load scientifically, and predict your performance potential in endurance activities. It takes the guesswork out of training and replaces it with precision.
+                  With VO2 Max testing, we establish personalized training zones that ensure you're working at the right intensity for your goals.
                 </p>
               </div>
             </CardContent>
@@ -87,16 +89,16 @@ const VO2Max = () => {
 
           <Card className="bg-card border-border mb-8">
             <CardContent className="p-8">
-              <h2 className="text-2xl font-bold mb-4 text-primary">Pricing</h2>
+              <h2 className="text-2xl font-bold mb-4 text-primary">{t("servicePages.pricing")}</h2>
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-muted-foreground mb-2">VO2 Max Test</p>
-                  <p className="text-sm text-muted-foreground">Professional cardiovascular fitness assessment</p>
+                  <p className="text-muted-foreground mb-2">{t("services.vo2Max")}</p>
+                  <p className="text-sm text-muted-foreground">{t("whatWeDo.vo2Max.description")}</p>
                 </div>
                 <div className="flex items-center gap-4">
                   <span className="text-4xl font-bold text-primary">£60</span>
                   <Button onClick={handleAddToCart}>
-                    Add to Cart
+                    {t("servicePages.addToCart")}
                   </Button>
                 </div>
               </div>

@@ -8,15 +8,17 @@ import performanceDiagnosticImage from "@/assets/services/performance-diagnostic
 import { Link } from "react-router-dom";
 import { useCart } from "@/contexts/CartContext";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation } from "react-i18next";
 
 const PerformanceDiagnostic = () => {
+  const { t } = useTranslation();
   const { addItem } = useCart();
   const { toast } = useToast();
 
   const handleAddToCart = () => {
     addItem({
       id: "performance-diagnostic-single",
-      name: "Performance Diagnostic Session",
+      name: t("services.performanceDiagnostic"),
       price: "£25",
       duration: "Single Session",
       category: "service",
@@ -24,8 +26,8 @@ const PerformanceDiagnostic = () => {
       priceId: "price_1Shdg4CG0ladOQmHKhQ2iEPk",
     });
     toast({
-      title: "Added to cart!",
-      description: "Performance Diagnostic Session has been added to your cart.",
+      title: t("common.addedToCart"),
+      description: `${t("services.performanceDiagnostic")} ${t("common.hasBeenAdded")}`,
     });
   };
 
@@ -38,13 +40,13 @@ const PerformanceDiagnostic = () => {
           <div className="flex items-center gap-4 mb-6">
             <Zap className="h-12 w-12 text-primary" />
             <h1 className="text-5xl md:text-6xl font-bold text-foreground">
-              Performance Diagnostic
+              {t("services.performanceDiagnostic")}
             </h1>
           </div>
           
           <img 
             src={performanceDiagnosticImage} 
-            alt="Performance Diagnostic - Sport-specific testing" 
+            alt={t("services.performanceDiagnostic")} 
             className="w-full h-64 object-cover rounded-lg mb-8 shadow-lg"
           />
           
@@ -55,20 +57,20 @@ const PerformanceDiagnostic = () => {
                   <div className="bg-primary/10 p-2 rounded-lg">
                     <Target className="h-6 w-6 text-primary" />
                   </div>
-                  <h2 className="text-2xl font-bold text-foreground">What It Is</h2>
+                  <h2 className="text-2xl font-bold text-foreground">{t("servicePages.whatItIs")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  Sport-specific conditioning including speed, agility, power, and endurance sessions. Comprehensive performance training designed to develop all physical capabilities needed for competitive success in your sport.
+                  {t("whatWeDo.performanceDiagnostic.description")}
                 </p>
               </div>
               
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <TrendingUp className="h-6 w-6 text-primary" />
-                  <h2 className="text-2xl font-bold text-foreground">Benefits in Sport</h2>
+                  <h2 className="text-2xl font-bold text-foreground">{t("servicePages.benefitsInSport")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  Develops physical capabilities needed for competitive performance across all aspects of your sport. Systematic training ensures balanced development of speed, power, agility, and endurance.
+                  Develops physical capabilities needed for competitive performance across all aspects of your sport.
                 </p>
               </div>
               
@@ -77,29 +79,28 @@ const PerformanceDiagnostic = () => {
                   <div className="bg-primary/10 p-2 rounded-lg">
                     <BarChart3 className="h-6 w-6 text-primary" />
                   </div>
-                  <h2 className="text-2xl font-bold text-foreground">Performance Impact</h2>
+                  <h2 className="text-2xl font-bold text-foreground">{t("servicePages.performanceImpact")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  Increases acceleration, top speed, endurance, and overall athletic output. Athletes see measurable improvements in all performance markers that translate directly to better results in competition.
+                  Increases acceleration, top speed, endurance, and overall athletic output.
                 </p>
               </div>
             </CardContent>
           </Card>
 
-          {/* Pricing */}
           <Card className="bg-card border-primary/50 border-2 mb-6">
             <CardContent className="p-8">
-              <h2 className="text-2xl font-bold mb-6 text-foreground">Pricing</h2>
+              <h2 className="text-2xl font-bold mb-6 text-foreground">{t("servicePages.pricing")}</h2>
               
               <div className="bg-background/50 rounded-lg p-6 mb-6">
                 <div className="flex justify-between items-center">
                   <div>
-                    <h3 className="text-xl font-semibold text-foreground mb-1">Performance Training Session</h3>
-                    <p className="text-muted-foreground">Sport-specific conditioning</p>
+                    <h3 className="text-xl font-semibold text-foreground mb-1">{t("services.performanceDiagnostic")}</h3>
+                    <p className="text-muted-foreground">{t("whatWeDo.performanceDiagnostic.description")}</p>
                   </div>
                   <div className="text-right">
                     <p className="text-4xl font-bold text-primary">£25</p>
-                    <p className="text-sm text-muted-foreground">per session</p>
+                    <p className="text-sm text-muted-foreground">{t("servicePages.perSession")}</p>
                   </div>
                 </div>
               </div>
@@ -109,11 +110,11 @@ const PerformanceDiagnostic = () => {
                 size="lg"
                 onClick={handleAddToCart}
               >
-                Add to Cart
+                {t("servicePages.addToCart")}
               </Button>
 
               <div>
-                <h3 className="text-lg font-semibold text-foreground mb-2">Monthly Programs</h3>
+                <h3 className="text-lg font-semibold text-foreground mb-2">{t("servicePages.periodizedPlans")}</h3>
                 <p className="text-muted-foreground mb-4">Get the best value with our comprehensive monthly programs</p>
                 
                 <Button 
@@ -122,19 +123,18 @@ const PerformanceDiagnostic = () => {
                   className="w-full"
                   size="lg"
                 >
-                  <Link to="/categories/elite-athletes">Elite Athlete Plans</Link>
+                  <Link to="/categories/elite-athletes">{t("nav.eliteAthletes")}</Link>
                 </Button>
               </div>
             </CardContent>
           </Card>
 
-          {/* CTA */}
           <Card className="bg-card/50 border-border">
             <CardContent className="p-6 text-center">
               <p className="text-muted-foreground">
-                Ready to maximize your performance?{" "}
+                {t("servicePages.readyToBuild")}{" "}
                 <Link to="/" className="text-primary hover:underline font-semibold">
-                  Get started now
+                  {t("servicePages.getStartedNow")}
                 </Link>
               </p>
             </CardContent>

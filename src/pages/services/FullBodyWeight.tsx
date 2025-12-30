@@ -8,15 +8,17 @@ import bodyWeightImage from "@/assets/services/body-weight.jpg";
 import { Link } from "react-router-dom";
 import { useCart } from "@/contexts/CartContext";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation } from "react-i18next";
 
 const FullBodyWeight = () => {
+  const { t } = useTranslation();
   const { addItem } = useCart();
   const { toast } = useToast();
 
   const handleAddToCart = () => {
     addItem({
       id: "body-weight-test-single",
-      name: "Full Body Weight Test",
+      name: t("services.fullBodyWeight"),
       price: "£20",
       duration: "Single Session",
       category: "service",
@@ -24,8 +26,8 @@ const FullBodyWeight = () => {
       priceId: "price_1ShdfeCG0ladOQmHr8FMCfy7",
     });
     toast({
-      title: "Added to cart!",
-      description: "Full Body Weight Test has been added to your cart.",
+      title: t("common.addedToCart"),
+      description: `${t("services.fullBodyWeight")} ${t("common.hasBeenAdded")}`,
     });
   };
 
@@ -38,13 +40,13 @@ const FullBodyWeight = () => {
           <div className="flex items-center gap-4 mb-6">
             <Weight className="h-12 w-12 text-primary" />
             <h1 className="text-5xl md:text-6xl font-bold text-foreground">
-              Full Body Weight
+              {t("services.fullBodyWeight")}
             </h1>
           </div>
           
           <img 
             src={bodyWeightImage} 
-            alt="Full Body Weight - Body mass tracking" 
+            alt={t("services.fullBodyWeight")} 
             className="w-full h-64 object-cover rounded-lg mb-8 shadow-lg"
           />
           
@@ -55,20 +57,20 @@ const FullBodyWeight = () => {
                   <div className="bg-primary/10 p-2 rounded-lg">
                     <Target className="h-6 w-6 text-primary" />
                   </div>
-                  <h2 className="text-2xl font-bold text-foreground">What It Is</h2>
+                  <h2 className="text-2xl font-bold text-foreground">{t("servicePages.whatItIs")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  Measurement of total body mass, tracking changes over time to monitor your progress. Regular weight tracking provides essential data points to understand how your body is responding to training and nutrition.
+                  {t("whatWeDo.fullBodyWeight.description")}
                 </p>
               </div>
               
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <TrendingUp className="h-6 w-6 text-primary" />
-                  <h2 className="text-2xl font-bold text-foreground">Benefits in Sport</h2>
+                  <h2 className="text-2xl font-bold text-foreground">{t("servicePages.benefitsInSport")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  Helps monitor growth, strength gains, and balance between muscle and fat. Regular weight measurements allow you to track trends and make informed adjustments to your training and nutrition programs.
+                  Helps monitor growth, strength gains, and balance between muscle and fat.
                 </p>
               </div>
               
@@ -77,25 +79,24 @@ const FullBodyWeight = () => {
                   <div className="bg-primary/10 p-2 rounded-lg">
                     <BarChart3 className="h-6 w-6 text-primary" />
                   </div>
-                  <h2 className="text-2xl font-bold text-foreground">Performance Impact</h2>
+                  <h2 className="text-2xl font-bold text-foreground">{t("servicePages.performanceImpact")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  Provides a baseline for adjusting training loads, nutrition, and conditioning programs. Understanding weight trends helps ensure you're progressing towards your goals and maintaining optimal performance weight for your sport.
+                  Provides a baseline for adjusting training loads, nutrition, and conditioning programs.
                 </p>
               </div>
             </CardContent>
           </Card>
 
-          {/* Pricing */}
           <Card className="bg-card border-primary/50 border-2 mb-6">
             <CardContent className="p-8">
-              <h2 className="text-2xl font-bold mb-6 text-foreground">Pricing</h2>
+              <h2 className="text-2xl font-bold mb-6 text-foreground">{t("servicePages.pricing")}</h2>
               
               <div className="bg-background/50 rounded-lg p-6 mb-6">
                 <div className="flex justify-between items-center">
                   <div>
-                    <h3 className="text-xl font-semibold text-foreground mb-1">Body Weight Test</h3>
-                    <p className="text-muted-foreground">Professional measurement and tracking</p>
+                    <h3 className="text-xl font-semibold text-foreground mb-1">{t("services.fullBodyWeight")}</h3>
+                    <p className="text-muted-foreground">{t("whatWeDo.fullBodyWeight.description")}</p>
                   </div>
                   <div className="text-right">
                     <p className="text-4xl font-bold text-primary">£20</p>
@@ -109,18 +110,17 @@ const FullBodyWeight = () => {
                 size="lg"
                 onClick={handleAddToCart}
               >
-                Add to Cart
+                {t("servicePages.addToCart")}
               </Button>
             </CardContent>
           </Card>
 
-          {/* CTA */}
           <Card className="bg-card/50 border-border">
             <CardContent className="p-6 text-center">
               <p className="text-muted-foreground">
-                Want comprehensive tracking with coaching?{" "}
+                {t("servicePages.wantRegularTracking")}{" "}
                 <Link to="/view-plans" className="text-primary hover:underline font-semibold">
-                  View our programs
+                  {t("servicePages.viewOurPrograms")}
                 </Link>
               </p>
             </CardContent>

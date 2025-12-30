@@ -303,5 +303,19 @@
     "12months": "12 Miesięcy",
     "addedToCart": "Dodano do koszyka!",
     "hasBeenAdded": "został dodany do twojego koszyka."
+  },
+  "supportChat": {
+    "title": "Wsparcie AI",
+    "alwaysOnline": "Zawsze Online",
+    "welcome": "👋 Witamy w Valorform AI Support! Jestem tutaj, aby pomóc Ci znaleźć idealny plan treningowy i odpowiedzieć na wszystkie pytania. Co chciałbyś wiedzieć?",
+    "askAnything": "Zapytaj mnie o cokolwiek...",
+    "poweredBy": "Powered by AI • Dla złożonych zapytań odwiedź Kontakt",
+    "quickQuestions": "Szybkie pytania:",
+    "plans": "Plany",
+    "pricing": "Cennik",
+    "football": "Piłka nożna",
+    "whatPlansOffer": "Jakie plany oferujecie?",
+    "howMuchCost": "Ile to kosztuje?",
+    "tellFootball": "Opowiedz mi o treningu piłkarskim"
   }
 }

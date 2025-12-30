@@ -8,22 +8,25 @@ import fatAnalysisImage from "@/assets/services/fat-analysis.jpg";
 import { Link } from "react-router-dom";
 import { useCart } from "@/contexts/CartContext";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 
 const FatAnalysis = () => {
+  const { t } = useTranslation();
   const { addItem } = useCart();
 
   const handleAddToCart = () => {
     addItem({
       id: "fat-analysis",
-      name: "Fat Analysis Test",
+      name: t("services.fatAnalysis"),
       price: "£30",
       duration: "Single Session",
       category: "service",
       quantity: 1,
       priceId: "price_1ShdioCG0ladOQmHKJLUSfzv",
     });
-    toast.success("Fat Analysis Test added to cart!");
+    toast.success(t("common.addedToCart"));
   };
+
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
@@ -33,13 +36,13 @@ const FatAnalysis = () => {
           <div className="flex items-center gap-4 mb-6">
             <Scale className="h-12 w-12 text-primary" />
             <h1 className="text-5xl md:text-6xl font-bold text-foreground">
-              Fat Analysis
+              {t("services.fatAnalysis")}
             </h1>
           </div>
           
           <img 
             src={fatAnalysisImage} 
-            alt="Fat Analysis - Body composition testing" 
+            alt={t("services.fatAnalysis")} 
             className="w-full h-64 object-cover rounded-lg mb-8 shadow-lg"
           />
           
@@ -50,17 +53,17 @@ const FatAnalysis = () => {
                   <div className="bg-primary/10 p-2 rounded-lg">
                     <Target className="h-6 w-6 text-primary" />
                   </div>
-                  <h2 className="text-2xl font-bold text-foreground">What It Is</h2>
+                  <h2 className="text-2xl font-bold text-foreground">{t("servicePages.whatItIs")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  Measures body fat percentage and distribution, usually via bioelectrical impedance or skinfold measurements. This assessment provides detailed insights into your body composition beyond simple weight measurements.
+                  {t("whatWeDo.fatAnalysis.description")}
                 </p>
               </div>
               
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <TrendingUp className="h-6 w-6 text-primary" />
-                  <h2 className="text-2xl font-bold text-foreground">Benefits in Sport</h2>
+                  <h2 className="text-2xl font-bold text-foreground">{t("servicePages.benefitsInSport")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
                   Identifies excess fat that can slow speed, reduce endurance, and affect agility. Understanding your body composition helps track progress more accurately than weight alone and ensures you're building muscle while managing body fat optimally.
@@ -72,29 +75,28 @@ const FatAnalysis = () => {
                   <div className="bg-primary/10 p-2 rounded-lg">
                     <BarChart3 className="h-6 w-6 text-primary" />
                   </div>
-                  <h2 className="text-2xl font-bold text-foreground">Performance Impact</h2>
+                  <h2 className="text-2xl font-bold text-foreground">{t("servicePages.performanceImpact")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  Optimizing body composition improves acceleration, agility, endurance, and overall energy efficiency on the field. Athletes with ideal body composition for their sport can move faster, jump higher, and sustain performance longer.
+                  Optimizing body composition improves acceleration, agility, endurance, and overall energy efficiency on the field.
                 </p>
               </div>
             </CardContent>
           </Card>
 
-          {/* Pricing */}
           <Card className="bg-card border-primary/50 border-2 mb-6">
             <CardContent className="p-8">
-              <h2 className="text-2xl font-bold mb-6 text-foreground">Pricing</h2>
+              <h2 className="text-2xl font-bold mb-6 text-foreground">{t("servicePages.pricing")}</h2>
               
               <div className="bg-background/50 rounded-lg p-6 mb-6">
                 <div className="flex justify-between items-center">
                   <div>
-                    <h3 className="text-xl font-semibold text-foreground mb-1">Fat Analysis Test</h3>
-                    <p className="text-muted-foreground">Comprehensive body composition assessment</p>
+                    <h3 className="text-xl font-semibold text-foreground mb-1">{t("services.fatAnalysis")}</h3>
+                    <p className="text-muted-foreground">{t("whatWeDo.fatAnalysis.description")}</p>
                   </div>
                   <div className="text-right">
                     <p className="text-4xl font-bold text-primary">£30</p>
-                    <p className="text-sm text-muted-foreground">per analysis</p>
+                    <p className="text-sm text-muted-foreground">{t("viewPlans.perAnalysis")}</p>
                   </div>
                 </div>
               </div>
@@ -105,18 +107,17 @@ const FatAnalysis = () => {
                 onClick={handleAddToCart}
               >
                 <ShoppingCart className="mr-2 h-5 w-5" />
-                Add to Cart
+                {t("servicePages.addToCart")}
               </Button>
             </CardContent>
           </Card>
 
-          {/* CTA */}
           <Card className="bg-card/50 border-border">
             <CardContent className="p-6 text-center">
               <p className="text-muted-foreground">
-                Want regular body composition tracking?{" "}
+                {t("servicePages.wantRegularTracking")}{" "}
                 <Link to="/view-plans" className="text-primary hover:underline font-semibold">
-                  View our programs
+                  {t("servicePages.viewOurPrograms")}
                 </Link>
               </p>
             </CardContent>

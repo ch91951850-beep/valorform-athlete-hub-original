@@ -303,5 +303,19 @@
     "12months": "12 Maanden",
     "addedToCart": "Toegevoegd aan winkelwagen!",
     "hasBeenAdded": "is toegevoegd aan je winkelwagen."
+  },
+  "supportChat": {
+    "title": "AI Ondersteuning",
+    "alwaysOnline": "Altijd Online",
+    "welcome": "👋 Welkom bij Valorform AI Support! Ik ben hier om je te helpen het perfecte trainingsplan te vinden en al je vragen te beantwoorden. Wat wil je weten?",
+    "askAnything": "Vraag me alles...",
+    "poweredBy": "Powered by AI • Voor complexe vragen bezoek Contact",
+    "quickQuestions": "Snelle vragen:",
+    "plans": "Plannen",
+    "pricing": "Prijzen",
+    "football": "Voetbal",
+    "whatPlansOffer": "Welke plannen bieden jullie aan?",
+    "howMuchCost": "Hoeveel kost het?",
+    "tellFootball": "Vertel me over voetbaltraining"
   }
 }
