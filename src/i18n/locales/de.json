@@ -303,5 +303,19 @@
     "12months": "12 Monate",
     "addedToCart": "In den Warenkorb gelegt!",
     "hasBeenAdded": "wurde in deinen Warenkorb gelegt."
+  },
+  "supportChat": {
+    "title": "KI-Unterstützung",
+    "alwaysOnline": "Immer Online",
+    "welcome": "👋 Willkommen beim Valorform KI-Support! Ich bin hier, um dir zu helfen, den perfekten Trainingsplan zu finden und alle Fragen zu beantworten. Was möchtest du wissen?",
+    "askAnything": "Frag mich alles...",
+    "poweredBy": "Powered by KI • Für komplexe Anfragen besuche Kontakt",
+    "quickQuestions": "Schnelle Fragen:",
+    "plans": "Pläne",
+    "pricing": "Preise",
+    "football": "Fußball",
+    "whatPlansOffer": "Welche Pläne bietet ihr an?",
+    "howMuchCost": "Wie viel kostet es?",
+    "tellFootball": "Erzähl mir vom Fußballtraining"
   }
 }

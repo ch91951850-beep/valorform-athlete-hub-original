@@ -5,8 +5,10 @@ import { ScrollToTop } from "@/components/ScrollToTop";
 import { Card, CardContent } from "@/components/ui/card";
 import { ChevronLeft, ChevronRight, Quote, TrendingUp, Users, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useTranslation } from "react-i18next";
 
 const Reviews = () => {
+  const { t } = useTranslation();
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const caseStudies = [
@@ -52,7 +54,6 @@ const Reviews = () => {
     },
   ];
 
-  // Auto-advance carousel every 5 seconds
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % caseStudies.length);
@@ -77,18 +78,16 @@ const Reviews = () => {
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-6xl">
           <h1 className="text-5xl md:text-6xl font-bold text-center mb-4 text-foreground">
-            Case Studies
+            {t("reviews.title")}
           </h1>
           <p className="text-center text-muted-foreground text-lg mb-16">
-            Real transformations. Real athletes. Real results.
+            {t("reviews.subtitle")}
           </p>
 
-          {/* Carousel Section */}
           <div className="relative mb-20">
             <Card className="bg-gradient-to-br from-card via-card to-primary/5 border-primary/20 overflow-hidden">
               <CardContent className="p-8 md:p-12">
                 <div className="grid md:grid-cols-2 gap-8 items-center">
-                  {/* Left side - Quote and Info */}
                   <div className="space-y-6">
                     <Quote className="h-12 w-12 text-primary/40" />
                     <p className="text-xl md:text-2xl text-foreground leading-relaxed animate-fade-in">
@@ -97,11 +96,10 @@ const Reviews = () => {
                     <div className="pt-4 border-t border-border/50">
                       <h3 className="text-2xl font-bold text-foreground">{currentStudy.name}</h3>
                       <p className="text-primary font-medium">{currentStudy.role}</p>
-                      <p className="text-muted-foreground text-sm mt-1">Program Duration: {currentStudy.duration}</p>
+                      <p className="text-muted-foreground text-sm mt-1">{t("reviews.programDuration")}: {currentStudy.duration}</p>
                     </div>
                   </div>
 
-                  {/* Right side - Achievement Card */}
                   <div className="flex flex-col items-center justify-center">
                     <div className="bg-primary/10 rounded-2xl p-8 text-center w-full max-w-xs">
                       <div className="text-6xl md:text-7xl font-bold text-primary mb-2">
@@ -119,7 +117,6 @@ const Reviews = () => {
               </CardContent>
             </Card>
 
-            {/* Navigation Arrows */}
             <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 flex justify-between px-2 md:-mx-6 pointer-events-none">
               <Button
                 variant="outline"
@@ -139,7 +136,6 @@ const Reviews = () => {
               </Button>
             </div>
 
-            {/* Dots Indicator */}
             <div className="flex justify-center gap-2 mt-6">
               {caseStudies.map((_, idx) => (
                 <button
@@ -155,7 +151,6 @@ const Reviews = () => {
             </div>
           </div>
 
-          {/* Stats Section */}
           <div className="grid md:grid-cols-3 gap-8">
             <Card className="bg-card border-border group hover:border-primary/50 transition-all">
               <CardContent className="p-8 text-center">
@@ -163,7 +158,7 @@ const Reviews = () => {
                   <Users className="h-8 w-8 text-primary" />
                 </div>
                 <h3 className="text-5xl font-bold text-primary mb-2">500+</h3>
-                <p className="text-muted-foreground">Athletes Transformed</p>
+                <p className="text-muted-foreground">{t("reviews.athletesTransformed")}</p>
               </CardContent>
             </Card>
             <Card className="bg-card border-border group hover:border-primary/50 transition-all">
@@ -172,7 +167,7 @@ const Reviews = () => {
                   <TrendingUp className="h-8 w-8 text-primary" />
                 </div>
                 <h3 className="text-5xl font-bold text-primary mb-2">95%</h3>
-                <p className="text-muted-foreground">Goal Achievement Rate</p>
+                <p className="text-muted-foreground">{t("reviews.goalAchievementRate")}</p>
               </CardContent>
             </Card>
             <Card className="bg-card border-border group hover:border-primary/50 transition-all">
@@ -181,7 +176,7 @@ const Reviews = () => {
                   <Target className="h-8 w-8 text-primary" />
                 </div>
                 <h3 className="text-5xl font-bold text-primary mb-2">3x</h3>
-                <p className="text-muted-foreground">Faster Progress</p>
+                <p className="text-muted-foreground">{t("reviews.fasterProgress")}</p>
               </CardContent>
             </Card>
           </div>

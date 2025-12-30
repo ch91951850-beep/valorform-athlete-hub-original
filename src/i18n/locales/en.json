@@ -303,5 +303,28 @@
     "12months": "12 Months",
     "addedToCart": "Added to cart!",
     "hasBeenAdded": "has been added to your cart."
+  },
+  "supportChat": {
+    "title": "AI Support",
+    "alwaysOnline": "Always Online",
+    "welcome": "👋 Welcome to Valorform AI Support! I'm here to help you find the perfect training plan and answer any questions. What would you like to know?",
+    "askAnything": "Ask me anything...",
+    "poweredBy": "Powered by AI • For complex queries, visit Contact Us",
+    "quickQuestions": "Quick questions:",
+    "plans": "Plans",
+    "pricing": "Pricing",
+    "football": "Football",
+    "whatPlansOffer": "What plans do you offer?",
+    "howMuchCost": "How much does it cost?",
+    "tellFootball": "Tell me about football training",
+    "pricingResponse": "We offer various pricing plans:\n\n**Fitness Enthusiast Plans:**\n- 1 Month: £30-£67.5\n- 3 Months: £80-£180\n- 6 Months: £150-£300\n- 12 Months: £280-£560\n\n**Football Training:**\n- Individual Session: £20\n- Monthly Plans: £80-£700\n\n**Elite Athlete Plans:**\n- Custom pricing based on your needs\n\n**Individual Services:**\n- Fat Analysis: £30\n- Lactate Test: £50\n- Performance Training: £25\n- VO2 Max Test: £60\n\nWould you like more details about a specific plan?",
+    "plansResponse": "We have three main training categories:\n\n**1. Fitness Enthusiast** - For those willing to improve but not fully committed. Choose 1-3 packs (Training, Nutrition, Psychology)\n\n**2. Elite Athlete** - For fully committed individuals wanting detailed changes and maximum results\n\n**3. Football Training** - Sport-specific training with 45-minute sessions, choose 1-8 focus areas (Speed, Agility, Conditioning, Power, Skills, Tactics, Game Intelligence, Mobility)\n\n**4. Team Training** - Group sessions for teams\n\nWhich category interests you most?",
+    "servicesResponse": "Our comprehensive services include:\n\n**Testing & Analysis:**\n- Performance Diagnostics - Scientific testing\n- Fat Analysis - Body fat % measurement\n- Lactate Test - Anaerobic threshold measurement\n- VO2 Max Test - Aerobic capacity assessment\n\n**Training:**\n- Gym Training - Strength and hypertrophy\n- Football Training - Sport-specific sessions\n- Private Training - 1-on-1 coaching\n- Team Training - Group sessions\n\n**Support Services:**\n- Nutrition - Personalized meal plans\n- Psychology - Mental performance support\n\nWhat service interests you?",
+    "footballResponse": "Our Football Training is designed specifically for football players:\n\n- **Duration:** 45-minute sessions\n- **Frequency:** Once per week per pack\n- **Focus Areas:** Choose 1-8 areas including Speed, Agility, Conditioning, Power, Skills, Tactics, Game Intelligence, and Mobility\n- **Pricing:** From £80 (1 pack) to £528 (8 packs) per month\n\nEach pack represents 1 session that must be used within a month. All training is tailored to enhance your on-field performance.\n\nInterested in football training?",
+    "eliteResponse": "Elite Athlete plans are for fully committed individuals who want:\n\n- Detailed performance analysis\n- Customized training programs\n- Advanced nutrition planning\n- Mental performance coaching\n- Regular progress tracking\n- Priority support\n\nThese plans are highly personalized based on your specific goals, sport, and commitment level. Would you like to discuss your specific needs?",
+    "fitnessResponse": "Fitness Enthusiast plans are perfect for those starting their journey or wanting structured training:\n\n**Choose Your Packs:**\n- 1-Pack: Training OR Nutrition OR Psychology\n- 2-Pack: Any two of the above\n- 3-Pack: All three combined\n\n**Durations:** 1, 3, 6, or 12 months\n\nThis flexible approach lets you focus on what matters most to you while maintaining affordability. Ready to get started?",
+    "contactResponse": "For personalized assistance, please visit our Contact Us section at the bottom of any page. We have dedicated forms for:\n\n- Fitness Enthusiasts\n- Elite Athletes\n- Footballers\n\nYou can also reach us at: startupidea2026@gmail.com\n\nWould you like me to help you with anything else before contacting us directly?",
+    "howItWorksResponse": "Getting started is easy:\n\n1. **Choose Your Plan** - Browse our Fitness Enthusiast, Elite Athlete, or Football Training options\n2. **Select Options** - Pick your training focus areas and duration\n3. **Add to Cart** - Review your selection\n4. **Complete Purchase** - Use our secure payment options\n5. **Get Started** - We'll contact you to schedule your first session\n\nNeed help choosing the right plan? I can guide you through it!",
+    "defaultResponse": "I'd be happy to help you with that! For detailed information about your specific needs, I recommend visiting our Contact Us form where our team can provide personalized assistance.\n\nYou can also browse:\n- **View Plans** - See all available training options\n- **What We Do** - Learn about our services\n- **Reviews** - See what our clients say\n\nIs there anything specific about our plans or services I can help clarify?"
   }
 }
