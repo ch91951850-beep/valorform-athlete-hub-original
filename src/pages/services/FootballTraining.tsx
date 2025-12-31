@@ -11,8 +11,10 @@ import { useState } from "react";
 import { useCart } from "@/contexts/CartContext";
 import { toast } from "sonner";
 import { FOOTBALL_SESSION_PRICES, STRIPE_PRICES } from "@/lib/stripePrices";
+import { useTranslation } from "react-i18next";
 
 const FootballTraining = () => {
+  const { t } = useTranslation();
   const [questionnaireOpen, setQuestionnaireOpen] = useState(false);
   const { addItem } = useCart();
 
@@ -64,7 +66,7 @@ const FootballTraining = () => {
           <div className="flex items-center gap-4 mb-6">
             <CircleDot className="h-12 w-12 text-primary" />
             <h1 className="text-5xl md:text-6xl font-bold text-foreground">
-              Football Training
+              {t("services.footballTraining")}
             </h1>
           </div>
           
@@ -81,20 +83,20 @@ const FootballTraining = () => {
                   <div className="bg-primary/10 p-2 rounded-lg">
                     <Target className="h-6 w-6 text-primary" />
                   </div>
-                  <h2 className="text-2xl font-bold text-foreground">What It Is</h2>
+                  <h2 className="text-2xl font-bold text-foreground">{t("servicePages.whatItIs")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  Field-based sessions targeting technical skills, tactics, and game intelligence. Comprehensive football-specific training that develops all aspects of your game from ball control to tactical awareness.
+                  {t("whatWeDo.footballTraining.description")}
                 </p>
               </div>
               
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <TrendingUp className="h-6 w-6 text-primary" />
-                  <h2 className="text-2xl font-bold text-foreground">Benefits in Sport</h2>
+                  <h2 className="text-2xl font-bold text-foreground">{t("servicePages.benefitsInSport")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  Enhances passing, shooting, dribbling, positioning, and tactical awareness. Focused training on football-specific skills ensures you develop the technical abilities and game understanding needed to excel on the pitch.
+                  {t("whatWeDo.footballTraining.description")}
                 </p>
               </div>
               
@@ -103,10 +105,10 @@ const FootballTraining = () => {
                   <div className="bg-primary/10 p-2 rounded-lg">
                     <BarChart3 className="h-6 w-6 text-primary" />
                   </div>
-                  <h2 className="text-2xl font-bold text-foreground">Performance Impact</h2>
+                  <h2 className="text-2xl font-bold text-foreground">{t("servicePages.performanceImpact")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  Players move smarter, make faster decisions, and execute techniques effectively during games. Improved technical skills and tactical understanding translate directly to better performance in matches.
+                  {t("whatWeDo.footballTraining.description")}
                 </p>
               </div>
             </CardContent>
