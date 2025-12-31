@@ -9,6 +9,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useEffect, useState } from "react";
 import normalTraining1 from "@/assets/normal-training-1.jpg";
 import { DurationSelectionDialog } from "@/components/DurationSelectionDialog";
+import { useTranslation } from "react-i18next";
 
 interface PlanConfig {
   name: string;
@@ -17,6 +18,7 @@ interface PlanConfig {
 }
 
 const NormalPeopleCategory = () => {
+  const { t } = useTranslation();
   const { addItem } = useCart();
   const { toast } = useToast();
 
@@ -39,30 +41,30 @@ const NormalPeopleCategory = () => {
       name: "Fitness Enthusiast - Training",
       packType: "1-Pack: Training",
       options: [
-        { duration: "1 Month", price: "£65" },
-        { duration: "3 Months", price: "£175" },
-        { duration: "6 Months", price: "£320" },
-        { duration: "12 Months", price: "£620" },
+        { duration: t("common.1month"), price: "£65" },
+        { duration: t("common.3months"), price: "£175" },
+        { duration: t("common.6months"), price: "£320" },
+        { duration: t("common.12months"), price: "£620" },
       ],
     },
     "2-Pack": {
       name: "Fitness Enthusiast - Training + One More",
       packType: "2-Pack: Training + Nutrition OR Psychology",
       options: [
-        { duration: "1 Month", price: "£110" },
-        { duration: "3 Months", price: "£295" },
-        { duration: "6 Months", price: "£545" },
-        { duration: "12 Months", price: "£1050" },
+        { duration: t("common.1month"), price: "£110" },
+        { duration: t("common.3months"), price: "£295" },
+        { duration: t("common.6months"), price: "£545" },
+        { duration: t("common.12months"), price: "£1050" },
       ],
     },
     "3-Pack": {
       name: "Fitness Enthusiast - Complete Package",
       packType: "3-Pack: Training + Nutrition + Psychology",
       options: [
-        { duration: "1 Month", price: "£130" },
-        { duration: "3 Months", price: "£370" },
-        { duration: "6 Months", price: "£680" },
-        { duration: "12 Months", price: "£1200" },
+        { duration: t("common.1month"), price: "£130" },
+        { duration: t("common.3months"), price: "£370" },
+        { duration: t("common.6months"), price: "£680" },
+        { duration: t("common.12months"), price: "£1200" },
       ],
     },
   };
@@ -84,8 +86,8 @@ const NormalPeopleCategory = () => {
       quantity: 1,
     });
     toast({
-      title: "Added to cart!",
-      description: `${selectedPlan.name} (${duration}) has been added to your cart.`,
+      title: t("common.addedToCart"),
+      description: `${selectedPlan.name} (${duration}) ${t("common.hasBeenAdded")}`,
     });
   };
 
@@ -96,7 +98,7 @@ const NormalPeopleCategory = () => {
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-6xl">
           <h1 className="text-5xl md:text-6xl font-bold mb-6 text-foreground">
-            Fitness Enthusiasts
+            {t("categories.fitnessEnthusiasts.title")}
           </h1>
 
           <div className="mb-12 rounded-xl overflow-hidden">
@@ -109,28 +111,28 @@ const NormalPeopleCategory = () => {
           
           <Card className="bg-card border-border mb-12">
             <CardContent className="p-8">
-              <h2 className="text-2xl font-bold mb-4 text-primary">Who are you?</h2>
+              <h2 className="text-2xl font-bold mb-4 text-primary">{t("categories.fitnessEnthusiasts.whoAreYou")}</h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                You're someone who wants to improve your health and fitness, but you're balancing it with other life priorities. You're willing to make positive changes, but you need a program that fits realistically into your busy schedule. You might have work commitments, family responsibilities, or other factors that mean training can't be your number one focus—and that's completely okay.
+                {t("categories.fitnessEnthusiasts.whoAreYouText")}
               </p>
               
-              <h2 className="text-2xl font-bold mb-4 text-primary">What this means</h2>
+              <h2 className="text-2xl font-bold mb-4 text-primary">{t("categories.fitnessEnthusiasts.whatThisMeans")}</h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                Our programs for fitness enthusiasts are designed to be effective without being overwhelming. We focus on sustainable habits, realistic training frequencies, and flexible nutrition that fits your lifestyle. You'll still get science-based programming and expert guidance, but adapted to your available time and commitment level.
+                {t("categories.fitnessEnthusiasts.whatThisMeansText")}
               </p>
               
-              <h2 className="text-2xl font-bold mb-4 text-primary">Your benefits</h2>
+              <h2 className="text-2xl font-bold mb-4 text-primary">{t("categories.fitnessEnthusiasts.yourBenefits")}</h2>
               <p className="text-muted-foreground leading-relaxed">
-                You'll improve your fitness, feel better, look better, and build healthy habits that last—all without sacrificing the other important things in your life. Our approach is about progress, not perfection, making fitness a positive addition to your life rather than an overwhelming obligation.
+                {t("categories.fitnessEnthusiasts.yourBenefitsText")}
               </p>
             </CardContent>
           </Card>
 
           <h2 id="pricing" className="text-3xl font-bold mb-4 text-center text-foreground">
-            Periodized Monthly Plans
+            {t("categories.fitnessEnthusiasts.periodizedPlans")}
           </h2>
           <p className="text-center text-muted-foreground mb-12 max-w-3xl mx-auto">
-            Comprehensive monthly programs with continuous support and professional guidance. All plans include weekly 30-minute check-ups where we review your progress, send detailed notes, and modify training loads and/or diet based on your development. Long-term plans include monthly in-person sessions for enhanced performance optimization.
+            {t("categories.fitnessEnthusiasts.periodizedPlansDesc")}
           </p>
 
           <div className="grid md:grid-cols-3 gap-6 mb-12">
@@ -142,43 +144,43 @@ const NormalPeopleCategory = () => {
                     1-Pack
                   </span>
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground">Training</h3>
+                <h3 className="text-2xl font-bold mb-4 text-foreground">{t("categories.fitnessEnthusiasts.training")}</h3>
                 <p className="text-muted-foreground mb-6">
-                  Focused training with weekly progress reviews and load adjustments for consistent improvement.
+                  {t("categories.fitnessEnthusiasts.trainingDesc")}
                 </p>
                 <ul className="space-y-2 text-sm text-muted-foreground mb-6">
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>Weekly 30-min check-ups</span>
+                    <span>{t("categories.fitnessEnthusiasts.weeklyCheckups")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>Training load adjustments</span>
+                    <span>{t("categories.fitnessEnthusiasts.loadAdjustments")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>6mo: 1 in-person/month</span>
+                    <span>{t("categories.fitnessEnthusiasts.inPerson6mo")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>12mo: 2 in-person/month</span>
+                    <span>{t("categories.fitnessEnthusiasts.inPerson12mo")}</span>
                   </li>
                 </ul>
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
-                    <span className="text-foreground">1 Month</span>
+                    <span className="text-foreground">{t("common.1month")}</span>
                     <span className="text-2xl font-bold text-primary">£65</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-foreground">3 Months</span>
+                    <span className="text-foreground">{t("common.3months")}</span>
                     <span className="text-2xl font-bold text-primary">£175</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-foreground">6 Months</span>
+                    <span className="text-foreground">{t("common.6months")}</span>
                     <span className="text-2xl font-bold text-primary">£320</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-foreground">12 Months</span>
+                    <span className="text-foreground">{t("common.12months")}</span>
                     <span className="text-2xl font-bold text-primary">£620</span>
                   </div>
                 </div>
@@ -186,7 +188,7 @@ const NormalPeopleCategory = () => {
                   className="w-full mt-6"
                   onClick={() => handleOpenDialog("1-Pack")}
                 >
-                  Select Plan
+                  {t("categories.fitnessEnthusiasts.selectPlan")}
                 </Button>
               </CardContent>
             </Card>
@@ -199,43 +201,43 @@ const NormalPeopleCategory = () => {
                     2-Pack
                   </span>
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground">Training + One More</h3>
+                <h3 className="text-2xl font-bold mb-4 text-foreground">{t("categories.fitnessEnthusiasts.trainingPlusOne")}</h3>
                 <p className="text-muted-foreground mb-6">
-                  Combine training with either Nutrition or Psychology for enhanced performance development.
+                  {t("categories.fitnessEnthusiasts.trainingPlusOneDesc")}
                 </p>
                 <ul className="space-y-2 text-sm text-muted-foreground mb-6">
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>Weekly 30-min check-ups</span>
+                    <span>{t("categories.fitnessEnthusiasts.weeklyCheckups")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>Dual progress tracking</span>
+                    <span>{t("categories.fitnessEnthusiasts.dualTracking")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>6mo: 1 in-person/month</span>
+                    <span>{t("categories.fitnessEnthusiasts.inPerson6mo")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>12mo: 2 in-person/month</span>
+                    <span>{t("categories.fitnessEnthusiasts.inPerson12mo")}</span>
                   </li>
                 </ul>
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
-                    <span className="text-foreground">1 Month</span>
+                    <span className="text-foreground">{t("common.1month")}</span>
                     <span className="text-2xl font-bold text-primary">£110</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-foreground">3 Months</span>
+                    <span className="text-foreground">{t("common.3months")}</span>
                     <span className="text-2xl font-bold text-primary">£295</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-foreground">6 Months</span>
+                    <span className="text-foreground">{t("common.6months")}</span>
                     <span className="text-2xl font-bold text-primary">£545</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-foreground">12 Months</span>
+                    <span className="text-foreground">{t("common.12months")}</span>
                     <span className="text-2xl font-bold text-primary">£1050</span>
                   </div>
                 </div>
@@ -243,7 +245,7 @@ const NormalPeopleCategory = () => {
                   className="w-full mt-6"
                   onClick={() => handleOpenDialog("2-Pack")}
                 >
-                  Select Plan
+                  {t("categories.fitnessEnthusiasts.selectPlan")}
                 </Button>
               </CardContent>
             </Card>
@@ -256,43 +258,43 @@ const NormalPeopleCategory = () => {
                     3-Pack
                   </span>
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground">Complete Package</h3>
+                <h3 className="text-2xl font-bold mb-4 text-foreground">{t("categories.fitnessEnthusiasts.completePackage")}</h3>
                 <p className="text-muted-foreground mb-6">
-                  Total development: Training, Nutrition, and Psychology for maximum results.
+                  {t("categories.fitnessEnthusiasts.completePackageDesc")}
                 </p>
                 <ul className="space-y-2 text-sm text-muted-foreground mb-6">
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>Weekly 30-min check-ups</span>
+                    <span>{t("categories.fitnessEnthusiasts.weeklyCheckups")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>Complete tracking</span>
+                    <span>{t("categories.fitnessEnthusiasts.completeTracking")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>6mo: 1 in-person/month</span>
+                    <span>{t("categories.fitnessEnthusiasts.inPerson6mo")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>12mo: 2 in-person/month</span>
+                    <span>{t("categories.fitnessEnthusiasts.inPerson12mo")}</span>
                   </li>
                 </ul>
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
-                    <span className="text-foreground">1 Month</span>
+                    <span className="text-foreground">{t("common.1month")}</span>
                     <span className="text-2xl font-bold text-primary">£130</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-foreground">3 Months</span>
+                    <span className="text-foreground">{t("common.3months")}</span>
                     <span className="text-2xl font-bold text-primary">£370</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-foreground">6 Months</span>
+                    <span className="text-foreground">{t("common.6months")}</span>
                     <span className="text-2xl font-bold text-primary">£680</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-foreground">12 Months</span>
+                    <span className="text-foreground">{t("common.12months")}</span>
                     <span className="text-2xl font-bold text-primary">£1200</span>
                   </div>
                 </div>
@@ -300,39 +302,39 @@ const NormalPeopleCategory = () => {
                   className="w-full mt-6"
                   onClick={() => handleOpenDialog("3-Pack")}
                 >
-                  Select Plan
+                  {t("categories.fitnessEnthusiasts.selectPlan")}
                 </Button>
               </CardContent>
             </Card>
           </div>
 
           <div className="bg-card border border-border rounded-lg p-6 mb-12">
-            <h3 className="text-xl font-bold mb-3 text-foreground">In-Person Session Benefits (6 & 12 Month Plans):</h3>
+            <h3 className="text-xl font-bold mb-3 text-foreground">{t("categories.fitnessEnthusiasts.inPersonBenefits")}</h3>
             <p className="text-muted-foreground mb-4">
-              Long-term commitment plans include regular in-person sessions where you can use the time for:
+              {t("categories.fitnessEnthusiasts.inPersonBenefitsDesc")}
             </p>
             <ul className="grid md:grid-cols-2 gap-3 text-muted-foreground">
               <li className="flex items-start">
                 <span className="text-primary mr-2">•</span>
-                <span>Technique checks and form corrections</span>
+                <span>{t("categories.fitnessEnthusiasts.techniqueChecks")}</span>
               </li>
               <li className="flex items-start">
                 <span className="text-primary mr-2">•</span>
-                <span>Performance testing and assessments</span>
+                <span>{t("categories.fitnessEnthusiasts.performanceTesting")}</span>
               </li>
               <li className="flex items-start">
                 <span className="text-primary mr-2">•</span>
-                <span>Motivation and goal-setting sessions</span>
+                <span>{t("categories.fitnessEnthusiasts.motivation")}</span>
               </li>
               <li className="flex items-start">
                 <span className="text-primary mr-2">•</span>
-                <span>Elite-level feedback and expert insights</span>
+                <span>{t("categories.fitnessEnthusiasts.eliteFeedback")}</span>
               </li>
             </ul>
           </div>
 
           <h2 className="text-3xl font-bold mb-8 text-center text-foreground">
-            Contact Us
+            {t("categories.fitnessEnthusiasts.contactUs")}
           </h2>
 
           <Card className="bg-card border-border">

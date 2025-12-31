@@ -10,6 +10,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { z } from "zod";
+import { useTranslation } from "react-i18next";
 
 // Email validation schema
 const emailSchema = z.string()
@@ -42,6 +43,7 @@ const motivationalQuotes = [
 ];
 
 export const NewsletterPopover = () => {
+  const { t } = useTranslation();
   const [email, setEmail] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isSubscribed, setIsSubscribed] = useState(false);
@@ -63,8 +65,8 @@ export const NewsletterPopover = () => {
     
     if (!validationResult.success) {
       toast({
-        title: "Invalid email",
-        description: validationResult.error.errors[0]?.message || "Please enter a valid email address.",
+        title: t("newsletter.invalidEmail"),
+        description: t("newsletter.pleaseValidEmail"),
         variant: "destructive",
       });
       return;
@@ -82,14 +84,14 @@ export const NewsletterPopover = () => {
       if (dbError) {
         if (dbError.code === "23505") {
           toast({
-            title: "Already subscribed",
-            description: "This email is already subscribed to our newsletter.",
+            title: t("newsletter.alreadySubscribed"),
+            description: t("newsletter.alreadySubscribedDesc"),
           });
         } else if (dbError.code === "23514") {
           // Check constraint violation (invalid email format)
           toast({
-            title: "Invalid email format",
-            description: "Please enter a valid email address.",
+            title: t("newsletter.invalidEmailFormat"),
+            description: t("newsletter.pleaseValidEmail"),
             variant: "destructive",
           });
         } else {
@@ -112,14 +114,14 @@ export const NewsletterPopover = () => {
       setIsSubscribed(true);
       setEmail("");
       toast({
-        title: "Successfully subscribed!",
-        description: "Check your inbox for a confirmation email.",
+        title: t("newsletter.successSubscribed"),
+        description: t("newsletter.checkInbox"),
       });
     } catch (error) {
       console.error("Subscription error");
       toast({
-        title: "Subscription failed",
-        description: "Something went wrong. Please try again.",
+        title: t("newsletter.subscriptionFailed"),
+        description: t("newsletter.somethingWrong"),
         variant: "destructive",
       });
     } finally {
@@ -132,7 +134,7 @@ export const NewsletterPopover = () => {
       <PopoverTrigger asChild>
         <Button variant="ghost" className="text-primary hover:text-primary/80 font-semibold px-4 py-2">
           <Mail className="h-4 w-4 mr-2" />
-          Newsletter
+          {t("nav.newsletter")}
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-80 p-6" align="end">
@@ -145,9 +147,9 @@ export const NewsletterPopover = () => {
           
           {isSubscribed ? (
             <div className="text-center py-4">
-              <p className="text-primary font-semibold">Thank you for subscribing!</p>
+              <p className="text-primary font-semibold">{t("newsletter.thankYou")}</p>
               <p className="text-sm text-muted-foreground mt-2">
-                You'll receive daily tips on psychology, nutrition, fitness, and football training.
+                {t("newsletter.dailyTips")}
               </p>
             </div>
           ) : (
@@ -155,7 +157,7 @@ export const NewsletterPopover = () => {
               <div className="space-y-2">
                 <Input
                   type="email"
-                  placeholder="Enter your email"
+                  placeholder={t("newsletter.enterEmail")}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="bg-background border-border"
@@ -167,10 +169,10 @@ export const NewsletterPopover = () => {
                 disabled={isLoading}
                 className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
               >
-                {isLoading ? "Subscribing..." : "Subscribe"}
+                {isLoading ? t("newsletter.subscribing") : t("newsletter.subscribe")}
               </Button>
               <p className="text-xs text-muted-foreground text-center">
-                Get daily tips on psychology, nutrition, fitness & football training.
+                {t("newsletter.getTips")}
               </p>
             </>
           )}
