@@ -9,6 +9,7 @@ import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { useNavigate } from "react-router-dom";
 import { z } from "zod";
+import { useTranslation } from "react-i18next";
 
 // Validation schemas
 const emailSchema = z.string()
@@ -26,6 +27,7 @@ const nameSchema = z.string()
   .max(100, { message: "Name must be less than 100 characters" });
 
 const Login = () => {
+  const { t } = useTranslation();
   const { toast } = useToast();
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
@@ -66,7 +68,7 @@ const Login = () => {
     const emailResult = emailSchema.safeParse(loginEmail);
     if (!emailResult.success) {
       toast({
-        title: "Invalid email",
+        title: t("auth.invalidEmail"),
         description: emailResult.error.errors[0]?.message,
         variant: "destructive",
       });
@@ -76,7 +78,7 @@ const Login = () => {
     const passwordResult = passwordSchema.safeParse(loginPassword);
     if (!passwordResult.success) {
       toast({
-        title: "Invalid password",
+        title: t("auth.invalidPassword"),
         description: passwordResult.error.errors[0]?.message,
         variant: "destructive",
       });
@@ -92,9 +94,9 @@ const Login = () => {
 
     if (error) {
       toast({
-        title: "Login failed",
+        title: t("auth.loginFailed"),
         description: error.message === "Invalid login credentials" 
-          ? "Invalid email or password. Please try again."
+          ? t("auth.invalidCredentials")
           : error.message,
         variant: "destructive",
       });
@@ -103,8 +105,8 @@ const Login = () => {
     }
 
     toast({
-      title: "Login successful!",
-      description: "Welcome back!",
+      title: t("auth.loginSuccess"),
+      description: t("auth.welcomeBackMsg"),
     });
     setIsLoading(false);
   };
@@ -116,7 +118,7 @@ const Login = () => {
     const nameResult = nameSchema.safeParse(signupName);
     if (!nameResult.success) {
       toast({
-        title: "Invalid name",
+        title: t("auth.invalidName"),
         description: nameResult.error.errors[0]?.message,
         variant: "destructive",
       });
@@ -126,7 +128,7 @@ const Login = () => {
     const emailResult = emailSchema.safeParse(signupEmail);
     if (!emailResult.success) {
       toast({
-        title: "Invalid email",
+        title: t("auth.invalidEmail"),
         description: emailResult.error.errors[0]?.message,
         variant: "destructive",
       });
@@ -136,7 +138,7 @@ const Login = () => {
     const passwordResult = passwordSchema.safeParse(signupPassword);
     if (!passwordResult.success) {
       toast({
-        title: "Invalid password",
+        title: t("auth.invalidPassword"),
         description: passwordResult.error.errors[0]?.message,
         variant: "destructive",
       });
@@ -161,10 +163,10 @@ const Login = () => {
     if (error) {
       let errorMessage = error.message;
       if (error.message.includes("already registered")) {
-        errorMessage = "An account with this email already exists. Please login instead.";
+        errorMessage = t("auth.emailExists");
       }
       toast({
-        title: "Signup failed",
+        title: t("auth.signupFailed"),
         description: errorMessage,
         variant: "destructive",
       });
@@ -173,8 +175,8 @@ const Login = () => {
     }
 
     toast({
-      title: "Account created!",
-      description: "Check your email to verify your account.",
+      title: t("auth.accountCreated"),
+      description: t("auth.checkEmail"),
     });
     setIsLoading(false);
   };
@@ -185,7 +187,7 @@ const Login = () => {
     const emailResult = emailSchema.safeParse(resetEmail);
     if (!emailResult.success) {
       toast({
-        title: "Invalid email",
+        title: t("auth.invalidEmail"),
         description: emailResult.error.errors[0]?.message,
         variant: "destructive",
       });
@@ -209,8 +211,8 @@ const Login = () => {
     }
 
     toast({
-      title: "Password reset email sent!",
-      description: "Please check your email for instructions to reset your password.",
+      title: t("auth.resetEmailSent"),
+      description: t("auth.checkEmailReset"),
     });
     setIsLoading(false);
     setShowForgotPassword(false);
@@ -225,19 +227,19 @@ const Login = () => {
           {!showForgotPassword ? (
             <Tabs defaultValue="login" className="w-full">
               <TabsList className="grid w-full grid-cols-2 mb-8">
-                <TabsTrigger value="login">Login</TabsTrigger>
-                <TabsTrigger value="signup">Sign Up</TabsTrigger>
+                <TabsTrigger value="login">{t("auth.login")}</TabsTrigger>
+                <TabsTrigger value="signup">{t("auth.signUp")}</TabsTrigger>
               </TabsList>
 
               <TabsContent value="login">
                 <Card className="bg-card border-border">
                   <CardHeader>
-                    <CardTitle className="text-2xl text-foreground">Welcome Back</CardTitle>
+                    <CardTitle className="text-2xl text-foreground">{t("auth.welcomeBack")}</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <form onSubmit={handleLogin} className="space-y-4">
                       <div>
-                        <label className="block text-sm font-medium text-foreground mb-2">Email</label>
+                        <label className="block text-sm font-medium text-foreground mb-2">{t("auth.email")}</label>
                         <Input 
                           type="email" 
                           required 
@@ -248,7 +250,7 @@ const Login = () => {
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-foreground mb-2">Password</label>
+                        <label className="block text-sm font-medium text-foreground mb-2">{t("auth.password")}</label>
                         <Input 
                           type="password" 
                           required 
@@ -259,7 +261,7 @@ const Login = () => {
                         />
                       </div>
                       <Button type="submit" className="w-full shadow-accent-glow" disabled={isLoading}>
-                        {isLoading ? "Logging in..." : "Login"}
+                        {isLoading ? t("auth.loggingIn") : t("auth.login")}
                       </Button>
                       <Button 
                         type="button" 
@@ -267,7 +269,7 @@ const Login = () => {
                         className="w-full text-primary"
                         onClick={() => setShowForgotPassword(true)}
                       >
-                        Forgot Password?
+                        {t("auth.forgotPassword")}
                       </Button>
                     </form>
                   </CardContent>
@@ -277,12 +279,12 @@ const Login = () => {
               <TabsContent value="signup">
                 <Card className="bg-card border-border">
                   <CardHeader>
-                    <CardTitle className="text-2xl text-foreground">Create Account</CardTitle>
+                    <CardTitle className="text-2xl text-foreground">{t("auth.createAccount")}</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <form onSubmit={handleSignup} className="space-y-4">
                       <div>
-                        <label className="block text-sm font-medium text-foreground mb-2">Name</label>
+                        <label className="block text-sm font-medium text-foreground mb-2">{t("auth.name")}</label>
                         <Input 
                           required 
                           className="bg-background border-border"
@@ -292,7 +294,7 @@ const Login = () => {
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-foreground mb-2">Email</label>
+                        <label className="block text-sm font-medium text-foreground mb-2">{t("auth.email")}</label>
                         <Input 
                           type="email" 
                           required 
@@ -303,7 +305,7 @@ const Login = () => {
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-foreground mb-2">Password</label>
+                        <label className="block text-sm font-medium text-foreground mb-2">{t("auth.password")}</label>
                         <Input 
                           type="password" 
                           required 
@@ -313,11 +315,11 @@ const Login = () => {
                           maxLength={72}
                         />
                         <p className="text-xs text-muted-foreground mt-1">
-                          Must be at least 6 characters
+                          {t("auth.passwordMinLength")}
                         </p>
                       </div>
                       <Button type="submit" className="w-full shadow-accent-glow" disabled={isLoading}>
-                        {isLoading ? "Creating account..." : "Sign Up"}
+                        {isLoading ? t("auth.creatingAccount") : t("auth.signUp")}
                       </Button>
                     </form>
                   </CardContent>
@@ -327,12 +329,12 @@ const Login = () => {
           ) : (
             <Card className="bg-card border-border">
               <CardHeader>
-                <CardTitle className="text-2xl text-foreground">Reset Password</CardTitle>
+                <CardTitle className="text-2xl text-foreground">{t("auth.resetPassword")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <form onSubmit={handleForgotPassword} className="space-y-4">
                   <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Email</label>
+                    <label className="block text-sm font-medium text-foreground mb-2">{t("auth.email")}</label>
                     <Input 
                       type="email" 
                       required 
@@ -343,7 +345,7 @@ const Login = () => {
                     />
                   </div>
                   <Button type="submit" className="w-full shadow-accent-glow" disabled={isLoading}>
-                    {isLoading ? "Sending..." : "Send Reset Link"}
+                    {isLoading ? t("auth.sending") : t("auth.sendResetLink")}
                   </Button>
                   <Button 
                     type="button" 
@@ -351,7 +353,7 @@ const Login = () => {
                     className="w-full"
                     onClick={() => setShowForgotPassword(false)}
                   >
-                    Back to Login
+                    {t("auth.backToLogin")}
                   </Button>
                 </form>
               </CardContent>
