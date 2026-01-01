@@ -9,6 +9,7 @@ import { useCart } from "@/contexts/CartContext";
 import footballImage from "@/assets/services/football-training.jpg";
 import { useEffect, useState } from "react";
 import { DurationSelectionDialog } from "@/components/DurationSelectionDialog";
+import { useTranslation } from "react-i18next";
 
 interface PlanConfig {
   name: string;
@@ -19,6 +20,7 @@ interface PlanConfig {
 const FootballTrainingCategory = () => {
   const { toast } = useToast();
   const { addItem } = useCart();
+  const { t } = useTranslation();
 
   useEffect(() => {
     if (window.location.hash === '#pricing') {
@@ -127,7 +129,7 @@ const FootballTrainingCategory = () => {
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-4xl">
           <h1 className="text-5xl md:text-6xl font-bold mb-6 text-foreground">
-            Football Training
+            {t("categories.footballTraining.title")}
           </h1>
           
           <img 
@@ -138,25 +140,25 @@ const FootballTrainingCategory = () => {
           
           <Card className="bg-card border-border mb-12">
             <CardContent className="p-8">
-              <h2 className="text-2xl font-bold mb-4 text-primary">What is it?</h2>
+              <h2 className="text-2xl font-bold mb-4 text-primary">{t("categories.footballTraining.whatIsIt")}</h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                Football Training is sport-specific programming designed to enhance your performance on the pitch. These are specialized sessions that target the exact physical demands of football—combining speed, agility, power, conditioning, and technical skills. Each session is tailored to develop the specific attributes needed for football excellence.
+                {t("categories.footballTraining.whatIsItText")}
               </p>
               
-              <h2 className="text-2xl font-bold mb-4 text-primary">Why is it important?</h2>
+              <h2 className="text-2xl font-bold mb-4 text-primary">{t("categories.footballTraining.whyImportant")}</h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                General fitness isn't enough for football excellence. The sport requires unique combinations of explosive power, rapid direction changes, sustained high-intensity efforts, and technical precision under fatigue. Sport-specific training bridges the gap between being fit and being football-ready.
+                {t("categories.footballTraining.whyImportantText")}
               </p>
               
-              <h2 className="text-2xl font-bold mb-4 text-primary">What is it for?</h2>
+              <h2 className="text-2xl font-bold mb-4 text-primary">{t("categories.footballTraining.whatIsItFor")}</h2>
               <p className="text-muted-foreground leading-relaxed">
-                This training is for players who want to maximize their on-field performance. Whether you're aiming to increase your speed, improve your endurance, sharpen your skills, or develop tactical intelligence, these programs are designed to make you a more complete and competitive footballer.
+                {t("categories.footballTraining.whatIsItForText")}
               </p>
             </CardContent>
           </Card>
 
           <h2 id="pricing" className="text-3xl font-bold mb-8 text-center text-foreground">
-            Pricing & Training Plans
+            {t("categories.footballTraining.pricingTitle")}
           </h2>
 
           {/* Solo Athlete Pack */}

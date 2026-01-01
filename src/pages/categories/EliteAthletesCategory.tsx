@@ -11,6 +11,7 @@ import eliteImage2 from "@/assets/elite-athlete-2.jpg";
 import { useEffect, useState } from "react";
 import { DurationSelectionDialog } from "@/components/DurationSelectionDialog";
 import { getElitePriceId, getPremiumElitePriceId } from "@/lib/stripePrices";
+import { useTranslation } from "react-i18next";
 
 interface PlanConfig {
   name: string;
@@ -22,6 +23,7 @@ interface PlanConfig {
 const EliteAthletesCategory = () => {
   const { addItem } = useCart();
   const { toast } = useToast();
+  const { t } = useTranslation();
 
   useEffect(() => {
     if (window.location.hash === '#pricing') {
@@ -151,7 +153,7 @@ const EliteAthletesCategory = () => {
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-6xl">
           <h1 className="text-5xl md:text-6xl font-bold mb-6 text-foreground">
-            Elite Athletes
+            {t("categories.eliteAthletes.title")}
           </h1>
           
           <div className="grid md:grid-cols-2 gap-6 mb-8">
@@ -161,28 +163,28 @@ const EliteAthletesCategory = () => {
           
           <Card className="bg-card border-border mb-12">
             <CardContent className="p-8">
-              <h2 className="text-2xl font-bold mb-4 text-primary">Who are you?</h2>
+              <h2 className="text-2xl font-bold mb-4 text-primary">{t("categories.eliteAthletes.whoAreYou")}</h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                You're an athlete who is 100% committed to reaching your highest potential. Performance isn't just important to you—it's everything. You're willing to make significant sacrifices, dedicate the necessary time, and follow detailed programs because you understand that excellence requires total commitment. You're not satisfied with being good; you want to be the best version of yourself possible.
+                {t("categories.eliteAthletes.whoAreYouText")}
               </p>
               
-              <h2 className="text-2xl font-bold mb-4 text-primary">What this means</h2>
+              <h2 className="text-2xl font-bold mb-4 text-primary">{t("categories.eliteAthletes.whatThisMeans")}</h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                Our elite programs demand maximum effort and provide maximum support. We leave no stone unturned—comprehensive diagnostics, precise training programming, detailed nutrition plans, psychological coaching, and constant monitoring. Every variable is optimized, every detail matters. This is for athletes who want complete, professional-level support.
+                {t("categories.eliteAthletes.whatThisMeansText")}
               </p>
               
-              <h2 className="text-2xl font-bold mb-4 text-primary">Your benefits</h2>
+              <h2 className="text-2xl font-bold mb-4 text-primary">{t("categories.eliteAthletes.yourBenefits")}</h2>
               <p className="text-muted-foreground leading-relaxed">
-                You'll have access to the same level of sports science and coaching that professional athletes receive. We'll push you to new levels, track every metric, and continually refine your program based on data and results. This is where commitment meets expertise to produce exceptional performance.
+                {t("categories.eliteAthletes.yourBenefitsText")}
               </p>
             </CardContent>
           </Card>
 
           <h2 id="pricing" className="text-3xl font-bold mb-4 text-center text-foreground">
-            Elite Training Plans - 1 In-Person Session Per Week
+            {t("categories.eliteAthletes.eliteTrainingTitle")}
           </h2>
           <p className="text-center text-muted-foreground mb-12 max-w-3xl mx-auto">
-            Professional elite training with 1 in-person session per week per component. Save up to 20% when you commit to longer durations. All plans include weekly 30-minute check-ups, detailed progress notes, and continuous program adjustments based on your development.
+            {t("categories.eliteAthletes.eliteTrainingDesc")}
           </p>
 
           <div className="grid md:grid-cols-3 gap-6 mb-16">
