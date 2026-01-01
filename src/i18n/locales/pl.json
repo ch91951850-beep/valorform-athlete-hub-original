@@ -221,7 +221,37 @@
     "viewDetails": "Zobacz szczegóły",
     "pack": "Pakiet",
     "packs": "Pakiety",
-    "perAnalysis": "za analizę"
+    "perAnalysis": "za analizę",
+    "strikerMastery": "System Mistrzostwa Napastnika",
+    "eliteNo9": "Elite Nr 9 Blueprint",
+    "premium": "Premium",
+    "perMonth": "/miesiąc",
+    "uponRequest": "Na życzenie",
+    "comparison": {
+      "title": "Porównanie planów",
+      "feature": "Funkcja",
+      "weeklyCheckups": "Tygodniowe kontrole",
+      "progressNotes": "Notatki postępu",
+      "loadModifications": "Modyfikacje obciążenia",
+      "inPersonSessions": "Sesje osobiste",
+      "nutritionGuidance": "Doradztwo żywieniowe",
+      "psychologySupport": "Wsparcie psychologiczne",
+      "videoAnalysis": "Analiza wideo",
+      "startingPrice": "Cena startowa"
+    },
+    "whatsIncluded": {
+      "title": "Co zawiera każdy pakiet",
+      "pack1": "1 Pakiet",
+      "pack2": "2 Pakiety",
+      "pack3": "3 Pakiety (Kompletny)",
+      "performanceDiagnostic": "Diagnostyka wydajności",
+      "trainingProgram": "Program treningowy",
+      "everythingIn1": "Wszystko z 1 Pakietu",
+      "nutritionGuidance": "Doradztwo żywieniowe",
+      "everythingIn2": "Wszystko z 2 Pakietów",
+      "psychologySupport": "Wsparcie psychologiczne",
+      "completeTracking": "Pełne śledzenie"
+    }
   },
   "categories": {
     "fitnessEnthusiasts": {

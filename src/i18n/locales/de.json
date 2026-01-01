@@ -221,7 +221,37 @@
     "viewDetails": "Details ansehen",
     "pack": "Paket",
     "packs": "Pakete",
-    "perAnalysis": "pro Analyse"
+    "perAnalysis": "pro Analyse",
+    "strikerMastery": "Stürmer-Meistersystem",
+    "eliteNo9": "Elite Nr. 9 Blueprint",
+    "premium": "Premium",
+    "perMonth": "/Monat",
+    "uponRequest": "Auf Anfrage",
+    "comparison": {
+      "title": "Planvergleich",
+      "feature": "Funktion",
+      "weeklyCheckups": "Wöchentliche Check-ups",
+      "progressNotes": "Fortschrittsnotizen",
+      "loadModifications": "Belastungsanpassungen",
+      "inPersonSessions": "Präsenzsitzungen",
+      "nutritionGuidance": "Ernährungsberatung",
+      "psychologySupport": "Psychologische Unterstützung",
+      "videoAnalysis": "Videoanalyse",
+      "startingPrice": "Startpreis"
+    },
+    "whatsIncluded": {
+      "title": "Was in jedem Paket enthalten ist",
+      "pack1": "1 Paket",
+      "pack2": "2 Pakete",
+      "pack3": "3 Pakete (Komplett)",
+      "performanceDiagnostic": "Leistungsdiagnostik",
+      "trainingProgram": "Trainingsprogramm",
+      "everythingIn1": "Alles aus 1 Paket",
+      "nutritionGuidance": "Ernährungsberatung",
+      "everythingIn2": "Alles aus 2 Paketen",
+      "psychologySupport": "Psychologische Unterstützung",
+      "completeTracking": "Vollständiges Tracking"
+    }
   },
   "categories": {
     "fitnessEnthusiasts": {
