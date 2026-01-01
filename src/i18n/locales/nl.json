@@ -221,7 +221,37 @@
     "viewDetails": "Bekijk Details",
     "pack": "Pakket",
     "packs": "Pakketten",
-    "perAnalysis": "per analyse"
+    "perAnalysis": "per analyse",
+    "strikerMastery": "Spits Meestersysteem",
+    "eliteNo9": "Elite Nr. 9 Blueprint",
+    "premium": "Premium",
+    "perMonth": "/maand",
+    "uponRequest": "Op aanvraag",
+    "comparison": {
+      "title": "Plan Vergelijking",
+      "feature": "Functie",
+      "weeklyCheckups": "Wekelijkse check-ups",
+      "progressNotes": "Voortgangsnotities",
+      "loadModifications": "Belastingsaanpassingen",
+      "inPersonSessions": "Persoonlijke sessies",
+      "nutritionGuidance": "Voedingsadvies",
+      "psychologySupport": "Psychologische ondersteuning",
+      "videoAnalysis": "Video-analyse",
+      "startingPrice": "Startprijs"
+    },
+    "whatsIncluded": {
+      "title": "Wat zit in elk pakket",
+      "pack1": "1 Pakket",
+      "pack2": "2 Pakketten",
+      "pack3": "3 Pakketten (Compleet)",
+      "performanceDiagnostic": "Prestatiediagnostiek",
+      "trainingProgram": "Trainingsprogramma",
+      "everythingIn1": "Alles uit 1 Pakket",
+      "nutritionGuidance": "Voedingsadvies",
+      "everythingIn2": "Alles uit 2 Pakketten",
+      "psychologySupport": "Psychologische ondersteuning",
+      "completeTracking": "Volledige tracking"
+    }
   },
   "categories": {
     "fitnessEnthusiasts": {
