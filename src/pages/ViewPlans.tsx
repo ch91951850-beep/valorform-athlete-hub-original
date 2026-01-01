@@ -8,6 +8,7 @@ import { Check } from "lucide-react";
 import { TeamTrainingRequestForm } from "@/components/TeamTrainingRequestForm";
 import { useState } from "react";
 import { PlanDetailsDialog, getPlanFeatures } from "@/components/PlanDetailsDialog";
+import { useTranslation } from "react-i18next";
 
 interface PlanDetails {
   id: string;
@@ -23,6 +24,7 @@ const ViewPlans = () => {
   const [teamFormOpen, setTeamFormOpen] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<PlanDetails | null>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
+  const { t } = useTranslation();
 
   const openPlanDetails = (plan: Omit<PlanDetails, 'features'>) => {
     const features = getPlanFeatures(plan.category, plan.packType);
@@ -86,17 +88,17 @@ const ViewPlans = () => {
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-7xl">
           <h1 className="text-5xl md:text-6xl font-bold text-center mb-4 text-foreground">
-            Choose Your Plan
+            {t("viewPlans.title")}
           </h1>
           <p className="text-center text-muted-foreground text-lg mb-16">
-            Select the program that matches your goals and commitment level
+            {t("viewPlans.subtitle")}
           </p>
 
           {/* Fitness Enthusiast Plans */}
           <div className="mb-20">
             <div className="text-center mb-8">
-              <h2 className="text-4xl font-bold text-primary mb-2">Fitness Enthusiast</h2>
-              <p className="text-muted-foreground">Build a healthier, stronger you</p>
+              <h2 className="text-4xl font-bold text-primary mb-2">{t("viewPlans.fitnessEnthusiast")}</h2>
+              <p className="text-muted-foreground">{t("viewPlans.fitnessSubtitle")}</p>
             </div>
             
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
@@ -104,7 +106,7 @@ const ViewPlans = () => {
                 <Card key={plan.duration} className={`bg-card border-border ${plan.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
                   {plan.popular && (
                     <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground">
-                      Most Popular
+                      {t("viewPlans.mostPopular")}
                     </Badge>
                   )}
                   <CardHeader>
@@ -113,15 +115,15 @@ const ViewPlans = () => {
                   <CardContent>
                     <div className="grid grid-cols-3 gap-4">
                       <div className="text-center">
-                        <p className="text-sm text-muted-foreground mb-2">1 Pack</p>
+                        <p className="text-sm text-muted-foreground mb-2">1 {t("viewPlans.pack")}</p>
                         <p className="text-2xl font-bold text-foreground">{plan.pack1}</p>
                       </div>
                       <div className="text-center">
-                        <p className="text-sm text-muted-foreground mb-2">2 Packs</p>
+                        <p className="text-sm text-muted-foreground mb-2">2 {t("viewPlans.packs")}</p>
                         <p className="text-2xl font-bold text-foreground">{plan.pack2}</p>
                       </div>
                       <div className="text-center">
-                        <p className="text-sm text-muted-foreground mb-2">3 Packs</p>
+                        <p className="text-sm text-muted-foreground mb-2">3 {t("viewPlans.packs")}</p>
                         <p className="text-2xl font-bold text-primary">{plan.pack3}</p>
                       </div>
                     </div>
@@ -137,7 +139,7 @@ const ViewPlans = () => {
                         packType: '1 Pack',
                       })}
                     >
-                      View Details (1 Pack)
+                      {t("viewPlans.viewDetails")} (1 {t("viewPlans.pack")})
                     </Button>
                     <Button 
                       className="w-full mt-2 shadow-accent-glow"
@@ -151,7 +153,7 @@ const ViewPlans = () => {
                         packType: '2 Packs',
                       })}
                     >
-                      View Details (2 Packs)
+                      {t("viewPlans.viewDetails")} (2 {t("viewPlans.packs")})
                     </Button>
                     <Button 
                       className="w-full mt-2 shadow-accent-glow"
@@ -165,7 +167,7 @@ const ViewPlans = () => {
                         packType: '3 Packs',
                       })}
                     >
-                      View Details (3 Packs)
+                      {t("viewPlans.viewDetails")} (3 {t("viewPlans.packs")})
                     </Button>
                   </CardContent>
                 </Card>
@@ -176,39 +178,39 @@ const ViewPlans = () => {
           {/* Elite Athletes Plans */}
           <div className="mb-20">
             <div className="text-center mb-8">
-              <h2 className="text-4xl font-bold text-primary mb-2">Elite Athletes</h2>
-              <p className="text-muted-foreground">Maximum performance optimization</p>
+              <h2 className="text-4xl font-bold text-primary mb-2">{t("viewPlans.eliteAthletes")}</h2>
+              <p className="text-muted-foreground">{t("viewPlans.eliteSubtitle")}</p>
             </div>
 
             {/* Elite Training Plans (1 session/week) */}
             <div className="mb-12">
-              <h3 className="text-2xl font-bold text-center mb-6 text-foreground">Elite Training Plan (1 In-Person Session/Component/Week)</h3>
+              <h3 className="text-2xl font-bold text-center mb-6 text-foreground">{t("viewPlans.eliteTraining")}</h3>
               <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
                 {eliteTrainingPlans.map((plan) => (
                   <Card key={plan.duration} className={`bg-card border-border ${plan.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
                     {plan.popular && (
                       <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground">
-                        Most Popular
+                        {t("viewPlans.mostPopular")}
                       </Badge>
                     )}
                     <CardHeader>
                       <CardTitle className="text-xl text-foreground">{plan.duration}</CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <div className="grid grid-cols-3 gap-4">
-                        <div className="text-center">
-                          <p className="text-sm text-muted-foreground mb-2">1 Pack</p>
-                          <p className="text-2xl font-bold text-primary">{plan.pack1}</p>
-                        </div>
-                        <div className="text-center">
-                          <p className="text-sm text-muted-foreground mb-2">2 Packs</p>
-                          <p className="text-2xl font-bold text-primary">{plan.pack2}</p>
-                        </div>
-                        <div className="text-center">
-                          <p className="text-sm text-muted-foreground mb-2">3 Packs</p>
-                          <p className="text-2xl font-bold text-primary">{plan.pack3}</p>
-                        </div>
+                    <div className="grid grid-cols-3 gap-4">
+                      <div className="text-center">
+                        <p className="text-sm text-muted-foreground mb-2">1 {t("viewPlans.pack")}</p>
+                        <p className="text-2xl font-bold text-primary">{plan.pack1}</p>
                       </div>
+                      <div className="text-center">
+                        <p className="text-sm text-muted-foreground mb-2">2 {t("viewPlans.packs")}</p>
+                        <p className="text-2xl font-bold text-primary">{plan.pack2}</p>
+                      </div>
+                      <div className="text-center">
+                        <p className="text-sm text-muted-foreground mb-2">3 {t("viewPlans.packs")}</p>
+                        <p className="text-2xl font-bold text-primary">{plan.pack3}</p>
+                      </div>
+                    </div>
                       <Button 
                         className="w-full mt-6 shadow-accent-glow"
                         variant="outline"
@@ -220,13 +222,13 @@ const ViewPlans = () => {
                           category: 'elite',
                           packType: '1 Pack (1 In-Person Session/Component/Week)',
                         })}
-                      >
-                        View Details (1 Pack)
-                      </Button>
-                      <Button 
-                        className="w-full mt-2 shadow-accent-glow"
-                        variant="outline"
-                        onClick={() => openPlanDetails({
+                    >
+                      {t("viewPlans.viewDetails")} (1 {t("viewPlans.pack")})
+                    </Button>
+                    <Button 
+                      className="w-full mt-2 shadow-accent-glow"
+                      variant="outline"
+                      onClick={() => openPlanDetails({
                           id: `elite-${plan.duration}-2pack`,
                           name: `Elite Training - ${plan.duration}`,
                           price: plan.pack2,
@@ -234,13 +236,13 @@ const ViewPlans = () => {
                           category: 'elite',
                           packType: '2 Packs (1 In-Person Session/Component/Week)',
                         })}
-                      >
-                        View Details (2 Packs)
-                      </Button>
-                      <Button 
-                        className="w-full mt-2 shadow-accent-glow"
-                        variant="outline"
-                        onClick={() => openPlanDetails({
+                    >
+                      {t("viewPlans.viewDetails")} (2 {t("viewPlans.packs")})
+                    </Button>
+                    <Button 
+                      className="w-full mt-2 shadow-accent-glow"
+                      variant="outline"
+                      onClick={() => openPlanDetails({
                           id: `elite-${plan.duration}-3pack`,
                           name: `Elite Training - ${plan.duration}`,
                           price: plan.pack3,
@@ -248,41 +250,41 @@ const ViewPlans = () => {
                           category: 'elite',
                           packType: '3 Packs (1 In-Person Session/Component/Week)',
                         })}
-                      >
-                        View Details (3 Packs)
-                      </Button>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
+                    >
+                      {t("viewPlans.viewDetails")} (3 {t("viewPlans.packs")})
+                    </Button>
+                  </CardContent>
+                </Card>
+              ))}
             </div>
+          </div>
 
-            {/* Premium Elite Plans (2 sessions/component) */}
-            <div>
-              <h3 className="text-2xl font-bold text-center mb-6 text-foreground">Premium Elite Plans (2 In-Person Sessions/Component/Week)</h3>
-              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-                {premiumElitePlans.map((plan) => (
-                  <Card key={plan.duration} className={`bg-card border-border ${plan.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
-                    {plan.popular && (
-                      <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground">
-                        Most Popular
-                      </Badge>
-                    )}
+          {/* Premium Elite Plans (2 sessions/component) */}
+          <div>
+            <h3 className="text-2xl font-bold text-center mb-6 text-foreground">{t("viewPlans.premiumElite")}</h3>
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+              {premiumElitePlans.map((plan) => (
+                <Card key={plan.duration} className={`bg-card border-border ${plan.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
+                  {plan.popular && (
+                    <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground">
+                      {t("viewPlans.mostPopular")}
+                    </Badge>
+                  )}
                     <CardHeader>
                       <CardTitle className="text-xl text-foreground">{plan.duration}</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <div className="grid grid-cols-3 gap-4">
                         <div className="text-center">
-                          <p className="text-sm text-muted-foreground mb-2">1 Pack</p>
+                          <p className="text-sm text-muted-foreground mb-2">1 {t("viewPlans.pack")}</p>
                           <p className="text-2xl font-bold text-primary">{plan.pack1}</p>
                         </div>
                         <div className="text-center">
-                          <p className="text-sm text-muted-foreground mb-2">2 Packs</p>
+                          <p className="text-sm text-muted-foreground mb-2">2 {t("viewPlans.packs")}</p>
                           <p className="text-2xl font-bold text-primary">{plan.pack2}</p>
                         </div>
                         <div className="text-center">
-                          <p className="text-sm text-muted-foreground mb-2">3 Packs</p>
+                          <p className="text-sm text-muted-foreground mb-2">3 {t("viewPlans.packs")}</p>
                           <p className="text-2xl font-bold text-primary">{plan.pack3}</p>
                         </div>
                       </div>
@@ -298,7 +300,7 @@ const ViewPlans = () => {
                           packType: '1 Pack (2 In-Person Sessions/Component/Week)',
                         })}
                       >
-                        View Details (1 Pack)
+                        {t("viewPlans.viewDetails")} (1 {t("viewPlans.pack")})
                       </Button>
                       <Button 
                         className="w-full mt-2 shadow-accent-glow"
@@ -312,7 +314,7 @@ const ViewPlans = () => {
                           packType: '2 Packs (2 In-Person Sessions/Component/Week)',
                         })}
                       >
-                        View Details (2 Packs)
+                        {t("viewPlans.viewDetails")} (2 {t("viewPlans.packs")})
                       </Button>
                       <Button 
                         className="w-full mt-2 shadow-accent-glow"
@@ -326,7 +328,7 @@ const ViewPlans = () => {
                           packType: '3 Packs (2 In-Person Sessions/Component/Week)',
                         })}
                       >
-                        View Details (3 Packs)
+                        {t("viewPlans.viewDetails")} (3 {t("viewPlans.packs")})
                       </Button>
                     </CardContent>
                   </Card>
@@ -338,19 +340,19 @@ const ViewPlans = () => {
           {/* Football Training Plans */}
           <div className="mb-20">
             <div className="text-center mb-8">
-              <h2 className="text-4xl font-bold text-primary mb-2">Football / Soccer Training</h2>
-              <p className="text-muted-foreground">Sport-specific training programs (45min sessions, 1/week)</p>
+              <h2 className="text-4xl font-bold text-primary mb-2">{t("viewPlans.footballTraining")}</h2>
+              <p className="text-muted-foreground">{t("viewPlans.footballSubtitle")}</p>
             </div>
 
             {/* Solo Athlete Pack */}
             <div className="mb-8">
-              <h3 className="text-xl font-bold text-center mb-4 text-foreground">Solo Athlete Pack</h3>
+              <h3 className="text-xl font-bold text-center mb-4 text-foreground">{t("viewPlans.soloAthlete")}</h3>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
                 {footballSoloPacks.map((pack) => (
                   <Card key={pack.sessions} className={`bg-card border-border ${pack.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
                     {pack.popular && (
                       <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground">
-                        Most Popular
+                        {t("viewPlans.mostPopular")}
                       </Badge>
                     )}
                     <CardContent className="p-6">
@@ -368,7 +370,7 @@ const ViewPlans = () => {
                           packType: 'Solo Athlete Pack',
                         })}
                       >
-                        View Details
+                        {t("viewPlans.viewDetails")}
                       </Button>
                     </CardContent>
                   </Card>
@@ -378,13 +380,13 @@ const ViewPlans = () => {
 
             {/* Dual Force Pack */}
             <div className="mb-8">
-              <h3 className="text-xl font-bold text-center mb-4 text-foreground">Dual Force Pack (2 athletes)</h3>
+              <h3 className="text-xl font-bold text-center mb-4 text-foreground">{t("viewPlans.dualAthlete")}</h3>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
                 {footballDualPacks.map((pack) => (
                   <Card key={pack.sessions} className={`bg-card border-border ${pack.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
                     {pack.popular && (
                       <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground">
-                        Most Popular
+                        {t("viewPlans.mostPopular")}
                       </Badge>
                     )}
                     <CardContent className="p-6">
@@ -402,7 +404,7 @@ const ViewPlans = () => {
                           packType: 'Dual Force Pack (2 athletes)',
                         })}
                       >
-                        View Details
+                        {t("viewPlans.viewDetails")}
                       </Button>
                     </CardContent>
                   </Card>
@@ -412,13 +414,13 @@ const ViewPlans = () => {
 
             {/* Elite Trio Pack */}
             <div className="mb-8">
-              <h3 className="text-xl font-bold text-center mb-4 text-foreground">Elite Trio Pack (3 athletes)</h3>
+              <h3 className="text-xl font-bold text-center mb-4 text-foreground">{t("viewPlans.trioGroup")}</h3>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
                 {footballTrioPacks.map((pack) => (
                   <Card key={pack.sessions} className={`bg-card border-border ${pack.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
                     {pack.popular && (
                       <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground">
-                        Most Popular
+                        {t("viewPlans.mostPopular")}
                       </Badge>
                     )}
                     <CardContent className="p-6">
@@ -436,7 +438,7 @@ const ViewPlans = () => {
                           packType: 'Elite Trio Pack (3 athletes)',
                         })}
                       >
-                        View Details
+                        {t("viewPlans.viewDetails")}
                       </Button>
                     </CardContent>
                   </Card>
@@ -446,13 +448,13 @@ const ViewPlans = () => {
 
             {/* Striker Special Pack */}
             <div className="mb-8">
-              <h3 className="text-xl font-bold text-center mb-4 text-foreground">Striker Special Pack</h3>
+              <h3 className="text-xl font-bold text-center mb-4 text-foreground">{t("viewPlans.strikerPro")}</h3>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
                 {footballStrikerPacks.map((pack) => (
                   <Card key={pack.sessions} className={`bg-card border-border ${pack.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
                     {pack.popular && (
                       <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground">
-                        Most Popular
+                        {t("viewPlans.mostPopular")}
                       </Badge>
                     )}
                     <CardContent className="p-6">
@@ -470,7 +472,7 @@ const ViewPlans = () => {
                           packType: 'Striker Special Pack',
                         })}
                       >
-                        View Details
+                        {t("viewPlans.viewDetails")}
                       </Button>
                     </CardContent>
                   </Card>
@@ -519,7 +521,7 @@ const ViewPlans = () => {
                         packType: 'Striker Mastery System',
                       })}
                     >
-                      View Details
+                      {t("viewPlans.viewDetails")}
                     </Button>
                   </CardContent>
                 </Card>
@@ -578,7 +580,7 @@ const ViewPlans = () => {
                         packType: 'Elite No. 9 Blueprint',
                       })}
                     >
-                      View Details
+                      {t("viewPlans.viewDetails")}
                     </Button>
                   </CardContent>
                 </Card>
@@ -589,8 +591,8 @@ const ViewPlans = () => {
           {/* Team Training Plans */}
           <div className="mb-20">
             <div className="text-center mb-8">
-              <h2 className="text-4xl font-bold text-primary mb-2">Team Training</h2>
-              <p className="text-muted-foreground">Customized group sessions and team development</p>
+              <h2 className="text-4xl font-bold text-primary mb-2">{t("viewPlans.teamTraining")}</h2>
+              <p className="text-muted-foreground">{t("viewPlans.teamSubtitle")}</p>
             </div>
             
             <div className="max-w-2xl mx-auto">
@@ -598,14 +600,14 @@ const ViewPlans = () => {
                 <CardContent className="p-8 text-center">
                   <h3 className="text-3xl font-bold text-primary mb-4">Upon Request</h3>
                   <p className="text-muted-foreground mb-6">
-                    Get a customized team training plan tailored to your team's needs, level, and goals.
+                    {t("viewPlans.customPackages")}
                   </p>
                   <Button 
                     onClick={() => setTeamFormOpen(true)} 
                     size="lg"
                     className="shadow-accent-glow"
                   >
-                    Request Team Training
+                    {t("viewPlans.requestQuote")}
                   </Button>
                 </CardContent>
               </Card>
