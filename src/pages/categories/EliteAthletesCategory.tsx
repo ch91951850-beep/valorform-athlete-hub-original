@@ -196,51 +196,51 @@ const EliteAthletesCategory = () => {
                     1-Pack
                   </span>
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground">Single Component</h3>
+                <h3 className="text-2xl font-bold mb-4 text-foreground">{t("categories.eliteAthletes.singleComponent")}</h3>
                 <p className="text-muted-foreground mb-6">
-                  Choose Training, Nutrition, or Psychology. Elite-level focused development with 1 in-person session per week and comprehensive weekly support.
+                  {t("categories.eliteAthletes.singleComponentDesc")}
                 </p>
                 <ul className="space-y-2 text-sm text-muted-foreground mb-6">
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>1 in-person session/week</span>
+                    <span>1 {t("categories.eliteAthletes.inPersonSession")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>Weekly 30-min check-ups</span>
+                    <span>{t("categories.eliteAthletes.weeklyCheckups")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>Detailed progress notes</span>
+                    <span>{t("categories.eliteAthletes.detailedNotes")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>Continuous adjustments</span>
+                    <span>{t("categories.eliteAthletes.continuousAdjustments")}</span>
                   </li>
                 </ul>
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
-                    <span className="text-foreground">1 Month</span>
+                    <span className="text-foreground">{t("common.1month")}</span>
                     <span className="text-2xl font-bold text-primary">£150</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <div>
-                      <span className="text-foreground">3 Months</span>
-                      <span className="text-xs text-primary ml-2">(10% off)</span>
+                      <span className="text-foreground">{t("common.3months")}</span>
+                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off10")})</span>
                     </div>
                     <span className="text-2xl font-bold text-primary">£405</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <div>
-                      <span className="text-foreground">6 Months</span>
-                      <span className="text-xs text-primary ml-2">(15% off)</span>
+                      <span className="text-foreground">{t("common.6months")}</span>
+                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off15")})</span>
                     </div>
                     <span className="text-2xl font-bold text-primary">£765</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <div>
-                      <span className="text-foreground">12 Months</span>
-                      <span className="text-xs text-primary ml-2">(20% off)</span>
+                      <span className="text-foreground">{t("common.12months")}</span>
+                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off20")})</span>
                     </div>
                     <span className="text-2xl font-bold text-primary">£1440</span>
                   </div>
@@ -249,7 +249,7 @@ const EliteAthletesCategory = () => {
                   className="w-full mt-6"
                   onClick={() => handleOpenDialog("elite-1-pack")}
                 >
-                  Select Plan
+                  {t("categories.eliteAthletes.selectPlan")}
                 </Button>
               </CardContent>
             </Card>
@@ -262,51 +262,51 @@ const EliteAthletesCategory = () => {
                     2-Pack
                   </span>
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground">Two Components</h3>
+                <h3 className="text-2xl font-bold mb-4 text-foreground">{t("categories.eliteAthletes.twoComponents")}</h3>
                 <p className="text-muted-foreground mb-6">
-                  Combine any two: Training, Nutrition, or Psychology. 2 in-person sessions per week for comprehensive dual-focused development.
+                  {t("categories.eliteAthletes.twoComponentsDesc")}
                 </p>
                 <ul className="space-y-2 text-sm text-muted-foreground mb-6">
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>2 in-person sessions/week</span>
+                    <span>2 {t("categories.eliteAthletes.inPersonSessions")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>Weekly 30-min check-ups</span>
+                    <span>{t("categories.eliteAthletes.weeklyCheckups")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>Dual progress tracking</span>
+                    <span>{t("categories.eliteAthletes.dualTracking")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>Integrated adjustments</span>
+                    <span>{t("categories.eliteAthletes.integratedAdjustments")}</span>
                   </li>
                 </ul>
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
-                    <span className="text-foreground">1 Month</span>
+                    <span className="text-foreground">{t("common.1month")}</span>
                     <span className="text-2xl font-bold text-primary">£250</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <div>
-                      <span className="text-foreground">3 Months</span>
-                      <span className="text-xs text-primary ml-2">(10% off)</span>
+                      <span className="text-foreground">{t("common.3months")}</span>
+                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off10")})</span>
                     </div>
                     <span className="text-2xl font-bold text-primary">£675</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <div>
-                      <span className="text-foreground">6 Months</span>
-                      <span className="text-xs text-primary ml-2">(15% off)</span>
+                      <span className="text-foreground">{t("common.6months")}</span>
+                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off15")})</span>
                     </div>
                     <span className="text-2xl font-bold text-primary">£1275</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <div>
-                      <span className="text-foreground">12 Months</span>
-                      <span className="text-xs text-primary ml-2">(20% off)</span>
+                      <span className="text-foreground">{t("common.12months")}</span>
+                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off20")})</span>
                     </div>
                     <span className="text-2xl font-bold text-primary">£2400</span>
                   </div>
@@ -315,7 +315,7 @@ const EliteAthletesCategory = () => {
                   className="w-full mt-6"
                   onClick={() => handleOpenDialog("elite-2-pack")}
                 >
-                  Select Plan
+                  {t("categories.eliteAthletes.selectPlan")}
                 </Button>
               </CardContent>
             </Card>
@@ -328,51 +328,51 @@ const EliteAthletesCategory = () => {
                     3-Pack
                   </span>
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground">Complete Package</h3>
+                <h3 className="text-2xl font-bold mb-4 text-foreground">{t("categories.eliteAthletes.completePackage")}</h3>
                 <p className="text-muted-foreground mb-6">
-                  Total elite development: Training, Nutrition, and Psychology. 3 in-person sessions per week for maximum competitive advantage.
+                  {t("categories.eliteAthletes.completePackageDesc")}
                 </p>
                 <ul className="space-y-2 text-sm text-muted-foreground mb-6">
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>3 in-person sessions/week</span>
+                    <span>3 {t("categories.eliteAthletes.inPersonSessions")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>Weekly 30-min check-ups</span>
+                    <span>{t("categories.eliteAthletes.weeklyCheckups")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>Complete holistic tracking</span>
+                    <span>{t("categories.eliteAthletes.holisticTracking")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>Full integration across all areas</span>
+                    <span>{t("categories.eliteAthletes.fullIntegration")}</span>
                   </li>
                 </ul>
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
-                    <span className="text-foreground">1 Month</span>
+                    <span className="text-foreground">{t("common.1month")}</span>
                     <span className="text-2xl font-bold text-primary">£350</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <div>
-                      <span className="text-foreground">3 Months</span>
-                      <span className="text-xs text-primary ml-2">(10% off)</span>
+                      <span className="text-foreground">{t("common.3months")}</span>
+                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off10")})</span>
                     </div>
                     <span className="text-2xl font-bold text-primary">£945</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <div>
-                      <span className="text-foreground">6 Months</span>
-                      <span className="text-xs text-primary ml-2">(15% off)</span>
+                      <span className="text-foreground">{t("common.6months")}</span>
+                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off15")})</span>
                     </div>
                     <span className="text-2xl font-bold text-primary">£1785</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <div>
-                      <span className="text-foreground">12 Months</span>
-                      <span className="text-xs text-primary ml-2">(20% off)</span>
+                      <span className="text-foreground">{t("common.12months")}</span>
+                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off20")})</span>
                     </div>
                     <span className="text-2xl font-bold text-primary">£3360</span>
                   </div>
@@ -381,17 +381,17 @@ const EliteAthletesCategory = () => {
                   className="w-full mt-6"
                   onClick={() => handleOpenDialog("elite-3-pack")}
                 >
-                  Select Plan
+                  {t("categories.eliteAthletes.selectPlan")}
                 </Button>
               </CardContent>
             </Card>
           </div>
 
           <h2 className="text-3xl font-bold mb-4 text-center text-foreground">
-            Premium Elite Plans - 2 In-Person Sessions Per Component
+            {t("categories.eliteAthletes.premiumEliteTitle")}
           </h2>
           <p className="text-center text-muted-foreground mb-12 max-w-3xl mx-auto">
-            Maximum intensity training with 2 in-person sessions per week per component. Ideal for athletes pursuing peak performance with accelerated development timelines. Save up to 20% with upfront commitment.
+            {t("categories.eliteAthletes.premiumEliteDesc")}
           </p>
 
           <div className="grid md:grid-cols-3 gap-6 mb-12">
@@ -403,51 +403,51 @@ const EliteAthletesCategory = () => {
                     Premium 1-Pack
                   </span>
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground">Single Component</h3>
+                <h3 className="text-2xl font-bold mb-4 text-foreground">{t("categories.eliteAthletes.singleComponent")}</h3>
                 <p className="text-muted-foreground mb-6">
-                  Choose Training, Nutrition, or Psychology. 2 in-person sessions per week for accelerated progress and intensive development.
+                  {t("categories.eliteAthletes.premiumSingleDesc")}
                 </p>
                 <ul className="space-y-2 text-sm text-muted-foreground mb-6">
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>2 in-person sessions/week</span>
+                    <span>{t("categories.eliteAthletes.inPersonTotal2")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>Weekly 30-min check-ups</span>
+                    <span>{t("categories.eliteAthletes.weeklyCheckups")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>Intensive progress monitoring</span>
+                    <span>{t("categories.eliteAthletes.intensiveMonitoring")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>Rapid adjustments</span>
+                    <span>{t("categories.eliteAthletes.rapidAdjustments")}</span>
                   </li>
                 </ul>
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
-                    <span className="text-foreground">1 Month</span>
+                    <span className="text-foreground">{t("common.1month")}</span>
                     <span className="text-2xl font-bold text-primary">£260</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <div>
-                      <span className="text-foreground">3 Months</span>
-                      <span className="text-xs text-primary ml-2">(10% off)</span>
+                      <span className="text-foreground">{t("common.3months")}</span>
+                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off10")})</span>
                     </div>
                     <span className="text-2xl font-bold text-primary">£702</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <div>
-                      <span className="text-foreground">6 Months</span>
-                      <span className="text-xs text-primary ml-2">(15% off)</span>
+                      <span className="text-foreground">{t("common.6months")}</span>
+                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off15")})</span>
                     </div>
                     <span className="text-2xl font-bold text-primary">£1326</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <div>
-                      <span className="text-foreground">12 Months</span>
-                      <span className="text-xs text-primary ml-2">(20% off)</span>
+                      <span className="text-foreground">{t("common.12months")}</span>
+                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off20")})</span>
                     </div>
                     <span className="text-2xl font-bold text-primary">£2496</span>
                   </div>
@@ -456,7 +456,7 @@ const EliteAthletesCategory = () => {
                   className="w-full mt-6"
                   onClick={() => handleOpenDialog("premium-1-pack")}
                 >
-                  Select Plan
+                  {t("categories.eliteAthletes.selectPlan")}
                 </Button>
               </CardContent>
             </Card>
@@ -469,51 +469,51 @@ const EliteAthletesCategory = () => {
                     Premium 2-Pack
                   </span>
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground">Two Components</h3>
+                <h3 className="text-2xl font-bold mb-4 text-foreground">{t("categories.eliteAthletes.twoComponents")}</h3>
                 <p className="text-muted-foreground mb-6">
-                  Combine any two components with 2 in-person sessions per week each. Total of 4 weekly sessions for elite dual-focused transformation.
+                  {t("categories.eliteAthletes.premiumTwoDesc")}
                 </p>
                 <ul className="space-y-2 text-sm text-muted-foreground mb-6">
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>4 in-person sessions/week total</span>
+                    <span>{t("categories.eliteAthletes.inPersonTotal4")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>Weekly 30-min check-ups</span>
+                    <span>{t("categories.eliteAthletes.weeklyCheckups")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>Dual intensive tracking</span>
+                    <span>{t("categories.eliteAthletes.dualIntensiveTracking")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>Synchronized programming</span>
+                    <span>{t("categories.eliteAthletes.synchronizedProgramming")}</span>
                   </li>
                 </ul>
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
-                    <span className="text-foreground">1 Month</span>
+                    <span className="text-foreground">{t("common.1month")}</span>
                     <span className="text-2xl font-bold text-primary">£450</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <div>
-                      <span className="text-foreground">3 Months</span>
-                      <span className="text-xs text-primary ml-2">(10% off)</span>
+                      <span className="text-foreground">{t("common.3months")}</span>
+                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off10")})</span>
                     </div>
                     <span className="text-2xl font-bold text-primary">£1215</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <div>
-                      <span className="text-foreground">6 Months</span>
-                      <span className="text-xs text-primary ml-2">(15% off)</span>
+                      <span className="text-foreground">{t("common.6months")}</span>
+                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off15")})</span>
                     </div>
                     <span className="text-2xl font-bold text-primary">£2295</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <div>
-                      <span className="text-foreground">12 Months</span>
-                      <span className="text-xs text-primary ml-2">(20% off)</span>
+                      <span className="text-foreground">{t("common.12months")}</span>
+                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off20")})</span>
                     </div>
                     <span className="text-2xl font-bold text-primary">£4320</span>
                   </div>
@@ -522,7 +522,7 @@ const EliteAthletesCategory = () => {
                   className="w-full mt-6"
                   onClick={() => handleOpenDialog("premium-2-pack")}
                 >
-                  Select Plan
+                  {t("categories.eliteAthletes.selectPlan")}
                 </Button>
               </CardContent>
             </Card>
@@ -535,51 +535,51 @@ const EliteAthletesCategory = () => {
                     Premium 3-Pack
                   </span>
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground">Complete Elite Package</h3>
+                <h3 className="text-2xl font-bold mb-4 text-foreground">{t("categories.eliteAthletes.completeElitePackage")}</h3>
                 <p className="text-muted-foreground mb-6">
-                  Maximum elite development across all three components. 6 in-person sessions per week for unparalleled transformation and peak performance.
+                  {t("categories.eliteAthletes.completeElitePackageDesc")}
                 </p>
                 <ul className="space-y-2 text-sm text-muted-foreground mb-6">
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>6 in-person sessions/week total</span>
+                    <span>{t("categories.eliteAthletes.inPersonTotal6")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>Weekly 30-min check-ups</span>
+                    <span>{t("categories.eliteAthletes.weeklyCheckups")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>Complete intensive monitoring</span>
+                    <span>{t("categories.eliteAthletes.completeIntensiveMonitoring")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>Full holistic integration</span>
+                    <span>{t("categories.eliteAthletes.fullHolisticIntegration")}</span>
                   </li>
                 </ul>
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
-                    <span className="text-foreground">1 Month</span>
+                    <span className="text-foreground">{t("common.1month")}</span>
                     <span className="text-2xl font-bold text-primary">£650</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <div>
-                      <span className="text-foreground">3 Months</span>
-                      <span className="text-xs text-primary ml-2">(10% off)</span>
+                      <span className="text-foreground">{t("common.3months")}</span>
+                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off10")})</span>
                     </div>
                     <span className="text-2xl font-bold text-primary">£1755</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <div>
-                      <span className="text-foreground">6 Months</span>
-                      <span className="text-xs text-primary ml-2">(15% off)</span>
+                      <span className="text-foreground">{t("common.6months")}</span>
+                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off15")})</span>
                     </div>
                     <span className="text-2xl font-bold text-primary">£3315</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <div>
-                      <span className="text-foreground">12 Months</span>
-                      <span className="text-xs text-primary ml-2">(20% off)</span>
+                      <span className="text-foreground">{t("common.12months")}</span>
+                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off20")})</span>
                     </div>
                     <span className="text-2xl font-bold text-primary">£6240</span>
                   </div>
@@ -588,14 +588,14 @@ const EliteAthletesCategory = () => {
                   className="w-full mt-6"
                   onClick={() => handleOpenDialog("premium-3-pack")}
                 >
-                  Select Plan
+                  {t("categories.eliteAthletes.selectPlan")}
                 </Button>
               </CardContent>
             </Card>
           </div>
 
           <h2 className="text-3xl font-bold mb-8 text-center text-foreground">
-            Contact Us
+            {t("categories.eliteAthletes.contactUs")}
           </h2>
 
           <Card className="bg-card border-border">
