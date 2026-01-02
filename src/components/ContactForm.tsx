@@ -9,6 +9,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation } from "react-i18next";
 
 interface ContactFormProps {
   showCategorySelection?: boolean;
@@ -16,6 +17,7 @@ interface ContactFormProps {
 
 export const ContactForm = ({ showCategorySelection = false }: ContactFormProps) => {
   const { toast } = useToast();
+  const { t } = useTranslation();
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -30,8 +32,8 @@ export const ContactForm = ({ showCategorySelection = false }: ContactFormProps)
     
     if (urlPattern.test(messageValue) || urlPattern.test(improvementValue) || urlPattern.test(whyValue)) {
       toast({
-        title: "Error",
-        description: "Links are not allowed in the contact form.",
+        title: t("contactForm.error"),
+        description: t("contactForm.noLinksAllowed"),
         variant: "destructive",
       });
       return;
@@ -70,8 +72,8 @@ ${messageValue}
     window.location.href = mailtoLink;
     
     toast({
-      title: "Form submitted!",
-      description: "Your email client should open shortly.",
+      title: t("contactForm.formSubmitted"),
+      description: t("contactForm.emailClientOpen"),
     });
     e.currentTarget.reset();
   };
@@ -79,68 +81,68 @@ ${messageValue}
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <div>
-        <label className="block text-sm font-medium text-foreground mb-2">Name *</label>
+        <label className="block text-sm font-medium text-foreground mb-2">{t("contactForm.name")} *</label>
         <Input name="name" required className="bg-background border-border" />
       </div>
       
       <div>
-        <label className="block text-sm font-medium text-foreground mb-2">Email *</label>
+        <label className="block text-sm font-medium text-foreground mb-2">{t("contactForm.email")} *</label>
         <Input name="email" type="email" required className="bg-background border-border" />
       </div>
 
       {showCategorySelection && (
         <div>
-          <label className="block text-sm font-medium text-foreground mb-2">I am interested in *</label>
+          <label className="block text-sm font-medium text-foreground mb-2">{t("contactForm.interestedIn")} *</label>
           <Select name="category" required>
             <SelectTrigger className="bg-background border-border">
-              <SelectValue placeholder="Select category" />
+              <SelectValue placeholder={t("contactForm.selectCategory")} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="football">Football Training</SelectItem>
-              <SelectItem value="fitness">Fitness Enthusiast</SelectItem>
-              <SelectItem value="elite">Elite Athlete</SelectItem>
+              <SelectItem value="football">{t("contactForm.football")}</SelectItem>
+              <SelectItem value="fitness">{t("contactForm.fitness")}</SelectItem>
+              <SelectItem value="elite">{t("contactForm.elite")}</SelectItem>
             </SelectContent>
           </Select>
         </div>
       )}
       
       <div>
-        <label className="block text-sm font-medium text-foreground mb-2">Language *</label>
+        <label className="block text-sm font-medium text-foreground mb-2">{t("contactForm.language")} *</label>
         <Select name="language" required>
           <SelectTrigger className="bg-background border-border">
-            <SelectValue placeholder="Select language" />
+            <SelectValue placeholder={t("contactForm.selectLanguage")} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="english">English</SelectItem>
-            <SelectItem value="german">German</SelectItem>
+            <SelectItem value="english">{t("contactForm.english")}</SelectItem>
+            <SelectItem value="german">{t("contactForm.german")}</SelectItem>
           </SelectContent>
         </Select>
       </div>
       
       <div>
-        <label className="block text-sm font-medium text-foreground mb-2">Training Type *</label>
+        <label className="block text-sm font-medium text-foreground mb-2">{t("contactForm.trainingType")} *</label>
         <Select name="trainingType" required>
           <SelectTrigger className="bg-background border-border">
-            <SelectValue placeholder="Select training type" />
+            <SelectValue placeholder={t("contactForm.selectTrainingType")} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="personal">Personal Training</SelectItem>
-            <SelectItem value="team">Team Training</SelectItem>
+            <SelectItem value="personal">{t("contactForm.personal")}</SelectItem>
+            <SelectItem value="team">{t("contactForm.team")}</SelectItem>
           </SelectContent>
         </Select>
       </div>
       
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium text-foreground mb-2">Current Training Frequency *</label>
+          <label className="block text-sm font-medium text-foreground mb-2">{t("contactForm.currentFrequency")} *</label>
           <Select name="currentFrequency" required>
             <SelectTrigger className="bg-background border-border">
-              <SelectValue placeholder="Times/week" />
+              <SelectValue placeholder={t("contactForm.timesWeek")} />
             </SelectTrigger>
             <SelectContent>
               {Array.from({ length: 14 }, (_, i) => i + 1).map((num) => (
                 <SelectItem key={num} value={num.toString()}>
-                  {num}/week
+                  {num}{t("contactForm.perWeek")}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -148,15 +150,15 @@ ${messageValue}
         </div>
         
         <div>
-          <label className="block text-sm font-medium text-foreground mb-2">Desired Training Frequency *</label>
+          <label className="block text-sm font-medium text-foreground mb-2">{t("contactForm.desiredFrequency")} *</label>
           <Select name="desiredFrequency" required>
             <SelectTrigger className="bg-background border-border">
-              <SelectValue placeholder="Times/week" />
+              <SelectValue placeholder={t("contactForm.timesWeek")} />
             </SelectTrigger>
             <SelectContent>
               {Array.from({ length: 14 }, (_, i) => i + 1).map((num) => (
                 <SelectItem key={num} value={num.toString()}>
-                  {num}/week
+                  {num}{t("contactForm.perWeek")}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -165,47 +167,47 @@ ${messageValue}
       </div>
       
       <div>
-        <label className="block text-sm font-medium text-foreground mb-2">What do you need to improve? *</label>
+        <label className="block text-sm font-medium text-foreground mb-2">{t("contactForm.whatImprove")} *</label>
         <Textarea 
           name="improvement"
           required 
           className="bg-background border-border min-h-24"
-          placeholder="Describe the areas you want to focus on..."
+          placeholder={t("contactForm.whatImprovePlaceholder")}
         />
       </div>
       
       <div>
-        <label className="block text-sm font-medium text-foreground mb-2">Why do you want to improve? *</label>
+        <label className="block text-sm font-medium text-foreground mb-2">{t("contactForm.whyImprove")} *</label>
         <Textarea 
           name="why"
           required 
           className="bg-background border-border min-h-24"
-          placeholder="Share your motivation and goals..."
+          placeholder={t("contactForm.whyImprovePlaceholder")}
         />
       </div>
       
       <div>
-        <label className="block text-sm font-medium text-foreground mb-2">Reason for Contact (Email Subject) *</label>
+        <label className="block text-sm font-medium text-foreground mb-2">{t("contactForm.subject")} *</label>
         <Input 
           name="subject"
           required 
           className="bg-background border-border" 
-          placeholder="This will be the email subject" 
+          placeholder={t("contactForm.subjectPlaceholder")} 
         />
       </div>
       
       <div>
-        <label className="block text-sm font-medium text-foreground mb-2">Message *</label>
+        <label className="block text-sm font-medium text-foreground mb-2">{t("contactForm.message")} *</label>
         <Textarea 
           name="message"
           required 
           className="bg-background border-border min-h-32"
-          placeholder="Any additional information..."
+          placeholder={t("contactForm.messagePlaceholder")}
         />
       </div>
       
       <Button type="submit" className="w-full shadow-accent-glow" size="lg">
-        Submit
+        {t("contactForm.submit")}
       </Button>
     </form>
   );
