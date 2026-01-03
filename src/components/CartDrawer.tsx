@@ -4,10 +4,12 @@ import { ShoppingCart, X } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { Card, CardContent } from "@/components/ui/card";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 export const CartDrawer = () => {
   const { items, removeItem, clearCart, itemCount } = useCart();
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   return (
     <Sheet>
@@ -21,11 +23,11 @@ export const CartDrawer = () => {
       </SheetTrigger>
       <SheetContent className="bg-background border-border w-[400px] sm:w-[540px]">
         <SheetHeader>
-          <SheetTitle className="text-foreground">Shopping Cart</SheetTitle>
+          <SheetTitle className="text-foreground">{t("cart.title")}</SheetTitle>
         </SheetHeader>
         <div className="mt-8 space-y-4">
           {items.length === 0 ? (
-            <p className="text-muted-foreground text-center py-8">Your cart is empty</p>
+            <p className="text-muted-foreground text-center py-8">{t("cart.empty")}</p>
           ) : (
             <>
               {items.map((item) => (
@@ -38,7 +40,7 @@ export const CartDrawer = () => {
                         {item.packType && (
                           <p className="text-sm text-muted-foreground">{item.packType}</p>
                         )}
-                        <p className="text-sm text-muted-foreground mt-1">Quantity: {item.quantity}</p>
+                        <p className="text-sm text-muted-foreground mt-1">{t("cart.quantity")}: {item.quantity}</p>
                         <p className="text-lg font-bold text-primary mt-2">{item.price}</p>
                       </div>
                       <Button
@@ -55,13 +57,13 @@ export const CartDrawer = () => {
               ))}
               <div className="pt-4 space-y-2">
                 <Button onClick={clearCart} variant="outline" className="w-full">
-                  Clear Cart
+                  {t("cart.clearCart")}
                 </Button>
                 <Button 
                   className="w-full shadow-accent-glow"
                   onClick={() => navigate('/checkout')}
                 >
-                  Continue to Checkout
+                  {t("cart.continueToCheckout")}
                 </Button>
               </div>
             </>

@@ -428,7 +428,19 @@
     "6months": "6 Months",
     "12months": "12 Months",
     "addedToCart": "Added to cart!",
-    "hasBeenAdded": "has been added to your cart."
+    "hasBeenAdded": "has been added to your cart.",
+    "addToCart": "Add to Cart",
+    "1session": "1 Session",
+    "5pack": "5 Pack",
+    "10pack": "10 Pack",
+    "20pack": "20 Pack"
+  },
+  "cart": {
+    "title": "Shopping Cart",
+    "empty": "Your cart is empty",
+    "quantity": "Quantity",
+    "clearCart": "Clear Cart",
+    "continueToCheckout": "Continue to Checkout"
   },
   "auth": {
     "login": "Login",

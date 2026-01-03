@@ -482,31 +482,31 @@ const ViewPlans = () => {
 
             {/* Striker Mastery System */}
             <div className="mb-8 mt-12">
-              <h3 className="text-xl font-bold text-center mb-4 text-foreground">Striker Mastery System</h3>
+              <h3 className="text-xl font-bold text-center mb-4 text-foreground">{t("viewPlans.strikerMastery")}</h3>
               <div className="max-w-md mx-auto">
                 <Card className="bg-card border-primary border-2">
                   <CardContent className="p-6">
-                    <p className="text-3xl font-bold text-primary text-center mb-4">£350<span className="text-lg text-muted-foreground">/month</span></p>
+                    <p className="text-3xl font-bold text-primary text-center mb-4">£350<span className="text-lg text-muted-foreground">{t("viewPlans.perMonth")}</span></p>
                     <ul className="space-y-2 mb-6">
                       <li className="flex items-start gap-2">
                         <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                        <span className="text-muted-foreground">Full periodization</span>
+                        <span className="text-muted-foreground">{t("viewPlans.fullPeriodization")}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                        <span className="text-muted-foreground">Weekly video breakdown (short clips)</span>
+                        <span className="text-muted-foreground">{t("viewPlans.weeklyVideoBreakdown")}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                        <span className="text-muted-foreground">Role-specific gym + pitch combo</span>
+                        <span className="text-muted-foreground">{t("viewPlans.roleSpecificCombo")}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                        <span className="text-muted-foreground">Weak foot development</span>
+                        <span className="text-muted-foreground">{t("viewPlans.weakFootDev")}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                        <span className="text-muted-foreground">Bi-weekly performance testing</span>
+                        <span className="text-muted-foreground">{t("viewPlans.biweeklyTesting")}</span>
                       </li>
                     </ul>
                     <Button 
@@ -530,42 +530,42 @@ const ViewPlans = () => {
 
             {/* Elite No. 9 Blueprint */}
             <div className="mb-8">
-              <h3 className="text-xl font-bold text-center mb-4 text-foreground">Elite No. 9 Blueprint</h3>
+              <h3 className="text-xl font-bold text-center mb-4 text-foreground">{t("viewPlans.eliteNo9")}</h3>
               <div className="max-w-md mx-auto">
                 <Card className="bg-card border-primary border-2 relative">
                   <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground">
-                    Premium
+                    {t("viewPlans.premium")}
                   </Badge>
                   <CardContent className="p-6">
-                    <p className="text-3xl font-bold text-primary text-center mb-4">£599<span className="text-lg text-muted-foreground">/month</span></p>
+                    <p className="text-3xl font-bold text-primary text-center mb-4">£599<span className="text-lg text-muted-foreground">{t("viewPlans.perMonth")}</span></p>
                     <ul className="space-y-2 mb-6">
                       <li className="flex items-start gap-2">
                         <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                        <span className="text-muted-foreground">Full custom periodization</span>
+                        <span className="text-muted-foreground">{t("viewPlans.fullCustomPeriodization")}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                        <span className="text-muted-foreground">Full match video analysis every week</span>
+                        <span className="text-muted-foreground">{t("viewPlans.fullMatchAnalysis")}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                        <span className="text-muted-foreground">Gym + pitch testing</span>
+                        <span className="text-muted-foreground">{t("viewPlans.gymPitchTesting")}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                        <span className="text-muted-foreground">Nutrition guidance</span>
+                        <span className="text-muted-foreground">{t("viewPlans.nutritionGuidance")}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                        <span className="text-muted-foreground">Psychological performance routines</span>
+                        <span className="text-muted-foreground">{t("viewPlans.psychRoutines")}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                        <span className="text-muted-foreground">Unlimited coach feedback</span>
+                        <span className="text-muted-foreground">{t("viewPlans.unlimitedFeedback")}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                        <span className="text-muted-foreground">Tactical identity building</span>
+                        <span className="text-muted-foreground">{t("viewPlans.tacticalIdentity")}</span>
                       </li>
                     </ul>
                     <Button 
@@ -598,7 +598,7 @@ const ViewPlans = () => {
             <div className="max-w-2xl mx-auto">
               <Card className="bg-card border-primary border-2">
                 <CardContent className="p-8 text-center">
-                  <h3 className="text-3xl font-bold text-primary mb-4">Upon Request</h3>
+                  <h3 className="text-3xl font-bold text-primary mb-4">{t("viewPlans.uponRequest")}</h3>
                   <p className="text-muted-foreground mb-6">
                     {t("viewPlans.customPackages")}
                   </p>
@@ -619,70 +619,70 @@ const ViewPlans = () => {
 
           {/* Comparison Table */}
           <div className="mt-20 max-w-6xl mx-auto">
-            <h3 className="text-3xl font-bold text-center mb-8 text-foreground">Plan Comparison</h3>
+            <h3 className="text-3xl font-bold text-center mb-8 text-foreground">{t("viewPlans.comparison.title")}</h3>
             <div className="overflow-x-auto">
               <table className="w-full border-collapse">
                 <thead>
                   <tr className="border-b border-border">
-                    <th className="text-left p-4 text-foreground font-bold">Feature</th>
-                    <th className="text-center p-4 text-foreground font-bold">Fitness Enthusiast</th>
-                    <th className="text-center p-4 text-foreground font-bold">Elite Training</th>
-                    <th className="text-center p-4 text-foreground font-bold">Premium Elite</th>
-                    <th className="text-center p-4 text-foreground font-bold">Football Training</th>
+                    <th className="text-left p-4 text-foreground font-bold">{t("viewPlans.comparison.feature")}</th>
+                    <th className="text-center p-4 text-foreground font-bold">{t("viewPlans.fitnessEnthusiast")}</th>
+                    <th className="text-center p-4 text-foreground font-bold">{t("viewPlans.eliteTraining")}</th>
+                    <th className="text-center p-4 text-foreground font-bold">{t("viewPlans.premiumElite")}</th>
+                    <th className="text-center p-4 text-foreground font-bold">{t("viewPlans.footballTraining")}</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr className="border-b border-border/50">
-                    <td className="p-4 text-muted-foreground">Weekly Check-ups</td>
+                    <td className="p-4 text-muted-foreground">{t("viewPlans.comparison.weeklyCheckups")}</td>
                     <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
                     <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
                     <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
                     <td className="p-4 text-center text-muted-foreground">—</td>
                   </tr>
                   <tr className="border-b border-border/50">
-                    <td className="p-4 text-muted-foreground">Progress Notes</td>
+                    <td className="p-4 text-muted-foreground">{t("viewPlans.comparison.progressNotes")}</td>
                     <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
                     <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
                     <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
                     <td className="p-4 text-center text-muted-foreground">—</td>
                   </tr>
                   <tr className="border-b border-border/50">
-                    <td className="p-4 text-muted-foreground">Load Modifications</td>
+                    <td className="p-4 text-muted-foreground">{t("viewPlans.comparison.loadModifications")}</td>
                     <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
                     <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
                     <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
                     <td className="p-4 text-center text-muted-foreground">—</td>
                   </tr>
                   <tr className="border-b border-border/50">
-                    <td className="p-4 text-muted-foreground">In-Person Sessions</td>
+                    <td className="p-4 text-muted-foreground">{t("viewPlans.comparison.inPersonSessions")}</td>
                     <td className="p-4 text-center text-muted-foreground">6mo+</td>
-                    <td className="p-4 text-center text-muted-foreground">1/component/week</td>
-                    <td className="p-4 text-center text-muted-foreground">2/component/week</td>
+                    <td className="p-4 text-center text-muted-foreground">1{t("viewPlans.comparison.perComponent")}</td>
+                    <td className="p-4 text-center text-muted-foreground">2{t("viewPlans.comparison.perComponent")}</td>
                     <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
                   </tr>
                   <tr className="border-b border-border/50">
-                    <td className="p-4 text-muted-foreground">Nutrition Guidance</td>
-                    <td className="p-4 text-center text-muted-foreground">2-3 Pack</td>
-                    <td className="p-4 text-center text-muted-foreground">2-3 Pack</td>
-                    <td className="p-4 text-center text-muted-foreground">2-3 Pack</td>
-                    <td className="p-4 text-center text-muted-foreground">Elite No. 9</td>
+                    <td className="p-4 text-muted-foreground">{t("viewPlans.comparison.nutritionGuidance")}</td>
+                    <td className="p-4 text-center text-muted-foreground">2-3 {t("viewPlans.pack")}</td>
+                    <td className="p-4 text-center text-muted-foreground">2-3 {t("viewPlans.pack")}</td>
+                    <td className="p-4 text-center text-muted-foreground">2-3 {t("viewPlans.pack")}</td>
+                    <td className="p-4 text-center text-muted-foreground">{t("viewPlans.eliteNo9")}</td>
                   </tr>
                   <tr className="border-b border-border/50">
-                    <td className="p-4 text-muted-foreground">Psychology Support</td>
-                    <td className="p-4 text-center text-muted-foreground">3 Pack</td>
-                    <td className="p-4 text-center text-muted-foreground">3 Pack</td>
-                    <td className="p-4 text-center text-muted-foreground">3 Pack</td>
-                    <td className="p-4 text-center text-muted-foreground">Elite No. 9</td>
+                    <td className="p-4 text-muted-foreground">{t("viewPlans.comparison.psychologySupport")}</td>
+                    <td className="p-4 text-center text-muted-foreground">3 {t("viewPlans.pack")}</td>
+                    <td className="p-4 text-center text-muted-foreground">3 {t("viewPlans.pack")}</td>
+                    <td className="p-4 text-center text-muted-foreground">3 {t("viewPlans.pack")}</td>
+                    <td className="p-4 text-center text-muted-foreground">{t("viewPlans.eliteNo9")}</td>
                   </tr>
                   <tr className="border-b border-border/50">
-                    <td className="p-4 text-muted-foreground">Video Analysis</td>
+                    <td className="p-4 text-muted-foreground">{t("viewPlans.comparison.videoAnalysis")}</td>
                     <td className="p-4 text-center text-muted-foreground">—</td>
                     <td className="p-4 text-center text-muted-foreground">—</td>
                     <td className="p-4 text-center text-muted-foreground">—</td>
                     <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
                   </tr>
                   <tr className="border-b border-border/50">
-                    <td className="p-4 text-muted-foreground">Starting Price</td>
+                    <td className="p-4 text-muted-foreground">{t("viewPlans.comparison.startingPrice")}</td>
                     <td className="p-4 text-center text-primary font-bold">£65/mo</td>
                     <td className="p-4 text-center text-primary font-bold">£150/mo</td>
                     <td className="p-4 text-center text-primary font-bold">£260/mo</td>
@@ -695,19 +695,19 @@ const ViewPlans = () => {
 
           {/* What's Included */}
           <div className="mt-20 max-w-4xl mx-auto">
-            <h3 className="text-2xl font-bold text-center mb-8 text-foreground">What's Included in Each Pack</h3>
+            <h3 className="text-2xl font-bold text-center mb-8 text-foreground">{t("viewPlans.whatsIncluded.title")}</h3>
             <div className="grid md:grid-cols-3 gap-6">
               <Card className="bg-card border-border">
                 <CardContent className="p-6">
-                  <h4 className="font-bold text-lg mb-4 text-foreground">1 Pack</h4>
+                  <h4 className="font-bold text-lg mb-4 text-foreground">{t("viewPlans.whatsIncluded.pack1")}</h4>
                   <ul className="space-y-2">
                     <li className="flex items-start gap-2">
                       <Check className="h-5 w-5 text-primary mt-0.5" />
-                      <span className="text-muted-foreground">Performance Diagnostic</span>
+                      <span className="text-muted-foreground">{t("viewPlans.whatsIncluded.performanceDiagnostic")}</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <Check className="h-5 w-5 text-primary mt-0.5" />
-                      <span className="text-muted-foreground">Training Program</span>
+                      <span className="text-muted-foreground">{t("viewPlans.whatsIncluded.trainingProgram")}</span>
                     </li>
                   </ul>
                 </CardContent>
@@ -715,15 +715,15 @@ const ViewPlans = () => {
 
               <Card className="bg-card border-border">
                 <CardContent className="p-6">
-                  <h4 className="font-bold text-lg mb-4 text-foreground">2 Packs</h4>
+                  <h4 className="font-bold text-lg mb-4 text-foreground">{t("viewPlans.whatsIncluded.pack2")}</h4>
                   <ul className="space-y-2">
                     <li className="flex items-start gap-2">
                       <Check className="h-5 w-5 text-primary mt-0.5" />
-                      <span className="text-muted-foreground">Everything in 1 Pack</span>
+                      <span className="text-muted-foreground">{t("viewPlans.whatsIncluded.everythingIn1")}</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <Check className="h-5 w-5 text-primary mt-0.5" />
-                      <span className="text-muted-foreground">Nutrition Guidance</span>
+                      <span className="text-muted-foreground">{t("viewPlans.whatsIncluded.nutritionGuidance")}</span>
                     </li>
                   </ul>
                 </CardContent>
@@ -731,19 +731,19 @@ const ViewPlans = () => {
 
               <Card className="bg-card border-primary border-2">
                 <CardContent className="p-6">
-                  <h4 className="font-bold text-lg mb-4 text-primary">3 Packs (Complete)</h4>
+                  <h4 className="font-bold text-lg mb-4 text-primary">{t("viewPlans.whatsIncluded.pack3")}</h4>
                   <ul className="space-y-2">
                     <li className="flex items-start gap-2">
                       <Check className="h-5 w-5 text-primary mt-0.5" />
-                      <span className="text-muted-foreground">Everything in 2 Packs</span>
+                      <span className="text-muted-foreground">{t("viewPlans.whatsIncluded.everythingIn2")}</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <Check className="h-5 w-5 text-primary mt-0.5" />
-                      <span className="text-muted-foreground">Psychology Support</span>
+                      <span className="text-muted-foreground">{t("viewPlans.whatsIncluded.psychologySupport")}</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <Check className="h-5 w-5 text-primary mt-0.5" />
-                      <span className="text-muted-foreground">Complete Tracking</span>
+                      <span className="text-muted-foreground">{t("viewPlans.whatsIncluded.completeTracking")}</span>
                     </li>
                   </ul>
                 </CardContent>
