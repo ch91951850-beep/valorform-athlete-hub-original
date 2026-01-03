@@ -405,7 +405,19 @@
     "6months": "6 Monate",
     "12months": "12 Monate",
     "addedToCart": "In den Warenkorb gelegt!",
-    "hasBeenAdded": "wurde in deinen Warenkorb gelegt."
+    "hasBeenAdded": "wurde in deinen Warenkorb gelegt.",
+    "addToCart": "In den Warenkorb",
+    "1session": "1 Einheit",
+    "5pack": "5er Pack",
+    "10pack": "10er Pack",
+    "20pack": "20er Pack"
+  },
+  "cart": {
+    "title": "Warenkorb",
+    "empty": "Dein Warenkorb ist leer",
+    "quantity": "Menge",
+    "clearCart": "Warenkorb leeren",
+    "continueToCheckout": "Weiter zur Kasse"
   },
   "auth": {
     "login": "Anmelden",

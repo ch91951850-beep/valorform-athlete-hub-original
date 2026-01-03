@@ -405,7 +405,19 @@
     "6months": "6 Maanden",
     "12months": "12 Maanden",
     "addedToCart": "Toegevoegd aan winkelwagen!",
-    "hasBeenAdded": "is toegevoegd aan je winkelwagen."
+    "hasBeenAdded": "is toegevoegd aan je winkelwagen.",
+    "addToCart": "Aan winkelwagen toevoegen",
+    "1session": "1 Sessie",
+    "5pack": "5-Pack",
+    "10pack": "10-Pack",
+    "20pack": "20-Pack"
+  },
+  "cart": {
+    "title": "Winkelwagen",
+    "empty": "Je winkelwagen is leeg",
+    "quantity": "Aantal",
+    "clearCart": "Winkelwagen legen",
+    "continueToCheckout": "Doorgaan naar afrekenen"
   },
   "auth": {
     "login": "Inloggen",

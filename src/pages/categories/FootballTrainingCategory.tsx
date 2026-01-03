@@ -164,22 +164,22 @@ const FootballTrainingCategory = () => {
           {/* Solo Athlete Pack */}
           <Card className="bg-card border-border mb-8">
             <CardContent className="p-8">
-              <h3 className="text-2xl font-bold mb-4 text-foreground">Solo Athlete Pack</h3>
+              <h3 className="text-2xl font-bold mb-4 text-foreground">{t("categories.footballTraining.soloAthleteTitle")}</h3>
               <p className="text-muted-foreground mb-6">
-                Training will focus on what the athlete prefers, combined with my professional suggestions which the athlete can incorporate as well. Each session is tailored to your individual goals and development needs.
+                {t("categories.footballTraining.soloAthleteDesc")}
               </p>
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {soloPricing.map((item) => (
                   <div key={item.name} className="bg-background/50 rounded-lg p-4 text-center border border-border">
                     <h4 className="font-semibold text-foreground mb-2">{item.name}</h4>
                     <p className="text-3xl font-bold text-primary mb-3">{item.price}</p>
-                    {item.name === "1 Session" && <p className="text-xs text-muted-foreground mb-3">per hour</p>}
+                    {item.name === "1 Session" && <p className="text-xs text-muted-foreground mb-3">{t("categories.footballTraining.perHour")}</p>}
                     <Button 
                       size="sm" 
                       className="w-full"
                       onClick={() => handleAddToCart(`Solo ${item.name}`, item.name, item.price)}
                     >
-                      Add to Cart
+                      {t("common.addToCart")}
                     </Button>
                   </div>
                 ))}
@@ -190,26 +190,26 @@ const FootballTrainingCategory = () => {
           {/* Dual Force Pack */}
           <Card className="bg-card border-border mb-8">
             <CardContent className="p-8">
-              <h3 className="text-2xl font-bold mb-2 text-foreground">Dual Force Pack</h3>
-              <p className="text-sm text-primary font-semibold mb-4">For 2 Athletes Training Together</p>
+              <h3 className="text-2xl font-bold mb-2 text-foreground">{t("categories.footballTraining.dualForceTitle")}</h3>
+              <p className="text-sm text-primary font-semibold mb-4">{t("categories.footballTraining.dualForceSubtitle")}</p>
               <p className="text-muted-foreground mb-4">
-                Train with a partner and save! Both athletes receive the same quality training, focusing on what they prefer plus my professional suggestions. Perfect for friends, teammates, or siblings looking to improve together.
+                {t("categories.footballTraining.dualForceDesc")}
               </p>
               <p className="text-sm text-muted-foreground mb-6 italic">
-                <strong>Requirements:</strong> Both athletes must be almost the same age (can vary by one year) and at the same skill level.
+                {t("categories.footballTraining.dualForceReq")}
               </p>
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {dualForcePricing.map((item) => (
                   <div key={item.name} className="bg-background/50 rounded-lg p-4 text-center border border-border">
                     <h4 className="font-semibold text-foreground mb-2">{item.name}</h4>
                     <p className="text-3xl font-bold text-primary mb-1">{item.price}</p>
-                    <p className="text-sm text-green-500 font-semibold mb-3">Save {item.savings} vs Solo</p>
+                    <p className="text-sm text-green-500 font-semibold mb-3">{t("categories.footballTraining.saveVsSolo", { amount: item.savings })}</p>
                     <Button 
                       size="sm" 
                       className="w-full"
                       onClick={() => handleAddToCart(`Dual Force ${item.name}`, item.name, item.price)}
                     >
-                      Add to Cart
+                      {t("common.addToCart")}
                     </Button>
                   </div>
                 ))}
@@ -220,26 +220,26 @@ const FootballTrainingCategory = () => {
           {/* Elite Trio Pack */}
           <Card className="bg-card border-border mb-8">
             <CardContent className="p-8">
-              <h3 className="text-2xl font-bold mb-2 text-foreground">Elite Trio Pack</h3>
-              <p className="text-sm text-primary font-semibold mb-4">For 3 Athletes Training Together</p>
+              <h3 className="text-2xl font-bold mb-2 text-foreground">{t("categories.footballTraining.eliteTrioTitle")}</h3>
+              <p className="text-sm text-primary font-semibold mb-4">{t("categories.footballTraining.eliteTrioSubtitle")}</p>
               <p className="text-muted-foreground mb-4">
-                Maximum savings with trio training! All three athletes receive premium quality training, focusing on their preferences plus my professional suggestions. Ideal for small groups of friends or teammates committed to improving together.
+                {t("categories.footballTraining.eliteTrioDesc")}
               </p>
               <p className="text-sm text-muted-foreground mb-6 italic">
-                <strong>Requirements:</strong> All 3 athletes must be almost the same age (can vary by one year) and at the same skill level.
+                {t("categories.footballTraining.eliteTrioReq")}
               </p>
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {eliteTrioPricing.map((item) => (
                   <div key={item.name} className="bg-background/50 rounded-lg p-4 text-center border border-border">
                     <h4 className="font-semibold text-foreground mb-2">{item.name}</h4>
                     <p className="text-3xl font-bold text-primary mb-1">{item.price}</p>
-                    <p className="text-sm text-green-500 font-semibold mb-3">Save {item.savings} vs Solo</p>
+                    <p className="text-sm text-green-500 font-semibold mb-3">{t("categories.footballTraining.saveVsSolo", { amount: item.savings })}</p>
                     <Button 
                       size="sm" 
                       className="w-full"
                       onClick={() => handleAddToCart(`Elite Trio ${item.name}`, item.name, item.price)}
                     >
-                      Add to Cart
+                      {t("common.addToCart")}
                     </Button>
                   </div>
                 ))}
@@ -251,26 +251,26 @@ const FootballTrainingCategory = () => {
           <Card className="bg-card border-primary border-2 mb-8">
             <CardContent className="p-8">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-2xl font-bold text-foreground">Striker Special</h3>
+                <h3 className="text-2xl font-bold text-foreground">{t("categories.footballTraining.strikerSpecialTitle")}</h3>
                 <div className="bg-primary text-primary-foreground px-4 py-1 rounded-full text-sm font-semibold">
-                  Elite Training
+                  {t("categories.footballTraining.eliteTraining")}
                 </div>
               </div>
               <p className="text-muted-foreground mb-6">
-                Specialized training designed specifically for strikers focusing on finishing, positioning, movement, and goal-scoring instincts. Training will focus on what the athlete prefers combined with my professional suggestions which the athlete can take as well. Perfect for forwards looking to maximize their goal-scoring ability.
+                {t("categories.footballTraining.strikerSpecialDesc")}
               </p>
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {strikerSpecialPricing.map((item) => (
                   <div key={item.name} className="bg-background/50 rounded-lg p-4 text-center border border-border">
                     <h4 className="font-semibold text-foreground mb-2">{item.name}</h4>
                     <p className="text-3xl font-bold text-primary mb-3">{item.price}</p>
-                    {item.name === "1 Session" && <p className="text-xs text-muted-foreground mb-3">per hour</p>}
+                    {item.name === "1 Session" && <p className="text-xs text-muted-foreground mb-3">{t("categories.footballTraining.perHour")}</p>}
                     <Button 
                       size="sm" 
                       className="w-full"
                       onClick={() => handleAddToCart(`Striker Special ${item.name}`, item.name, item.price)}
                     >
-                      Add to Cart
+                      {t("common.addToCart")}
                     </Button>
                   </div>
                 ))}
@@ -280,10 +280,10 @@ const FootballTrainingCategory = () => {
 
           {/* Periodized Monthly Plans */}
           <h2 className="text-3xl font-bold mb-4 text-center text-foreground">
-            Periodized Monthly Plans
+            {t("categories.footballTraining.periodizedPlans")}
           </h2>
           <p className="text-center text-muted-foreground mb-12 max-w-3xl mx-auto">
-            Comprehensive monthly programs with continuous support and professional guidance. All plans include weekly 30-minute check-ups where we review your progress, send detailed notes, and modify training loads based on your development. Long-term plans include monthly in-person sessions for enhanced performance optimization.
+            {t("categories.footballTraining.periodizedPlansDesc")}
           </p>
 
           <div className="grid md:grid-cols-3 gap-6 mb-12">
@@ -295,43 +295,43 @@ const FootballTrainingCategory = () => {
                     1-Pack
                   </span>
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground">Football Training</h3>
+                <h3 className="text-2xl font-bold mb-4 text-foreground">{t("categories.footballTraining.footballTrainingPack")}</h3>
                 <p className="text-muted-foreground mb-6">
-                  Focused football-specific training with weekly progress reviews and tactical adjustments.
+                  {t("categories.footballTraining.footballTrainingPackDesc")}
                 </p>
                 <ul className="space-y-2 text-sm text-muted-foreground mb-6">
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>Weekly 30-min check-ups</span>
+                    <span>{t("categories.footballTraining.weeklyCheckups")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>Training load adjustments</span>
+                    <span>{t("categories.footballTraining.loadAdjustments")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>6mo: 1 in-person/month</span>
+                    <span>{t("categories.footballTraining.inPerson6mo")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>12mo: 2 in-person/month</span>
+                    <span>{t("categories.footballTraining.inPerson12mo")}</span>
                   </li>
                 </ul>
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
-                    <span className="text-foreground">1 Month</span>
+                    <span className="text-foreground">{t("common.1month")}</span>
                     <span className="text-2xl font-bold text-primary">£65</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-foreground">3 Months</span>
+                    <span className="text-foreground">{t("common.3months")}</span>
                     <span className="text-2xl font-bold text-primary">£175</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-foreground">6 Months</span>
+                    <span className="text-foreground">{t("common.6months")}</span>
                     <span className="text-2xl font-bold text-primary">£320</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-foreground">12 Months</span>
+                    <span className="text-foreground">{t("common.12months")}</span>
                     <span className="text-2xl font-bold text-primary">£620</span>
                   </div>
                 </div>
@@ -339,7 +339,7 @@ const FootballTrainingCategory = () => {
                   className="w-full mt-6"
                   onClick={() => handleOpenDialog("1-Pack")}
                 >
-                  Select Plan
+                  {t("categories.footballTraining.selectPlan")}
                 </Button>
               </CardContent>
             </Card>
@@ -352,43 +352,43 @@ const FootballTrainingCategory = () => {
                     2-Pack
                   </span>
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground">Football + One More</h3>
+                <h3 className="text-2xl font-bold mb-4 text-foreground">{t("categories.footballTraining.footballPlusOne")}</h3>
                 <p className="text-muted-foreground mb-6">
-                  Combine football training with either Gym or Nutrition for enhanced performance development.
+                  {t("categories.footballTraining.footballPlusOneDesc")}
                 </p>
                 <ul className="space-y-2 text-sm text-muted-foreground mb-6">
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>Weekly 30-min check-ups</span>
+                    <span>{t("categories.footballTraining.weeklyCheckups")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>Dual progress tracking</span>
+                    <span>{t("categories.footballTraining.dualTracking")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>6mo: 1 in-person/month</span>
+                    <span>{t("categories.footballTraining.inPerson6mo")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>12mo: 2 in-person/month</span>
+                    <span>{t("categories.footballTraining.inPerson12mo")}</span>
                   </li>
                 </ul>
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
-                    <span className="text-foreground">1 Month</span>
+                    <span className="text-foreground">{t("common.1month")}</span>
                     <span className="text-2xl font-bold text-primary">£110</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-foreground">3 Months</span>
+                    <span className="text-foreground">{t("common.3months")}</span>
                     <span className="text-2xl font-bold text-primary">£295</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-foreground">6 Months</span>
+                    <span className="text-foreground">{t("common.6months")}</span>
                     <span className="text-2xl font-bold text-primary">£545</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-foreground">12 Months</span>
+                    <span className="text-foreground">{t("common.12months")}</span>
                     <span className="text-2xl font-bold text-primary">£1050</span>
                   </div>
                 </div>
@@ -396,7 +396,7 @@ const FootballTrainingCategory = () => {
                   className="w-full mt-6"
                   onClick={() => handleOpenDialog("2-Pack")}
                 >
-                  Select Plan
+                  {t("categories.footballTraining.selectPlan")}
                 </Button>
               </CardContent>
             </Card>
@@ -409,43 +409,43 @@ const FootballTrainingCategory = () => {
                     3-Pack
                   </span>
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground">Complete Package</h3>
+                <h3 className="text-2xl font-bold mb-4 text-foreground">{t("categories.footballTraining.completePackage")}</h3>
                 <p className="text-muted-foreground mb-6">
-                  Total athlete development: Football, Gym, and Nutrition for maximum performance gains.
+                  {t("categories.footballTraining.completePackageDesc")}
                 </p>
                 <ul className="space-y-2 text-sm text-muted-foreground mb-6">
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>Weekly 30-min check-ups</span>
+                    <span>{t("categories.footballTraining.weeklyCheckups")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>Complete tracking</span>
+                    <span>{t("categories.footballTraining.completeTracking")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>6mo: 1 in-person/month</span>
+                    <span>{t("categories.footballTraining.inPerson6mo")}</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2">✓</span>
-                    <span>12mo: 2 in-person/month</span>
+                    <span>{t("categories.footballTraining.inPerson12mo")}</span>
                   </li>
                 </ul>
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
-                    <span className="text-foreground">1 Month</span>
+                    <span className="text-foreground">{t("common.1month")}</span>
                     <span className="text-2xl font-bold text-primary">£130</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-foreground">3 Months</span>
+                    <span className="text-foreground">{t("common.3months")}</span>
                     <span className="text-2xl font-bold text-primary">£370</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-foreground">6 Months</span>
+                    <span className="text-foreground">{t("common.6months")}</span>
                     <span className="text-2xl font-bold text-primary">£680</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-foreground">12 Months</span>
+                    <span className="text-foreground">{t("common.12months")}</span>
                     <span className="text-2xl font-bold text-primary">£1200</span>
                   </div>
                 </div>
@@ -453,7 +453,7 @@ const FootballTrainingCategory = () => {
                   className="w-full mt-6"
                   onClick={() => handleOpenDialog("3-Pack")}
                 >
-                  Select Plan
+                  {t("categories.footballTraining.selectPlan")}
                 </Button>
               </CardContent>
             </Card>
@@ -466,37 +466,37 @@ const FootballTrainingCategory = () => {
               className="shadow-accent-glow"
               onClick={() => window.location.href = '/view-plans#football'}
             >
-              View All Pricing & Packs
+              {t("categories.footballTraining.viewAllPricing")}
             </Button>
           </div>
 
           <div className="bg-card border border-border rounded-lg p-6 mb-12">
-            <h3 className="text-xl font-bold mb-3 text-foreground">In-Person Session Benefits (6 & 12 Month Plans):</h3>
+            <h3 className="text-xl font-bold mb-3 text-foreground">{t("categories.footballTraining.inPersonBenefits")}</h3>
             <p className="text-muted-foreground mb-4">
-              Long-term commitment plans include regular in-person sessions where you can use the time for:
+              {t("categories.footballTraining.inPersonBenefitsDesc")}
             </p>
             <ul className="grid md:grid-cols-2 gap-3 text-muted-foreground">
               <li className="flex items-start">
                 <span className="text-primary mr-2">•</span>
-                <span>Technique checks and form corrections</span>
+                <span>{t("categories.footballTraining.techniqueChecks")}</span>
               </li>
               <li className="flex items-start">
                 <span className="text-primary mr-2">•</span>
-                <span>Performance testing and assessments</span>
+                <span>{t("categories.footballTraining.performanceTesting")}</span>
               </li>
               <li className="flex items-start">
                 <span className="text-primary mr-2">•</span>
-                <span>Motivation and goal-setting sessions</span>
+                <span>{t("categories.footballTraining.motivation")}</span>
               </li>
               <li className="flex items-start">
                 <span className="text-primary mr-2">•</span>
-                <span>Elite-level feedback and tactical insights</span>
+                <span>{t("categories.footballTraining.eliteFeedback")}</span>
               </li>
             </ul>
           </div>
 
           <h2 className="text-3xl font-bold mb-8 text-center text-foreground">
-            Contact Us
+            {t("categories.footballTraining.contactUs")}
           </h2>
           
           <Card className="bg-card border-border">

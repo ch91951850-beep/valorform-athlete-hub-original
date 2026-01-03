@@ -405,7 +405,19 @@
     "6months": "6 Miesięcy",
     "12months": "12 Miesięcy",
     "addedToCart": "Dodano do koszyka!",
-    "hasBeenAdded": "został dodany do twojego koszyka."
+    "hasBeenAdded": "został dodany do twojego koszyka.",
+    "addToCart": "Dodaj do koszyka",
+    "1session": "1 Sesja",
+    "5pack": "Pakiet 5",
+    "10pack": "Pakiet 10",
+    "20pack": "Pakiet 20"
+  },
+  "cart": {
+    "title": "Koszyk",
+    "empty": "Twój koszyk jest pusty",
+    "quantity": "Ilość",
+    "clearCart": "Wyczyść koszyk",
+    "continueToCheckout": "Przejdź do kasy"
   },
   "auth": {
     "login": "Zaloguj się",
