@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
-import { useTranslation } from "react-i18next";
 
 export const WelcomePopup = () => {
-  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -32,13 +30,13 @@ export const WelcomePopup = () => {
           
           {/* Greeting */}
           <h2 className="text-3xl font-bold text-foreground mb-4">
-            {t("welcomePopup.welcome")} ⚽
+            Welcome to Our Training Hub ⚽
           </h2>
           <p className="text-lg text-muted-foreground mb-4">
-            {t("welcomePopup.readyToTransform")}
+            Ready to transform your game?
           </p>
           <p className="text-sm text-muted-foreground italic">
-            "{t("welcomePopup.quote")}"
+            "Champions are made when nobody is watching"
           </p>
         </div>
       </DialogContent>
