@@ -500,7 +500,10 @@
     "emailExists": "Ein Konto mit dieser E-Mail existiert bereits. Bitte melde dich stattdessen an.",
     "invalidEmail": "Ungültige E-Mail",
     "invalidPassword": "Ungültiges Passwort",
-    "invalidName": "Ungültiger Name"
+    "invalidName": "Ungültiger Name",
+    "rememberMe": "Angemeldet bleiben",
+    "showPassword": "Passwort anzeigen",
+    "hidePassword": "Passwort verbergen"
   },
   "welcomePopup": {
     "welcome": "Willkommen bei Valorform!",
@@ -655,5 +658,120 @@
     "upgradePlan": "Plan upgraden",
     "contactCoach": "Trainer kontaktieren",
     "browseServices": "Dienste durchsuchen"
+  },
+  "terms": {
+    "title": "Allgemeine Geschäftsbedingungen",
+    "acceptance": {
+      "title": "1. Annahme der Bedingungen",
+      "text": "Durch den Zugriff auf und die Nutzung der Dienste von Valorform akzeptieren Sie die Bedingungen und Bestimmungen dieser Vereinbarung."
+    },
+    "services": {
+      "title": "2. Trainingsleistungen",
+      "text1": "Unsere Trainingsprogramme sind darauf ausgelegt, sportliche Leistung und Fitnessniveau zu verbessern. Alle Programme werden basierend auf wissenschaftlicher Bewertung und individuellen Bedürfnissen personalisiert.",
+      "text2": "Teilnehmer müssen vor Beginn eines Trainingsprogramms einen Gesundheitsfragebogen ausfüllen. In bestimmten Fällen kann eine ärztliche Freigabe erforderlich sein."
+    },
+    "payment": {
+      "title": "3. Zahlungsbedingungen",
+      "text1": "Alle Zahlungen müssen im Voraus über unsere akzeptierten Zahlungsmethoden erfolgen: Kreditkarte, Debitkarte, Wise, Revolut, Banküberweisung, Google Pay oder Apple Pay.",
+      "text2": "Monatliche Abonnements sind nicht erstattungsfähig. Nicht genutzte Sitzungen innerhalb eines Abrechnungszeitraums werden nicht in den nächsten Zeitraum übertragen."
+    },
+    "cancellation": {
+      "title": "4. Stornierungsbedingungen",
+      "text1": "Einzelsitzungen müssen mindestens 24 Stunden im Voraus storniert werden, um Gebühren zu vermeiden. Monatspläne erfordern eine 30-tägige Kündigungsfrist.",
+      "text2": "Erscheint ein Athlet mehr als 10 Minuten zu spät zum Training, wird die Sitzung storniert. Jede Verspätung führt dazu, dass die verspäteten Minuten von der Sitzungszeit abgezogen werden."
+    },
+    "liability": {
+      "title": "5. Haftungsausschluss",
+      "text": "Teilnehmer erkennen an, dass körperliches Training inhärente Risiken birgt. Valorform und seine Trainer haften nicht für Verletzungen, die während der Trainingseinheiten auftreten können, sofern die ordnungsgemäßen Sicherheitsprotokolle befolgt wurden."
+    },
+    "dataProtection": {
+      "title": "6. Datenschutz",
+      "text1": "Wir erheben und verarbeiten personenbezogene Daten in Übereinstimmung mit der DSGVO und den geltenden Datenschutzgesetzen. Ihre Daten werden ausschließlich verwendet für:",
+      "item1": "Bereitstellung und Verbesserung unserer Trainingsleistungen",
+      "item2": "Kommunikation über Ihr Trainingsprogramm",
+      "item3": "Zahlungsabwicklung und Abonnementverwaltung",
+      "item4": "Versand wichtiger Service-Updates und Benachrichtigungen",
+      "text2": "Ihre persönlichen Daten werden sicher gespeichert und niemals ohne Ihre ausdrückliche Zustimmung an Dritte weitergegeben, außer wenn gesetzlich vorgeschrieben."
+    },
+    "rights": {
+      "title": "7. Ihre Rechte",
+      "text": "Sie haben jederzeit das Recht, auf Ihre persönlichen Daten zuzugreifen, sie zu korrigieren oder zu löschen. Sie können auch die Datenportabilität anfordern oder Ihre Einwilligung zur Datenverarbeitung widerrufen. Kontaktieren Sie uns unter contact@valorform.com, um diese Rechte auszuüben."
+    },
+    "ip": {
+      "title": "8. Geistiges Eigentum",
+      "text": "Alle von Valorform bereitgestellten Trainingsprogramme, Materialien und Inhalte sind urheberrechtlich geschützt und dürfen ohne schriftliche Genehmigung nicht reproduziert oder verbreitet werden."
+    },
+    "changes": {
+      "title": "9. Änderungen der Bedingungen",
+      "text": "Wir behalten uns das Recht vor, diese Bedingungen jederzeit zu ändern. Benutzer werden über wesentliche Änderungen per E-Mail informiert. Die weitere Nutzung unserer Dienste nach Änderungen gilt als Annahme der neuen Bedingungen."
+    },
+    "contact": {
+      "title": "10. Kontakt",
+      "text": "Bei Fragen zu diesen Bedingungen kontaktieren Sie uns bitte unter contact@valorform.com"
+    }
+  },
+  "cookies": {
+    "title": "Cookie-Richtlinie",
+    "preferencesSaved": "Cookie-Einstellungen gespeichert",
+    "youSelected": "Sie haben ausgewählt",
+    "whatAreCookies": {
+      "title": "Was sind Cookies?",
+      "text": "Cookies sind kleine Textdateien, die auf Ihrem Gerät abgelegt werden, wenn Sie unsere Website besuchen. Sie helfen uns, Ihnen ein besseres Erlebnis zu bieten, indem sie Ihre Einstellungen speichern und verstehen, wie Sie unsere Website nutzen."
+    },
+    "types": {
+      "title": "Arten von Cookies, die wir verwenden",
+      "necessary": {
+        "title": "Notwendige Cookies",
+        "text": "Diese Cookies sind für das ordnungsgemäße Funktionieren der Website unerlässlich. Sie ermöglichen grundlegende Funktionen wie Seitennavigation, Zugang zu sicheren Bereichen und Warenkorb-Funktionalität."
+      },
+      "performance": {
+        "title": "Leistungs-Cookies",
+        "text": "Diese Cookies helfen uns zu verstehen, wie Besucher mit unserer Website interagieren, indem sie anonyme Informationen über besuchte Seiten, Verweildauer und erhaltene Fehlermeldungen sammeln."
+      },
+      "functionality": {
+        "title": "Funktionalitäts-Cookies",
+        "text": "Diese Cookies ermöglichen es unserer Website, sich an Ihre Entscheidungen zu erinnern (wie Sprachpräferenz) und erweiterte, personalisierte Funktionen bereitzustellen."
+      },
+      "marketing": {
+        "title": "Marketing-Cookies",
+        "text": "Diese Cookies verfolgen Ihr Surfverhalten, um zielgerichtete Werbung zu liefern, die für Sie und Ihre Interessen relevant ist."
+      }
+    },
+    "managing": {
+      "title": "Verwaltung Ihrer Cookie-Einstellungen",
+      "text": "Sie können Ihre Cookie-Einstellungen jederzeit über die folgenden Optionen auswählen. Bitte beachten Sie, dass das Blockieren einiger Cookie-Arten Ihre Erfahrung auf unserer Website beeinträchtigen kann."
+    },
+    "choices": {
+      "title": "Ihre Cookie-Auswahl",
+      "acceptAll": "Alle Cookies akzeptieren",
+      "necessaryOnly": "Nur notwendige Cookies",
+      "rejectAll": "Alle Cookies ablehnen"
+    }
+  },
+  "imprint": {
+    "title": "Impressum",
+    "companyInfo": {
+      "title": "Firmeninformationen",
+      "name": "Firmenname",
+      "address": "Adresse",
+      "registration": "Registrierungsnummer",
+      "vat": "USt-IdNr"
+    },
+    "contact": {
+      "title": "Kontaktdaten",
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "website": "Website"
+    },
+    "responsible": {
+      "title": "Verantwortlich für den Inhalt",
+      "name": "Name",
+      "position": "Position"
+    },
+    "dispute": {
+      "title": "Streitbeilegung",
+      "text1": "Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:",
+      "text2": "Wir sind weder bereit noch verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen."
+    }
   }
 }
