@@ -9,6 +9,7 @@ import { useCart, CartItem } from "@/contexts/CartContext";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { z } from "zod";
+import { useTranslation } from "react-i18next";
 
 // Email validation schema
 const emailSchema = z.string()
@@ -18,6 +19,7 @@ const emailSchema = z.string()
   .max(254);
 
 const PaymentSuccess = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { items, clearCart } = useCart();
@@ -81,7 +83,7 @@ const PaymentSuccess = () => {
           console.error("Failed to send confirmation email");
         } else {
           setEmailSent(true);
-          toast.success("Confirmation email sent!");
+          toast.success(t("paymentSuccess.confirmationSent"));
         }
       } catch (err) {
         console.error("Error sending confirmation email");
@@ -109,16 +111,16 @@ const PaymentSuccess = () => {
           </div>
           
           <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
-            Payment Successful!
+            {t("paymentSuccess.title")}
           </h1>
           
           <p className="text-xl text-muted-foreground mb-8">
-            Thank you for your purchase. Your training plan has been confirmed 
-            {emailSent ? " and a confirmation email has been sent." : "."}
+            {t("paymentSuccess.thankYou")}
+            {emailSent ? ` ${t("paymentSuccess.emailSent")}` : "."}
           </p>
           
           <p className="text-muted-foreground mb-8">
-            Our team will be in touch within 24 hours to schedule your first session and discuss your training goals.
+            {t("paymentSuccess.teamContact")}
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -127,14 +129,14 @@ const PaymentSuccess = () => {
               size="lg"
               className="shadow-accent-glow"
             >
-              Return to Home
+              {t("paymentSuccess.returnHome")}
             </Button>
             <Button 
               onClick={() => navigate("/view-plans")}
               variant="outline"
               size="lg"
             >
-              View More Plans
+              {t("paymentSuccess.viewMorePlans")}
             </Button>
           </div>
         </div>

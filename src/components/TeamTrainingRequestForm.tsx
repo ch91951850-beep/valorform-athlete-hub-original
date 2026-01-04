@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation } from "react-i18next";
 
 interface TeamTrainingRequestFormProps {
   open: boolean;
@@ -13,6 +14,7 @@ interface TeamTrainingRequestFormProps {
 }
 
 export const TeamTrainingRequestForm = ({ open, onOpenChange }: TeamTrainingRequestFormProps) => {
+  const { t } = useTranslation();
   const { toast } = useToast();
   const [formData, setFormData] = useState({
     name: "",
@@ -43,8 +45,8 @@ export const TeamTrainingRequestForm = ({ open, onOpenChange }: TeamTrainingRequ
     window.location.href = `mailto:startupidea2026@gmail.com?subject=${subject}&body=${body}`;
     
     toast({
-      title: "Request Sent",
-      description: "Your team training request has been submitted. We'll contact you soon!",
+      title: t("teamTraining.requestSent"),
+      description: t("teamTraining.requestSentDesc"),
     });
     
     onOpenChange(false);
@@ -63,54 +65,54 @@ export const TeamTrainingRequestForm = ({ open, onOpenChange }: TeamTrainingRequ
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="text-2xl">Team Training Request</DialogTitle>
+          <DialogTitle className="text-2xl">{t("teamTraining.title")}</DialogTitle>
         </DialogHeader>
         
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="space-y-2">
-            <Label htmlFor="name">Name *</Label>
+            <Label htmlFor="name">{t("teamTraining.nameLabel")} *</Label>
             <Input
               id="name"
               required
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              placeholder="Your name"
+              placeholder={t("teamTraining.namePlaceholder")}
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="email">Email *</Label>
+            <Label htmlFor="email">{t("teamTraining.emailLabel")} *</Label>
             <Input
               id="email"
               type="email"
               required
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              placeholder="your.email@example.com"
+              placeholder={t("teamTraining.emailPlaceholder")}
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="currentLevel">Current Team Level *</Label>
+            <Label htmlFor="currentLevel">{t("teamTraining.currentLevel")} *</Label>
             <Select
               required
               value={formData.currentLevel}
               onValueChange={(value) => setFormData({ ...formData, currentLevel: value })}
             >
               <SelectTrigger>
-                <SelectValue placeholder="Select team level" />
+                <SelectValue placeholder={t("teamTraining.selectLevel")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="beginner">Beginner</SelectItem>
-                <SelectItem value="intermediate">Intermediate</SelectItem>
-                <SelectItem value="advanced">Advanced</SelectItem>
-                <SelectItem value="elite">Elite</SelectItem>
+                <SelectItem value="beginner">{t("teamTraining.beginner")}</SelectItem>
+                <SelectItem value="intermediate">{t("teamTraining.intermediate")}</SelectItem>
+                <SelectItem value="advanced">{t("teamTraining.advanced")}</SelectItem>
+                <SelectItem value="elite">{t("teamTraining.elite")}</SelectItem>
               </SelectContent>
             </Select>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="numberOfPlayers">Number of Players *</Label>
+            <Label htmlFor="numberOfPlayers">{t("teamTraining.numberOfPlayers")} *</Label>
             <Input
               id="numberOfPlayers"
               type="number"
@@ -118,59 +120,59 @@ export const TeamTrainingRequestForm = ({ open, onOpenChange }: TeamTrainingRequ
               required
               value={formData.numberOfPlayers}
               onChange={(e) => setFormData({ ...formData, numberOfPlayers: e.target.value })}
-              placeholder="e.g., 15"
+              placeholder={t("teamTraining.numberOfPlayersPlaceholder")}
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="period">Training Period *</Label>
+            <Label htmlFor="period">{t("teamTraining.trainingPeriod")} *</Label>
             <Select
               required
               value={formData.period}
               onValueChange={(value) => setFormData({ ...formData, period: value })}
             >
               <SelectTrigger>
-                <SelectValue placeholder="Select period" />
+                <SelectValue placeholder={t("teamTraining.selectPeriod")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="1">1 Month</SelectItem>
-                <SelectItem value="3">3 Months</SelectItem>
-                <SelectItem value="6">6 Months</SelectItem>
-                <SelectItem value="12">12 Months</SelectItem>
+                <SelectItem value="1">{t("teamTraining.1month")}</SelectItem>
+                <SelectItem value="3">{t("teamTraining.3months")}</SelectItem>
+                <SelectItem value="6">{t("teamTraining.6months")}</SelectItem>
+                <SelectItem value="12">{t("teamTraining.12months")}</SelectItem>
               </SelectContent>
             </Select>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="components">Components to Include *</Label>
+            <Label htmlFor="components">{t("teamTraining.components")} *</Label>
             <Textarea
               id="components"
               required
               value={formData.components}
               onChange={(e) => setFormData({ ...formData, components: e.target.value })}
-              placeholder="e.g., Football Training, Gym Training, Nutrition, Psychology"
+              placeholder={t("teamTraining.componentsPlaceholder")}
               className="min-h-[80px]"
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="goals">Training Goals *</Label>
+            <Label htmlFor="goals">{t("teamTraining.goals")} *</Label>
             <Textarea
               id="goals"
               required
               value={formData.goals}
               onChange={(e) => setFormData({ ...formData, goals: e.target.value })}
-              placeholder="What do you hope to achieve from the periodized training plan?"
+              placeholder={t("teamTraining.goalsPlaceholder")}
               className="min-h-[100px]"
             />
           </div>
 
           <div className="flex gap-4">
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)} className="flex-1">
-              Cancel
+              {t("teamTraining.cancel")}
             </Button>
             <Button type="submit" className="flex-1">
-              Submit Request
+              {t("teamTraining.submitRequest")}
             </Button>
           </div>
         </form>
