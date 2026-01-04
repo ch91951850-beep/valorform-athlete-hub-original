@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 interface QuestionnaireProps {
   open: boolean;
@@ -11,6 +12,7 @@ interface QuestionnaireProps {
 }
 
 export const Questionnaire = ({ open, onOpenChange }: QuestionnaireProps) => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [step, setStep] = useState(1);
   const [answers, setAnswers] = useState({
@@ -41,21 +43,21 @@ export const Questionnaire = ({ open, onOpenChange }: QuestionnaireProps) => {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="bg-card border-border">
         <DialogHeader>
-          <DialogTitle className="text-foreground text-2xl">Find Your Perfect Plan</DialogTitle>
+          <DialogTitle className="text-foreground text-2xl">{t("questionnaire.findPerfectPlan")}</DialogTitle>
         </DialogHeader>
         
         <div className="space-y-6 py-4">
           {step === 1 && (
             <div className="space-y-4">
-              <h3 className="text-lg font-semibold text-foreground">What's your commitment level?</h3>
+              <h3 className="text-lg font-semibold text-foreground">{t("questionnaire.commitmentLevel")}</h3>
               <RadioGroup value={answers.commitment} onValueChange={(val) => setAnswers({...answers, commitment: val})}>
                 <div className="flex items-center space-x-2 p-3 rounded-md hover:bg-muted cursor-pointer">
                   <RadioGroupItem value="fully" id="fully" />
-                  <Label htmlFor="fully" className="cursor-pointer text-foreground">Fully committed - training is my priority</Label>
+                  <Label htmlFor="fully" className="cursor-pointer text-foreground">{t("questionnaire.fullyCommitted")}</Label>
                 </div>
                 <div className="flex items-center space-x-2 p-3 rounded-md hover:bg-muted cursor-pointer">
                   <RadioGroupItem value="balanced" id="balanced" />
-                  <Label htmlFor="balanced" className="cursor-pointer text-foreground">Willing to change but need balance with life</Label>
+                  <Label htmlFor="balanced" className="cursor-pointer text-foreground">{t("questionnaire.balanced")}</Label>
                 </div>
               </RadioGroup>
             </div>
@@ -63,23 +65,23 @@ export const Questionnaire = ({ open, onOpenChange }: QuestionnaireProps) => {
 
           {step === 2 && (
             <div className="space-y-4">
-              <h3 className="text-lg font-semibold text-foreground">What are your main goals?</h3>
+              <h3 className="text-lg font-semibold text-foreground">{t("questionnaire.mainGoals")}</h3>
               <RadioGroup value={answers.goals} onValueChange={(val) => setAnswers({...answers, goals: val})}>
                 <div className="flex items-center space-x-2 p-3 rounded-md hover:bg-muted cursor-pointer">
                   <RadioGroupItem value="performance" id="performance" />
-                  <Label htmlFor="performance" className="cursor-pointer text-foreground">Elite performance optimization</Label>
+                  <Label htmlFor="performance" className="cursor-pointer text-foreground">{t("questionnaire.elitePerformance")}</Label>
                 </div>
                 <div className="flex items-center space-x-2 p-3 rounded-md hover:bg-muted cursor-pointer">
                   <RadioGroupItem value="fitness" id="fitness" />
-                  <Label htmlFor="fitness" className="cursor-pointer text-foreground">General fitness and health</Label>
+                  <Label htmlFor="fitness" className="cursor-pointer text-foreground">{t("questionnaire.generalFitness")}</Label>
                 </div>
                 <div className="flex items-center space-x-2 p-3 rounded-md hover:bg-muted cursor-pointer">
                   <RadioGroupItem value="football" id="football" />
-                  <Label htmlFor="football" className="cursor-pointer text-foreground">Football-specific training</Label>
+                  <Label htmlFor="football" className="cursor-pointer text-foreground">{t("questionnaire.footballSpecific")}</Label>
                 </div>
                 <div className="flex items-center space-x-2 p-3 rounded-md hover:bg-muted cursor-pointer">
                   <RadioGroupItem value="individual" id="individual" />
-                  <Label htmlFor="individual" className="cursor-pointer text-foreground">Just want to try individual sessions first</Label>
+                  <Label htmlFor="individual" className="cursor-pointer text-foreground">{t("questionnaire.trySessions")}</Label>
                 </div>
               </RadioGroup>
             </div>
@@ -87,19 +89,19 @@ export const Questionnaire = ({ open, onOpenChange }: QuestionnaireProps) => {
 
           {step === 3 && (
             <div className="space-y-4">
-              <h3 className="text-lg font-semibold text-foreground">What's your training experience?</h3>
+              <h3 className="text-lg font-semibold text-foreground">{t("questionnaire.trainingExperience")}</h3>
               <RadioGroup value={answers.experience} onValueChange={(val) => setAnswers({...answers, experience: val})}>
                 <div className="flex items-center space-x-2 p-3 rounded-md hover:bg-muted cursor-pointer">
                   <RadioGroupItem value="beginner" id="beginner" />
-                  <Label htmlFor="beginner" className="cursor-pointer text-foreground">Beginner - just starting out</Label>
+                  <Label htmlFor="beginner" className="cursor-pointer text-foreground">{t("questionnaire.beginner")}</Label>
                 </div>
                 <div className="flex items-center space-x-2 p-3 rounded-md hover:bg-muted cursor-pointer">
                   <RadioGroupItem value="intermediate" id="intermediate" />
-                  <Label htmlFor="intermediate" className="cursor-pointer text-foreground">Intermediate - some experience</Label>
+                  <Label htmlFor="intermediate" className="cursor-pointer text-foreground">{t("questionnaire.intermediate")}</Label>
                 </div>
                 <div className="flex items-center space-x-2 p-3 rounded-md hover:bg-muted cursor-pointer">
                   <RadioGroupItem value="advanced" id="advanced" />
-                  <Label htmlFor="advanced" className="cursor-pointer text-foreground">Advanced - experienced athlete</Label>
+                  <Label htmlFor="advanced" className="cursor-pointer text-foreground">{t("questionnaire.advanced")}</Label>
                 </div>
               </RadioGroup>
             </div>
@@ -108,7 +110,7 @@ export const Questionnaire = ({ open, onOpenChange }: QuestionnaireProps) => {
           <div className="flex justify-between pt-4">
             {step > 1 && (
               <Button variant="outline" onClick={() => setStep(step - 1)}>
-                Back
+                {t("questionnaire.back")}
               </Button>
             )}
             <Button 
@@ -120,7 +122,7 @@ export const Questionnaire = ({ open, onOpenChange }: QuestionnaireProps) => {
                 (step === 3 && !answers.experience)
               }
             >
-              {step === 3 ? "See Recommendation" : "Next"}
+              {step === 3 ? t("questionnaire.seeRecommendation") : t("questionnaire.next")}
             </Button>
           </div>
         </div>
