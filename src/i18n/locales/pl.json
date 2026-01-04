@@ -500,7 +500,10 @@
     "emailExists": "Konto z tym adresem e-mail już istnieje. Zaloguj się.",
     "invalidEmail": "Nieprawidłowy e-mail",
     "invalidPassword": "Nieprawidłowe hasło",
-    "invalidName": "Nieprawidłowe imię"
+    "invalidName": "Nieprawidłowe imię",
+    "rememberMe": "Zapamiętaj mnie",
+    "showPassword": "Pokaż hasło",
+    "hidePassword": "Ukryj hasło"
   },
   "welcomePopup": {
     "welcome": "Witaj w Valorform!",
@@ -655,5 +658,120 @@
     "upgradePlan": "Ulepsz Plan",
     "contactCoach": "Skontaktuj się z Trenerem",
     "browseServices": "Przeglądaj Usługi"
+  },
+  "terms": {
+    "title": "Regulamin",
+    "acceptance": {
+      "title": "1. Akceptacja Warunków",
+      "text": "Korzystając z usług Valorform, akceptujesz i zgadzasz się przestrzegać warunków i postanowień niniejszej umowy."
+    },
+    "services": {
+      "title": "2. Usługi Treningowe",
+      "text1": "Nasze programy treningowe są zaprojektowane, aby poprawić wydolność sportową i poziom sprawności fizycznej. Wszystkie programy są personalizowane na podstawie naukowej oceny i indywidualnych potrzeb.",
+      "text2": "Uczestnicy muszą wypełnić kwestionariusz zdrowotny przed rozpoczęciem jakiegokolwiek programu treningowego. W pewnych okolicznościach może być wymagane zaświadczenie lekarskie."
+    },
+    "payment": {
+      "title": "3. Warunki Płatności",
+      "text1": "Wszystkie płatności muszą być dokonane z góry za pomocą akceptowanych metod płatności: Karta kredytowa, Karta debetowa, Wise, Revolut, Przelew bankowy, Google Pay lub Apple Pay.",
+      "text2": "Miesięczne subskrypcje nie podlegają zwrotowi. Niewykorzystane sesje w okresie rozliczeniowym nie przechodzą na następny okres."
+    },
+    "cancellation": {
+      "title": "4. Polityka Anulowania",
+      "text1": "Pojedyncze sesje muszą być anulowane z co najmniej 24-godzinnym wyprzedzeniem, aby uniknąć opłat. Plany miesięczne wymagają 30-dniowego wypowiedzenia.",
+      "text2": "Jeśli sportowiec pojawi się na treningu z więcej niż 10-minutowym spóźnieniem, sesja zostanie anulowana. Każde spóźnienie spowoduje odjęcie spóźnionych minut od czasu sesji."
+    },
+    "liability": {
+      "title": "5. Wyłączenie Odpowiedzialności",
+      "text": "Uczestnicy uznają, że trening fizyczny wiąże się z nieodłącznym ryzykiem. Valorform i jego trenerzy nie ponoszą odpowiedzialności za urazy, które mogą wystąpić podczas sesji treningowych, pod warunkiem przestrzegania odpowiednich protokołów bezpieczeństwa."
+    },
+    "dataProtection": {
+      "title": "6. Ochrona Danych",
+      "text1": "Zbieramy i przetwarzamy dane osobowe zgodnie z RODO i obowiązującymi przepisami o ochronie danych. Twoje dane są wykorzystywane wyłącznie do:",
+      "item1": "Świadczenia i ulepszania naszych usług treningowych",
+      "item2": "Komunikacji dotyczącej Twojego programu treningowego",
+      "item3": "Przetwarzania płatności i zarządzania subskrypcjami",
+      "item4": "Wysyłania ważnych aktualizacji i powiadomień dotyczących usług",
+      "text2": "Twoje dane osobowe są bezpiecznie przechowywane i nigdy nie są udostępniane stronom trzecim bez Twojej wyraźnej zgody, z wyjątkiem przypadków wymaganych przez prawo."
+    },
+    "rights": {
+      "title": "7. Twoje Prawa",
+      "text": "Masz prawo do dostępu, poprawiania lub usuwania swoich danych osobowych w dowolnym momencie. Możesz również zażądać przenoszenia danych lub wycofać zgodę na przetwarzanie danych. Skontaktuj się z nami pod adresem contact@valorform.com, aby skorzystać z tych praw."
+    },
+    "ip": {
+      "title": "8. Własność Intelektualna",
+      "text": "Wszystkie programy treningowe, materiały i treści dostarczane przez Valorform są chronione prawem autorskim i nie mogą być reprodukowane ani rozpowszechniane bez pisemnej zgody."
+    },
+    "changes": {
+      "title": "9. Zmiany Warunków",
+      "text": "Zastrzegamy sobie prawo do modyfikacji tych warunków w dowolnym momencie. Użytkownicy zostaną powiadomieni o istotnych zmianach drogą mailową. Dalsze korzystanie z naszych usług po wprowadzeniu zmian oznacza akceptację nowych warunków."
+    },
+    "contact": {
+      "title": "10. Kontakt",
+      "text": "W razie pytań dotyczących tych warunków prosimy o kontakt pod adresem contact@valorform.com"
+    }
+  },
+  "cookies": {
+    "title": "Polityka Cookies",
+    "preferencesSaved": "Preferencje cookies zapisane",
+    "youSelected": "Wybrałeś/aś",
+    "whatAreCookies": {
+      "title": "Czym są pliki cookie?",
+      "text": "Pliki cookie to małe pliki tekstowe umieszczane na Twoim urządzeniu podczas odwiedzania naszej strony internetowej. Pomagają nam zapewnić lepsze doświadczenia, zapamiętując Twoje preferencje i rozumiejąc, jak korzystasz z naszej strony."
+    },
+    "types": {
+      "title": "Rodzaje cookies, których używamy",
+      "necessary": {
+        "title": "Niezbędne cookies",
+        "text": "Te pliki cookie są niezbędne do prawidłowego funkcjonowania strony. Umożliwiają podstawowe funkcje, takie jak nawigacja po stronach, dostęp do bezpiecznych obszarów i funkcjonalność koszyka zakupowego."
+      },
+      "performance": {
+        "title": "Cookies wydajnościowe",
+        "text": "Te pliki cookie pomagają nam zrozumieć, jak odwiedzający wchodzą w interakcję z naszą stroną, zbierając anonimowe informacje o odwiedzanych stronach, czasie spędzonym na stronach i otrzymanych komunikatach o błędach."
+      },
+      "functionality": {
+        "title": "Cookies funkcjonalne",
+        "text": "Te pliki cookie pozwalają naszej stronie zapamiętywać Twoje wybory (takie jak preferencje językowe) i zapewniać rozszerzone, spersonalizowane funkcje."
+      },
+      "marketing": {
+        "title": "Cookies marketingowe",
+        "text": "Te pliki cookie śledzą Twoje nawyki przeglądania, aby dostarczać ukierunkowane reklamy, które są dla Ciebie istotne i związane z Twoimi zainteresowaniami."
+      }
+    },
+    "managing": {
+      "title": "Zarządzanie preferencjami cookies",
+      "text": "Możesz wybrać swoje preferencje dotyczące plików cookie w dowolnym momencie, korzystając z poniższych opcji. Pamiętaj, że blokowanie niektórych rodzajów plików cookie może wpłynąć na Twoje doświadczenia na naszej stronie."
+    },
+    "choices": {
+      "title": "Twoje wybory dotyczące cookies",
+      "acceptAll": "Akceptuj wszystkie cookies",
+      "necessaryOnly": "Tylko niezbędne cookies",
+      "rejectAll": "Odrzuć wszystkie cookies"
+    }
+  },
+  "imprint": {
+    "title": "Nota prawna",
+    "companyInfo": {
+      "title": "Informacje o firmie",
+      "name": "Nazwa firmy",
+      "address": "Adres",
+      "registration": "Numer rejestracji",
+      "vat": "Numer VAT"
+    },
+    "contact": {
+      "title": "Dane kontaktowe",
+      "email": "E-mail",
+      "phone": "Telefon",
+      "website": "Strona internetowa"
+    },
+    "responsible": {
+      "title": "Odpowiedzialny za treść",
+      "name": "Imię i nazwisko",
+      "position": "Stanowisko"
+    },
+    "dispute": {
+      "title": "Rozstrzyganie sporów",
+      "text1": "Komisja Europejska udostępnia platformę do rozstrzygania sporów online (ODR):",
+      "text2": "Nie jesteśmy zobowiązani ani skłonni do udziału w postępowaniach dotyczących rozstrzygania sporów przed komisją arbitrażową ds. konsumentów."
+    }
   }
 }

@@ -5,11 +5,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { useTranslation } from "react-i18next";
+import { Eye, EyeOff } from "lucide-react";
 
 // Validation schemas
 const emailSchema = z.string()
@@ -40,6 +42,11 @@ const Login = () => {
   const [signupEmail, setSignupEmail] = useState("");
   const [signupPassword, setSignupPassword] = useState("");
   const [resetEmail, setResetEmail] = useState("");
+  
+  // UX state
+  const [rememberMe, setRememberMe] = useState(false);
+  const [showLoginPassword, setShowLoginPassword] = useState(false);
+  const [showSignupPassword, setShowSignupPassword] = useState(false);
 
   // Check if already authenticated
   useEffect(() => {
@@ -251,14 +258,37 @@ const Login = () => {
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-foreground mb-2">{t("auth.password")}</label>
-                        <Input 
-                          type="password" 
-                          required 
-                          className="bg-background border-border"
-                          value={loginPassword}
-                          onChange={(e) => setLoginPassword(e.target.value)}
-                          maxLength={72}
+                        <div className="relative">
+                          <Input 
+                            type={showLoginPassword ? "text" : "password"} 
+                            required 
+                            className="bg-background border-border pr-10"
+                            value={loginPassword}
+                            onChange={(e) => setLoginPassword(e.target.value)}
+                            maxLength={72}
+                          />
+                          <button
+                            type="button"
+                            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                            onClick={() => setShowLoginPassword(!showLoginPassword)}
+                            aria-label={showLoginPassword ? t("auth.hidePassword") : t("auth.showPassword")}
+                          >
+                            {showLoginPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                          </button>
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Checkbox 
+                          id="remember-me" 
+                          checked={rememberMe}
+                          onCheckedChange={(checked) => setRememberMe(checked as boolean)}
                         />
+                        <label 
+                          htmlFor="remember-me" 
+                          className="text-sm text-muted-foreground cursor-pointer"
+                        >
+                          {t("auth.rememberMe")}
+                        </label>
                       </div>
                       <Button type="submit" className="w-full shadow-accent-glow" disabled={isLoading}>
                         {isLoading ? t("auth.loggingIn") : t("auth.login")}
@@ -306,14 +336,24 @@ const Login = () => {
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-foreground mb-2">{t("auth.password")}</label>
-                        <Input 
-                          type="password" 
-                          required 
-                          className="bg-background border-border"
-                          value={signupPassword}
-                          onChange={(e) => setSignupPassword(e.target.value)}
-                          maxLength={72}
-                        />
+                        <div className="relative">
+                          <Input 
+                            type={showSignupPassword ? "text" : "password"} 
+                            required 
+                            className="bg-background border-border pr-10"
+                            value={signupPassword}
+                            onChange={(e) => setSignupPassword(e.target.value)}
+                            maxLength={72}
+                          />
+                          <button
+                            type="button"
+                            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                            onClick={() => setShowSignupPassword(!showSignupPassword)}
+                            aria-label={showSignupPassword ? t("auth.hidePassword") : t("auth.showPassword")}
+                          >
+                            {showSignupPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                          </button>
+                        </div>
                         <p className="text-xs text-muted-foreground mt-1">
                           {t("auth.passwordMinLength")}
                         </p>
