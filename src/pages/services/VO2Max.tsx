@@ -69,7 +69,7 @@ const VO2Max = () => {
                   <h2 className="text-2xl font-bold text-foreground">{t("servicePages.benefitsInSport")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  Your VO2 Max is one of the strongest predictors of endurance performance and overall cardiovascular health.
+                  {t("servicePages.vo2Benefits")}
                 </p>
               </div>
               
@@ -81,7 +81,7 @@ const VO2Max = () => {
                   <h2 className="text-2xl font-bold text-foreground">{t("servicePages.performanceImpact")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  With VO2 Max testing, we establish personalized training zones that ensure you're working at the right intensity for your goals.
+                  {t("servicePages.vo2Impact")}
                 </p>
               </div>
             </CardContent>

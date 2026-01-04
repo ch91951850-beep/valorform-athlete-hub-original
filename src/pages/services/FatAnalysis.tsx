@@ -66,7 +66,7 @@ const FatAnalysis = () => {
                   <h2 className="text-2xl font-bold text-foreground">{t("servicePages.benefitsInSport")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  Identifies excess fat that can slow speed, reduce endurance, and affect agility. Understanding your body composition helps track progress more accurately than weight alone and ensures you're building muscle while managing body fat optimally.
+                  {t("servicePages.fatBenefits")}
                 </p>
               </div>
               
@@ -78,7 +78,7 @@ const FatAnalysis = () => {
                   <h2 className="text-2xl font-bold text-foreground">{t("servicePages.performanceImpact")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  Optimizing body composition improves acceleration, agility, endurance, and overall energy efficiency on the field.
+                  {t("servicePages.fatImpact")}
                 </p>
               </div>
             </CardContent>

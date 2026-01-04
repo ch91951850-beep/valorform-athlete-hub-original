@@ -69,7 +69,7 @@ const Psychology = () => {
                   <h2 className="text-2xl font-bold text-foreground">{t("servicePages.benefitsInSport")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  Improves focus, reduces stress, and strengthens resilience under pressure.
+                  {t("servicePages.psychologyBenefits")}
                 </p>
               </div>
               
@@ -81,7 +81,7 @@ const Psychology = () => {
                   <h2 className="text-2xl font-bold text-foreground">{t("servicePages.performanceImpact")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  Better decision-making, increased confidence, and consistency in training and matches.
+                  {t("servicePages.psychologyImpact")}
                 </p>
               </div>
             </CardContent>
@@ -112,7 +112,7 @@ const Psychology = () => {
 
               <div className="mb-6">
                 <h3 className="text-lg font-semibold text-foreground mb-2">{t("servicePages.periodizedPlans")}</h3>
-                <p className="text-muted-foreground mb-4">Include psychology coaching in your monthly plan for comprehensive development</p>
+                <p className="text-muted-foreground mb-4">{t("servicePages.includeInPlan")}</p>
                 
                 <Button 
                   asChild

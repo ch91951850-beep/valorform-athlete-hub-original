@@ -70,7 +70,7 @@ const LactateTest = () => {
                   <h2 className="text-2xl font-bold text-foreground">{t("servicePages.benefitsInSport")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  Determines anaerobic threshold and endurance capacity. Understanding your lactate threshold allows for precise training zone identification.
+                  {t("servicePages.lactateBenefits")}
                 </p>
               </div>
               
@@ -82,7 +82,7 @@ const LactateTest = () => {
                   <h2 className="text-2xl font-bold text-foreground">{t("servicePages.performanceImpact")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  Tailors conditioning intensity to maximize stamina, delay fatigue, and improve recovery during high-intensity matches.
+                  {t("servicePages.lactateImpact")}
                 </p>
               </div>
             </CardContent>
@@ -100,7 +100,7 @@ const LactateTest = () => {
                   </div>
                   <div className="text-right">
                     <p className="text-4xl font-bold text-primary">£50</p>
-                    <p className="text-sm text-muted-foreground">per test</p>
+                    <p className="text-sm text-muted-foreground">{t("servicePages.perTest")}</p>
                   </div>
                 </div>
               </div>
@@ -118,7 +118,7 @@ const LactateTest = () => {
           <Card className="bg-card/50 border-border">
             <CardContent className="p-6 text-center">
               <p className="text-muted-foreground">
-                Serious about performance?{" "}
+                {t("servicePages.seriousAboutPerformance")}{" "}
                 <Link to="/categories/elite-athletes" className="text-primary hover:underline font-semibold">
                   {t("nav.eliteAthletes")}
                 </Link>

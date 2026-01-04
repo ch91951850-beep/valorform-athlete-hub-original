@@ -7,6 +7,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Check } from "lucide-react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 interface DurationOption {
   duration: string;
@@ -31,6 +32,7 @@ export const DurationSelectionDialog = ({
   options,
   onSelect,
 }: DurationSelectionDialogProps) => {
+  const { t } = useTranslation();
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
   const handleConfirm = () => {
@@ -58,7 +60,7 @@ export const DurationSelectionDialog = ({
         </DialogHeader>
 
         <div className="space-y-4">
-          <p className="text-muted-foreground">Select your preferred duration:</p>
+          <p className="text-muted-foreground">{t("dialogs.selectDuration")}</p>
 
           <div className="space-y-3">
             {options.map((option, index) => (
@@ -101,7 +103,7 @@ export const DurationSelectionDialog = ({
             disabled={selectedIndex === null}
             onClick={handleConfirm}
           >
-            Add to Cart
+            {t("dialogs.addToCart")}
           </Button>
         </div>
       </DialogContent>

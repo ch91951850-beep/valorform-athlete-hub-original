@@ -10,6 +10,7 @@ import { useCart } from "@/contexts/CartContext";
 import { toast } from "@/hooks/use-toast";
 import { useState } from "react";
 import { getStripePriceId } from "@/lib/stripePrices";
+import { useTranslation } from "react-i18next";
 
 interface PlanDetails {
   id: string;
@@ -28,6 +29,7 @@ interface PlanDetailsDialogProps {
 }
 
 export const PlanDetailsDialog = ({ open, onOpenChange, plan }: PlanDetailsDialogProps) => {
+  const { t } = useTranslation();
   const { addItem } = useCart();
   const [showNotification, setShowNotification] = useState(false);
 
@@ -57,8 +59,8 @@ export const PlanDetailsDialog = ({ open, onOpenChange, plan }: PlanDetailsDialo
     }, 5000);
     
     toast({
-      title: "Added to cart!",
-      description: `${plan.name} has been added to your shopping cart.`,
+      title: t("common.addedToCart"),
+      description: `${plan.name} ${t("common.hasBeenAdded")}`,
       duration: 5000,
     });
   };
@@ -81,7 +83,7 @@ export const PlanDetailsDialog = ({ open, onOpenChange, plan }: PlanDetailsDialo
             </div>
             
             <div>
-              <h4 className="font-semibold text-foreground mb-3">What's Included:</h4>
+              <h4 className="font-semibold text-foreground mb-3">{t("dialogs.whatsIncluded")}</h4>
               <ul className="space-y-2">
                 {plan?.features.map((feature, index) => (
                   <li key={index} className="flex items-start gap-2">
@@ -97,7 +99,7 @@ export const PlanDetailsDialog = ({ open, onOpenChange, plan }: PlanDetailsDialo
               size="lg"
               onClick={handleAddToCart}
             >
-              Add to Cart
+              {t("dialogs.addToCart")}
             </Button>
           </div>
         </DialogContent>
