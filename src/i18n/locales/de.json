@@ -628,5 +628,32 @@
     "whatPlansOffer": "Welche Pläne bietet ihr an?",
     "howMuchCost": "Wie viel kostet es?",
     "tellFootball": "Erzähl mir vom Fußballtraining"
+  },
+  "dashboard": {
+    "title": "Mein Dashboard",
+    "welcomeBack": "Willkommen zurück, {{name}}!",
+    "memberSince": "Mitglied seit {{date}}",
+    "currentPlan": "Aktueller Plan",
+    "nextSession": "Nächste Sitzung",
+    "sessionsProgress": "Sitzungsfortschritt",
+    "upcomingSessions": "Kommende Sitzungen",
+    "recentProgress": "Aktueller Fortschritt",
+    "myDocuments": "Meine Dokumente",
+    "quickActions": "Schnellaktionen",
+    "gymTraining": "Fitnesstraining",
+    "nutritionConsultation": "Ernährungsberatung",
+    "psychologySession": "Psychologiesitzung",
+    "strength": "Kraft",
+    "endurance": "Ausdauer",
+    "bodyFat": "Körperfett %",
+    "bookNewSession": "Neue Sitzung buchen",
+    "viewFullReport": "Vollständigen Bericht anzeigen",
+    "trainingPlanPDF": "Trainingsplan PDF",
+    "nutritionGuidelines": "Ernährungsrichtlinien",
+    "progressReports": "Fortschrittsberichte",
+    "exerciseLibrary": "Übungsbibliothek",
+    "upgradePlan": "Plan upgraden",
+    "contactCoach": "Trainer kontaktieren",
+    "browseServices": "Dienste durchsuchen"
   }
 }
