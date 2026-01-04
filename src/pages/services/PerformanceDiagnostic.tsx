@@ -70,7 +70,7 @@ const PerformanceDiagnostic = () => {
                   <h2 className="text-2xl font-bold text-foreground">{t("servicePages.benefitsInSport")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  Develops physical capabilities needed for competitive performance across all aspects of your sport.
+                  {t("servicePages.performanceBenefits")}
                 </p>
               </div>
               
@@ -82,7 +82,7 @@ const PerformanceDiagnostic = () => {
                   <h2 className="text-2xl font-bold text-foreground">{t("servicePages.performanceImpact")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  Increases acceleration, top speed, endurance, and overall athletic output.
+                  {t("servicePages.performanceImpactDesc")}
                 </p>
               </div>
             </CardContent>
@@ -115,7 +115,7 @@ const PerformanceDiagnostic = () => {
 
               <div>
                 <h3 className="text-lg font-semibold text-foreground mb-2">{t("servicePages.periodizedPlans")}</h3>
-                <p className="text-muted-foreground mb-4">Get the best value with our comprehensive monthly programs</p>
+                <p className="text-muted-foreground mb-4">{t("servicePages.getBestValue")}</p>
                 
                 <Button 
                   asChild

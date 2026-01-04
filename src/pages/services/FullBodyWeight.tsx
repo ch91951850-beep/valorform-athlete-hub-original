@@ -70,7 +70,7 @@ const FullBodyWeight = () => {
                   <h2 className="text-2xl font-bold text-foreground">{t("servicePages.benefitsInSport")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  Helps monitor growth, strength gains, and balance between muscle and fat.
+                  {t("servicePages.fullBodyWeightBenefits")}
                 </p>
               </div>
               
@@ -82,7 +82,7 @@ const FullBodyWeight = () => {
                   <h2 className="text-2xl font-bold text-foreground">{t("servicePages.performanceImpact")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  Provides a baseline for adjusting training loads, nutrition, and conditioning programs.
+                  {t("servicePages.fullBodyWeightImpact")}
                 </p>
               </div>
             </CardContent>
@@ -100,7 +100,7 @@ const FullBodyWeight = () => {
                   </div>
                   <div className="text-right">
                     <p className="text-4xl font-bold text-primary">£20</p>
-                    <p className="text-sm text-muted-foreground">per test</p>
+                    <p className="text-sm text-muted-foreground">{t("servicePages.perTest")}</p>
                   </div>
                 </div>
               </div>
