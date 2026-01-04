@@ -7,6 +7,9 @@ import de from './locales/de.json';
 import pl from './locales/pl.json';
 import nl from './locales/nl.json';
 
+// Supported languages
+const supportedLanguages = ['en', 'de', 'pl', 'nl'];
+
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
@@ -18,13 +21,16 @@ i18n
       nl: { translation: nl },
     },
     fallbackLng: 'en',
+    supportedLngs: supportedLanguages,
     interpolation: {
       escapeValue: false,
     },
     detection: {
-      order: ['localStorage', 'navigator'],
+      order: ['localStorage', 'navigator', 'htmlTag'],
       caches: ['localStorage'],
+      lookupLocalStorage: 'i18nextLng',
     },
+    load: 'languageOnly', // Load 'de' instead of 'de-DE'
   });
 
 export default i18n;

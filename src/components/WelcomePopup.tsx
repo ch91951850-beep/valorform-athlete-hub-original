@@ -3,17 +3,30 @@ import { Dialog, DialogContent } from "@/components/ui/dialog";
 
 export const WelcomePopup = () => {
   const [open, setOpen] = useState(false);
+  const [showContent, setShowContent] = useState(false);
 
   useEffect(() => {
     setTimeout(() => setOpen(true), 500);
   }, []);
+
+  useEffect(() => {
+    if (open) {
+      setTimeout(() => setShowContent(true), 100);
+    } else {
+      setShowContent(false);
+    }
+  }, [open]);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="max-w-md p-0 overflow-hidden border-2 border-primary">
         <div className="relative bg-gradient-to-br from-primary/20 to-background p-12 text-center">
           {/* Animated Football */}
-          <div className="relative mb-6">
+          <div 
+            className={`relative mb-6 transition-all duration-700 ease-out ${
+              showContent ? "opacity-100 scale-100" : "opacity-0 scale-50"
+            }`}
+          >
             <svg 
               className="h-32 w-32 mx-auto text-primary animate-bounce"
               viewBox="0 0 100 100"
@@ -29,14 +42,26 @@ export const WelcomePopup = () => {
           </div>
           
           {/* Greeting */}
-          <h2 className="text-3xl font-bold text-foreground mb-4">
-            Welcome to Our Training Hub ⚽
+          <h2 
+            className={`text-3xl font-bold text-foreground mb-4 transition-all duration-500 delay-200 ${
+              showContent ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+            }`}
+          >
+            Welcome to Valorform! ⚽
           </h2>
-          <p className="text-lg text-muted-foreground mb-4">
-            Ready to transform your game?
+          <p 
+            className={`text-lg text-muted-foreground mb-4 transition-all duration-500 delay-300 ${
+              showContent ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+            }`}
+          >
+            Ready to transform your performance?
           </p>
-          <p className="text-sm text-muted-foreground italic">
-            "Champions are made when nobody is watching"
+          <p 
+            className={`text-sm text-muted-foreground italic transition-all duration-500 delay-500 ${
+              showContent ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+            }`}
+          >
+            "Champions aren't built in a day, but every day builds a champion."
           </p>
         </div>
       </DialogContent>
