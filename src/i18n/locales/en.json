@@ -660,5 +660,32 @@
     "contactResponse": "For personalized assistance, please visit our Contact Us section at the bottom of any page. We have dedicated forms for:\n\n- Fitness Enthusiasts\n- Elite Athletes\n- Footballers\n\nYou can also reach us at: startupidea2026@gmail.com\n\nWould you like me to help you with anything else before contacting us directly?",
     "howItWorksResponse": "Getting started is easy:\n\n1. **Choose Your Plan** - Browse our Fitness Enthusiast, Elite Athlete, or Football Training options\n2. **Select Options** - Pick your training focus areas and duration\n3. **Add to Cart** - Review your selection\n4. **Complete Purchase** - Use our secure payment options\n5. **Get Started** - We'll contact you to schedule your first session\n\nNeed help choosing the right plan? I can guide you through it!",
     "defaultResponse": "I'd be happy to help you with that! For detailed information about your specific needs, I recommend visiting our Contact Us form where our team can provide personalized assistance.\n\nYou can also browse:\n- **View Plans** - See all available training options\n- **What We Do** - Learn about our services\n- **Reviews** - See what our clients say\n\nIs there anything specific about our plans or services I can help clarify?"
+  },
+  "dashboard": {
+    "title": "My Dashboard",
+    "welcomeBack": "Welcome back, {{name}}!",
+    "memberSince": "Member since {{date}}",
+    "currentPlan": "Current Plan",
+    "nextSession": "Next Session",
+    "sessionsProgress": "Sessions Progress",
+    "upcomingSessions": "Upcoming Sessions",
+    "recentProgress": "Recent Progress",
+    "myDocuments": "My Documents",
+    "quickActions": "Quick Actions",
+    "gymTraining": "Gym Training",
+    "nutritionConsultation": "Nutrition Consultation",
+    "psychologySession": "Psychology Session",
+    "strength": "Strength",
+    "endurance": "Endurance",
+    "bodyFat": "Body Fat %",
+    "bookNewSession": "Book New Session",
+    "viewFullReport": "View Full Progress Report",
+    "trainingPlanPDF": "Training Plan PDF",
+    "nutritionGuidelines": "Nutrition Guidelines",
+    "progressReports": "Progress Reports",
+    "exerciseLibrary": "Exercise Library",
+    "upgradePlan": "Upgrade Plan",
+    "contactCoach": "Contact Coach",
+    "browseServices": "Browse Services"
   }
 }

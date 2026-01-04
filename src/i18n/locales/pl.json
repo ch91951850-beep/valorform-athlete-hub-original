@@ -628,5 +628,32 @@
     "whatPlansOffer": "Jakie plany oferujecie?",
     "howMuchCost": "Ile to kosztuje?",
     "tellFootball": "Opowiedz mi o treningu piłkarskim"
+  },
+  "dashboard": {
+    "title": "Mój Panel",
+    "welcomeBack": "Witaj ponownie, {{name}}!",
+    "memberSince": "Członek od {{date}}",
+    "currentPlan": "Aktualny Plan",
+    "nextSession": "Następna Sesja",
+    "sessionsProgress": "Postęp Sesji",
+    "upcomingSessions": "Nadchodzące Sesje",
+    "recentProgress": "Ostatni Postęp",
+    "myDocuments": "Moje Dokumenty",
+    "quickActions": "Szybkie Akcje",
+    "gymTraining": "Trening Siłowy",
+    "nutritionConsultation": "Konsultacja Żywieniowa",
+    "psychologySession": "Sesja Psychologiczna",
+    "strength": "Siła",
+    "endurance": "Wytrzymałość",
+    "bodyFat": "Tkanka Tłuszczowa %",
+    "bookNewSession": "Zarezerwuj Nową Sesję",
+    "viewFullReport": "Zobacz Pełny Raport",
+    "trainingPlanPDF": "Plan Treningowy PDF",
+    "nutritionGuidelines": "Wytyczne Żywieniowe",
+    "progressReports": "Raporty Postępów",
+    "exerciseLibrary": "Biblioteka Ćwiczeń",
+    "upgradePlan": "Ulepsz Plan",
+    "contactCoach": "Skontaktuj się z Trenerem",
+    "browseServices": "Przeglądaj Usługi"
   }
 }

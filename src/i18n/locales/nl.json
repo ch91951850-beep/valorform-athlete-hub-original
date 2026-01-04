@@ -628,5 +628,32 @@
     "whatPlansOffer": "Welke plannen bieden jullie aan?",
     "howMuchCost": "Hoeveel kost het?",
     "tellFootball": "Vertel me over voetbaltraining"
+  },
+  "dashboard": {
+    "title": "Mijn Dashboard",
+    "welcomeBack": "Welkom terug, {{name}}!",
+    "memberSince": "Lid sinds {{date}}",
+    "currentPlan": "Huidig Plan",
+    "nextSession": "Volgende Sessie",
+    "sessionsProgress": "Sessie Voortgang",
+    "upcomingSessions": "Aankomende Sessies",
+    "recentProgress": "Recente Voortgang",
+    "myDocuments": "Mijn Documenten",
+    "quickActions": "Snelle Acties",
+    "gymTraining": "Gym Training",
+    "nutritionConsultation": "Voedingsconsult",
+    "psychologySession": "Psychologie Sessie",
+    "strength": "Kracht",
+    "endurance": "Uithoudingsvermogen",
+    "bodyFat": "Lichaamsvet %",
+    "bookNewSession": "Nieuwe Sessie Boeken",
+    "viewFullReport": "Volledig Rapport Bekijken",
+    "trainingPlanPDF": "Trainingsplan PDF",
+    "nutritionGuidelines": "Voedingsrichtlijnen",
+    "progressReports": "Voortgangsrapporten",
+    "exerciseLibrary": "Oefenbibliotheek",
+    "upgradePlan": "Plan Upgraden",
+    "contactCoach": "Neem Contact op met Coach",
+    "browseServices": "Diensten Bekijken"
   }
 }

@@ -5,8 +5,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Calendar, Clock, TrendingUp, User, FileText, Settings } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 const MemberDashboard = () => {
+  const { t } = useTranslation();
+  
   // Mock data - in real app this would come from backend
   const memberData = {
     name: "John Athlete",
@@ -18,15 +21,15 @@ const MemberDashboard = () => {
   };
 
   const upcomingSessions = [
-    { date: "March 28, 2024", time: "10:00 AM", type: "Gym Training", coach: "Coach Smith" },
-    { date: "March 30, 2024", time: "2:00 PM", type: "Nutrition Consultation", coach: "Coach Johnson" },
-    { date: "April 1, 2024", time: "10:00 AM", type: "Psychology Session", coach: "Dr. Brown" },
+    { date: "March 28, 2024", time: "10:00 AM", type: t("dashboard.gymTraining"), coach: "Coach Smith" },
+    { date: "March 30, 2024", time: "2:00 PM", type: t("dashboard.nutritionConsultation"), coach: "Coach Johnson" },
+    { date: "April 1, 2024", time: "10:00 AM", type: t("dashboard.psychologySession"), coach: "Dr. Brown" },
   ];
 
   const recentProgress = [
-    { metric: "Strength", value: "+15%", trend: "up" },
-    { metric: "Endurance", value: "+22%", trend: "up" },
-    { metric: "Body Fat %", value: "-3.2%", trend: "down" },
+    { metric: t("dashboard.strength"), value: "+15%", trend: "up" },
+    { metric: t("dashboard.endurance"), value: "+22%", trend: "up" },
+    { metric: t("dashboard.bodyFat"), value: "-3.2%", trend: "down" },
   ];
 
   return (
@@ -37,7 +40,7 @@ const MemberDashboard = () => {
         <div className="container mx-auto max-w-6xl">
           <div className="flex justify-between items-center mb-8">
             <h1 className="text-5xl md:text-6xl font-bold text-foreground">
-              My Dashboard
+              {t("dashboard.title")}
             </h1>
             <Link to="/settings">
               <Button variant="outline" size="icon">
@@ -54,21 +57,21 @@ const MemberDashboard = () => {
                   <User className="h-8 w-8 text-primary" />
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-foreground">Welcome back, {memberData.name}!</h2>
-                  <p className="text-muted-foreground">Member since {memberData.memberSince}</p>
+                  <h2 className="text-2xl font-bold text-foreground">{t("dashboard.welcomeBack", { name: memberData.name })}</h2>
+                  <p className="text-muted-foreground">{t("dashboard.memberSince", { date: memberData.memberSince })}</p>
                 </div>
               </div>
               <div className="grid md:grid-cols-3 gap-4 mt-6">
                 <div className="bg-background/50 p-4 rounded-lg">
-                  <p className="text-sm text-muted-foreground mb-1">Current Plan</p>
+                  <p className="text-sm text-muted-foreground mb-1">{t("dashboard.currentPlan")}</p>
                   <p className="font-bold text-foreground">{memberData.plan}</p>
                 </div>
                 <div className="bg-background/50 p-4 rounded-lg">
-                  <p className="text-sm text-muted-foreground mb-1">Next Session</p>
+                  <p className="text-sm text-muted-foreground mb-1">{t("dashboard.nextSession")}</p>
                   <p className="font-bold text-foreground">{memberData.nextSession}</p>
                 </div>
                 <div className="bg-background/50 p-4 rounded-lg">
-                  <p className="text-sm text-muted-foreground mb-1">Sessions Progress</p>
+                  <p className="text-sm text-muted-foreground mb-1">{t("dashboard.sessionsProgress")}</p>
                   <p className="font-bold text-foreground">{memberData.sessionsCompleted}/{memberData.sessionsTotal}</p>
                 </div>
               </div>
@@ -81,7 +84,7 @@ const MemberDashboard = () => {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-foreground">
                   <Calendar className="h-5 w-5 text-primary" />
-                  Upcoming Sessions
+                  {t("dashboard.upcomingSessions")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -106,7 +109,7 @@ const MemberDashboard = () => {
                   ))}
                 </div>
                 <Button className="w-full mt-4" variant="outline">
-                  Book New Session
+                  {t("dashboard.bookNewSession")}
                 </Button>
               </CardContent>
             </Card>
@@ -116,7 +119,7 @@ const MemberDashboard = () => {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-foreground">
                   <TrendingUp className="h-5 w-5 text-primary" />
-                  Recent Progress
+                  {t("dashboard.recentProgress")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -135,7 +138,7 @@ const MemberDashboard = () => {
                   ))}
                 </div>
                 <Button className="w-full mt-4" variant="outline">
-                  View Full Progress Report
+                  {t("dashboard.viewFullReport")}
                 </Button>
               </CardContent>
             </Card>
@@ -145,22 +148,22 @@ const MemberDashboard = () => {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-foreground">
                   <FileText className="h-5 w-5 text-primary" />
-                  My Documents
+                  {t("dashboard.myDocuments")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
                   <Button variant="outline" className="w-full justify-start">
-                    Training Plan PDF
+                    {t("dashboard.trainingPlanPDF")}
                   </Button>
                   <Button variant="outline" className="w-full justify-start">
-                    Nutrition Guidelines
+                    {t("dashboard.nutritionGuidelines")}
                   </Button>
                   <Button variant="outline" className="w-full justify-start">
-                    Progress Reports
+                    {t("dashboard.progressReports")}
                   </Button>
                   <Button variant="outline" className="w-full justify-start">
-                    Exercise Library
+                    {t("dashboard.exerciseLibrary")}
                   </Button>
                 </div>
               </CardContent>
@@ -169,17 +172,17 @@ const MemberDashboard = () => {
             {/* Quick Actions */}
             <Card className="bg-card border-border">
               <CardHeader>
-                <CardTitle className="text-foreground">Quick Actions</CardTitle>
+                <CardTitle className="text-foreground">{t("dashboard.quickActions")}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
                 <Link to="/checkout">
-                  <Button className="w-full">Upgrade Plan</Button>
+                  <Button className="w-full">{t("dashboard.upgradePlan")}</Button>
                 </Link>
                 <Link to="/">
-                  <Button variant="outline" className="w-full">Contact Coach</Button>
+                  <Button variant="outline" className="w-full">{t("dashboard.contactCoach")}</Button>
                 </Link>
                 <Link to="/view-plans">
-                  <Button variant="outline" className="w-full">Browse Services</Button>
+                  <Button variant="outline" className="w-full">{t("dashboard.browseServices")}</Button>
                 </Link>
               </CardContent>
             </Card>
