@@ -33,6 +33,8 @@ import WhatAreWeDoing from "./pages/WhatAreWeDoing";
 import Checkout from "./pages/Checkout";
 import MemberDashboard from "./pages/MemberDashboard";
 import PaymentSuccess from "./pages/PaymentSuccess";
+import VerifyEmail from "./pages/VerifyEmail";
+import { CookieConsent } from "./components/CookieConsent";
 
 const queryClient = new QueryClient();
 
@@ -82,10 +84,12 @@ const App = () => (
             <Route path="/what-are-we-doing" element={<WhatAreWeDoing />} />
             <Route path="/checkout" element={<Checkout />} />
             <Route path="/payment-success" element={<PaymentSuccess />} />
+            <Route path="/verify-email" element={<VerifyEmail />} />
             <Route path="/dashboard" element={<ProtectedRoute><MemberDashboard /></ProtectedRoute>} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
+          <CookieConsent />
         </BrowserRouter>
       </TooltipProvider>
     </CartProvider>
