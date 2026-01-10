@@ -514,7 +514,11 @@
     "emailVerifiedDesc": "Je e-mail is geverifieerd. Je hebt nu toegang tot alle functies.",
     "verificationEmailSent": "We hebben een verificatie-e-mail naar je inbox gestuurd. Klik op de link om je account te verifiëren.",
     "didntReceiveEmail": "Geen e-mail ontvangen? Controleer je spam-map of probeer opnieuw.",
-    "continueToApp": "Ga naar de app"
+    "continueToApp": "Ga naar de app",
+    "resendVerificationEmail": "Verificatie-e-mail opnieuw versturen",
+    "verificationEmailResent": "Verificatie-e-mail verzonden! Controleer je inbox.",
+    "resendFailed": "Verificatie-e-mail kon niet opnieuw worden verzonden. Probeer opnieuw.",
+    "noEmailFound": "Geen e-mailadres gevonden. Registreer opnieuw."
   },
   "cookies": {
     "consentTitle": "Wij gebruiken cookies",

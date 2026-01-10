@@ -514,7 +514,11 @@
     "emailVerifiedDesc": "Twój e-mail został zweryfikowany. Możesz teraz korzystać ze wszystkich funkcji.",
     "verificationEmailSent": "Wysłaliśmy e-mail weryfikacyjny. Kliknij link, aby zweryfikować swoje konto.",
     "didntReceiveEmail": "Nie otrzymałeś e-maila? Sprawdź folder spam lub spróbuj ponownie.",
-    "continueToApp": "Przejdź do aplikacji"
+    "continueToApp": "Przejdź do aplikacji",
+    "resendVerificationEmail": "Wyślij ponownie e-mail weryfikacyjny",
+    "verificationEmailResent": "E-mail weryfikacyjny wysłany! Sprawdź skrzynkę odbiorczą.",
+    "resendFailed": "Nie udało się wysłać e-maila weryfikacyjnego. Spróbuj ponownie.",
+    "noEmailFound": "Nie znaleziono adresu e-mail. Zarejestruj się ponownie."
   },
   "cookies": {
     "consentTitle": "Używamy ciasteczek",
