@@ -536,8 +536,12 @@
     "pleaseWait": "Please wait while we verify your email...",
     "emailVerifiedDesc": "Your email has been verified. You can now access all features.",
     "verificationEmailSent": "We've sent a verification email to your inbox. Click the link to verify your account.",
-    "didntReceiveEmail": "Didn't receive the email? Check your spam folder or try signing up again.",
-    "continueToApp": "Continue to App"
+    "didntReceiveEmail": "Didn't receive the email? Check your spam folder or try again.",
+    "continueToApp": "Continue to App",
+    "resendVerificationEmail": "Resend Verification Email",
+    "verificationEmailResent": "Verification email sent! Check your inbox.",
+    "resendFailed": "Failed to resend verification email. Please try again.",
+    "noEmailFound": "No email address found. Please sign up again."
   },
   "cookies": {
     "consentTitle": "We use cookies",

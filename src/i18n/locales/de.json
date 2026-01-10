@@ -514,7 +514,11 @@
     "emailVerifiedDesc": "Deine E-Mail wurde verifiziert. Du kannst jetzt alle Funktionen nutzen.",
     "verificationEmailSent": "Wir haben eine Bestätigungs-E-Mail an dein Postfach gesendet. Klicke auf den Link, um dein Konto zu verifizieren.",
     "didntReceiveEmail": "E-Mail nicht erhalten? Überprüfe deinen Spam-Ordner oder versuche es erneut.",
-    "continueToApp": "Zur App"
+    "continueToApp": "Zur App",
+    "resendVerificationEmail": "Bestätigungs-E-Mail erneut senden",
+    "verificationEmailResent": "Bestätigungs-E-Mail gesendet! Überprüfe deinen Posteingang.",
+    "resendFailed": "Bestätigungs-E-Mail konnte nicht erneut gesendet werden. Bitte versuche es erneut.",
+    "noEmailFound": "Keine E-Mail-Adresse gefunden. Bitte melde dich erneut an."
   },
   "cookies": {
     "consentTitle": "Wir verwenden Cookies",

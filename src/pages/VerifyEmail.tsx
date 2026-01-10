@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import { CheckCircle, XCircle, Loader2, Mail } from "lucide-react";
+import { CheckCircle, XCircle, Loader2, Mail, RefreshCw } from "lucide-react";
+import { toast } from "sonner";
 
 const VerifyEmail = () => {
   const { t } = useTranslation();
@@ -14,6 +15,36 @@ const VerifyEmail = () => {
   const [searchParams] = useSearchParams();
   const [status, setStatus] = useState<"loading" | "success" | "error" | "pending">("loading");
   const [message, setMessage] = useState("");
+  const [isResending, setIsResending] = useState(false);
+  const [userEmail, setUserEmail] = useState<string | null>(null);
+
+  const handleResendEmail = async () => {
+    if (!userEmail) {
+      toast.error(t("auth.noEmailFound"));
+      return;
+    }
+    
+    setIsResending(true);
+    try {
+      const { error } = await supabase.auth.resend({
+        type: "signup",
+        email: userEmail,
+        options: {
+          emailRedirectTo: `${window.location.origin}/verify-email`,
+        },
+      });
+      
+      if (error) {
+        toast.error(error.message);
+      } else {
+        toast.success(t("auth.verificationEmailResent"));
+      }
+    } catch (err) {
+      toast.error(t("auth.resendFailed"));
+    } finally {
+      setIsResending(false);
+    }
+  };
 
   useEffect(() => {
     const handleEmailVerification = async () => {
@@ -37,6 +68,17 @@ const VerifyEmail = () => {
       } else {
         // User landed here after signup, show pending state
         setStatus("pending");
+        // Try to get the email from session or URL params
+        const email = searchParams.get("email");
+        if (email) {
+          setUserEmail(email);
+        } else {
+          // Check if there's a session with email
+          const { data: { session } } = await supabase.auth.getSession();
+          if (session?.user?.email) {
+            setUserEmail(session.user.email);
+          }
+        }
       }
     };
 
@@ -110,6 +152,18 @@ const VerifyEmail = () => {
                   <p className="text-sm text-muted-foreground">
                     {t("auth.didntReceiveEmail")}
                   </p>
+                  <Button
+                    onClick={handleResendEmail}
+                    disabled={isResending || !userEmail}
+                    className="w-full"
+                  >
+                    {isResending ? (
+                      <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                    ) : (
+                      <RefreshCw className="h-4 w-4 mr-2" />
+                    )}
+                    {t("auth.resendVerificationEmail")}
+                  </Button>
                   <Button
                     onClick={() => navigate("/login")}
                     variant="outline"
