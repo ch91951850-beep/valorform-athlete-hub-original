@@ -498,6 +498,9 @@
   "auth": {
     "login": "Login",
     "signUp": "Sign Up",
+    "logout": "Logout",
+    "logoutSuccess": "Logged out successfully",
+    "logoutFailed": "Failed to log out",
     "welcomeBack": "Welcome Back",
     "createAccount": "Create Account",
     "email": "Email",
@@ -510,7 +513,9 @@
     "loggingIn": "Logging in...",
     "creatingAccount": "Creating account...",
     "sending": "Sending...",
+    "updating": "Updating...",
     "passwordMinLength": "Must be at least 6 characters",
+    "passwordsMustMatch": "Passwords must match",
     "loginSuccess": "Login successful!",
     "welcomeBackMsg": "Welcome back!",
     "accountCreated": "Account created!",
@@ -519,6 +524,7 @@
     "checkEmailReset": "Please check your email for instructions to reset your password.",
     "loginFailed": "Login failed",
     "signupFailed": "Signup failed",
+    "resetFailed": "Password reset failed",
     "invalidCredentials": "Invalid email or password. Please try again.",
     "emailExists": "An account with this email already exists. Please login instead.",
     "invalidEmail": "Invalid email",
@@ -541,7 +547,32 @@
     "resendVerificationEmail": "Resend Verification Email",
     "verificationEmailResent": "Verification email sent! Check your inbox.",
     "resendFailed": "Failed to resend verification email. Please try again.",
-    "noEmailFound": "No email address found. Please sign up again."
+    "noEmailFound": "No email address found. Please sign up again.",
+    "setNewPassword": "Set New Password",
+    "updatePassword": "Update Password",
+    "passwordResetSuccess": "Password Reset Successful",
+    "passwordResetSuccessDesc": "Your password has been updated. You will be redirected shortly.",
+    "redirecting": "Redirecting...",
+    "invalidResetLink": "Invalid Reset Link",
+    "invalidResetLinkDesc": "This password reset link is invalid or has expired. Please request a new one."
+  },
+  "nav": {
+    "user": "User",
+    "dashboard": "Dashboard",
+    "settings": "Settings"
+  },
+  "settings": {
+    "emailPreferences": "Email Preferences",
+    "emailPreferencesDesc": "Manage how we communicate with you",
+    "emailNotifications": "Email Notifications",
+    "emailNotificationsDesc": "Receive important updates about your account",
+    "progressUpdates": "Progress Updates",
+    "progressUpdatesDesc": "Get weekly summaries of your training progress",
+    "marketingEmails": "Marketing Emails",
+    "marketingEmailsDesc": "Receive news about promotions and new features",
+    "savePreferences": "Save Preferences",
+    "preferencesUpdated": "Preferences updated successfully",
+    "preferencesUpdateFailed": "Failed to update preferences"
   },
   "cookies": {
     "consentTitle": "We use cookies",

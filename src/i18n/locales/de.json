@@ -518,7 +518,38 @@
     "resendVerificationEmail": "Bestätigungs-E-Mail erneut senden",
     "verificationEmailResent": "Bestätigungs-E-Mail gesendet! Überprüfe deinen Posteingang.",
     "resendFailed": "Bestätigungs-E-Mail konnte nicht erneut gesendet werden. Bitte versuche es erneut.",
-    "noEmailFound": "Keine E-Mail-Adresse gefunden. Bitte melde dich erneut an."
+    "noEmailFound": "Keine E-Mail-Adresse gefunden. Bitte melde dich erneut an.",
+    "logout": "Abmelden",
+    "logoutSuccess": "Erfolgreich abgemeldet",
+    "logoutFailed": "Abmelden fehlgeschlagen",
+    "updating": "Aktualisiere...",
+    "passwordsMustMatch": "Passwörter müssen übereinstimmen",
+    "resetFailed": "Passwort-Reset fehlgeschlagen",
+    "setNewPassword": "Neues Passwort festlegen",
+    "updatePassword": "Passwort aktualisieren",
+    "passwordResetSuccess": "Passwort erfolgreich zurückgesetzt",
+    "passwordResetSuccessDesc": "Dein Passwort wurde aktualisiert. Du wirst gleich weitergeleitet.",
+    "redirecting": "Weiterleitung...",
+    "invalidResetLink": "Ungültiger Reset-Link",
+    "invalidResetLinkDesc": "Dieser Passwort-Reset-Link ist ungültig oder abgelaufen. Bitte fordere einen neuen an."
+  },
+  "nav": {
+    "user": "Benutzer",
+    "dashboard": "Dashboard",
+    "settings": "Einstellungen"
+  },
+  "settings": {
+    "emailPreferences": "E-Mail-Einstellungen",
+    "emailPreferencesDesc": "Verwalte wie wir mit dir kommunizieren",
+    "emailNotifications": "E-Mail-Benachrichtigungen",
+    "emailNotificationsDesc": "Erhalte wichtige Updates zu deinem Konto",
+    "progressUpdates": "Fortschritts-Updates",
+    "progressUpdatesDesc": "Erhalte wöchentliche Zusammenfassungen deines Trainingsfortschritts",
+    "marketingEmails": "Marketing-E-Mails",
+    "marketingEmailsDesc": "Erhalte Neuigkeiten über Aktionen und neue Funktionen",
+    "savePreferences": "Einstellungen speichern",
+    "preferencesUpdated": "Einstellungen erfolgreich aktualisiert",
+    "preferencesUpdateFailed": "Einstellungen konnten nicht aktualisiert werden"
   },
   "cookies": {
     "consentTitle": "Wir verwenden Cookies",

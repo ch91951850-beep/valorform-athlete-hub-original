@@ -3,16 +3,18 @@ import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Calendar, Clock, TrendingUp, User, FileText, Settings } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { useUserProfile } from "@/hooks/useUserProfile";
 
 const MemberDashboard = () => {
   const { t } = useTranslation();
+  const { user, profile, loading } = useUserProfile();
   
   // Mock data - in real app this would come from backend
   const memberData = {
-    name: "John Athlete",
     plan: "Elite Athlete - 3 Pack",
     nextSession: "March 28, 2024 at 10:00 AM",
     sessionsCompleted: 12,
@@ -31,6 +33,15 @@ const MemberDashboard = () => {
     { metric: t("dashboard.endurance"), value: "+22%", trend: "up" },
     { metric: t("dashboard.bodyFat"), value: "-3.2%", trend: "down" },
   ];
+
+  const getInitials = () => {
+    if (profile?.full_name) {
+      return profile.full_name.split(" ").map(n => n[0]).join("").toUpperCase().slice(0, 2);
+    }
+    return user?.email?.[0]?.toUpperCase() || "U";
+  };
+
+  const displayName = profile?.full_name || user?.email?.split("@")[0] || "Athlete";
 
   return (
     <div className="min-h-screen bg-background">
@@ -53,11 +64,14 @@ const MemberDashboard = () => {
           <Card className="bg-gradient-to-br from-primary/20 to-card border-primary mb-8">
             <CardContent className="p-8">
               <div className="flex items-center gap-4 mb-4">
-                <div className="h-16 w-16 rounded-full bg-primary/20 flex items-center justify-center">
-                  <User className="h-8 w-8 text-primary" />
-                </div>
+                <Avatar className="h-16 w-16">
+                  <AvatarImage src={profile?.avatar_url || undefined} alt={displayName} />
+                  <AvatarFallback className="bg-primary/30 text-primary text-xl">
+                    {getInitials()}
+                  </AvatarFallback>
+                </Avatar>
                 <div>
-                  <h2 className="text-2xl font-bold text-foreground">{t("dashboard.welcomeBack", { name: memberData.name })}</h2>
+                  <h2 className="text-2xl font-bold text-foreground">{t("dashboard.welcomeBack", { name: displayName })}</h2>
                   <p className="text-muted-foreground">{t("dashboard.memberSince", { date: memberData.memberSince })}</p>
                 </div>
               </div>
