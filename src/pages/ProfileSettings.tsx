@@ -6,74 +6,85 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { User, Camera, Lock, Loader2, Save, Eye, EyeOff } from "lucide-react";
+import { User, Camera, Lock, Loader2, Save, Eye, EyeOff, Bell } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { useUserProfile } from "@/hooks/useUserProfile";
 
-interface Profile {
-  id: string;
-  user_id: string;
-  full_name: string | null;
-  avatar_url: string | null;
-  preferences: unknown;
+interface EmailPreferences {
+  emailNotifications: boolean;
+  marketingEmails: boolean;
+  progressUpdates: boolean;
 }
 
 const ProfileSettings = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const { user, refreshProfile } = useUserProfile();
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
   const [changingPassword, setChangingPassword] = useState(false);
+  const [savingPreferences, setSavingPreferences] = useState(false);
 
-  const [user, setUser] = useState<{ id: string; email: string } | null>(null);
-  const [profile, setProfile] = useState<Profile | null>(null);
   const [fullName, setFullName] = useState("");
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
 
-  const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
+  const [emailPreferences, setEmailPreferences] = useState<EmailPreferences>({
+    emailNotifications: true,
+    marketingEmails: false,
+    progressUpdates: true,
+  });
+
   useEffect(() => {
-    const fetchUserAndProfile = async () => {
-      const { data: { user } } = await supabase.auth.getUser();
+    const fetchProfile = async () => {
+      const { data: { user: authUser } } = await supabase.auth.getUser();
       
-      if (!user) {
+      if (!authUser) {
         navigate("/login");
         return;
       }
 
-      setUser({ id: user.id, email: user.email || "" });
-
       const { data: profileData, error } = await supabase
         .from("profiles")
         .select("*")
-        .eq("user_id", user.id)
-        .single();
+        .eq("user_id", authUser.id)
+        .maybeSingle();
 
       if (error && error.code !== "PGRST116") {
         console.error("Error fetching profile:", error);
       }
 
       if (profileData) {
-        setProfile(profileData);
         setFullName(profileData.full_name || "");
         setAvatarUrl(profileData.avatar_url);
+        
+        // Load email preferences from profile
+        const prefs = profileData.preferences as Record<string, unknown> | null;
+        if (prefs) {
+          setEmailPreferences({
+            emailNotifications: prefs.emailNotifications !== false,
+            marketingEmails: prefs.marketingEmails === true,
+            progressUpdates: prefs.progressUpdates !== false,
+          });
+        }
       }
 
       setLoading(false);
     };
 
-    fetchUserAndProfile();
+    fetchProfile();
   }, [navigate]);
 
   const handleAvatarClick = () => {
@@ -120,6 +131,7 @@ const ProfileSettings = () => {
       if (updateError) throw updateError;
 
       setAvatarUrl(avatarWithTimestamp);
+      await refreshProfile();
       toast.success(t("settings.avatarUpdated"));
     } catch (error: unknown) {
       console.error("Error uploading avatar:", error);
@@ -142,6 +154,7 @@ const ProfileSettings = () => {
 
       if (error) throw error;
 
+      await refreshProfile();
       toast.success(t("settings.profileUpdated"));
     } catch (error: unknown) {
       console.error("Error updating profile:", error);
@@ -172,7 +185,6 @@ const ProfileSettings = () => {
       if (error) throw error;
 
       toast.success(t("settings.passwordChanged"));
-      setCurrentPassword("");
       setNewPassword("");
       setConfirmPassword("");
     } catch (error: unknown) {
@@ -180,6 +192,42 @@ const ProfileSettings = () => {
       toast.error(t("settings.passwordChangeFailed"));
     } finally {
       setChangingPassword(false);
+    }
+  };
+
+  const handleSaveEmailPreferences = async () => {
+    if (!user) return;
+
+    setSavingPreferences(true);
+
+    try {
+      const { data: existingProfile } = await supabase
+        .from("profiles")
+        .select("preferences")
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+      const currentPrefs = (existingProfile?.preferences as Record<string, unknown>) || {};
+      
+      const { error } = await supabase
+        .from("profiles")
+        .update({
+          preferences: {
+            ...currentPrefs,
+            ...emailPreferences,
+          },
+        })
+        .eq("user_id", user.id);
+
+      if (error) throw error;
+
+      await refreshProfile();
+      toast.success(t("settings.preferencesUpdated"));
+    } catch (error: unknown) {
+      console.error("Error updating preferences:", error);
+      toast.error(t("settings.preferencesUpdateFailed"));
+    } finally {
+      setSavingPreferences(false);
     }
   };
 
@@ -282,6 +330,69 @@ const ProfileSettings = () => {
                   <Save className="h-4 w-4 mr-2" />
                 )}
                 {t("settings.saveChanges")}
+              </Button>
+            </CardContent>
+          </Card>
+
+          {/* Email Preferences Card */}
+          <Card className="bg-card border-border mb-8">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Bell className="h-5 w-5 text-primary" />
+                {t("settings.emailPreferences")}
+              </CardTitle>
+              <CardDescription>{t("settings.emailPreferencesDesc")}</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div className="flex items-center justify-between">
+                <div className="space-y-0.5">
+                  <Label htmlFor="emailNotifications">{t("settings.emailNotifications")}</Label>
+                  <p className="text-sm text-muted-foreground">{t("settings.emailNotificationsDesc")}</p>
+                </div>
+                <Switch
+                  id="emailNotifications"
+                  checked={emailPreferences.emailNotifications}
+                  onCheckedChange={(checked) =>
+                    setEmailPreferences((prev) => ({ ...prev, emailNotifications: checked }))
+                  }
+                />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="space-y-0.5">
+                  <Label htmlFor="progressUpdates">{t("settings.progressUpdates")}</Label>
+                  <p className="text-sm text-muted-foreground">{t("settings.progressUpdatesDesc")}</p>
+                </div>
+                <Switch
+                  id="progressUpdates"
+                  checked={emailPreferences.progressUpdates}
+                  onCheckedChange={(checked) =>
+                    setEmailPreferences((prev) => ({ ...prev, progressUpdates: checked }))
+                  }
+                />
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="space-y-0.5">
+                  <Label htmlFor="marketingEmails">{t("settings.marketingEmails")}</Label>
+                  <p className="text-sm text-muted-foreground">{t("settings.marketingEmailsDesc")}</p>
+                </div>
+                <Switch
+                  id="marketingEmails"
+                  checked={emailPreferences.marketingEmails}
+                  onCheckedChange={(checked) =>
+                    setEmailPreferences((prev) => ({ ...prev, marketingEmails: checked }))
+                  }
+                />
+              </div>
+
+              <Button onClick={handleSaveEmailPreferences} disabled={savingPreferences} variant="outline" className="w-full">
+                {savingPreferences ? (
+                  <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                ) : (
+                  <Save className="h-4 w-4 mr-2" />
+                )}
+                {t("settings.savePreferences")}
               </Button>
             </CardContent>
           </Card>

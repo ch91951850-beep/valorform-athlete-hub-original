@@ -1,10 +1,18 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { User, Menu, X } from "lucide-react";
+import { User, Menu, X, LogOut, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CartDrawer } from "@/components/CartDrawer";
 import { NewsletterPopover } from "@/components/NewsletterPopover";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { useTranslation } from "react-i18next";
 import {
   NavigationMenu,
@@ -14,11 +22,17 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
+import { useUserProfile } from "@/hooks/useUserProfile";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
+import { useNavigate } from "react-router-dom";
 import logo from "@/assets/logo.jpg";
 
 export const Navigation = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { t } = useTranslation();
+  const { user, profile } = useUserProfile();
+  const navigate = useNavigate();
 
   const services = [
     { titleKey: "services.fatAnalysis", path: "/services/fat-analysis" },
@@ -37,6 +51,23 @@ export const Navigation = () => {
     { titleKey: "nav.eliteAthletes", path: "/categories/elite-athletes" },
     { titleKey: "nav.footballTraining", path: "/categories/football-training" },
   ];
+
+  const handleLogout = async () => {
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      toast.error(t("auth.logoutFailed"));
+    } else {
+      toast.success(t("auth.logoutSuccess"));
+      navigate("/");
+    }
+  };
+
+  const getInitials = () => {
+    if (profile?.full_name) {
+      return profile.full_name.split(" ").map(n => n[0]).join("").toUpperCase().slice(0, 2);
+    }
+    return user?.email?.[0]?.toUpperCase() || "U";
+  };
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
@@ -129,11 +160,51 @@ export const Navigation = () => {
           <div className="flex items-center gap-3">
             <LanguageSwitcher />
             <CartDrawer />
-            <Link to="/login">
-              <Button variant="ghost" size="icon" className="text-primary hover:text-primary/80">
-                <User className="h-5 w-5" />
-              </Button>
-            </Link>
+            
+            {user ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="icon" className="rounded-full">
+                    <Avatar className="h-8 w-8">
+                      <AvatarImage src={profile?.avatar_url || undefined} alt={profile?.full_name || "User"} />
+                      <AvatarFallback className="bg-primary/20 text-primary text-sm">
+                        {getInitials()}
+                      </AvatarFallback>
+                    </Avatar>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-56">
+                  <div className="px-2 py-1.5">
+                    <p className="text-sm font-medium">{profile?.full_name || t("nav.user")}</p>
+                    <p className="text-xs text-muted-foreground truncate">{user.email}</p>
+                  </div>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem asChild>
+                    <Link to="/dashboard" className="cursor-pointer">
+                      <User className="h-4 w-4 mr-2" />
+                      {t("nav.dashboard")}
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link to="/settings" className="cursor-pointer">
+                      <Settings className="h-4 w-4 mr-2" />
+                      {t("nav.settings")}
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={handleLogout} className="cursor-pointer text-destructive">
+                    <LogOut className="h-4 w-4 mr-2" />
+                    {t("auth.logout")}
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <Link to="/login">
+                <Button variant="ghost" size="icon" className="text-primary hover:text-primary/80">
+                  <User className="h-5 w-5" />
+                </Button>
+              </Link>
+            )}
 
             {/* Mobile Menu Toggle */}
             <Button
@@ -182,6 +253,33 @@ export const Navigation = () => {
                   </Link>
                 </div>
               </div>
+              {user && (
+                <div className="px-4 py-2 border-t border-border">
+                  <div className="flex items-center gap-3 mb-3">
+                    <Avatar className="h-10 w-10">
+                      <AvatarImage src={profile?.avatar_url || undefined} alt={profile?.full_name || "User"} />
+                      <AvatarFallback className="bg-primary/20 text-primary">
+                        {getInitials()}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div>
+                      <p className="text-sm font-medium">{profile?.full_name || t("nav.user")}</p>
+                      <p className="text-xs text-muted-foreground">{user.email}</p>
+                    </div>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <Link to="/dashboard" className="py-1 text-sm text-foreground hover:text-primary transition-colors">
+                      {t("nav.dashboard")}
+                    </Link>
+                    <Link to="/settings" className="py-1 text-sm text-foreground hover:text-primary transition-colors">
+                      {t("nav.settings")}
+                    </Link>
+                    <button onClick={handleLogout} className="py-1 text-sm text-destructive hover:text-destructive/80 transition-colors text-left">
+                      {t("auth.logout")}
+                    </button>
+                  </div>
+                </div>
+              )}
               <div className="px-4 py-2 border-t border-border">
                 <NewsletterPopover />
               </div>

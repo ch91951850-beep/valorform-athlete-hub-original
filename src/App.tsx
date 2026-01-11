@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { CartProvider } from "@/contexts/CartContext";
+import { UserProfileProvider } from "@/hooks/useUserProfile";
 import { SupportChat } from "@/components/SupportChat";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import Index from "./pages/Index";
@@ -13,6 +14,7 @@ import EliteAthletes from "./pages/EliteAthletes";
 import NormalPeople from "./pages/NormalPeople";
 import Reviews from "./pages/Reviews";
 import Login from "./pages/Login";
+import ResetPassword from "./pages/ResetPassword";
 import NotFound from "./pages/NotFound";
 import Imprint from "./pages/Imprint";
 import Terms from "./pages/Terms";
@@ -52,49 +54,52 @@ const ScrollToTopOnRouteChange = () => {
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <CartProvider>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <SupportChat />
-        <BrowserRouter>
-          <ScrollToTopOnRouteChange />
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/view-plans" element={<ViewPlans />} />
-            <Route path="/elite-athletes" element={<EliteAthletes />} />
-            <Route path="/normal-people" element={<NormalPeople />} />
-            <Route path="/reviews" element={<Reviews />} />
-            <Route path="/case-study" element={<Reviews />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/imprint" element={<Imprint />} />
-            <Route path="/terms" element={<Terms />} />
-            <Route path="/cookies" element={<Cookies />} />
-            <Route path="/services/performance-diagnostic" element={<PerformanceDiagnostic />} />
-            <Route path="/services/gym-training" element={<GymTraining />} />
-            <Route path="/services/football-training" element={<FootballTraining />} />
-            <Route path="/services/nutrition" element={<Nutrition />} />
-            <Route path="/services/psychology" element={<Psychology />} />
-            <Route path="/services/lactate-test" element={<LactateTest />} />
-            <Route path="/services/fat-analysis" element={<FatAnalysis />} />
-            <Route path="/services/full-body-weight" element={<FullBodyWeight />} />
-            <Route path="/services/vo2-max" element={<VO2Max />} />
-            <Route path="/categories/normal-people" element={<NormalPeopleCategory />} />
-            <Route path="/categories/elite-athletes" element={<EliteAthletesCategory />} />
-            <Route path="/categories/football-training" element={<FootballTrainingCategory />} />
-            <Route path="/what-are-we-doing" element={<WhatAreWeDoing />} />
-            <Route path="/checkout" element={<Checkout />} />
-            <Route path="/payment-success" element={<PaymentSuccess />} />
-            <Route path="/verify-email" element={<VerifyEmail />} />
-            <Route path="/dashboard" element={<ProtectedRoute><MemberDashboard /></ProtectedRoute>} />
-            <Route path="/settings" element={<ProtectedRoute><ProfileSettings /></ProtectedRoute>} />
-            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-          <CookieConsent />
-        </BrowserRouter>
-      </TooltipProvider>
-    </CartProvider>
+    <UserProfileProvider>
+      <CartProvider>
+        <TooltipProvider>
+          <Toaster />
+          <Sonner />
+          <SupportChat />
+          <BrowserRouter>
+            <ScrollToTopOnRouteChange />
+            <Routes>
+              <Route path="/" element={<Index />} />
+              <Route path="/view-plans" element={<ViewPlans />} />
+              <Route path="/elite-athletes" element={<EliteAthletes />} />
+              <Route path="/normal-people" element={<NormalPeople />} />
+              <Route path="/reviews" element={<Reviews />} />
+              <Route path="/case-study" element={<Reviews />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/reset-password" element={<ResetPassword />} />
+              <Route path="/imprint" element={<Imprint />} />
+              <Route path="/terms" element={<Terms />} />
+              <Route path="/cookies" element={<Cookies />} />
+              <Route path="/services/performance-diagnostic" element={<PerformanceDiagnostic />} />
+              <Route path="/services/gym-training" element={<GymTraining />} />
+              <Route path="/services/football-training" element={<FootballTraining />} />
+              <Route path="/services/nutrition" element={<Nutrition />} />
+              <Route path="/services/psychology" element={<Psychology />} />
+              <Route path="/services/lactate-test" element={<LactateTest />} />
+              <Route path="/services/fat-analysis" element={<FatAnalysis />} />
+              <Route path="/services/full-body-weight" element={<FullBodyWeight />} />
+              <Route path="/services/vo2-max" element={<VO2Max />} />
+              <Route path="/categories/normal-people" element={<NormalPeopleCategory />} />
+              <Route path="/categories/elite-athletes" element={<EliteAthletesCategory />} />
+              <Route path="/categories/football-training" element={<FootballTrainingCategory />} />
+              <Route path="/what-are-we-doing" element={<WhatAreWeDoing />} />
+              <Route path="/checkout" element={<Checkout />} />
+              <Route path="/payment-success" element={<PaymentSuccess />} />
+              <Route path="/verify-email" element={<VerifyEmail />} />
+              <Route path="/dashboard" element={<ProtectedRoute><MemberDashboard /></ProtectedRoute>} />
+              <Route path="/settings" element={<ProtectedRoute><ProfileSettings /></ProtectedRoute>} />
+              {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+            <CookieConsent />
+          </BrowserRouter>
+        </TooltipProvider>
+      </CartProvider>
+    </UserProfileProvider>
   </QueryClientProvider>
 );
 
