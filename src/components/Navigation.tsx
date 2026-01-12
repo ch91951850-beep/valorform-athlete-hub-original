@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { User, Menu, X, LogOut, Settings } from "lucide-react";
+import { User, Menu, X, LogOut, Settings, CalendarDays, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CartDrawer } from "@/components/CartDrawer";
 import { NewsletterPopover } from "@/components/NewsletterPopover";
@@ -13,6 +13,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
 import { useTranslation } from "react-i18next";
 import {
   NavigationMenu,
@@ -254,31 +259,43 @@ export const Navigation = () => {
                 </div>
               </div>
               {user && (
-                <div className="px-4 py-2 border-t border-border">
-                  <div className="flex items-center gap-3 mb-3">
-                    <Avatar className="h-10 w-10">
-                      <AvatarImage src={profile?.avatar_url || undefined} alt={profile?.full_name || "User"} />
-                      <AvatarFallback className="bg-primary/20 text-primary">
-                        {getInitials()}
-                      </AvatarFallback>
-                    </Avatar>
-                    <div>
-                      <p className="text-sm font-medium">{profile?.full_name || t("nav.user")}</p>
-                      <p className="text-xs text-muted-foreground">{user.email}</p>
+                <Collapsible className="px-4 py-2 border-t border-border">
+                  <CollapsibleTrigger className="flex items-center justify-between w-full">
+                    <div className="flex items-center gap-3">
+                      <Avatar className="h-10 w-10">
+                        <AvatarImage src={profile?.avatar_url || undefined} alt={profile?.full_name || "User"} />
+                        <AvatarFallback className="bg-primary/20 text-primary">
+                          {getInitials()}
+                        </AvatarFallback>
+                      </Avatar>
+                      <div className="text-left">
+                        <p className="text-sm font-medium">{profile?.full_name || t("nav.user")}</p>
+                        <p className="text-xs text-muted-foreground">{user.email}</p>
+                      </div>
                     </div>
-                  </div>
-                  <div className="flex flex-col gap-1">
-                    <Link to="/dashboard" className="py-1 text-sm text-foreground hover:text-primary transition-colors">
-                      {t("nav.dashboard")}
-                    </Link>
-                    <Link to="/settings" className="py-1 text-sm text-foreground hover:text-primary transition-colors">
-                      {t("nav.settings")}
-                    </Link>
-                    <button onClick={handleLogout} className="py-1 text-sm text-destructive hover:text-destructive/80 transition-colors text-left">
-                      {t("auth.logout")}
-                    </button>
-                  </div>
-                </div>
+                    <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform duration-200 group-data-[state=open]:rotate-180" />
+                  </CollapsibleTrigger>
+                  <CollapsibleContent className="pt-3">
+                    <div className="flex flex-col gap-1 pl-13">
+                      <Link to="/dashboard" className="flex items-center gap-2 py-2 text-sm text-foreground hover:text-primary transition-colors" onClick={() => setMobileMenuOpen(false)}>
+                        <User className="h-4 w-4" />
+                        {t("nav.dashboard")}
+                      </Link>
+                      <Link to="/settings" className="flex items-center gap-2 py-2 text-sm text-foreground hover:text-primary transition-colors" onClick={() => setMobileMenuOpen(false)}>
+                        <Settings className="h-4 w-4" />
+                        {t("nav.settings")}
+                      </Link>
+                      <Link to="/dashboard" className="flex items-center gap-2 py-2 text-sm text-foreground hover:text-primary transition-colors" onClick={() => setMobileMenuOpen(false)}>
+                        <CalendarDays className="h-4 w-4" />
+                        {t("booking.myBookings")}
+                      </Link>
+                      <button onClick={() => { handleLogout(); setMobileMenuOpen(false); }} className="flex items-center gap-2 py-2 text-sm text-destructive hover:text-destructive/80 transition-colors text-left">
+                        <LogOut className="h-4 w-4" />
+                        {t("auth.logout")}
+                      </button>
+                    </div>
+                  </CollapsibleContent>
+                </Collapsible>
               )}
               <div className="px-4 py-2 border-t border-border">
                 <NewsletterPopover />
