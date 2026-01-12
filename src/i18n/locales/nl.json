@@ -231,6 +231,12 @@
     "premium": "Premium",
     "perMonth": "/maand",
     "uponRequest": "Op aanvraag",
+    "duration": {
+      "1month": "1 Maand",
+      "3months": "3 Maanden",
+      "6months": "6 Maanden",
+      "12months": "12 Maanden"
+    },
     "comparison": {
       "title": "Plan Vergelijking",
       "feature": "Functie",
