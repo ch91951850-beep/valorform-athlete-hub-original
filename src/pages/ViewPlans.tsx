@@ -26,6 +26,9 @@ const ViewPlans = () => {
   const [dialogOpen, setDialogOpen] = useState(false);
   const { t } = useTranslation();
 
+  // Helper to get translated duration
+  const getDuration = (durationKey: string) => t(`viewPlans.duration.${durationKey}`);
+
   const openPlanDetails = (plan: Omit<PlanDetails, 'features'>) => {
     const features = getPlanFeatures(plan.category, plan.packType);
     setSelectedPlan({ ...plan, features });
@@ -33,24 +36,24 @@ const ViewPlans = () => {
   };
 
   const fitnessPlans = [
-    { duration: "1 Month", pack1: "£65", pack2: "£110", pack3: "£130" },
-    { duration: "3 Months", pack1: "£175", pack2: "£295", pack3: "£370", popular: true },
-    { duration: "6 Months", pack1: "£320", pack2: "£545", pack3: "£680" },
-    { duration: "12 Months", pack1: "£620", pack2: "£1,050", pack3: "£1,200" },
+    { durationKey: "1month", pack1: "£65", pack2: "£110", pack3: "£130" },
+    { durationKey: "3months", pack1: "£175", pack2: "£295", pack3: "£370", popular: true },
+    { durationKey: "6months", pack1: "£320", pack2: "£545", pack3: "£680" },
+    { durationKey: "12months", pack1: "£620", pack2: "£1,050", pack3: "£1,200" },
   ];
 
   const eliteTrainingPlans = [
-    { duration: "1 Month", pack1: "£150", pack2: "£250", pack3: "£350" },
-    { duration: "3 Months", pack1: "£405", pack2: "£675", pack3: "£945", popular: true },
-    { duration: "6 Months", pack1: "£765", pack2: "£1,275", pack3: "£1,785" },
-    { duration: "12 Months", pack1: "£1,440", pack2: "£2,400", pack3: "£3,360" },
+    { durationKey: "1month", pack1: "£150", pack2: "£250", pack3: "£350" },
+    { durationKey: "3months", pack1: "£405", pack2: "£675", pack3: "£945", popular: true },
+    { durationKey: "6months", pack1: "£765", pack2: "£1,275", pack3: "£1,785" },
+    { durationKey: "12months", pack1: "£1,440", pack2: "£2,400", pack3: "£3,360" },
   ];
 
   const premiumElitePlans = [
-    { duration: "1 Month", pack1: "£260", pack2: "£450", pack3: "£650" },
-    { duration: "3 Months", pack1: "£702", pack2: "£1,215", pack3: "£1,755", popular: true },
-    { duration: "6 Months", pack1: "£1,326", pack2: "£2,295", pack3: "£3,315" },
-    { duration: "12 Months", pack1: "£2,496", pack2: "£4,320", pack3: "£6,240" },
+    { durationKey: "1month", pack1: "£260", pack2: "£450", pack3: "£650" },
+    { durationKey: "3months", pack1: "£702", pack2: "£1,215", pack3: "£1,755", popular: true },
+    { durationKey: "6months", pack1: "£1,326", pack2: "£2,295", pack3: "£3,315" },
+    { durationKey: "12months", pack1: "£2,496", pack2: "£4,320", pack3: "£6,240" },
   ];
 
   const footballSoloPacks = [
@@ -103,14 +106,14 @@ const ViewPlans = () => {
             
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
               {fitnessPlans.map((plan) => (
-                <Card key={plan.duration} className={`bg-card border-border ${plan.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
+                <Card key={plan.durationKey} className={`bg-card border-border ${plan.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
                   {plan.popular && (
                     <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground">
                       {t("viewPlans.mostPopular")}
                     </Badge>
                   )}
                   <CardHeader>
-                    <CardTitle className="text-xl text-foreground">{plan.duration}</CardTitle>
+                    <CardTitle className="text-xl text-foreground">{getDuration(plan.durationKey)}</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="grid grid-cols-3 gap-4">
@@ -131,10 +134,10 @@ const ViewPlans = () => {
                       className="w-full mt-6 shadow-accent-glow"
                       variant="outline"
                       onClick={() => openPlanDetails({
-                        id: `fitness-${plan.duration}-1pack`,
-                        name: `Fitness Enthusiast - ${plan.duration}`,
+                        id: `fitness-${plan.durationKey}-1pack`,
+                        name: `Fitness Enthusiast - ${getDuration(plan.durationKey)}`,
                         price: plan.pack1,
-                        duration: plan.duration,
+                        duration: getDuration(plan.durationKey),
                         category: 'fitness',
                         packType: '1 Pack',
                       })}
@@ -145,10 +148,10 @@ const ViewPlans = () => {
                       className="w-full mt-2 shadow-accent-glow"
                       variant="outline"
                       onClick={() => openPlanDetails({
-                        id: `fitness-${plan.duration}-2pack`,
-                        name: `Fitness Enthusiast - ${plan.duration}`,
+                        id: `fitness-${plan.durationKey}-2pack`,
+                        name: `Fitness Enthusiast - ${getDuration(plan.durationKey)}`,
                         price: plan.pack2,
-                        duration: plan.duration,
+                        duration: getDuration(plan.durationKey),
                         category: 'fitness',
                         packType: '2 Packs',
                       })}
@@ -159,10 +162,10 @@ const ViewPlans = () => {
                       className="w-full mt-2 shadow-accent-glow"
                       variant="outline"
                       onClick={() => openPlanDetails({
-                        id: `fitness-${plan.duration}-3pack`,
-                        name: `Fitness Enthusiast - ${plan.duration}`,
+                        id: `fitness-${plan.durationKey}-3pack`,
+                        name: `Fitness Enthusiast - ${getDuration(plan.durationKey)}`,
                         price: plan.pack3,
-                        duration: plan.duration,
+                        duration: getDuration(plan.durationKey),
                         category: 'fitness',
                         packType: '3 Packs',
                       })}
@@ -187,14 +190,14 @@ const ViewPlans = () => {
               <h3 className="text-2xl font-bold text-center mb-6 text-foreground">{t("viewPlans.eliteTraining")}</h3>
               <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
                 {eliteTrainingPlans.map((plan) => (
-                  <Card key={plan.duration} className={`bg-card border-border ${plan.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
+                  <Card key={plan.durationKey} className={`bg-card border-border ${plan.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
                     {plan.popular && (
                       <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground">
                         {t("viewPlans.mostPopular")}
                       </Badge>
                     )}
                     <CardHeader>
-                      <CardTitle className="text-xl text-foreground">{plan.duration}</CardTitle>
+                      <CardTitle className="text-xl text-foreground">{getDuration(plan.durationKey)}</CardTitle>
                     </CardHeader>
                     <CardContent>
                     <div className="grid grid-cols-3 gap-4">
@@ -215,10 +218,10 @@ const ViewPlans = () => {
                         className="w-full mt-6 shadow-accent-glow"
                         variant="outline"
                         onClick={() => openPlanDetails({
-                          id: `elite-${plan.duration}-1pack`,
-                          name: `Elite Training - ${plan.duration}`,
+                          id: `elite-${plan.durationKey}-1pack`,
+                          name: `Elite Training - ${getDuration(plan.durationKey)}`,
                           price: plan.pack1,
-                          duration: plan.duration,
+                          duration: getDuration(plan.durationKey),
                           category: 'elite',
                           packType: '1 Pack (1 In-Person Session/Component/Week)',
                         })}
@@ -229,10 +232,10 @@ const ViewPlans = () => {
                       className="w-full mt-2 shadow-accent-glow"
                       variant="outline"
                       onClick={() => openPlanDetails({
-                          id: `elite-${plan.duration}-2pack`,
-                          name: `Elite Training - ${plan.duration}`,
+                          id: `elite-${plan.durationKey}-2pack`,
+                          name: `Elite Training - ${getDuration(plan.durationKey)}`,
                           price: plan.pack2,
-                          duration: plan.duration,
+                          duration: getDuration(plan.durationKey),
                           category: 'elite',
                           packType: '2 Packs (1 In-Person Session/Component/Week)',
                         })}
@@ -243,10 +246,10 @@ const ViewPlans = () => {
                       className="w-full mt-2 shadow-accent-glow"
                       variant="outline"
                       onClick={() => openPlanDetails({
-                          id: `elite-${plan.duration}-3pack`,
-                          name: `Elite Training - ${plan.duration}`,
+                          id: `elite-${plan.durationKey}-3pack`,
+                          name: `Elite Training - ${getDuration(plan.durationKey)}`,
                           price: plan.pack3,
-                          duration: plan.duration,
+                          duration: getDuration(plan.durationKey),
                           category: 'elite',
                           packType: '3 Packs (1 In-Person Session/Component/Week)',
                         })}
@@ -264,14 +267,14 @@ const ViewPlans = () => {
             <h3 className="text-2xl font-bold text-center mb-6 text-foreground">{t("viewPlans.premiumElite")}</h3>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
               {premiumElitePlans.map((plan) => (
-                <Card key={plan.duration} className={`bg-card border-border ${plan.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
+                <Card key={plan.durationKey} className={`bg-card border-border ${plan.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
                   {plan.popular && (
                     <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground">
                       {t("viewPlans.mostPopular")}
                     </Badge>
                   )}
                     <CardHeader>
-                      <CardTitle className="text-xl text-foreground">{plan.duration}</CardTitle>
+                      <CardTitle className="text-xl text-foreground">{getDuration(plan.durationKey)}</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <div className="grid grid-cols-3 gap-4">
@@ -292,10 +295,10 @@ const ViewPlans = () => {
                         className="w-full mt-6 shadow-accent-glow"
                         variant="outline"
                         onClick={() => openPlanDetails({
-                          id: `premium-elite-${plan.duration}-1pack`,
-                          name: `Premium Elite - ${plan.duration}`,
+                          id: `premium-elite-${plan.durationKey}-1pack`,
+                          name: `Premium Elite - ${getDuration(plan.durationKey)}`,
                           price: plan.pack1,
-                          duration: plan.duration,
+                          duration: getDuration(plan.durationKey),
                           category: 'elite',
                           packType: '1 Pack (2 In-Person Sessions/Component/Week)',
                         })}
@@ -306,10 +309,10 @@ const ViewPlans = () => {
                         className="w-full mt-2 shadow-accent-glow"
                         variant="outline"
                         onClick={() => openPlanDetails({
-                          id: `premium-elite-${plan.duration}-2pack`,
-                          name: `Premium Elite - ${plan.duration}`,
+                          id: `premium-elite-${plan.durationKey}-2pack`,
+                          name: `Premium Elite - ${getDuration(plan.durationKey)}`,
                           price: plan.pack2,
-                          duration: plan.duration,
+                          duration: getDuration(plan.durationKey),
                           category: 'elite',
                           packType: '2 Packs (2 In-Person Sessions/Component/Week)',
                         })}
@@ -320,10 +323,10 @@ const ViewPlans = () => {
                         className="w-full mt-2 shadow-accent-glow"
                         variant="outline"
                         onClick={() => openPlanDetails({
-                          id: `premium-elite-${plan.duration}-3pack`,
-                          name: `Premium Elite - ${plan.duration}`,
+                          id: `premium-elite-${plan.durationKey}-3pack`,
+                          name: `Premium Elite - ${getDuration(plan.durationKey)}`,
                           price: plan.pack3,
-                          duration: plan.duration,
+                          duration: getDuration(plan.durationKey),
                           category: 'elite',
                           packType: '3 Packs (2 In-Person Sessions/Component/Week)',
                         })}
@@ -335,6 +338,7 @@ const ViewPlans = () => {
                 ))}
               </div>
             </div>
+          </div>
           </div>
 
           {/* Football Training Plans */}

@@ -243,6 +243,12 @@
     "unlimitedFeedback": "Unlimited coach feedback",
     "tacticalIdentity": "Tactical identity building",
     "uponRequest": "Upon Request",
+    "duration": {
+      "1month": "1 Month",
+      "3months": "3 Months",
+      "6months": "6 Months",
+      "12months": "12 Months"
+    },
     "comparison": {
       "title": "Plan Comparison",
       "feature": "Feature",

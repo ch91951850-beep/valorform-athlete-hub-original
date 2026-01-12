@@ -50,8 +50,47 @@ export const MyBookings = () => {
   useEffect(() => {
     if (user) {
       fetchBookings();
+      
+      // Set up real-time subscription for booking status changes
+      const channel = supabase
+        .channel('my-bookings-changes')
+        .on(
+          'postgres_changes',
+          {
+            event: '*',
+            schema: 'public',
+            table: 'session_bookings',
+            filter: `user_id=eq.${user.id}`
+          },
+          (payload) => {
+            console.log('Booking change received:', payload);
+            if (payload.eventType === 'INSERT') {
+              setBookings(prev => [...prev, payload.new as Booking].sort(
+                (a, b) => new Date(a.session_date).getTime() - new Date(b.session_date).getTime()
+              ));
+            } else if (payload.eventType === 'UPDATE') {
+              setBookings(prev => 
+                prev.map(b => b.id === payload.new.id ? payload.new as Booking : b)
+              );
+              // Show toast notification for status changes
+              const newBooking = payload.new as Booking;
+              if (newBooking.status === 'confirmed') {
+                toast.success(t("booking.confirmedNotification") || "Your booking has been confirmed!");
+              } else if (newBooking.status === 'cancelled') {
+                toast.info(t("booking.cancelledNotification") || "Your booking has been cancelled");
+              }
+            } else if (payload.eventType === 'DELETE') {
+              setBookings(prev => prev.filter(b => b.id !== payload.old.id));
+            }
+          }
+        )
+        .subscribe();
+
+      return () => {
+        supabase.removeChannel(channel);
+      };
     }
-  }, [user]);
+  }, [user, t]);
 
   const fetchBookings = async () => {
     try {

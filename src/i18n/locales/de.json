@@ -231,6 +231,12 @@
     "premium": "Premium",
     "perMonth": "/Monat",
     "uponRequest": "Auf Anfrage",
+    "duration": {
+      "1month": "1 Monat",
+      "3months": "3 Monate",
+      "6months": "6 Monate",
+      "12months": "12 Monate"
+    },
     "comparison": {
       "title": "Planvergleich",
       "feature": "Funktion",
