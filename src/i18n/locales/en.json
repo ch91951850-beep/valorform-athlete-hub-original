@@ -976,7 +976,26 @@
     "pending": "Pending",
     "confirmed": "Confirmed",
     "cancelled": "Cancelled",
-    "completed": "Completed"
+    "completed": "Completed",
+    "cancelSuccess": "Booking cancelled successfully",
+    "cancelConfirmTitle": "Cancel Booking?",
+    "cancelConfirmDesc": "Are you sure you want to cancel this booking? This action cannot be undone.",
+    "confirmCancel": "Yes, Cancel",
+    "pastSessions": "Past Sessions"
+  },
+  "admin": {
+    "title": "Admin Dashboard",
+    "accessDenied": "Access Denied",
+    "noPermission": "You don't have permission to access this page.",
+    "totalBookings": "Total Bookings",
+    "searchBookings": "Search by name or session type...",
+    "filterByStatus": "Filter by status",
+    "allStatuses": "All Statuses",
+    "allBookings": "All Bookings",
+    "noBookingsFound": "No bookings found",
+    "client": "Client",
+    "status": "Status",
+    "actions": "Actions"
   },
   "viewPlans": {
     "title": "View All Plans",

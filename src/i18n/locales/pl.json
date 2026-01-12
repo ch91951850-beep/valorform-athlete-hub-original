@@ -913,7 +913,26 @@
     "pending": "Oczekująca",
     "confirmed": "Potwierdzona",
     "cancelled": "Anulowana",
-    "completed": "Zakończona"
+    "completed": "Zakończona",
+    "cancelSuccess": "Rezerwacja anulowana pomyślnie",
+    "cancelConfirmTitle": "Anulować rezerwację?",
+    "cancelConfirmDesc": "Czy na pewno chcesz anulować tę rezerwację? Tej operacji nie można cofnąć.",
+    "confirmCancel": "Tak, anuluj",
+    "pastSessions": "Poprzednie sesje"
+  },
+  "admin": {
+    "title": "Panel administratora",
+    "accessDenied": "Brak dostępu",
+    "noPermission": "Nie masz uprawnień do tej strony.",
+    "totalBookings": "Wszystkie rezerwacje",
+    "searchBookings": "Szukaj po nazwie lub typie sesji...",
+    "filterByStatus": "Filtruj po statusie",
+    "allStatuses": "Wszystkie statusy",
+    "allBookings": "Wszystkie rezerwacje",
+    "noBookingsFound": "Nie znaleziono rezerwacji",
+    "client": "Klient",
+    "status": "Status",
+    "actions": "Akcje"
   },
   "viewPlans": {
     "title": "Zobacz wszystkie plany",

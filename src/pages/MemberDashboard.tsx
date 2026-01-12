@@ -9,6 +9,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useUserProfile } from "@/hooks/useUserProfile";
 import { SessionBooking } from "@/components/SessionBooking";
+import { MyBookings } from "@/components/MyBookings";
 
 const MemberDashboard = () => {
   const { t } = useTranslation();
@@ -94,37 +95,23 @@ const MemberDashboard = () => {
           </Card>
 
           <div className="grid md:grid-cols-2 gap-8">
-            {/* Upcoming Sessions */}
+            {/* My Bookings - Real data from database */}
+            <MyBookings />
+
+            {/* Book New Session */}
             <Card className="bg-card border-border">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-foreground">
                   <Calendar className="h-5 w-5 text-primary" />
-                  {t("dashboard.upcomingSessions")}
+                  {t("dashboard.bookNewSessionTitle") || "Book a Session"}
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="space-y-4">
-                  {upcomingSessions.map((session, index) => (
-                    <div key={index} className="p-4 bg-background rounded-lg border border-border">
-                      <div className="flex justify-between items-start mb-2">
-                        <h4 className="font-bold text-foreground">{session.type}</h4>
-                        <span className="text-xs text-muted-foreground">{session.coach}</span>
-                      </div>
-                      <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                        <span className="flex items-center gap-1">
-                          <Calendar className="h-4 w-4" />
-                          {session.date}
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <Clock className="h-4 w-4" />
-                          {session.time}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                <p className="text-muted-foreground mb-4">
+                  {t("dashboard.bookNewSessionDesc") || "Schedule your next training session with our expert coaches."}
+                </p>
                 <SessionBooking trigger={
-                  <Button className="w-full mt-4">
+                  <Button className="w-full">
                     {t("dashboard.bookNewSession")}
                   </Button>
                 } />
@@ -132,6 +119,33 @@ const MemberDashboard = () => {
             </Card>
 
             {/* Progress Metrics */}
+            <Card className="bg-card border-border">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-foreground">
+                  <TrendingUp className="h-5 w-5 text-primary" />
+                  {t("dashboard.recentProgress")}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {recentProgress.map((item, index) => (
+                    <div key={index} className="p-4 bg-background rounded-lg border border-border">
+                      <div className="flex justify-between items-center">
+                        <span className="text-foreground font-semibold">{item.metric}</span>
+                        <span className={`text-2xl font-bold ${
+                          item.trend === "up" ? "text-green-500" : "text-primary"
+                        }`}>
+                          {item.value}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <Button className="w-full mt-4" variant="outline">
+                  {t("dashboard.viewFullReport")}
+                </Button>
+              </CardContent>
+            </Card>
             <Card className="bg-card border-border">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-foreground">

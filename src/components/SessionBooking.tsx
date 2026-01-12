@@ -74,15 +74,39 @@ export const SessionBooking = ({ trigger }: SessionBookingProps) => {
 
     setLoading(true);
     try {
-      const { error } = await supabase.from("session_bookings").insert({
+      const { data, error } = await supabase.from("session_bookings").insert({
         user_id: user.id,
         session_type: sessionType,
         session_date: format(date, "yyyy-MM-dd"),
         session_time: time,
         notes: notes || null,
-      });
+      }).select().single();
 
       if (error) throw error;
+
+      // Send booking notification email
+      try {
+        const { data: profile } = await supabase
+          .from("profiles")
+          .select("full_name")
+          .eq("user_id", user.id)
+          .single();
+
+        await supabase.functions.invoke("send-booking-notification", {
+          body: {
+            bookingId: data.id,
+            userEmail: user.email,
+            userName: profile?.full_name || user.email?.split("@")[0],
+            sessionType: sessionType,
+            sessionDate: format(date, "yyyy-MM-dd"),
+            sessionTime: time,
+            notes: notes || undefined,
+          },
+        });
+      } catch (emailError) {
+        console.error("Failed to send notification email:", emailError);
+        // Don't fail the booking if email fails
+      }
 
       toast.success(t("booking.bookingSuccess"));
       setOpen(false);
