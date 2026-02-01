@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Table,
   TableBody,
@@ -30,13 +31,16 @@ import {
   Search,
   Loader2,
   Shield,
-  AlertTriangle
+  AlertTriangle,
+  List,
+  CalendarDays
 } from "lucide-react";
 import { format, parseISO } from "date-fns";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useUserProfile } from "@/hooks/useUserProfile";
 import { useTranslation } from "react-i18next";
+import { AdminCalendarView } from "@/components/AdminCalendarView";
 
 interface BookingWithProfile {
   id: string;
@@ -154,6 +158,38 @@ const AdminDashboard = () => {
         .eq("id", bookingId);
 
       if (error) throw error;
+
+      // If confirming, send confirmation email
+      if (newStatus === "confirmed") {
+        const booking = bookings.find(b => b.id === bookingId);
+        if (booking) {
+          // Get user email from profiles or auth
+          const { data: userData } = await supabase
+            .from("profiles")
+            .select("full_name")
+            .eq("user_id", booking.user_id)
+            .single();
+
+          // Send confirmation email
+          try {
+            await supabase.functions.invoke("send-booking-confirmation", {
+              body: {
+                bookingId: booking.id,
+                userEmail: booking.user_email || "",
+                userName: userData?.full_name || booking.user_name || "Customer",
+                sessionType: booking.session_type,
+                sessionDate: booking.session_date,
+                sessionTime: booking.session_time,
+                notes: booking.notes,
+              },
+            });
+            console.log("Confirmation email sent");
+          } catch (emailError) {
+            console.error("Failed to send confirmation email:", emailError);
+            // Don't fail the status update if email fails
+          }
+        }
+      }
 
       setBookings(prev =>
         prev.map(b => b.id === bookingId ? { ...b, status: newStatus } : b)
@@ -275,10 +311,22 @@ const AdminDashboard = () => {
             </Card>
           </div>
 
-          {/* Filters */}
-          <Card className="bg-card border-border mb-6">
-            <CardContent className="pt-6">
-              <div className="flex flex-col md:flex-row gap-4">
+          {/* View Toggle Tabs */}
+          <Tabs defaultValue="list" className="w-full">
+            <div className="flex flex-col md:flex-row gap-4 mb-6">
+              <TabsList className="grid w-full md:w-auto grid-cols-2">
+                <TabsTrigger value="list" className="flex items-center gap-2">
+                  <List className="h-4 w-4" />
+                  {t("admin.listView") || "List View"}
+                </TabsTrigger>
+                <TabsTrigger value="calendar" className="flex items-center gap-2">
+                  <CalendarDays className="h-4 w-4" />
+                  {t("admin.calendarView") || "Calendar View"}
+                </TabsTrigger>
+              </TabsList>
+              
+              {/* Filters - only show in list view */}
+              <div className="flex flex-col md:flex-row gap-4 flex-1">
                 <div className="relative flex-1">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
@@ -301,107 +349,118 @@ const AdminDashboard = () => {
                   </SelectContent>
                 </Select>
               </div>
-            </CardContent>
-          </Card>
+            </div>
 
-          {/* Bookings Table */}
-          <Card className="bg-card border-border">
-            <CardHeader>
-              <CardTitle className="text-foreground">
-                {t("admin.allBookings") || "All Bookings"} ({filteredBookings.length})
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              {filteredBookings.length === 0 ? (
-                <div className="text-center py-8 text-muted-foreground">
-                  <Calendar className="h-12 w-12 mx-auto mb-3 opacity-50" />
-                  <p>{t("admin.noBookingsFound") || "No bookings found"}</p>
-                </div>
-              ) : (
-                <div className="overflow-x-auto">
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>{t("admin.client") || "Client"}</TableHead>
-                        <TableHead>{t("booking.sessionType") || "Session Type"}</TableHead>
-                        <TableHead>{t("booking.selectDate") || "Date"}</TableHead>
-                        <TableHead>{t("booking.selectTime") || "Time"}</TableHead>
-                        <TableHead>{t("admin.status") || "Status"}</TableHead>
-                        <TableHead className="text-right">{t("admin.actions") || "Actions"}</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {filteredBookings.map((booking) => (
-                        <TableRow key={booking.id}>
-                          <TableCell className="font-medium">
-                            {booking.user_name}
-                          </TableCell>
-                          <TableCell>
-                            {sessionTypeLabels[booking.session_type] || booking.session_type}
-                          </TableCell>
-                          <TableCell>
-                            {format(parseISO(booking.session_date), "MMM d, yyyy")}
-                          </TableCell>
-                          <TableCell>{booking.session_time}</TableCell>
-                          <TableCell>
-                            <Badge className={statusColors[booking.status]}>
-                              {booking.status}
-                            </Badge>
-                          </TableCell>
-                          <TableCell className="text-right">
-                            <div className="flex justify-end gap-2">
-                              {booking.status === "pending" && (
-                                <>
-                                  <Button
-                                    size="sm"
-                                    variant="outline"
-                                    className="text-green-600 hover:text-green-700"
-                                    onClick={() => updateBookingStatus(booking.id, "confirmed")}
-                                    disabled={updating === booking.id}
-                                  >
-                                    {updating === booking.id ? (
-                                      <Loader2 className="h-4 w-4 animate-spin" />
-                                    ) : (
-                                      <CheckCircle className="h-4 w-4" />
-                                    )}
-                                  </Button>
-                                  <Button
-                                    size="sm"
-                                    variant="outline"
-                                    className="text-red-600 hover:text-red-700"
-                                    onClick={() => updateBookingStatus(booking.id, "cancelled")}
-                                    disabled={updating === booking.id}
-                                  >
-                                    <XCircle className="h-4 w-4" />
-                                  </Button>
-                                </>
-                              )}
-                              {booking.status === "confirmed" && (
-                                <Button
-                                  size="sm"
-                                  variant="outline"
-                                  className="text-blue-600 hover:text-blue-700"
-                                  onClick={() => updateBookingStatus(booking.id, "completed")}
-                                  disabled={updating === booking.id}
-                                >
-                                  {updating === booking.id ? (
-                                    <Loader2 className="h-4 w-4 animate-spin" />
-                                  ) : (
-                                    <CheckCircle className="h-4 w-4 mr-1" />
+            {/* List View */}
+            <TabsContent value="list">
+              <Card className="bg-card border-border">
+                <CardHeader>
+                  <CardTitle className="text-foreground">
+                    {t("admin.allBookings") || "All Bookings"} ({filteredBookings.length})
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  {filteredBookings.length === 0 ? (
+                    <div className="text-center py-8 text-muted-foreground">
+                      <Calendar className="h-12 w-12 mx-auto mb-3 opacity-50" />
+                      <p>{t("admin.noBookingsFound") || "No bookings found"}</p>
+                    </div>
+                  ) : (
+                    <div className="overflow-x-auto">
+                      <Table>
+                        <TableHeader>
+                          <TableRow>
+                            <TableHead>{t("admin.client") || "Client"}</TableHead>
+                            <TableHead>{t("booking.sessionType") || "Session Type"}</TableHead>
+                            <TableHead>{t("booking.selectDate") || "Date"}</TableHead>
+                            <TableHead>{t("booking.selectTime") || "Time"}</TableHead>
+                            <TableHead>{t("admin.status") || "Status"}</TableHead>
+                            <TableHead className="text-right">{t("admin.actions") || "Actions"}</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                          {filteredBookings.map((booking) => (
+                            <TableRow key={booking.id}>
+                              <TableCell className="font-medium">
+                                {booking.user_name}
+                              </TableCell>
+                              <TableCell>
+                                {sessionTypeLabels[booking.session_type] || booking.session_type}
+                              </TableCell>
+                              <TableCell>
+                                {format(parseISO(booking.session_date), "MMM d, yyyy")}
+                              </TableCell>
+                              <TableCell>{booking.session_time}</TableCell>
+                              <TableCell>
+                                <Badge className={statusColors[booking.status]}>
+                                  {booking.status}
+                                </Badge>
+                              </TableCell>
+                              <TableCell className="text-right">
+                                <div className="flex justify-end gap-2">
+                                  {booking.status === "pending" && (
+                                    <>
+                                      <Button
+                                        size="sm"
+                                        variant="outline"
+                                        className="text-green-600 hover:text-green-700"
+                                        onClick={() => updateBookingStatus(booking.id, "confirmed")}
+                                        disabled={updating === booking.id}
+                                      >
+                                        {updating === booking.id ? (
+                                          <Loader2 className="h-4 w-4 animate-spin" />
+                                        ) : (
+                                          <CheckCircle className="h-4 w-4" />
+                                        )}
+                                      </Button>
+                                      <Button
+                                        size="sm"
+                                        variant="outline"
+                                        className="text-red-600 hover:text-red-700"
+                                        onClick={() => updateBookingStatus(booking.id, "cancelled")}
+                                        disabled={updating === booking.id}
+                                      >
+                                        <XCircle className="h-4 w-4" />
+                                      </Button>
+                                    </>
                                   )}
-                                  Complete
-                                </Button>
-                              )}
-                            </div>
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                </div>
-              )}
-            </CardContent>
-          </Card>
+                                  {booking.status === "confirmed" && (
+                                    <Button
+                                      size="sm"
+                                      variant="outline"
+                                      className="text-blue-600 hover:text-blue-700"
+                                      onClick={() => updateBookingStatus(booking.id, "completed")}
+                                      disabled={updating === booking.id}
+                                    >
+                                      {updating === booking.id ? (
+                                        <Loader2 className="h-4 w-4 animate-spin" />
+                                      ) : (
+                                        <CheckCircle className="h-4 w-4 mr-1" />
+                                      )}
+                                      Complete
+                                    </Button>
+                                  )}
+                                </div>
+                              </TableCell>
+                            </TableRow>
+                          ))}
+                        </TableBody>
+                      </Table>
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Calendar View */}
+            <TabsContent value="calendar">
+              <AdminCalendarView 
+                bookings={bookings} 
+                onStatusUpdate={updateBookingStatus}
+                updating={updating}
+              />
+            </TabsContent>
+          </Tabs>
         </div>
       </div>
 

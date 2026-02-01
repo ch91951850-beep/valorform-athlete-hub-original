@@ -39,9 +39,11 @@ const statusColors: Record<string, string> = {
 interface AdminCalendarViewProps {
   bookings: BookingWithProfile[];
   onBookingClick?: (booking: BookingWithProfile) => void;
+  onStatusUpdate?: (bookingId: string, newStatus: string) => Promise<void>;
+  updating?: string | null;
 }
 
-export const AdminCalendarView = ({ bookings, onBookingClick }: AdminCalendarViewProps) => {
+export const AdminCalendarView = ({ bookings, onBookingClick, onStatusUpdate, updating }: AdminCalendarViewProps) => {
   const { t } = useTranslation();
   const [currentDate, setCurrentDate] = useState(new Date());
   const [view, setView] = useState<"month" | "week">("month");
