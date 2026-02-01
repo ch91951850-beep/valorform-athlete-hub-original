@@ -339,7 +339,6 @@ const ViewPlans = () => {
               </div>
             </div>
           </div>
-          </div>
 
           {/* Football Training Plans */}
           <div className="mb-20">
