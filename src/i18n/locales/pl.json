@@ -556,7 +556,38 @@
     "marketingCookiesText": "Te ciasteczka służą do śledzenia użytkowników na różnych stronach.",
     "managePreferences": "Zarządzaj preferencjami ciasteczek",
     "managePreferencesText": "Możesz zmienić swoje preferencje ciasteczek w dowolnym momencie.",
-    "updatePreferences": "Aktualizuj preferencje"
+    "updatePreferences": "Aktualizuj preferencje",
+    "preferencesSaved": "Preferencje cookies zapisane",
+    "youSelected": "Wybrałeś/aś",
+    "types": {
+      "title": "Rodzaje cookies, których używamy",
+      "necessary": {
+        "title": "Niezbędne cookies",
+        "text": "Te pliki cookie są niezbędne do prawidłowego funkcjonowania strony. Umożliwiają podstawowe funkcje, takie jak nawigacja po stronach, dostęp do bezpiecznych obszarów i funkcjonalność koszyka zakupowego."
+      },
+      "performance": {
+        "title": "Cookies wydajnościowe",
+        "text": "Te pliki cookie pomagają nam zrozumieć, jak odwiedzający wchodzą w interakcję z naszą stroną, zbierając anonimowe informacje o odwiedzanych stronach, czasie spędzonym na stronach i otrzymanych komunikatach o błędach."
+      },
+      "functionality": {
+        "title": "Cookies funkcjonalne",
+        "text": "Te pliki cookie pozwalają naszej stronie zapamiętywać Twoje wybory (takie jak preferencje językowe) i zapewniać rozszerzone, spersonalizowane funkcje."
+      },
+      "marketing": {
+        "title": "Cookies marketingowe",
+        "text": "Te pliki cookie śledzą Twoje nawyki przeglądania, aby dostarczać ukierunkowane reklamy, które są dla Ciebie istotne i związane z Twoimi zainteresowaniami."
+      }
+    },
+    "managing": {
+      "title": "Zarządzanie preferencjami cookies",
+      "text": "Możesz wybrać swoje preferencje dotyczące plików cookie w dowolnym momencie, korzystając z poniższych opcji. Pamiętaj, że blokowanie niektórych rodzajów plików cookie może wpłynąć na Twoje doświadczenia na naszej stronie."
+    },
+    "choices": {
+      "title": "Twoje wybory dotyczące cookies",
+      "acceptAll": "Akceptuj wszystkie cookies",
+      "necessaryOnly": "Tylko niezbędne cookies",
+      "rejectAll": "Odrzuć wszystkie cookies"
+    }
   },
   "welcomePopup": {
     "welcome": "Witaj w Valorform!",
@@ -761,44 +792,6 @@
     "contact": {
       "title": "10. Kontakt",
       "text": "W razie pytań dotyczących tych warunków prosimy o kontakt pod adresem contact@valorform.com"
-    }
-  },
-  "cookies": {
-    "title": "Polityka Cookies",
-    "preferencesSaved": "Preferencje cookies zapisane",
-    "youSelected": "Wybrałeś/aś",
-    "whatAreCookies": {
-      "title": "Czym są pliki cookie?",
-      "text": "Pliki cookie to małe pliki tekstowe umieszczane na Twoim urządzeniu podczas odwiedzania naszej strony internetowej. Pomagają nam zapewnić lepsze doświadczenia, zapamiętując Twoje preferencje i rozumiejąc, jak korzystasz z naszej strony."
-    },
-    "types": {
-      "title": "Rodzaje cookies, których używamy",
-      "necessary": {
-        "title": "Niezbędne cookies",
-        "text": "Te pliki cookie są niezbędne do prawidłowego funkcjonowania strony. Umożliwiają podstawowe funkcje, takie jak nawigacja po stronach, dostęp do bezpiecznych obszarów i funkcjonalność koszyka zakupowego."
-      },
-      "performance": {
-        "title": "Cookies wydajnościowe",
-        "text": "Te pliki cookie pomagają nam zrozumieć, jak odwiedzający wchodzą w interakcję z naszą stroną, zbierając anonimowe informacje o odwiedzanych stronach, czasie spędzonym na stronach i otrzymanych komunikatach o błędach."
-      },
-      "functionality": {
-        "title": "Cookies funkcjonalne",
-        "text": "Te pliki cookie pozwalają naszej stronie zapamiętywać Twoje wybory (takie jak preferencje językowe) i zapewniać rozszerzone, spersonalizowane funkcje."
-      },
-      "marketing": {
-        "title": "Cookies marketingowe",
-        "text": "Te pliki cookie śledzą Twoje nawyki przeglądania, aby dostarczać ukierunkowane reklamy, które są dla Ciebie istotne i związane z Twoimi zainteresowaniami."
-      }
-    },
-    "managing": {
-      "title": "Zarządzanie preferencjami cookies",
-      "text": "Możesz wybrać swoje preferencje dotyczące plików cookie w dowolnym momencie, korzystając z poniższych opcji. Pamiętaj, że blokowanie niektórych rodzajów plików cookie może wpłynąć na Twoje doświadczenia na naszej stronie."
-    },
-    "choices": {
-      "title": "Twoje wybory dotyczące cookies",
-      "acceptAll": "Akceptuj wszystkie cookies",
-      "necessaryOnly": "Tylko niezbędne cookies",
-      "rejectAll": "Odrzuć wszystkie cookies"
     }
   },
   "imprint": {

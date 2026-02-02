@@ -556,7 +556,38 @@
     "marketingCookiesText": "Deze cookies worden gebruikt om bezoekers over websites te volgen.",
     "managePreferences": "Cookievoorkeuren beheren",
     "managePreferencesText": "U kunt uw cookievoorkeuren op elk moment wijzigen.",
-    "updatePreferences": "Voorkeuren bijwerken"
+    "updatePreferences": "Voorkeuren bijwerken",
+    "preferencesSaved": "Cookie-voorkeuren opgeslagen",
+    "youSelected": "U heeft geselecteerd",
+    "types": {
+      "title": "Soorten cookies die we gebruiken",
+      "necessary": {
+        "title": "Noodzakelijke cookies",
+        "text": "Deze cookies zijn essentieel voor het goed functioneren van de website. Ze maken basisfuncties mogelijk zoals paginanavigatie, toegang tot beveiligde gebieden en winkelwagenfunctionaliteit."
+      },
+      "performance": {
+        "title": "Prestatiecookies",
+        "text": "Deze cookies helpen ons te begrijpen hoe bezoekers met onze website omgaan door anonieme informatie te verzamelen over bezochte pagina's, tijd besteed op pagina's en ontvangen foutmeldingen."
+      },
+      "functionality": {
+        "title": "Functionaliteitscookies",
+        "text": "Deze cookies stellen onze website in staat om keuzes die u maakt (zoals taalvoorkeur) te onthouden en verbeterde, gepersonaliseerde functies te bieden."
+      },
+      "marketing": {
+        "title": "Marketingcookies",
+        "text": "Deze cookies volgen uw surfgedrag om gerichte advertenties te leveren die relevant zijn voor u en uw interesses."
+      }
+    },
+    "managing": {
+      "title": "Beheer van uw cookie-voorkeuren",
+      "text": "U kunt uw cookie-voorkeuren op elk moment kiezen via de onderstaande opties. Houd er rekening mee dat het blokkeren van sommige soorten cookies uw ervaring op onze website kan beïnvloeden."
+    },
+    "choices": {
+      "title": "Uw cookie-keuzes",
+      "acceptAll": "Alle cookies accepteren",
+      "necessaryOnly": "Alleen noodzakelijke cookies",
+      "rejectAll": "Alle cookies weigeren"
+    }
   },
   "welcomePopup": {
     "welcome": "Welkom bij Valorform!",
@@ -761,44 +792,6 @@
     "contact": {
       "title": "10. Contact",
       "text": "Voor vragen over deze voorwaarden kunt u contact met ons opnemen via contact@valorform.com"
-    }
-  },
-  "cookies": {
-    "title": "Cookiebeleid",
-    "preferencesSaved": "Cookie-voorkeuren opgeslagen",
-    "youSelected": "U heeft geselecteerd",
-    "whatAreCookies": {
-      "title": "Wat zijn cookies?",
-      "text": "Cookies zijn kleine tekstbestanden die op uw apparaat worden geplaatst wanneer u onze website bezoekt. Ze helpen ons u een betere ervaring te bieden door uw voorkeuren te onthouden en te begrijpen hoe u onze site gebruikt."
-    },
-    "types": {
-      "title": "Soorten cookies die we gebruiken",
-      "necessary": {
-        "title": "Noodzakelijke cookies",
-        "text": "Deze cookies zijn essentieel voor het goed functioneren van de website. Ze maken basisfuncties mogelijk zoals paginanavigatie, toegang tot beveiligde gebieden en winkelwagenfunctionaliteit."
-      },
-      "performance": {
-        "title": "Prestatiecookies",
-        "text": "Deze cookies helpen ons te begrijpen hoe bezoekers met onze website omgaan door anonieme informatie te verzamelen over bezochte pagina's, tijd besteed op pagina's en ontvangen foutmeldingen."
-      },
-      "functionality": {
-        "title": "Functionaliteitscookies",
-        "text": "Deze cookies stellen onze website in staat om keuzes die u maakt (zoals taalvoorkeur) te onthouden en verbeterde, gepersonaliseerde functies te bieden."
-      },
-      "marketing": {
-        "title": "Marketingcookies",
-        "text": "Deze cookies volgen uw surfgedrag om gerichte advertenties te leveren die relevant zijn voor u en uw interesses."
-      }
-    },
-    "managing": {
-      "title": "Beheer van uw cookie-voorkeuren",
-      "text": "U kunt uw cookie-voorkeuren op elk moment kiezen via de onderstaande opties. Houd er rekening mee dat het blokkeren van sommige soorten cookies uw ervaring op onze website kan beïnvloeden."
-    },
-    "choices": {
-      "title": "Uw cookie-keuzes",
-      "acceptAll": "Alle cookies accepteren",
-      "necessaryOnly": "Alleen noodzakelijke cookies",
-      "rejectAll": "Alle cookies weigeren"
     }
   },
   "imprint": {
