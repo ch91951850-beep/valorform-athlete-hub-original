@@ -587,7 +587,38 @@
     "marketingCookiesText": "Diese Cookies werden verwendet, um Besucher über Websites hinweg zu verfolgen.",
     "managePreferences": "Cookie-Einstellungen verwalten",
     "managePreferencesText": "Sie können Ihre Cookie-Einstellungen jederzeit ändern.",
-    "updatePreferences": "Einstellungen aktualisieren"
+    "updatePreferences": "Einstellungen aktualisieren",
+    "preferencesSaved": "Cookie-Einstellungen gespeichert",
+    "youSelected": "Sie haben ausgewählt",
+    "types": {
+      "title": "Arten von Cookies, die wir verwenden",
+      "necessary": {
+        "title": "Notwendige Cookies",
+        "text": "Diese Cookies sind für das ordnungsgemäße Funktionieren der Website unerlässlich. Sie ermöglichen grundlegende Funktionen wie Seitennavigation, Zugang zu sicheren Bereichen und Warenkorb-Funktionalität."
+      },
+      "performance": {
+        "title": "Leistungs-Cookies",
+        "text": "Diese Cookies helfen uns zu verstehen, wie Besucher mit unserer Website interagieren, indem sie anonyme Informationen über besuchte Seiten, Verweildauer und erhaltene Fehlermeldungen sammeln."
+      },
+      "functionality": {
+        "title": "Funktionalitäts-Cookies",
+        "text": "Diese Cookies ermöglichen es unserer Website, sich an Ihre Entscheidungen zu erinnern (wie Sprachpräferenz) und erweiterte, personalisierte Funktionen bereitzustellen."
+      },
+      "marketing": {
+        "title": "Marketing-Cookies",
+        "text": "Diese Cookies verfolgen Ihr Surfverhalten, um zielgerichtete Werbung zu liefern, die für Sie und Ihre Interessen relevant ist."
+      }
+    },
+    "managing": {
+      "title": "Verwaltung Ihrer Cookie-Einstellungen",
+      "text": "Sie können Ihre Cookie-Einstellungen jederzeit über die folgenden Optionen auswählen. Bitte beachten Sie, dass das Blockieren einiger Cookie-Arten Ihre Erfahrung auf unserer Website beeinträchtigen kann."
+    },
+    "choices": {
+      "title": "Ihre Cookie-Auswahl",
+      "acceptAll": "Alle Cookies akzeptieren",
+      "necessaryOnly": "Nur notwendige Cookies",
+      "rejectAll": "Alle Cookies ablehnen"
+    }
   },
   "welcomePopup": {
     "welcome": "Willkommen bei Valorform!",
@@ -792,44 +823,6 @@
     "contact": {
       "title": "10. Kontakt",
       "text": "Bei Fragen zu diesen Bedingungen kontaktieren Sie uns bitte unter contact@valorform.com"
-    }
-  },
-  "cookies": {
-    "title": "Cookie-Richtlinie",
-    "preferencesSaved": "Cookie-Einstellungen gespeichert",
-    "youSelected": "Sie haben ausgewählt",
-    "whatAreCookies": {
-      "title": "Was sind Cookies?",
-      "text": "Cookies sind kleine Textdateien, die auf Ihrem Gerät abgelegt werden, wenn Sie unsere Website besuchen. Sie helfen uns, Ihnen ein besseres Erlebnis zu bieten, indem sie Ihre Einstellungen speichern und verstehen, wie Sie unsere Website nutzen."
-    },
-    "types": {
-      "title": "Arten von Cookies, die wir verwenden",
-      "necessary": {
-        "title": "Notwendige Cookies",
-        "text": "Diese Cookies sind für das ordnungsgemäße Funktionieren der Website unerlässlich. Sie ermöglichen grundlegende Funktionen wie Seitennavigation, Zugang zu sicheren Bereichen und Warenkorb-Funktionalität."
-      },
-      "performance": {
-        "title": "Leistungs-Cookies",
-        "text": "Diese Cookies helfen uns zu verstehen, wie Besucher mit unserer Website interagieren, indem sie anonyme Informationen über besuchte Seiten, Verweildauer und erhaltene Fehlermeldungen sammeln."
-      },
-      "functionality": {
-        "title": "Funktionalitäts-Cookies",
-        "text": "Diese Cookies ermöglichen es unserer Website, sich an Ihre Entscheidungen zu erinnern (wie Sprachpräferenz) und erweiterte, personalisierte Funktionen bereitzustellen."
-      },
-      "marketing": {
-        "title": "Marketing-Cookies",
-        "text": "Diese Cookies verfolgen Ihr Surfverhalten, um zielgerichtete Werbung zu liefern, die für Sie und Ihre Interessen relevant ist."
-      }
-    },
-    "managing": {
-      "title": "Verwaltung Ihrer Cookie-Einstellungen",
-      "text": "Sie können Ihre Cookie-Einstellungen jederzeit über die folgenden Optionen auswählen. Bitte beachten Sie, dass das Blockieren einiger Cookie-Arten Ihre Erfahrung auf unserer Website beeinträchtigen kann."
-    },
-    "choices": {
-      "title": "Ihre Cookie-Auswahl",
-      "acceptAll": "Alle Cookies akzeptieren",
-      "necessaryOnly": "Nur notwendige Cookies",
-      "rejectAll": "Alle Cookies ablehnen"
     }
   },
   "imprint": {
