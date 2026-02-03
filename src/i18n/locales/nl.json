@@ -230,6 +230,18 @@
     "eliteNo9": "Elite Nr. 9 Blueprint",
     "premium": "Premium",
     "perMonth": "/maand",
+    "fullPeriodization": "Volledige periodisering",
+    "weeklyVideoBreakdown": "Wekelijkse video-analyse (korte clips)",
+    "roleSpecificCombo": "Rolspecifieke gym + veld combinatie",
+    "weakFootDev": "Ontwikkeling zwakke voet",
+    "biweeklyTesting": "Tweewekelijkse prestatietests",
+    "fullCustomPeriodization": "Volledig aangepaste periodisering",
+    "fullMatchAnalysis": "Volledige wedstrijdanalyse elke week",
+    "gymPitchTesting": "Gym + veld testen",
+    "nutritionGuidance": "Voedingsadvies",
+    "psychRoutines": "Psychologische prestatie-routines",
+    "unlimitedFeedback": "Onbeperkte coach feedback",
+    "tacticalIdentity": "Tactische identiteitsontwikkeling",
     "uponRequest": "Op aanvraag",
     "duration": {
       "1month": "1 Maand",
@@ -247,7 +259,8 @@
       "nutritionGuidance": "Voedingsadvies",
       "psychologySupport": "Psychologische ondersteuning",
       "videoAnalysis": "Video-analyse",
-      "startingPrice": "Startprijs"
+      "startingPrice": "Startprijs",
+      "perComponent": "/component/week"
     },
     "whatsIncluded": {
       "title": "Wat zit in elk pakket",
