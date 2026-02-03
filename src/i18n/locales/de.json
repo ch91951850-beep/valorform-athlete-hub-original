@@ -230,6 +230,18 @@
     "eliteNo9": "Elite Nr. 9 Blueprint",
     "premium": "Premium",
     "perMonth": "/Monat",
+    "fullPeriodization": "Vollständige Periodisierung",
+    "weeklyVideoBreakdown": "Wöchentliche Videoanalyse (kurze Clips)",
+    "roleSpecificCombo": "Rollenspezifische Gym + Platz Kombination",
+    "weakFootDev": "Entwicklung des schwachen Fußes",
+    "biweeklyTesting": "Zweiwöchentliche Leistungstests",
+    "fullCustomPeriodization": "Vollständig angepasste Periodisierung",
+    "fullMatchAnalysis": "Vollständige Spielanalyse jede Woche",
+    "gymPitchTesting": "Gym + Platz Tests",
+    "nutritionGuidance": "Ernährungsberatung",
+    "psychRoutines": "Psychologische Leistungsroutinen",
+    "unlimitedFeedback": "Unbegrenztes Trainer-Feedback",
+    "tacticalIdentity": "Entwicklung der taktischen Identität",
     "uponRequest": "Auf Anfrage",
     "duration": {
       "1month": "1 Monat",
@@ -247,7 +259,8 @@
       "nutritionGuidance": "Ernährungsberatung",
       "psychologySupport": "Psychologische Unterstützung",
       "videoAnalysis": "Videoanalyse",
-      "startingPrice": "Startpreis"
+      "startingPrice": "Startpreis",
+      "perComponent": "/Komponente/Woche"
     },
     "whatsIncluded": {
       "title": "Was in jedem Paket enthalten ist",
