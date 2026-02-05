@@ -566,11 +566,6 @@
     "invalidResetLink": "Invalid Reset Link",
     "invalidResetLinkDesc": "This password reset link is invalid or has expired. Please request a new one."
   },
-  "nav": {
-    "user": "User",
-    "dashboard": "Dashboard",
-    "settings": "Settings"
-  },
   "settings": {
     "emailPreferences": "Email Preferences",
     "emailPreferencesDesc": "Manage how we communicate with you",
@@ -996,29 +991,8 @@
     "status": "Status",
     "actions": "Actions"
   },
-  "viewPlans": {
-    "title": "View All Plans",
-    "subtitle": "Choose the perfect plan for your fitness journey",
-    "fitnessEnthusiast": "Fitness Enthusiast",
-    "fitnessSubtitle": "For those seeking general fitness and health improvements",
-    "eliteAthletes": "Elite Athletes",
-    "eliteSubtitle": "For competitive athletes seeking peak performance",
-    "eliteTraining": "Elite Training (1 Session/Week)",
-    "premiumElite": "Premium Elite (2 Sessions/Week)",
-    "footballTraining": "Football Training",
-    "footballSubtitle": "Sport-specific training for football players",
-    "soloAthlete": "Solo Athlete Pack",
-    "dualAthlete": "Dual Athlete Pack",
-    "trioAthlete": "Trio Athlete Pack",
-    "strikerPack": "Striker Pack",
-    "teamTraining": "Team Training",
-    "teamSubtitle": "Custom training solutions for teams of all sizes",
-    "servicesSection": "Individual Services",
-    "servicesSubtitle": "Book specific services to complement your training",
-    "mostPopular": "Most Popular",
-    "pack": "Pack",
-    "packs": "Packs",
-    "viewDetails": "View Details",
-    "requestQuote": "Request Quote"
+  "currency": {
+    "symbol": "£",
+    "code": "GBP"
   }
 }

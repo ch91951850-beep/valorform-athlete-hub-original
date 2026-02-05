@@ -946,29 +946,8 @@
     "status": "Status",
     "actions": "Acties"
   },
-  "viewPlans": {
-    "title": "Bekijk alle plannen",
-    "subtitle": "Kies het perfecte plan voor jouw fitnessreis",
-    "fitnessEnthusiast": "Fitness Enthousiasteling",
-    "fitnessSubtitle": "Voor wie algemene fitness en gezondheid wil verbeteren",
-    "eliteAthletes": "Elite Atleten",
-    "eliteSubtitle": "Voor wedstrijdatleten die topprestaties nastreven",
-    "eliteTraining": "Elite Training (1 sessie/week)",
-    "premiumElite": "Premium Elite (2 sessies/week)",
-    "footballTraining": "Voetbaltraining",
-    "footballSubtitle": "Sportspecifieke training voor voetballers",
-    "soloAthlete": "Solo Atleet Pakket",
-    "dualAthlete": "Duo Atleet Pakket",
-    "trioAthlete": "Trio Atleet Pakket",
-    "strikerPack": "Spits Pakket",
-    "teamTraining": "Teamtraining",
-    "teamSubtitle": "Maatwerktraining voor teams van alle groottes",
-    "servicesSection": "Individuele Diensten",
-    "servicesSubtitle": "Boek specifieke diensten om je training aan te vullen",
-    "mostPopular": "Meest Populair",
-    "pack": "Pakket",
-    "packs": "Pakketten",
-    "viewDetails": "Bekijk details",
-    "requestQuote": "Offerte aanvragen"
+  "currency": {
+    "symbol": "€",
+    "code": "EUR"
   }
 }

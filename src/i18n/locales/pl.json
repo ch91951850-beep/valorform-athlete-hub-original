@@ -946,29 +946,8 @@
     "status": "Status",
     "actions": "Akcje"
   },
-  "viewPlans": {
-    "title": "Zobacz wszystkie plany",
-    "subtitle": "Wybierz idealny plan dla swojej podróży fitness",
-    "fitnessEnthusiast": "Entuzjasta Fitness",
-    "fitnessSubtitle": "Dla osób szukających poprawy ogólnej kondycji i zdrowia",
-    "eliteAthletes": "Elitarni Sportowcy",
-    "eliteSubtitle": "Dla zawodników szukających szczytowej wydajności",
-    "eliteTraining": "Trening Elitarny (1 sesja/tydzień)",
-    "premiumElite": "Premium Elite (2 sesje/tydzień)",
-    "footballTraining": "Trening Piłkarski",
-    "footballSubtitle": "Trening sportowy dla piłkarzy",
-    "soloAthlete": "Pakiet Solo",
-    "dualAthlete": "Pakiet Duo",
-    "trioAthlete": "Pakiet Trio",
-    "strikerPack": "Pakiet Napastnika",
-    "teamTraining": "Trening Zespołowy",
-    "teamSubtitle": "Niestandardowe rozwiązania treningowe dla zespołów wszystkich rozmiarów",
-    "servicesSection": "Usługi Indywidualne",
-    "servicesSubtitle": "Zarezerwuj konkretne usługi, aby uzupełnić swój trening",
-    "mostPopular": "Najpopularniejszy",
-    "pack": "Pakiet",
-    "packs": "Pakiety",
-    "viewDetails": "Zobacz szczegóły",
-    "requestQuote": "Poproś o wycenę"
+  "currency": {
+    "symbol": "zł",
+    "code": "PLN"
   }
 }

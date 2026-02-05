@@ -556,11 +556,6 @@
     "invalidResetLink": "Ungültiger Reset-Link",
     "invalidResetLinkDesc": "Dieser Passwort-Reset-Link ist ungültig oder abgelaufen. Bitte fordere einen neuen an."
   },
-  "nav": {
-    "user": "Benutzer",
-    "dashboard": "Dashboard",
-    "settings": "Einstellungen"
-  },
   "settings": {
     "emailPreferences": "E-Mail-Einstellungen",
     "emailPreferencesDesc": "Verwalte wie wir mit dir kommunizieren",
@@ -958,29 +953,8 @@
     "cancelled": "Storniert",
     "completed": "Abgeschlossen"
   },
-  "viewPlans": {
-    "title": "Alle Pläne ansehen",
-    "subtitle": "Wähle den perfekten Plan für deine Fitness-Reise",
-    "fitnessEnthusiast": "Fitness-Enthusiast",
-    "fitnessSubtitle": "Für alle, die allgemeine Fitness und Gesundheit verbessern möchten",
-    "eliteAthletes": "Elite-Athleten",
-    "eliteSubtitle": "Für Wettkampfsportler, die Spitzenleistung anstreben",
-    "eliteTraining": "Elite-Training (1 Einheit/Woche)",
-    "premiumElite": "Premium Elite (2 Einheiten/Woche)",
-    "footballTraining": "Fußballtraining",
-    "footballSubtitle": "Sportspezifisches Training für Fußballspieler",
-    "soloAthlete": "Solo-Athleten-Paket",
-    "dualAthlete": "Duo-Athleten-Paket",
-    "trioAthlete": "Trio-Athleten-Paket",
-    "strikerPack": "Stürmer-Paket",
-    "teamTraining": "Teamtraining",
-    "teamSubtitle": "Maßgeschneiderte Trainingslösungen für Teams aller Größen",
-    "servicesSection": "Einzelne Services",
-    "servicesSubtitle": "Buche spezifische Services, um dein Training zu ergänzen",
-    "mostPopular": "Am beliebtesten",
-    "pack": "Paket",
-    "packs": "Pakete",
-    "viewDetails": "Details ansehen",
-    "requestQuote": "Angebot anfordern"
+  "currency": {
+    "symbol": "€",
+    "code": "EUR"
   }
 }
