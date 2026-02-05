@@ -9,6 +9,7 @@ import { TeamTrainingRequestForm } from "@/components/TeamTrainingRequestForm";
 import { useState } from "react";
 import { PlanDetailsDialog, getPlanFeatures } from "@/components/PlanDetailsDialog";
 import { useTranslation } from "react-i18next";
+import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 
 interface PlanDetails {
   id: string;
@@ -25,6 +26,7 @@ const ViewPlans = () => {
   const [selectedPlan, setSelectedPlan] = useState<PlanDetails | null>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
   const { t } = useTranslation();
+  const { formatPrice } = useCurrencyFormat();
 
   // Helper to get translated duration
   const getDuration = (durationKey: string) => t(`viewPlans.duration.${durationKey}`);
@@ -36,52 +38,52 @@ const ViewPlans = () => {
   };
 
   const fitnessPlans = [
-    { durationKey: "1month", pack1: "£65", pack2: "£110", pack3: "£130" },
-    { durationKey: "3months", pack1: "£175", pack2: "£295", pack3: "£370", popular: true },
-    { durationKey: "6months", pack1: "£320", pack2: "£545", pack3: "£680" },
-    { durationKey: "12months", pack1: "£620", pack2: "£1,050", pack3: "£1,200" },
+    { durationKey: "1month", pack1: "65", pack2: "110", pack3: "130" },
+    { durationKey: "3months", pack1: "175", pack2: "295", pack3: "370", popular: true },
+    { durationKey: "6months", pack1: "320", pack2: "545", pack3: "680" },
+    { durationKey: "12months", pack1: "620", pack2: "1050", pack3: "1200" },
   ];
 
   const eliteTrainingPlans = [
-    { durationKey: "1month", pack1: "£150", pack2: "£250", pack3: "£350" },
-    { durationKey: "3months", pack1: "£405", pack2: "£675", pack3: "£945", popular: true },
-    { durationKey: "6months", pack1: "£765", pack2: "£1,275", pack3: "£1,785" },
-    { durationKey: "12months", pack1: "£1,440", pack2: "£2,400", pack3: "£3,360" },
+    { durationKey: "1month", pack1: "150", pack2: "250", pack3: "350" },
+    { durationKey: "3months", pack1: "405", pack2: "675", pack3: "945", popular: true },
+    { durationKey: "6months", pack1: "765", pack2: "1275", pack3: "1785" },
+    { durationKey: "12months", pack1: "1440", pack2: "2400", pack3: "3360" },
   ];
 
   const premiumElitePlans = [
-    { durationKey: "1month", pack1: "£260", pack2: "£450", pack3: "£650" },
-    { durationKey: "3months", pack1: "£702", pack2: "£1,215", pack3: "£1,755", popular: true },
-    { durationKey: "6months", pack1: "£1,326", pack2: "£2,295", pack3: "£3,315" },
-    { durationKey: "12months", pack1: "£2,496", pack2: "£4,320", pack3: "£6,240" },
+    { durationKey: "1month", pack1: "260", pack2: "450", pack3: "650" },
+    { durationKey: "3months", pack1: "702", pack2: "1215", pack3: "1755", popular: true },
+    { durationKey: "6months", pack1: "1326", pack2: "2295", pack3: "3315" },
+    { durationKey: "12months", pack1: "2496", pack2: "4320", pack3: "6240" },
   ];
 
   const footballSoloPacks = [
-    { sessions: "1 Session", price: "£35" },
-    { sessions: "5 Sessions", price: "£170" },
-    { sessions: "10 Sessions", price: "£310", popular: true },
-    { sessions: "20 Sessions", price: "£590" },
+    { sessions: "1 Session", price: "35" },
+    { sessions: "5 Sessions", price: "170" },
+    { sessions: "10 Sessions", price: "310", popular: true },
+    { sessions: "20 Sessions", price: "590" },
   ];
 
   const footballDualPacks = [
-    { sessions: "1 Session", price: "£50" },
-    { sessions: "5 Sessions", price: "£250" },
-    { sessions: "10 Sessions", price: "£480", popular: true },
-    { sessions: "20 Sessions", price: "£920" },
+    { sessions: "1 Session", price: "50" },
+    { sessions: "5 Sessions", price: "250" },
+    { sessions: "10 Sessions", price: "480", popular: true },
+    { sessions: "20 Sessions", price: "920" },
   ];
 
   const footballTrioPacks = [
-    { sessions: "1 Session", price: "£60" },
-    { sessions: "5 Sessions", price: "£300" },
-    { sessions: "10 Sessions", price: "£570", popular: true },
-    { sessions: "20 Sessions", price: "£1,100" },
+    { sessions: "1 Session", price: "60" },
+    { sessions: "5 Sessions", price: "300" },
+    { sessions: "10 Sessions", price: "570", popular: true },
+    { sessions: "20 Sessions", price: "1100" },
   ];
 
   const footballStrikerPacks = [
-    { sessions: "1 Session", price: "£65" },
-    { sessions: "5 Sessions", price: "£315" },
-    { sessions: "10 Sessions", price: "£620", popular: true },
-    { sessions: "20 Sessions", price: "£1,190" },
+    { sessions: "1 Session", price: "65" },
+    { sessions: "5 Sessions", price: "315" },
+    { sessions: "10 Sessions", price: "620", popular: true },
+    { sessions: "20 Sessions", price: "1190" },
   ];
 
   return (
@@ -119,15 +121,15 @@ const ViewPlans = () => {
                     <div className="grid grid-cols-3 gap-4">
                       <div className="text-center">
                         <p className="text-sm text-muted-foreground mb-2">1 {t("viewPlans.pack")}</p>
-                        <p className="text-2xl font-bold text-foreground">{plan.pack1}</p>
+                        <p className="text-2xl font-bold text-foreground">{formatPrice(plan.pack1)}</p>
                       </div>
                       <div className="text-center">
                         <p className="text-sm text-muted-foreground mb-2">2 {t("viewPlans.packs")}</p>
-                        <p className="text-2xl font-bold text-foreground">{plan.pack2}</p>
+                        <p className="text-2xl font-bold text-foreground">{formatPrice(plan.pack2)}</p>
                       </div>
                       <div className="text-center">
                         <p className="text-sm text-muted-foreground mb-2">3 {t("viewPlans.packs")}</p>
-                        <p className="text-2xl font-bold text-primary">{plan.pack3}</p>
+                        <p className="text-2xl font-bold text-primary">{formatPrice(plan.pack3)}</p>
                       </div>
                     </div>
                     <Button 
@@ -136,7 +138,7 @@ const ViewPlans = () => {
                       onClick={() => openPlanDetails({
                         id: `fitness-${plan.durationKey}-1pack`,
                         name: `Fitness Enthusiast - ${getDuration(plan.durationKey)}`,
-                        price: plan.pack1,
+                        price: formatPrice(plan.pack1),
                         duration: getDuration(plan.durationKey),
                         category: 'fitness',
                         packType: '1 Pack',
@@ -150,7 +152,7 @@ const ViewPlans = () => {
                       onClick={() => openPlanDetails({
                         id: `fitness-${plan.durationKey}-2pack`,
                         name: `Fitness Enthusiast - ${getDuration(plan.durationKey)}`,
-                        price: plan.pack2,
+                        price: formatPrice(plan.pack2),
                         duration: getDuration(plan.durationKey),
                         category: 'fitness',
                         packType: '2 Packs',
@@ -164,7 +166,7 @@ const ViewPlans = () => {
                       onClick={() => openPlanDetails({
                         id: `fitness-${plan.durationKey}-3pack`,
                         name: `Fitness Enthusiast - ${getDuration(plan.durationKey)}`,
-                        price: plan.pack3,
+                        price: formatPrice(plan.pack3),
                         duration: getDuration(plan.durationKey),
                         category: 'fitness',
                         packType: '3 Packs',
@@ -203,15 +205,15 @@ const ViewPlans = () => {
                     <div className="grid grid-cols-3 gap-4">
                       <div className="text-center">
                         <p className="text-sm text-muted-foreground mb-2">1 {t("viewPlans.pack")}</p>
-                        <p className="text-2xl font-bold text-primary">{plan.pack1}</p>
+                        <p className="text-2xl font-bold text-primary">{formatPrice(plan.pack1)}</p>
                       </div>
                       <div className="text-center">
                         <p className="text-sm text-muted-foreground mb-2">2 {t("viewPlans.packs")}</p>
-                        <p className="text-2xl font-bold text-primary">{plan.pack2}</p>
+                        <p className="text-2xl font-bold text-primary">{formatPrice(plan.pack2)}</p>
                       </div>
                       <div className="text-center">
                         <p className="text-sm text-muted-foreground mb-2">3 {t("viewPlans.packs")}</p>
-                        <p className="text-2xl font-bold text-primary">{plan.pack3}</p>
+                        <p className="text-2xl font-bold text-primary">{formatPrice(plan.pack3)}</p>
                       </div>
                     </div>
                       <Button 
@@ -220,7 +222,7 @@ const ViewPlans = () => {
                         onClick={() => openPlanDetails({
                           id: `elite-${plan.durationKey}-1pack`,
                           name: `Elite Training - ${getDuration(plan.durationKey)}`,
-                          price: plan.pack1,
+                          price: formatPrice(plan.pack1),
                           duration: getDuration(plan.durationKey),
                           category: 'elite',
                           packType: '1 Pack (1 In-Person Session/Component/Week)',
@@ -234,7 +236,7 @@ const ViewPlans = () => {
                       onClick={() => openPlanDetails({
                           id: `elite-${plan.durationKey}-2pack`,
                           name: `Elite Training - ${getDuration(plan.durationKey)}`,
-                          price: plan.pack2,
+                          price: formatPrice(plan.pack2),
                           duration: getDuration(plan.durationKey),
                           category: 'elite',
                           packType: '2 Packs (1 In-Person Session/Component/Week)',
@@ -248,7 +250,7 @@ const ViewPlans = () => {
                       onClick={() => openPlanDetails({
                           id: `elite-${plan.durationKey}-3pack`,
                           name: `Elite Training - ${getDuration(plan.durationKey)}`,
-                          price: plan.pack3,
+                          price: formatPrice(plan.pack3),
                           duration: getDuration(plan.durationKey),
                           category: 'elite',
                           packType: '3 Packs (1 In-Person Session/Component/Week)',
@@ -280,15 +282,15 @@ const ViewPlans = () => {
                       <div className="grid grid-cols-3 gap-4">
                         <div className="text-center">
                           <p className="text-sm text-muted-foreground mb-2">1 {t("viewPlans.pack")}</p>
-                          <p className="text-2xl font-bold text-primary">{plan.pack1}</p>
+                          <p className="text-2xl font-bold text-primary">{formatPrice(plan.pack1)}</p>
                         </div>
                         <div className="text-center">
                           <p className="text-sm text-muted-foreground mb-2">2 {t("viewPlans.packs")}</p>
-                          <p className="text-2xl font-bold text-primary">{plan.pack2}</p>
+                          <p className="text-2xl font-bold text-primary">{formatPrice(plan.pack2)}</p>
                         </div>
                         <div className="text-center">
                           <p className="text-sm text-muted-foreground mb-2">3 {t("viewPlans.packs")}</p>
-                          <p className="text-2xl font-bold text-primary">{plan.pack3}</p>
+                          <p className="text-2xl font-bold text-primary">{formatPrice(plan.pack3)}</p>
                         </div>
                       </div>
                       <Button 
@@ -297,7 +299,7 @@ const ViewPlans = () => {
                         onClick={() => openPlanDetails({
                           id: `premium-elite-${plan.durationKey}-1pack`,
                           name: `Premium Elite - ${getDuration(plan.durationKey)}`,
-                          price: plan.pack1,
+                          price: formatPrice(plan.pack1),
                           duration: getDuration(plan.durationKey),
                           category: 'elite',
                           packType: '1 Pack (2 In-Person Sessions/Component/Week)',
@@ -311,7 +313,7 @@ const ViewPlans = () => {
                         onClick={() => openPlanDetails({
                           id: `premium-elite-${plan.durationKey}-2pack`,
                           name: `Premium Elite - ${getDuration(plan.durationKey)}`,
-                          price: plan.pack2,
+                          price: formatPrice(plan.pack2),
                           duration: getDuration(plan.durationKey),
                           category: 'elite',
                           packType: '2 Packs (2 In-Person Sessions/Component/Week)',
@@ -325,7 +327,7 @@ const ViewPlans = () => {
                         onClick={() => openPlanDetails({
                           id: `premium-elite-${plan.durationKey}-3pack`,
                           name: `Premium Elite - ${getDuration(plan.durationKey)}`,
-                          price: plan.pack3,
+                          price: formatPrice(plan.pack3),
                           duration: getDuration(plan.durationKey),
                           category: 'elite',
                           packType: '3 Packs (2 In-Person Sessions/Component/Week)',
@@ -360,14 +362,14 @@ const ViewPlans = () => {
                     )}
                     <CardContent className="p-6">
                       <p className="text-sm text-muted-foreground mb-2 text-center">{pack.sessions}</p>
-                      <p className="text-3xl font-bold text-primary text-center mb-4">{pack.price}</p>
+                      <p className="text-3xl font-bold text-primary text-center mb-4">{formatPrice(pack.price)}</p>
                       <Button 
                         className="w-full shadow-accent-glow"
                         variant="outline"
                         onClick={() => openPlanDetails({
                           id: `football-solo-${pack.sessions}`,
                           name: `Football Solo - ${pack.sessions}`,
-                          price: pack.price,
+                          price: formatPrice(pack.price),
                           duration: pack.sessions,
                           category: 'football',
                           packType: 'Solo Athlete Pack',
@@ -394,14 +396,14 @@ const ViewPlans = () => {
                     )}
                     <CardContent className="p-6">
                       <p className="text-sm text-muted-foreground mb-2 text-center">{pack.sessions}</p>
-                      <p className="text-3xl font-bold text-primary text-center mb-4">{pack.price}</p>
+                      <p className="text-3xl font-bold text-primary text-center mb-4">{formatPrice(pack.price)}</p>
                       <Button 
                         className="w-full shadow-accent-glow"
                         variant="outline"
                         onClick={() => openPlanDetails({
                           id: `football-dual-${pack.sessions}`,
                           name: `Football Dual Force - ${pack.sessions}`,
-                          price: pack.price,
+                          price: formatPrice(pack.price),
                           duration: pack.sessions,
                           category: 'football',
                           packType: 'Dual Force Pack (2 athletes)',
@@ -428,14 +430,14 @@ const ViewPlans = () => {
                     )}
                     <CardContent className="p-6">
                       <p className="text-sm text-muted-foreground mb-2 text-center">{pack.sessions}</p>
-                      <p className="text-3xl font-bold text-primary text-center mb-4">{pack.price}</p>
+                      <p className="text-3xl font-bold text-primary text-center mb-4">{formatPrice(pack.price)}</p>
                       <Button 
                         className="w-full shadow-accent-glow"
                         variant="outline"
                         onClick={() => openPlanDetails({
                           id: `football-trio-${pack.sessions}`,
                           name: `Football Elite Trio - ${pack.sessions}`,
-                          price: pack.price,
+                          price: formatPrice(pack.price),
                           duration: pack.sessions,
                           category: 'football',
                           packType: 'Elite Trio Pack (3 athletes)',
@@ -462,14 +464,14 @@ const ViewPlans = () => {
                     )}
                     <CardContent className="p-6">
                       <p className="text-sm text-muted-foreground mb-2 text-center">{pack.sessions}</p>
-                      <p className="text-3xl font-bold text-primary text-center mb-4">{pack.price}</p>
+                      <p className="text-3xl font-bold text-primary text-center mb-4">{formatPrice(pack.price)}</p>
                       <Button 
                         className="w-full shadow-accent-glow"
                         variant="outline"
                         onClick={() => openPlanDetails({
                           id: `football-striker-${pack.sessions}`,
                           name: `Football Striker Special - ${pack.sessions}`,
-                          price: pack.price,
+                          price: formatPrice(pack.price),
                           duration: pack.sessions,
                           category: 'football',
                           packType: 'Striker Special Pack',
@@ -489,7 +491,7 @@ const ViewPlans = () => {
               <div className="max-w-md mx-auto">
                 <Card className="bg-card border-primary border-2">
                   <CardContent className="p-6">
-                    <p className="text-3xl font-bold text-primary text-center mb-4">£350<span className="text-lg text-muted-foreground">{t("viewPlans.perMonth")}</span></p>
+                    <p className="text-3xl font-bold text-primary text-center mb-4">{formatPrice("350")}<span className="text-lg text-muted-foreground">{t("viewPlans.perMonth")}</span></p>
                     <ul className="space-y-2 mb-6">
                       <li className="flex items-start gap-2">
                         <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
@@ -518,7 +520,7 @@ const ViewPlans = () => {
                       onClick={() => openPlanDetails({
                         id: 'striker-mastery-system',
                         name: 'Striker Mastery System',
-                        price: '£350',
+                        price: formatPrice("350"),
                         duration: 'Monthly',
                         category: 'football',
                         packType: 'Striker Mastery System',
@@ -540,7 +542,7 @@ const ViewPlans = () => {
                     {t("viewPlans.premium")}
                   </Badge>
                   <CardContent className="p-6">
-                    <p className="text-3xl font-bold text-primary text-center mb-4">£599<span className="text-lg text-muted-foreground">{t("viewPlans.perMonth")}</span></p>
+                    <p className="text-3xl font-bold text-primary text-center mb-4">{formatPrice("599")}<span className="text-lg text-muted-foreground">{t("viewPlans.perMonth")}</span></p>
                     <ul className="space-y-2 mb-6">
                       <li className="flex items-start gap-2">
                         <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
@@ -577,7 +579,7 @@ const ViewPlans = () => {
                       onClick={() => openPlanDetails({
                         id: 'elite-no9-blueprint',
                         name: 'Elite No. 9 Blueprint',
-                        price: '£599',
+                        price: formatPrice("599"),
                         duration: 'Monthly',
                         category: 'football',
                         packType: 'Elite No. 9 Blueprint',
