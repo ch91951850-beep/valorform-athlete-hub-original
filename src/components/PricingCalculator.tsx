@@ -11,14 +11,12 @@ import {
 } from "@/components/ui/select";
 import { useCart } from "@/contexts/CartContext";
 import { useToast } from "@/hooks/use-toast";
-import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 
 export const PricingCalculator = () => {
   const [numPacks, setNumPacks] = useState(1);
   const [duration, setDuration] = useState("1");
   const { addItem } = useCart();
   const { toast } = useToast();
-  const { formatPrice } = useCurrencyFormat();
 
   const packPricing: { [key: number]: number } = {
     1: 80,
@@ -45,7 +43,7 @@ export const PricingCalculator = () => {
   };
 
   const handleAddToCart = () => {
-    const price = formatPrice(calculatePrice());
+    const price = `£${calculatePrice()}`;
     const durationLabel = durationMultiplier[duration]?.label || "1 Month";
     
     addItem({
@@ -109,7 +107,7 @@ export const PricingCalculator = () => {
         <div className="bg-primary/10 p-6 rounded-lg border-2 border-primary">
           <div className="flex justify-between items-center mb-2">
             <span className="text-foreground font-semibold">Total Price:</span>
-            <span className="text-4xl font-bold text-primary">{formatPrice(calculatePrice())}</span>
+            <span className="text-4xl font-bold text-primary">£{calculatePrice()}</span>
           </div>
           <p className="text-xs text-muted-foreground">
             {numPacks} pack{numPacks > 1 ? 's' : ''} × {durationMultiplier[duration]?.label}
