@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 import normalTraining1 from "@/assets/normal-training-1.jpg";
 import { DurationSelectionDialog } from "@/components/DurationSelectionDialog";
 import { useTranslation } from "react-i18next";
+import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 
 interface PlanConfig {
   name: string;
@@ -19,6 +20,7 @@ interface PlanConfig {
 
 const NormalPeopleCategory = () => {
   const { t } = useTranslation();
+  const { formatPrice } = useCurrencyFormat();
   const { addItem } = useCart();
   const { toast } = useToast();
 
@@ -41,30 +43,30 @@ const NormalPeopleCategory = () => {
       name: "Fitness Enthusiast - Training",
       packType: "1-Pack: Training",
       options: [
-        { duration: t("common.1month"), price: "£65" },
-        { duration: t("common.3months"), price: "£175" },
-        { duration: t("common.6months"), price: "£320" },
-        { duration: t("common.12months"), price: "£620" },
+        { duration: t("common.1month"), price: formatPrice(65) },
+        { duration: t("common.3months"), price: formatPrice(175) },
+        { duration: t("common.6months"), price: formatPrice(320) },
+        { duration: t("common.12months"), price: formatPrice(620) },
       ],
     },
     "2-Pack": {
       name: "Fitness Enthusiast - Training + One More",
       packType: "2-Pack: Training + Nutrition OR Psychology",
       options: [
-        { duration: t("common.1month"), price: "£110" },
-        { duration: t("common.3months"), price: "£295" },
-        { duration: t("common.6months"), price: "£545" },
-        { duration: t("common.12months"), price: "£1050" },
+        { duration: t("common.1month"), price: formatPrice(110) },
+        { duration: t("common.3months"), price: formatPrice(295) },
+        { duration: t("common.6months"), price: formatPrice(545) },
+        { duration: t("common.12months"), price: formatPrice(1050) },
       ],
     },
     "3-Pack": {
       name: "Fitness Enthusiast - Complete Package",
       packType: "3-Pack: Training + Nutrition + Psychology",
       options: [
-        { duration: t("common.1month"), price: "£130" },
-        { duration: t("common.3months"), price: "£370" },
-        { duration: t("common.6months"), price: "£680" },
-        { duration: t("common.12months"), price: "£1200" },
+        { duration: t("common.1month"), price: formatPrice(130) },
+        { duration: t("common.3months"), price: formatPrice(370) },
+        { duration: t("common.6months"), price: formatPrice(680) },
+        { duration: t("common.12months"), price: formatPrice(1200) },
       ],
     },
   };
@@ -169,19 +171,19 @@ const NormalPeopleCategory = () => {
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
                     <span className="text-foreground">{t("common.1month")}</span>
-                    <span className="text-2xl font-bold text-primary">£65</span>
+                    <span className="text-2xl font-bold text-primary">{formatPrice(65)}</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-foreground">{t("common.3months")}</span>
-                    <span className="text-2xl font-bold text-primary">£175</span>
+                    <span className="text-2xl font-bold text-primary">{formatPrice(175)}</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-foreground">{t("common.6months")}</span>
-                    <span className="text-2xl font-bold text-primary">£320</span>
+                    <span className="text-2xl font-bold text-primary">{formatPrice(320)}</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-foreground">{t("common.12months")}</span>
-                    <span className="text-2xl font-bold text-primary">£620</span>
+                    <span className="text-2xl font-bold text-primary">{formatPrice(620)}</span>
                   </div>
                 </div>
                 <Button 
@@ -226,19 +228,19 @@ const NormalPeopleCategory = () => {
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
                     <span className="text-foreground">{t("common.1month")}</span>
-                    <span className="text-2xl font-bold text-primary">£110</span>
+                    <span className="text-2xl font-bold text-primary">{formatPrice(110)}</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-foreground">{t("common.3months")}</span>
-                    <span className="text-2xl font-bold text-primary">£295</span>
+                    <span className="text-2xl font-bold text-primary">{formatPrice(295)}</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-foreground">{t("common.6months")}</span>
-                    <span className="text-2xl font-bold text-primary">£545</span>
+                    <span className="text-2xl font-bold text-primary">{formatPrice(545)}</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-foreground">{t("common.12months")}</span>
-                    <span className="text-2xl font-bold text-primary">£1050</span>
+                    <span className="text-2xl font-bold text-primary">{formatPrice(1050)}</span>
                   </div>
                 </div>
                 <Button 
@@ -283,19 +285,19 @@ const NormalPeopleCategory = () => {
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
                     <span className="text-foreground">{t("common.1month")}</span>
-                    <span className="text-2xl font-bold text-primary">£130</span>
+                    <span className="text-2xl font-bold text-primary">{formatPrice(130)}</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-foreground">{t("common.3months")}</span>
-                    <span className="text-2xl font-bold text-primary">£370</span>
+                    <span className="text-2xl font-bold text-primary">{formatPrice(370)}</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-foreground">{t("common.6months")}</span>
-                    <span className="text-2xl font-bold text-primary">£680</span>
+                    <span className="text-2xl font-bold text-primary">{formatPrice(680)}</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-foreground">{t("common.12months")}</span>
-                    <span className="text-2xl font-bold text-primary">£1200</span>
+                    <span className="text-2xl font-bold text-primary">{formatPrice(1200)}</span>
                   </div>
                 </div>
                 <Button 
