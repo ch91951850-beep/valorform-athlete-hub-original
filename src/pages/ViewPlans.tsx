@@ -10,6 +10,7 @@ import { useState } from "react";
 import { PlanDetailsDialog, getPlanFeatures } from "@/components/PlanDetailsDialog";
 import { useTranslation } from "react-i18next";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface PlanDetails {
   id: string;
@@ -26,7 +27,7 @@ const ViewPlans = () => {
   const [selectedPlan, setSelectedPlan] = useState<PlanDetails | null>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
   const { t } = useTranslation();
-  const { formatPrice } = useCurrencyFormat();
+  const { formatPrice, isLoading } = useCurrencyFormat();
 
   // Helper to get translated duration
   const getDuration = (durationKey: string) => t(`viewPlans.duration.${durationKey}`);
@@ -119,20 +120,26 @@ const ViewPlans = () => {
                     <CardTitle className="text-xl text-foreground">{getDuration(plan.durationKey)}</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="grid grid-cols-3 gap-4">
-                      <div className="text-center">
-                        <p className="text-sm text-muted-foreground mb-2">1 {t("viewPlans.pack")}</p>
-                        <p className="text-2xl font-bold text-foreground">{formatPrice(plan.pack1)}</p>
-                      </div>
-                      <div className="text-center">
-                        <p className="text-sm text-muted-foreground mb-2">2 {t("viewPlans.packs")}</p>
-                        <p className="text-2xl font-bold text-foreground">{formatPrice(plan.pack2)}</p>
-                      </div>
-                      <div className="text-center">
-                        <p className="text-sm text-muted-foreground mb-2">3 {t("viewPlans.packs")}</p>
-                        <p className="text-2xl font-bold text-primary">{formatPrice(plan.pack3)}</p>
-                      </div>
-                    </div>
+                     <div className="grid grid-cols-3 gap-4">
+                       <div className="text-center">
+                         <p className="text-sm text-muted-foreground mb-2">1 {t("viewPlans.pack")}</p>
+                         <p className="text-2xl font-bold text-foreground">
+                           {isLoading ? <Skeleton className="h-8 w-16 mx-auto" /> : formatPrice(plan.pack1)}
+                         </p>
+                       </div>
+                       <div className="text-center">
+                         <p className="text-sm text-muted-foreground mb-2">2 {t("viewPlans.packs")}</p>
+                         <p className="text-2xl font-bold text-foreground">
+                           {isLoading ? <Skeleton className="h-8 w-16 mx-auto" /> : formatPrice(plan.pack2)}
+                         </p>
+                       </div>
+                       <div className="text-center">
+                         <p className="text-sm text-muted-foreground mb-2">3 {t("viewPlans.packs")}</p>
+                         <p className="text-2xl font-bold text-primary">
+                           {isLoading ? <Skeleton className="h-8 w-16 mx-auto" /> : formatPrice(plan.pack3)}
+                         </p>
+                       </div>
+                     </div>
                     <Button 
                       className="w-full mt-6 shadow-accent-glow"
                       variant="outline"
@@ -204,19 +211,25 @@ const ViewPlans = () => {
                     </CardHeader>
                     <CardContent>
                     <div className="grid grid-cols-3 gap-4">
-                      <div className="text-center">
-                        <p className="text-sm text-muted-foreground mb-2">1 {t("viewPlans.pack")}</p>
-                        <p className="text-2xl font-bold text-primary">{formatPrice(plan.pack1)}</p>
-                      </div>
-                      <div className="text-center">
-                        <p className="text-sm text-muted-foreground mb-2">2 {t("viewPlans.packs")}</p>
-                        <p className="text-2xl font-bold text-primary">{formatPrice(plan.pack2)}</p>
-                      </div>
-                      <div className="text-center">
-                        <p className="text-sm text-muted-foreground mb-2">3 {t("viewPlans.packs")}</p>
-                        <p className="text-2xl font-bold text-primary">{formatPrice(plan.pack3)}</p>
-                      </div>
-                    </div>
+                       <div className="text-center">
+                         <p className="text-sm text-muted-foreground mb-2">1 {t("viewPlans.pack")}</p>
+                         <p className="text-2xl font-bold text-primary">
+                           {isLoading ? <Skeleton className="h-8 w-16 mx-auto" /> : formatPrice(plan.pack1)}
+                         </p>
+                       </div>
+                       <div className="text-center">
+                         <p className="text-sm text-muted-foreground mb-2">2 {t("viewPlans.packs")}</p>
+                         <p className="text-2xl font-bold text-primary">
+                           {isLoading ? <Skeleton className="h-8 w-16 mx-auto" /> : formatPrice(plan.pack2)}
+                         </p>
+                       </div>
+                       <div className="text-center">
+                         <p className="text-sm text-muted-foreground mb-2">3 {t("viewPlans.packs")}</p>
+                         <p className="text-2xl font-bold text-primary">
+                           {isLoading ? <Skeleton className="h-8 w-16 mx-auto" /> : formatPrice(plan.pack3)}
+                         </p>
+                       </div>
+                     </div>
                       <Button 
                         className="w-full mt-6 shadow-accent-glow"
                         variant="outline"
@@ -283,15 +296,21 @@ const ViewPlans = () => {
                       <div className="grid grid-cols-3 gap-4">
                         <div className="text-center">
                           <p className="text-sm text-muted-foreground mb-2">1 {t("viewPlans.pack")}</p>
-                          <p className="text-2xl font-bold text-primary">{formatPrice(plan.pack1)}</p>
+                          <p className="text-2xl font-bold text-primary">
+                            {isLoading ? <Skeleton className="h-8 w-16 mx-auto" /> : formatPrice(plan.pack1)}
+                          </p>
                         </div>
                         <div className="text-center">
                           <p className="text-sm text-muted-foreground mb-2">2 {t("viewPlans.packs")}</p>
-                          <p className="text-2xl font-bold text-primary">{formatPrice(plan.pack2)}</p>
+                          <p className="text-2xl font-bold text-primary">
+                            {isLoading ? <Skeleton className="h-8 w-16 mx-auto" /> : formatPrice(plan.pack2)}
+                          </p>
                         </div>
                         <div className="text-center">
                           <p className="text-sm text-muted-foreground mb-2">3 {t("viewPlans.packs")}</p>
-                          <p className="text-2xl font-bold text-primary">{formatPrice(plan.pack3)}</p>
+                          <p className="text-2xl font-bold text-primary">
+                            {isLoading ? <Skeleton className="h-8 w-16 mx-auto" /> : formatPrice(plan.pack3)}
+                          </p>
                         </div>
                       </div>
                       <Button 
@@ -363,7 +382,9 @@ const ViewPlans = () => {
                     )}
                     <CardContent className="p-6">
                       <p className="text-sm text-muted-foreground mb-2 text-center">{pack.sessions}</p>
-                      <p className="text-3xl font-bold text-primary text-center mb-4">{formatPrice(pack.price)}</p>
+                      <p className="text-3xl font-bold text-primary text-center mb-4">
+                        {isLoading ? <Skeleton className="h-9 w-20 mx-auto" /> : formatPrice(pack.price)}
+                      </p>
                       <Button 
                         className="w-full shadow-accent-glow"
                         variant="outline"
@@ -397,7 +418,9 @@ const ViewPlans = () => {
                     )}
                     <CardContent className="p-6">
                       <p className="text-sm text-muted-foreground mb-2 text-center">{pack.sessions}</p>
-                      <p className="text-3xl font-bold text-primary text-center mb-4">{formatPrice(pack.price)}</p>
+                      <p className="text-3xl font-bold text-primary text-center mb-4">
+                        {isLoading ? <Skeleton className="h-9 w-20 mx-auto" /> : formatPrice(pack.price)}
+                      </p>
                       <Button 
                         className="w-full shadow-accent-glow"
                         variant="outline"
@@ -431,7 +454,9 @@ const ViewPlans = () => {
                     )}
                     <CardContent className="p-6">
                       <p className="text-sm text-muted-foreground mb-2 text-center">{pack.sessions}</p>
-                      <p className="text-3xl font-bold text-primary text-center mb-4">{formatPrice(pack.price)}</p>
+                      <p className="text-3xl font-bold text-primary text-center mb-4">
+                        {isLoading ? <Skeleton className="h-9 w-20 mx-auto" /> : formatPrice(pack.price)}
+                      </p>
                       <Button 
                         className="w-full shadow-accent-glow"
                         variant="outline"
@@ -465,7 +490,9 @@ const ViewPlans = () => {
                     )}
                     <CardContent className="p-6">
                       <p className="text-sm text-muted-foreground mb-2 text-center">{pack.sessions}</p>
-                      <p className="text-3xl font-bold text-primary text-center mb-4">{formatPrice(pack.price)}</p>
+                      <p className="text-3xl font-bold text-primary text-center mb-4">
+                        {isLoading ? <Skeleton className="h-9 w-20 mx-auto" /> : formatPrice(pack.price)}
+                      </p>
                       <Button 
                         className="w-full shadow-accent-glow"
                         variant="outline"
@@ -492,7 +519,9 @@ const ViewPlans = () => {
               <div className="max-w-md mx-auto">
                 <Card className="bg-card border-primary border-2">
                   <CardContent className="p-6">
-                    <p className="text-3xl font-bold text-primary text-center mb-4">{formatPrice(350)}<span className="text-lg text-muted-foreground">{t("viewPlans.perMonth")}</span></p>
+                    <p className="text-3xl font-bold text-primary text-center mb-4">
+                      {isLoading ? <Skeleton className="h-9 w-32 mx-auto" /> : <>{formatPrice(350)}<span className="text-lg text-muted-foreground">{t("viewPlans.perMonth")}</span></>}
+                    </p>
                     <ul className="space-y-2 mb-6">
                       <li className="flex items-start gap-2">
                         <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
@@ -543,7 +572,9 @@ const ViewPlans = () => {
                     {t("viewPlans.premium")}
                   </Badge>
                   <CardContent className="p-6">
-                    <p className="text-3xl font-bold text-primary text-center mb-4">{formatPrice(599)}<span className="text-lg text-muted-foreground">{t("viewPlans.perMonth")}</span></p>
+                    <p className="text-3xl font-bold text-primary text-center mb-4">
+                      {isLoading ? <Skeleton className="h-9 w-32 mx-auto" /> : <>{formatPrice(599)}<span className="text-lg text-muted-foreground">{t("viewPlans.perMonth")}</span></>}
+                    </p>
                     <ul className="space-y-2 mb-6">
                       <li className="flex items-start gap-2">
                         <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
