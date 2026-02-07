@@ -11,12 +11,17 @@ import {
 } from "@/components/ui/select";
 import { useCart } from "@/contexts/CartContext";
 import { useToast } from "@/hooks/use-toast";
+import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useTranslation } from "react-i18next";
 
 export const PricingCalculator = () => {
   const [numPacks, setNumPacks] = useState(1);
   const [duration, setDuration] = useState("1");
   const { addItem } = useCart();
   const { toast } = useToast();
+  const { formatPrice, isLoading } = useCurrencyFormat();
+  const { t } = useTranslation();
 
   const packPricing: { [key: number]: number } = {
     1: 80,
@@ -106,11 +111,17 @@ export const PricingCalculator = () => {
 
         <div className="bg-primary/10 p-6 rounded-lg border-2 border-primary">
           <div className="flex justify-between items-center mb-2">
-            <span className="text-foreground font-semibold">Total Price:</span>
-            <span className="text-4xl font-bold text-primary">£{calculatePrice()}</span>
+            <span className="text-foreground font-semibold">{t("viewPlans.totalPrice", "Total Price")}:</span>
+            <span className="text-4xl font-bold text-primary">
+              {isLoading ? (
+                <Skeleton className="h-10 w-24" />
+              ) : (
+                formatPrice(calculatePrice())
+              )}
+            </span>
           </div>
           <p className="text-xs text-muted-foreground">
-            {numPacks} pack{numPacks > 1 ? 's' : ''} × {durationMultiplier[duration]?.label}
+            {numPacks} {t("viewPlans.pack", "pack")}{numPacks > 1 ? 's' : ''} × {durationMultiplier[duration]?.label}
           </p>
         </div>
 

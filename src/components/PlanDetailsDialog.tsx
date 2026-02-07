@@ -11,6 +11,8 @@ import { toast } from "@/hooks/use-toast";
 import { useState } from "react";
 import { getStripePriceId } from "@/lib/stripePrices";
 import { useTranslation } from "react-i18next";
+import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface PlanDetails {
   id: string;
@@ -32,6 +34,7 @@ export const PlanDetailsDialog = ({ open, onOpenChange, plan }: PlanDetailsDialo
   const { t } = useTranslation();
   const { addItem } = useCart();
   const [showNotification, setShowNotification] = useState(false);
+  const { formatPrice, isLoading } = useCurrencyFormat();
 
   const handleAddToCart = () => {
     if (!plan) return;
@@ -75,7 +78,13 @@ export const PlanDetailsDialog = ({ open, onOpenChange, plan }: PlanDetailsDialo
           
           <div className="space-y-6">
             <div className="text-center">
-              <p className="text-4xl font-bold text-primary">{plan?.price}</p>
+              <p className="text-4xl font-bold text-primary">
+                {isLoading ? (
+                  <Skeleton className="h-10 w-32 mx-auto" />
+                ) : (
+                  plan?.price ? formatPrice(plan.price) : null
+                )}
+              </p>
               <p className="text-muted-foreground">{plan?.duration}</p>
               {plan?.packType && (
                 <p className="text-sm text-muted-foreground mt-1">{plan.packType}</p>

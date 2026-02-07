@@ -5,11 +5,14 @@ import { useCart } from "@/contexts/CartContext";
 import { Card, CardContent } from "@/components/ui/card";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export const CartDrawer = () => {
   const { items, removeItem, clearCart, itemCount } = useCart();
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const { formatPrice, isLoading } = useCurrencyFormat();
 
   return (
     <Sheet>
@@ -41,7 +44,13 @@ export const CartDrawer = () => {
                           <p className="text-sm text-muted-foreground">{item.packType}</p>
                         )}
                         <p className="text-sm text-muted-foreground mt-1">{t("cart.quantity")}: {item.quantity}</p>
-                        <p className="text-lg font-bold text-primary mt-2">{item.price}</p>
+                        <p className="text-lg font-bold text-primary mt-2">
+                          {isLoading ? (
+                            <Skeleton className="h-6 w-20" />
+                          ) : (
+                            formatPrice(item.price)
+                          )}
+                        </p>
                       </div>
                       <Button
                         variant="ghost"

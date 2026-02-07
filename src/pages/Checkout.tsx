@@ -14,6 +14,8 @@ import { Loader2, CreditCard, Trash2 } from "lucide-react";
 import { getStripePriceId, normalizeDuration, normalizePackType } from "@/lib/stripePrices";
 import { z } from "zod";
 import { useTranslation } from "react-i18next";
+import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
+import { Skeleton } from "@/components/ui/skeleton";
 
 // Email validation schema
 const emailSchema = z.string()
@@ -28,6 +30,7 @@ const Checkout = () => {
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
   const navigate = useNavigate();
+  const { formatPrice, isLoading: isLoadingRates } = useCurrencyFormat();
 
   const handleCheckout = async () => {
     const emailResult = emailSchema.safeParse(email);
@@ -124,10 +127,12 @@ const Checkout = () => {
 
   const calculateTotal = () => {
     return items.reduce((total, item) => {
-      const price = parseFloat(item.price.replace(/[£,]/g, ''));
+      const price = parseFloat(item.price.replace(/[£€zł,\s]/g, ''));
       return total + price * item.quantity;
     }, 0);
   };
+
+  const formattedTotal = formatPrice(calculateTotal());
 
   return (
     <div className="min-h-screen bg-background">
@@ -153,7 +158,13 @@ const Checkout = () => {
                           {item.packType && (
                             <p className="text-sm text-muted-foreground">{item.packType}</p>
                           )}
-                          <p className="text-lg font-bold text-primary mt-2">{item.price}</p>
+                          <p className="text-lg font-bold text-primary mt-2">
+                            {isLoadingRates ? (
+                              <Skeleton className="h-6 w-20" />
+                            ) : (
+                              formatPrice(item.price)
+                            )}
+                          </p>
                         </div>
                         <Button
                           variant="ghost"
@@ -173,7 +184,13 @@ const Checkout = () => {
                 <CardContent className="p-6">
                   <div className="flex justify-between items-center text-xl font-bold">
                     <span className="text-foreground">{t("checkout.total")}:</span>
-                    <span className="text-primary">£{calculateTotal().toFixed(2)}</span>
+                    <span className="text-primary">
+                      {isLoadingRates ? (
+                        <Skeleton className="h-8 w-24" />
+                      ) : (
+                        formattedTotal
+                      )}
+                    </span>
                   </div>
                 </CardContent>
               </Card>
