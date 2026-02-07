@@ -118,8 +118,8 @@ export const useCurrencyFormat = () => {
       currencyCode === "PLN" ? "pl-PL" : currencyCode === "EUR" ? "de-DE" : "en-GB"
     );
     
-    // Polish złoty traditionally goes after the number
-    if (currencyCode === "PLN") {
+    // Polish złoty and Euro traditionally go after the number
+    if (currencyCode === "PLN" || currencyCode === "EUR") {
       return `${formattedNumber} ${symbol}`;
     }
     
