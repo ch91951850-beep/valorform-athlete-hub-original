@@ -10,7 +10,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Link } from "react-router-dom";
-import logo from "@/assets/logo.jpg";
+import logo from "@/assets/logo.png";
 import heroBg from "@/assets/hero-bg.jpg";
 import { Questionnaire } from "@/components/Questionnaire";
 import { ContactForm } from "@/components/ContactForm";
