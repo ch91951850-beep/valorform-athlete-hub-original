@@ -13,7 +13,7 @@ export const Footer = () => {
           {/* Left - Brand Section */}
           <div className="flex flex-col items-center md:items-start">
             <div className="flex items-center gap-3 mb-4">
-              <img src={logo} alt="Valorform Logo" className="h-10 w-auto" />
+              <img src={logo} alt="Valorform Logo" className="h-10 w-auto rounded-lg mix-blend-lighten" />
               <span className="text-xl font-bold text-foreground">VALORFORM</span>
             </div>
             <p className="text-sm text-muted-foreground mb-2 text-center md:text-left">
