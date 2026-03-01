@@ -9,11 +9,13 @@ import { Link } from "react-router-dom";
 import { useCart } from "@/contexts/CartContext";
 import { useToast } from "@/hooks/use-toast";
 import { useTranslation } from "react-i18next";
+import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 
 const LactateTest = () => {
   const { t } = useTranslation();
   const { addItem } = useCart();
   const { toast } = useToast();
+  const { formatPrice } = useCurrencyFormat();
 
   const handleAddToCart = () => {
     addItem({
@@ -99,7 +101,7 @@ const LactateTest = () => {
                     <p className="text-muted-foreground">{t("whatWeDo.lactateTest.description")}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-4xl font-bold text-primary">£50</p>
+                    <p className="text-4xl font-bold text-primary">{formatPrice(50)}</p>
                     <p className="text-sm text-muted-foreground">{t("servicePages.perTest")}</p>
                   </div>
                 </div>

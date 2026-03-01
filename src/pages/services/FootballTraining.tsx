@@ -12,11 +12,13 @@ import { useCart } from "@/contexts/CartContext";
 import { toast } from "sonner";
 import { FOOTBALL_SESSION_PRICES, STRIPE_PRICES } from "@/lib/stripePrices";
 import { useTranslation } from "react-i18next";
+import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 
 const FootballTraining = () => {
   const { t } = useTranslation();
   const [questionnaireOpen, setQuestionnaireOpen] = useState(false);
   const { addItem } = useCart();
+  const { formatPrice } = useCurrencyFormat();
 
   const handleAddSessionToCart = (sessionType: string, price: string, priceKey: string) => {
     const priceId = FOOTBALL_SESSION_PRICES[priceKey];
@@ -54,6 +56,34 @@ const FootballTraining = () => {
       priceId,
     });
     toast.success(`Football ${packType} (${duration}) added to cart!`);
+  };
+
+  const sessionTypes = [
+    { name: "Solo Athlete", gbp: 35, key: "solo-session" },
+    { name: "Dual Force (2)", gbp: 50, key: "dual-force-session" },
+    { name: "Elite Trio (3)", gbp: 60, key: "elite-trio-session" },
+    { name: "Striker Special", gbp: 65, key: "striker-session" },
+  ];
+
+  const planPrices = {
+    "1-Pack": { "1 Month": 150, "3 Months": 405, "6 Months": 765, "12 Months": 1440 },
+    "2-Pack": { "1 Month": 250, "3 Months": 675, "6 Months": 1275, "12 Months": 2400 },
+    "3-Pack": { "1 Month": 350, "3 Months": 945, "6 Months": 1785, "12 Months": 3360 },
+  };
+
+  const renderPlanPriceRow = (packType: string, duration: string) => {
+    const gbp = planPrices[packType as keyof typeof planPrices][duration as keyof (typeof planPrices)["1-Pack"]];
+    return (
+      <div key={duration} className="flex justify-between items-center text-sm">
+        <span className="text-foreground">{duration}</span>
+        <div className="flex items-center gap-2">
+          <span className="text-primary font-bold">{formatPrice(gbp)}</span>
+          <Button size="sm" variant="outline" onClick={() => handleAddPlanToCart(packType, duration, `£${gbp}`)}>
+            <ShoppingCart className="h-3 w-3" />
+          </Button>
+        </div>
+      </div>
+    );
   };
 
   return (
@@ -123,54 +153,20 @@ const FootballTraining = () => {
               </p>
               
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-                <div className="bg-background/50 rounded-lg p-4 text-center border border-border">
-                  <h4 className="font-semibold text-foreground mb-1">Solo Athlete</h4>
-                  <p className="text-xl font-bold text-primary mb-3">£35/session</p>
-                  <Button 
-                    size="sm" 
-                    onClick={() => handleAddSessionToCart("Solo Session", "£35", "solo-session")}
-                    className="w-full"
-                  >
-                    <ShoppingCart className="h-4 w-4 mr-2" />
-                    Add to Cart
-                  </Button>
-                </div>
-                <div className="bg-background/50 rounded-lg p-4 text-center border border-border">
-                  <h4 className="font-semibold text-foreground mb-1">Dual Force (2)</h4>
-                  <p className="text-xl font-bold text-primary mb-3">£50/session</p>
-                  <Button 
-                    size="sm" 
-                    onClick={() => handleAddSessionToCart("Dual Force Session", "£50", "dual-force-session")}
-                    className="w-full"
-                  >
-                    <ShoppingCart className="h-4 w-4 mr-2" />
-                    Add to Cart
-                  </Button>
-                </div>
-                <div className="bg-background/50 rounded-lg p-4 text-center border border-border">
-                  <h4 className="font-semibold text-foreground mb-1">Elite Trio (3)</h4>
-                  <p className="text-xl font-bold text-primary mb-3">£60/session</p>
-                  <Button 
-                    size="sm" 
-                    onClick={() => handleAddSessionToCart("Elite Trio Session", "£60", "elite-trio-session")}
-                    className="w-full"
-                  >
-                    <ShoppingCart className="h-4 w-4 mr-2" />
-                    Add to Cart
-                  </Button>
-                </div>
-                <div className="bg-background/50 rounded-lg p-4 text-center border border-border">
-                  <h4 className="font-semibold text-foreground mb-1">Striker Special</h4>
-                  <p className="text-xl font-bold text-primary mb-3">£65/session</p>
-                  <Button 
-                    size="sm" 
-                    onClick={() => handleAddSessionToCart("Striker Session", "£65", "striker-session")}
-                    className="w-full"
-                  >
-                    <ShoppingCart className="h-4 w-4 mr-2" />
-                    Add to Cart
-                  </Button>
-                </div>
+                {sessionTypes.map((session) => (
+                  <div key={session.key} className="bg-background/50 rounded-lg p-4 text-center border border-border">
+                    <h4 className="font-semibold text-foreground mb-1">{session.name}</h4>
+                    <p className="text-xl font-bold text-primary mb-3">{formatPrice(session.gbp)}/session</p>
+                    <Button 
+                      size="sm" 
+                      onClick={() => handleAddSessionToCart(`${session.name} Session`, `£${session.gbp}`, session.key)}
+                      className="w-full"
+                    >
+                      <ShoppingCart className="h-4 w-4 mr-2" />
+                      Add to Cart
+                    </Button>
+                  </div>
+                ))}
               </div>
               
               <Button 
@@ -194,7 +190,7 @@ const FootballTraining = () => {
               </p>
               
               <div className="grid md:grid-cols-3 gap-6 mb-6">
-                {/* 1-Pack - Football Only */}
+                {/* 1-Pack */}
                 <Card className="bg-background/50 border-border">
                   <CardContent className="p-6">
                     <h3 className="text-xl font-bold mb-2 text-foreground">Football Training</h3>
@@ -210,44 +206,11 @@ const FootballTraining = () => {
                       <li>✓ 6mo: 1 in-person/month</li>
                       <li>✓ 12mo: 2 in-person/month</li>
                     </ul>
-                    
                     <div className="space-y-2">
-                      <div className="flex justify-between items-center text-sm">
-                        <span className="text-foreground">1 Month</span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-primary font-bold">£150</span>
-                          <Button size="sm" variant="outline" onClick={() => handleAddPlanToCart("1-Pack", "1 Month", "£150")}>
-                            <ShoppingCart className="h-3 w-3" />
-                          </Button>
-                        </div>
-                      </div>
-                      <div className="flex justify-between items-center text-sm">
-                        <span className="text-foreground">3 Months</span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-primary font-bold">£405</span>
-                          <Button size="sm" variant="outline" onClick={() => handleAddPlanToCart("1-Pack", "3 Months", "£405")}>
-                            <ShoppingCart className="h-3 w-3" />
-                          </Button>
-                        </div>
-                      </div>
-                      <div className="flex justify-between items-center text-sm">
-                        <span className="text-foreground">6 Months</span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-primary font-bold">£765</span>
-                          <Button size="sm" variant="outline" onClick={() => handleAddPlanToCart("1-Pack", "6 Months", "£765")}>
-                            <ShoppingCart className="h-3 w-3" />
-                          </Button>
-                        </div>
-                      </div>
-                      <div className="flex justify-between items-center text-sm">
-                        <span className="text-foreground">12 Months</span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-primary font-bold">£1440</span>
-                          <Button size="sm" variant="outline" onClick={() => handleAddPlanToCart("1-Pack", "12 Months", "£1440")}>
-                            <ShoppingCart className="h-3 w-3" />
-                          </Button>
-                        </div>
-                      </div>
+                      {renderPlanPriceRow("1-Pack", "1 Month")}
+                      {renderPlanPriceRow("1-Pack", "3 Months")}
+                      {renderPlanPriceRow("1-Pack", "6 Months")}
+                      {renderPlanPriceRow("1-Pack", "12 Months")}
                     </div>
                   </CardContent>
                 </Card>
@@ -268,44 +231,11 @@ const FootballTraining = () => {
                       <li>✓ 6mo: 1 in-person/month</li>
                       <li>✓ 12mo: 2 in-person/month</li>
                     </ul>
-                    
                     <div className="space-y-2">
-                      <div className="flex justify-between items-center text-sm">
-                        <span className="text-foreground">1 Month</span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-primary font-bold">£250</span>
-                          <Button size="sm" variant="outline" onClick={() => handleAddPlanToCart("2-Pack", "1 Month", "£250")}>
-                            <ShoppingCart className="h-3 w-3" />
-                          </Button>
-                        </div>
-                      </div>
-                      <div className="flex justify-between items-center text-sm">
-                        <span className="text-foreground">3 Months</span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-primary font-bold">£675</span>
-                          <Button size="sm" variant="outline" onClick={() => handleAddPlanToCart("2-Pack", "3 Months", "£675")}>
-                            <ShoppingCart className="h-3 w-3" />
-                          </Button>
-                        </div>
-                      </div>
-                      <div className="flex justify-between items-center text-sm">
-                        <span className="text-foreground">6 Months</span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-primary font-bold">£1275</span>
-                          <Button size="sm" variant="outline" onClick={() => handleAddPlanToCart("2-Pack", "6 Months", "£1275")}>
-                            <ShoppingCart className="h-3 w-3" />
-                          </Button>
-                        </div>
-                      </div>
-                      <div className="flex justify-between items-center text-sm">
-                        <span className="text-foreground">12 Months</span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-primary font-bold">£2400</span>
-                          <Button size="sm" variant="outline" onClick={() => handleAddPlanToCart("2-Pack", "12 Months", "£2400")}>
-                            <ShoppingCart className="h-3 w-3" />
-                          </Button>
-                        </div>
-                      </div>
+                      {renderPlanPriceRow("2-Pack", "1 Month")}
+                      {renderPlanPriceRow("2-Pack", "3 Months")}
+                      {renderPlanPriceRow("2-Pack", "6 Months")}
+                      {renderPlanPriceRow("2-Pack", "12 Months")}
                     </div>
                   </CardContent>
                 </Card>
@@ -326,44 +256,11 @@ const FootballTraining = () => {
                       <li>✓ 6mo: 1 in-person/month</li>
                       <li>✓ 12mo: 2 in-person/month</li>
                     </ul>
-                    
                     <div className="space-y-2">
-                      <div className="flex justify-between items-center text-sm">
-                        <span className="text-foreground">1 Month</span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-primary font-bold">£350</span>
-                          <Button size="sm" variant="outline" onClick={() => handleAddPlanToCart("3-Pack", "1 Month", "£350")}>
-                            <ShoppingCart className="h-3 w-3" />
-                          </Button>
-                        </div>
-                      </div>
-                      <div className="flex justify-between items-center text-sm">
-                        <span className="text-foreground">3 Months</span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-primary font-bold">£945</span>
-                          <Button size="sm" variant="outline" onClick={() => handleAddPlanToCart("3-Pack", "3 Months", "£945")}>
-                            <ShoppingCart className="h-3 w-3" />
-                          </Button>
-                        </div>
-                      </div>
-                      <div className="flex justify-between items-center text-sm">
-                        <span className="text-foreground">6 Months</span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-primary font-bold">£1785</span>
-                          <Button size="sm" variant="outline" onClick={() => handleAddPlanToCart("3-Pack", "6 Months", "£1785")}>
-                            <ShoppingCart className="h-3 w-3" />
-                          </Button>
-                        </div>
-                      </div>
-                      <div className="flex justify-between items-center text-sm">
-                        <span className="text-foreground">12 Months</span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-primary font-bold">£3360</span>
-                          <Button size="sm" variant="outline" onClick={() => handleAddPlanToCart("3-Pack", "12 Months", "£3360")}>
-                            <ShoppingCart className="h-3 w-3" />
-                          </Button>
-                        </div>
-                      </div>
+                      {renderPlanPriceRow("3-Pack", "1 Month")}
+                      {renderPlanPriceRow("3-Pack", "3 Months")}
+                      {renderPlanPriceRow("3-Pack", "6 Months")}
+                      {renderPlanPriceRow("3-Pack", "12 Months")}
                     </div>
                   </CardContent>
                 </Card>

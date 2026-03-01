@@ -10,10 +10,12 @@ import { useCart } from "@/contexts/CartContext";
 import { toast } from "sonner";
 import { STRIPE_PRICES } from "@/lib/stripePrices";
 import { useTranslation } from "react-i18next";
+import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 
 const GymTraining = () => {
   const { t } = useTranslation();
   const { addItem } = useCart();
+  const { formatPrice } = useCurrencyFormat();
 
   const handleAddToCart = (packType: string, duration: string, price: string) => {
     const priceId = STRIPE_PRICES.fitness[packType]?.[duration];
@@ -32,6 +34,28 @@ const GymTraining = () => {
       priceId,
     });
     toast.success(`${t("servicePages.gymTraining")} ${packType} (${duration}) ${t("common.hasBeenAdded")}`);
+  };
+
+  // GBP base prices for each pack/duration
+  const prices = {
+    "1-Pack": { "1 Month": 65, "3 Months": 175, "6 Months": 320, "12 Months": 620 },
+    "2-Pack": { "1 Month": 110, "3 Months": 295, "6 Months": 545, "12 Months": 1050 },
+    "3-Pack": { "1 Month": 130, "3 Months": 370, "6 Months": 680, "12 Months": 1200 },
+  };
+
+  const renderPriceRow = (packType: string, durationKey: string, duration: string) => {
+    const gbpAmount = prices[packType as keyof typeof prices][duration as keyof (typeof prices)["1-Pack"]];
+    return (
+      <div key={duration} className="flex justify-between items-center text-sm">
+        <span className="text-foreground">{t(durationKey)}</span>
+        <div className="flex items-center gap-2">
+          <span className="text-primary font-bold">{formatPrice(gbpAmount)}</span>
+          <Button size="sm" variant="outline" onClick={() => handleAddToCart(packType, duration, `£${gbpAmount}`)}>
+            <ShoppingCart className="h-3 w-3" />
+          </Button>
+        </div>
+      </div>
+    );
   };
 
   return (
@@ -118,42 +142,10 @@ const GymTraining = () => {
                     </ul>
                     
                     <div className="space-y-2">
-                      <div className="flex justify-between items-center text-sm">
-                        <span className="text-foreground">{t("common.1month")}</span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-primary font-bold">£65</span>
-                          <Button size="sm" variant="outline" onClick={() => handleAddToCart("1-Pack", "1 Month", "£65")}>
-                            <ShoppingCart className="h-3 w-3" />
-                          </Button>
-                        </div>
-                      </div>
-                      <div className="flex justify-between items-center text-sm">
-                        <span className="text-foreground">{t("common.3months")}</span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-primary font-bold">£175</span>
-                          <Button size="sm" variant="outline" onClick={() => handleAddToCart("1-Pack", "3 Months", "£175")}>
-                            <ShoppingCart className="h-3 w-3" />
-                          </Button>
-                        </div>
-                      </div>
-                      <div className="flex justify-between items-center text-sm">
-                        <span className="text-foreground">{t("common.6months")}</span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-primary font-bold">£320</span>
-                          <Button size="sm" variant="outline" onClick={() => handleAddToCart("1-Pack", "6 Months", "£320")}>
-                            <ShoppingCart className="h-3 w-3" />
-                          </Button>
-                        </div>
-                      </div>
-                      <div className="flex justify-between items-center text-sm">
-                        <span className="text-foreground">{t("common.12months")}</span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-primary font-bold">£620</span>
-                          <Button size="sm" variant="outline" onClick={() => handleAddToCart("1-Pack", "12 Months", "£620")}>
-                            <ShoppingCart className="h-3 w-3" />
-                          </Button>
-                        </div>
-                      </div>
+                      {renderPriceRow("1-Pack", "common.1month", "1 Month")}
+                      {renderPriceRow("1-Pack", "common.3months", "3 Months")}
+                      {renderPriceRow("1-Pack", "common.6months", "6 Months")}
+                      {renderPriceRow("1-Pack", "common.12months", "12 Months")}
                     </div>
                   </CardContent>
                 </Card>
@@ -176,42 +168,10 @@ const GymTraining = () => {
                     </ul>
                     
                     <div className="space-y-2">
-                      <div className="flex justify-between items-center text-sm">
-                        <span className="text-foreground">{t("common.1month")}</span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-primary font-bold">£110</span>
-                          <Button size="sm" variant="outline" onClick={() => handleAddToCart("2-Pack", "1 Month", "£110")}>
-                            <ShoppingCart className="h-3 w-3" />
-                          </Button>
-                        </div>
-                      </div>
-                      <div className="flex justify-between items-center text-sm">
-                        <span className="text-foreground">{t("common.3months")}</span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-primary font-bold">£295</span>
-                          <Button size="sm" variant="outline" onClick={() => handleAddToCart("2-Pack", "3 Months", "£295")}>
-                            <ShoppingCart className="h-3 w-3" />
-                          </Button>
-                        </div>
-                      </div>
-                      <div className="flex justify-between items-center text-sm">
-                        <span className="text-foreground">{t("common.6months")}</span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-primary font-bold">£545</span>
-                          <Button size="sm" variant="outline" onClick={() => handleAddToCart("2-Pack", "6 Months", "£545")}>
-                            <ShoppingCart className="h-3 w-3" />
-                          </Button>
-                        </div>
-                      </div>
-                      <div className="flex justify-between items-center text-sm">
-                        <span className="text-foreground">{t("common.12months")}</span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-primary font-bold">£1050</span>
-                          <Button size="sm" variant="outline" onClick={() => handleAddToCart("2-Pack", "12 Months", "£1050")}>
-                            <ShoppingCart className="h-3 w-3" />
-                          </Button>
-                        </div>
-                      </div>
+                      {renderPriceRow("2-Pack", "common.1month", "1 Month")}
+                      {renderPriceRow("2-Pack", "common.3months", "3 Months")}
+                      {renderPriceRow("2-Pack", "common.6months", "6 Months")}
+                      {renderPriceRow("2-Pack", "common.12months", "12 Months")}
                     </div>
                   </CardContent>
                 </Card>
@@ -234,42 +194,10 @@ const GymTraining = () => {
                     </ul>
                     
                     <div className="space-y-2">
-                      <div className="flex justify-between items-center text-sm">
-                        <span className="text-foreground">{t("common.1month")}</span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-primary font-bold">£130</span>
-                          <Button size="sm" variant="outline" onClick={() => handleAddToCart("3-Pack", "1 Month", "£130")}>
-                            <ShoppingCart className="h-3 w-3" />
-                          </Button>
-                        </div>
-                      </div>
-                      <div className="flex justify-between items-center text-sm">
-                        <span className="text-foreground">{t("common.3months")}</span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-primary font-bold">£370</span>
-                          <Button size="sm" variant="outline" onClick={() => handleAddToCart("3-Pack", "3 Months", "£370")}>
-                            <ShoppingCart className="h-3 w-3" />
-                          </Button>
-                        </div>
-                      </div>
-                      <div className="flex justify-between items-center text-sm">
-                        <span className="text-foreground">{t("common.6months")}</span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-primary font-bold">£680</span>
-                          <Button size="sm" variant="outline" onClick={() => handleAddToCart("3-Pack", "6 Months", "£680")}>
-                            <ShoppingCart className="h-3 w-3" />
-                          </Button>
-                        </div>
-                      </div>
-                      <div className="flex justify-between items-center text-sm">
-                        <span className="text-foreground">{t("common.12months")}</span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-primary font-bold">£1200</span>
-                          <Button size="sm" variant="outline" onClick={() => handleAddToCart("3-Pack", "12 Months", "£1200")}>
-                            <ShoppingCart className="h-3 w-3" />
-                          </Button>
-                        </div>
-                      </div>
+                      {renderPriceRow("3-Pack", "common.1month", "1 Month")}
+                      {renderPriceRow("3-Pack", "common.3months", "3 Months")}
+                      {renderPriceRow("3-Pack", "common.6months", "6 Months")}
+                      {renderPriceRow("3-Pack", "common.12months", "12 Months")}
                     </div>
                   </CardContent>
                 </Card>

@@ -12,6 +12,7 @@ import { useEffect, useState } from "react";
 import { DurationSelectionDialog } from "@/components/DurationSelectionDialog";
 import { getElitePriceId, getPremiumElitePriceId } from "@/lib/stripePrices";
 import { useTranslation } from "react-i18next";
+import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 
 interface PlanConfig {
   name: string;
@@ -24,6 +25,7 @@ const EliteAthletesCategory = () => {
   const { addItem } = useCart();
   const { toast } = useToast();
   const { t } = useTranslation();
+  const { formatPrice } = useCurrencyFormat();
 
   useEffect(() => {
     if (window.location.hash === '#pricing') {
@@ -45,10 +47,10 @@ const EliteAthletesCategory = () => {
       packType: "1-Pack",
       isPremium: false,
       options: [
-        { duration: "1 Month", price: "£150" },
-        { duration: "3 Months", price: "£405", discount: "10% off" },
-        { duration: "6 Months", price: "£765", discount: "15% off" },
-        { duration: "12 Months", price: "£1440", discount: "20% off" },
+        { duration: "1 Month", price: formatPrice(150) },
+        { duration: "3 Months", price: formatPrice(405), discount: "10% off" },
+        { duration: "6 Months", price: formatPrice(765), discount: "15% off" },
+        { duration: "12 Months", price: formatPrice(1440), discount: "20% off" },
       ],
     },
     "elite-2-pack": {
@@ -56,10 +58,10 @@ const EliteAthletesCategory = () => {
       packType: "2-Pack",
       isPremium: false,
       options: [
-        { duration: "1 Month", price: "£250" },
-        { duration: "3 Months", price: "£675", discount: "10% off" },
-        { duration: "6 Months", price: "£1275", discount: "15% off" },
-        { duration: "12 Months", price: "£2400", discount: "20% off" },
+        { duration: "1 Month", price: formatPrice(250) },
+        { duration: "3 Months", price: formatPrice(675), discount: "10% off" },
+        { duration: "6 Months", price: formatPrice(1275), discount: "15% off" },
+        { duration: "12 Months", price: formatPrice(2400), discount: "20% off" },
       ],
     },
     "elite-3-pack": {
@@ -67,10 +69,10 @@ const EliteAthletesCategory = () => {
       packType: "3-Pack",
       isPremium: false,
       options: [
-        { duration: "1 Month", price: "£350" },
-        { duration: "3 Months", price: "£945", discount: "10% off" },
-        { duration: "6 Months", price: "£1785", discount: "15% off" },
-        { duration: "12 Months", price: "£3360", discount: "20% off" },
+        { duration: "1 Month", price: formatPrice(350) },
+        { duration: "3 Months", price: formatPrice(945), discount: "10% off" },
+        { duration: "6 Months", price: formatPrice(1785), discount: "15% off" },
+        { duration: "12 Months", price: formatPrice(3360), discount: "20% off" },
       ],
     },
     "premium-1-pack": {
@@ -78,10 +80,10 @@ const EliteAthletesCategory = () => {
       packType: "1-Pack",
       isPremium: true,
       options: [
-        { duration: "1 Month", price: "£260" },
-        { duration: "3 Months", price: "£702", discount: "10% off" },
-        { duration: "6 Months", price: "£1326", discount: "15% off" },
-        { duration: "12 Months", price: "£2496", discount: "20% off" },
+        { duration: "1 Month", price: formatPrice(260) },
+        { duration: "3 Months", price: formatPrice(702), discount: "10% off" },
+        { duration: "6 Months", price: formatPrice(1326), discount: "15% off" },
+        { duration: "12 Months", price: formatPrice(2496), discount: "20% off" },
       ],
     },
     "premium-2-pack": {
@@ -89,10 +91,10 @@ const EliteAthletesCategory = () => {
       packType: "2-Pack",
       isPremium: true,
       options: [
-        { duration: "1 Month", price: "£450" },
-        { duration: "3 Months", price: "£1215", discount: "10% off" },
-        { duration: "6 Months", price: "£2295", discount: "15% off" },
-        { duration: "12 Months", price: "£4320", discount: "20% off" },
+        { duration: "1 Month", price: formatPrice(450) },
+        { duration: "3 Months", price: formatPrice(1215), discount: "10% off" },
+        { duration: "6 Months", price: formatPrice(2295), discount: "15% off" },
+        { duration: "12 Months", price: formatPrice(4320), discount: "20% off" },
       ],
     },
     "premium-3-pack": {
@@ -100,10 +102,10 @@ const EliteAthletesCategory = () => {
       packType: "3-Pack",
       isPremium: true,
       options: [
-        { duration: "1 Month", price: "£620" },
-        { duration: "3 Months", price: "£1674", discount: "10% off" },
-        { duration: "6 Months", price: "£3162", discount: "15% off" },
-        { duration: "12 Months", price: "£5952", discount: "20% off" },
+        { duration: "1 Month", price: formatPrice(620) },
+        { duration: "3 Months", price: formatPrice(1674), discount: "10% off" },
+        { duration: "6 Months", price: formatPrice(3162), discount: "15% off" },
+        { duration: "12 Months", price: formatPrice(5952), discount: "20% off" },
       ],
     },
   };
@@ -115,21 +117,13 @@ const EliteAthletesCategory = () => {
 
   const handleAddToCart = (duration: string, price: string) => {
     if (!selectedPlan) return;
-    
-    // Get the correct price ID based on whether it's premium or standard elite
     const priceId = selectedPlan.isPremium
       ? getPremiumElitePriceId(selectedPlan.packType, duration)
       : getElitePriceId(selectedPlan.packType, duration);
-    
     if (!priceId) {
-      toast({
-        title: "Error",
-        description: "Price not found. Please try again.",
-        variant: "destructive",
-      });
+      toast({ title: "Error", description: "Price not found. Please try again.", variant: "destructive" });
       return;
     }
-    
     addItem({
       id: `elite-${selectedPlan.name}-${duration}`,
       name: `Elite Athlete - ${selectedPlan.name}`,
@@ -140,11 +134,81 @@ const EliteAthletesCategory = () => {
       quantity: 1,
       priceId,
     });
-    toast({
-      title: "Added to cart!",
-      description: `${selectedPlan.name} (${duration}) has been added to your cart.`,
-    });
+    toast({ title: "Added to cart!", description: `${selectedPlan.name} (${duration}) has been added to your cart.` });
   };
+
+  // Elite pricing data (GBP base)
+  const elitePrices = [
+    { key: "1-Pack", prices: [150, 405, 765, 1440] },
+    { key: "2-Pack", prices: [250, 675, 1275, 2400] },
+    { key: "3-Pack", prices: [350, 945, 1785, 3360] },
+  ];
+  const premiumPrices = [
+    { key: "1-Pack", prices: [260, 702, 1326, 2496] },
+    { key: "2-Pack", prices: [450, 1215, 2295, 4320] },
+    { key: "3-Pack", prices: [620, 1674, 3162, 5952] },
+  ];
+  const durations = ["common.1month", "common.3months", "common.6months", "common.12months"];
+  const discounts = ["", "categories.eliteAthletes.off10", "categories.eliteAthletes.off15", "categories.eliteAthletes.off20"];
+
+  const renderPriceList = (pricesArr: number[]) => (
+    <div className="space-y-3">
+      {pricesArr.map((price, i) => (
+        <div key={i} className="flex justify-between items-center">
+          <div>
+            <span className="text-foreground">{t(durations[i])}</span>
+            {discounts[i] && <span className="text-xs text-primary ml-2">({t(discounts[i])})</span>}
+          </div>
+          <span className="text-2xl font-bold text-primary">{formatPrice(price)}</span>
+        </div>
+      ))}
+    </div>
+  );
+
+  const elitePackNames = [
+    { dialogKey: "elite-1-pack", label: "1-Pack", title: t("categories.eliteAthletes.singleComponent"), desc: t("categories.eliteAthletes.singleComponentDesc"), features: [
+      `1 ${t("categories.eliteAthletes.inPersonSession")}`, t("categories.eliteAthletes.weeklyCheckups"), t("categories.eliteAthletes.detailedNotes"), t("categories.eliteAthletes.continuousAdjustments")
+    ]},
+    { dialogKey: "elite-2-pack", label: "2-Pack", title: t("categories.eliteAthletes.twoComponents"), desc: t("categories.eliteAthletes.twoComponentsDesc"), features: [
+      `2 ${t("categories.eliteAthletes.inPersonSessions")}`, t("categories.eliteAthletes.weeklyCheckups"), t("categories.eliteAthletes.dualTracking"), t("categories.eliteAthletes.integratedAdjustments")
+    ]},
+    { dialogKey: "elite-3-pack", label: "3-Pack", title: t("categories.eliteAthletes.completePackage"), desc: t("categories.eliteAthletes.completePackageDesc"), features: [
+      `3 ${t("categories.eliteAthletes.inPersonSessions")}`, t("categories.eliteAthletes.weeklyCheckups"), t("categories.eliteAthletes.holisticTracking"), t("categories.eliteAthletes.fullIntegration")
+    ]},
+  ];
+
+  const premiumPackNames = [
+    { dialogKey: "premium-1-pack", label: "1-Pack", title: t("categories.eliteAthletes.singleComponent"), desc: t("categories.eliteAthletes.singleComponentDesc"), features: [
+      `2 ${t("categories.eliteAthletes.inPersonSessions")}`, t("categories.eliteAthletes.weeklyCheckups"), t("categories.eliteAthletes.detailedNotes"), t("categories.eliteAthletes.premiumSupport")
+    ]},
+    { dialogKey: "premium-2-pack", label: "2-Pack", title: t("categories.eliteAthletes.twoComponents"), desc: t("categories.eliteAthletes.twoComponentsDesc"), features: [
+      `4 ${t("categories.eliteAthletes.inPersonSessions")}`, t("categories.eliteAthletes.weeklyCheckups"), t("categories.eliteAthletes.dualTracking"), t("categories.eliteAthletes.premiumSupport")
+    ]},
+    { dialogKey: "premium-3-pack", label: "3-Pack", title: t("categories.eliteAthletes.completePackage"), desc: t("categories.eliteAthletes.completePackageDesc"), features: [
+      `6 ${t("categories.eliteAthletes.inPersonSessions")}`, t("categories.eliteAthletes.weeklyCheckups"), t("categories.eliteAthletes.holisticTracking"), t("categories.eliteAthletes.premiumSupport")
+    ]},
+  ];
+
+  const renderPackCard = (pack: typeof elitePackNames[0], pricesArr: number[], highlighted: boolean) => (
+    <Card key={pack.dialogKey} className={`bg-card ${highlighted ? 'border-primary border-2' : 'border-border'}`}>
+      <CardContent className="p-8">
+        <div className="mb-4">
+          <span className="text-sm font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">{pack.label}</span>
+        </div>
+        <h3 className="text-2xl font-bold mb-4 text-foreground">{pack.title}</h3>
+        <p className="text-muted-foreground mb-6">{pack.desc}</p>
+        <ul className="space-y-2 text-sm text-muted-foreground mb-6">
+          {pack.features.map((f, i) => (
+            <li key={i} className="flex items-start"><span className="text-primary mr-2">✓</span><span>{f}</span></li>
+          ))}
+        </ul>
+        {renderPriceList(pricesArr)}
+        <Button className="w-full mt-6" onClick={() => handleOpenDialog(pack.dialogKey)}>
+          {t("categories.eliteAthletes.selectPlan")}
+        </Button>
+      </CardContent>
+    </Card>
+  );
 
   return (
     <div className="min-h-screen bg-background">
@@ -152,9 +216,7 @@ const EliteAthletesCategory = () => {
       
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-6xl">
-          <h1 className="text-5xl md:text-6xl font-bold mb-6 text-foreground">
-            {t("categories.eliteAthletes.title")}
-          </h1>
+          <h1 className="text-5xl md:text-6xl font-bold mb-6 text-foreground">{t("categories.eliteAthletes.title")}</h1>
           
           <div className="grid md:grid-cols-2 gap-6 mb-8">
             <img src={eliteImage1} alt="Elite Athlete Training" className="w-full h-64 object-cover rounded-lg shadow-lg" />
@@ -164,440 +226,29 @@ const EliteAthletesCategory = () => {
           <Card className="bg-card border-border mb-12">
             <CardContent className="p-8">
               <h2 className="text-2xl font-bold mb-4 text-primary">{t("categories.eliteAthletes.whoAreYou")}</h2>
-              <p className="text-muted-foreground mb-6 leading-relaxed">
-                {t("categories.eliteAthletes.whoAreYouText")}
-              </p>
-              
+              <p className="text-muted-foreground mb-6 leading-relaxed">{t("categories.eliteAthletes.whoAreYouText")}</p>
               <h2 className="text-2xl font-bold mb-4 text-primary">{t("categories.eliteAthletes.whatThisMeans")}</h2>
-              <p className="text-muted-foreground mb-6 leading-relaxed">
-                {t("categories.eliteAthletes.whatThisMeansText")}
-              </p>
-              
+              <p className="text-muted-foreground mb-6 leading-relaxed">{t("categories.eliteAthletes.whatThisMeansText")}</p>
               <h2 className="text-2xl font-bold mb-4 text-primary">{t("categories.eliteAthletes.yourBenefits")}</h2>
-              <p className="text-muted-foreground leading-relaxed">
-                {t("categories.eliteAthletes.yourBenefitsText")}
-              </p>
+              <p className="text-muted-foreground leading-relaxed">{t("categories.eliteAthletes.yourBenefitsText")}</p>
             </CardContent>
           </Card>
 
-          <h2 id="pricing" className="text-3xl font-bold mb-4 text-center text-foreground">
-            {t("categories.eliteAthletes.eliteTrainingTitle")}
-          </h2>
-          <p className="text-center text-muted-foreground mb-12 max-w-3xl mx-auto">
-            {t("categories.eliteAthletes.eliteTrainingDesc")}
-          </p>
+          <h2 id="pricing" className="text-3xl font-bold mb-4 text-center text-foreground">{t("categories.eliteAthletes.eliteTrainingTitle")}</h2>
+          <p className="text-center text-muted-foreground mb-12 max-w-3xl mx-auto">{t("categories.eliteAthletes.eliteTrainingDesc")}</p>
 
           <div className="grid md:grid-cols-3 gap-6 mb-16">
-            {/* 1-Pack */}
-            <Card className="bg-card border-border">
-              <CardContent className="p-8">
-                <div className="mb-4">
-                  <span className="text-sm font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">
-                    1-Pack
-                  </span>
-                </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground">{t("categories.eliteAthletes.singleComponent")}</h3>
-                <p className="text-muted-foreground mb-6">
-                  {t("categories.eliteAthletes.singleComponentDesc")}
-                </p>
-                <ul className="space-y-2 text-sm text-muted-foreground mb-6">
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>1 {t("categories.eliteAthletes.inPersonSession")}</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.eliteAthletes.weeklyCheckups")}</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.eliteAthletes.detailedNotes")}</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.eliteAthletes.continuousAdjustments")}</span>
-                  </li>
-                </ul>
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center">
-                    <span className="text-foreground">{t("common.1month")}</span>
-                    <span className="text-2xl font-bold text-primary">£150</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <div>
-                      <span className="text-foreground">{t("common.3months")}</span>
-                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off10")})</span>
-                    </div>
-                    <span className="text-2xl font-bold text-primary">£405</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <div>
-                      <span className="text-foreground">{t("common.6months")}</span>
-                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off15")})</span>
-                    </div>
-                    <span className="text-2xl font-bold text-primary">£765</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <div>
-                      <span className="text-foreground">{t("common.12months")}</span>
-                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off20")})</span>
-                    </div>
-                    <span className="text-2xl font-bold text-primary">£1440</span>
-                  </div>
-                </div>
-                <Button 
-                  className="w-full mt-6"
-                  onClick={() => handleOpenDialog("elite-1-pack")}
-                >
-                  {t("categories.eliteAthletes.selectPlan")}
-                </Button>
-              </CardContent>
-            </Card>
-
-            {/* 2-Pack */}
-            <Card className="bg-card border-primary border-2">
-              <CardContent className="p-8">
-                <div className="mb-4">
-                  <span className="text-sm font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">
-                    2-Pack
-                  </span>
-                </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground">{t("categories.eliteAthletes.twoComponents")}</h3>
-                <p className="text-muted-foreground mb-6">
-                  {t("categories.eliteAthletes.twoComponentsDesc")}
-                </p>
-                <ul className="space-y-2 text-sm text-muted-foreground mb-6">
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>2 {t("categories.eliteAthletes.inPersonSessions")}</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.eliteAthletes.weeklyCheckups")}</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.eliteAthletes.dualTracking")}</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.eliteAthletes.integratedAdjustments")}</span>
-                  </li>
-                </ul>
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center">
-                    <span className="text-foreground">{t("common.1month")}</span>
-                    <span className="text-2xl font-bold text-primary">£250</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <div>
-                      <span className="text-foreground">{t("common.3months")}</span>
-                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off10")})</span>
-                    </div>
-                    <span className="text-2xl font-bold text-primary">£675</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <div>
-                      <span className="text-foreground">{t("common.6months")}</span>
-                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off15")})</span>
-                    </div>
-                    <span className="text-2xl font-bold text-primary">£1275</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <div>
-                      <span className="text-foreground">{t("common.12months")}</span>
-                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off20")})</span>
-                    </div>
-                    <span className="text-2xl font-bold text-primary">£2400</span>
-                  </div>
-                </div>
-                <Button 
-                  className="w-full mt-6"
-                  onClick={() => handleOpenDialog("elite-2-pack")}
-                >
-                  {t("categories.eliteAthletes.selectPlan")}
-                </Button>
-              </CardContent>
-            </Card>
-
-            {/* 3-Pack */}
-            <Card className="bg-card border-border">
-              <CardContent className="p-8">
-                <div className="mb-4">
-                  <span className="text-sm font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">
-                    3-Pack
-                  </span>
-                </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground">{t("categories.eliteAthletes.completePackage")}</h3>
-                <p className="text-muted-foreground mb-6">
-                  {t("categories.eliteAthletes.completePackageDesc")}
-                </p>
-                <ul className="space-y-2 text-sm text-muted-foreground mb-6">
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>3 {t("categories.eliteAthletes.inPersonSessions")}</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.eliteAthletes.weeklyCheckups")}</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.eliteAthletes.holisticTracking")}</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.eliteAthletes.fullIntegration")}</span>
-                  </li>
-                </ul>
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center">
-                    <span className="text-foreground">{t("common.1month")}</span>
-                    <span className="text-2xl font-bold text-primary">£350</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <div>
-                      <span className="text-foreground">{t("common.3months")}</span>
-                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off10")})</span>
-                    </div>
-                    <span className="text-2xl font-bold text-primary">£945</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <div>
-                      <span className="text-foreground">{t("common.6months")}</span>
-                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off15")})</span>
-                    </div>
-                    <span className="text-2xl font-bold text-primary">£1785</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <div>
-                      <span className="text-foreground">{t("common.12months")}</span>
-                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off20")})</span>
-                    </div>
-                    <span className="text-2xl font-bold text-primary">£3360</span>
-                  </div>
-                </div>
-                <Button 
-                  className="w-full mt-6"
-                  onClick={() => handleOpenDialog("elite-3-pack")}
-                >
-                  {t("categories.eliteAthletes.selectPlan")}
-                </Button>
-              </CardContent>
-            </Card>
+            {elitePackNames.map((pack, i) => renderPackCard(pack, elitePrices[i].prices, i === 1))}
           </div>
 
-          <h2 className="text-3xl font-bold mb-4 text-center text-foreground">
-            {t("categories.eliteAthletes.premiumEliteTitle")}
-          </h2>
-          <p className="text-center text-muted-foreground mb-12 max-w-3xl mx-auto">
-            {t("categories.eliteAthletes.premiumEliteDesc")}
-          </p>
+          <h2 className="text-3xl font-bold mb-4 text-center text-foreground">{t("categories.eliteAthletes.premiumEliteTitle")}</h2>
+          <p className="text-center text-muted-foreground mb-12 max-w-3xl mx-auto">{t("categories.eliteAthletes.premiumEliteDesc")}</p>
 
-          <div className="grid md:grid-cols-3 gap-6 mb-12">
-            {/* Premium 1-Pack */}
-            <Card className="bg-card border-border">
-              <CardContent className="p-8">
-                <div className="mb-4">
-                  <span className="text-sm font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">
-                    Premium 1-Pack
-                  </span>
-                </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground">{t("categories.eliteAthletes.singleComponent")}</h3>
-                <p className="text-muted-foreground mb-6">
-                  {t("categories.eliteAthletes.premiumSingleDesc")}
-                </p>
-                <ul className="space-y-2 text-sm text-muted-foreground mb-6">
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.eliteAthletes.inPersonTotal2")}</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.eliteAthletes.weeklyCheckups")}</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.eliteAthletes.intensiveMonitoring")}</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.eliteAthletes.rapidAdjustments")}</span>
-                  </li>
-                </ul>
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center">
-                    <span className="text-foreground">{t("common.1month")}</span>
-                    <span className="text-2xl font-bold text-primary">£260</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <div>
-                      <span className="text-foreground">{t("common.3months")}</span>
-                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off10")})</span>
-                    </div>
-                    <span className="text-2xl font-bold text-primary">£702</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <div>
-                      <span className="text-foreground">{t("common.6months")}</span>
-                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off15")})</span>
-                    </div>
-                    <span className="text-2xl font-bold text-primary">£1326</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <div>
-                      <span className="text-foreground">{t("common.12months")}</span>
-                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off20")})</span>
-                    </div>
-                    <span className="text-2xl font-bold text-primary">£2496</span>
-                  </div>
-                </div>
-                <Button 
-                  className="w-full mt-6"
-                  onClick={() => handleOpenDialog("premium-1-pack")}
-                >
-                  {t("categories.eliteAthletes.selectPlan")}
-                </Button>
-              </CardContent>
-            </Card>
-
-            {/* Premium 2-Pack */}
-            <Card className="bg-card border-primary border-2">
-              <CardContent className="p-8">
-                <div className="mb-4">
-                  <span className="text-sm font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">
-                    Premium 2-Pack
-                  </span>
-                </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground">{t("categories.eliteAthletes.twoComponents")}</h3>
-                <p className="text-muted-foreground mb-6">
-                  {t("categories.eliteAthletes.premiumTwoDesc")}
-                </p>
-                <ul className="space-y-2 text-sm text-muted-foreground mb-6">
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.eliteAthletes.inPersonTotal4")}</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.eliteAthletes.weeklyCheckups")}</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.eliteAthletes.dualIntensiveTracking")}</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.eliteAthletes.synchronizedProgramming")}</span>
-                  </li>
-                </ul>
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center">
-                    <span className="text-foreground">{t("common.1month")}</span>
-                    <span className="text-2xl font-bold text-primary">£450</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <div>
-                      <span className="text-foreground">{t("common.3months")}</span>
-                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off10")})</span>
-                    </div>
-                    <span className="text-2xl font-bold text-primary">£1215</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <div>
-                      <span className="text-foreground">{t("common.6months")}</span>
-                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off15")})</span>
-                    </div>
-                    <span className="text-2xl font-bold text-primary">£2295</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <div>
-                      <span className="text-foreground">{t("common.12months")}</span>
-                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off20")})</span>
-                    </div>
-                    <span className="text-2xl font-bold text-primary">£4320</span>
-                  </div>
-                </div>
-                <Button 
-                  className="w-full mt-6"
-                  onClick={() => handleOpenDialog("premium-2-pack")}
-                >
-                  {t("categories.eliteAthletes.selectPlan")}
-                </Button>
-              </CardContent>
-            </Card>
-
-            {/* Premium 3-Pack */}
-            <Card className="bg-card border-border">
-              <CardContent className="p-8">
-                <div className="mb-4">
-                  <span className="text-sm font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">
-                    Premium 3-Pack
-                  </span>
-                </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground">{t("categories.eliteAthletes.completeElitePackage")}</h3>
-                <p className="text-muted-foreground mb-6">
-                  {t("categories.eliteAthletes.completeElitePackageDesc")}
-                </p>
-                <ul className="space-y-2 text-sm text-muted-foreground mb-6">
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.eliteAthletes.inPersonTotal6")}</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.eliteAthletes.weeklyCheckups")}</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.eliteAthletes.completeIntensiveMonitoring")}</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.eliteAthletes.fullHolisticIntegration")}</span>
-                  </li>
-                </ul>
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center">
-                    <span className="text-foreground">{t("common.1month")}</span>
-                    <span className="text-2xl font-bold text-primary">£650</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <div>
-                      <span className="text-foreground">{t("common.3months")}</span>
-                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off10")})</span>
-                    </div>
-                    <span className="text-2xl font-bold text-primary">£1755</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <div>
-                      <span className="text-foreground">{t("common.6months")}</span>
-                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off15")})</span>
-                    </div>
-                    <span className="text-2xl font-bold text-primary">£3315</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <div>
-                      <span className="text-foreground">{t("common.12months")}</span>
-                      <span className="text-xs text-primary ml-2">({t("categories.eliteAthletes.off20")})</span>
-                    </div>
-                    <span className="text-2xl font-bold text-primary">£6240</span>
-                  </div>
-                </div>
-                <Button 
-                  className="w-full mt-6"
-                  onClick={() => handleOpenDialog("premium-3-pack")}
-                >
-                  {t("categories.eliteAthletes.selectPlan")}
-                </Button>
-              </CardContent>
-            </Card>
+          <div className="grid md:grid-cols-3 gap-6 mb-16">
+            {premiumPackNames.map((pack, i) => renderPackCard(pack, premiumPrices[i].prices, i === 1))}
           </div>
 
-          <h2 className="text-3xl font-bold mb-8 text-center text-foreground">
-            {t("categories.eliteAthletes.contactUs")}
-          </h2>
-
+          <h2 className="text-3xl font-bold mb-8 text-center text-foreground">{t("categories.eliteAthletes.contactUs")}</h2>
           <Card className="bg-card border-border">
             <CardContent className="p-8">
               <ContactForm showCategorySelection={true} />

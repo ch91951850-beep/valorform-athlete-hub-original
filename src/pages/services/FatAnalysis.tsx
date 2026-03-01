@@ -9,10 +9,12 @@ import { Link } from "react-router-dom";
 import { useCart } from "@/contexts/CartContext";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
+import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 
 const FatAnalysis = () => {
   const { t } = useTranslation();
   const { addItem } = useCart();
+  const { formatPrice } = useCurrencyFormat();
 
   const handleAddToCart = () => {
     addItem({
@@ -95,7 +97,7 @@ const FatAnalysis = () => {
                     <p className="text-muted-foreground">{t("whatWeDo.fatAnalysis.description")}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-4xl font-bold text-primary">£30</p>
+                    <p className="text-4xl font-bold text-primary">{formatPrice(30)}</p>
                     <p className="text-sm text-muted-foreground">{t("viewPlans.perAnalysis")}</p>
                   </div>
                 </div>

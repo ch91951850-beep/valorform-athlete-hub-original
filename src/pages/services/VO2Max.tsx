@@ -8,11 +8,13 @@ import { useToast } from "@/hooks/use-toast";
 import { Activity, TrendingUp, Target, BarChart3 } from "lucide-react";
 import vo2MaxImage from "@/assets/services/vo2-max.jpg";
 import { useTranslation } from "react-i18next";
+import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 
 const VO2Max = () => {
   const { t } = useTranslation();
   const { addItem } = useCart();
   const { toast } = useToast();
+  const { formatPrice } = useCurrencyFormat();
 
   const handleAddToCart = () => {
     addItem({
@@ -96,7 +98,7 @@ const VO2Max = () => {
                   <p className="text-sm text-muted-foreground">{t("whatWeDo.vo2Max.description")}</p>
                 </div>
                 <div className="flex items-center gap-4">
-                  <span className="text-4xl font-bold text-primary">£60</span>
+                  <span className="text-4xl font-bold text-primary">{formatPrice(60)}</span>
                   <Button onClick={handleAddToCart}>
                     {t("servicePages.addToCart")}
                   </Button>
