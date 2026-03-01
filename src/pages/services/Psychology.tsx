@@ -10,10 +10,12 @@ import { useCart } from "@/contexts/CartContext";
 import { toast } from "sonner";
 import { SERVICE_PRICES } from "@/lib/stripePrices";
 import { useTranslation } from "react-i18next";
+import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 
 const Psychology = () => {
   const { t } = useTranslation();
   const { addItem } = useCart();
+  const { formatPrice } = useCurrencyFormat();
 
   const handleAddToCart = () => {
     const priceId = SERVICE_PRICES["psychology-session"];
@@ -99,7 +101,7 @@ const Psychology = () => {
                   </div>
                   <div className="text-right flex items-center gap-4">
                     <div>
-                      <p className="text-4xl font-bold text-primary">£40</p>
+                      <p className="text-4xl font-bold text-primary">{formatPrice(40)}</p>
                       <p className="text-sm text-muted-foreground">{t("servicePages.perSession")}</p>
                     </div>
                     <Button onClick={handleAddToCart} size="lg">
