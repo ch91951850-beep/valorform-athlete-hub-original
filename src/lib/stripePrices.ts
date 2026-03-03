@@ -85,10 +85,22 @@ export const SERVICE_PRICES: { [key: string]: string } = {
 
 // Football session pack prices
 export const FOOTBALL_SESSION_PRICES: { [key: string]: string } = {
-  "solo-session": "price_1ShoppCG0ladOQmH1eKhONb3",          // £35
-  "dual-force-session": "price_1ShppxCG0ladOQmHRSOWeLPP",    // £50
-  "elite-trio-session": "price_1SiEhzCG0ladOQmH5S5p1hWo",    // £60
-  "striker-session": "price_1SiFNsCG0ladOQmHT2ZolX29",       // £65
+  "solo-1": "price_1ShoppCG0ladOQmH1eKhONb3",          // £35
+  "solo-5": "price_1ShoppCG0ladOQmH1eKhONb3",          // £170 (use solo session price)
+  "solo-10": "price_1ShoppCG0ladOQmH1eKhONb3",         // £310
+  "solo-20": "price_1ShoppCG0ladOQmH1eKhONb3",         // £590
+  "dual-1": "price_1ShppxCG0ladOQmHRSOWeLPP",          // £50
+  "dual-5": "price_1ShppxCG0ladOQmHRSOWeLPP",          // £250
+  "dual-10": "price_1ShppxCG0ladOQmHRSOWeLPP",         // £480
+  "dual-20": "price_1ShppxCG0ladOQmHRSOWeLPP",         // £920
+  "trio-1": "price_1SiEhzCG0ladOQmH5S5p1hWo",          // £60
+  "trio-5": "price_1SiEhzCG0ladOQmH5S5p1hWo",          // £300
+  "trio-10": "price_1SiEhzCG0ladOQmH5S5p1hWo",         // £570
+  "trio-20": "price_1SiEhzCG0ladOQmH5S5p1hWo",         // £1100
+  "striker-1": "price_1SiFNsCG0ladOQmHT2ZolX29",       // £65
+  "striker-5": "price_1SiFNsCG0ladOQmHT2ZolX29",       // £315
+  "striker-10": "price_1SiFNsCG0ladOQmHT2ZolX29",      // £620
+  "striker-20": "price_1SiFNsCG0ladOQmHT2ZolX29",      // £1190
 };
 
 // Premium Elite prices (2 sessions/week per component)
@@ -128,11 +140,59 @@ export function getPremiumElitePriceId(packType: string, duration: string): stri
   const normalizedDuration = normalizeDuration(duration);
   return PREMIUM_ELITE_PRICES.premium[normalizedPackType]?.[normalizedDuration] || null;
 }
+
+// Get football session price ID based on pack type and session count
+export function getFootballSessionPriceId(packType: string, sessions: string): string | null {
+  const sessionsLower = sessions.toLowerCase();
+  let sessionCount = "1";
+  if (sessionsLower.includes("5")) sessionCount = "5";
+  else if (sessionsLower.includes("10")) sessionCount = "10";
+  else if (sessionsLower.includes("20")) sessionCount = "20";
+
+  const packTypeLower = packType.toLowerCase();
+  if (packTypeLower.includes("solo")) return FOOTBALL_SESSION_PRICES[`solo-${sessionCount}`] || null;
+  if (packTypeLower.includes("dual") || packTypeLower.includes("force")) return FOOTBALL_SESSION_PRICES[`dual-${sessionCount}`] || null;
+  if (packTypeLower.includes("trio")) return FOOTBALL_SESSION_PRICES[`trio-${sessionCount}`] || null;
+  if (packTypeLower.includes("striker")) return FOOTBALL_SESSION_PRICES[`striker-${sessionCount}`] || null;
+  
+  return null;
+}
+
 export function getStripePriceId(
   category: string,
   packType: string,
   duration: string
 ): string | null {
+  // Handle Premium Elite plans
+  if (packType.toLowerCase().includes("2 in-person") || packType.toLowerCase().includes("2 präsenz") || packType.toLowerCase().includes("2 sesje") || packType.toLowerCase().includes("2 persoonlijk")) {
+    return getPremiumElitePriceId(packType, duration);
+  }
+
+  // Handle football session packs (Solo, Dual, Trio, Striker with session counts)
+  if (category === 'football') {
+    const packTypeLower = packType.toLowerCase();
+    if (packTypeLower.includes("solo") || packTypeLower.includes("dual") || packTypeLower.includes("force") || 
+        packTypeLower.includes("trio") || packTypeLower.includes("striker special")) {
+      return getFootballSessionPriceId(packType, duration);
+    }
+    // Striker Mastery and Elite No. 9 are monthly plans - no Stripe price mapping yet
+    if (packTypeLower.includes("mastery") || packTypeLower.includes("no. 9") || packTypeLower.includes("blueprint")) {
+      return null; // These need custom Stripe products
+    }
+  }
+
+  // Handle service prices
+  if (category === 'service') {
+    const packTypeLower = packType.toLowerCase();
+    if (packTypeLower.includes("vo2")) return SERVICE_PRICES["vo2max-test"];
+    if (packTypeLower.includes("body") || packTypeLower.includes("weight")) return SERVICE_PRICES["body-weight-test"];
+    if (packTypeLower.includes("lactate") || packTypeLower.includes("laktat") || packTypeLower.includes("mleczan")) return SERVICE_PRICES["lactate-test"];
+    if (packTypeLower.includes("performance") || packTypeLower.includes("leistung") || packTypeLower.includes("wydol") || packTypeLower.includes("prestatie")) return SERVICE_PRICES["performance-diagnostic"];
+    if (packTypeLower.includes("fat") || packTypeLower.includes("fett") || packTypeLower.includes("tłuszcz") || packTypeLower.includes("vet")) return SERVICE_PRICES["fat-analysis"];
+    if (packTypeLower.includes("psycho")) return SERVICE_PRICES["psychology-session"];
+    return null;
+  }
+
   const categoryPrices = STRIPE_PRICES[category.toLowerCase()];
   if (!categoryPrices) return null;
 
@@ -146,36 +206,45 @@ export function getStripePriceId(
   return packPrices[normalizedDuration] || null;
 }
 
-// Helper function to normalize duration string
+// Helper function to normalize duration string - supports EN, DE, PL, NL
 export function normalizeDuration(duration: string): string {
-  const durationLower = duration.toLowerCase();
-  if (durationLower.includes("1 month") || durationLower === "monthly") {
+  const d = duration.toLowerCase().trim();
+  
+  // Match "1 month" in all languages
+  if (d.includes("1") && (d.includes("month") || d.includes("monat") || d.includes("miesi") || d.includes("maand"))) {
     return "1 Month";
   }
-  if (durationLower.includes("3 month")) {
+  if (d === "monthly" || d === "monatlich" || d === "miesięczn" || d === "maandelijks") {
+    return "1 Month";
+  }
+  // Match "3 months"
+  if (d.includes("3") && (d.includes("month") || d.includes("monat") || d.includes("miesi") || d.includes("maand"))) {
     return "3 Months";
   }
-  if (durationLower.includes("6 month")) {
+  // Match "6 months"
+  if (d.includes("6") && (d.includes("month") || d.includes("monat") || d.includes("miesi") || d.includes("maand"))) {
     return "6 Months";
   }
-  if (durationLower.includes("12 month") || durationLower.includes("year")) {
+  // Match "12 months"
+  if ((d.includes("12") || d.includes("year") || d.includes("jahr") || d.includes("rok") || d.includes("jaar")) && 
+      (d.includes("month") || d.includes("monat") || d.includes("miesi") || d.includes("maand") || d.includes("year") || d.includes("jahr") || d.includes("rok") || d.includes("jaar"))) {
     return "12 Months";
   }
+  
   return duration;
 }
 
-// Helper function to normalize pack type
+// Helper function to normalize pack type - supports all languages
 export function normalizePackType(packType: string): string {
-  // Handle various pack type formats
-  if (packType.includes("1") && (packType.toLowerCase().includes("pack") || packType.toLowerCase().includes("session"))) {
-    return "1-Pack";
-  }
-  if (packType.includes("2") && (packType.toLowerCase().includes("pack") || packType.toLowerCase().includes("session"))) {
-    return "2-Pack";
-  }
-  if (packType.includes("3") && (packType.toLowerCase().includes("pack") || packType.toLowerCase().includes("session"))) {
-    return "3-Pack";
-  }
+  const p = packType.toLowerCase();
+  
+  // Handle various pack type formats in all languages
+  // "pack", "paket" (DE), "pakiet" (PL), "pakket" (NL), "session"
+  const isPackLike = p.includes("pack") || p.includes("paket") || p.includes("pakiet") || p.includes("pakket") || p.includes("session");
+  
+  if (p.includes("1") && isPackLike) return "1-Pack";
+  if (p.includes("2") && isPackLike) return "2-Pack";
+  if (p.includes("3") && isPackLike) return "3-Pack";
   
   // Handle "1 Pack", "2 Packs", "3 Packs" format
   if (packType === "1 Pack") return "1-Pack";
