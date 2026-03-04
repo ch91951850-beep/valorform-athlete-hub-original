@@ -33,7 +33,7 @@ const ViewPlans = () => {
   const getDuration = (durationKey: string) => t(`viewPlans.duration.${durationKey}`);
 
   const openPlanDetails = (plan: Omit<PlanDetails, 'features'>) => {
-    const features = getPlanFeatures(plan.category, plan.packType);
+    const features = getPlanFeatures(plan.category, plan.packType, t);
     setSelectedPlan({ ...plan, features });
     setDialogOpen(true);
   };

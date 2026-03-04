@@ -959,5 +959,60 @@
   "currency": {
     "symbol": "zł",
     "code": "PLN"
+  },
+  "planFeatures": {
+    "fitness": {
+      "weeklyCheckups": "Cotygodniowe 30-minutowe kontrole",
+      "progressNotes": "Notatki postępów i śledzenie",
+      "loadDietMods": "Modyfikacje obciążeń i diety",
+      "personalizedProgram": "Spersonalizowany program treningowy",
+      "trainingNutritionOrPsych": "Trening + Dieta LUB Psychologia",
+      "dualTracking": "Podwójne śledzenie postępów",
+      "trainingNutritionPsych": "Trening + Dieta + Psychologia",
+      "completeHolistic": "Całościowy rozwój holistyczny"
+    },
+    "elite": {
+      "weeklyCheckups": "Cotygodniowe 30-minutowe kontrole",
+      "detailedNotes": "Szczegółowe notatki postępów",
+      "loadDietMods": "Modyfikacje obciążeń i diety",
+      "eliteFeedback": "Feedback na poziomie elitarnym",
+      "oneInPerson": "1 sesja osobista na komponent tygodniowo",
+      "twoInPerson": "2 sesje osobiste na komponent tygodniowo",
+      "premiumSupport": "Wsparcie premium"
+    },
+    "football": {
+      "fullPeriodization": "Pełna periodyzacja",
+      "weeklyVideoBreakdown": "Tygodniowa analiza wideo (krótkie klipy)",
+      "roleSpecificCombo": "Kombinacja siłowni + boisko wg pozycji",
+      "weakFootDev": "Rozwój słabszej nogi",
+      "biweeklyTesting": "Testy wydolnościowe co 2 tygodnie",
+      "customPeriodization": "Pełna indywidualna periodyzacja",
+      "fullMatchAnalysis": "Cotygodniowa pełna analiza wideo meczu",
+      "gymPitchTesting": "Testy siłownia + boisko",
+      "nutritionGuidance": "Poradnictwo żywieniowe",
+      "psychPerformance": "Psychologiczne rutyny wydajności",
+      "unlimitedFeedback": "Nieograniczony feedback trenera",
+      "tacticalIdentity": "Budowanie tożsamości taktycznej",
+      "45minSessions": "Sesje 45-minutowe",
+      "onePerWeek": "1 sesja tygodniowo",
+      "individualCoaching": "Coaching indywidualny",
+      "personalizedDrills": "Spersonalizowane ćwiczenia",
+      "trainerSuggestions": "Sugestie trenera w cenie",
+      "twoAthletes": "Trening dla 2 sportowców",
+      "sameAge": "Sportowcy w tym samym wieku (±1 rok)",
+      "similarSkill": "Wymagany podobny poziom umiejętności",
+      "saveVsSolo": "Oszczędność w porównaniu z treningiem solo",
+      "threeAthletes": "Trening dla 3 sportowców",
+      "maxSavings": "Maksymalna oszczędność",
+      "strikerFocused": "Trening skupiony na napastniku",
+      "finishingDrills": "Ćwiczenia wykańczające",
+      "movementPatterns": "Wzorce ruchu",
+      "goalScoringTech": "Techniki strzelania bramek"
+    },
+    "default": {
+      "personalizedProgram": "Spersonalizowany program",
+      "expertGuidance": "Poradnictwo eksperckie",
+      "progressTracking": "Śledzenie postępów"
+    }
   }
 }

@@ -994,5 +994,60 @@
   "currency": {
     "symbol": "£",
     "code": "GBP"
+  },
+  "planFeatures": {
+    "fitness": {
+      "weeklyCheckups": "Weekly 30-minute check-ups",
+      "progressNotes": "Progress notes and tracking",
+      "loadDietMods": "Load and diet modifications",
+      "personalizedProgram": "Personalized training program",
+      "trainingNutritionOrPsych": "Training + Nutrition OR Psychology",
+      "dualTracking": "Dual progress tracking",
+      "trainingNutritionPsych": "Training + Nutrition + Psychology",
+      "completeHolistic": "Complete holistic development"
+    },
+    "elite": {
+      "weeklyCheckups": "Weekly 30-minute check-ups",
+      "detailedNotes": "Detailed progress notes",
+      "loadDietMods": "Load and diet modifications",
+      "eliteFeedback": "Elite-level feedback",
+      "oneInPerson": "1 in-person session per component per week",
+      "twoInPerson": "2 in-person sessions per component per week",
+      "premiumSupport": "Premium support"
+    },
+    "football": {
+      "fullPeriodization": "Full periodization",
+      "weeklyVideoBreakdown": "Weekly video breakdown (short clips)",
+      "roleSpecificCombo": "Role-specific gym + pitch combo",
+      "weakFootDev": "Weak foot development",
+      "biweeklyTesting": "Bi-weekly performance testing",
+      "customPeriodization": "Full custom periodization",
+      "fullMatchAnalysis": "Full match video analysis every week",
+      "gymPitchTesting": "Gym + pitch testing",
+      "nutritionGuidance": "Nutrition guidance",
+      "psychPerformance": "Psychological performance routines",
+      "unlimitedFeedback": "Unlimited coach feedback",
+      "tacticalIdentity": "Tactical identity building",
+      "45minSessions": "45-minute sessions",
+      "onePerWeek": "1 session per week",
+      "individualCoaching": "Individual coaching",
+      "personalizedDrills": "Personalized drills",
+      "trainerSuggestions": "Trainer suggestions included",
+      "twoAthletes": "Training for 2 athletes",
+      "sameAge": "Athletes must be same age (±1 year)",
+      "similarSkill": "Similar skill level required",
+      "saveVsSolo": "Save vs solo training",
+      "threeAthletes": "Training for 3 athletes",
+      "maxSavings": "Maximum savings",
+      "strikerFocused": "Striker-focused training",
+      "finishingDrills": "Finishing drills",
+      "movementPatterns": "Movement patterns",
+      "goalScoringTech": "Goal-scoring techniques"
+    },
+    "default": {
+      "personalizedProgram": "Personalized program",
+      "expertGuidance": "Expert guidance",
+      "progressTracking": "Progress tracking"
+    }
   }
 }

@@ -116,96 +116,97 @@ export const PlanDetailsDialog = ({ open, onOpenChange, plan }: PlanDetailsDialo
     </>
   );
 };
-
-// Plan features data
-export const getPlanFeatures = (category: string, packType: string): string[] => {
+// Plan features data - now accepts a translation function
+export const getPlanFeatures = (category: string, packType: string, t?: (key: string) => string): string[] => {
+  const tr = t || ((key: string) => key);
+  
   if (category === 'fitness') {
     const baseFeatures = [
-      "Weekly 30-minute check-ups",
-      "Progress notes and tracking",
-      "Load and diet modifications",
+      tr("planFeatures.fitness.weeklyCheckups"),
+      tr("planFeatures.fitness.progressNotes"),
+      tr("planFeatures.fitness.loadDietMods"),
     ];
     
     if (packType.includes('1 Pack') || packType.includes('1-Pack')) {
-      return [...baseFeatures, "Personalized training program"];
+      return [...baseFeatures, tr("planFeatures.fitness.personalizedProgram")];
     } else if (packType.includes('2 Pack') || packType.includes('2-Pack')) {
-      return [...baseFeatures, "Training + Nutrition OR Psychology", "Dual progress tracking"];
+      return [...baseFeatures, tr("planFeatures.fitness.trainingNutritionOrPsych"), tr("planFeatures.fitness.dualTracking")];
     } else {
-      return [...baseFeatures, "Training + Nutrition + Psychology", "Complete holistic development"];
+      return [...baseFeatures, tr("planFeatures.fitness.trainingNutritionPsych"), tr("planFeatures.fitness.completeHolistic")];
     }
   }
   
   if (category === 'elite') {
     const baseFeatures = [
-      "Weekly 30-minute check-ups",
-      "Detailed progress notes",
-      "Load and diet modifications",
-      "Elite-level feedback",
+      tr("planFeatures.elite.weeklyCheckups"),
+      tr("planFeatures.elite.detailedNotes"),
+      tr("planFeatures.elite.loadDietMods"),
+      tr("planFeatures.elite.eliteFeedback"),
     ];
     
     if (packType.includes('1 session') || packType.includes('1 In-Person')) {
-      return [...baseFeatures, "1 in-person session per component per week"];
+      return [...baseFeatures, tr("planFeatures.elite.oneInPerson")];
     } else {
-      return [...baseFeatures, "2 in-person sessions per component per week", "Premium support"];
+      return [...baseFeatures, tr("planFeatures.elite.twoInPerson"), tr("planFeatures.elite.premiumSupport")];
     }
   }
   
   if (category === 'football') {
     if (packType.includes('Striker Mastery')) {
       return [
-        "Full periodization",
-        "Weekly video breakdown (short clips)",
-        "Role-specific gym + pitch combo",
-        "Weak foot development",
-        "Bi-weekly performance testing",
+        tr("planFeatures.football.fullPeriodization"),
+        tr("planFeatures.football.weeklyVideoBreakdown"),
+        tr("planFeatures.football.roleSpecificCombo"),
+        tr("planFeatures.football.weakFootDev"),
+        tr("planFeatures.football.biweeklyTesting"),
       ];
     } else if (packType.includes('Elite No. 9')) {
       return [
-        "Full custom periodization",
-        "Full match video analysis every week",
-        "Gym + pitch testing",
-        "Nutrition guidance",
-        "Psychological performance routines",
-        "Unlimited coach feedback",
-        "Tactical identity building",
+        tr("planFeatures.football.customPeriodization"),
+        tr("planFeatures.football.fullMatchAnalysis"),
+        tr("planFeatures.football.gymPitchTesting"),
+        tr("planFeatures.football.nutritionGuidance"),
+        tr("planFeatures.football.psychPerformance"),
+        tr("planFeatures.football.unlimitedFeedback"),
+        tr("planFeatures.football.tacticalIdentity"),
       ];
     } else if (packType.includes('Solo')) {
       return [
-        "45-minute sessions",
-        "1 session per week",
-        "Individual coaching",
-        "Personalized drills",
-        "Trainer suggestions included",
+        tr("planFeatures.football.45minSessions"),
+        tr("planFeatures.football.onePerWeek"),
+        tr("planFeatures.football.individualCoaching"),
+        tr("planFeatures.football.personalizedDrills"),
+        tr("planFeatures.football.trainerSuggestions"),
       ];
     } else if (packType.includes('Dual')) {
       return [
-        "45-minute sessions",
-        "1 session per week",
-        "Training for 2 athletes",
-        "Athletes must be same age (±1 year)",
-        "Similar skill level required",
-        "Save vs solo training",
+        tr("planFeatures.football.45minSessions"),
+        tr("planFeatures.football.onePerWeek"),
+        tr("planFeatures.football.twoAthletes"),
+        tr("planFeatures.football.sameAge"),
+        tr("planFeatures.football.similarSkill"),
+        tr("planFeatures.football.saveVsSolo"),
       ];
     } else if (packType.includes('Trio')) {
       return [
-        "45-minute sessions",
-        "1 session per week",
-        "Training for 3 athletes",
-        "Athletes must be same age (±1 year)",
-        "Similar skill level required",
-        "Maximum savings",
+        tr("planFeatures.football.45minSessions"),
+        tr("planFeatures.football.onePerWeek"),
+        tr("planFeatures.football.threeAthletes"),
+        tr("planFeatures.football.sameAge"),
+        tr("planFeatures.football.similarSkill"),
+        tr("planFeatures.football.maxSavings"),
       ];
     } else if (packType.includes('Striker Special')) {
       return [
-        "45-minute sessions",
-        "1 session per week",
-        "Striker-focused training",
-        "Finishing drills",
-        "Movement patterns",
-        "Goal-scoring techniques",
+        tr("planFeatures.football.45minSessions"),
+        tr("planFeatures.football.onePerWeek"),
+        tr("planFeatures.football.strikerFocused"),
+        tr("planFeatures.football.finishingDrills"),
+        tr("planFeatures.football.movementPatterns"),
+        tr("planFeatures.football.goalScoringTech"),
       ];
     }
   }
   
-  return ["Personalized program", "Expert guidance", "Progress tracking"];
+  return [tr("planFeatures.default.personalizedProgram"), tr("planFeatures.default.expertGuidance"), tr("planFeatures.default.progressTracking")];
 };

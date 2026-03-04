@@ -959,5 +959,60 @@
   "currency": {
     "symbol": "€",
     "code": "EUR"
+  },
+  "planFeatures": {
+    "fitness": {
+      "weeklyCheckups": "Wekelijkse 30-minuten check-ups",
+      "progressNotes": "Voortgangsnotities en tracking",
+      "loadDietMods": "Belasting- en dieetaanpassingen",
+      "personalizedProgram": "Gepersonaliseerd trainingsprogramma",
+      "trainingNutritionOrPsych": "Training + Voeding OF Psychologie",
+      "dualTracking": "Dubbele voortgangsregistratie",
+      "trainingNutritionPsych": "Training + Voeding + Psychologie",
+      "completeHolistic": "Complete holistische ontwikkeling"
+    },
+    "elite": {
+      "weeklyCheckups": "Wekelijkse 30-minuten check-ups",
+      "detailedNotes": "Gedetailleerde voortgangsnotities",
+      "loadDietMods": "Belasting- en dieetaanpassingen",
+      "eliteFeedback": "Elite-niveau feedback",
+      "oneInPerson": "1 persoonlijke sessie per component per week",
+      "twoInPerson": "2 persoonlijke sessies per component per week",
+      "premiumSupport": "Premium ondersteuning"
+    },
+    "football": {
+      "fullPeriodization": "Volledige periodisering",
+      "weeklyVideoBreakdown": "Wekelijkse video-analyse (korte clips)",
+      "roleSpecificCombo": "Positiespecifieke gym- + veldcombinatie",
+      "weakFootDev": "Ontwikkeling zwakkere voet",
+      "biweeklyTesting": "Tweewekelijkse prestatietests",
+      "customPeriodization": "Volledig aangepaste periodisering",
+      "fullMatchAnalysis": "Wekelijkse volledige wedstrijdanalyse",
+      "gymPitchTesting": "Gym- + veldtests",
+      "nutritionGuidance": "Voedingsbegeleiding",
+      "psychPerformance": "Psychologische prestatie-routines",
+      "unlimitedFeedback": "Onbeperkte trainerfeedback",
+      "tacticalIdentity": "Tactische identiteitsopbouw",
+      "45minSessions": "45-minuten sessies",
+      "onePerWeek": "1 sessie per week",
+      "individualCoaching": "Individuele coaching",
+      "personalizedDrills": "Gepersonaliseerde oefeningen",
+      "trainerSuggestions": "Trainersuggesties inbegrepen",
+      "twoAthletes": "Training voor 2 atleten",
+      "sameAge": "Atleten moeten dezelfde leeftijd hebben (±1 jaar)",
+      "similarSkill": "Vergelijkbaar vaardigheidsniveau vereist",
+      "saveVsSolo": "Bespaar t.o.v. solo training",
+      "threeAthletes": "Training voor 3 atleten",
+      "maxSavings": "Maximale besparing",
+      "strikerFocused": "Spitsgericht training",
+      "finishingDrills": "Afwerkingsoefeningen",
+      "movementPatterns": "Bewegingspatronen",
+      "goalScoringTech": "Doelpunttechnieken"
+    },
+    "default": {
+      "personalizedProgram": "Gepersonaliseerd programma",
+      "expertGuidance": "Deskundige begeleiding",
+      "progressTracking": "Voortgangsregistratie"
+    }
   }
 }
