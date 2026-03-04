@@ -966,5 +966,60 @@
   "currency": {
     "symbol": "€",
     "code": "EUR"
+  },
+  "planFeatures": {
+    "fitness": {
+      "weeklyCheckups": "Wöchentliche 30-Minuten-Kontrollen",
+      "progressNotes": "Fortschrittsnotizen und Tracking",
+      "loadDietMods": "Belastungs- und Ernährungsanpassungen",
+      "personalizedProgram": "Personalisiertes Trainingsprogramm",
+      "trainingNutritionOrPsych": "Training + Ernährung ODER Psychologie",
+      "dualTracking": "Doppeltes Fortschritts-Tracking",
+      "trainingNutritionPsych": "Training + Ernährung + Psychologie",
+      "completeHolistic": "Ganzheitliche Entwicklung"
+    },
+    "elite": {
+      "weeklyCheckups": "Wöchentliche 30-Minuten-Kontrollen",
+      "detailedNotes": "Detaillierte Fortschrittsnotizen",
+      "loadDietMods": "Belastungs- und Ernährungsanpassungen",
+      "eliteFeedback": "Elite-Level-Feedback",
+      "oneInPerson": "1 persönliche Einheit pro Komponente pro Woche",
+      "twoInPerson": "2 persönliche Einheiten pro Komponente pro Woche",
+      "premiumSupport": "Premium-Support"
+    },
+    "football": {
+      "fullPeriodization": "Vollständige Periodisierung",
+      "weeklyVideoBreakdown": "Wöchentliche Videoanalyse (kurze Clips)",
+      "roleSpecificCombo": "Positionsspezifisches Gym- + Platz-Kombi",
+      "weakFootDev": "Schwacher-Fuß-Entwicklung",
+      "biweeklyTesting": "Zweiwöchentliche Leistungstests",
+      "customPeriodization": "Individuelle Periodisierung",
+      "fullMatchAnalysis": "Wöchentliche komplette Spielanalyse",
+      "gymPitchTesting": "Gym- + Platz-Tests",
+      "nutritionGuidance": "Ernährungsberatung",
+      "psychPerformance": "Psychologische Leistungsroutinen",
+      "unlimitedFeedback": "Unbegrenztes Trainer-Feedback",
+      "tacticalIdentity": "Taktischer Identitätsaufbau",
+      "45minSessions": "45-Minuten-Einheiten",
+      "onePerWeek": "1 Einheit pro Woche",
+      "individualCoaching": "Einzelcoaching",
+      "personalizedDrills": "Personalisierte Übungen",
+      "trainerSuggestions": "Trainervorschläge inklusive",
+      "twoAthletes": "Training für 2 Athleten",
+      "sameAge": "Athleten müssen gleichaltrig sein (±1 Jahr)",
+      "similarSkill": "Ähnliches Leistungsniveau erforderlich",
+      "saveVsSolo": "Sparen im Vergleich zum Einzeltraining",
+      "threeAthletes": "Training für 3 Athleten",
+      "maxSavings": "Maximale Ersparnis",
+      "strikerFocused": "Stürmer-fokussiertes Training",
+      "finishingDrills": "Abschlussübungen",
+      "movementPatterns": "Bewegungsmuster",
+      "goalScoringTech": "Torschuss-Techniken"
+    },
+    "default": {
+      "personalizedProgram": "Personalisiertes Programm",
+      "expertGuidance": "Expertenberatung",
+      "progressTracking": "Fortschrittsverfolgung"
+    }
   }
 }
