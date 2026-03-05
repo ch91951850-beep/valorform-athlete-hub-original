@@ -29,6 +29,12 @@ const nameSchema = z.string()
   .min(1, { message: "Name is required" })
   .max(100, { message: "Name must be less than 100 characters" });
 
+const usernameSchema = z.string()
+  .trim()
+  .min(3, { message: "Username must be at least 3 characters" })
+  .max(30, { message: "Username must be less than 30 characters" })
+  .regex(/^[a-zA-Z0-9_.-]+$/, { message: "Username can only contain letters, numbers, dots, hyphens and underscores" });
+
 const Login = () => {
   const { t } = useTranslation();
   const { toast } = useToast();
@@ -37,9 +43,10 @@ const Login = () => {
   const [showForgotPassword, setShowForgotPassword] = useState(false);
   
   // Form state
-  const [loginEmail, setLoginEmail] = useState("");
+  const [loginIdentifier, setLoginIdentifier] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
   const [signupName, setSignupName] = useState("");
+  const [signupUsername, setSignupUsername] = useState("");
   const [signupEmail, setSignupEmail] = useState("");
   const [signupPassword, setSignupPassword] = useState("");
   const [resetEmail, setResetEmail] = useState("");
@@ -60,7 +67,6 @@ const Login = () => {
     };
     checkSession();
 
-    // Listen for auth changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       if (session) {
         navigate("/");
@@ -73,12 +79,11 @@ const Login = () => {
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    // Validate inputs
-    const emailResult = emailSchema.safeParse(loginEmail);
-    if (!emailResult.success) {
+    const identifier = loginIdentifier.trim();
+    if (!identifier) {
       toast({
         title: t("auth.invalidEmail"),
-        description: emailResult.error.errors[0]?.message,
+        description: t("auth.enterEmailOrUsername"),
         variant: "destructive",
       });
       return;
@@ -96,8 +101,36 @@ const Login = () => {
 
     setIsLoading(true);
     
+    // Determine if identifier is an email or username
+    let loginEmail = identifier;
+    const isEmail = identifier.includes("@");
+    
+    if (!isEmail) {
+      // Look up email by username
+      const { data, error } = await supabase.rpc("get_email_by_username", {
+        _username: identifier,
+      });
+      
+      if (error || !data) {
+        toast({
+          title: t("auth.loginFailed"),
+          description: t("auth.invalidCredentials"),
+          variant: "destructive",
+        });
+        setIsLoading(false);
+        return;
+      }
+      loginEmail = data as string;
+    }
+
+    // Configure session persistence based on "Remember me"
+    if (!rememberMe) {
+      // When not remembered, we'll sign in normally but clear on tab close
+      // by using sessionStorage approach after login
+    }
+
     const { error } = await supabase.auth.signInWithPassword({
-      email: emailResult.data,
+      email: loginEmail,
       password: loginPassword,
     });
 
@@ -106,11 +139,22 @@ const Login = () => {
         title: t("auth.loginFailed"),
         description: error.message === "Invalid login credentials" 
           ? t("auth.invalidCredentials")
+          : error.message === "Email not confirmed"
+          ? t("auth.emailNotConfirmed")
           : error.message,
         variant: "destructive",
       });
       setIsLoading(false);
       return;
+    }
+
+    // Store remember me preference
+    if (rememberMe) {
+      localStorage.setItem("valorform_remember_me", "true");
+    } else {
+      localStorage.removeItem("valorform_remember_me");
+      // Mark session as "forget on close"
+      sessionStorage.setItem("valorform_session_active", "true");
     }
 
     toast({
@@ -123,12 +167,21 @@ const Login = () => {
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    // Validate inputs
     const nameResult = nameSchema.safeParse(signupName);
     if (!nameResult.success) {
       toast({
         title: t("auth.invalidName"),
         description: nameResult.error.errors[0]?.message,
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const usernameResult = usernameSchema.safeParse(signupUsername);
+    if (!usernameResult.success) {
+      toast({
+        title: t("auth.invalidUsername"),
+        description: usernameResult.error.errors[0]?.message,
         variant: "destructive",
       });
       return;
@@ -154,6 +207,22 @@ const Login = () => {
       return;
     }
 
+    // Check if username is already taken
+    const { data: existingUser } = await supabase
+      .from("profiles")
+      .select("username")
+      .eq("username", usernameResult.data)
+      .maybeSingle();
+
+    if (existingUser) {
+      toast({
+        title: t("auth.usernameTaken"),
+        description: t("auth.usernameTakenDesc"),
+        variant: "destructive",
+      });
+      return;
+    }
+
     setIsLoading(true);
     
     const redirectUrl = `${window.location.origin}/verify-email`;
@@ -164,7 +233,8 @@ const Login = () => {
       options: {
         emailRedirectTo: redirectUrl,
         data: {
-          name: nameResult.data,
+          full_name: nameResult.data,
+          username: usernameResult.data,
         },
       },
     });
@@ -183,8 +253,7 @@ const Login = () => {
       return;
     }
 
-    // Redirect to verification page
-    navigate("/verify-email");
+    navigate(`/verify-email?email=${encodeURIComponent(emailResult.data)}`);
     setIsLoading(false);
   };
 
@@ -266,13 +335,14 @@ const Login = () => {
                   <CardContent>
                     <form onSubmit={handleLogin} className="space-y-4">
                       <div>
-                        <label className="block text-sm font-medium text-foreground mb-2">{t("auth.email")}</label>
+                        <label className="block text-sm font-medium text-foreground mb-2">{t("auth.emailOrUsername")}</label>
                         <Input 
-                          type="email" 
+                          type="text" 
+                          placeholder={t("auth.emailOrUsernamePlaceholder")}
                           required 
                           className="bg-background border-border"
-                          value={loginEmail}
-                          onChange={(e) => setLoginEmail(e.target.value)}
+                          value={loginIdentifier}
+                          onChange={(e) => setLoginIdentifier(e.target.value)}
                           maxLength={254}
                         />
                       </div>
@@ -340,22 +410,10 @@ const Login = () => {
                           <Loader2 className="h-4 w-4 mr-2 animate-spin" />
                         ) : (
                           <svg className="h-4 w-4 mr-2" viewBox="0 0 24 24">
-                            <path
-                              d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-                              fill="#4285F4"
-                            />
-                            <path
-                              d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                              fill="#34A853"
-                            />
-                            <path
-                              d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
-                              fill="#FBBC05"
-                            />
-                            <path
-                              d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-                              fill="#EA4335"
-                            />
+                            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
+                            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
+                            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05" />
+                            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
                           </svg>
                         )}
                         {t("auth.continueWithGoogle")}
@@ -376,11 +434,26 @@ const Login = () => {
                         <label className="block text-sm font-medium text-foreground mb-2">{t("auth.name")}</label>
                         <Input 
                           required 
+                          placeholder={t("auth.namePlaceholder")}
                           className="bg-background border-border"
                           value={signupName}
                           onChange={(e) => setSignupName(e.target.value)}
                           maxLength={100}
                         />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-foreground mb-2">{t("auth.username")}</label>
+                        <Input 
+                          required 
+                          placeholder={t("auth.usernamePlaceholder")}
+                          className="bg-background border-border"
+                          value={signupUsername}
+                          onChange={(e) => setSignupUsername(e.target.value)}
+                          maxLength={30}
+                        />
+                        <p className="text-xs text-muted-foreground mt-1">
+                          {t("auth.usernameHelp")}
+                        </p>
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-foreground mb-2">{t("auth.email")}</label>
@@ -439,22 +512,10 @@ const Login = () => {
                           <Loader2 className="h-4 w-4 mr-2 animate-spin" />
                         ) : (
                           <svg className="h-4 w-4 mr-2" viewBox="0 0 24 24">
-                            <path
-                              d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-                              fill="#4285F4"
-                            />
-                            <path
-                              d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                              fill="#34A853"
-                            />
-                            <path
-                              d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
-                              fill="#FBBC05"
-                            />
-                            <path
-                              d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-                              fill="#EA4335"
-                            />
+                            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
+                            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
+                            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05" />
+                            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
                           </svg>
                         )}
                         {t("auth.continueWithGoogle")}
