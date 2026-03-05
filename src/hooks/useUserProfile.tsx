@@ -58,6 +58,14 @@ export const UserProfileProvider = ({ children }: { children: ReactNode }) => {
   };
 
   useEffect(() => {
+    // Handle "Remember me" - sign out if browser was closed without remember me
+    const shouldForgetSession = () => {
+      const rememberMe = localStorage.getItem("valorform_remember_me");
+      const sessionActive = sessionStorage.getItem("valorform_session_active");
+      // If not remembered AND no active session marker (browser was closed), forget
+      return !rememberMe && !sessionActive;
+    };
+
     // Set up auth state listener
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       (event, session) => {
@@ -76,9 +84,20 @@ export const UserProfileProvider = ({ children }: { children: ReactNode }) => {
     );
 
     // Check for existing session
-    supabase.auth.getSession().then(({ data: { session } }) => {
+    supabase.auth.getSession().then(async ({ data: { session } }) => {
+      if (session && shouldForgetSession()) {
+        // User didn't check "remember me" and browser was reopened - sign out
+        await supabase.auth.signOut();
+        setUser(null);
+        setProfile(null);
+        setLoading(false);
+        return;
+      }
+
       setUser(session?.user ?? null);
       if (session?.user) {
+        // Keep session marker alive for this browser session
+        sessionStorage.setItem("valorform_session_active", "true");
         fetchProfile(session.user.id).then(setProfile);
       }
       setLoading(false);
