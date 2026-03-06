@@ -575,7 +575,14 @@
     "passwordResetSuccessDesc": "Your password has been updated. You will be redirected shortly.",
     "redirecting": "Redirecting...",
     "invalidResetLink": "Invalid Reset Link",
-    "invalidResetLinkDesc": "This password reset link is invalid or has expired. Please request a new one."
+    "invalidResetLinkDesc": "This password reset link is invalid or has expired. Please request a new one.",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "signupSuccess": "Account created successfully!",
+    "resetPasswordDesc": "Enter your new password below",
+    "resetSuccess": "Password has been reset successfully!",
+    "resetLinkSent": "Reset link has been sent to your email.",
+    "userAlreadyExists": "A user with this email already exists"
   },
   "settings": {
     "emailPreferences": "Email Preferences",
@@ -925,30 +932,6 @@
     "marketingEmailsDesc": "Receive promotions and special offers",
     "progressUpdates": "Progress Updates",
     "progressUpdatesDesc": "Receive weekly progress summaries"
-  },
-  "auth": {
-    "login": "Log In",
-    "signup": "Sign Up",
-    "logout": "Log Out",
-    "email": "Email",
-    "password": "Password",
-    "forgotPassword": "Forgot Password?",
-    "noAccount": "Don't have an account?",
-    "haveAccount": "Already have an account?",
-    "loginSuccess": "Logged in successfully!",
-    "loginFailed": "Login failed. Please check your credentials.",
-    "signupSuccess": "Account created successfully!",
-    "signupFailed": "Signup failed. Please try again.",
-    "logoutSuccess": "Logged out successfully!",
-    "logoutFailed": "Logout failed.",
-    "resetPassword": "Reset Password",
-    "resetPasswordDesc": "Enter your new password below",
-    "resetSuccess": "Password has been reset successfully!",
-    "resetFailed": "Failed to reset password. Please try again.",
-    "sendResetLink": "Send Reset Link",
-    "resetLinkSent": "Reset link has been sent to your email.",
-    "invalidCredentials": "Invalid email or password",
-    "userAlreadyExists": "A user with this email already exists"
   },
   "booking": {
     "title": "Book a Session",

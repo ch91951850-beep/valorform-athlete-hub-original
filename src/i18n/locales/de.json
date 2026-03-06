@@ -575,7 +575,14 @@
     "passwordResetSuccessDesc": "Dein Passwort wurde aktualisiert. Du wirst gleich weitergeleitet.",
     "redirecting": "Weiterleitung...",
     "invalidResetLink": "Ungültiger Reset-Link",
-    "invalidResetLinkDesc": "Dieser Passwort-Reset-Link ist ungültig oder abgelaufen. Bitte fordere einen neuen an."
+    "invalidResetLinkDesc": "Dieser Passwort-Reset-Link ist ungültig oder abgelaufen. Bitte fordere einen neuen an.",
+    "noAccount": "Kein Konto?",
+    "haveAccount": "Bereits ein Konto?",
+    "signupSuccess": "Konto erfolgreich erstellt!",
+    "resetPasswordDesc": "Gib unten dein neues Passwort ein",
+    "resetSuccess": "Passwort wurde erfolgreich zurückgesetzt!",
+    "resetLinkSent": "Reset-Link wurde an deine E-Mail gesendet.",
+    "userAlreadyExists": "Ein Benutzer mit dieser E-Mail existiert bereits"
   },
   "settings": {
     "emailPreferences": "E-Mail-Einstellungen",
@@ -916,30 +923,6 @@
     "marketingEmailsDesc": "Erhalte Angebote und Sonderaktionen",
     "progressUpdates": "Fortschritts-Updates",
     "progressUpdatesDesc": "Erhalte wöchentliche Fortschrittsberichte"
-  },
-  "auth": {
-    "login": "Anmelden",
-    "signup": "Registrieren",
-    "logout": "Abmelden",
-    "email": "E-Mail",
-    "password": "Passwort",
-    "forgotPassword": "Passwort vergessen?",
-    "noAccount": "Kein Konto?",
-    "haveAccount": "Bereits ein Konto?",
-    "loginSuccess": "Erfolgreich angemeldet!",
-    "loginFailed": "Anmeldung fehlgeschlagen. Bitte überprüfe deine Daten.",
-    "signupSuccess": "Konto erfolgreich erstellt!",
-    "signupFailed": "Registrierung fehlgeschlagen. Bitte versuche es erneut.",
-    "logoutSuccess": "Erfolgreich abgemeldet!",
-    "logoutFailed": "Abmeldung fehlgeschlagen.",
-    "resetPassword": "Passwort zurücksetzen",
-    "resetPasswordDesc": "Gib unten dein neues Passwort ein",
-    "resetSuccess": "Passwort wurde erfolgreich zurückgesetzt!",
-    "resetFailed": "Passwort konnte nicht zurückgesetzt werden. Bitte versuche es erneut.",
-    "sendResetLink": "Reset-Link senden",
-    "resetLinkSent": "Reset-Link wurde an deine E-Mail gesendet.",
-    "invalidCredentials": "Ungültige E-Mail oder Passwort",
-    "userAlreadyExists": "Ein Benutzer mit dieser E-Mail existiert bereits"
   },
   "booking": {
     "title": "Einheit buchen",

@@ -575,7 +575,14 @@
     "passwordResetSuccessDesc": "Je wachtwoord is bijgewerkt. Je wordt zo doorgestuurd.",
     "redirecting": "Doorsturen...",
     "invalidResetLink": "Ongeldige reset link",
-    "invalidResetLinkDesc": "Deze reset link is ongeldig of verlopen. Vraag een nieuwe aan."
+    "invalidResetLinkDesc": "Deze reset link is ongeldig of verlopen. Vraag een nieuwe aan.",
+    "noAccount": "Geen account?",
+    "haveAccount": "Heb je al een account?",
+    "signupSuccess": "Account succesvol aangemaakt!",
+    "resetPasswordDesc": "Voer hieronder je nieuwe wachtwoord in",
+    "resetSuccess": "Wachtwoord succesvol gereset!",
+    "resetLinkSent": "Resetlink is naar je e-mail verzonden.",
+    "userAlreadyExists": "Een gebruiker met dit e-mailadres bestaat al"
   },
   "cookies": {
     "consentTitle": "Wij gebruiken cookies",
@@ -903,30 +910,6 @@
     "marketingEmailsDesc": "Ontvang promoties en speciale aanbiedingen",
     "progressUpdates": "Voortgangsupdates",
     "progressUpdatesDesc": "Ontvang wekelijkse voortgangssamenvatting"
-  },
-  "auth": {
-    "login": "Inloggen",
-    "signup": "Registreren",
-    "logout": "Uitloggen",
-    "email": "E-mail",
-    "password": "Wachtwoord",
-    "forgotPassword": "Wachtwoord vergeten?",
-    "noAccount": "Geen account?",
-    "haveAccount": "Heb je al een account?",
-    "loginSuccess": "Succesvol ingelogd!",
-    "loginFailed": "Inloggen mislukt. Controleer je gegevens.",
-    "signupSuccess": "Account succesvol aangemaakt!",
-    "signupFailed": "Registratie mislukt. Probeer opnieuw.",
-    "logoutSuccess": "Succesvol uitgelogd!",
-    "logoutFailed": "Uitloggen mislukt.",
-    "resetPassword": "Wachtwoord resetten",
-    "resetPasswordDesc": "Voer hieronder je nieuwe wachtwoord in",
-    "resetSuccess": "Wachtwoord succesvol gereset!",
-    "resetFailed": "Wachtwoord resetten mislukt. Probeer opnieuw.",
-    "sendResetLink": "Resetlink versturen",
-    "resetLinkSent": "Resetlink is naar je e-mail verzonden.",
-    "invalidCredentials": "Ongeldige e-mail of wachtwoord",
-    "userAlreadyExists": "Een gebruiker met dit e-mailadres bestaat al"
   },
   "booking": {
     "title": "Sessie boeken",
