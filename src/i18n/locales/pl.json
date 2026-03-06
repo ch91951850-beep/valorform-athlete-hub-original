@@ -575,7 +575,14 @@
     "passwordResetSuccessDesc": "Twoje hasło zostało zaktualizowane. Za chwilę nastąpi przekierowanie.",
     "redirecting": "Przekierowywanie...",
     "invalidResetLink": "Nieprawidłowy link resetowania",
-    "invalidResetLinkDesc": "Ten link resetowania hasła jest nieprawidłowy lub wygasł. Poproś o nowy."
+    "invalidResetLinkDesc": "Ten link resetowania hasła jest nieprawidłowy lub wygasł. Poproś o nowy.",
+    "noAccount": "Nie masz konta?",
+    "haveAccount": "Masz już konto?",
+    "signupSuccess": "Konto utworzone pomyślnie!",
+    "resetPasswordDesc": "Wprowadź nowe hasło poniżej",
+    "resetSuccess": "Hasło zostało zresetowane pomyślnie!",
+    "resetLinkSent": "Link do resetu został wysłany na twój e-mail.",
+    "userAlreadyExists": "Użytkownik z tym e-mailem już istnieje"
   },
   "cookies": {
     "consentTitle": "Używamy ciasteczek",
@@ -903,30 +910,6 @@
     "marketingEmailsDesc": "Otrzymuj promocje i oferty specjalne",
     "progressUpdates": "Aktualizacje postępów",
     "progressUpdatesDesc": "Otrzymuj cotygodniowe podsumowania postępów"
-  },
-  "auth": {
-    "login": "Zaloguj się",
-    "signup": "Zarejestruj się",
-    "logout": "Wyloguj się",
-    "email": "E-mail",
-    "password": "Hasło",
-    "forgotPassword": "Zapomniałeś hasła?",
-    "noAccount": "Nie masz konta?",
-    "haveAccount": "Masz już konto?",
-    "loginSuccess": "Zalogowano pomyślnie!",
-    "loginFailed": "Logowanie nie powiodło się. Sprawdź swoje dane.",
-    "signupSuccess": "Konto utworzone pomyślnie!",
-    "signupFailed": "Rejestracja nie powiodła się. Spróbuj ponownie.",
-    "logoutSuccess": "Wylogowano pomyślnie!",
-    "logoutFailed": "Wylogowanie nie powiodło się.",
-    "resetPassword": "Zresetuj hasło",
-    "resetPasswordDesc": "Wprowadź nowe hasło poniżej",
-    "resetSuccess": "Hasło zostało zresetowane pomyślnie!",
-    "resetFailed": "Nie udało się zresetować hasła. Spróbuj ponownie.",
-    "sendResetLink": "Wyślij link do resetu",
-    "resetLinkSent": "Link do resetu został wysłany na twój e-mail.",
-    "invalidCredentials": "Nieprawidłowy e-mail lub hasło",
-    "userAlreadyExists": "Użytkownik z tym e-mailem już istnieje"
   },
   "booking": {
     "title": "Zarezerwuj sesję",
