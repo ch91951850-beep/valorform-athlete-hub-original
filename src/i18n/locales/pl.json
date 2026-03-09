@@ -147,7 +147,7 @@
     },
     "q6": {
       "question": "Jak często będę spotykać się z trenerem?",
-      "answer": "To zależy od twojego pakietu. Programy 1-pakowe zazwyczaj obejmują cotygodniowe check-iny, 2-paki obejmują sesje co dwa tygodnie, a 3-paki oferują najbardziej kompleksowe wsparcie z wieloma punktami kontaktowymi w tygodniu w różnych dyscyplinach."
+      "answer": "To zależy od twojego pakietu. Programy 1-pakowe zazwyczaj obejmują comiesięczne check-iny, 2-paki obejmują sesje co dwa miesiące, a 3-paki oferują najbardziej kompleksowe wsparcie z wieloma punktami kontaktowymi w miesiącu w różnych dyscyplinach."
     },
     "q7": {
       "question": "Jakie usługi testowe oferujecie?",
@@ -252,7 +252,7 @@
     "comparison": {
       "title": "Porównanie planów",
       "feature": "Funkcja",
-      "weeklyCheckups": "Tygodniowe kontrole",
+      "weeklyCheckups": "Miesięczne kontrole",
       "progressNotes": "Notatki postępu",
       "loadModifications": "Modyfikacje obciążenia",
       "inPersonSessions": "Sesje osobiste",
@@ -288,12 +288,12 @@
       "periodizedPlans": "Periodyzowane Plany Miesięczne",
       "periodizedPlansDesc": "Kompleksowe programy miesięczne z ciągłym wsparciem i profesjonalnym prowadzeniem.",
       "training": "Trening",
-      "trainingDesc": "Skupiony trening z cotygodniowymi przeglądami postępów i dostosowaniami obciążenia.",
+      "trainingDesc": "Skupiony trening z comiesięcznymi przeglądami postępów i dostosowaniami obciążenia.",
       "trainingPlusOne": "Trening + Jeden",
       "trainingPlusOneDesc": "Połącz trening z żywieniem lub psychologią dla lepszego rozwoju wydajności.",
       "completePackage": "Kompletny Pakiet",
       "completePackageDesc": "Całkowity rozwój: Trening, Żywienie i Psychologia dla maksymalnych wyników.",
-      "weeklyCheckups": "Cotygodniowe 30-min check-upy",
+      "weeklyCheckups": "Comiesięczne 30-min check-upy",
       "loadAdjustments": "Dostosowania obciążenia treningowego",
       "dualTracking": "Podwójne śledzenie postępów",
       "completeTracking": "Kompletne śledzenie",
@@ -321,7 +321,7 @@
       "premiumEliteTitle": "Plany Premium Elite - 2 sesje osobiste/komponent",
       "premiumEliteDesc": "Trening o maksymalnej intensywności z 2 sesjami osobistymi na tydzień na komponent.",
       "singleComponent": "Pojedynczy komponent",
-      "singleComponentDesc": "Wybierz Trening, Żywienie lub Psychologię. Elitarny rozwój z 1 sesją osobistą tygodniowo i kompleksowym wsparciem cotygodniowym.",
+      "singleComponentDesc": "Wybierz Trening, Żywienie lub Psychologię. Elitarny rozwój z 1 sesją osobistą tygodniowo i kompleksowym wsparciem comiesięcznym.",
       "twoComponents": "Dwa komponenty",
       "twoComponentsDesc": "Połącz dowolne dwa: Trening, Żywienie lub Psychologię. 2 sesje osobiste tygodniowo dla kompleksowego podwójnego rozwoju.",
       "completePackage": "Kompletny pakiet",
@@ -333,7 +333,7 @@
       "selectPlan": "Wybierz plan",
       "inPersonSession": "sesja osobista/tydzień",
       "inPersonSessions": "sesje osobiste/tydzień",
-      "weeklyCheckups": "Cotygodniowe 30-min check-upy",
+      "weeklyCheckups": "Comiesięczne 30-min check-upy",
       "detailedNotes": "Szczegółowe notatki postępów",
       "continuousAdjustments": "Ciągłe dostosowania",
       "dualTracking": "Podwójne śledzenie postępów",
@@ -381,14 +381,14 @@
       "saveVsSolo": "Oszczędź {{amount}} vs Solo",
       "perHour": "za godzinę",
       "periodizedPlans": "Periodyzowane Plany Miesięczne",
-      "periodizedPlansDesc": "Kompleksowe programy miesięczne z ciągłym wsparciem i profesjonalnym prowadzeniem. Wszystkie plany zawierają cotygodniowe 30-minutowe check-upy, podczas których przeglądamy twoje postępy, wysyłamy szczegółowe notatki i modyfikujemy obciążenia treningowe na podstawie twojego rozwoju. Plany długoterminowe obejmują comiesięczne sesje osobiste dla lepszej optymalizacji wydajności.",
+      "periodizedPlansDesc": "Kompleksowe programy miesięczne z ciągłym wsparciem i profesjonalnym prowadzeniem. Wszystkie plany zawierają comiesięczne 30-minutowe check-upy, podczas których przeglądamy twoje postępy, wysyłamy szczegółowe notatki i modyfikujemy obciążenia treningowe na podstawie twojego rozwoju. Plany długoterminowe obejmują comiesięczne sesje osobiste dla lepszej optymalizacji wydajności.",
       "footballTrainingPack": "Trening piłkarski",
-      "footballTrainingPackDesc": "Skupiony trening specyficzny dla piłki nożnej z cotygodniowymi przeglądami postępów i taktycznymi dostosowaniami.",
+      "footballTrainingPackDesc": "Skupiony trening specyficzny dla piłki nożnej z comiesięcznymi przeglądami postępów i taktycznymi dostosowaniami.",
       "footballPlusOne": "Piłka + Jeden",
       "footballPlusOneDesc": "Połącz trening piłkarski z siłownią lub żywieniem dla lepszego rozwoju wydajności.",
       "completePackage": "Kompletny pakiet",
       "completePackageDesc": "Całkowity rozwój sportowca: Piłka nożna, Siłownia i Żywienie dla maksymalnych zysków wydajnościowych.",
-      "weeklyCheckups": "Cotygodniowe 30-min check-upy",
+      "weeklyCheckups": "Comiesięczne 30-min check-upy",
       "loadAdjustments": "Dostosowania obciążenia treningowego",
       "dualTracking": "Podwójne śledzenie postępów",
       "completeTracking": "Kompletne śledzenie",
@@ -969,7 +969,7 @@
   },
   "planFeatures": {
     "fitness": {
-      "weeklyCheckups": "Cotygodniowe 30-minutowe kontrole",
+      "weeklyCheckups": "Comiesięczne 30-minutowe kontrole",
       "progressNotes": "Notatki postępów i śledzenie",
       "loadDietMods": "Modyfikacje obciążeń i diety",
       "personalizedProgram": "Spersonalizowany program treningowy",
@@ -979,7 +979,7 @@
       "completeHolistic": "Całościowy rozwój holistyczny"
     },
     "elite": {
-      "weeklyCheckups": "Cotygodniowe 30-minutowe kontrole",
+      "weeklyCheckups": "Comiesięczne 30-minutowe kontrole",
       "detailedNotes": "Szczegółowe notatki postępów",
       "loadDietMods": "Modyfikacje obciążeń i diety",
       "eliteFeedback": "Feedback na poziomie elitarnym",

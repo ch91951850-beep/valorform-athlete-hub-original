@@ -147,7 +147,7 @@
     },
     "q6": {
       "question": "Hoe vaak zal ik mijn coach ontmoeten?",
-      "answer": "Dit hangt af van je pakket. 1-pack programma's bevatten doorgaans wekelijkse check-ins, 2-packs bevatten tweewekelijkse sessies, en 3-packs bieden de meest uitgebreide ondersteuning met meerdere contactmomenten per week over verschillende disciplines."
+      "answer": "Dit hangt af van je pakket. 1-pack programma's bevatten doorgaans maandelijkse check-ins, 2-packs bevatten tweemaandelijkse sessies, en 3-packs bieden de meest uitgebreide ondersteuning met meerdere contactmomenten per maand over verschillende disciplines."
     },
     "q7": {
       "question": "Welke testdiensten bieden jullie aan?",
@@ -252,7 +252,7 @@
     "comparison": {
       "title": "Plan Vergelijking",
       "feature": "Functie",
-      "weeklyCheckups": "Wekelijkse check-ups",
+      "weeklyCheckups": "Maandelijkse check-ups",
       "progressNotes": "Voortgangsnotities",
       "loadModifications": "Belastingsaanpassingen",
       "inPersonSessions": "Persoonlijke sessies",
@@ -288,12 +288,12 @@
       "periodizedPlans": "Geperiodiseerde Maandplannen",
       "periodizedPlansDesc": "Uitgebreide maandelijkse programma's met continue ondersteuning en professionele begeleiding.",
       "training": "Training",
-      "trainingDesc": "Gerichte training met wekelijkse voortgangsbeoordelingen en belastingsaanpassingen.",
+      "trainingDesc": "Gerichte training met maandelijkse voortgangsbeoordelingen en belastingsaanpassingen.",
       "trainingPlusOne": "Training + Één",
       "trainingPlusOneDesc": "Combineer training met Voeding of Psychologie voor verbeterde prestatieontwikkeling.",
       "completePackage": "Compleet Pakket",
       "completePackageDesc": "Totale ontwikkeling: Training, Voeding en Psychologie voor maximale resultaten.",
-      "weeklyCheckups": "Wekelijkse 30-min check-ups",
+      "weeklyCheckups": "Maandelijkse 30-min check-ups",
       "loadAdjustments": "Trainingsbelasting aanpassingen",
       "dualTracking": "Dubbele voortgang tracking",
       "completeTracking": "Complete tracking",
@@ -321,7 +321,7 @@
       "premiumEliteTitle": "Premium Elite Plannen - 2 Persoonlijke Sessies/Component",
       "premiumEliteDesc": "Training met maximale intensiteit met 2 persoonlijke sessies per week per component.",
       "singleComponent": "Enkel Component",
-      "singleComponentDesc": "Kies Training, Voeding of Psychologie. Elite-niveau gerichte ontwikkeling met 1 persoonlijke sessie per week en uitgebreide wekelijkse ondersteuning.",
+      "singleComponentDesc": "Kies Training, Voeding of Psychologie. Elite-niveau gerichte ontwikkeling met 1 persoonlijke sessie per week en uitgebreide maandelijkse ondersteuning.",
       "twoComponents": "Twee Componenten",
       "twoComponentsDesc": "Combineer twee: Training, Voeding of Psychologie. 2 persoonlijke sessies per week voor uitgebreide dubbele ontwikkeling.",
       "completePackage": "Compleet Pakket",
@@ -333,7 +333,7 @@
       "selectPlan": "Selecteer Plan",
       "inPersonSession": "persoonlijke sessie/week",
       "inPersonSessions": "persoonlijke sessies/week",
-      "weeklyCheckups": "Wekelijkse 30-min check-ups",
+      "weeklyCheckups": "Maandelijkse 30-min check-ups",
       "detailedNotes": "Gedetailleerde voortgangsnotities",
       "continuousAdjustments": "Continue aanpassingen",
       "dualTracking": "Dubbele voortgang tracking",
@@ -381,14 +381,14 @@
       "saveVsSolo": "Bespaar {{amount}} vs Solo",
       "perHour": "per uur",
       "periodizedPlans": "Geperiodiseerde Maandplannen",
-      "periodizedPlansDesc": "Uitgebreide maandelijkse programma's met continue ondersteuning en professionele begeleiding. Alle plannen bevatten wekelijkse 30-minuten check-ups waarbij we je voortgang bespreken, gedetailleerde notities sturen en trainingsbelastingen aanpassen op basis van je ontwikkeling. Langetermijn plannen omvatten maandelijkse persoonlijke sessies voor verbeterde prestatieoptimalisatie.",
+      "periodizedPlansDesc": "Uitgebreide maandelijkse programma's met continue ondersteuning en professionele begeleiding. Alle plannen bevatten maandelijkse 30-minuten check-ups waarbij we je voortgang bespreken, gedetailleerde notities sturen en trainingsbelastingen aanpassen op basis van je ontwikkeling. Langetermijn plannen omvatten maandelijkse persoonlijke sessies voor verbeterde prestatieoptimalisatie.",
       "footballTrainingPack": "Voetbaltraining",
-      "footballTrainingPackDesc": "Gerichte voetbalspecifieke training met wekelijkse voortgangsbeoordelingen en tactische aanpassingen.",
+      "footballTrainingPackDesc": "Gerichte voetbalspecifieke training met maandelijkse voortgangsbeoordelingen en tactische aanpassingen.",
       "footballPlusOne": "Voetbal + Één",
       "footballPlusOneDesc": "Combineer voetbaltraining met gym of voeding voor verbeterde prestatieontwikkeling.",
       "completePackage": "Compleet Pakket",
       "completePackageDesc": "Totale atleet ontwikkeling: Voetbal, Gym en Voeding voor maximale prestatiewinst.",
-      "weeklyCheckups": "Wekelijkse 30-min check-ups",
+      "weeklyCheckups": "Maandelijkse 30-min check-ups",
       "loadAdjustments": "Trainingsbelasting aanpassingen",
       "dualTracking": "Dubbele voortgang tracking",
       "completeTracking": "Complete tracking",
@@ -969,7 +969,7 @@
   },
   "planFeatures": {
     "fitness": {
-      "weeklyCheckups": "Wekelijkse 30-minuten check-ups",
+      "weeklyCheckups": "Maandelijkse 30-minuten check-ups",
       "progressNotes": "Voortgangsnotities en tracking",
       "loadDietMods": "Belasting- en dieetaanpassingen",
       "personalizedProgram": "Gepersonaliseerd trainingsprogramma",
@@ -979,7 +979,7 @@
       "completeHolistic": "Complete holistische ontwikkeling"
     },
     "elite": {
-      "weeklyCheckups": "Wekelijkse 30-minuten check-ups",
+      "weeklyCheckups": "Maandelijkse 30-minuten check-ups",
       "detailedNotes": "Gedetailleerde voortgangsnotities",
       "loadDietMods": "Belasting- en dieetaanpassingen",
       "eliteFeedback": "Elite-niveau feedback",

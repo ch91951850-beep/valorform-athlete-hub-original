@@ -147,7 +147,7 @@
     },
     "q6": {
       "question": "Wie oft werde ich meinen Trainer treffen?",
-      "answer": "Das hängt von deinem Paket ab. 1er-Pack-Programme beinhalten typischerweise wöchentliche Check-ins, 2er-Packs zweiwöchentliche Sitzungen, und 3er-Packs bieten die umfassendste Unterstützung mit mehreren Kontaktpunkten pro Woche über verschiedene Disziplinen."
+      "answer": "Das hängt von deinem Paket ab. 1er-Pack-Programme beinhalten typischerweise monatliche Check-ins, 2er-Packs zweimonatliche Sitzungen, und 3er-Packs bieten die umfassendste Unterstützung mit mehreren Kontaktpunkten pro Monat über verschiedene Disziplinen."
     },
     "q7": {
       "question": "Welche Testdienste bietet ihr an?",
@@ -252,7 +252,7 @@
     "comparison": {
       "title": "Planvergleich",
       "feature": "Funktion",
-      "weeklyCheckups": "Wöchentliche Check-ups",
+      "weeklyCheckups": "Monatliche Check-ups",
       "progressNotes": "Fortschrittsnotizen",
       "loadModifications": "Belastungsanpassungen",
       "inPersonSessions": "Präsenzsitzungen",
@@ -288,12 +288,12 @@
       "periodizedPlans": "Periodisierte Monatspläne",
       "periodizedPlansDesc": "Umfassende monatliche Programme mit kontinuierlicher Unterstützung und professioneller Anleitung.",
       "training": "Training",
-      "trainingDesc": "Fokussiertes Training mit wöchentlichen Fortschrittsüberprüfungen und Lastanpassungen.",
+      "trainingDesc": "Fokussiertes Training mit monatlichen Fortschrittsüberprüfungen und Lastanpassungen.",
       "trainingPlusOne": "Training + Eins",
       "trainingPlusOneDesc": "Kombiniere Training mit Ernährung oder Psychologie für verbesserte Leistungsentwicklung.",
       "completePackage": "Komplettpaket",
       "completePackageDesc": "Totale Entwicklung: Training, Ernährung und Psychologie für maximale Ergebnisse.",
-      "weeklyCheckups": "Wöchentliche 30-Min-Check-ups",
+      "weeklyCheckups": "Monatliche 30-Min-Check-ups",
       "loadAdjustments": "Trainingslasten-Anpassungen",
       "dualTracking": "Duale Fortschrittsverfolgung",
       "completeTracking": "Komplette Verfolgung",
@@ -321,7 +321,7 @@
       "premiumEliteTitle": "Premium Elite-Pläne - 2 Präsenzsitzungen pro Komponente",
       "premiumEliteDesc": "Training mit maximaler Intensität mit 2 Präsenzsitzungen pro Woche pro Komponente.",
       "singleComponent": "Einzelkomponente",
-      "singleComponentDesc": "Wähle Training, Ernährung oder Psychologie. Elite-Entwicklung mit 1 Präsenzsitzung pro Woche und umfassender wöchentlicher Unterstützung.",
+      "singleComponentDesc": "Wähle Training, Ernährung oder Psychologie. Elite-Entwicklung mit 1 Präsenzsitzung pro Woche und umfassender monatlicher Unterstützung.",
       "twoComponents": "Zwei Komponenten",
       "twoComponentsDesc": "Kombiniere zwei Bereiche: Training, Ernährung oder Psychologie. 2 Präsenzsitzungen pro Woche für umfassende duale Entwicklung.",
       "completePackage": "Komplettpaket",
@@ -333,7 +333,7 @@
       "selectPlan": "Plan wählen",
       "inPersonSession": "Präsenzsitzung/Woche",
       "inPersonSessions": "Präsenzsitzungen/Woche",
-      "weeklyCheckups": "Wöchentliche 30-Min-Check-ups",
+      "weeklyCheckups": "Monatliche 30-Min-Check-ups",
       "detailedNotes": "Detaillierte Fortschrittsnotizen",
       "continuousAdjustments": "Kontinuierliche Anpassungen",
       "dualTracking": "Duale Fortschrittsverfolgung",
@@ -381,14 +381,14 @@
       "saveVsSolo": "Spare {{amount}} vs Solo",
       "perHour": "pro Stunde",
       "periodizedPlans": "Periodisierte Monatspläne",
-      "periodizedPlansDesc": "Umfassende monatliche Programme mit kontinuierlicher Unterstützung und professioneller Anleitung. Alle Pläne beinhalten wöchentliche 30-minütige Check-ups, bei denen wir deinen Fortschritt überprüfen, detaillierte Notizen senden und Trainingsbelastungen basierend auf deiner Entwicklung anpassen. Langfristige Pläne beinhalten monatliche Präsenzsitzungen für verbesserte Leistungsoptimierung.",
+      "periodizedPlansDesc": "Umfassende monatliche Programme mit kontinuierlicher Unterstützung und professioneller Anleitung. Alle Pläne beinhalten monatliche 30-minütige Check-ups, bei denen wir deinen Fortschritt überprüfen, detaillierte Notizen senden und Trainingsbelastungen basierend auf deiner Entwicklung anpassen. Langfristige Pläne beinhalten monatliche Präsenzsitzungen für verbesserte Leistungsoptimierung.",
       "footballTrainingPack": "Fußballtraining",
-      "footballTrainingPackDesc": "Fokussiertes fußballspezifisches Training mit wöchentlichen Fortschrittsüberprüfungen und taktischen Anpassungen.",
+      "footballTrainingPackDesc": "Fokussiertes fußballspezifisches Training mit monatlichen Fortschrittsüberprüfungen und taktischen Anpassungen.",
       "footballPlusOne": "Fußball + Eins",
       "footballPlusOneDesc": "Kombiniere Fußballtraining mit Fitness oder Ernährung für verbesserte Leistungsentwicklung.",
       "completePackage": "Komplettpaket",
       "completePackageDesc": "Totale Athletenentwicklung: Fußball, Fitness und Ernährung für maximale Leistungssteigerung.",
-      "weeklyCheckups": "Wöchentliche 30-Min-Check-ups",
+      "weeklyCheckups": "Monatliche 30-Min-Check-ups",
       "loadAdjustments": "Trainingslasten-Anpassungen",
       "dualTracking": "Duale Fortschrittsverfolgung",
       "completeTracking": "Komplette Verfolgung",
@@ -963,7 +963,7 @@
   },
   "planFeatures": {
     "fitness": {
-      "weeklyCheckups": "Wöchentliche 30-Minuten-Kontrollen",
+      "weeklyCheckups": "Monatliche 30-Minuten-Kontrollen",
       "progressNotes": "Fortschrittsnotizen und Tracking",
       "loadDietMods": "Belastungs- und Ernährungsanpassungen",
       "personalizedProgram": "Personalisiertes Trainingsprogramm",
@@ -973,7 +973,7 @@
       "completeHolistic": "Ganzheitliche Entwicklung"
     },
     "elite": {
-      "weeklyCheckups": "Wöchentliche 30-Minuten-Kontrollen",
+      "weeklyCheckups": "Monatliche 30-Minuten-Kontrollen",
       "detailedNotes": "Detaillierte Fortschrittsnotizen",
       "loadDietMods": "Belastungs- und Ernährungsanpassungen",
       "eliteFeedback": "Elite-Level-Feedback",
