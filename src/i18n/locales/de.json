@@ -963,7 +963,7 @@
   },
   "planFeatures": {
     "fitness": {
-      "weeklyCheckups": "Wöchentliche 30-Minuten-Kontrollen",
+      "weeklyCheckups": "Monatliche 30-Minuten-Kontrollen",
       "progressNotes": "Fortschrittsnotizen und Tracking",
       "loadDietMods": "Belastungs- und Ernährungsanpassungen",
       "personalizedProgram": "Personalisiertes Trainingsprogramm",
