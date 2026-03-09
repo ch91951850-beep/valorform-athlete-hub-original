@@ -991,7 +991,7 @@
   },
   "planFeatures": {
     "fitness": {
-      "weeklyCheckups": "Weekly 30-minute check-ups",
+      "weeklyCheckups": "Monthly 30-minute check-ups",
       "progressNotes": "Progress notes and tracking",
       "loadDietMods": "Load and diet modifications",
       "personalizedProgram": "Personalized training program",
