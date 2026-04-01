@@ -121,6 +121,10 @@
     "vo2Max": {
       "title": "VO2 Max",
       "description": "Test maksymalnego wykorzystania tlenu"
+    },
+    "evaluation": {
+      "title": "Ocena",
+      "description": "Kompleksowa wstępna ocena twojego poziomu sprawności i wydolności"
     }
   },
   "faq": {
