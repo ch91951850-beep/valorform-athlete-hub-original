@@ -24,7 +24,8 @@
     "nutrition": "Voeding",
     "performanceDiagnostic": "Prestatiediagnostiek",
     "psychology": "Psychologie",
-    "vo2Max": "VO2 Max"
+    "vo2Max": "VO2 Max",
+    "evaluation": "Evaluatie"
   },
   "hero": {
     "title": "Gebouwd op wetenschap.",
