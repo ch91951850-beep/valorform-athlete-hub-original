@@ -121,6 +121,10 @@
     "vo2Max": {
       "title": "VO2 Max",
       "description": "Maximum oxygen utilization testing"
+    },
+    "evaluation": {
+      "title": "Evaluation",
+      "description": "Comprehensive initial assessment of your fitness and performance level"
     }
   },
   "faq": {
