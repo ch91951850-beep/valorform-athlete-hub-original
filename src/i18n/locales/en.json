@@ -452,7 +452,10 @@
     "performanceBenefits": "Develops physical capabilities needed for competitive performance across all aspects of your sport.",
     "performanceImpactDesc": "Increases acceleration, top speed, endurance, and overall athletic output.",
     "vo2Benefits": "Your VO2 Max is one of the strongest predictors of endurance performance and overall cardiovascular health.",
-    "vo2Impact": "With VO2 Max testing, we establish personalized training zones that ensure you're working at the right intensity for your goals."
+    "vo2Impact": "With VO2 Max testing, we establish personalized training zones that ensure you're working at the right intensity for your goals.",
+    "evaluationDescription": "A thorough initial assessment that evaluates your current fitness level, movement quality, physical strengths and weaknesses, and overall readiness for training. This evaluation forms the foundation for creating a personalized program tailored to your goals.",
+    "evaluationBenefits": "Identifies muscle imbalances, mobility restrictions, and areas of weakness before they lead to injury. Establishes a clear baseline so progress can be measured objectively over time. Helps match you with the right training intensity and program structure.",
+    "evaluationImpact": "A proper evaluation ensures your training plan is built on accurate data rather than guesswork. This leads to faster progress, fewer injuries, and a program that evolves with your development."
   },
   "common": {
     "month": "Month",
