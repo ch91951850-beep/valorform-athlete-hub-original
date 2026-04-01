@@ -121,6 +121,10 @@
     "vo2Max": {
       "title": "VO2 Max",
       "description": "Test maximale zuurstofopname"
+    },
+    "evaluation": {
+      "title": "Evaluatie",
+      "description": "Uitgebreide initiële beoordeling van je fitness- en prestatieniveau"
     }
   },
   "faq": {
