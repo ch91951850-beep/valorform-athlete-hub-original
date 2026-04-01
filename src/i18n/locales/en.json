@@ -24,7 +24,8 @@
     "nutrition": "Nutrition",
     "performanceDiagnostic": "Performance Diagnostic",
     "psychology": "Psychology",
-    "vo2Max": "VO2 Max"
+    "vo2Max": "VO2 Max",
+    "evaluation": "Evaluation"
   },
   "hero": {
     "title": "Built on Science.",
