@@ -28,6 +28,7 @@ import LactateTest from "./pages/services/LactateTest";
 import FatAnalysis from "./pages/services/FatAnalysis";
 import FullBodyWeight from "./pages/services/FullBodyWeight";
 import VO2Max from "./pages/services/VO2Max";
+import Evaluation from "./pages/services/Evaluation";
 import NormalPeopleCategory from "./pages/categories/NormalPeopleCategory";
 import EliteAthletesCategory from "./pages/categories/EliteAthletesCategory";
 import FootballTrainingCategory from "./pages/categories/FootballTrainingCategory";
