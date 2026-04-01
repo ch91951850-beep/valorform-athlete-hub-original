@@ -121,6 +121,10 @@
     "vo2Max": {
       "title": "VO2 Max",
       "description": "Test der maximalen Sauerstoffverwertung"
+    },
+    "evaluation": {
+      "title": "Bewertung",
+      "description": "Umfassende Erstbewertung deines Fitness- und Leistungsniveaus"
     }
   },
   "faq": {
