@@ -452,7 +452,10 @@
     "performanceBenefits": "Ontwikkelt fysieke capaciteiten die nodig zijn voor competitieve prestaties in alle aspecten van je sport.",
     "performanceImpactDesc": "Verhoogt acceleratie, topsnelheid, uithoudingsvermogen en algehele atletische output.",
     "vo2Benefits": "Je VO2 Max is een van de sterkste voorspellers van uithoudingsprestaties en algehele cardiovasculaire gezondheid.",
-    "vo2Impact": "Met VO2 Max testen stellen we gepersonaliseerde trainingszones vast die ervoor zorgen dat je met de juiste intensiteit traint voor je doelen."
+    "vo2Impact": "Met VO2 Max testen stellen we gepersonaliseerde trainingszones vast die ervoor zorgen dat je met de juiste intensiteit traint voor je doelen.",
+    "evaluationDescription": "Een grondige initiële beoordeling die je huidige fitnessniveau, bewegingskwaliteit, fysieke sterke en zwakke punten en algehele trainingsgereedheid evalueert. Deze evaluatie vormt de basis voor het creëren van een gepersonaliseerd programma afgestemd op jouw doelen.",
+    "evaluationBenefits": "Identificeert spieronevenwichtigheden, mobiliteitsbeperkingen en zwakke punten voordat ze tot blessures leiden. Stelt een duidelijke basislijn vast zodat vooruitgang objectief gemeten kan worden. Helpt bij het matchen van de juiste trainingsintensiteit en programmastructuur.",
+    "evaluationImpact": "Een goede evaluatie zorgt ervoor dat je trainingsplan is gebaseerd op nauwkeurige gegevens in plaats van giswerk. Dit leidt tot snellere vooruitgang, minder blessures en een programma dat meegroeit met je ontwikkeling."
   },
   "common": {
     "month": "Maand",
