@@ -335,9 +335,12 @@ const NormalPeopleCategory = () => {
             </ul>
           </div>
 
-          <h2 className="text-3xl font-bold mb-8 text-center text-foreground">
+          <h2 className="text-3xl font-bold mb-4 text-center text-foreground">
             {t("categories.fitnessEnthusiasts.contactUs")}
           </h2>
+          <p className="text-center text-muted-foreground mb-8 max-w-2xl mx-auto">
+            {t("categories.fitnessEnthusiasts.unsureContact")}
+          </p>
 
           <Card className="bg-card border-border">
             <CardContent className="p-8">

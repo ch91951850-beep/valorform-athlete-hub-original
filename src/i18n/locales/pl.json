@@ -306,7 +306,8 @@
       "performanceTesting": "Testy wydajności i oceny",
       "motivation": "Sesje motywacyjne i ustalania celów",
       "eliteFeedback": "Feedback na poziomie elitarnym i eksperckie spostrzeżenia",
-      "contactUs": "Skontaktuj się z nami"
+      "contactUs": "Skontaktuj się z nami",
+      "unsureContact": "Jeśli nie jesteś pewien/pewna, skontaktuj się z nami, aby poznać szczegóły naszej oferty."
     },
     "eliteAthletes": {
       "title": "Elitarni Sportowcy",
@@ -350,6 +351,7 @@
       "off15": "15% zniżki",
       "off20": "20% zniżki",
       "contactUs": "Skontaktuj się z nami",
+      "unsureContact": "Jeśli nie jesteś pewien/pewna, skontaktuj się z nami, aby poznać szczegóły naszej oferty.",
       "inPersonTotal2": "2 sesje osobiste/tydzień",
       "inPersonTotal4": "4 sesje osobiste/tydzień łącznie",
       "inPersonTotal6": "6 sesji osobistych/tydzień łącznie",
@@ -402,7 +404,8 @@
       "performanceTesting": "Testy wydajności i oceny",
       "motivation": "Sesje motywacyjne i ustalania celów",
       "eliteFeedback": "Feedback elitarny i taktyczne spostrzeżenia",
-      "contactUs": "Skontaktuj się z nami"
+      "contactUs": "Skontaktuj się z nami",
+      "unsureContact": "Jeśli nie jesteś pewien/pewna, skontaktuj się z nami, aby poznać szczegóły naszej oferty."
     }
   },
   "servicePages": {
@@ -654,7 +657,7 @@
     "fullyCommitted": "W pełni zaangażowany/a - trening jest moim priorytetem",
     "balanced": "Chętny/a do zmian, ale potrzebuję równowagi w życiu",
     "mainGoals": "Jakie są twoje główne cele?",
-    "elitePerformance": "Optymalizacja elitarnej wydajności",
+    "elitePerformance": "Wszystkie sporty (z wyjątkiem piłki nożnej)",
     "generalFitness": "Ogólna kondycja i zdrowie",
     "footballSpecific": "Trening specyficzny dla piłki nożnej",
     "trySessions": "Chcę najpierw spróbować pojedynczych sesji",

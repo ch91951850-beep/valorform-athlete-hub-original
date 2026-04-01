@@ -306,7 +306,8 @@
       "performanceTesting": "Leistungstests und Bewertungen",
       "motivation": "Motivations- und Zielsetzungssitzungen",
       "eliteFeedback": "Elite-Feedback und Experteneinblicke",
-      "contactUs": "Kontaktiere Uns"
+      "contactUs": "Kontaktiere Uns",
+      "unsureContact": "Falls unsicher, kontaktiere uns für Details über die Vielfalt unserer Angebote."
     },
     "eliteAthletes": {
       "title": "Elite-Athleten",
@@ -350,6 +351,7 @@
       "off15": "15% Rabatt",
       "off20": "20% Rabatt",
       "contactUs": "Kontaktiere uns",
+      "unsureContact": "Falls unsicher, kontaktiere uns für Details über die Vielfalt unserer Angebote.",
       "inPersonTotal2": "2 Präsenzsitzungen/Woche",
       "inPersonTotal4": "4 Präsenzsitzungen/Woche insgesamt",
       "inPersonTotal6": "6 Präsenzsitzungen/Woche insgesamt",
@@ -402,7 +404,8 @@
       "performanceTesting": "Leistungstests und Bewertungen",
       "motivation": "Motivations- und Zielsetzungssitzungen",
       "eliteFeedback": "Elite-Feedback und taktische Einblicke",
-      "contactUs": "Kontaktiere uns"
+      "contactUs": "Kontaktiere uns",
+      "unsureContact": "Falls unsicher, kontaktiere uns für Details über die Vielfalt unserer Angebote."
     }
   },
   "servicePages": {
@@ -667,7 +670,7 @@
     "fullyCommitted": "Voll engagiert - Training ist meine Priorität",
     "balanced": "Bereit zur Veränderung, aber brauche Balance im Leben",
     "mainGoals": "Was sind deine Hauptziele?",
-    "elitePerformance": "Elite-Leistungsoptimierung",
+    "elitePerformance": "Alle Sportarten (außer Fußball)",
     "generalFitness": "Allgemeine Fitness und Gesundheit",
     "footballSpecific": "Fußball-spezifisches Training",
     "trySessions": "Möchte erstmal nur einzelne Einheiten ausprobieren",

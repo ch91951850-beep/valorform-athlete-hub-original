@@ -306,7 +306,8 @@
       "performanceTesting": "Prestatie testen en beoordelingen",
       "motivation": "Motivatie en doelstellingssessies",
       "eliteFeedback": "Elite-niveau feedback en expert inzichten",
-      "contactUs": "Neem Contact Op"
+      "contactUs": "Neem Contact Op",
+      "unsureContact": "Niet zeker? Neem contact met ons op voor details over de variëteiten die wij aanbieden."
     },
     "eliteAthletes": {
       "title": "Elite Sporters",
@@ -350,6 +351,7 @@
       "off15": "15% korting",
       "off20": "20% korting",
       "contactUs": "Neem Contact Op",
+      "unsureContact": "Niet zeker? Neem contact met ons op voor details over de variëteiten die wij aanbieden.",
       "inPersonTotal2": "2 persoonlijke sessies/week",
       "inPersonTotal4": "4 persoonlijke sessies/week totaal",
       "inPersonTotal6": "6 persoonlijke sessies/week totaal",
@@ -402,7 +404,8 @@
       "performanceTesting": "Prestatie testen en beoordelingen",
       "motivation": "Motivatie en doelstellingssessies",
       "eliteFeedback": "Elite-niveau feedback en tactische inzichten",
-      "contactUs": "Neem Contact Op"
+      "contactUs": "Neem Contact Op",
+      "unsureContact": "Niet zeker? Neem contact met ons op voor details over de variëteiten die wij aanbieden."
     }
   },
   "servicePages": {
@@ -654,7 +657,7 @@
     "fullyCommitted": "Volledig toegewijd - training is mijn prioriteit",
     "balanced": "Bereid om te veranderen maar balans in het leven nodig",
     "mainGoals": "Wat zijn je belangrijkste doelen?",
-    "elitePerformance": "Elite prestatie-optimalisatie",
+    "elitePerformance": "Alle sporten (behalve voetbal)",
     "generalFitness": "Algemene fitness en gezondheid",
     "footballSpecific": "Voetbal-specifieke training",
     "trySessions": "Wil eerst alleen individuele sessies proberen",

@@ -306,7 +306,8 @@
       "performanceTesting": "Performance testing and assessments",
       "motivation": "Motivation and goal-setting sessions",
       "eliteFeedback": "Elite-level feedback and expert insights",
-      "contactUs": "Contact Us"
+      "contactUs": "Contact Us",
+      "unsureContact": "If unsure, contact us to get details about the varieties we offer."
     },
     "eliteAthletes": {
       "title": "Elite Athletes",
@@ -350,6 +351,7 @@
       "off15": "15% off",
       "off20": "20% off",
       "contactUs": "Contact Us",
+      "unsureContact": "If unsure, contact us to get details about the varieties we offer.",
       "inPersonTotal2": "2 in-person sessions/week",
       "inPersonTotal4": "4 in-person sessions/week total",
       "inPersonTotal6": "6 in-person sessions/week total",
@@ -402,7 +404,8 @@
       "performanceTesting": "Performance testing and assessments",
       "motivation": "Motivation and goal-setting sessions",
       "eliteFeedback": "Elite-level feedback and tactical insights",
-      "contactUs": "Contact Us"
+      "contactUs": "Contact Us",
+      "unsureContact": "If unsure, contact us to get details about the varieties we offer."
     }
   },
   "servicePages": {
@@ -667,7 +670,7 @@
     "fullyCommitted": "Fully committed - training is my priority",
     "balanced": "Willing to change but need balance with life",
     "mainGoals": "What are your main goals?",
-    "elitePerformance": "Elite performance optimization",
+    "elitePerformance": "All-sport (excluding football)",
     "generalFitness": "General fitness and health",
     "footballSpecific": "Football-specific training",
     "trySessions": "Just want to try individual sessions first",
