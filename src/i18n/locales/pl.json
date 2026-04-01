@@ -24,7 +24,8 @@
     "nutrition": "Żywienie",
     "performanceDiagnostic": "Diagnostyka wydolności",
     "psychology": "Psychologia",
-    "vo2Max": "VO2 Max"
+    "vo2Max": "VO2 Max",
+    "evaluation": "Ocena"
   },
   "hero": {
     "title": "Zbudowane na nauce.",
@@ -120,6 +121,10 @@
     "vo2Max": {
       "title": "VO2 Max",
       "description": "Test maksymalnego wykorzystania tlenu"
+    },
+    "evaluation": {
+      "title": "Ocena",
+      "description": "Kompleksowa wstępna ocena twojego poziomu sprawności i wydolności"
     }
   },
   "faq": {
@@ -447,7 +452,10 @@
     "performanceBenefits": "Rozwija zdolności fizyczne potrzebne do konkurencyjnej wydajności we wszystkich aspektach twojego sportu.",
     "performanceImpactDesc": "Zwiększa przyspieszenie, prędkość maksymalną, wytrzymałość i ogólną wydajność sportową.",
     "vo2Benefits": "Twój VO2 Max jest jednym z najsilniejszych predyktorów wydajności wytrzymałościowej i ogólnego zdrowia układu krążenia.",
-    "vo2Impact": "Dzięki testom VO2 Max ustalamy spersonalizowane strefy treningowe, które zapewniają, że trenujesz z odpowiednią intensywnością dla twoich celów."
+    "vo2Impact": "Dzięki testom VO2 Max ustalamy spersonalizowane strefy treningowe, które zapewniają, że trenujesz z odpowiednią intensywnością dla twoich celów.",
+    "evaluationDescription": "Dokładna wstępna ocena, która analizuje twój aktualny poziom sprawności, jakość ruchu, fizyczne mocne i słabe strony oraz ogólną gotowość do treningu. Ta ocena stanowi podstawę do stworzenia spersonalizowanego programu dostosowanego do twoich celów.",
+    "evaluationBenefits": "Identyfikuje nierównowagę mięśniową, ograniczenia ruchomości i obszary słabości, zanim doprowadzą do kontuzji. Ustala jasną linię bazową, aby postępy mogły być mierzone obiektywnie. Pomaga dobrać odpowiednią intensywność treningu i strukturę programu.",
+    "evaluationImpact": "Prawidłowa ocena zapewnia, że plan treningowy jest oparty na dokładnych danych, a nie na domysłach. Prowadzi to do szybszego postępu, mniejszej liczby kontuzji i programu, który ewoluuje wraz z twoim rozwojem."
   },
   "common": {
     "month": "Miesiąc",
@@ -658,6 +666,7 @@
     "balanced": "Chętny/a do zmian, ale potrzebuję równowagi w życiu",
     "mainGoals": "Jakie są twoje główne cele?",
     "elitePerformance": "Wszystkie sporty (z wyjątkiem piłki nożnej)",
+    "eliteFitness": "Elitarna kondycja",
     "generalFitness": "Ogólna kondycja i zdrowie",
     "footballSpecific": "Trening specyficzny dla piłki nożnej",
     "trySessions": "Chcę najpierw spróbować pojedynczych sesji",

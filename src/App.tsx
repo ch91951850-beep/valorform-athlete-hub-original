@@ -28,6 +28,7 @@ import LactateTest from "./pages/services/LactateTest";
 import FatAnalysis from "./pages/services/FatAnalysis";
 import FullBodyWeight from "./pages/services/FullBodyWeight";
 import VO2Max from "./pages/services/VO2Max";
+import Evaluation from "./pages/services/Evaluation";
 import NormalPeopleCategory from "./pages/categories/NormalPeopleCategory";
 import EliteAthletesCategory from "./pages/categories/EliteAthletesCategory";
 import FootballTrainingCategory from "./pages/categories/FootballTrainingCategory";
@@ -84,6 +85,7 @@ const App = () => (
               <Route path="/services/fat-analysis" element={<FatAnalysis />} />
               <Route path="/services/full-body-weight" element={<FullBodyWeight />} />
               <Route path="/services/vo2-max" element={<VO2Max />} />
+              <Route path="/services/evaluation" element={<Evaluation />} />
               <Route path="/categories/normal-people" element={<NormalPeopleCategory />} />
               <Route path="/categories/elite-athletes" element={<EliteAthletesCategory />} />
               <Route path="/categories/football-training" element={<FootballTrainingCategory />} />

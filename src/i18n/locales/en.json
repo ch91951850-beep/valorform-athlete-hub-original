@@ -24,7 +24,8 @@
     "nutrition": "Nutrition",
     "performanceDiagnostic": "Performance Diagnostic",
     "psychology": "Psychology",
-    "vo2Max": "VO2 Max"
+    "vo2Max": "VO2 Max",
+    "evaluation": "Evaluation"
   },
   "hero": {
     "title": "Built on Science.",
@@ -120,6 +121,10 @@
     "vo2Max": {
       "title": "VO2 Max",
       "description": "Maximum oxygen utilization testing"
+    },
+    "evaluation": {
+      "title": "Evaluation",
+      "description": "Comprehensive initial assessment of your fitness and performance level"
     }
   },
   "faq": {
@@ -447,7 +452,10 @@
     "performanceBenefits": "Develops physical capabilities needed for competitive performance across all aspects of your sport.",
     "performanceImpactDesc": "Increases acceleration, top speed, endurance, and overall athletic output.",
     "vo2Benefits": "Your VO2 Max is one of the strongest predictors of endurance performance and overall cardiovascular health.",
-    "vo2Impact": "With VO2 Max testing, we establish personalized training zones that ensure you're working at the right intensity for your goals."
+    "vo2Impact": "With VO2 Max testing, we establish personalized training zones that ensure you're working at the right intensity for your goals.",
+    "evaluationDescription": "A thorough initial assessment that evaluates your current fitness level, movement quality, physical strengths and weaknesses, and overall readiness for training. This evaluation forms the foundation for creating a personalized program tailored to your goals.",
+    "evaluationBenefits": "Identifies muscle imbalances, mobility restrictions, and areas of weakness before they lead to injury. Establishes a clear baseline so progress can be measured objectively over time. Helps match you with the right training intensity and program structure.",
+    "evaluationImpact": "A proper evaluation ensures your training plan is built on accurate data rather than guesswork. This leads to faster progress, fewer injuries, and a program that evolves with your development."
   },
   "common": {
     "month": "Month",
@@ -671,6 +679,7 @@
     "balanced": "Willing to change but need balance with life",
     "mainGoals": "What are your main goals?",
     "elitePerformance": "All-sport (excluding football)",
+    "eliteFitness": "Elite Fitness",
     "generalFitness": "General fitness and health",
     "footballSpecific": "Football-specific training",
     "trySessions": "Just want to try individual sessions first",
