@@ -2,9 +2,10 @@ import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { Button } from "@/components/ui/button";
-import { CheckCircle, Loader2 } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { CheckCircle, Loader2, Download } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useCallback } from "react";
 import { useCart, CartItem } from "@/contexts/CartContext";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -26,11 +27,101 @@ const PaymentSuccess = () => {
   const [emailSent, setEmailSent] = useState(false);
   const [sending, setSending] = useState(false);
   const emailSentRef = useRef(false);
+  const [orderItems, setOrderItems] = useState<CartItem[]>([]);
+  const [orderTotal, setOrderTotal] = useState("");
+  const [orderEmail, setOrderEmail] = useState("");
+
+  const generateReceiptPDF = useCallback(() => {
+    const receiptWindow = window.open('', '_blank');
+    if (!receiptWindow) {
+      toast.error("Please allow popups to download your receipt");
+      return;
+    }
+
+    const date = new Date().toLocaleDateString('en-GB', {
+      day: 'numeric', month: 'long', year: 'numeric'
+    });
+
+    const itemRows = orderItems.map(item => `
+      <tr>
+        <td style="padding: 12px; border-bottom: 1px solid #e5e7eb;">${item.name}</td>
+        <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: center;">${item.duration || '-'}</td>
+        <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: center;">${item.quantity}</td>
+        <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: right;">${item.price}</td>
+      </tr>
+    `).join('');
+
+    receiptWindow.document.write(`
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <title>Valorform - Receipt</title>
+        <style>
+          body { font-family: Arial, sans-serif; max-width: 700px; margin: 0 auto; padding: 40px; color: #333; }
+          .header { text-align: center; margin-bottom: 40px; border-bottom: 3px solid #f97316; padding-bottom: 20px; }
+          .header h1 { color: #f97316; margin: 0; font-size: 28px; }
+          .header p { color: #666; margin: 5px 0 0; }
+          .info { display: flex; justify-content: space-between; margin-bottom: 30px; }
+          .info div { }
+          .info label { font-size: 12px; color: #999; text-transform: uppercase; }
+          .info p { margin: 4px 0 0; font-weight: 600; }
+          table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+          th { background: #f9fafb; padding: 12px; text-align: left; font-weight: 600; border-bottom: 2px solid #e5e7eb; }
+          th:nth-child(2), th:nth-child(3) { text-align: center; }
+          th:last-child { text-align: right; }
+          .total { text-align: right; font-size: 20px; font-weight: bold; color: #f97316; margin-top: 10px; }
+          .footer { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e5e7eb; color: #999; font-size: 12px; }
+          @media print { body { padding: 20px; } }
+        </style>
+      </head>
+      <body>
+        <div class="header">
+          <h1>VALORFORM</h1>
+          <p>Built on Science. Driven by You</p>
+        </div>
+        <h2 style="text-align: center; margin-bottom: 30px;">Payment Receipt</h2>
+        <div class="info">
+          <div>
+            <label>Date</label>
+            <p>${date}</p>
+          </div>
+          <div>
+            <label>Email</label>
+            <p>${orderEmail}</p>
+          </div>
+          <div>
+            <label>Status</label>
+            <p style="color: #16a34a;">Paid ✓</p>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Duration</th>
+              <th>Qty</th>
+              <th>Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${itemRows}
+          </tbody>
+        </table>
+        <div class="total">Total: ${orderTotal}</div>
+        <div class="footer">
+          <p>Valorform © ${new Date().getFullYear()} • All rights reserved</p>
+          <p>This is your official payment receipt. Please save for your records.</p>
+        </div>
+      </body>
+      </html>
+    `);
+    receiptWindow.document.close();
+    setTimeout(() => receiptWindow.print(), 500);
+  }, [orderItems, orderTotal, orderEmail]);
 
   // Send confirmation email and clear cart on successful payment
   useEffect(() => {
     const sendConfirmationEmail = async () => {
-      // Prevent duplicate sends
       if (emailSentRef.current || emailSent || sending) return;
       
       const sessionId = searchParams.get("session_id");
@@ -41,30 +132,31 @@ const PaymentSuccess = () => {
         return;
       }
 
-      // Validate email from URL params
       const emailResult = emailSchema.safeParse(customerEmailParam);
       if (!emailResult.success) {
-        // No valid email available, just clear cart
         clearCart();
         return;
       }
 
       const customerEmail = emailResult.data;
 
-      // Only send if we have items in the cart
-      if (items.length === 0) {
-        return;
-      }
+      if (items.length === 0) return;
+
+      // Save order data before clearing cart
+      setOrderItems([...items]);
+      setOrderEmail(customerEmail);
 
       emailSentRef.current = true;
       setSending(true);
 
       try {
-        // Calculate total
         const total = items.reduce((sum, item) => {
           const priceNum = parseFloat(item.price.replace(/[£$€,]/g, ''));
           return sum + (priceNum * item.quantity);
         }, 0);
+
+        const totalStr = `£${total.toFixed(2)}`;
+        setOrderTotal(totalStr);
 
         const { error } = await supabase.functions.invoke('send-order-confirmation', {
           body: {
@@ -75,7 +167,7 @@ const PaymentSuccess = () => {
               duration: item.duration,
               quantity: item.quantity,
             })),
-            total: `£${total.toFixed(2)}`,
+            total: totalStr,
           },
         });
 
@@ -118,12 +210,43 @@ const PaymentSuccess = () => {
             {t("paymentSuccess.thankYou")}
             {emailSent ? ` ${t("paymentSuccess.emailSent")}` : "."}
           </p>
+
+          {orderItems.length > 0 && (
+            <Card className="bg-card border-border mb-8 text-left">
+              <CardContent className="p-6">
+                <h3 className="font-bold text-foreground mb-4">{t("paymentSuccess.orderSummary")}</h3>
+                {orderItems.map((item, idx) => (
+                  <div key={idx} className="flex justify-between py-2 border-b border-border last:border-0">
+                    <div>
+                      <p className="text-foreground">{item.name}</p>
+                      {item.duration && <p className="text-sm text-muted-foreground">{item.duration}</p>}
+                    </div>
+                    <p className="text-primary font-semibold">{item.price}</p>
+                  </div>
+                ))}
+                <div className="flex justify-between pt-4 font-bold text-lg">
+                  <span className="text-foreground">{t("checkout.total")}</span>
+                  <span className="text-primary">{orderTotal}</span>
+                </div>
+              </CardContent>
+            </Card>
+          )}
           
           <p className="text-muted-foreground mb-8">
             {t("paymentSuccess.teamContact")}
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            {orderItems.length > 0 && (
+              <Button
+                onClick={generateReceiptPDF}
+                size="lg"
+                variant="outline"
+              >
+                <Download className="mr-2 h-4 w-4" />
+                {t("paymentSuccess.downloadReceipt")}
+              </Button>
+            )}
             <Button 
               onClick={() => navigate("/")}
               size="lg"
