@@ -20,7 +20,7 @@ const FatAnalysis = () => {
     addItem({
       id: "fat-analysis",
       name: t("services.fatAnalysis"),
-      price: "£30",
+      price: "£0",
       duration: "Single Session",
       category: "service",
       quantity: 1,
