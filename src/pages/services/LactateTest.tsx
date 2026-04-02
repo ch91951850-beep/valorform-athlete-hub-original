@@ -21,11 +21,11 @@ const LactateTest = () => {
     addItem({
       id: "lactate-test-single",
       name: t("services.lactateTest"),
-      price: "£50",
+      price: "£100",
       duration: "Single Session",
       category: "service",
       quantity: 1,
-      priceId: "price_1ShdfsCG0ladOQmHrZEtFxMt",
+      priceId: "price_1THgvPCG0ladOQmHprgEL3kG",
     });
     toast({
       title: t("common.addedToCart"),
@@ -94,26 +94,64 @@ const LactateTest = () => {
             <CardContent className="p-8">
               <h2 className="text-2xl font-bold mb-6 text-foreground">{t("servicePages.pricing")}</h2>
               
-              <div className="bg-background/50 rounded-lg p-6 mb-6">
+              <div className="bg-background/50 rounded-lg p-6 mb-4">
                 <div className="flex justify-between items-center">
                   <div>
                     <h3 className="text-xl font-semibold text-foreground mb-1">{t("services.lactateTest")}</h3>
                     <p className="text-muted-foreground">{t("whatWeDo.lactateTest.description")}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-4xl font-bold text-primary">{formatPrice(50)}</p>
+                    <p className="text-4xl font-bold text-primary">{formatPrice(100)}</p>
                     <p className="text-sm text-muted-foreground">{t("servicePages.perTest")}</p>
                   </div>
                 </div>
               </div>
+
+              <div className="bg-primary/5 rounded-lg p-6 mb-6 border border-primary/20">
+                <div className="flex justify-between items-center">
+                  <div>
+                    <h3 className="text-xl font-semibold text-foreground mb-1">{t("servicePages.lactateVo2Combo")}</h3>
+                    <p className="text-muted-foreground">{t("servicePages.comboDescription")}</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-sm text-muted-foreground line-through">{formatPrice(200)}</p>
+                    <p className="text-4xl font-bold text-primary">{formatPrice(150)}</p>
+                    <p className="text-sm text-primary font-semibold">{t("servicePages.saveAmount", { amount: formatPrice(50) })}</p>
+                  </div>
+                </div>
+              </div>
               
-              <Button 
-                className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
-                size="lg"
-                onClick={handleAddToCart}
-              >
-                {t("servicePages.addToCart")}
-              </Button>
+              <div className="grid grid-cols-2 gap-3">
+                <Button 
+                  className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
+                  size="lg"
+                  onClick={handleAddToCart}
+                >
+                  {t("servicePages.addToCart")}
+                </Button>
+                <Button 
+                  className="w-full"
+                  size="lg"
+                  variant="outline"
+                  onClick={() => {
+                    addItem({
+                      id: "lactate-vo2max-combo",
+                      name: t("servicePages.lactateVo2Combo"),
+                      price: "£150",
+                      duration: "Single Session",
+                      category: "service",
+                      quantity: 1,
+                      priceId: "price_1THgwJCG0ladOQmHY9NxICjm",
+                    });
+                    toast({
+                      title: t("common.addedToCart"),
+                      description: `${t("servicePages.lactateVo2Combo")} ${t("common.hasBeenAdded")}`,
+                    });
+                  }}
+                >
+                  {t("servicePages.addComboToCart")}
+                </Button>
+              </div>
             </CardContent>
           </Card>
 

@@ -285,6 +285,18 @@ const Index = () => {
           </p>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <Link to="/services/evaluation" onClick={() => window.scrollTo(0, 0)}>
+              <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
+                <CardContent className="p-6">
+                  <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
+                    <span className="text-2xl">📋</span>
+                  </div>
+                  <h3 className="text-xl font-bold mb-3 text-foreground">{t('whatWeDo.evaluation.title')}</h3>
+                  <p className="text-sm text-muted-foreground">{t('whatWeDo.evaluation.description')}</p>
+                </CardContent>
+              </Card>
+            </Link>
+
             <Link to="/services/fat-analysis" onClick={() => window.scrollTo(0, 0)}>
               <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
                 <CardContent className="p-6">

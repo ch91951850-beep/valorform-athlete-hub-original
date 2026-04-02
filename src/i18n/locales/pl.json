@@ -156,7 +156,7 @@
     },
     "q7": {
       "question": "Jakie usługi testowe oferujecie?",
-      "answer": "Oferujemy kompleksowe testy, w tym: Analizę tkanki tłuszczowej (150 zł), Śledzenie masy ciała (100 zł), Test mleczanowy (250 zł) i Test VO2 Max (300 zł). Te oceny dostarczają danych do optymalizacji twojego treningu i śledzenia postępów."
+      "answer": "Oferujemy kompleksowe testy, w tym: Analizę tkanki tłuszczowej (bezpłatnie), Śledzenie masy ciała (100 zł), Test mleczanowy (500 zł), VO2 Max Test (500 zł) oraz pakiet Laktat + VO2 Max (750 zł, oszczędność 250 zł). Oferujemy również sesje ewaluacyjne (100 zł). Te oceny dostarczają danych do optymalizacji twojego treningu."
     },
     "q8": {
       "question": "Czy sesje są dostępne online czy osobiście?",
@@ -426,6 +426,11 @@
     "getStartedNow": "Rozpocznij teraz",
     "perSession": "za sesję",
     "perTest": "za test",
+    "free": "BEZPŁATNIE",
+    "lactateVo2Combo": "Test mleczanowy + VO2 Max Pakiet",
+    "comboDescription": "Zamów oba testy razem i zaoszczędź",
+    "saveAmount": "Oszczędź {{amount}}",
+    "addComboToCart": "Dodaj pakiet do koszyka",
     "seriousAboutPerformance": "Poważnie podchodzisz do wydajności?",
     "includeInPlan": "Dołącz do planu miesięcznego dla kompleksowego rozwoju",
     "getBestValue": "Uzyskaj najlepszą wartość z naszych kompleksowych programów miesięcznych",
@@ -714,7 +719,9 @@
     "teamContact": "Nasz zespół skontaktuje się z tobą w ciągu 24 godzin, aby zaplanować pierwszą sesję i omówić twoje cele treningowe.",
     "returnHome": "Wróć na stronę główną",
     "viewMorePlans": "Zobacz więcej planów",
-    "confirmationSent": "E-mail potwierdzający wysłany!"
+    "confirmationSent": "E-mail potwierdzający wysłany!",
+    "downloadReceipt": "Pobierz paragon",
+    "orderSummary": "Podsumowanie zamówienia"
   },
   "newsletter": {
     "title": "Newsletter",

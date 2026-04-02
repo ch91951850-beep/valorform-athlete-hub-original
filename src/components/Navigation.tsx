@@ -40,6 +40,7 @@ export const Navigation = () => {
   const navigate = useNavigate();
 
   const services = [
+    { titleKey: "services.evaluation", path: "/services/evaluation" },
     { titleKey: "services.fatAnalysis", path: "/services/fat-analysis" },
     { titleKey: "services.footballTraining", path: "/services/football-training" },
     { titleKey: "services.fullBodyWeight", path: "/services/full-body-weight" },

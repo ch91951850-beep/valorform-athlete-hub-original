@@ -20,11 +20,11 @@ const FatAnalysis = () => {
     addItem({
       id: "fat-analysis",
       name: t("services.fatAnalysis"),
-      price: "£30",
+      price: "£0",
       duration: "Single Session",
       category: "service",
       quantity: 1,
-      priceId: "price_1ShdioCG0ladOQmHKJLUSfzv",
+      priceId: "price_1THgxoCG0ladOQmHStxItCgp",
     });
     toast.success(t("common.addedToCart"));
   };
@@ -97,7 +97,7 @@ const FatAnalysis = () => {
                     <p className="text-muted-foreground">{t("whatWeDo.fatAnalysis.description")}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-4xl font-bold text-primary">{formatPrice(30)}</p>
+                    <p className="text-4xl font-bold text-primary">{t("servicePages.free")}</p>
                     <p className="text-sm text-muted-foreground">{t("viewPlans.perAnalysis")}</p>
                   </div>
                 </div>

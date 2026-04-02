@@ -84,7 +84,7 @@
     }
   },
   "whatWeDo": {
-    "title": "Wat Wij Doen",
+    "title": "Wat Doen Wij",
     "description": "Uitgebreide trainingsoplossingen die geavanceerde sportwetenschappen combineren met gepersonaliseerde coaching",
     "fatAnalysis": {
       "title": "Vetanalyse",
@@ -156,7 +156,7 @@
     },
     "q7": {
       "question": "Welke testdiensten bieden jullie aan?",
-      "answer": "Wij bieden uitgebreide tests aan, waaronder: Vetanalyse (€35), Lichaamsgewicht tracking (€25), Lactaattest (€60) en VO2 Max Test (€70). Deze beoordelingen leveren data om je training te optimaliseren en voortgang te volgen."
+      "answer": "Wij bieden uitgebreide tests aan, waaronder: Vetanalyse (gratis), Lichaamsgewicht tracking (€25), Lactaattest (€120), VO2 Max Test (€120) en een Lactaat + VO2 Max combipakket (€180, €60 besparing). We bieden ook evaluatiesessies (€25) aan. Deze beoordelingen leveren data om je training te optimaliseren."
     },
     "q8": {
       "question": "Zijn sessies online of persoonlijk beschikbaar?",
@@ -426,6 +426,11 @@
     "getStartedNow": "Begin nu",
     "perSession": "per sessie",
     "perTest": "per test",
+    "free": "GRATIS",
+    "lactateVo2Combo": "Lactaattest + VO2 Max Combi",
+    "comboDescription": "Boek beide tests samen en bespaar",
+    "saveAmount": "Bespaar {{amount}}",
+    "addComboToCart": "Combi toevoegen aan winkelwagen",
     "seriousAboutPerformance": "Serieus over prestaties?",
     "includeInPlan": "Opnemen in je maandplan voor uitgebreide ontwikkeling",
     "getBestValue": "Krijg de beste waarde met onze uitgebreide maandprogramma's",
@@ -714,7 +719,9 @@
     "teamContact": "Ons team neemt binnen 24 uur contact met je op om je eerste sessie te plannen en je trainingsdoelen te bespreken.",
     "returnHome": "Terug naar home",
     "viewMorePlans": "Bekijk meer plannen",
-    "confirmationSent": "Bevestigingsmail verzonden!"
+    "confirmationSent": "Bevestigingsmail verzonden!",
+    "downloadReceipt": "Bon downloaden",
+    "orderSummary": "Besteloverzicht"
   },
   "newsletter": {
     "title": "Nieuwsbrief",

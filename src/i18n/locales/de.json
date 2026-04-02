@@ -84,7 +84,7 @@
     }
   },
   "whatWeDo": {
-    "title": "Was Wir Tun",
+    "title": "Was Machen Wir",
     "description": "Umfassende Trainingslösungen, die modernste Sportwissenschaft mit personalisiertem Coaching verbinden",
     "fatAnalysis": {
       "title": "Fettanalyse",
@@ -156,7 +156,7 @@
     },
     "q7": {
       "question": "Welche Testdienste bietet ihr an?",
-      "answer": "Wir bieten umfassende Tests an, darunter: Fettanalyse (30€), Gesamtkörpergewicht-Tracking (20€), Laktattest (50€) und VO2 Max Test (60€). Diese Bewertungen liefern Daten zur Optimierung deines Trainings und zur Verfolgung deines Fortschritts."
+      "answer": "Wir bieten umfassende Tests an, darunter: Fettanalyse (kostenlos), Gesamtkörpergewicht-Tracking (20€), Laktattest (100€), VO2 Max Test (100€) und ein Laktat + VO2 Max Kombipaket (150€, 50€ Ersparnis). Wir bieten auch Evaluationssitzungen (20€) an. Diese Bewertungen liefern Daten zur Optimierung deines Trainings."
     },
     "q8": {
       "question": "Sind Sitzungen online oder persönlich verfügbar?",
@@ -426,6 +426,11 @@
     "getStartedNow": "Jetzt starten",
     "perSession": "pro Sitzung",
     "perTest": "pro Test",
+    "free": "KOSTENLOS",
+    "lactateVo2Combo": "Laktattest + VO2 Max Kombi",
+    "comboDescription": "Beide Tests zusammen buchen und sparen",
+    "saveAmount": "{{amount}} sparen",
+    "addComboToCart": "Kombi in den Warenkorb",
     "seriousAboutPerformance": "Ernst mit der Leistung?",
     "includeInPlan": "In deinen Monatsplan für umfassende Entwicklung einbeziehen",
     "getBestValue": "Erhalte den besten Wert mit unseren umfassenden Monatsprogrammen",
@@ -727,7 +732,9 @@
     "teamContact": "Unser Team wird sich innerhalb von 24 Stunden melden, um deine erste Sitzung zu planen und deine Trainingsziele zu besprechen.",
     "returnHome": "Zur Startseite",
     "viewMorePlans": "Weitere Pläne ansehen",
-    "confirmationSent": "Bestätigungs-E-Mail gesendet!"
+    "confirmationSent": "Bestätigungs-E-Mail gesendet!",
+    "downloadReceipt": "Quittung herunterladen",
+    "orderSummary": "Bestellübersicht"
   },
   "newsletter": {
     "title": "Newsletter",
