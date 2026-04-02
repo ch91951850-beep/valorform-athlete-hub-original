@@ -101,7 +101,7 @@ const LactateTest = () => {
                     <p className="text-muted-foreground">{t("whatWeDo.lactateTest.description")}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-4xl font-bold text-primary">{formatPrice(50)}</p>
+                    <p className="text-4xl font-bold text-primary">{formatPrice(100)}</p>
                     <p className="text-sm text-muted-foreground">{t("servicePages.perTest")}</p>
                   </div>
                 </div>

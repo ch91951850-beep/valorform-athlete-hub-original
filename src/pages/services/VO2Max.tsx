@@ -98,7 +98,7 @@ const VO2Max = () => {
                   <p className="text-sm text-muted-foreground">{t("whatWeDo.vo2Max.description")}</p>
                 </div>
                 <div className="flex items-center gap-4">
-                  <span className="text-4xl font-bold text-primary">{formatPrice(60)}</span>
+                  <span className="text-4xl font-bold text-primary">{formatPrice(100)}</span>
                   <Button onClick={handleAddToCart}>
                     {t("servicePages.addToCart")}
                   </Button>

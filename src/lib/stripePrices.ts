@@ -75,12 +75,13 @@ export const STRIPE_PRICES: PriceMapping = {
 
 // Service price IDs
 export const SERVICE_PRICES: { [key: string]: string } = {
-  "vo2max-test": "price_1ShdfRCG0ladOQmHunc7yDVZ",           // £60
+  "vo2max-test": "price_1THgvtCG0ladOQmH439cQNmB",           // £100
   "body-weight-test": "price_1ShdfeCG0ladOQmHr8FMCfy7",      // £20
-  "lactate-test": "price_1ShdfsCG0ladOQmHrZEtFxMt",          // £50
+  "lactate-test": "price_1THgvPCG0ladOQmHprgEL3kG",          // £100
   "performance-diagnostic": "price_1Shdg4CG0ladOQmHKhQ2iEPk", // £25
-  "fat-analysis": "price_1ShdioCG0ladOQmHKJLUSfzv",          // £30
+  "fat-analysis": "price_1THgxoCG0ladOQmHStxItCgp",          // £0 (free)
   "psychology-session": "price_1SiFUTCG0ladOQmHovE1npGG",    // £40
+  "lactate-vo2max-combo": "price_1THgwJCG0ladOQmHY9NxICjm",  // £150 combo
 };
 
 // Football session pack prices
