@@ -719,7 +719,9 @@
     "teamContact": "Ons team neemt binnen 24 uur contact met je op om je eerste sessie te plannen en je trainingsdoelen te bespreken.",
     "returnHome": "Terug naar home",
     "viewMorePlans": "Bekijk meer plannen",
-    "confirmationSent": "Bevestigingsmail verzonden!"
+    "confirmationSent": "Bevestigingsmail verzonden!",
+    "downloadReceipt": "Bon downloaden",
+    "orderSummary": "Besteloverzicht"
   },
   "newsletter": {
     "title": "Nieuwsbrief",

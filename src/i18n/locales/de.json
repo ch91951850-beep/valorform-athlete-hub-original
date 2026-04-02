@@ -732,7 +732,9 @@
     "teamContact": "Unser Team wird sich innerhalb von 24 Stunden melden, um deine erste Sitzung zu planen und deine Trainingsziele zu besprechen.",
     "returnHome": "Zur Startseite",
     "viewMorePlans": "Weitere Pläne ansehen",
-    "confirmationSent": "Bestätigungs-E-Mail gesendet!"
+    "confirmationSent": "Bestätigungs-E-Mail gesendet!",
+    "downloadReceipt": "Quittung herunterladen",
+    "orderSummary": "Bestellübersicht"
   },
   "newsletter": {
     "title": "Newsletter",
