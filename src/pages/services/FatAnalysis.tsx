@@ -24,7 +24,7 @@ const FatAnalysis = () => {
       duration: "Single Session",
       category: "service",
       quantity: 1,
-      priceId: "price_1ShdioCG0ladOQmHKJLUSfzv",
+      priceId: "price_1THgxoCG0ladOQmHStxItCgp",
     });
     toast.success(t("common.addedToCart"));
   };
