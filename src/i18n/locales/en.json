@@ -732,7 +732,9 @@
     "teamContact": "Our team will be in touch within 24 hours to schedule your first session and discuss your training goals.",
     "returnHome": "Return to Home",
     "viewMorePlans": "View More Plans",
-    "confirmationSent": "Confirmation email sent!"
+    "confirmationSent": "Confirmation email sent!",
+    "downloadReceipt": "Download Receipt",
+    "orderSummary": "Order Summary"
   },
   "contactForm": {
     "name": "Name",
