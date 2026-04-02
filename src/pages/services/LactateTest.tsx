@@ -25,7 +25,7 @@ const LactateTest = () => {
       duration: "Single Session",
       category: "service",
       quantity: 1,
-      priceId: "price_1ShdfsCG0ladOQmHrZEtFxMt",
+      priceId: "price_1THgvPCG0ladOQmHprgEL3kG",
     });
     toast({
       title: t("common.addedToCart"),
