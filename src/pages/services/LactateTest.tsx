@@ -21,7 +21,7 @@ const LactateTest = () => {
     addItem({
       id: "lactate-test-single",
       name: t("services.lactateTest"),
-      price: "£50",
+      price: "£100",
       duration: "Single Session",
       category: "service",
       quantity: 1,
