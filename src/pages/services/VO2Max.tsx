@@ -20,7 +20,7 @@ const VO2Max = () => {
     addItem({
       id: "vo2max-test-single",
       name: t("services.vo2Max"),
-      price: "£60",
+      price: "£100",
       duration: "Single Session",
       category: "service",
       quantity: 1,
