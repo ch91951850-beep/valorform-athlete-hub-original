@@ -670,10 +670,10 @@
     "fullyCommitted": "W pełni zaangażowany/a - trening jest moim priorytetem",
     "balanced": "Chętny/a do zmian, ale potrzebuję równowagi w życiu",
     "mainGoals": "Jakie są twoje główne cele?",
-    "elitePerformance": "Wszystkie sporty (z wyjątkiem piłki nożnej)",
+    "elitePerformance": "Wszystkie sporty (z wyjątkiem piłki nożnej/soccer)",
     "eliteFitness": "Elitarna kondycja",
     "generalFitness": "Ogólna kondycja i zdrowie",
-    "footballSpecific": "Trening specyficzny dla piłki nożnej",
+    "footballSpecific": "Trening specyficzny dla piłki nożnej/soccer",
     "trySessions": "Chcę najpierw spróbować pojedynczych sesji",
     "trainingExperience": "Jakie jest twoje doświadczenie treningowe?",
     "beginner": "Początkujący/a - dopiero zaczynam",
@@ -1040,5 +1040,13 @@
       "expertGuidance": "Poradnictwo eksperckie",
       "progressTracking": "Śledzenie postępów"
     }
+  },
+  "search": {
+    "placeholder": "Szukaj wszystkiego...",
+    "noResults": "Brak wyników.",
+    "pages": "Strony",
+    "categories": "Kategorie",
+    "services": "Usługi",
+    "account": "Konto"
   }
 }

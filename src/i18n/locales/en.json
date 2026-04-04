@@ -683,10 +683,10 @@
     "fullyCommitted": "Fully committed - training is my priority",
     "balanced": "Willing to change but need balance with life",
     "mainGoals": "What are your main goals?",
-    "elitePerformance": "All-sport (excluding football)",
+    "elitePerformance": "All-sport (excluding Football/Soccer)",
     "eliteFitness": "Elite Fitness",
     "generalFitness": "General fitness and health",
-    "footballSpecific": "Football-specific training",
+    "footballSpecific": "Football/Soccer-specific Training",
     "trySessions": "Just want to try individual sessions first",
     "trainingExperience": "What's your training experience?",
     "beginner": "Beginner - just starting out",
@@ -1062,5 +1062,13 @@
       "expertGuidance": "Expert guidance",
       "progressTracking": "Progress tracking"
     }
+  },
+  "search": {
+    "placeholder": "Search everything...",
+    "noResults": "No results found.",
+    "pages": "Pages",
+    "categories": "Categories",
+    "services": "Services",
+    "account": "Account"
   }
 }

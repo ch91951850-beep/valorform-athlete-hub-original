@@ -82,6 +82,7 @@ export const SERVICE_PRICES: { [key: string]: string } = {
   "fat-analysis": "price_1THgxoCG0ladOQmHStxItCgp",          // £0 (free)
   "psychology-session": "price_1SiFUTCG0ladOQmHovE1npGG",    // £40
   "lactate-vo2max-combo": "price_1THgwJCG0ladOQmHY9NxICjm",  // £150 combo
+  "evaluation": "price_1TIXhECG0ladOQmHHq59H6iv",            // £20
 };
 
 // Football session pack prices
@@ -191,6 +192,7 @@ export function getStripePriceId(
     if (packTypeLower.includes("performance") || packTypeLower.includes("leistung") || packTypeLower.includes("wydol") || packTypeLower.includes("prestatie")) return SERVICE_PRICES["performance-diagnostic"];
     if (packTypeLower.includes("fat") || packTypeLower.includes("fett") || packTypeLower.includes("tłuszcz") || packTypeLower.includes("vet")) return SERVICE_PRICES["fat-analysis"];
     if (packTypeLower.includes("psycho")) return SERVICE_PRICES["psychology-session"];
+    if (packTypeLower.includes("evaluat") || packTypeLower.includes("bewert") || packTypeLower.includes("ocena") || packTypeLower.includes("beoordel")) return SERVICE_PRICES["evaluation"];
     return null;
   }
 
