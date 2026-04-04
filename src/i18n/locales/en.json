@@ -1062,5 +1062,13 @@
       "expertGuidance": "Expert guidance",
       "progressTracking": "Progress tracking"
     }
+  },
+  "search": {
+    "placeholder": "Search everything...",
+    "noResults": "No results found.",
+    "pages": "Pages",
+    "categories": "Categories",
+    "services": "Services",
+    "account": "Account"
   }
 }
