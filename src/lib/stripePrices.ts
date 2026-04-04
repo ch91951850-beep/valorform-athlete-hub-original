@@ -82,6 +82,7 @@ export const SERVICE_PRICES: { [key: string]: string } = {
   "fat-analysis": "price_1THgxoCG0ladOQmHStxItCgp",          // £0 (free)
   "psychology-session": "price_1SiFUTCG0ladOQmHovE1npGG",    // £40
   "lactate-vo2max-combo": "price_1THgwJCG0ladOQmHY9NxICjm",  // £150 combo
+  "evaluation": "price_1TIXhECG0ladOQmHHq59H6iv",            // £20
 };
 
 // Football session pack prices
