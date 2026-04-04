@@ -1040,5 +1040,13 @@
       "expertGuidance": "Deskundige begeleiding",
       "progressTracking": "Voortgangsregistratie"
     }
+  },
+  "search": {
+    "placeholder": "Alles doorzoeken...",
+    "noResults": "Geen resultaten gevonden.",
+    "pages": "Pagina's",
+    "categories": "Categorieën",
+    "services": "Diensten",
+    "account": "Account"
   }
 }

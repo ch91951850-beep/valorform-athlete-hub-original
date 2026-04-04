@@ -1034,5 +1034,13 @@
       "expertGuidance": "Expertenberatung",
       "progressTracking": "Fortschrittsverfolgung"
     }
+  },
+  "search": {
+    "placeholder": "Alles durchsuchen...",
+    "noResults": "Keine Ergebnisse gefunden.",
+    "pages": "Seiten",
+    "categories": "Kategorien",
+    "services": "Dienstleistungen",
+    "account": "Konto"
   }
 }

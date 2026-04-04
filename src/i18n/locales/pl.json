@@ -1040,5 +1040,13 @@
       "expertGuidance": "Poradnictwo eksperckie",
       "progressTracking": "Śledzenie postępów"
     }
+  },
+  "search": {
+    "placeholder": "Szukaj wszystkiego...",
+    "noResults": "Brak wyników.",
+    "pages": "Strony",
+    "categories": "Kategorie",
+    "services": "Usługi",
+    "account": "Konto"
   }
 }
