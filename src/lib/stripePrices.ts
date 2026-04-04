@@ -192,6 +192,7 @@ export function getStripePriceId(
     if (packTypeLower.includes("performance") || packTypeLower.includes("leistung") || packTypeLower.includes("wydol") || packTypeLower.includes("prestatie")) return SERVICE_PRICES["performance-diagnostic"];
     if (packTypeLower.includes("fat") || packTypeLower.includes("fett") || packTypeLower.includes("tłuszcz") || packTypeLower.includes("vet")) return SERVICE_PRICES["fat-analysis"];
     if (packTypeLower.includes("psycho")) return SERVICE_PRICES["psychology-session"];
+    if (packTypeLower.includes("evaluat") || packTypeLower.includes("bewert") || packTypeLower.includes("ocena") || packTypeLower.includes("beoordel")) return SERVICE_PRICES["evaluation"];
     return null;
   }
 

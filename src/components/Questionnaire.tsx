@@ -29,7 +29,9 @@ export const Questionnaire = ({ open, onOpenChange }: QuestionnaireProps) => {
       let recommendation = "/categories/normal-people";
       if (answers.goals === "individual") {
         recommendation = "/view-plans";
-      } else if (answers.commitment === "fully" && answers.goals === "performance") {
+      } else if (answers.goals === "performance") {
+        recommendation = "/categories/elite-athletes";
+      } else if (answers.goals === "eliteFitness") {
         recommendation = "/categories/elite-athletes";
       } else if (answers.goals === "football") {
         recommendation = "/categories/football-training";
