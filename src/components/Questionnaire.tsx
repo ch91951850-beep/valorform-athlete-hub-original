@@ -72,12 +72,16 @@ export const Questionnaire = ({ open, onOpenChange }: QuestionnaireProps) => {
                   <Label htmlFor="fitness" className="cursor-pointer text-foreground">{t("questionnaire.generalFitness")}</Label>
                 </div>
                 <div className="flex items-center space-x-2 p-3 rounded-md hover:bg-muted cursor-pointer">
-                  <RadioGroupItem value="performance" id="performance" />
-                  <Label htmlFor="performance" className="cursor-pointer text-foreground">{t("questionnaire.eliteFitness")}</Label>
+                  <RadioGroupItem value="eliteFitness" id="eliteFitness" />
+                  <Label htmlFor="eliteFitness" className="cursor-pointer text-foreground">{t("questionnaire.eliteFitness")}</Label>
                 </div>
                 <div className="flex items-center space-x-2 p-3 rounded-md hover:bg-muted cursor-pointer">
                   <RadioGroupItem value="football" id="football" />
                   <Label htmlFor="football" className="cursor-pointer text-foreground">{t("questionnaire.footballSpecific")}</Label>
+                </div>
+                <div className="flex items-center space-x-2 p-3 rounded-md hover:bg-muted cursor-pointer">
+                  <RadioGroupItem value="performance" id="performance" />
+                  <Label htmlFor="performance" className="cursor-pointer text-foreground">{t("questionnaire.elitePerformance")}</Label>
                 </div>
                 <div className="flex items-center space-x-2 p-3 rounded-md hover:bg-muted cursor-pointer">
                   <RadioGroupItem value="individual" id="individual" />
