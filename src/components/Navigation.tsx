@@ -165,6 +165,7 @@ export const Navigation = () => {
 
           {/* User Actions */}
           <div className="flex items-center gap-3">
+            <SearchDialog />
             <LanguageSwitcher />
             <CartDrawer />
             
