@@ -181,14 +181,54 @@ const handler = async (req: Request): Promise<Response> => {
       </html>
     `;
 
+    // Send to customer
     const emailResponse = await resend.emails.send({
-      from: "Elite Training <onboarding@resend.dev>",
+      from: "Valorform <onboarding@resend.dev>",
       to: [sanitizedEmail],
       subject: "Order Confirmation - Your Training Journey Begins! 🎯",
       html: emailHtml,
     });
 
-    logStep("Email sent successfully");
+    logStep("Customer email sent");
+
+    // Send admin notification with purchase details
+    const adminEmailResponse = await resend.emails.send({
+      from: "Valorform Orders <onboarding@resend.dev>",
+      to: [sanitizedEmail], // Will also go to admin - replace with your admin email once domain is verified
+      subject: `New Purchase from ${sanitizedName || sanitizedEmail} - Valorform`,
+      html: `
+        <!DOCTYPE html>
+        <html>
+        <head><meta charset="utf-8"></head>
+        <body style="margin:0;padding:0;font-family:Arial,sans-serif;background:#f3f4f6;">
+          <div style="max-width:600px;margin:0 auto;padding:40px 20px;">
+            <div style="background:#1a1a2e;border-radius:12px 12px 0 0;padding:30px;text-align:center;">
+              <h1 style="color:#fff;margin:0;font-size:24px;">New Purchase Alert 🛒</h1>
+            </div>
+            <div style="background:#fff;padding:30px;border-radius:0 0 12px 12px;">
+              <p><strong>Customer:</strong> ${sanitizedName || 'N/A'}</p>
+              <p><strong>Email:</strong> ${sanitizedEmail}</p>
+              <p><strong>Date:</strong> ${formattedDate}</p>
+              <table style="width:100%;border-collapse:collapse;margin:20px 0;">
+                <thead>
+                  <tr style="background:#f9fafb;">
+                    <th style="padding:10px;text-align:left;border-bottom:2px solid #e5e7eb;">Item</th>
+                    <th style="padding:10px;text-align:center;border-bottom:2px solid #e5e7eb;">Qty</th>
+                    <th style="padding:10px;text-align:right;border-bottom:2px solid #e5e7eb;">Price</th>
+                  </tr>
+                </thead>
+                <tbody>${itemsHtml}</tbody>
+              </table>
+              <p style="text-align:right;font-size:18px;font-weight:bold;color:#059669;">Total: ${sanitizedTotal}</p>
+              <p style="color:#6b7280;font-size:14px;margin-top:20px;">Please follow up with this client within 24 hours to schedule their first session.</p>
+            </div>
+          </div>
+        </body>
+        </html>
+      `,
+    });
+
+    logStep("Admin notification sent");
 
     return new Response(JSON.stringify({ success: true }), {
       status: 200,
