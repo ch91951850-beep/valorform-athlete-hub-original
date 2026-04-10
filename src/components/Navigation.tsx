@@ -168,6 +168,7 @@ export const Navigation = () => {
           <div className="flex items-center gap-3">
             <SearchDialog />
             <LanguageSwitcher />
+            <CurrencySelector />
             <CartDrawer />
             
             {user ? (
