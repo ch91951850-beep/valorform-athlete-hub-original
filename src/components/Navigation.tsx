@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { CartDrawer } from "@/components/CartDrawer";
 import { NewsletterPopover } from "@/components/NewsletterPopover";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { CurrencySelector } from "@/components/CurrencySelector";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -167,6 +168,7 @@ export const Navigation = () => {
           <div className="flex items-center gap-3">
             <SearchDialog />
             <LanguageSwitcher />
+            <CurrencySelector />
             <CartDrawer />
             
             {user ? (

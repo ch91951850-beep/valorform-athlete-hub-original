@@ -1,10 +1,12 @@
 import { useTranslation } from "react-i18next";
 import { useState, useEffect, useCallback } from "react";
+import { getCurrencyOverride } from "@/components/CurrencySelector";
 
 interface ExchangeRates {
   EUR: number;
   PLN: number;
   GBP: number;
+  USD: number;
 }
 
 // Cache exchange rates globally to avoid refetching
@@ -15,13 +17,33 @@ const CACHE_DURATION = 3600000; // 1 hour in milliseconds
 export const useCurrencyFormat = () => {
   const { t, i18n } = useTranslation();
   const [exchangeRates, setExchangeRates] = useState<ExchangeRates>(
-    cachedRates || { EUR: 1.18, PLN: 5.05, GBP: 1 } // Default fallback rates
+    cachedRates || { EUR: 1.18, PLN: 5.05, GBP: 1, USD: 1.27 }
   );
   const [isLoading, setIsLoading] = useState(!cachedRates);
+  const [currencyOverride, setCurrencyOverride] = useState<string | null>(
+    i18n.language === "en" ? getCurrencyOverride() : null
+  );
+
+  // Listen for currency-change events
+  useEffect(() => {
+    const handler = () => {
+      setCurrencyOverride(getCurrencyOverride());
+    };
+    window.addEventListener("currency-change", handler);
+    return () => window.removeEventListener("currency-change", handler);
+  }, []);
+
+  // Reset override when language changes away from English
+  useEffect(() => {
+    if (i18n.language !== "en") {
+      setCurrencyOverride(null);
+    } else {
+      setCurrencyOverride(getCurrencyOverride());
+    }
+  }, [i18n.language]);
 
   useEffect(() => {
     const fetchRates = async () => {
-      // Check if we have cached rates that are still valid
       if (cachedRates && Date.now() - lastFetchTime < CACHE_DURATION) {
         setExchangeRates(cachedRates);
         setIsLoading(false);
@@ -29,7 +51,6 @@ export const useCurrencyFormat = () => {
       }
 
       try {
-        // Using Exchange Rate API (free tier, no API key required for basic usage)
         const response = await fetch(
           "https://api.exchangerate-api.com/v4/latest/GBP"
         );
@@ -44,6 +65,7 @@ export const useCurrencyFormat = () => {
           EUR: data.rates.EUR || 1.18,
           PLN: data.rates.PLN || 5.05,
           GBP: 1,
+          USD: data.rates.USD || 1.27,
         };
 
         cachedRates = rates;
@@ -51,7 +73,6 @@ export const useCurrencyFormat = () => {
         setExchangeRates(rates);
       } catch (error) {
         console.error("Error fetching exchange rates:", error);
-        // Keep using fallback rates if fetch fails
       } finally {
         setIsLoading(false);
       }
@@ -61,12 +82,15 @@ export const useCurrencyFormat = () => {
   }, []);
 
   const getCurrencyCode = useCallback((): string => {
+    // If English user has selected USD override, use it
+    if (currencyOverride === "USD") return "USD";
     return t("currency.code") || "GBP";
-  }, [t]);
+  }, [t, currencyOverride]);
 
   const getCurrencySymbol = useCallback((): string => {
+    if (currencyOverride === "USD") return "$";
     return t("currency.symbol") || "£";
-  }, [t]);
+  }, [t, currencyOverride]);
 
   const getExchangeRate = useCallback((): number => {
     const currencyCode = getCurrencyCode();
@@ -75,26 +99,21 @@ export const useCurrencyFormat = () => {
         return exchangeRates.EUR;
       case "PLN":
         return exchangeRates.PLN;
+      case "USD":
+        return exchangeRates.USD;
       case "GBP":
       default:
         return 1;
     }
   }, [getCurrencyCode, exchangeRates]);
 
-  /**
-   * Converts a GBP price to the current locale's currency
-   * @param gbpAmount - Amount in GBP (number or string like \"£65\" or \"65\")
-   * @returns Formatted price string with correct currency symbol
-   */
   const formatPrice = useCallback((gbpAmount: number | string): string => {
     const symbol = getCurrencySymbol();
     const rate = getExchangeRate();
     
-    // Parse the amount if it's a string (e.g., \"£65\" or \"65\")
     let numericAmount: number;
     if (typeof gbpAmount === "string") {
-      // Remove currency symbols and commas, then parse
-      const cleanedAmount = gbpAmount.replace(/[£€zł,\s]/g, "");
+      const cleanedAmount = gbpAmount.replace(/[£€$zł,\s]/g, "");
       numericAmount = parseFloat(cleanedAmount);
     } else {
       numericAmount = gbpAmount;
@@ -104,21 +123,15 @@ export const useCurrencyFormat = () => {
       return `${symbol}0`;
     }
 
-    // Convert to target currency
     const convertedAmount = numericAmount * rate;
-    
-    // Format with locale-appropriate formatting
     const currencyCode = getCurrencyCode();
-    
-    // Round to nearest whole number for cleaner display
     const roundedAmount = Math.round(convertedAmount);
     
-    // Format with thousands separator
     const formattedNumber = roundedAmount.toLocaleString(
       currencyCode === "PLN" ? "pl-PL" : currencyCode === "EUR" ? "de-DE" : "en-GB"
     );
     
-    // Polish złoty and Euro traditionally go after the number
+    // Polish złoty and Euro go after the number
     if (currencyCode === "PLN" || currencyCode === "EUR") {
       return `${formattedNumber} ${symbol}`;
     }
@@ -126,9 +139,6 @@ export const useCurrencyFormat = () => {
     return `${symbol}${formattedNumber}`;
   }, [getCurrencySymbol, getExchangeRate, getCurrencyCode]);
 
-  /**
-   * Format a price per unit (e.g., "/month", "/session")
-   */
   const formatPricePerUnit = useCallback((gbpAmount: number | string, unitKey: string): string => {
     const price = formatPrice(gbpAmount);
     const unit = t(unitKey) || unitKey;
