@@ -24,7 +24,7 @@ const Evaluation = () => {
       duration: "Single Session",
       category: "service",
       quantity: 1,
-      priceId: "price_evaluation",
+      priceId: "price_1TIXhECG0ladOQmHHq59H6iv",
     });
     toast.success(t("common.addedToCart"));
   };
