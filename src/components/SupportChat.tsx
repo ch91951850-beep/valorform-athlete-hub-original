@@ -16,13 +16,22 @@ interface Message {
 }
 
 export const SupportChat = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const { toast } = useToast();
   const scrollRef = useRef<HTMLDivElement>(null);
+  const prevLangRef = useRef(i18n.language);
+
+  // Reset messages when language changes
+  useEffect(() => {
+    if (prevLangRef.current !== i18n.language) {
+      prevLangRef.current = i18n.language;
+      setMessages([]);
+    }
+  }, [i18n.language]);
 
   // Initialize welcome message when chat opens
   useEffect(() => {
@@ -46,35 +55,35 @@ export const SupportChat = () => {
 
   const knowledgeBase = {
     pricing: {
-      keywords: ["price", "cost", "how much", "pricing", "payment", "pay", "expensive", "cheap", "afford", "preis", "kosten", "cena", "kosztuje", "prijs"],
+      keywords: ["price", "cost", "how much", "pricing", "payment", "pay", "expensive", "cheap", "afford", "preis", "kosten", "kostet", "cena", "kosztuje", "ile", "prijs", "kost"],
       response: t("supportChat.pricingResponse")
     },
     plans: {
-      keywords: ["plan", "package", "membership", "subscription", "choose", "which plan", "what plan", "recommend", "paket", "pakiet", "abonnement"],
+      keywords: ["plan", "package", "membership", "subscription", "choose", "which plan", "what plan", "recommend", "paket", "pakiet", "abonnement", "pläne", "plany", "plannen"],
       response: t("supportChat.plansResponse")
     },
     services: {
-      keywords: ["service", "offer", "what do you do", "training type", "evaluation", "test", "analysis", "dienst", "usługi", "angebot"],
+      keywords: ["service", "offer", "what do you do", "training type", "evaluation", "test", "analysis", "dienst", "usługi", "angebot", "diensten"],
       response: t("supportChat.servicesResponse")
     },
     football: {
-      keywords: ["football", "soccer", "footballer", "pitch", "match", "game", "fußball", "piłka", "voetbal"],
+      keywords: ["football", "soccer", "footballer", "pitch", "match", "game", "fußball", "piłka", "voetbal", "piłkarski"],
       response: t("supportChat.footballResponse")
     },
     elite: {
-      keywords: ["elite", "athlete", "professional", "advanced", "serious", "committed", "elitarny", "profi"],
+      keywords: ["elite", "athlete", "professional", "advanced", "serious", "committed", "elitarny", "profi", "elitär", "atleet"],
       response: t("supportChat.eliteResponse")
     },
     fitness: {
-      keywords: ["fitness", "beginner", "start", "normal", "enthusiast", "general fitness", "anfänger", "początkujący"],
+      keywords: ["fitness", "beginner", "normal", "enthusiast", "general fitness", "anfänger", "początkujący", "beginner"],
       response: t("supportChat.fitnessResponse")
     },
     contact: {
-      keywords: ["contact", "reach", "email", "phone", "speak", "talk", "human", "person", "kontakt", "kontaktieren"],
+      keywords: ["contact", "reach", "email", "phone", "speak", "talk", "human", "person", "kontakt", "kontaktieren", "kontaktformular"],
       response: t("supportChat.contactResponse")
     },
     howItWorks: {
-      keywords: ["how", "work", "process", "start", "begin", "first step", "sign up", "wie", "jak", "hoe"],
+      keywords: ["how does it work", "how to start", "process", "first step", "sign up", "wie funktioniert", "jak zacząć", "hoe werkt", "anfangen", "starten", "beginnen"],
       response: t("supportChat.howItWorksResponse")
     }
   };
