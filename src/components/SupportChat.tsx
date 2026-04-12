@@ -16,13 +16,22 @@ interface Message {
 }
 
 export const SupportChat = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const { toast } = useToast();
   const scrollRef = useRef<HTMLDivElement>(null);
+  const prevLangRef = useRef(i18n.language);
+
+  // Reset messages when language changes
+  useEffect(() => {
+    if (prevLangRef.current !== i18n.language) {
+      prevLangRef.current = i18n.language;
+      setMessages([]);
+    }
+  }, [i18n.language]);
 
   // Initialize welcome message when chat opens
   useEffect(() => {
