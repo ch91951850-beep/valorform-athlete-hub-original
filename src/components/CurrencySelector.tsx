@@ -34,7 +34,7 @@ export const CurrencySelector = () => {
   );
 
   // Only show for English language
-  if (i18n.language !== "en") return null;
+  if (!i18n.language?.startsWith("en")) return null;
 
   const handleSelect = (code: CurrencyOverride) => {
     setSelected(code);
