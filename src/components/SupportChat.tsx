@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { useToast } from "@/hooks/use-toast";
+
 import { Badge } from "@/components/ui/badge";
 import { useTranslation } from "react-i18next";
 
@@ -16,36 +16,47 @@ interface Message {
 }
 
 export const SupportChat = () => {
-  const { t, i18n } = useTranslation();
+  const { i18n } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState("");
   const [isTyping, setIsTyping] = useState(false);
-  const { toast } = useToast();
+  // Locks the chat session to the language active when the chat was opened.
+  // Stays stable even if the user switches website language or currency mid-chat.
+  const [sessionLang, setSessionLang] = useState<string | null>(null);
+  
   const scrollRef = useRef<HTMLDivElement>(null);
-  const prevLangRef = useRef(i18n.language);
 
-  // Reset messages when language changes
-  useEffect(() => {
-    if (prevLangRef.current !== i18n.language) {
-      prevLangRef.current = i18n.language;
-      setMessages([]);
-    }
-  }, [i18n.language]);
+  // Translator fixed to the session language (falls back to current language until session starts)
+  const tt = (key: string): string =>
+    i18n.getFixedT(sessionLang || i18n.language)(key);
 
-  // Initialize welcome message when chat opens
+  // Initialize welcome message + lock language when chat opens
   useEffect(() => {
     if (isOpen && messages.length === 0) {
+      const lang = i18n.language;
+      setSessionLang(lang);
       setMessages([
         {
           id: 1,
-          text: t("supportChat.welcome"),
+          text: i18n.getFixedT(lang)("supportChat.welcome"),
           sender: "support",
           timestamp: new Date(),
         },
       ]);
     }
-  }, [isOpen, t, messages.length]);
+    if (!isOpen && messages.length === 0) {
+      // Allow next opening to pick up the then-current language
+      setSessionLang(null);
+    }
+  }, [isOpen, i18n, messages.length]);
+
+  // Manual reset when the user closes the chat fully
+  const handleClose = () => {
+    setIsOpen(false);
+    setMessages([]);
+    setSessionLang(null);
+  };
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -56,35 +67,35 @@ export const SupportChat = () => {
   const knowledgeBase = {
     pricing: {
       keywords: ["price", "cost", "how much", "pricing", "payment", "pay", "expensive", "cheap", "afford", "preis", "kosten", "kostet", "cena", "kosztuje", "ile", "prijs", "kost"],
-      response: t("supportChat.pricingResponse")
+      response: tt("supportChat.pricingResponse")
     },
     plans: {
       keywords: ["plan", "package", "membership", "subscription", "choose", "which plan", "what plan", "recommend", "paket", "pakiet", "abonnement", "pläne", "plany", "plannen"],
-      response: t("supportChat.plansResponse")
+      response: tt("supportChat.plansResponse")
     },
     services: {
       keywords: ["service", "offer", "what do you do", "training type", "evaluation", "test", "analysis", "dienst", "usługi", "angebot", "diensten"],
-      response: t("supportChat.servicesResponse")
+      response: tt("supportChat.servicesResponse")
     },
     football: {
       keywords: ["football", "soccer", "footballer", "pitch", "match", "game", "fußball", "piłka", "voetbal", "piłkarski"],
-      response: t("supportChat.footballResponse")
+      response: tt("supportChat.footballResponse")
     },
     elite: {
       keywords: ["elite", "athlete", "professional", "advanced", "serious", "committed", "elitarny", "profi", "elitär", "atleet"],
-      response: t("supportChat.eliteResponse")
+      response: tt("supportChat.eliteResponse")
     },
     fitness: {
       keywords: ["fitness", "beginner", "normal", "enthusiast", "general fitness", "anfänger", "początkujący", "beginner"],
-      response: t("supportChat.fitnessResponse")
+      response: tt("supportChat.fitnessResponse")
     },
     contact: {
       keywords: ["contact", "reach", "email", "phone", "speak", "talk", "human", "person", "kontakt", "kontaktieren", "kontaktformular"],
-      response: t("supportChat.contactResponse")
+      response: tt("supportChat.contactResponse")
     },
     howItWorks: {
       keywords: ["how does it work", "how to start", "process", "first step", "sign up", "wie funktioniert", "jak zacząć", "hoe werkt", "anfangen", "starten", "beginnen"],
-      response: t("supportChat.howItWorksResponse")
+      response: tt("supportChat.howItWorksResponse")
     }
   };
 
@@ -97,7 +108,7 @@ export const SupportChat = () => {
       }
     }
     
-    return t("supportChat.defaultResponse");
+    return tt("supportChat.defaultResponse");
   };
 
   const handleSendMessage = () => {
@@ -157,14 +168,14 @@ export const SupportChat = () => {
             <div className="flex items-center gap-2">
               <Sparkles className="h-5 w-5 animate-pulse" />
               <div>
-                <CardTitle className="text-lg">{t("supportChat.title")}</CardTitle>
-                <Badge variant="secondary" className="text-xs mt-1">{t("supportChat.alwaysOnline")}</Badge>
+                <CardTitle className="text-lg">{tt("supportChat.title")}</CardTitle>
+                <Badge variant="secondary" className="text-xs mt-1">{tt("supportChat.alwaysOnline")}</Badge>
               </div>
             </div>
             <Button
               variant="ghost"
               size="icon"
-              onClick={() => setIsOpen(false)}
+              onClick={handleClose}
               className="text-primary-foreground hover:bg-primary-foreground/20 hover:rotate-90 transition-transform"
             >
               <X className="h-5 w-5" />
@@ -216,31 +227,31 @@ export const SupportChat = () => {
             
             {messages.length <= 1 && (
               <div className="px-4 py-2 border-t border-border bg-muted/30">
-                <p className="text-xs text-muted-foreground mb-2">{t("supportChat.quickQuestions")}</p>
+                <p className="text-xs text-muted-foreground mb-2">{tt("supportChat.quickQuestions")}</p>
                 <div className="flex flex-wrap gap-2">
                   <Button 
                     size="sm" 
                     variant="outline" 
                     className="text-xs h-7"
-                    onClick={() => handleQuickAction(t("supportChat.whatPlansOffer"))}
+                    onClick={() => handleQuickAction(tt("supportChat.whatPlansOffer"))}
                   >
-                    {t("supportChat.plans")}
+                    {tt("supportChat.plans")}
                   </Button>
                   <Button 
                     size="sm" 
                     variant="outline" 
                     className="text-xs h-7"
-                    onClick={() => handleQuickAction(t("supportChat.howMuchCost"))}
+                    onClick={() => handleQuickAction(tt("supportChat.howMuchCost"))}
                   >
-                    {t("supportChat.pricing")}
+                    {tt("supportChat.pricing")}
                   </Button>
                   <Button 
                     size="sm" 
                     variant="outline" 
                     className="text-xs h-7"
-                    onClick={() => handleQuickAction(t("supportChat.tellFootball"))}
+                    onClick={() => handleQuickAction(tt("supportChat.tellFootball"))}
                   >
-                    {t("supportChat.football")}
+                    {tt("supportChat.football")}
                   </Button>
                 </div>
               </div>
@@ -252,7 +263,7 @@ export const SupportChat = () => {
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
                   onKeyPress={handleKeyPress}
-                  placeholder={t("supportChat.askAnything")}
+                  placeholder={tt("supportChat.askAnything")}
                   className="bg-background border-border focus:border-primary transition-colors"
                   disabled={isTyping}
                 />
@@ -266,7 +277,7 @@ export const SupportChat = () => {
                 </Button>
               </div>
               <p className="text-xs text-muted-foreground mt-2 text-center">
-                {t("supportChat.poweredBy")}
+                {tt("supportChat.poweredBy")}
               </p>
             </div>
           </CardContent>

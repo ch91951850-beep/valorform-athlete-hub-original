@@ -1,6 +1,6 @@
 {
   "nav": {
-    "home": "Home",
+    "home": "Startpagina",
     "whoAreWe": "Wie zijn wij",
     "whatAreWeDoing": "Wat doen wij",
     "caseStudy": "Praktijkvoorbeeld",
@@ -40,7 +40,7 @@
       "text": "Elk individu de tools en kennis geven om hun fysieke prestaties te transformeren. Wij bestaan om door de ruis heen te snijden en resultaten te leveren die echt blijven."
     },
     "team": {
-      "title": "Expert Team",
+      "title": "Expertteam",
       "text": "Onze coaches brengen jarenlange ervaring in sportwetenschappen, voeding en elite atletische training. Ervaringsgerichte coaching zonder ego en zonder shortcuts."
     },
     "results": {
@@ -99,7 +99,7 @@
       "description": "Volgt lichaamsmassa voor trainingsaanpassingen"
     },
     "gymTraining": {
-      "title": "Gym Training",
+      "title": "Sportschooltraining",
       "description": "Kracht- en conditioneringsprogramma's afgestemd op jouw doelen en sport"
     },
     "lactateTest": {
@@ -170,7 +170,7 @@
     "tagline": "Gebouwd op wetenschap. Aangedreven door jou",
     "description": "Elite trainingsprogramma's die sportwetenschappen combineren met gepersonaliseerde coaching voor topprestaties.",
     "quickLinks": "Snelle Links",
-    "home": "Home",
+    "home": "Startpagina",
     "fitnessEnthusiastPlans": "Fitness Enthousiasteling Plannen",
     "eliteAthletePlans": "Elite Atleet Plannen",
     "caseStudy": "Praktijkvoorbeeld",
@@ -198,7 +198,7 @@
     "tryAgain": "Probeer het later opnieuw."
   },
   "reviews": {
-    "title": "Case Studies",
+    "title": "Praktijkvoorbeelden",
     "subtitle": "Echte transformaties. Echte atleten. Echte resultaten.",
     "programDuration": "Programma duur",
     "athletesTransformed": "Getransformeerde atleten",
@@ -220,7 +220,7 @@
     "dualAthlete": "Duo Atleet Pakket",
     "trioGroup": "Trio Groep Pakket",
     "strikerPro": "Striker Pro Pakket",
-    "teamTraining": "Team Training",
+    "teamTraining": "Teamtraining",
     "teamSubtitle": "Aangepaste programma's voor clubs en organisaties",
     "customPackages": "Aangepaste pakketten beschikbaar voor teams van elke grootte",
     "requestQuote": "Vraag Team Offerte Aan",
@@ -265,7 +265,7 @@
       "psychologySupport": "Psychologische ondersteuning",
       "videoAnalysis": "Video-analyse",
       "startingPrice": "Startprijs",
-      "perComponent": "/component/week"
+      "perComponent": "/onderdeel/week"
     },
     "whatsIncluded": {
       "title": "Wat zit in elk pakket",
@@ -301,7 +301,7 @@
       "weeklyCheckups": "Maandelijkse 30-min check-ups",
       "loadAdjustments": "Trainingsbelasting aanpassingen",
       "dualTracking": "Dubbele voortgang tracking",
-      "completeTracking": "Complete tracking",
+      "completeTracking": "Volledige opvolging",
       "inPerson6mo": "6mnd: 1 persoonlijk/maand",
       "inPerson12mo": "12mnd: 2 persoonlijk/maand",
       "selectPlan": "Selecteer Plan",
@@ -382,7 +382,7 @@
       "eliteTrioSubtitle": "Voor 3 Samen Trainende Atleten",
       "eliteTrioDesc": "Maximale besparing met trio training! Alle drie atleten ontvangen premium kwaliteitstraining, gericht op hun voorkeuren plus mijn professionele suggesties. Ideaal voor kleine groepen vrienden of teamgenoten die zich samen willen verbeteren.",
       "eliteTrioReq": "Vereisten: Alle 3 atleten moeten bijna dezelfde leeftijd hebben (maximaal één jaar verschil) en op hetzelfde vaardigheidsniveau zitten.",
-      "strikerSpecialTitle": "Striker Special",
+      "strikerSpecialTitle": "Spits Speciaal",
       "strikerSpecialDesc": "Gespecialiseerde training speciaal ontworpen voor spitsen, gericht op afwerking, positionering, loopacties en doelinstinct.",
       "eliteTraining": "Elite Training",
       "saveVsSolo": "Bespaar {{amount}} vs Solo",
@@ -398,7 +398,7 @@
       "weeklyCheckups": "Maandelijkse 30-min check-ups",
       "loadAdjustments": "Trainingsbelasting aanpassingen",
       "dualTracking": "Dubbele voortgang tracking",
-      "completeTracking": "Complete tracking",
+      "completeTracking": "Volledige opvolging",
       "inPerson6mo": "6mnd: 1 persoonlijk/maand",
       "inPerson12mo": "12mnd: 2 persoonlijk/maand",
       "selectPlan": "Selecteer Plan",
@@ -434,7 +434,7 @@
     "seriousAboutPerformance": "Serieus over prestaties?",
     "includeInPlan": "Opnemen in je maandplan voor uitgebreide ontwikkeling",
     "getBestValue": "Krijg de beste waarde met onze uitgebreide maandprogramma's",
-    "gymTraining": "Gym Training",
+    "gymTraining": "Sportschooltraining",
     "gymPlusOne": "Gym + Één",
     "completePackage": "Compleet Pakket",
     "inPersonBenefits": "Persoonlijke Sessie Voordelen (6 & 12 Maand Plannen):",
@@ -444,7 +444,7 @@
     "performanceTestingDesc": "Krachtbeoordelingen en voortgang benchmarks",
     "motivation": "Motivatie:",
     "motivationDesc": "Persoonlijke verantwoordelijkheid en doelversterking",
-    "eliteFeedback": "Elite Feedback:",
+    "eliteFeedback": "Elite feedback:",
     "eliteFeedbackDesc": "Realtime coaching inzichten die je niet op afstand krijgt",
     "fullBodyWeightBenefits": "Helpt bij het monitoren van groei, krachtwinst en balans tussen spier en vet.",
     "fullBodyWeightImpact": "Biedt een basis voor het aanpassen van trainingsbelastingen, voeding en conditioneringsprogramma's.",
@@ -501,7 +501,7 @@
     "davidAchievement": "Eerste triathlon voltooid",
     "davidDuration": "9 maanden",
     "davidQuote": "Van iemand die geen 5 km kon lopen naar het voltooien van een triathlon. De geperiodiseerde training en constante steun van het team maakten een onmogelijk doel haalbaar. Voor altijd dankbaar.",
-    "davidMetric": "Triathlon",
+    "davidMetric": "Triatlon",
     "annaName": "Anna Weber",
     "annaRole": "Teamkapitein",
     "annaAchievement": "Team naar kampioenschap geleid",
@@ -671,7 +671,7 @@
     "balanced": "Bereid om te veranderen maar balans in het leven nodig",
     "mainGoals": "Wat zijn je belangrijkste doelen?",
     "elitePerformance": "Alle sporten (behalve voetbal)",
-    "eliteFitness": "Elite Fitness",
+    "eliteFitness": "Elite fitness",
     "generalFitness": "Algemene fitness en gezondheid",
     "footballSpecific": "Voetbalspecifieke training",
     "trySessions": "Wil eerst alleen individuele sessies proberen",
@@ -809,7 +809,7 @@
     "recentProgress": "Recente Voortgang",
     "myDocuments": "Mijn Documenten",
     "quickActions": "Snelle Acties",
-    "gymTraining": "Gym Training",
+    "gymTraining": "Sportschooltraining",
     "nutritionConsultation": "Voedingsconsult",
     "psychologySession": "Psychologie Sessie",
     "strength": "Kracht",
@@ -978,7 +978,7 @@
     "pastSessions": "Eerdere sessies"
   },
   "admin": {
-    "title": "Admin Dashboard",
+    "title": "Beheerdersdashboard",
     "accessDenied": "Toegang geweigerd",
     "noPermission": "Je hebt geen toestemming voor deze pagina.",
     "totalBookings": "Totaal boekingen",
