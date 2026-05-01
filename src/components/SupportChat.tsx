@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { useToast } from "@/hooks/use-toast";
+
 import { Badge } from "@/components/ui/badge";
 import { useTranslation } from "react-i18next";
 
@@ -16,7 +16,7 @@ interface Message {
 }
 
 export const SupportChat = () => {
-  const { t, i18n } = useTranslation();
+  const { i18n } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState("");
@@ -24,7 +24,7 @@ export const SupportChat = () => {
   // Locks the chat session to the language active when the chat was opened.
   // Stays stable even if the user switches website language or currency mid-chat.
   const [sessionLang, setSessionLang] = useState<string | null>(null);
-  const { toast } = useToast();
+  
   const scrollRef = useRef<HTMLDivElement>(null);
 
   // Translator fixed to the session language (falls back to current language until session starts)
