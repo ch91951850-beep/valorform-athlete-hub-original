@@ -227,31 +227,31 @@ export const SupportChat = () => {
             
             {messages.length <= 1 && (
               <div className="px-4 py-2 border-t border-border bg-muted/30">
-                <p className="text-xs text-muted-foreground mb-2">{t("supportChat.quickQuestions")}</p>
+                <p className="text-xs text-muted-foreground mb-2">{tt("supportChat.quickQuestions")}</p>
                 <div className="flex flex-wrap gap-2">
                   <Button 
                     size="sm" 
                     variant="outline" 
                     className="text-xs h-7"
-                    onClick={() => handleQuickAction(t("supportChat.whatPlansOffer"))}
+                    onClick={() => handleQuickAction(tt("supportChat.whatPlansOffer"))}
                   >
-                    {t("supportChat.plans")}
+                    {tt("supportChat.plans")}
                   </Button>
                   <Button 
                     size="sm" 
                     variant="outline" 
                     className="text-xs h-7"
-                    onClick={() => handleQuickAction(t("supportChat.howMuchCost"))}
+                    onClick={() => handleQuickAction(tt("supportChat.howMuchCost"))}
                   >
-                    {t("supportChat.pricing")}
+                    {tt("supportChat.pricing")}
                   </Button>
                   <Button 
                     size="sm" 
                     variant="outline" 
                     className="text-xs h-7"
-                    onClick={() => handleQuickAction(t("supportChat.tellFootball"))}
+                    onClick={() => handleQuickAction(tt("supportChat.tellFootball"))}
                   >
-                    {t("supportChat.football")}
+                    {tt("supportChat.football")}
                   </Button>
                 </div>
               </div>
