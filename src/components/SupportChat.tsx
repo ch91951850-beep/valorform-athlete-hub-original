@@ -67,35 +67,35 @@ export const SupportChat = () => {
   const knowledgeBase = {
     pricing: {
       keywords: ["price", "cost", "how much", "pricing", "payment", "pay", "expensive", "cheap", "afford", "preis", "kosten", "kostet", "cena", "kosztuje", "ile", "prijs", "kost"],
-      response: t("supportChat.pricingResponse")
+      response: tt("supportChat.pricingResponse")
     },
     plans: {
       keywords: ["plan", "package", "membership", "subscription", "choose", "which plan", "what plan", "recommend", "paket", "pakiet", "abonnement", "pläne", "plany", "plannen"],
-      response: t("supportChat.plansResponse")
+      response: tt("supportChat.plansResponse")
     },
     services: {
       keywords: ["service", "offer", "what do you do", "training type", "evaluation", "test", "analysis", "dienst", "usługi", "angebot", "diensten"],
-      response: t("supportChat.servicesResponse")
+      response: tt("supportChat.servicesResponse")
     },
     football: {
       keywords: ["football", "soccer", "footballer", "pitch", "match", "game", "fußball", "piłka", "voetbal", "piłkarski"],
-      response: t("supportChat.footballResponse")
+      response: tt("supportChat.footballResponse")
     },
     elite: {
       keywords: ["elite", "athlete", "professional", "advanced", "serious", "committed", "elitarny", "profi", "elitär", "atleet"],
-      response: t("supportChat.eliteResponse")
+      response: tt("supportChat.eliteResponse")
     },
     fitness: {
       keywords: ["fitness", "beginner", "normal", "enthusiast", "general fitness", "anfänger", "początkujący", "beginner"],
-      response: t("supportChat.fitnessResponse")
+      response: tt("supportChat.fitnessResponse")
     },
     contact: {
       keywords: ["contact", "reach", "email", "phone", "speak", "talk", "human", "person", "kontakt", "kontaktieren", "kontaktformular"],
-      response: t("supportChat.contactResponse")
+      response: tt("supportChat.contactResponse")
     },
     howItWorks: {
       keywords: ["how does it work", "how to start", "process", "first step", "sign up", "wie funktioniert", "jak zacząć", "hoe werkt", "anfangen", "starten", "beginnen"],
-      response: t("supportChat.howItWorksResponse")
+      response: tt("supportChat.howItWorksResponse")
     }
   };
 
@@ -108,7 +108,7 @@ export const SupportChat = () => {
       }
     }
     
-    return t("supportChat.defaultResponse");
+    return tt("supportChat.defaultResponse");
   };
 
   const handleSendMessage = () => {
