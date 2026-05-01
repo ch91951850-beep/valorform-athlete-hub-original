@@ -21,31 +21,42 @@ export const SupportChat = () => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState("");
   const [isTyping, setIsTyping] = useState(false);
+  // Locks the chat session to the language active when the chat was opened.
+  // Stays stable even if the user switches website language or currency mid-chat.
+  const [sessionLang, setSessionLang] = useState<string | null>(null);
   const { toast } = useToast();
   const scrollRef = useRef<HTMLDivElement>(null);
-  const prevLangRef = useRef(i18n.language);
 
-  // Reset messages when language changes
-  useEffect(() => {
-    if (prevLangRef.current !== i18n.language) {
-      prevLangRef.current = i18n.language;
-      setMessages([]);
-    }
-  }, [i18n.language]);
+  // Translator fixed to the session language (falls back to current language until session starts)
+  const tt = (key: string): string =>
+    i18n.getFixedT(sessionLang || i18n.language)(key);
 
-  // Initialize welcome message when chat opens
+  // Initialize welcome message + lock language when chat opens
   useEffect(() => {
     if (isOpen && messages.length === 0) {
+      const lang = i18n.language;
+      setSessionLang(lang);
       setMessages([
         {
           id: 1,
-          text: t("supportChat.welcome"),
+          text: i18n.getFixedT(lang)("supportChat.welcome"),
           sender: "support",
           timestamp: new Date(),
         },
       ]);
     }
-  }, [isOpen, t, messages.length]);
+    if (!isOpen && messages.length === 0) {
+      // Allow next opening to pick up the then-current language
+      setSessionLang(null);
+    }
+  }, [isOpen, i18n, messages.length]);
+
+  // Manual reset when the user closes the chat fully
+  const handleClose = () => {
+    setIsOpen(false);
+    setMessages([]);
+    setSessionLang(null);
+  };
 
   useEffect(() => {
     if (scrollRef.current) {
