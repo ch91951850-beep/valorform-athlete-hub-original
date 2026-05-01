@@ -263,7 +263,7 @@ export const SupportChat = () => {
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
                   onKeyPress={handleKeyPress}
-                  placeholder={t("supportChat.askAnything")}
+                  placeholder={tt("supportChat.askAnything")}
                   className="bg-background border-border focus:border-primary transition-colors"
                   disabled={isTyping}
                 />
@@ -277,7 +277,7 @@ export const SupportChat = () => {
                 </Button>
               </div>
               <p className="text-xs text-muted-foreground mt-2 text-center">
-                {t("supportChat.poweredBy")}
+                {tt("supportChat.poweredBy")}
               </p>
             </div>
           </CardContent>
