@@ -168,14 +168,14 @@ export const SupportChat = () => {
             <div className="flex items-center gap-2">
               <Sparkles className="h-5 w-5 animate-pulse" />
               <div>
-                <CardTitle className="text-lg">{t("supportChat.title")}</CardTitle>
-                <Badge variant="secondary" className="text-xs mt-1">{t("supportChat.alwaysOnline")}</Badge>
+                <CardTitle className="text-lg">{tt("supportChat.title")}</CardTitle>
+                <Badge variant="secondary" className="text-xs mt-1">{tt("supportChat.alwaysOnline")}</Badge>
               </div>
             </div>
             <Button
               variant="ghost"
               size="icon"
-              onClick={() => setIsOpen(false)}
+              onClick={handleClose}
               className="text-primary-foreground hover:bg-primary-foreground/20 hover:rotate-90 transition-transform"
             >
               <X className="h-5 w-5" />
