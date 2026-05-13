@@ -40,6 +40,8 @@ import VerifyEmail from "./pages/VerifyEmail";
 import ProfileSettings from "./pages/ProfileSettings";
 import AdminDashboard from "./pages/AdminDashboard";
 import { CookieConsent } from "./components/CookieConsent";
+import { QATranslationsPanel } from "./components/QATranslationsPanel";
+import QATranslationsReport from "./pages/QATranslationsReport";
 
 const queryClient = new QueryClient();
 
@@ -96,10 +98,12 @@ const App = () => (
               <Route path="/dashboard" element={<ProtectedRoute><MemberDashboard /></ProtectedRoute>} />
               <Route path="/settings" element={<ProtectedRoute><ProfileSettings /></ProtectedRoute>} />
               <Route path="/admin" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
+              <Route path="/qa-translations" element={<QATranslationsReport />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>
             <CookieConsent />
+            <QATranslationsPanel />
           </BrowserRouter>
         </TooltipProvider>
       </CartProvider>

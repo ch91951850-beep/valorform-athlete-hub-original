@@ -1,0 +1,30 @@
+# Valorform
+
+> Science-based sports performance training. Personalized coaching plans, lactate and VO2 max testing, body composition analysis, and football-specific training for fitness enthusiasts and elite athletes. Multi-language site (EN, DE, NL, PL).
+
+## Pages
+
+- [Home](/): Brand intro, featured services, FAQ.
+- [What we do](/what-are-we-doing): Overview of all 10 services.
+- [View plans](/view-plans): Pricing for Fitness Enthusiast, Elite Athlete and Football Training packs.
+- [Case studies](/reviews): Amateur athlete success stories.
+- [Fitness Enthusiast plans](/categories/normal-people): Periodized 1/2/3-pack monthly plans.
+- [Elite Athlete plans](/categories/elite-athletes): Two-tier elite plans with discounts.
+- [Football Training plans](/categories/football-training): Solo, Dual, Trio and Striker Special packs.
+
+## Services
+
+- [Evaluation](/services/evaluation): Movement and fitness baseline assessment.
+- [Fat Analysis](/services/fat-analysis): Body composition measurement.
+- [Football Training](/services/football-training): 45-min football-specific sessions.
+- [Full Body Weight](/services/full-body-weight): Strength training for all levels.
+- [Gym Training](/services/gym-training): Personalized gym programming.
+- [Lactate Test](/services/lactate-test): Anaerobic threshold testing.
+- [Nutrition](/services/nutrition): Personalized nutrition plans.
+- [Performance Diagnostic](/services/performance-diagnostic): Comprehensive performance assessment.
+- [Psychology](/services/psychology): Sports psychology and mental performance.
+- [VO2 Max](/services/vo2-max): Maximal oxygen uptake test.
+
+## Optional
+
+- [Imprint](/imprint), [Terms](/terms), [Cookies](/cookies): Legal pages.
