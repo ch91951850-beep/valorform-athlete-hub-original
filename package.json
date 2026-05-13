@@ -8,7 +8,11 @@
     "build": "vite build",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "i18n:check": "bunx tsx scripts/i18n-check.ts",
+    "ci:check": "bun run i18n:check && bun run test"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
