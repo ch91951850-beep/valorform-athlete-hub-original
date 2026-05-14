@@ -43,7 +43,6 @@ const NormalPeopleCategory = () => {
       name: "Fitness Enthusiast - Training",
       packType: "1-Pack: Training",
       options: [
-        { duration: t("common.1month"), price: formatPrice(65) },
         { duration: t("common.3months"), price: formatPrice(175) },
         { duration: t("common.6months"), price: formatPrice(320) },
         { duration: t("common.12months"), price: formatPrice(620) },
@@ -53,7 +52,6 @@ const NormalPeopleCategory = () => {
       name: "Fitness Enthusiast - Training + One More",
       packType: "2-Pack: Training + Nutrition OR Psychology",
       options: [
-        { duration: t("common.1month"), price: formatPrice(110) },
         { duration: t("common.3months"), price: formatPrice(295) },
         { duration: t("common.6months"), price: formatPrice(545) },
         { duration: t("common.12months"), price: formatPrice(1050) },
@@ -63,7 +61,6 @@ const NormalPeopleCategory = () => {
       name: "Fitness Enthusiast - Complete Package",
       packType: "3-Pack: Training + Nutrition + Psychology",
       options: [
-        { duration: t("common.1month"), price: formatPrice(130) },
         { duration: t("common.3months"), price: formatPrice(370) },
         { duration: t("common.6months"), price: formatPrice(680) },
         { duration: t("common.12months"), price: formatPrice(1200) },
