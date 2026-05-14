@@ -36,31 +36,31 @@ const FootballTrainingCategory = () => {
   }, []);
 
   const soloPricing = [
-    { name: "1 Session", gbp: 35 },
-    { name: "5 Pack", gbp: 170 },
-    { name: "10 Pack", gbp: 310 },
-    { name: "20 Pack", gbp: 590 },
+    { name: "1 Session", gbp: 50 },
+    { name: "5 Pack", gbp: 240 },
+    { name: "10 Pack", gbp: 450 },
+    { name: "20 Pack", gbp: 840 },
   ];
 
   const dualForcePricing = [
-    { name: "1 Session", gbp: 50, savingsGbp: 20 },
-    { name: "5 Pack", gbp: 250, savingsGbp: 90 },
-    { name: "10 Pack", gbp: 480, savingsGbp: 140 },
-    { name: "20 Pack", gbp: 920, savingsGbp: 260 },
+    { name: "1 Session", gbp: 50, savingsGbp: 0 },
+    { name: "5 Pack", gbp: 240, savingsGbp: 10 },
+    { name: "10 Pack", gbp: 450, savingsGbp: 50 },
+    { name: "20 Pack", gbp: 840, savingsGbp: 160 },
   ];
 
   const eliteTrioPricing = [
-    { name: "1 Session", gbp: 60, savingsGbp: 45 },
-    { name: "5 Pack", gbp: 300, savingsGbp: 210 },
-    { name: "10 Pack", gbp: 570, savingsGbp: 360 },
-    { name: "20 Pack", gbp: 1100, savingsGbp: 670 },
+    { name: "1 Session", gbp: 50, savingsGbp: 0 },
+    { name: "5 Pack", gbp: 240, savingsGbp: 10 },
+    { name: "10 Pack", gbp: 450, savingsGbp: 50 },
+    { name: "20 Pack", gbp: 840, savingsGbp: 160 },
   ];
 
   const strikerSpecialPricing = [
-    { name: "1 Session", gbp: 65 },
-    { name: "5 Pack", gbp: 315 },
-    { name: "10 Pack", gbp: 620 },
-    { name: "20 Pack", gbp: 1190 },
+    { name: "1 Session", gbp: 70 },
+    { name: "5 Pack", gbp: 335 },
+    { name: "10 Pack", gbp: 625 },
+    { name: "20 Pack", gbp: 1175 },
   ];
 
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -226,20 +226,7 @@ const FootballTrainingCategory = () => {
             </CardContent>
           </Card>
 
-          <h2 className="text-3xl font-bold mb-4 text-center text-foreground">{t("categories.footballTraining.periodizedPlans")}</h2>
-          <p className="text-center text-muted-foreground mb-12 max-w-3xl mx-auto">{t("categories.footballTraining.periodizedPlansDesc")}</p>
-
-          <div className="grid md:grid-cols-3 gap-6 mb-12">
-            {renderMonthlyPackCard("1-Pack", t("categories.footballTraining.footballTrainingPack"), t("categories.footballTraining.footballTrainingPackDesc"), [
-              t("categories.footballTraining.weeklyCheckups"), t("categories.footballTraining.loadAdjustments"), t("categories.footballTraining.inPerson6mo"), t("categories.footballTraining.inPerson12mo")
-            ], false)}
-            {renderMonthlyPackCard("2-Pack", t("categories.footballTraining.footballPlusOne"), t("categories.footballTraining.footballPlusOneDesc"), [
-              t("categories.footballTraining.weeklyCheckups"), t("categories.footballTraining.dualTracking"), t("categories.footballTraining.inPerson6mo"), t("categories.footballTraining.inPerson12mo")
-            ], true)}
-            {renderMonthlyPackCard("3-Pack", t("categories.footballTraining.completePackage"), t("categories.footballTraining.completePackageDesc"), [
-              t("categories.footballTraining.weeklyCheckups"), t("categories.footballTraining.completeTracking"), t("categories.footballTraining.inPerson6mo"), t("categories.footballTraining.inPerson12mo")
-            ], false)}
-          </div>
+          {/* Monthly periodized plans hidden per request */}
 
           <h2 className="text-3xl font-bold mb-4 text-center text-foreground">{t("categories.footballTraining.contactUs")}</h2>
           <p className="text-center text-muted-foreground mb-8 max-w-2xl mx-auto">{t("categories.footballTraining.unsureContact")}</p>

@@ -137,19 +137,19 @@ const EliteAthletesCategory = () => {
     toast({ title: "Added to cart!", description: `${selectedPlan.name} (${duration}) has been added to your cart.` });
   };
 
-  // Elite pricing data (GBP base)
+  // Elite pricing data (GBP base) — 1-month tier hidden per request
   const elitePrices = [
-    { key: "1-Pack", prices: [150, 405, 765, 1440] },
-    { key: "2-Pack", prices: [250, 675, 1275, 2400] },
-    { key: "3-Pack", prices: [350, 945, 1785, 3360] },
+    { key: "1-Pack", prices: [405, 765, 1440] },
+    { key: "2-Pack", prices: [675, 1275, 2400] },
+    { key: "3-Pack", prices: [945, 1785, 3360] },
   ];
   const premiumPrices = [
-    { key: "1-Pack", prices: [260, 702, 1326, 2496] },
-    { key: "2-Pack", prices: [450, 1215, 2295, 4320] },
-    { key: "3-Pack", prices: [620, 1674, 3162, 5952] },
+    { key: "1-Pack", prices: [702, 1326, 2496] },
+    { key: "2-Pack", prices: [1215, 2295, 4320] },
+    { key: "3-Pack", prices: [1674, 3162, 5952] },
   ];
-  const durations = ["common.1month", "common.3months", "common.6months", "common.12months"];
-  const discounts = ["", "categories.eliteAthletes.off10", "categories.eliteAthletes.off15", "categories.eliteAthletes.off20"];
+  const durations = ["common.3months", "common.6months", "common.12months"];
+  const discounts = ["categories.eliteAthletes.off10", "categories.eliteAthletes.off15", "categories.eliteAthletes.off20"];
 
   const renderPriceList = (pricesArr: number[]) => (
     <div className="space-y-3">

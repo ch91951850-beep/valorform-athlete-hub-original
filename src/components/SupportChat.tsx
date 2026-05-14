@@ -111,24 +111,25 @@ export const SupportChat = () => {
     return tt("supportChat.defaultResponse");
   };
 
-  const handleSendMessage = () => {
-    if (!inputValue.trim()) return;
+  const handleSendMessage = (text?: string) => {
+    const messageText = (text ?? inputValue).trim();
+    if (!messageText) return;
 
     const newMessage: Message = {
       id: messages.length + 1,
-      text: inputValue,
+      text: messageText,
       sender: "user",
       timestamp: new Date(),
     };
 
-    setMessages([...messages, newMessage]);
+    setMessages((prev) => [...prev, newMessage]);
     setInputValue("");
     setIsTyping(true);
 
     setTimeout(() => {
-      const aiResponse = findBestResponse(inputValue);
+      const aiResponse = findBestResponse(messageText);
       const supportResponse: Message = {
-        id: messages.length + 2,
+        id: Date.now(),
         text: aiResponse,
         sender: "support",
         timestamp: new Date(),
@@ -146,8 +147,7 @@ export const SupportChat = () => {
   };
 
   const handleQuickAction = (action: string) => {
-    setInputValue(action);
-    setTimeout(() => handleSendMessage(), 100);
+    handleSendMessage(action);
   };
 
   return (
@@ -268,7 +268,7 @@ export const SupportChat = () => {
                   disabled={isTyping}
                 />
                 <Button 
-                  onClick={handleSendMessage} 
+                  onClick={() => handleSendMessage()} 
                   size="icon" 
                   className="shadow-accent-glow hover:scale-105 transition-transform"
                   disabled={isTyping || !inputValue.trim()}

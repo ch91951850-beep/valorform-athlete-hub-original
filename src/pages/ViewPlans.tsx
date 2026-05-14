@@ -38,54 +38,51 @@ const ViewPlans = () => {
     setDialogOpen(true);
   };
 
-  // Prices stored in GBP (base currency)
+  // Prices stored in GBP (base currency) — 1-month tier hidden per request
   const fitnessPlans = [
-    { durationKey: "1month", pack1: 65, pack2: 110, pack3: 130 },
     { durationKey: "3months", pack1: 175, pack2: 295, pack3: 370, popular: true },
     { durationKey: "6months", pack1: 320, pack2: 545, pack3: 680 },
     { durationKey: "12months", pack1: 620, pack2: 1050, pack3: 1200 },
   ];
 
   const eliteTrainingPlans = [
-    { durationKey: "1month", pack1: 150, pack2: 250, pack3: 350 },
     { durationKey: "3months", pack1: 405, pack2: 675, pack3: 945, popular: true },
     { durationKey: "6months", pack1: 765, pack2: 1275, pack3: 1785 },
     { durationKey: "12months", pack1: 1440, pack2: 2400, pack3: 3360 },
   ];
 
   const premiumElitePlans = [
-    { durationKey: "1month", pack1: 260, pack2: 450, pack3: 650 },
     { durationKey: "3months", pack1: 702, pack2: 1215, pack3: 1755, popular: true },
     { durationKey: "6months", pack1: 1326, pack2: 2295, pack3: 3315 },
     { durationKey: "12months", pack1: 2496, pack2: 4320, pack3: 6240 },
   ];
 
   const footballSoloPacks = [
-    { sessions: "1 Session", price: 35 },
-    { sessions: "5 Sessions", price: 170 },
-    { sessions: "10 Sessions", price: 310, popular: true },
-    { sessions: "20 Sessions", price: 590 },
+    { sessions: "1 Session", price: 50 },
+    { sessions: "5 Sessions", price: 240 },
+    { sessions: "10 Sessions", price: 450, popular: true },
+    { sessions: "20 Sessions", price: 840 },
   ];
 
   const footballDualPacks = [
     { sessions: "1 Session", price: 50 },
-    { sessions: "5 Sessions", price: 250 },
-    { sessions: "10 Sessions", price: 480, popular: true },
-    { sessions: "20 Sessions", price: 920 },
+    { sessions: "5 Sessions", price: 240 },
+    { sessions: "10 Sessions", price: 450, popular: true },
+    { sessions: "20 Sessions", price: 840 },
   ];
 
   const footballTrioPacks = [
-    { sessions: "1 Session", price: 60 },
-    { sessions: "5 Sessions", price: 300 },
-    { sessions: "10 Sessions", price: 570, popular: true },
-    { sessions: "20 Sessions", price: 1100 },
+    { sessions: "1 Session", price: 50 },
+    { sessions: "5 Sessions", price: 240 },
+    { sessions: "10 Sessions", price: 450, popular: true },
+    { sessions: "20 Sessions", price: 840 },
   ];
 
   const footballStrikerPacks = [
-    { sessions: "1 Session", price: 65 },
-    { sessions: "5 Sessions", price: 315 },
-    { sessions: "10 Sessions", price: 620, popular: true },
-    { sessions: "20 Sessions", price: 1190 },
+    { sessions: "1 Session", price: 70 },
+    { sessions: "5 Sessions", price: 335 },
+    { sessions: "10 Sessions", price: 625, popular: true },
+    { sessions: "20 Sessions", price: 1175 },
   ];
 
   return (
