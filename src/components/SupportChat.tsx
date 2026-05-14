@@ -268,7 +268,7 @@ export const SupportChat = () => {
                   disabled={isTyping}
                 />
                 <Button 
-                  onClick={handleSendMessage} 
+                  onClick={() => handleSendMessage()} 
                   size="icon" 
                   className="shadow-accent-glow hover:scale-105 transition-transform"
                   disabled={isTyping || !inputValue.trim()}
