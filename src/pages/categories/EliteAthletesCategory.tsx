@@ -43,66 +43,60 @@ const EliteAthletesCategory = () => {
 
   const planConfigs: Record<string, PlanConfig> = {
     "elite-1-pack": {
-      name: "Elite 1-Pack (1/week)",
+      name: "Elite 1-Pack",
       packType: "1-Pack",
       isPremium: false,
       options: [
-        { duration: "1 Month", price: formatPrice(150) },
         { duration: "3 Months", price: formatPrice(405), discount: "10% off" },
         { duration: "6 Months", price: formatPrice(765), discount: "15% off" },
         { duration: "12 Months", price: formatPrice(1440), discount: "20% off" },
       ],
     },
     "elite-2-pack": {
-      name: "Elite 2-Pack (1/week)",
+      name: "Elite 2-Pack",
       packType: "2-Pack",
       isPremium: false,
       options: [
-        { duration: "1 Month", price: formatPrice(250) },
         { duration: "3 Months", price: formatPrice(675), discount: "10% off" },
         { duration: "6 Months", price: formatPrice(1275), discount: "15% off" },
         { duration: "12 Months", price: formatPrice(2400), discount: "20% off" },
       ],
     },
     "elite-3-pack": {
-      name: "Elite 3-Pack (1/week)",
+      name: "Elite 3-Pack",
       packType: "3-Pack",
       isPremium: false,
       options: [
-        { duration: "1 Month", price: formatPrice(350) },
         { duration: "3 Months", price: formatPrice(945), discount: "10% off" },
         { duration: "6 Months", price: formatPrice(1785), discount: "15% off" },
         { duration: "12 Months", price: formatPrice(3360), discount: "20% off" },
       ],
     },
     "premium-1-pack": {
-      name: "Premium Elite 1-Pack (2/week)",
+      name: "Premium Elite 1-Pack",
       packType: "1-Pack",
       isPremium: true,
       options: [
-        { duration: "1 Month", price: formatPrice(260) },
         { duration: "3 Months", price: formatPrice(702), discount: "10% off" },
         { duration: "6 Months", price: formatPrice(1326), discount: "15% off" },
         { duration: "12 Months", price: formatPrice(2496), discount: "20% off" },
       ],
     },
     "premium-2-pack": {
-      name: "Premium Elite 2-Pack (2/week)",
+      name: "Premium Elite 2-Pack",
       packType: "2-Pack",
       isPremium: true,
       options: [
-        { duration: "1 Month", price: formatPrice(450) },
         { duration: "3 Months", price: formatPrice(1215), discount: "10% off" },
         { duration: "6 Months", price: formatPrice(2295), discount: "15% off" },
         { duration: "12 Months", price: formatPrice(4320), discount: "20% off" },
       ],
     },
     "premium-3-pack": {
-      name: "Premium Elite 3-Pack (2/week)",
+      name: "Premium Elite 3-Pack",
       packType: "3-Pack",
       isPremium: true,
       options: [
-        { duration: "1 Month", price: formatPrice(620) },
         { duration: "3 Months", price: formatPrice(1674), discount: "10% off" },
         { duration: "6 Months", price: formatPrice(3162), discount: "15% off" },
         { duration: "12 Months", price: formatPrice(5952), discount: "20% off" },
