@@ -58,24 +58,24 @@ const ViewPlans = () => {
   ];
 
   const footballSoloPacks = [
-    { sessions: "1 Session", price: 50 },
-    { sessions: "5 Sessions", price: 240 },
-    { sessions: "10 Sessions", price: 450, popular: true },
-    { sessions: "20 Sessions", price: 840 },
+    { sessions: "1 Session", price: 60 },
+    { sessions: "5 Sessions", price: 285 },
+    { sessions: "10 Sessions", price: 540, popular: true },
+    { sessions: "20 Sessions", price: 1020 },
   ];
 
   const footballDualPacks = [
-    { sessions: "1 Session", price: 50 },
-    { sessions: "5 Sessions", price: 240 },
-    { sessions: "10 Sessions", price: 450, popular: true },
-    { sessions: "20 Sessions", price: 840 },
+    { sessions: "1 Session", price: 60 },
+    { sessions: "5 Sessions", price: 285 },
+    { sessions: "10 Sessions", price: 540, popular: true },
+    { sessions: "20 Sessions", price: 1020 },
   ];
 
   const footballTrioPacks = [
-    { sessions: "1 Session", price: 50 },
-    { sessions: "5 Sessions", price: 240 },
-    { sessions: "10 Sessions", price: 450, popular: true },
-    { sessions: "20 Sessions", price: 840 },
+    { sessions: "1 Session", price: 60 },
+    { sessions: "5 Sessions", price: 285 },
+    { sessions: "10 Sessions", price: 540, popular: true },
+    { sessions: "20 Sessions", price: 1020 },
   ];
 
   const footballStrikerPacks = [

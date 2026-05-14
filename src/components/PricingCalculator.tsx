@@ -87,9 +87,6 @@ export const PricingCalculator = () => {
             step={1}
             className="mb-2"
           />
-          <p className="text-xs text-muted-foreground">
-            Each pack = 1 session per week
-          </p>
         </div>
 
         <div>
