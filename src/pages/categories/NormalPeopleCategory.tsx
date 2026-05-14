@@ -167,10 +167,6 @@ const NormalPeopleCategory = () => {
                 </ul>
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
-                    <span className="text-foreground">{t("common.1month")}</span>
-                    <span className="text-2xl font-bold text-primary">{formatPrice(65)}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
                     <span className="text-foreground">{t("common.3months")}</span>
                     <span className="text-2xl font-bold text-primary">{formatPrice(175)}</span>
                   </div>
@@ -224,10 +220,6 @@ const NormalPeopleCategory = () => {
                 </ul>
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
-                    <span className="text-foreground">{t("common.1month")}</span>
-                    <span className="text-2xl font-bold text-primary">{formatPrice(110)}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
                     <span className="text-foreground">{t("common.3months")}</span>
                     <span className="text-2xl font-bold text-primary">{formatPrice(295)}</span>
                   </div>
@@ -280,10 +272,6 @@ const NormalPeopleCategory = () => {
                   </li>
                 </ul>
                 <div className="space-y-3">
-                  <div className="flex justify-between items-center">
-                    <span className="text-foreground">{t("common.1month")}</span>
-                    <span className="text-2xl font-bold text-primary">{formatPrice(130)}</span>
-                  </div>
                   <div className="flex justify-between items-center">
                     <span className="text-foreground">{t("common.3months")}</span>
                     <span className="text-2xl font-bold text-primary">{formatPrice(370)}</span>
