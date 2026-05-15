@@ -401,6 +401,55 @@ const ViewPlans = () => {
             </div>
           </div>
 
+          {/* Athletic Training Plans */}
+          <div className="mb-20">
+            <div className="text-center mb-8">
+              <h2 className="text-4xl font-bold text-primary mb-2">Athletic Training</h2>
+              <p className="text-muted-foreground">Sport-agnostic athletic performance training — speed, power, agility, conditioning.</p>
+            </div>
+
+            {([
+              { title: "Solo Athlete", packs: athleticSoloPacks, packType: "Solo Athlete Pack", prefix: "athletic-solo" },
+              { title: "Dual Force (2 athletes)", packs: athleticDualPacks, packType: "Dual Force Pack (2 athletes)", prefix: "athletic-dual" },
+              { title: "Elite Trio (3 athletes)", packs: athleticTrioPacks, packType: "Elite Trio Pack (3 athletes)", prefix: "athletic-trio" },
+            ] as const).map((tier) => (
+              <div key={tier.prefix} className="mb-8">
+                <h3 className="text-xl font-bold text-center mb-4 text-foreground">{tier.title}</h3>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+                  {tier.packs.map((pack) => (
+                    <Card key={pack.sessions} className={`bg-card border-border ${('popular' in pack && pack.popular) ? 'border-primary border-2' : ''} relative overflow-hidden`}>
+                      {'popular' in pack && pack.popular && (
+                        <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground">
+                          {t("viewPlans.mostPopular")}
+                        </Badge>
+                      )}
+                      <CardContent className="p-6">
+                        <p className="text-sm text-muted-foreground mb-2 text-center">{pack.sessions}</p>
+                        <p className="text-3xl font-bold text-primary text-center mb-4">
+                          {isLoading ? <Skeleton className="h-9 w-20 mx-auto" /> : formatPrice(pack.price)}
+                        </p>
+                        <Button
+                          className="w-full shadow-accent-glow"
+                          variant="outline"
+                          onClick={() => openPlanDetails({
+                            id: `${tier.prefix}-${pack.sessions}`,
+                            name: `Athletic Training ${tier.title} - ${pack.sessions}`,
+                            price: formatPrice(pack.price),
+                            duration: pack.sessions,
+                            category: 'football',
+                            packType: tier.packType,
+                          })}
+                        >
+                          {t("viewPlans.viewDetails")}
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
           {/* Team Training Plans */}
           <div className="mb-20">
             <div className="text-center mb-8">
