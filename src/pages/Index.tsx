@@ -153,7 +153,7 @@ const Index = () => {
             {t('choosePath.description')}
           </p>
           
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {/* Fitness Enthusiast */}
             <Card className="bg-card/50 border-border/30 hover:border-border transition-all duration-300">
               <CardContent className="p-8 flex flex-col h-full">
@@ -264,6 +264,32 @@ const Index = () => {
                 </div>
 
                 <Link to="/categories/football-training#pricing" className="mt-auto">
+                  <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
+                    {t('choosePath.viewPlans')}
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+
+            {/* Athletic Training */}
+            <Card className="bg-card/50 border-border/30 hover:border-border transition-all duration-300">
+              <CardContent className="p-8 flex flex-col h-full">
+                <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6">
+                  <span className="text-4xl">🏃</span>
+                </div>
+                <h3 className="text-3xl font-bold text-center mb-4 text-foreground">Athletic Training</h3>
+                <p className="text-center text-muted-foreground mb-8">
+                  Sport-agnostic speed, power, agility and conditioning.
+                </p>
+                <div className="mb-8 flex-grow">
+                  <h4 className="text-sm font-bold text-muted-foreground mb-4">{t('choosePath.whoThisIsFor')}</h4>
+                  <ul className="space-y-3 text-sm text-muted-foreground">
+                    <li className="flex items-start"><span className="text-primary mr-2">•</span><span>Athletes from any sport wanting structured S&amp;C</span></li>
+                    <li className="flex items-start"><span className="text-primary mr-2">•</span><span>People who want to run faster, jump higher, move better</span></li>
+                    <li className="flex items-start"><span className="text-primary mr-2">•</span><span>Solo, dual, or trio sessions</span></li>
+                  </ul>
+                </div>
+                <Link to="/categories/athletic-training#pricing" className="mt-auto">
                   <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
                     {t('choosePath.viewPlans')}
                   </Button>

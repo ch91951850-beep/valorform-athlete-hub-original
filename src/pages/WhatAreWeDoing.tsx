@@ -21,6 +21,8 @@ const WhatAreWeDoing = () => {
     { titleKey: "whatWeDo.vo2Max.title", path: "/services/vo2-max", descKey: "whatWeDo.vo2Max.description" },
   ];
 
+  // Athletic Training is a category (not a single service); surfaced as a CTA card below.
+
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
