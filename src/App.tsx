@@ -32,6 +32,7 @@ import Evaluation from "./pages/services/Evaluation";
 import NormalPeopleCategory from "./pages/categories/NormalPeopleCategory";
 import EliteAthletesCategory from "./pages/categories/EliteAthletesCategory";
 import FootballTrainingCategory from "./pages/categories/FootballTrainingCategory";
+import AthleticTrainingCategory from "./pages/categories/AthleticTrainingCategory";
 import WhatAreWeDoing from "./pages/WhatAreWeDoing";
 import Checkout from "./pages/Checkout";
 import MemberDashboard from "./pages/MemberDashboard";
@@ -91,6 +92,7 @@ const App = () => (
               <Route path="/categories/normal-people" element={<NormalPeopleCategory />} />
               <Route path="/categories/elite-athletes" element={<EliteAthletesCategory />} />
               <Route path="/categories/football-training" element={<FootballTrainingCategory />} />
+              <Route path="/categories/athletic-training" element={<AthleticTrainingCategory />} />
               <Route path="/what-are-we-doing" element={<WhatAreWeDoing />} />
               <Route path="/checkout" element={<Checkout />} />
               <Route path="/payment-success" element={<PaymentSuccess />} />
