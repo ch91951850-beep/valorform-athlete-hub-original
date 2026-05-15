@@ -127,198 +127,21 @@ const NormalPeopleCategory = () => {
             </CardContent>
           </Card>
 
-          <h2 id="pricing" className="text-3xl font-bold mb-4 text-center text-foreground">
-            {t("categories.fitnessEnthusiasts.periodizedPlans")}
-          </h2>
-          <p className="text-center text-muted-foreground mb-12 max-w-3xl mx-auto">
-            {t("categories.fitnessEnthusiasts.periodizedPlansDesc")}
-          </p>
-
-          <div className="grid md:grid-cols-3 gap-6 mb-12">
-            {/* 1-Pack: Training */}
-            <Card className="bg-card border-border">
-              <CardContent className="p-8">
-                <div className="mb-4">
-                  <span className="text-sm font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">
-                    1-Pack
-                  </span>
-                </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground">{t("categories.fitnessEnthusiasts.training")}</h3>
-                <p className="text-muted-foreground mb-6">
-                  {t("categories.fitnessEnthusiasts.trainingDesc")}
-                </p>
-                <ul className="space-y-2 text-sm text-muted-foreground mb-6">
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.fitnessEnthusiasts.weeklyCheckups")}</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.fitnessEnthusiasts.loadAdjustments")}</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.fitnessEnthusiasts.inPerson6mo")}</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.fitnessEnthusiasts.inPerson12mo")}</span>
-                  </li>
-                </ul>
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center">
-                    <span className="text-foreground">{t("common.3months")}</span>
-                    <span className="text-2xl font-bold text-primary">{formatPrice(175)}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-foreground">{t("common.6months")}</span>
-                    <span className="text-2xl font-bold text-primary">{formatPrice(320)}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-foreground">{t("common.12months")}</span>
-                    <span className="text-2xl font-bold text-primary">{formatPrice(620)}</span>
-                  </div>
-                </div>
-                <Button 
-                  className="w-full mt-6"
-                  onClick={() => handleOpenDialog("1-Pack")}
-                >
-                  {t("categories.fitnessEnthusiasts.selectPlan")}
-                </Button>
-              </CardContent>
-            </Card>
-
-            {/* 2-Pack: Training + One More */}
-            <Card className="bg-card border-primary border-2">
-              <CardContent className="p-8">
-                <div className="mb-4">
-                  <span className="text-sm font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">
-                    2-Pack
-                  </span>
-                </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground">{t("categories.fitnessEnthusiasts.trainingPlusOne")}</h3>
-                <p className="text-muted-foreground mb-6">
-                  {t("categories.fitnessEnthusiasts.trainingPlusOneDesc")}
-                </p>
-                <ul className="space-y-2 text-sm text-muted-foreground mb-6">
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.fitnessEnthusiasts.weeklyCheckups")}</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.fitnessEnthusiasts.dualTracking")}</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.fitnessEnthusiasts.inPerson6mo")}</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.fitnessEnthusiasts.inPerson12mo")}</span>
-                  </li>
-                </ul>
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center">
-                    <span className="text-foreground">{t("common.3months")}</span>
-                    <span className="text-2xl font-bold text-primary">{formatPrice(295)}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-foreground">{t("common.6months")}</span>
-                    <span className="text-2xl font-bold text-primary">{formatPrice(545)}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-foreground">{t("common.12months")}</span>
-                    <span className="text-2xl font-bold text-primary">{formatPrice(1050)}</span>
-                  </div>
-                </div>
-                <Button 
-                  className="w-full mt-6"
-                  onClick={() => handleOpenDialog("2-Pack")}
-                >
-                  {t("categories.fitnessEnthusiasts.selectPlan")}
-                </Button>
-              </CardContent>
-            </Card>
-
-            {/* 3-Pack: Complete Package */}
-            <Card className="bg-card border-border">
-              <CardContent className="p-8">
-                <div className="mb-4">
-                  <span className="text-sm font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">
-                    3-Pack
-                  </span>
-                </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground">{t("categories.fitnessEnthusiasts.completePackage")}</h3>
-                <p className="text-muted-foreground mb-6">
-                  {t("categories.fitnessEnthusiasts.completePackageDesc")}
-                </p>
-                <ul className="space-y-2 text-sm text-muted-foreground mb-6">
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.fitnessEnthusiasts.weeklyCheckups")}</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.fitnessEnthusiasts.completeTracking")}</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.fitnessEnthusiasts.inPerson6mo")}</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2">✓</span>
-                    <span>{t("categories.fitnessEnthusiasts.inPerson12mo")}</span>
-                  </li>
-                </ul>
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center">
-                    <span className="text-foreground">{t("common.3months")}</span>
-                    <span className="text-2xl font-bold text-primary">{formatPrice(370)}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-foreground">{t("common.6months")}</span>
-                    <span className="text-2xl font-bold text-primary">{formatPrice(680)}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-foreground">{t("common.12months")}</span>
-                    <span className="text-2xl font-bold text-primary">{formatPrice(1200)}</span>
-                  </div>
-                </div>
-                <Button 
-                  className="w-full mt-6"
-                  onClick={() => handleOpenDialog("3-Pack")}
-                >
-                  {t("categories.fitnessEnthusiasts.selectPlan")}
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
-
-          <div className="bg-card border border-border rounded-lg p-6 mb-12">
-            <h3 className="text-xl font-bold mb-3 text-foreground">{t("categories.fitnessEnthusiasts.inPersonBenefits")}</h3>
-            <p className="text-muted-foreground mb-4">
-              {t("categories.fitnessEnthusiasts.inPersonBenefitsDesc")}
-            </p>
-            <ul className="grid md:grid-cols-2 gap-3 text-muted-foreground">
-              <li className="flex items-start">
-                <span className="text-primary mr-2">•</span>
-                <span>{t("categories.fitnessEnthusiasts.techniqueChecks")}</span>
-              </li>
-              <li className="flex items-start">
-                <span className="text-primary mr-2">•</span>
-                <span>{t("categories.fitnessEnthusiasts.performanceTesting")}</span>
-              </li>
-              <li className="flex items-start">
-                <span className="text-primary mr-2">•</span>
-                <span>{t("categories.fitnessEnthusiasts.motivation")}</span>
-              </li>
-              <li className="flex items-start">
-                <span className="text-primary mr-2">•</span>
-                <span>{t("categories.fitnessEnthusiasts.eliteFeedback")}</span>
-              </li>
-            </ul>
-          </div>
+          <Card id="pricing" className="bg-card border-primary border-2 mb-12">
+            <CardContent className="p-8 text-center">
+              <h2 className="text-3xl font-bold mb-4 text-primary">{t("categories.fitnessEnthusiasts.periodizedPlans")}</h2>
+              <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
+                {t("viewPlans.uponRequest", "Available upon request")} — {t("categories.fitnessEnthusiasts.unsureContact")}
+              </p>
+              <Button
+                size="lg"
+                className="shadow-accent-glow"
+                onClick={() => document.getElementById("contact-form")?.scrollIntoView({ behavior: "smooth" })}
+              >
+                {t("viewPlans.requestQuote", "Request a quote")}
+              </Button>
+            </CardContent>
+          </Card>
 
           <h2 className="text-3xl font-bold mb-4 text-center text-foreground">
             {t("categories.fitnessEnthusiasts.contactUs")}
@@ -327,7 +150,7 @@ const NormalPeopleCategory = () => {
             {t("categories.fitnessEnthusiasts.unsureContact")}
           </p>
 
-          <Card className="bg-card border-border">
+          <Card id="contact-form" className="bg-card border-border">
             <CardContent className="p-8">
               <ContactForm showCategorySelection={true} />
             </CardContent>
