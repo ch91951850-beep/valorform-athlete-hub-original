@@ -36,24 +36,24 @@ const FootballTrainingCategory = () => {
   }, []);
 
   const soloPricing = [
-    { name: "1 Session", gbp: 60 },
-    { name: "5 Pack", gbp: 285 },
-    { name: "10 Pack", gbp: 540 },
-    { name: "20 Pack", gbp: 1020 },
+    { name: "1 Session", gbp: 52 },
+    { name: "5 Pack", gbp: 245 },
+    { name: "10 Pack", gbp: 470 },
+    { name: "20 Pack", gbp: 880 },
   ];
 
   const dualForcePricing = [
-    { name: "1 Session", gbp: 60, savingsGbp: 0 },
-    { name: "5 Pack", gbp: 285, savingsGbp: 15 },
-    { name: "10 Pack", gbp: 540, savingsGbp: 60 },
-    { name: "20 Pack", gbp: 1020, savingsGbp: 180 },
+    { name: "1 Session", gbp: 78, savingsGbp: 0 },
+    { name: "5 Pack", gbp: 365, savingsGbp: 20 },
+    { name: "10 Pack", gbp: 700, savingsGbp: 80 },
+    { name: "20 Pack", gbp: 1320, savingsGbp: 240 },
   ];
 
   const eliteTrioPricing = [
-    { name: "1 Session", gbp: 60, savingsGbp: 0 },
-    { name: "5 Pack", gbp: 285, savingsGbp: 15 },
-    { name: "10 Pack", gbp: 540, savingsGbp: 60 },
-    { name: "20 Pack", gbp: 1020, savingsGbp: 180 },
+    { name: "1 Session", gbp: 99, savingsGbp: 0 },
+    { name: "5 Pack", gbp: 465, savingsGbp: 30 },
+    { name: "10 Pack", gbp: 890, savingsGbp: 120 },
+    { name: "20 Pack", gbp: 1680, savingsGbp: 360 },
   ];
 
   const strikerSpecialPricing = [
