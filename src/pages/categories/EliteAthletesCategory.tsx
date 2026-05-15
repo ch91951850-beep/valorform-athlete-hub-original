@@ -228,23 +228,25 @@ const EliteAthletesCategory = () => {
             </CardContent>
           </Card>
 
-          <h2 id="pricing" className="text-3xl font-bold mb-4 text-center text-foreground">{t("categories.eliteAthletes.eliteTrainingTitle")}</h2>
-          <p className="text-center text-muted-foreground mb-12 max-w-3xl mx-auto">{t("categories.eliteAthletes.eliteTrainingDesc")}</p>
-
-          <div className="grid md:grid-cols-3 gap-6 mb-16">
-            {elitePackNames.map((pack, i) => renderPackCard(pack, elitePrices[i].prices, i === 1))}
-          </div>
-
-          <h2 className="text-3xl font-bold mb-4 text-center text-foreground">{t("categories.eliteAthletes.premiumEliteTitle")}</h2>
-          <p className="text-center text-muted-foreground mb-12 max-w-3xl mx-auto">{t("categories.eliteAthletes.premiumEliteDesc")}</p>
-
-          <div className="grid md:grid-cols-3 gap-6 mb-16">
-            {premiumPackNames.map((pack, i) => renderPackCard(pack, premiumPrices[i].prices, i === 1))}
-          </div>
+          <Card id="pricing" className="bg-card border-primary border-2 mb-12">
+            <CardContent className="p-8 text-center">
+              <h2 className="text-3xl font-bold mb-4 text-primary">{t("categories.eliteAthletes.eliteTrainingTitle")}</h2>
+              <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
+                {t("viewPlans.uponRequest", "Available upon request")} — {t("categories.eliteAthletes.unsureContact")}
+              </p>
+              <Button
+                size="lg"
+                className="shadow-accent-glow"
+                onClick={() => document.getElementById("elite-contact-form")?.scrollIntoView({ behavior: "smooth" })}
+              >
+                {t("viewPlans.requestQuote", "Request a quote")}
+              </Button>
+            </CardContent>
+          </Card>
 
           <h2 className="text-3xl font-bold mb-4 text-center text-foreground">{t("categories.eliteAthletes.contactUs")}</h2>
           <p className="text-center text-muted-foreground mb-8 max-w-2xl mx-auto">{t("categories.eliteAthletes.unsureContact")}</p>
-          <Card className="bg-card border-border">
+          <Card id="elite-contact-form" className="bg-card border-border">
             <CardContent className="p-8">
               <ContactForm showCategorySelection={true} />
             </CardContent>
