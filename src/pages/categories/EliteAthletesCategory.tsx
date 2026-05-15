@@ -246,7 +246,7 @@ const EliteAthletesCategory = () => {
 
           <h2 className="text-3xl font-bold mb-4 text-center text-foreground">{t("categories.eliteAthletes.contactUs")}</h2>
           <p className="text-center text-muted-foreground mb-8 max-w-2xl mx-auto">{t("categories.eliteAthletes.unsureContact")}</p>
-          <Card className="bg-card border-border">
+          <Card id="elite-contact-form" className="bg-card border-border">
             <CardContent className="p-8">
               <ContactForm showCategorySelection={true} />
             </CardContent>
