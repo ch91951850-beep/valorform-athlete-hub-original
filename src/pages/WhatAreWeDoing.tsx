@@ -46,26 +46,15 @@ const WhatAreWeDoing = () => {
               <Link key={service.path} to={service.path}>
                 <Card className="bg-card border-border hover:border-primary transition-all duration-300 group h-full">
                   <CardContent className="p-6">
+                    {service.icon ? <div className="text-3xl mb-2">{service.icon}</div> : null}
                     <h3 className="text-xl font-bold mb-2 text-foreground group-hover:text-primary transition-colors">
-                      {t(service.titleKey)}
+                      {service.title ?? t(service.titleKey!)}
                     </h3>
-                    <p className="text-muted-foreground">{t(service.descKey)}</p>
+                    <p className="text-muted-foreground">{service.description ?? t(service.descKey!)}</p>
                   </CardContent>
                 </Card>
               </Link>
             ))}
-
-            <Link to="/categories/athletic-training">
-              <Card className="bg-card border-border hover:border-primary transition-all duration-300 group h-full">
-                <CardContent className="p-6">
-                  <div className="text-3xl mb-2">🏃</div>
-                  <h3 className="text-xl font-bold mb-2 text-foreground group-hover:text-primary transition-colors">
-                    Athletic Training
-                  </h3>
-                  <p className="text-muted-foreground">Sport-agnostic performance training — speed, power, agility and conditioning. Solo, dual or trio.</p>
-                </CardContent>
-              </Card>
-            </Link>
           </div>
         </div>
       </div>
