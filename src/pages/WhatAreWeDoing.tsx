@@ -8,7 +8,9 @@ import { useTranslation } from "react-i18next";
 const WhatAreWeDoing = () => {
   const { t } = useTranslation();
 
-  const services = [
+  type ServiceCard = { titleKey?: string; descKey?: string; title?: string; description?: string; path: string; icon?: string };
+  const services: ServiceCard[] = [
+    { title: "Athletic Training", path: "/categories/athletic-training", description: "Sport-agnostic performance training — speed, power, agility and conditioning. Solo, dual or trio.", icon: "🏃" },
     { titleKey: "whatWeDo.evaluation.title", path: "/services/evaluation", descKey: "whatWeDo.evaluation.description" },
     { titleKey: "whatWeDo.fatAnalysis.title", path: "/services/fat-analysis", descKey: "whatWeDo.fatAnalysis.description" },
     { titleKey: "whatWeDo.footballTraining.title", path: "/services/football-training", descKey: "whatWeDo.footballTraining.description" },
@@ -19,9 +21,11 @@ const WhatAreWeDoing = () => {
     { titleKey: "whatWeDo.performanceDiagnostic.title", path: "/services/performance-diagnostic", descKey: "whatWeDo.performanceDiagnostic.description" },
     { titleKey: "whatWeDo.psychology.title", path: "/services/psychology", descKey: "whatWeDo.psychology.description" },
     { titleKey: "whatWeDo.vo2Max.title", path: "/services/vo2-max", descKey: "whatWeDo.vo2Max.description" },
-  ];
-
-  // Athletic Training is a category (not a single service); surfaced as a CTA card below.
+  ].sort((a, b) => {
+    const an = (a.title ?? t(a.titleKey!)) as string;
+    const bn = (b.title ?? t(b.titleKey!)) as string;
+    return an.localeCompare(bn);
+  });
 
   return (
     <div className="min-h-screen bg-background">
