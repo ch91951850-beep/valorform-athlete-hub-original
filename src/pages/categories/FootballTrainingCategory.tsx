@@ -57,10 +57,10 @@ const FootballTrainingCategory = () => {
   ];
 
   const strikerSpecialPricing = [
-    { name: "1 Session", gbp: 70 },
-    { name: "5 Pack", gbp: 335 },
-    { name: "10 Pack", gbp: 625 },
-    { name: "20 Pack", gbp: 1175 },
+    { name: "1 Session", gbp: 69 },
+    { name: "5 Pack", gbp: 334 },
+    { name: "10 Pack", gbp: 624 },
+    { name: "20 Pack", gbp: 1174 },
   ];
 
   const [dialogOpen, setDialogOpen] = useState(false);

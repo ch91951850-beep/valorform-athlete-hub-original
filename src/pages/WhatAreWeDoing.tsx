@@ -50,17 +50,17 @@ const WhatAreWeDoing = () => {
                 </Card>
               </Link>
             ))}
-          </div>
 
-          <div className="mt-12 text-center">
-            <h2 className="text-3xl font-bold mb-4 text-foreground">Athletic Training</h2>
-            <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
-              Sport-agnostic athletic performance program — speed, power, agility and conditioning. Available solo, dual, or trio.
-            </p>
-            <Link to="/categories/athletic-training#pricing">
-              <span className="inline-block bg-primary text-primary-foreground hover:bg-primary/90 px-6 py-3 rounded-md font-semibold transition-colors">
-                View plans
-              </span>
+            <Link to="/categories/athletic-training">
+              <Card className="bg-card border-border hover:border-primary transition-all duration-300 group h-full">
+                <CardContent className="p-6">
+                  <div className="text-3xl mb-2">🏃</div>
+                  <h3 className="text-xl font-bold mb-2 text-foreground group-hover:text-primary transition-colors">
+                    Athletic Training
+                  </h3>
+                  <p className="text-muted-foreground">Sport-agnostic performance training — speed, power, agility and conditioning. Solo, dual or trio.</p>
+                </CardContent>
+              </Card>
             </Link>
           </div>
         </div>
