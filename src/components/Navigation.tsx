@@ -258,9 +258,9 @@ export const Navigation = () => {
               <div className="px-4 py-2">
                 <p className="text-sm font-semibold text-muted-foreground mb-2">{t('nav.viewPlans')}</p>
                 <div className="flex flex-col gap-1 pl-4">
-                  {viewPlanOptions.map((option) => (
-                    <Link key={option.titleKey} to={option.path} className="py-1 text-sm text-foreground hover:text-primary transition-colors">
-                      {t(option.titleKey)}
+                  {viewPlanOptions.map((option: any) => (
+                    <Link key={option.path} to={option.path} className="py-1 text-sm text-foreground hover:text-primary transition-colors">
+                      {option.title ?? t(option.titleKey)}
                     </Link>
                   ))}
                   <Link to="/view-plans" className="py-1 text-sm text-muted-foreground border-t border-border mt-2 pt-2">
