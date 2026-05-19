@@ -35,6 +35,8 @@ export const Questionnaire = ({ open, onOpenChange }: QuestionnaireProps) => {
         recommendation = "/categories/elite-athletes";
       } else if (answers.goals === "football") {
         recommendation = "/categories/football-training";
+      } else if (answers.goals === "athletic") {
+        recommendation = "/categories/athletic-training";
       }
       navigate(recommendation);
       onOpenChange(false);
