@@ -4,6 +4,7 @@ import { ScrollToTop } from "@/components/ScrollToTop";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { SEO } from "@/components/SEO";
 
 const WhatAreWeDoing = () => {
   const { t } = useTranslation();
