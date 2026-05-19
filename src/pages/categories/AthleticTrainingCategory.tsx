@@ -84,6 +84,21 @@ const AthleticTrainingCategory = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Athletic Training — Speed, Power & Conditioning | Valorform"
+        description="Sport-agnostic athletic performance training: speed, power, agility and conditioning. Solo, Dual or Trio packs from 1 to 20 sessions."
+        path="/categories/athletic-training"
+        ogType="product"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: "Athletic Training",
+          provider: { "@type": "Organization", name: "Valorform" },
+          areaServed: "Worldwide",
+          description: "Sport-agnostic athletic performance training — speed, power, agility and conditioning.",
+          offers: { "@type": "Offer", price: "95", priceCurrency: "EUR" },
+        }}
+      />
       <Navigation />
 
       <div className="pt-32 pb-20 px-4">
