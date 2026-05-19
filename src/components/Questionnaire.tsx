@@ -35,6 +35,8 @@ export const Questionnaire = ({ open, onOpenChange }: QuestionnaireProps) => {
         recommendation = "/categories/elite-athletes";
       } else if (answers.goals === "football") {
         recommendation = "/categories/football-training";
+      } else if (answers.goals === "athletic") {
+        recommendation = "/categories/athletic-training";
       }
       navigate(recommendation);
       onOpenChange(false);
@@ -76,6 +78,10 @@ export const Questionnaire = ({ open, onOpenChange }: QuestionnaireProps) => {
                 <div className="flex items-center space-x-2 p-3 rounded-md hover:bg-muted cursor-pointer">
                   <RadioGroupItem value="eliteFitness" id="eliteFitness" />
                   <Label htmlFor="eliteFitness" className="cursor-pointer text-foreground">{t("questionnaire.eliteFitness")}</Label>
+                </div>
+                <div className="flex items-center space-x-2 p-3 rounded-md hover:bg-muted cursor-pointer">
+                  <RadioGroupItem value="athletic" id="athletic" />
+                  <Label htmlFor="athletic" className="cursor-pointer text-foreground">Athletic Training (speed, power, conditioning)</Label>
                 </div>
                 <div className="flex items-center space-x-2 p-3 rounded-md hover:bg-muted cursor-pointer">
                   <RadioGroupItem value="football" id="football" />

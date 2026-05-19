@@ -1,0 +1,38 @@
+import { Helmet } from "react-helmet-async";
+
+interface SEOProps {
+  title: string;
+  description: string;
+  path: string; // e.g. "/", "/what-are-we-doing"
+  ogType?: "website" | "article" | "product";
+  image?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const SITE = "https://valorform-athlete-hub.lovable.app";
+
+export const SEO = ({ title, description, path, ogType = "website", image, jsonLd }: SEOProps) => {
+  const url = `${SITE}${path}`;
+  const blocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+  return (
+    <Helmet>
+      <title>{title}</title>
+      <meta name="description" content={description} />
+      <link rel="canonical" href={url} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:url" content={url} />
+      <meta property="og:type" content={ogType} />
+      <meta property="og:site_name" content="Valorform" />
+      {image ? <meta property="og:image" content={image} /> : null}
+      <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
+      {blocks.map((b, i) => (
+        <script key={i} type="application/ld+json">{JSON.stringify(b)}</script>
+      ))}
+    </Helmet>
+  );
+};
+
+export default SEO;

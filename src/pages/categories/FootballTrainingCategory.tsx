@@ -11,6 +11,7 @@ import { useEffect, useState } from "react";
 import { DurationSelectionDialog } from "@/components/DurationSelectionDialog";
 import { useTranslation } from "react-i18next";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
+import { SEO } from "@/components/SEO";
 
 interface PlanConfig {
   name: string;
@@ -166,6 +167,20 @@ const FootballTrainingCategory = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Football Training — Solo, Dual, Trio & Striker Pro | Valorform"
+        description="Football-specific training: technique, tactics, conditioning and finishing. Solo, Dual Force, Elite Trio and Striker Pro packs from 1 to 20 sessions."
+        path="/categories/football-training"
+        ogType="product"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: "Football Training",
+          provider: { "@type": "Organization", name: "Valorform" },
+          areaServed: "Worldwide",
+          offers: { "@type": "Offer", price: "52", priceCurrency: "GBP" },
+        }}
+      />
       <Navigation />
       
       <div className="pt-32 pb-20 px-4">

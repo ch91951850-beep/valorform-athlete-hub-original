@@ -58,7 +58,12 @@ export const Navigation = () => {
     { titleKey: "nav.fitnessEnthusiasts", path: "/categories/normal-people" },
     { titleKey: "nav.eliteAthletes", path: "/categories/elite-athletes" },
     { titleKey: "nav.footballTraining", path: "/categories/football-training" },
-  ];
+    { title: "Athletic Training", path: "/categories/athletic-training" } as { titleKey?: string; title?: string; path: string },
+  ].sort((a: any, b: any) => {
+    const an = (a.title ?? t(a.titleKey)) as string;
+    const bn = (b.title ?? t(b.titleKey)) as string;
+    return an.localeCompare(bn);
+  });
 
   const handleLogout = async () => {
     const { error } = await supabase.auth.signOut();
@@ -141,10 +146,10 @@ export const Navigation = () => {
                   </NavigationMenuTrigger>
                   <NavigationMenuContent>
                     <div className="grid w-[300px] gap-2 p-4">
-                      {viewPlanOptions.map((option) => (
-                        <Link key={option.titleKey} to={option.path}>
+                      {viewPlanOptions.map((option: any) => (
+                        <Link key={option.path} to={option.path}>
                           <NavigationMenuLink className="block px-4 py-2 rounded-md hover:bg-muted transition-colors text-foreground">
-                            {t(option.titleKey)}
+                            {option.title ?? t(option.titleKey)}
                           </NavigationMenuLink>
                         </Link>
                       ))}
@@ -253,9 +258,9 @@ export const Navigation = () => {
               <div className="px-4 py-2">
                 <p className="text-sm font-semibold text-muted-foreground mb-2">{t('nav.viewPlans')}</p>
                 <div className="flex flex-col gap-1 pl-4">
-                  {viewPlanOptions.map((option) => (
-                    <Link key={option.titleKey} to={option.path} className="py-1 text-sm text-foreground hover:text-primary transition-colors">
-                      {t(option.titleKey)}
+                  {viewPlanOptions.map((option: any) => (
+                    <Link key={option.path} to={option.path} className="py-1 text-sm text-foreground hover:text-primary transition-colors">
+                      {option.title ?? t(option.titleKey)}
                     </Link>
                   ))}
                   <Link to="/view-plans" className="py-1 text-sm text-muted-foreground border-t border-border mt-2 pt-2">

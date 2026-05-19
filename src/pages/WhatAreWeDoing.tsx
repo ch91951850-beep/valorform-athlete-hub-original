@@ -4,6 +4,7 @@ import { ScrollToTop } from "@/components/ScrollToTop";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { SEO } from "@/components/SEO";
 
 const WhatAreWeDoing = () => {
   const { t } = useTranslation();
@@ -27,8 +28,44 @@ const WhatAreWeDoing = () => {
     return an.localeCompare(bn);
   });
 
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "What services does Valorform offer?",
+        acceptedAnswer: { "@type": "Answer", text: "Athletic Training, Evaluation, Fat Analysis, Football Training, Full Body Weight, Gym Training, Lactate Test, Nutrition, Performance Diagnostic, Psychology and VO2 Max testing." },
+      },
+      {
+        "@type": "Question",
+        name: "Can I book a single session or only packs?",
+        acceptedAnswer: { "@type": "Answer", text: "Both. Most services are available as single sessions or as 5, 10 and 20 session packs with progressive savings." },
+      },
+      {
+        "@type": "Question",
+        name: "Which currencies are supported?",
+        acceptedAnswer: { "@type": "Answer", text: "EUR, GBP, USD and PLN. Prices are converted live from our EUR base." },
+      },
+    ],
+  };
+  const servicesJsonLd = services.map((s) => ({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: s.title ?? t(s.titleKey!),
+    description: s.description ?? t(s.descKey!),
+    url: `https://valorform-athlete-hub.lovable.app${s.path}`,
+    provider: { "@type": "Organization", name: "Valorform" },
+  }));
+
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="What We Do — Sports Performance Services | Valorform"
+        description="Athletic & football training, lactate and VO2 max testing, body composition, nutrition and sport psychology. Explore all 11 Valorform services."
+        path="/what-are-we-doing"
+        jsonLd={[faqJsonLd, ...servicesJsonLd]}
+      />
       <Navigation />
       
       <div className="pt-32 pb-20 px-4">

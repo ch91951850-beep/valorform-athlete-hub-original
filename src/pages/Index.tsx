@@ -17,6 +17,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { WelcomePopup } from "@/components/WelcomePopup";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { SEO } from "@/components/SEO";
 
 const Index = () => {
   const [questionnaireOpen, setQuestionnaireOpen] = useState(false);
@@ -24,8 +25,14 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Valorform — Science-Based Performance Training & Coaching"
+        description="Personalized sports coaching, lactate & VO2 max testing, body composition analysis, athletic and football training. Built on science, driven by you."
+        path="/"
+      />
       <WelcomePopup />
       <Navigation />
+      
       
       {/* Hero Section */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden mt-20">
@@ -33,6 +40,10 @@ const Index = () => {
           <img 
             src={logo} 
             alt="Valorform Logo" 
+            fetchPriority="high"
+            decoding="async"
+            width={384}
+            height={384}
             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 object-contain opacity-10 pointer-events-none mix-blend-lighten"
           />
           <h1 className="text-6xl md:text-8xl font-bold text-foreground mb-6 animate-in fade-in duration-1000">
