@@ -146,10 +146,10 @@ export const Navigation = () => {
                   </NavigationMenuTrigger>
                   <NavigationMenuContent>
                     <div className="grid w-[300px] gap-2 p-4">
-                      {viewPlanOptions.map((option) => (
-                        <Link key={option.titleKey} to={option.path}>
+                      {viewPlanOptions.map((option: any) => (
+                        <Link key={option.path} to={option.path}>
                           <NavigationMenuLink className="block px-4 py-2 rounded-md hover:bg-muted transition-colors text-foreground">
-                            {t(option.titleKey)}
+                            {option.title ?? t(option.titleKey)}
                           </NavigationMenuLink>
                         </Link>
                       ))}
