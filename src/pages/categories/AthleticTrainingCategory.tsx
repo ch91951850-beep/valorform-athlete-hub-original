@@ -23,24 +23,28 @@ const AthleticTrainingCategory = () => {
     }
   }, []);
 
-  // 3 tiers, base £70/session — mirrors Football structure scaled to athletic base price.
+  // Base prices are stored as GBP equivalents of the EUR target so that
+  // EUR display lands at the intended price (1 Session ≈ €95) via live rates.
+  // Solo: €95 / €90 / €85 / €80 per session (5/10/20 packs).
   const soloPricing = [
-    { name: "1 Session", gbp: 69 },
-    { name: "5 Pack", gbp: 334 },
-    { name: "10 Pack", gbp: 624 },
-    { name: "20 Pack", gbp: 1174 },
+    { name: "1 Session", gbp: 81 },
+    { name: "5 Pack", gbp: 385, savingsGbp: 20 },
+    { name: "10 Pack", gbp: 726, savingsGbp: 84 },
+    { name: "20 Pack", gbp: 1368, savingsGbp: 252 },
   ];
+  // Dual: ~50% more shared; per-person savings vs solo.
   const dualForcePricing = [
-    { name: "1 Session", gbp: 104, savingsGbp: 0 },
-    { name: "5 Pack", gbp: 494, savingsGbp: 30 },
-    { name: "10 Pack", gbp: 939, savingsGbp: 110 },
-    { name: "20 Pack", gbp: 1759, savingsGbp: 320 },
+    { name: "1 Session", gbp: 124, savingsGbp: 0 },
+    { name: "5 Pack", gbp: 598, savingsGbp: 22 },
+    { name: "10 Pack", gbp: 1132, savingsGbp: 108 },
+    { name: "20 Pack", gbp: 2136, savingsGbp: 344 },
   ];
+  // Trio: ~85% more shared.
   const eliteTrioPricing = [
-    { name: "1 Session", gbp: 131, savingsGbp: 0 },
-    { name: "5 Pack", gbp: 619, savingsGbp: 50 },
-    { name: "10 Pack", gbp: 1179, savingsGbp: 175 },
-    { name: "20 Pack", gbp: 2234, savingsGbp: 510 },
+    { name: "1 Session", gbp: 154, savingsGbp: 0 },
+    { name: "5 Pack", gbp: 744, savingsGbp: 26 },
+    { name: "10 Pack", gbp: 1402, savingsGbp: 138 },
+    { name: "20 Pack", gbp: 2650, savingsGbp: 430 },
   ];
 
   const handleAddToCart = (name: string, duration: string, price: string) => {
