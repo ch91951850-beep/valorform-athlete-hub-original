@@ -9,6 +9,7 @@ import { useCart } from "@/contexts/CartContext";
 import athleticImage from "@/assets/services/athletic-training.jpg";
 import { useEffect } from "react";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
+import { SEO } from "@/components/SEO";
 
 const AthleticTrainingCategory = () => {
   const { toast } = useToast();
