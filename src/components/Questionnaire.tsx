@@ -80,6 +80,10 @@ export const Questionnaire = ({ open, onOpenChange }: QuestionnaireProps) => {
                   <Label htmlFor="eliteFitness" className="cursor-pointer text-foreground">{t("questionnaire.eliteFitness")}</Label>
                 </div>
                 <div className="flex items-center space-x-2 p-3 rounded-md hover:bg-muted cursor-pointer">
+                  <RadioGroupItem value="athletic" id="athletic" />
+                  <Label htmlFor="athletic" className="cursor-pointer text-foreground">Athletic Training (speed, power, conditioning)</Label>
+                </div>
+                <div className="flex items-center space-x-2 p-3 rounded-md hover:bg-muted cursor-pointer">
                   <RadioGroupItem value="football" id="football" />
                   <Label htmlFor="football" className="cursor-pointer text-foreground">{t("questionnaire.footballSpecific")}</Label>
                 </div>
