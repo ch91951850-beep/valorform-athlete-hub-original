@@ -102,26 +102,26 @@ const handler = async (req: Request): Promise<Response> => {
                 <p>Your training session has been approved</p>
               </div>
               <div class="content">
-                <p>Hi ${userName || "there"},</p>
+                <p>Hi ${escapeHtml(userName) || "there"},</p>
                 <p>Great news! Your training session has been <strong>confirmed</strong> by our team. We're looking forward to seeing you!</p>
                 
                 <div class="booking-details">
                   <div class="detail-row">
                     <span class="detail-label">Session Type:</span>
-                    <span class="detail-value">${sessionLabel}</span>
+                    <span class="detail-value">${escapeHtml(sessionLabel)}</span>
                   </div>
                   <div class="detail-row">
                     <span class="detail-label">Date:</span>
-                    <span class="detail-value">${formattedDate}</span>
+                    <span class="detail-value">${escapeHtml(formattedDate)}</span>
                   </div>
                   <div class="detail-row">
                     <span class="detail-label">Time:</span>
-                    <span class="detail-value">${sessionTime}</span>
+                    <span class="detail-value">${escapeHtml(sessionTime)}</span>
                   </div>
                   ${notes ? `
                   <div class="detail-row">
                     <span class="detail-label">Notes:</span>
-                    <span class="detail-value">${notes}</span>
+                    <span class="detail-value">${escapeHtml(notes)}</span>
                   </div>
                   ` : ""}
                   <div class="detail-row">
