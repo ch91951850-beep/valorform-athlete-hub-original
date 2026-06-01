@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ChevronLeft, ChevronRight, Quote, TrendingUp, Users, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
+import { SEO } from "@/components/SEO";
 
 const Reviews = () => {
   const { t } = useTranslation();
