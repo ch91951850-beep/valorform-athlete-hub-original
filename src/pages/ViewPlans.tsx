@@ -11,6 +11,7 @@ import { PlanDetailsDialog, getPlanFeatures } from "@/components/PlanDetailsDial
 import { useTranslation } from "react-i18next";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 import { Skeleton } from "@/components/ui/skeleton";
+import { SEO } from "@/components/SEO";
 
 interface PlanDetails {
   id: string;
