@@ -101,26 +101,26 @@ const handler = async (req: Request): Promise<Response> => {
                 <h1>Booking Confirmed! 🎉</h1>
               </div>
               <div class="content">
-                <p>Hi ${userName || "there"},</p>
+                <p>Hi ${escapeHtml(userName) || "there"},</p>
                 <p>Great news! Your training session has been successfully booked. Here are the details:</p>
                 
                 <div class="booking-details">
                   <div class="detail-row">
                     <span class="detail-label">Session Type:</span>
-                    <span class="detail-value">${sessionLabel}</span>
+                    <span class="detail-value">${escapeHtml(sessionLabel)}</span>
                   </div>
                   <div class="detail-row">
                     <span class="detail-label">Date:</span>
-                    <span class="detail-value">${formattedDate}</span>
+                    <span class="detail-value">${escapeHtml(formattedDate)}</span>
                   </div>
                   <div class="detail-row">
                     <span class="detail-label">Time:</span>
-                    <span class="detail-value">${sessionTime}</span>
+                    <span class="detail-value">${escapeHtml(sessionTime)}</span>
                   </div>
                   ${notes ? `
                   <div class="detail-row">
                     <span class="detail-label">Notes:</span>
-                    <span class="detail-value">${notes}</span>
+                    <span class="detail-value">${escapeHtml(notes)}</span>
                   </div>
                   ` : ""}
                   <div class="detail-row">
@@ -168,7 +168,7 @@ const handler = async (req: Request): Promise<Response> => {
       body: JSON.stringify({
         from: "Valorform Bookings <onboarding@resend.dev>",
         to: ["admin@valorform.com"], // Replace with actual admin email
-        subject: `New Booking: ${sessionLabel} - ${formattedDate}`,
+        subject: `New Booking: ${escapeHtml(sessionLabel)} - ${escapeHtml(formattedDate)}`,
         html: `
           <!DOCTYPE html>
           <html>
@@ -188,13 +188,13 @@ const handler = async (req: Request): Promise<Response> => {
               </div>
               <div class="content">
                 <div class="booking-details">
-                  <p><strong>Client:</strong> ${userName || "Not provided"}</p>
-                  <p><strong>Email:</strong> ${userEmail}</p>
-                  <p><strong>Session:</strong> ${sessionLabel}</p>
-                  <p><strong>Date:</strong> ${formattedDate}</p>
-                  <p><strong>Time:</strong> ${sessionTime}</p>
-                  ${notes ? `<p><strong>Notes:</strong> ${notes}</p>` : ""}
-                  <p><strong>Booking ID:</strong> ${bookingId}</p>
+                  <p><strong>Client:</strong> ${escapeHtml(userName) || "Not provided"}</p>
+                  <p><strong>Email:</strong> ${escapeHtml(userEmail)}</p>
+                  <p><strong>Session:</strong> ${escapeHtml(sessionLabel)}</p>
+                  <p><strong>Date:</strong> ${escapeHtml(formattedDate)}</p>
+                  <p><strong>Time:</strong> ${escapeHtml(sessionTime)}</p>
+                  ${notes ? `<p><strong>Notes:</strong> ${escapeHtml(notes)}</p>` : ""}
+                  <p><strong>Booking ID:</strong> ${escapeHtml(bookingId)}</p>
                 </div>
                 <p>Please review and confirm this booking in the admin dashboard.</p>
               </div>
