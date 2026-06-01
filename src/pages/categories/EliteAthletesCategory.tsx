@@ -207,6 +207,12 @@ const EliteAthletesCategory = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Elite Athletes — Peak Performance Coaching | Valorform"
+        description="Elite-level performance coaching for competitive athletes. Lactate, VO2 max, periodized programming and full diagnostic support."
+        path="/categories/elite-athletes"
+        ogType="product"
+      />
       <Navigation />
       
       <div className="pt-32 pb-20 px-4">
