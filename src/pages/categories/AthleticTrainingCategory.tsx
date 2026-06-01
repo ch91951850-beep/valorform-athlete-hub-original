@@ -24,28 +24,27 @@ const AthleticTrainingCategory = () => {
     }
   }, []);
 
-  // Base prices are stored as GBP equivalents of the EUR target so that
-  // EUR display lands at the intended price (1 Session ≈ €95) via live rates.
-  // Solo: €95 / €90 / €85 / €80 per session (5/10/20 packs).
+  // Base = GBP. Athletic Solo 1 Session targets £82.
+  // Packs scale per-session price down so clients clearly save money.
   const soloPricing = [
-    { name: "1 Session", gbp: 81 },
-    { name: "5 Pack", gbp: 385, savingsGbp: 20 },
-    { name: "10 Pack", gbp: 726, savingsGbp: 84 },
-    { name: "20 Pack", gbp: 1368, savingsGbp: 252 },
+    { name: "1 Session", gbp: 82 },
+    { name: "5 Pack", gbp: 390, savingsGbp: 20 },
+    { name: "10 Pack", gbp: 740, savingsGbp: 80 },
+    { name: "20 Pack", gbp: 1400, savingsGbp: 240 },
   ];
-  // Dual: ~50% more shared; per-person savings vs solo.
+  // Dual: ~1.5× Solo shared between 2 athletes.
   const dualForcePricing = [
-    { name: "1 Session", gbp: 124, savingsGbp: 0 },
-    { name: "5 Pack", gbp: 598, savingsGbp: 22 },
-    { name: "10 Pack", gbp: 1132, savingsGbp: 108 },
-    { name: "20 Pack", gbp: 2136, savingsGbp: 344 },
+    { name: "1 Session", gbp: 125, savingsGbp: 0 },
+    { name: "5 Pack", gbp: 600, savingsGbp: 25 },
+    { name: "10 Pack", gbp: 1140, savingsGbp: 110 },
+    { name: "20 Pack", gbp: 2160, savingsGbp: 340 },
   ];
-  // Trio: ~85% more shared.
+  // Trio: ~1.9× Solo shared between 3 athletes.
   const eliteTrioPricing = [
-    { name: "1 Session", gbp: 154, savingsGbp: 0 },
-    { name: "5 Pack", gbp: 744, savingsGbp: 26 },
-    { name: "10 Pack", gbp: 1402, savingsGbp: 138 },
-    { name: "20 Pack", gbp: 2650, savingsGbp: 430 },
+    { name: "1 Session", gbp: 156, savingsGbp: 0 },
+    { name: "5 Pack", gbp: 750, savingsGbp: 30 },
+    { name: "10 Pack", gbp: 1420, savingsGbp: 140 },
+    { name: "20 Pack", gbp: 2680, savingsGbp: 440 },
   ];
 
   const handleAddToCart = (name: string, duration: string, price: string) => {
