@@ -108,6 +108,12 @@ const ViewPlans = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="View All Plans & Pricing — Athletic, Football, Fitness, Elite | Valorform"
+        description="Compare Valorform training plans: Athletic, Football, Fitness Enthusiast and Elite Athlete packs from 1 to 20 sessions, with live EUR/GBP/USD/PLN prices."
+        path="/view-plans"
+        ogType="product"
+      />
       <Navigation />
       
       <div className="pt-32 pb-20 px-4">
