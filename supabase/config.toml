@@ -10,7 +10,7 @@ verify_jwt = false
 verify_jwt = false
 
 [functions.send-booking-notification]
-verify_jwt = false
+verify_jwt = true
 
 [functions.send-booking-confirmation]
-verify_jwt = false
+verify_jwt = true

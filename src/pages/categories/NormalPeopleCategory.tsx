@@ -11,6 +11,7 @@ import normalTraining1 from "@/assets/normal-training-1.jpg";
 import { DurationSelectionDialog } from "@/components/DurationSelectionDialog";
 import { useTranslation } from "react-i18next";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
+import { SEO } from "@/components/SEO";
 
 interface PlanConfig {
   name: string;
@@ -92,6 +93,12 @@ const NormalPeopleCategory = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Fitness Enthusiasts — Smart Training for Everyday Athletes | Valorform"
+        description="Sustainable, science-based training for fitness enthusiasts. 1/2/3-pack programmes with check-ins, nutrition and progressive load."
+        path="/categories/normal-people"
+        ogType="product"
+      />
       <Navigation />
       
       <div className="pt-32 pb-20 px-4">

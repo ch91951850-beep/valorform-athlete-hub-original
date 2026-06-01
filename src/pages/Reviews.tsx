@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ChevronLeft, ChevronRight, Quote, TrendingUp, Users, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
+import { SEO } from "@/components/SEO";
 
 const Reviews = () => {
   const { t } = useTranslation();
@@ -73,6 +74,11 @@ const Reviews = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Client Case Studies & Reviews | Valorform"
+        description="Real results from Valorform clients — amateur athletes who improved performance with science-based coaching, lactate testing and structured training."
+        path="/reviews"
+      />
       <Navigation />
       
       <div className="pt-32 pb-20 px-4">
