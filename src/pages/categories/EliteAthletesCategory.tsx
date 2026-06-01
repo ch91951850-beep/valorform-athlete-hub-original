@@ -13,6 +13,7 @@ import { DurationSelectionDialog } from "@/components/DurationSelectionDialog";
 import { getElitePriceId, getPremiumElitePriceId } from "@/lib/stripePrices";
 import { useTranslation } from "react-i18next";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
+import { SEO } from "@/components/SEO";
 
 interface PlanConfig {
   name: string;
