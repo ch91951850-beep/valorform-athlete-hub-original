@@ -11,6 +11,7 @@ import normalTraining1 from "@/assets/normal-training-1.jpg";
 import { DurationSelectionDialog } from "@/components/DurationSelectionDialog";
 import { useTranslation } from "react-i18next";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
+import { SEO } from "@/components/SEO";
 
 interface PlanConfig {
   name: string;
