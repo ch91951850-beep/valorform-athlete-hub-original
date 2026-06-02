@@ -10,6 +10,8 @@ import { MemoryRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { CartProvider } from "@/contexts/CartContext";
+import { UserProfileProvider } from "@/hooks/useUserProfile";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "@/pages/Index";
 import Reviews from "@/pages/Reviews";
 import ViewPlans from "@/pages/ViewPlans";
