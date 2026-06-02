@@ -57,11 +57,15 @@ function mount(c: Case) {
   return render(
     <HelmetProvider>
       <QueryClientProvider client={qc}>
-        <CartProvider>
-          <MemoryRouter initialEntries={[c.path]}>
-            <c.Page />
-          </MemoryRouter>
-        </CartProvider>
+        <UserProfileProvider>
+          <CartProvider>
+            <TooltipProvider>
+              <MemoryRouter initialEntries={[c.path]}>
+                <c.Page />
+              </MemoryRouter>
+            </TooltipProvider>
+          </CartProvider>
+        </UserProfileProvider>
       </QueryClientProvider>
     </HelmetProvider>,
   );
