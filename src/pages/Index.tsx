@@ -84,7 +84,7 @@ const Index = () => {
                 <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-primary/30 to-primary/10 flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300 rotate-3 group-hover:rotate-0">
                   <span className="text-4xl">🎯</span>
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground group-hover:text-primary transition-colors">{t('whoWeAre.mission.title')}</h3>
+                <h3 className="text-2xl font-bold mb-4 text-foreground text-center break-words hyphens-auto px-2 group-hover:text-primary transition-colors">{t('whoWeAre.mission.title')}</h3>
                 <p className="text-muted-foreground leading-relaxed">
                   {t('whoWeAre.mission.text')}
                 </p>
@@ -99,7 +99,7 @@ const Index = () => {
                 <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-500/30 to-amber-500/10 flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300 -rotate-3 group-hover:rotate-0">
                   <span className="text-4xl">🤝</span>
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground group-hover:text-amber-500 transition-colors">{t('whoWeAre.team.title')}</h3>
+                <h3 className="text-2xl font-bold mb-4 text-foreground text-center break-words hyphens-auto px-2 group-hover:text-amber-500 transition-colors">{t('whoWeAre.team.title')}</h3>
                 <p className="text-muted-foreground leading-relaxed">
                   {t('whoWeAre.team.text')}
                 </p>
@@ -114,7 +114,7 @@ const Index = () => {
                 <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-emerald-500/30 to-emerald-500/10 flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300 rotate-3 group-hover:rotate-0">
                   <span className="text-4xl">🥇</span>
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground group-hover:text-emerald-500 transition-colors">{t('whoWeAre.results.title')}</h3>
+                <h3 className="text-2xl font-bold mb-4 text-foreground text-center break-words hyphens-auto px-2 group-hover:text-emerald-500 transition-colors">{t('whoWeAre.results.title')}</h3>
                 <p className="text-muted-foreground leading-relaxed">
                   {t('whoWeAre.results.text')}
                 </p>
@@ -129,7 +129,7 @@ const Index = () => {
                 <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-500/30 to-blue-500/10 flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300 -rotate-3 group-hover:rotate-0">
                   <span className="text-4xl">🧬</span>
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground group-hover:text-blue-500 transition-colors">{t('whoWeAre.science.title')}</h3>
+                <h3 className="text-2xl font-bold mb-4 text-foreground text-center break-words hyphens-auto px-2 group-hover:text-blue-500 transition-colors">{t('whoWeAre.science.title')}</h3>
                 <p className="text-muted-foreground leading-relaxed">
                   {t('whoWeAre.science.text')}
                 </p>
@@ -144,7 +144,7 @@ const Index = () => {
                 <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-purple-500/30 to-purple-500/10 flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300 rotate-3 group-hover:rotate-0">
                   <span className="text-4xl">🧠</span>
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-foreground group-hover:text-purple-500 transition-colors">{t('whoWeAre.psychology.title')}</h3>
+                <h3 className="text-2xl font-bold mb-4 text-foreground text-center break-words hyphens-auto px-2 group-hover:text-purple-500 transition-colors">{t('whoWeAre.psychology.title')}</h3>
                 <p className="text-muted-foreground leading-relaxed">
                   {t('whoWeAre.psychology.text')}
                 </p>
