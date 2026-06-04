@@ -16,6 +16,7 @@
     "myAccount": "Moje konto"
   },
   "services": {
+    "athleticTraining": "Trening atletyczny",
     "fatAnalysis": "Analiza tkanki tłuszczowej",
     "footballTraining": "Trening piłkarski",
     "fullBodyWeight": "Masa całego ciała",
