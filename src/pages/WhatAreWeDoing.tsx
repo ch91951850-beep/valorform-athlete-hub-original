@@ -78,16 +78,18 @@ const WhatAreWeDoing = () => {
             {t("whatWeDo.description")}
           </p>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {services.map((service) => (
-              <Link key={service.path} to={service.path}>
-                <Card className="bg-card border-border hover:border-primary transition-all duration-300 group h-full">
+              <Link key={service.path} to={service.path} onClick={() => window.scrollTo(0, 0)}>
+                <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
                   <CardContent className="p-6">
-                    {service.icon ? <div className="text-3xl mb-2">{service.icon}</div> : null}
-                    <h3 className="text-xl font-bold mb-2 text-foreground group-hover:text-primary transition-colors">
+                    <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
+                      <span className="text-2xl" aria-hidden="true">{service.icon}</span>
+                    </div>
+                    <h3 className="text-xl font-bold mb-3 text-foreground group-hover:text-primary transition-colors">
                       {service.title ?? t(service.titleKey!)}
                     </h3>
-                    <p className="text-muted-foreground">{service.description ?? t(service.descKey!)}</p>
+                    <p className="text-sm text-muted-foreground">{service.description ?? t(service.descKey!)}</p>
                   </CardContent>
                 </Card>
               </Link>
