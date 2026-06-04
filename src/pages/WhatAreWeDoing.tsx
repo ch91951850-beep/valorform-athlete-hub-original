@@ -9,19 +9,19 @@ import { SEO } from "@/components/SEO";
 const WhatAreWeDoing = () => {
   const { t } = useTranslation();
 
-  type ServiceCard = { titleKey?: string; descKey?: string; title?: string; description?: string; path: string; icon?: string };
+  type ServiceCard = { titleKey?: string; descKey?: string; title?: string; description?: string; path: string; icon: string };
   const services: ServiceCard[] = [
     { title: "Athletic Training", path: "/categories/athletic-training", description: "Sport-agnostic performance training — speed, power, agility and conditioning. Solo, dual or trio.", icon: "🏃" },
-    { titleKey: "whatWeDo.evaluation.title", path: "/services/evaluation", descKey: "whatWeDo.evaluation.description" },
-    { titleKey: "whatWeDo.fatAnalysis.title", path: "/services/fat-analysis", descKey: "whatWeDo.fatAnalysis.description" },
-    { titleKey: "whatWeDo.footballTraining.title", path: "/services/football-training", descKey: "whatWeDo.footballTraining.description" },
-    { titleKey: "whatWeDo.fullBodyWeight.title", path: "/services/full-body-weight", descKey: "whatWeDo.fullBodyWeight.description" },
-    { titleKey: "whatWeDo.gymTraining.title", path: "/services/gym-training", descKey: "whatWeDo.gymTraining.description" },
-    { titleKey: "whatWeDo.lactateTest.title", path: "/services/lactate-test", descKey: "whatWeDo.lactateTest.description" },
-    { titleKey: "whatWeDo.nutrition.title", path: "/services/nutrition", descKey: "whatWeDo.nutrition.description" },
-    { titleKey: "whatWeDo.performanceDiagnostic.title", path: "/services/performance-diagnostic", descKey: "whatWeDo.performanceDiagnostic.description" },
-    { titleKey: "whatWeDo.psychology.title", path: "/services/psychology", descKey: "whatWeDo.psychology.description" },
-    { titleKey: "whatWeDo.vo2Max.title", path: "/services/vo2-max", descKey: "whatWeDo.vo2Max.description" },
+    { titleKey: "whatWeDo.evaluation.title", path: "/services/evaluation", descKey: "whatWeDo.evaluation.description", icon: "📋" },
+    { titleKey: "whatWeDo.fatAnalysis.title", path: "/services/fat-analysis", descKey: "whatWeDo.fatAnalysis.description", icon: "⚖️" },
+    { titleKey: "whatWeDo.footballTraining.title", path: "/services/football-training", descKey: "whatWeDo.footballTraining.description", icon: "⚽" },
+    { titleKey: "whatWeDo.fullBodyWeight.title", path: "/services/full-body-weight", descKey: "whatWeDo.fullBodyWeight.description", icon: "🩻" },
+    { titleKey: "whatWeDo.gymTraining.title", path: "/services/gym-training", descKey: "whatWeDo.gymTraining.description", icon: "🏋️" },
+    { titleKey: "whatWeDo.lactateTest.title", path: "/services/lactate-test", descKey: "whatWeDo.lactateTest.description", icon: "🩸" },
+    { titleKey: "whatWeDo.nutrition.title", path: "/services/nutrition", descKey: "whatWeDo.nutrition.description", icon: "🥚" },
+    { titleKey: "whatWeDo.performanceDiagnostic.title", path: "/services/performance-diagnostic", descKey: "whatWeDo.performanceDiagnostic.description", icon: "🫀" },
+    { titleKey: "whatWeDo.psychology.title", path: "/services/psychology", descKey: "whatWeDo.psychology.description", icon: "🧠" },
+    { titleKey: "whatWeDo.vo2Max.title", path: "/services/vo2-max", descKey: "whatWeDo.vo2Max.description", icon: "💨" },
   ].sort((a, b) => {
     const an = (a.title ?? t(a.titleKey!)) as string;
     const bn = (b.title ?? t(b.titleKey!)) as string;
