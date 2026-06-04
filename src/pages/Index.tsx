@@ -322,137 +322,34 @@ const Index = () => {
           </p>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Link to="/services/evaluation" onClick={() => window.scrollTo(0, 0)}>
-              <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
-                <CardContent className="p-6">
-                  <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
-                    <span className="text-2xl">📋</span>
-                  </div>
-                  <h3 className="text-xl font-bold mb-3 text-foreground">{t('whatWeDo.evaluation.title')}</h3>
-                  <p className="text-sm text-muted-foreground">{t('whatWeDo.evaluation.description')}</p>
-                </CardContent>
-              </Card>
-            </Link>
-
-            <Link to="/services/fat-analysis" onClick={() => window.scrollTo(0, 0)}>
-              <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
-                <CardContent className="p-6">
-                  <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
-                    <span className="text-2xl">⚖️</span>
-                  </div>
-                  <h3 className="text-xl font-bold mb-3 text-foreground">{t('whatWeDo.fatAnalysis.title')}</h3>
-                  <p className="text-sm text-muted-foreground">{t('whatWeDo.fatAnalysis.description')}</p>
-                </CardContent>
-              </Card>
-            </Link>
-
-            <Link to="/services/football-training" onClick={() => window.scrollTo(0, 0)}>
-              <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
-                <CardContent className="p-6">
-                  <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
-                    <span className="text-2xl">⚽</span>
-                  </div>
-                  <h3 className="text-xl font-bold mb-3 text-foreground">{t('whatWeDo.footballTraining.title')}</h3>
-                  <p className="text-sm text-muted-foreground">{t('whatWeDo.footballTraining.description')}</p>
-                </CardContent>
-              </Card>
-            </Link>
-
-            <Link to="/services/full-body-weight" onClick={() => window.scrollTo(0, 0)}>
-              <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
-                <CardContent className="p-6">
-                  <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
-                    <span className="text-2xl">🩻</span>
-                  </div>
-                  <h3 className="text-xl font-bold mb-3 text-foreground">{t('whatWeDo.fullBodyWeight.title')}</h3>
-                  <p className="text-sm text-muted-foreground">{t('whatWeDo.fullBodyWeight.description')}</p>
-                </CardContent>
-              </Card>
-            </Link>
-
-            <Link to="/services/gym-training" onClick={() => window.scrollTo(0, 0)}>
-              <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
-                <CardContent className="p-6">
-                  <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
-                    <span className="text-2xl">🏋️</span>
-                  </div>
-                  <h3 className="text-xl font-bold mb-3 text-foreground">{t('whatWeDo.gymTraining.title')}</h3>
-                  <p className="text-sm text-muted-foreground">{t('whatWeDo.gymTraining.description')}</p>
-                </CardContent>
-              </Card>
-            </Link>
-
-            <Link to="/services/lactate-test" onClick={() => window.scrollTo(0, 0)}>
-              <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
-                <CardContent className="p-6">
-                  <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
-                    <span className="text-2xl">🩸</span>
-                  </div>
-                  <h3 className="text-xl font-bold mb-3 text-foreground">{t('whatWeDo.lactateTest.title')}</h3>
-                  <p className="text-sm text-muted-foreground">{t('whatWeDo.lactateTest.description')}</p>
-                </CardContent>
-              </Card>
-            </Link>
-
-            <Link to="/services/nutrition" onClick={() => window.scrollTo(0, 0)}>
-              <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
-                <CardContent className="p-6">
-                  <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
-                    <span className="text-2xl">🥚</span>
-                  </div>
-                  <h3 className="text-xl font-bold mb-3 text-foreground">{t('whatWeDo.nutrition.title')}</h3>
-                  <p className="text-sm text-muted-foreground">{t('whatWeDo.nutrition.description')}</p>
-                </CardContent>
-              </Card>
-            </Link>
-
-            <Link to="/services/performance-diagnostic" onClick={() => window.scrollTo(0, 0)}>
-              <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
-                <CardContent className="p-6">
-                  <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
-                    <span className="text-2xl">🫀</span>
-                  </div>
-                  <h3 className="text-xl font-bold mb-3 text-foreground">{t('whatWeDo.performanceDiagnostic.title')}</h3>
-                  <p className="text-sm text-muted-foreground">{t('whatWeDo.performanceDiagnostic.description')}</p>
-                </CardContent>
-              </Card>
-            </Link>
-
-            <Link to="/services/psychology" onClick={() => window.scrollTo(0, 0)}>
-              <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
-                <CardContent className="p-6">
-                  <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
-                    <span className="text-2xl">🧠</span>
-                  </div>
-                  <h3 className="text-xl font-bold mb-3 text-foreground">{t('whatWeDo.psychology.title')}</h3>
-                  <p className="text-sm text-muted-foreground">{t('whatWeDo.psychology.description')}</p>
-                </CardContent>
-              </Card>
-            </Link>
-
-            <Link to="/services/vo2-max" onClick={() => window.scrollTo(0, 0)}>
-              <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
-                <CardContent className="p-6">
-                  <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
-                    <span className="text-2xl">💨</span>
-                  </div>
-                  <h3 className="text-xl font-bold mb-3 text-foreground">{t('whatWeDo.vo2Max.title')}</h3>
-                  <p className="text-sm text-muted-foreground">{t('whatWeDo.vo2Max.description')}</p>
-                </CardContent>
-              </Card>
-            </Link>
-
-            <Link to="/categories/athletic-training" onClick={() => window.scrollTo(0, 0)}>
-              <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
-                <CardContent className="p-6">
-                  <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
-                    <span className="text-2xl">🏃</span>
-                  </div>
-                  <h3 className="text-xl font-bold mb-3 text-foreground">Athletic Training</h3>
-                  <p className="text-sm text-muted-foreground">Sport-agnostic performance training — speed, power, agility and conditioning. Solo, dual or trio.</p>
-                </CardContent>
-              </Card>
-            </Link>
+            {([
+              { path: "/categories/athletic-training", icon: "🏃", title: "Athletic Training", description: "Sport-agnostic performance training — speed, power, agility and conditioning. Solo, dual or trio." },
+              { path: "/services/evaluation", icon: "📋", titleKey: "whatWeDo.evaluation.title", descKey: "whatWeDo.evaluation.description" },
+              { path: "/services/fat-analysis", icon: "⚖️", titleKey: "whatWeDo.fatAnalysis.title", descKey: "whatWeDo.fatAnalysis.description" },
+              { path: "/services/football-training", icon: "⚽", titleKey: "whatWeDo.footballTraining.title", descKey: "whatWeDo.footballTraining.description" },
+              { path: "/services/full-body-weight", icon: "🩻", titleKey: "whatWeDo.fullBodyWeight.title", descKey: "whatWeDo.fullBodyWeight.description" },
+              { path: "/services/gym-training", icon: "🏋️", titleKey: "whatWeDo.gymTraining.title", descKey: "whatWeDo.gymTraining.description" },
+              { path: "/services/lactate-test", icon: "🩸", titleKey: "whatWeDo.lactateTest.title", descKey: "whatWeDo.lactateTest.description" },
+              { path: "/services/nutrition", icon: "🥚", titleKey: "whatWeDo.nutrition.title", descKey: "whatWeDo.nutrition.description" },
+              { path: "/services/performance-diagnostic", icon: "🫀", titleKey: "whatWeDo.performanceDiagnostic.title", descKey: "whatWeDo.performanceDiagnostic.description" },
+              { path: "/services/psychology", icon: "🧠", titleKey: "whatWeDo.psychology.title", descKey: "whatWeDo.psychology.description" },
+              { path: "/services/vo2-max", icon: "💨", titleKey: "whatWeDo.vo2Max.title", descKey: "whatWeDo.vo2Max.description" },
+            ] as Array<{ path: string; icon: string; title?: string; description?: string; titleKey?: string; descKey?: string }>)
+              .map((s) => ({ ...s, _name: (s.title ?? t(s.titleKey!)) as string, _desc: (s.description ?? t(s.descKey!)) as string }))
+              .sort((a, b) => a._name.localeCompare(b._name))
+              .map((s) => (
+                <Link key={s.path} to={s.path} onClick={() => window.scrollTo(0, 0)}>
+                  <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
+                    <CardContent className="p-6">
+                      <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
+                        <span className="text-2xl" aria-hidden="true">{s.icon}</span>
+                      </div>
+                      <h3 className="text-xl font-bold mb-3 text-foreground">{s._name}</h3>
+                      <p className="text-sm text-muted-foreground">{s._desc}</p>
+                    </CardContent>
+                  </Card>
+                </Link>
+              ))}
           </div>
         </div>
       </section>
