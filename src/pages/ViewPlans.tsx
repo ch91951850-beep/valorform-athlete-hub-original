@@ -86,24 +86,24 @@ const ViewPlans = () => {
     { sessions: "20 Sessions", price: 1174 },
   ];
 
-  // Athletic Training packs (3 tiers, base £69 / session)
+  // Athletic Training packs — must match /categories/athletic-training (base £82 / session).
   const athleticSoloPacks = [
-    { sessions: "1 Session", price: 69 },
-    { sessions: "5 Sessions", price: 334 },
-    { sessions: "10 Sessions", price: 624, popular: true },
-    { sessions: "20 Sessions", price: 1174 },
+    { sessions: "1 Session", price: 82 },
+    { sessions: "5 Pack", price: 390 },
+    { sessions: "10 Pack", price: 740, popular: true },
+    { sessions: "20 Pack", price: 1400 },
   ];
   const athleticDualPacks = [
-    { sessions: "1 Session", price: 104 },
-    { sessions: "5 Sessions", price: 494 },
-    { sessions: "10 Sessions", price: 939, popular: true },
-    { sessions: "20 Sessions", price: 1759 },
+    { sessions: "1 Session", price: 125 },
+    { sessions: "5 Pack", price: 600 },
+    { sessions: "10 Pack", price: 1140, popular: true },
+    { sessions: "20 Pack", price: 2160 },
   ];
   const athleticTrioPacks = [
-    { sessions: "1 Session", price: 131 },
-    { sessions: "5 Sessions", price: 619 },
-    { sessions: "10 Sessions", price: 1179, popular: true },
-    { sessions: "20 Sessions", price: 2234 },
+    { sessions: "1 Session", price: 156 },
+    { sessions: "5 Pack", price: 750 },
+    { sessions: "10 Pack", price: 1420, popular: true },
+    { sessions: "20 Pack", price: 2680 },
   ];
 
   return (
