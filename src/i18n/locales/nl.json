@@ -16,6 +16,7 @@
     "myAccount": "Mijn account"
   },
   "services": {
+    "athleticTraining": "Atletische Training",
     "fatAnalysis": "Vetanalyse",
     "footballTraining": "Voetbaltraining",
     "fullBodyWeight": "Lichaamsgewicht",

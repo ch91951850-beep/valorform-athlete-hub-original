@@ -42,6 +42,7 @@ export const Navigation = () => {
   const navigate = useNavigate();
 
   const services = [
+    { titleKey: "services.athleticTraining", path: "/categories/athletic-training" },
     { titleKey: "services.evaluation", path: "/services/evaluation" },
     { titleKey: "services.fatAnalysis", path: "/services/fat-analysis" },
     { titleKey: "services.footballTraining", path: "/services/football-training" },
@@ -52,7 +53,7 @@ export const Navigation = () => {
     { titleKey: "services.performanceDiagnostic", path: "/services/performance-diagnostic" },
     { titleKey: "services.psychology", path: "/services/psychology" },
     { titleKey: "services.vo2Max", path: "/services/vo2-max" },
-  ];
+  ].sort((a, b) => t(a.titleKey).localeCompare(t(b.titleKey)));
 
   const viewPlanOptions = [
     { titleKey: "nav.fitnessEnthusiasts", path: "/categories/normal-people" },
