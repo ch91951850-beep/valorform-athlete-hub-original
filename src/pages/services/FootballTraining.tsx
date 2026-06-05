@@ -59,32 +59,11 @@ const FootballTraining = () => {
   };
 
   const sessionTypes = [
-    { name: "Solo Athlete", gbp: 35, key: "solo-session" },
-    { name: "Dual Force (2)", gbp: 50, key: "dual-force-session" },
-    { name: "Elite Trio (3)", gbp: 60, key: "elite-trio-session" },
-    { name: "Striker Special", gbp: 65, key: "striker-session" },
+    { name: "Solo Athlete", gbp: 65, key: "solo-session" },
+    { name: "Dual Force (2)", gbp: 95, key: "dual-force-session" },
+    { name: "Elite Trio (3)", gbp: 120, key: "elite-trio-session" },
+    { name: "Striker Special", gbp: 85, key: "striker-session" },
   ];
-
-  const planPrices = {
-    "1-Pack": { "1 Month": 150, "3 Months": 405, "6 Months": 765, "12 Months": 1440 },
-    "2-Pack": { "1 Month": 250, "3 Months": 675, "6 Months": 1275, "12 Months": 2400 },
-    "3-Pack": { "1 Month": 350, "3 Months": 945, "6 Months": 1785, "12 Months": 3360 },
-  };
-
-  const renderPlanPriceRow = (packType: string, duration: string) => {
-    const gbp = planPrices[packType as keyof typeof planPrices][duration as keyof (typeof planPrices)["1-Pack"]];
-    return (
-      <div key={duration} className="flex justify-between items-center text-sm">
-        <span className="text-foreground">{duration}</span>
-        <div className="flex items-center gap-2">
-          <span className="text-primary font-bold">{formatPrice(gbp)}</span>
-          <Button size="sm" variant="outline" onClick={() => handleAddPlanToCart(packType, duration, `£${gbp}`)}>
-            <ShoppingCart className="h-3 w-3" />
-          </Button>
-        </div>
-      </div>
-    );
-  };
 
   return (
     <div className="min-h-screen bg-background">
