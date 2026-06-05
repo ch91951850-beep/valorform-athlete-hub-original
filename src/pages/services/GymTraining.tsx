@@ -36,11 +36,11 @@ const GymTraining = () => {
     toast.success(`${t("servicePages.gymTraining")} ${packType} (${duration}) ${t("common.hasBeenAdded")}`);
   };
 
-  // GBP base prices for each pack/duration
+  // EUR base prices — Monthly Fitness/Gym Training Plan tiers
   const prices = {
-    "1-Pack": { "1 Month": 65, "3 Months": 175, "6 Months": 320, "12 Months": 620 },
-    "2-Pack": { "1 Month": 110, "3 Months": 295, "6 Months": 545, "12 Months": 1050 },
-    "3-Pack": { "1 Month": 130, "3 Months": 370, "6 Months": 680, "12 Months": 1200 },
+    "1-Pack": { "1 Month": 79, "3 Months": 225, "6 Months": 435, "12 Months": 840 },
+    "2-Pack": { "1 Month": 149, "3 Months": 420, "6 Months": 810, "12 Months": 1580 },
+    "3-Pack": { "1 Month": 199, "3 Months": 560, "6 Months": 1080, "12 Months": 2100 },
   };
 
   const renderPriceRow = (packType: string, durationKey: string, duration: string) => {
