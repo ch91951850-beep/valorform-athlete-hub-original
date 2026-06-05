@@ -39,71 +39,58 @@ const ViewPlans = () => {
     setDialogOpen(true);
   };
 
-  // Prices stored in GBP (base currency) — 1-month tier hidden per request
-  const fitnessPlans = [
-    { durationKey: "3months", pack1: 175, pack2: 295, pack3: 370, popular: true },
-    { durationKey: "6months", pack1: 320, pack2: 545, pack3: 680 },
-    { durationKey: "12months", pack1: 620, pack2: 1050, pack3: 1200 },
-  ];
+  // Prices stored in EUR (base currency) — monthly periodized plans hidden per request
+  const fitnessPlans: { durationKey: string; pack1: number; pack2: number; pack3: number; popular?: boolean }[] = [];
+  const eliteTrainingPlans: typeof fitnessPlans = [];
+  const premiumElitePlans: typeof fitnessPlans = [];
 
-  const eliteTrainingPlans = [
-    { durationKey: "3months", pack1: 405, pack2: 675, pack3: 945, popular: true },
-    { durationKey: "6months", pack1: 765, pack2: 1275, pack3: 1785 },
-    { durationKey: "12months", pack1: 1440, pack2: 2400, pack3: 3360 },
-  ];
-
-  const premiumElitePlans = [
-    { durationKey: "3months", pack1: 702, pack2: 1215, pack3: 1755, popular: true },
-    { durationKey: "6months", pack1: 1326, pack2: 2295, pack3: 3315 },
-    { durationKey: "12months", pack1: 2496, pack2: 4320, pack3: 6240 },
-  ];
-
+  // Football session packs — EUR
   const footballSoloPacks = [
-    { sessions: "1 Session", price: 52 },
-    { sessions: "5 Sessions", price: 245 },
-    { sessions: "10 Sessions", price: 470, popular: true },
-    { sessions: "20 Sessions", price: 880 },
+    { sessions: "1 Session", price: 65 },
+    { sessions: "5 Sessions", price: 299 },
+    { sessions: "10 Sessions", price: 569, popular: true },
+    { sessions: "20 Sessions", price: 1049 },
   ];
 
   const footballDualPacks = [
-    { sessions: "1 Session", price: 78 },
-    { sessions: "5 Sessions", price: 365 },
-    { sessions: "10 Sessions", price: 700, popular: true },
-    { sessions: "20 Sessions", price: 1320 },
+    { sessions: "1 Session", price: 95 },
+    { sessions: "5 Sessions", price: 449 },
+    { sessions: "10 Sessions", price: 849, popular: true },
+    { sessions: "20 Sessions", price: 1599 },
   ];
 
   const footballTrioPacks = [
-    { sessions: "1 Session", price: 99 },
-    { sessions: "5 Sessions", price: 465 },
-    { sessions: "10 Sessions", price: 890, popular: true },
-    { sessions: "20 Sessions", price: 1680 },
+    { sessions: "1 Session", price: 120 },
+    { sessions: "5 Sessions", price: 569 },
+    { sessions: "10 Sessions", price: 1079, popular: true },
+    { sessions: "20 Sessions", price: 1999 },
   ];
 
   const footballStrikerPacks = [
-    { sessions: "1 Session", price: 69 },
-    { sessions: "5 Sessions", price: 334 },
-    { sessions: "10 Sessions", price: 624, popular: true },
-    { sessions: "20 Sessions", price: 1174 },
+    { sessions: "1 Session", price: 85 },
+    { sessions: "5 Sessions", price: 399 },
+    { sessions: "10 Sessions", price: 749, popular: true },
+    { sessions: "20 Sessions", price: 1399 },
   ];
 
-  // Athletic Training packs — must match /categories/athletic-training (base £82 / session).
+  // Athletic Training packs — EUR
   const athleticSoloPacks = [
-    { sessions: "1 Session", price: 82 },
-    { sessions: "5 Pack", price: 390 },
-    { sessions: "10 Pack", price: 740, popular: true },
-    { sessions: "20 Pack", price: 1400 },
+    { sessions: "1 Session", price: 95 },
+    { sessions: "5 Pack", price: 449 },
+    { sessions: "10 Pack", price: 849, popular: true },
+    { sessions: "20 Pack", price: 1599 },
   ];
   const athleticDualPacks = [
-    { sessions: "1 Session", price: 125 },
-    { sessions: "5 Pack", price: 600 },
-    { sessions: "10 Pack", price: 1140, popular: true },
-    { sessions: "20 Pack", price: 2160 },
+    { sessions: "1 Session", price: 145 },
+    { sessions: "5 Pack", price: 689 },
+    { sessions: "10 Pack", price: 1299, popular: true },
+    { sessions: "20 Pack", price: 2399 },
   ];
   const athleticTrioPacks = [
-    { sessions: "1 Session", price: 156 },
-    { sessions: "5 Pack", price: 750 },
-    { sessions: "10 Pack", price: 1420, popular: true },
-    { sessions: "20 Pack", price: 2680 },
+    { sessions: "1 Session", price: 180 },
+    { sessions: "5 Pack", price: 849 },
+    { sessions: "10 Pack", price: 1599, popular: true },
+    { sessions: "20 Pack", price: 2999 },
   ];
 
   return (
