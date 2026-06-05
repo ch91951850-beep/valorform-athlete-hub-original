@@ -34,7 +34,7 @@ describe("View Plans currency rendering", () => {
   it("EN + USD override: prices switch to $ with rate-converted values", async () => {
     await i18n.changeLanguage("en");
     act(() => {
-      setCurrencyOverride("USD");
+      setCurrencyOverride("en", "USD");
       window.dispatchEvent(new Event("currency-change"));
     });
     const { result } = renderHook(() => useCurrencyFormat());
@@ -53,7 +53,7 @@ describe("View Plans currency rendering", () => {
   });
 
   it("DE locale: EUR symbol after the value, no override applied", async () => {
-    setCurrencyOverride("USD"); // override should be ignored outside EN
+    setCurrencyOverride("en", "USD"); // EN override should not affect DE
     await i18n.changeLanguage("de");
     const { result } = renderHook(() => useCurrencyFormat());
     const label = result.current.formatPrice(100);
