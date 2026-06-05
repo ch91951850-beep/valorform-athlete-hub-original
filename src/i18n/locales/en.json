@@ -1006,8 +1006,8 @@
     "actions": "Actions"
   },
   "currency": {
-    "symbol": "£",
-    "code": "GBP"
+    "symbol": "€",
+    "code": "EUR"
   },
   "planFeatures": {
     "fitness": {
