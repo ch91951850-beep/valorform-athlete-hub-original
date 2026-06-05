@@ -59,32 +59,11 @@ const FootballTraining = () => {
   };
 
   const sessionTypes = [
-    { name: "Solo Athlete", gbp: 35, key: "solo-session" },
-    { name: "Dual Force (2)", gbp: 50, key: "dual-force-session" },
-    { name: "Elite Trio (3)", gbp: 60, key: "elite-trio-session" },
-    { name: "Striker Special", gbp: 65, key: "striker-session" },
+    { name: "Solo Athlete", gbp: 65, key: "solo-session" },
+    { name: "Dual Force (2)", gbp: 95, key: "dual-force-session" },
+    { name: "Elite Trio (3)", gbp: 120, key: "elite-trio-session" },
+    { name: "Striker Special", gbp: 85, key: "striker-session" },
   ];
-
-  const planPrices = {
-    "1-Pack": { "1 Month": 150, "3 Months": 405, "6 Months": 765, "12 Months": 1440 },
-    "2-Pack": { "1 Month": 250, "3 Months": 675, "6 Months": 1275, "12 Months": 2400 },
-    "3-Pack": { "1 Month": 350, "3 Months": 945, "6 Months": 1785, "12 Months": 3360 },
-  };
-
-  const renderPlanPriceRow = (packType: string, duration: string) => {
-    const gbp = planPrices[packType as keyof typeof planPrices][duration as keyof (typeof planPrices)["1-Pack"]];
-    return (
-      <div key={duration} className="flex justify-between items-center text-sm">
-        <span className="text-foreground">{duration}</span>
-        <div className="flex items-center gap-2">
-          <span className="text-primary font-bold">{formatPrice(gbp)}</span>
-          <Button size="sm" variant="outline" onClick={() => handleAddPlanToCart(packType, duration, `£${gbp}`)}>
-            <ShoppingCart className="h-3 w-3" />
-          </Button>
-        </div>
-      </div>
-    );
-  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -181,102 +160,7 @@ const FootballTraining = () => {
             </CardContent>
           </Card>
 
-          {/* Periodized Monthly Plans */}
-          <Card className="bg-card border-border mb-6">
-            <CardContent className="p-8">
-              <h2 className="text-2xl font-bold mb-4 text-foreground">Periodized Monthly Plans</h2>
-              <p className="text-muted-foreground mb-6">
-                Comprehensive monthly programs with continuous support and professional guidance. All plans include weekly 30-minute check-ups where we review your progress, send detailed notes, and modify training loads based on your development. Long-term plans include monthly in-person sessions for enhanced performance optimization.
-              </p>
-              
-              <div className="grid md:grid-cols-3 gap-6 mb-6">
-                {/* 1-Pack */}
-                <Card className="bg-background/50 border-border">
-                  <CardContent className="p-6">
-                    <h3 className="text-xl font-bold mb-2 text-foreground">Football Training</h3>
-                    <div className="inline-block bg-primary/20 text-primary px-3 py-1 rounded-full text-sm font-semibold mb-3">
-                      1-Pack
-                    </div>
-                    <p className="text-sm text-muted-foreground mb-4">
-                      Focused football-specific training with weekly progress reviews and tactical adjustments.
-                    </p>
-                    <ul className="text-xs text-muted-foreground mb-4 space-y-1">
-                      <li>✓ Weekly 30-min check-ups</li>
-                      <li>✓ Training load adjustments</li>
-                      <li>✓ 6mo: 1 in-person/month</li>
-                      <li>✓ 12mo: 2 in-person/month</li>
-                    </ul>
-                    <div className="space-y-2">
-                      {renderPlanPriceRow("1-Pack", "1 Month")}
-                      {renderPlanPriceRow("1-Pack", "3 Months")}
-                      {renderPlanPriceRow("1-Pack", "6 Months")}
-                      {renderPlanPriceRow("1-Pack", "12 Months")}
-                    </div>
-                  </CardContent>
-                </Card>
-
-                {/* 2-Pack */}
-                <Card className="bg-background/50 border-primary border-2">
-                  <CardContent className="p-6">
-                    <h3 className="text-xl font-bold mb-2 text-foreground">Football + One More</h3>
-                    <div className="inline-block bg-primary/20 text-primary px-3 py-1 rounded-full text-sm font-semibold mb-3">
-                      2-Pack
-                    </div>
-                    <p className="text-sm text-muted-foreground mb-4">
-                      Combine football training with either Gym or Nutrition for enhanced performance development.
-                    </p>
-                    <ul className="text-xs text-muted-foreground mb-4 space-y-1">
-                      <li>✓ Weekly 30-min check-ups</li>
-                      <li>✓ Dual progress tracking</li>
-                      <li>✓ 6mo: 1 in-person/month</li>
-                      <li>✓ 12mo: 2 in-person/month</li>
-                    </ul>
-                    <div className="space-y-2">
-                      {renderPlanPriceRow("2-Pack", "1 Month")}
-                      {renderPlanPriceRow("2-Pack", "3 Months")}
-                      {renderPlanPriceRow("2-Pack", "6 Months")}
-                      {renderPlanPriceRow("2-Pack", "12 Months")}
-                    </div>
-                  </CardContent>
-                </Card>
-
-                {/* 3-Pack */}
-                <Card className="bg-background/50 border-border">
-                  <CardContent className="p-6">
-                    <h3 className="text-xl font-bold mb-2 text-foreground">Complete Package</h3>
-                    <div className="inline-block bg-primary/20 text-primary px-3 py-1 rounded-full text-sm font-semibold mb-3">
-                      3-Pack
-                    </div>
-                    <p className="text-sm text-muted-foreground mb-4">
-                      Total athlete development: Football, Gym, and Nutrition for maximum performance gains.
-                    </p>
-                    <ul className="text-xs text-muted-foreground mb-4 space-y-1">
-                      <li>✓ Weekly 30-min check-ups</li>
-                      <li>✓ Complete tracking</li>
-                      <li>✓ 6mo: 1 in-person/month</li>
-                      <li>✓ 12mo: 2 in-person/month</li>
-                    </ul>
-                    <div className="space-y-2">
-                      {renderPlanPriceRow("3-Pack", "1 Month")}
-                      {renderPlanPriceRow("3-Pack", "3 Months")}
-                      {renderPlanPriceRow("3-Pack", "6 Months")}
-                      {renderPlanPriceRow("3-Pack", "12 Months")}
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-
-              <div className="bg-card/50 rounded-lg p-6 border border-border">
-                <h4 className="font-semibold text-foreground mb-3">In-Person Session Benefits (6 & 12 Month Plans):</h4>
-                <ul className="text-sm text-muted-foreground space-y-2">
-                  <li>• <span className="font-semibold text-foreground">Technique Check:</span> On-field analysis and technical corrections</li>
-                  <li>• <span className="font-semibold text-foreground">Performance Testing:</span> Speed, agility, and skill assessments</li>
-                  <li>• <span className="font-semibold text-foreground">Motivation Boost:</span> Personal connection and accountability</li>
-                  <li>• <span className="font-semibold text-foreground">Elite Feedback:</span> Professional insights from live observation</li>
-                </ul>
-              </div>
-            </CardContent>
-          </Card>
+          {/* Periodized Monthly Plans hidden per request — football monthly plans not offered */}
 
           {/* CTA */}
           <Card className="bg-card/50 border-border">

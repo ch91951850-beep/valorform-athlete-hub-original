@@ -39,71 +39,55 @@ const ViewPlans = () => {
     setDialogOpen(true);
   };
 
-  // Prices stored in GBP (base currency) — 1-month tier hidden per request
-  const fitnessPlans = [
-    { durationKey: "3months", pack1: 175, pack2: 295, pack3: 370, popular: true },
-    { durationKey: "6months", pack1: 320, pack2: 545, pack3: 680 },
-    { durationKey: "12months", pack1: 620, pack2: 1050, pack3: 1200 },
-  ];
+  // Periodized Fitness Enthusiast / Elite / Premium Elite plans hidden — available upon request only.
 
-  const eliteTrainingPlans = [
-    { durationKey: "3months", pack1: 405, pack2: 675, pack3: 945, popular: true },
-    { durationKey: "6months", pack1: 765, pack2: 1275, pack3: 1785 },
-    { durationKey: "12months", pack1: 1440, pack2: 2400, pack3: 3360 },
-  ];
-
-  const premiumElitePlans = [
-    { durationKey: "3months", pack1: 702, pack2: 1215, pack3: 1755, popular: true },
-    { durationKey: "6months", pack1: 1326, pack2: 2295, pack3: 3315 },
-    { durationKey: "12months", pack1: 2496, pack2: 4320, pack3: 6240 },
-  ];
-
+  // Football session packs — EUR
   const footballSoloPacks = [
-    { sessions: "1 Session", price: 52 },
-    { sessions: "5 Sessions", price: 245 },
-    { sessions: "10 Sessions", price: 470, popular: true },
-    { sessions: "20 Sessions", price: 880 },
+    { sessions: "1 Session", price: 65 },
+    { sessions: "5 Sessions", price: 299 },
+    { sessions: "10 Sessions", price: 569, popular: true },
+    { sessions: "20 Sessions", price: 1049 },
   ];
 
   const footballDualPacks = [
-    { sessions: "1 Session", price: 78 },
-    { sessions: "5 Sessions", price: 365 },
-    { sessions: "10 Sessions", price: 700, popular: true },
-    { sessions: "20 Sessions", price: 1320 },
+    { sessions: "1 Session", price: 95 },
+    { sessions: "5 Sessions", price: 449 },
+    { sessions: "10 Sessions", price: 849, popular: true },
+    { sessions: "20 Sessions", price: 1599 },
   ];
 
   const footballTrioPacks = [
-    { sessions: "1 Session", price: 99 },
-    { sessions: "5 Sessions", price: 465 },
-    { sessions: "10 Sessions", price: 890, popular: true },
-    { sessions: "20 Sessions", price: 1680 },
+    { sessions: "1 Session", price: 120 },
+    { sessions: "5 Sessions", price: 569 },
+    { sessions: "10 Sessions", price: 1079, popular: true },
+    { sessions: "20 Sessions", price: 1999 },
   ];
 
   const footballStrikerPacks = [
-    { sessions: "1 Session", price: 69 },
-    { sessions: "5 Sessions", price: 334 },
-    { sessions: "10 Sessions", price: 624, popular: true },
-    { sessions: "20 Sessions", price: 1174 },
+    { sessions: "1 Session", price: 85 },
+    { sessions: "5 Sessions", price: 399 },
+    { sessions: "10 Sessions", price: 749, popular: true },
+    { sessions: "20 Sessions", price: 1399 },
   ];
 
-  // Athletic Training packs — must match /categories/athletic-training (base £82 / session).
+  // Athletic Training packs — EUR
   const athleticSoloPacks = [
-    { sessions: "1 Session", price: 82 },
-    { sessions: "5 Pack", price: 390 },
-    { sessions: "10 Pack", price: 740, popular: true },
-    { sessions: "20 Pack", price: 1400 },
+    { sessions: "1 Session", price: 95 },
+    { sessions: "5 Pack", price: 449 },
+    { sessions: "10 Pack", price: 849, popular: true },
+    { sessions: "20 Pack", price: 1599 },
   ];
   const athleticDualPacks = [
-    { sessions: "1 Session", price: 125 },
-    { sessions: "5 Pack", price: 600 },
-    { sessions: "10 Pack", price: 1140, popular: true },
-    { sessions: "20 Pack", price: 2160 },
+    { sessions: "1 Session", price: 145 },
+    { sessions: "5 Pack", price: 689 },
+    { sessions: "10 Pack", price: 1299, popular: true },
+    { sessions: "20 Pack", price: 2399 },
   ];
   const athleticTrioPacks = [
-    { sessions: "1 Session", price: 156 },
-    { sessions: "5 Pack", price: 750 },
-    { sessions: "10 Pack", price: 1420, popular: true },
-    { sessions: "20 Pack", price: 2680 },
+    { sessions: "1 Session", price: 180 },
+    { sessions: "5 Pack", price: 849 },
+    { sessions: "10 Pack", price: 1599, popular: true },
+    { sessions: "20 Pack", price: 2999 },
   ];
 
   return (
@@ -296,116 +280,7 @@ const ViewPlans = () => {
               </div>
             </div>
 
-            {/* Striker Mastery System */}
-            <div className="mb-8 mt-12">
-              <h3 className="text-xl font-bold text-center mb-4 text-foreground">{t("viewPlans.strikerMastery")}</h3>
-              <div className="max-w-md mx-auto">
-                <Card className="bg-card border-primary border-2">
-                  <CardContent className="p-6">
-                    <p className="text-3xl font-bold text-primary text-center mb-4">
-                      {isLoading ? <Skeleton className="h-9 w-32 mx-auto" /> : <>{formatPrice(350)}<span className="text-lg text-muted-foreground">{t("viewPlans.perMonth")}</span></>}
-                    </p>
-                    <ul className="space-y-2 mb-6">
-                      <li className="flex items-start gap-2">
-                        <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                        <span className="text-muted-foreground">{t("viewPlans.fullPeriodization")}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                        <span className="text-muted-foreground">{t("viewPlans.weeklyVideoBreakdown")}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                        <span className="text-muted-foreground">{t("viewPlans.roleSpecificCombo")}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                        <span className="text-muted-foreground">{t("viewPlans.weakFootDev")}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                        <span className="text-muted-foreground">{t("viewPlans.biweeklyTesting")}</span>
-                      </li>
-                    </ul>
-                    <Button 
-                      className="w-full shadow-accent-glow"
-                      variant="outline"
-                      onClick={() => openPlanDetails({
-                        id: 'striker-mastery-system',
-                        name: 'Striker Mastery System',
-                        price: formatPrice(350),
-                        duration: 'Monthly',
-                        category: 'football',
-                        packType: 'Striker Mastery System',
-                      })}
-                    >
-                      {t("viewPlans.viewDetails")}
-                    </Button>
-                  </CardContent>
-                </Card>
-              </div>
-            </div>
-
-            {/* Elite No. 9 Blueprint */}
-            <div className="mb-8">
-              <h3 className="text-xl font-bold text-center mb-4 text-foreground">{t("viewPlans.eliteNo9")}</h3>
-              <div className="max-w-md mx-auto">
-                <Card className="bg-card border-primary border-2 relative">
-                  <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground">
-                    {t("viewPlans.premium")}
-                  </Badge>
-                  <CardContent className="p-6">
-                    <p className="text-3xl font-bold text-primary text-center mb-4">
-                      {isLoading ? <Skeleton className="h-9 w-32 mx-auto" /> : <>{formatPrice(599)}<span className="text-lg text-muted-foreground">{t("viewPlans.perMonth")}</span></>}
-                    </p>
-                    <ul className="space-y-2 mb-6">
-                      <li className="flex items-start gap-2">
-                        <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                        <span className="text-muted-foreground">{t("viewPlans.fullCustomPeriodization")}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                        <span className="text-muted-foreground">{t("viewPlans.fullMatchAnalysis")}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                        <span className="text-muted-foreground">{t("viewPlans.gymPitchTesting")}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                        <span className="text-muted-foreground">{t("viewPlans.nutritionGuidance")}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                        <span className="text-muted-foreground">{t("viewPlans.psychRoutines")}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                        <span className="text-muted-foreground">{t("viewPlans.unlimitedFeedback")}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                        <span className="text-muted-foreground">{t("viewPlans.tacticalIdentity")}</span>
-                      </li>
-                    </ul>
-                    <Button 
-                      className="w-full shadow-accent-glow"
-                      variant="outline"
-                      onClick={() => openPlanDetails({
-                        id: 'elite-no9-blueprint',
-                        name: 'Elite No. 9 Blueprint',
-                        price: formatPrice(599),
-                        duration: 'Monthly',
-                        category: 'football',
-                        packType: 'Elite No. 9 Blueprint',
-                      })}
-                    >
-                      {t("viewPlans.viewDetails")}
-                    </Button>
-                  </CardContent>
-                </Card>
-              </div>
-            </div>
+            {/* Striker Mastery System & Elite No. 9 Blueprint hidden per request — monthly football plans not offered */}
           </div>
 
           {/* Athletic Training Plans */}
@@ -486,139 +361,7 @@ const ViewPlans = () => {
           <TeamTrainingRequestForm open={teamFormOpen} onOpenChange={setTeamFormOpen} />
           <PlanDetailsDialog open={dialogOpen} onOpenChange={setDialogOpen} plan={selectedPlan} />
 
-          {/* Comparison Table */}
-          <div className="mt-20 max-w-6xl mx-auto">
-            <h3 className="text-3xl font-bold text-center mb-8 text-foreground">{t("viewPlans.comparison.title")}</h3>
-            <div className="overflow-x-auto">
-              <table className="w-full border-collapse">
-                <thead>
-                  <tr className="border-b border-border">
-                    <th className="text-left p-4 text-foreground font-bold">{t("viewPlans.comparison.feature")}</th>
-                    <th className="text-center p-4 text-foreground font-bold">{t("viewPlans.fitnessEnthusiast")}</th>
-                    <th className="text-center p-4 text-foreground font-bold">{t("viewPlans.eliteTraining")}</th>
-                    <th className="text-center p-4 text-foreground font-bold">{t("viewPlans.premiumElite")}</th>
-                    <th className="text-center p-4 text-foreground font-bold">{t("viewPlans.footballTraining")}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr className="border-b border-border/50">
-                    <td className="p-4 text-muted-foreground">{t("viewPlans.comparison.weeklyCheckups")}</td>
-                    <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
-                    <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
-                    <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
-                    <td className="p-4 text-center text-muted-foreground">—</td>
-                  </tr>
-                  <tr className="border-b border-border/50">
-                    <td className="p-4 text-muted-foreground">{t("viewPlans.comparison.progressNotes")}</td>
-                    <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
-                    <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
-                    <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
-                    <td className="p-4 text-center text-muted-foreground">—</td>
-                  </tr>
-                  <tr className="border-b border-border/50">
-                    <td className="p-4 text-muted-foreground">{t("viewPlans.comparison.loadModifications")}</td>
-                    <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
-                    <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
-                    <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
-                    <td className="p-4 text-center text-muted-foreground">—</td>
-                  </tr>
-                  <tr className="border-b border-border/50">
-                    <td className="p-4 text-muted-foreground">{t("viewPlans.comparison.inPersonSessions")}</td>
-                    <td className="p-4 text-center text-muted-foreground">6mo+</td>
-                    <td className="p-4 text-center text-muted-foreground">1{t("viewPlans.comparison.perComponent")}</td>
-                    <td className="p-4 text-center text-muted-foreground">2{t("viewPlans.comparison.perComponent")}</td>
-                    <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
-                  </tr>
-                  <tr className="border-b border-border/50">
-                    <td className="p-4 text-muted-foreground">{t("viewPlans.comparison.nutritionGuidance")}</td>
-                    <td className="p-4 text-center text-muted-foreground">2-3 {t("viewPlans.pack")}</td>
-                    <td className="p-4 text-center text-muted-foreground">2-3 {t("viewPlans.pack")}</td>
-                    <td className="p-4 text-center text-muted-foreground">2-3 {t("viewPlans.pack")}</td>
-                    <td className="p-4 text-center text-muted-foreground">{t("viewPlans.eliteNo9")}</td>
-                  </tr>
-                  <tr className="border-b border-border/50">
-                    <td className="p-4 text-muted-foreground">{t("viewPlans.comparison.psychologySupport")}</td>
-                    <td className="p-4 text-center text-muted-foreground">3 {t("viewPlans.pack")}</td>
-                    <td className="p-4 text-center text-muted-foreground">3 {t("viewPlans.pack")}</td>
-                    <td className="p-4 text-center text-muted-foreground">3 {t("viewPlans.pack")}</td>
-                    <td className="p-4 text-center text-muted-foreground">{t("viewPlans.eliteNo9")}</td>
-                  </tr>
-                  <tr className="border-b border-border/50">
-                    <td className="p-4 text-muted-foreground">{t("viewPlans.comparison.videoAnalysis")}</td>
-                    <td className="p-4 text-center text-muted-foreground">—</td>
-                    <td className="p-4 text-center text-muted-foreground">—</td>
-                    <td className="p-4 text-center text-muted-foreground">—</td>
-                    <td className="p-4 text-center"><Check className="h-5 w-5 text-primary mx-auto" /></td>
-                  </tr>
-                  <tr className="border-b border-border/50">
-                    <td className="p-4 text-muted-foreground">{t("viewPlans.comparison.startingPrice")}</td>
-                    <td className="p-4 text-center text-primary font-bold">{formatPrice(65)}/mo</td>
-                    <td className="p-4 text-center text-primary font-bold">{formatPrice(150)}/mo</td>
-                    <td className="p-4 text-center text-primary font-bold">{formatPrice(260)}/mo</td>
-                    <td className="p-4 text-center text-primary font-bold">{formatPrice(35)}/session</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          {/* What's Included */}
-          <div className="mt-20 max-w-4xl mx-auto">
-            <h3 className="text-2xl font-bold text-center mb-8 text-foreground">{t("viewPlans.whatsIncluded.title")}</h3>
-            <div className="grid md:grid-cols-3 gap-6">
-              <Card className="bg-card border-border">
-                <CardContent className="p-6">
-                  <h4 className="font-bold text-lg mb-4 text-foreground">{t("viewPlans.whatsIncluded.pack1")}</h4>
-                  <ul className="space-y-2">
-                    <li className="flex items-start gap-2">
-                      <Check className="h-5 w-5 text-primary mt-0.5" />
-                      <span className="text-muted-foreground">{t("viewPlans.whatsIncluded.performanceDiagnostic")}</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <Check className="h-5 w-5 text-primary mt-0.5" />
-                      <span className="text-muted-foreground">{t("viewPlans.whatsIncluded.trainingProgram")}</span>
-                    </li>
-                  </ul>
-                </CardContent>
-              </Card>
-
-              <Card className="bg-card border-border">
-                <CardContent className="p-6">
-                  <h4 className="font-bold text-lg mb-4 text-foreground">{t("viewPlans.whatsIncluded.pack2")}</h4>
-                  <ul className="space-y-2">
-                    <li className="flex items-start gap-2">
-                      <Check className="h-5 w-5 text-primary mt-0.5" />
-                      <span className="text-muted-foreground">{t("viewPlans.whatsIncluded.everythingIn1")}</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <Check className="h-5 w-5 text-primary mt-0.5" />
-                      <span className="text-muted-foreground">{t("viewPlans.whatsIncluded.nutritionGuidance")}</span>
-                    </li>
-                  </ul>
-                </CardContent>
-              </Card>
-
-              <Card className="bg-card border-primary border-2">
-                <CardContent className="p-6">
-                  <h4 className="font-bold text-lg mb-4 text-primary">{t("viewPlans.whatsIncluded.pack3")}</h4>
-                  <ul className="space-y-2">
-                    <li className="flex items-start gap-2">
-                      <Check className="h-5 w-5 text-primary mt-0.5" />
-                      <span className="text-muted-foreground">{t("viewPlans.whatsIncluded.everythingIn2")}</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <Check className="h-5 w-5 text-primary mt-0.5" />
-                      <span className="text-muted-foreground">{t("viewPlans.whatsIncluded.psychologySupport")}</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <Check className="h-5 w-5 text-primary mt-0.5" />
-                      <span className="text-muted-foreground">{t("viewPlans.whatsIncluded.completeTracking")}</span>
-                    </li>
-                  </ul>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
+          {/* Comparison Table & What's Included hidden — periodized Fitness/Elite/Premium plans no longer offered */}
         </div>
       </div>
 

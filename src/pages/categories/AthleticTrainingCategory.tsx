@@ -24,27 +24,24 @@ const AthleticTrainingCategory = () => {
     }
   }, []);
 
-  // Base = GBP. Athletic Solo 1 Session targets £82.
-  // Packs scale per-session price down so clients clearly save money.
+  // EUR base prices
   const soloPricing = [
-    { name: "1 Session", gbp: 82 },
-    { name: "5 Pack", gbp: 390, savingsGbp: 20 },
-    { name: "10 Pack", gbp: 740, savingsGbp: 80 },
-    { name: "20 Pack", gbp: 1400, savingsGbp: 240 },
+    { name: "1 Session", gbp: 95 },
+    { name: "5 Pack", gbp: 449, savingsGbp: 26 },
+    { name: "10 Pack", gbp: 849, savingsGbp: 101 },
+    { name: "20 Pack", gbp: 1599, savingsGbp: 301 },
   ];
-  // Dual: ~1.5× Solo shared between 2 athletes.
   const dualForcePricing = [
-    { name: "1 Session", gbp: 125, savingsGbp: 0 },
-    { name: "5 Pack", gbp: 600, savingsGbp: 25 },
-    { name: "10 Pack", gbp: 1140, savingsGbp: 110 },
-    { name: "20 Pack", gbp: 2160, savingsGbp: 340 },
+    { name: "1 Session", gbp: 145, savingsGbp: 0 },
+    { name: "5 Pack", gbp: 689, savingsGbp: 36 },
+    { name: "10 Pack", gbp: 1299, savingsGbp: 151 },
+    { name: "20 Pack", gbp: 2399, savingsGbp: 501 },
   ];
-  // Trio: ~1.9× Solo shared between 3 athletes.
   const eliteTrioPricing = [
-    { name: "1 Session", gbp: 156, savingsGbp: 0 },
-    { name: "5 Pack", gbp: 750, savingsGbp: 30 },
-    { name: "10 Pack", gbp: 1420, savingsGbp: 140 },
-    { name: "20 Pack", gbp: 2680, savingsGbp: 440 },
+    { name: "1 Session", gbp: 180, savingsGbp: 0 },
+    { name: "5 Pack", gbp: 849, savingsGbp: 51 },
+    { name: "10 Pack", gbp: 1599, savingsGbp: 201 },
+    { name: "20 Pack", gbp: 2999, savingsGbp: 601 },
   ];
 
   const handleAddToCart = (name: string, duration: string, price: string) => {
@@ -119,6 +116,8 @@ const AthleticTrainingCategory = () => {
               <p className="text-muted-foreground mb-6 leading-relaxed">
                 Sport-agnostic athletic performance training built around speed, power, agility and conditioning.
                 Sessions blend gym-based strength work with on-track sprint mechanics and movement quality drills.
+                Athletic training also involves assessing the athlete's movement patterns and running technique to
+                identify inefficiencies and unlock cleaner, faster, more durable performance.
               </p>
               <h2 className="text-2xl font-bold mb-4 text-primary">Why it matters</h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
