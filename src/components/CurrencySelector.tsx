@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Popover,
@@ -7,40 +7,70 @@ import {
 } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
 
-const CURRENCY_KEY = "preferred_currency_en";
+const CURRENCY_KEY_PREFIX = "preferred_currency_";
 
-export type CurrencyOverride = "GBP" | "USD";
+export type CurrencyOverride = "GBP" | "USD" | "EUR" | "CHF";
 
-export const getCurrencyOverride = (): CurrencyOverride | null => {
-  const stored = localStorage.getItem(CURRENCY_KEY);
-  if (stored === "USD" || stored === "GBP") return stored;
+interface CurrencyConfig {
+  code: CurrencyOverride;
+  symbol: string;
+  label: string;
+}
+
+// Per-locale selectable currencies. Default (i18n currency.code) is always EUR now.
+const LOCALE_CURRENCIES: Record<string, CurrencyConfig[]> = {
+  en: [
+    { code: "EUR", symbol: "€", label: "EUR (€)" },
+    { code: "GBP", symbol: "£", label: "GBP (£)" },
+    { code: "USD", symbol: "$", label: "USD ($)" },
+  ],
+  de: [
+    { code: "EUR", symbol: "€", label: "EUR (€)" },
+    { code: "CHF", symbol: "CHF", label: "CHF (Fr.)" },
+  ],
+};
+
+const getLocaleKey = (lang: string): string => {
+  const base = (lang || "en").split("-")[0].toLowerCase();
+  return LOCALE_CURRENCIES[base] ? base : "";
+};
+
+export const getCurrencyOverride = (lang?: string): CurrencyOverride | null => {
+  if (typeof window === "undefined") return null;
+  const localeKey = getLocaleKey(lang || "");
+  if (!localeKey) return null;
+  const stored = localStorage.getItem(CURRENCY_KEY_PREFIX + localeKey);
+  const allowed = LOCALE_CURRENCIES[localeKey].map((c) => c.code);
+  if (stored && (allowed as string[]).includes(stored)) return stored as CurrencyOverride;
   return null;
 };
 
-export const setCurrencyOverride = (currency: CurrencyOverride) => {
-  localStorage.setItem(CURRENCY_KEY, currency);
+export const setCurrencyOverride = (lang: string, currency: CurrencyOverride) => {
+  const localeKey = getLocaleKey(lang);
+  if (!localeKey) return;
+  localStorage.setItem(CURRENCY_KEY_PREFIX + localeKey, currency);
 };
-
-const currencies: { code: CurrencyOverride; symbol: string; label: string }[] = [
-  { code: "GBP", symbol: "£", label: "GBP (£)" },
-  { code: "USD", symbol: "$", label: "USD ($)" },
-];
 
 export const CurrencySelector = () => {
   const { i18n } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
+  const localeKey = getLocaleKey(i18n.language);
+  const currencies = localeKey ? LOCALE_CURRENCIES[localeKey] : [];
   const [selected, setSelected] = useState<CurrencyOverride>(
-    getCurrencyOverride() || "GBP"
+    getCurrencyOverride(i18n.language) || (currencies[0]?.code ?? "EUR")
   );
 
-  // Only show for English language
-  if (!i18n.language?.startsWith("en")) return null;
+  useEffect(() => {
+    const next = getCurrencyOverride(i18n.language) || (currencies[0]?.code ?? "EUR");
+    setSelected(next);
+  }, [i18n.language, currencies]);
+
+  if (!localeKey || currencies.length < 2) return null;
 
   const handleSelect = (code: CurrencyOverride) => {
     setSelected(code);
-    setCurrencyOverride(code);
+    setCurrencyOverride(i18n.language, code);
     setIsOpen(false);
-    // Trigger re-render across the app
     window.dispatchEvent(new Event("currency-change"));
   };
 
