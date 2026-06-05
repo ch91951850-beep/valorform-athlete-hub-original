@@ -39,10 +39,7 @@ const ViewPlans = () => {
     setDialogOpen(true);
   };
 
-  // Prices stored in EUR (base currency) — monthly periodized plans hidden per request
-  const fitnessPlans: { durationKey: string; pack1: number; pack2: number; pack3: number; popular?: boolean }[] = [];
-  const eliteTrainingPlans: typeof fitnessPlans = [];
-  const premiumElitePlans: typeof fitnessPlans = [];
+  // Periodized Fitness Enthusiast / Elite / Premium Elite plans hidden — available upon request only.
 
   // Football session packs — EUR
   const footballSoloPacks = [
