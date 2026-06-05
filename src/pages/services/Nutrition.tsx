@@ -36,10 +36,11 @@ const Nutrition = () => {
     toast.success(`${t("services.nutrition")} ${packType} (${duration}) ${t("common.hasBeenAdded")}`);
   };
 
+  // EUR base prices — Monthly Nutrition Coaching tiers
   const prices = {
-    "1-Pack": { "1 Month": 65, "3 Months": 175, "6 Months": 320, "12 Months": 620 },
-    "2-Pack": { "1 Month": 110, "3 Months": 295, "6 Months": 545, "12 Months": 1050 },
-    "3-Pack": { "1 Month": 130, "3 Months": 370, "6 Months": 680, "12 Months": 1200 },
+    "1-Pack": { "1 Month": 99, "3 Months": 280, "6 Months": 540, "12 Months": 1050 },
+    "2-Pack": { "1 Month": 149, "3 Months": 420, "6 Months": 810, "12 Months": 1580 },
+    "3-Pack": { "1 Month": 199, "3 Months": 560, "6 Months": 1080, "12 Months": 2100 },
   };
 
   const renderPriceRow = (packType: string, durationKey: string, duration: string) => {
@@ -166,8 +167,6 @@ const Nutrition = () => {
                   <ul className="text-sm text-muted-foreground mb-4 space-y-1">
                     <li>✓ {t("categories.fitnessEnthusiasts.weeklyCheckups")}</li>
                     <li>✓ {t("categories.fitnessEnthusiasts.dualTracking")}</li>
-                    <li>✓ {t("categories.fitnessEnthusiasts.inPerson6mo")}</li>
-                    <li>✓ {t("categories.fitnessEnthusiasts.inPerson12mo")}</li>
                   </ul>
                   
                   <div className="space-y-2 mb-6">
@@ -192,8 +191,6 @@ const Nutrition = () => {
                   <ul className="text-sm text-muted-foreground mb-4 space-y-1">
                     <li>✓ {t("categories.fitnessEnthusiasts.weeklyCheckups")}</li>
                     <li>✓ {t("categories.fitnessEnthusiasts.completeTracking")}</li>
-                    <li>✓ {t("categories.fitnessEnthusiasts.inPerson6mo")}</li>
-                    <li>✓ {t("categories.fitnessEnthusiasts.inPerson12mo")}</li>
                   </ul>
                   
                   <div className="space-y-2 mb-6">
