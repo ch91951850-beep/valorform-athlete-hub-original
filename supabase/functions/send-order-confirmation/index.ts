@@ -1,7 +1,11 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { Resend } from "https://esm.sh/resend@2.0.0";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 
 const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
+const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
+const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
+const ADMIN_EMAIL = "startupidea2026@gmail.com";
 
 // Comprehensive HTML escape function
 function escapeHtml(text: string): string {
@@ -67,6 +71,26 @@ const handler = async (req: Request): Promise<Response> => {
 
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
+  }
+
+  // Require authenticated user (prevents abuse of order/admin email)
+  const authHeader = req.headers.get("Authorization");
+  if (!authHeader?.startsWith("Bearer ")) {
+    return new Response(JSON.stringify({ error: "Unauthorized" }), {
+      status: 401,
+      headers: { "Content-Type": "application/json", ...corsHeaders },
+    });
+  }
+  {
+    const token = authHeader.replace("Bearer ", "");
+    const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { global: { headers: { Authorization: authHeader } } });
+    const { data, error } = await sb.auth.getClaims(token);
+    if (error || !data?.claims?.sub) {
+      return new Response(JSON.stringify({ error: "Unauthorized" }), {
+        status: 401,
+        headers: { "Content-Type": "application/json", ...corsHeaders },
+      });
+    }
   }
 
   try {
@@ -194,7 +218,7 @@ const handler = async (req: Request): Promise<Response> => {
     // Send admin notification with purchase details
     const adminEmailResponse = await resend.emails.send({
       from: "Valorform Orders <onboarding@resend.dev>",
-      to: [sanitizedEmail], // Will also go to admin - replace with your admin email once domain is verified
+      to: [ADMIN_EMAIL],
       subject: `New Purchase from ${sanitizedName || sanitizedEmail} - Valorform`,
       html: `
         <!DOCTYPE html>
