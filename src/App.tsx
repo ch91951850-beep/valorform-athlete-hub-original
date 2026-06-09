@@ -61,7 +61,6 @@ const ScrollToTopOnRouteChange = () => {
 };
 
 // Live refund / cancellation / past-due notifier (runs inside UserProfileProvider)
-import { usePurchaseNotifications } from "@/hooks/usePurchaseNotifications";
 const PurchaseNotificationBridge = () => {
   usePurchaseNotifications();
   return null;
