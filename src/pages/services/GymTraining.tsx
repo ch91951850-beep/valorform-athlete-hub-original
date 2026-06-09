@@ -137,8 +137,6 @@ const GymTraining = () => {
                     <ul className="text-xs text-muted-foreground mb-4 space-y-1">
                       <li>✓ {t("categories.fitnessEnthusiasts.weeklyCheckups")}</li>
                       <li>✓ {t("categories.fitnessEnthusiasts.loadAdjustments")}</li>
-                      <li>✓ {t("categories.fitnessEnthusiasts.inPerson6mo")}</li>
-                      <li>✓ {t("categories.fitnessEnthusiasts.inPerson12mo")}</li>
                     </ul>
                     
                     <div className="space-y-2">
@@ -163,8 +161,6 @@ const GymTraining = () => {
                     <ul className="text-xs text-muted-foreground mb-4 space-y-1">
                       <li>✓ {t("categories.fitnessEnthusiasts.weeklyCheckups")}</li>
                       <li>✓ {t("categories.fitnessEnthusiasts.dualTracking")}</li>
-                      <li>✓ {t("categories.fitnessEnthusiasts.inPerson6mo")}</li>
-                      <li>✓ {t("categories.fitnessEnthusiasts.inPerson12mo")}</li>
                     </ul>
                     
                     <div className="space-y-2">
@@ -189,8 +185,6 @@ const GymTraining = () => {
                     <ul className="text-xs text-muted-foreground mb-4 space-y-1">
                       <li>✓ {t("categories.fitnessEnthusiasts.weeklyCheckups")}</li>
                       <li>✓ {t("categories.fitnessEnthusiasts.completeTracking")}</li>
-                      <li>✓ {t("categories.fitnessEnthusiasts.inPerson6mo")}</li>
-                      <li>✓ {t("categories.fitnessEnthusiasts.inPerson12mo")}</li>
                     </ul>
                     
                     <div className="space-y-2">
@@ -203,14 +197,8 @@ const GymTraining = () => {
                 </Card>
               </div>
 
-              <div className="bg-card/50 rounded-lg p-6 border border-border">
-                <h4 className="font-semibold text-foreground mb-3">{t("servicePages.inPersonBenefits")}</h4>
-                <ul className="text-sm text-muted-foreground space-y-2">
-                  <li>• <span className="font-semibold text-foreground">{t("servicePages.techniqueCheck")}</span> {t("servicePages.techniqueCheckDesc")}</li>
-                  <li>• <span className="font-semibold text-foreground">{t("servicePages.performanceTesting")}</span> {t("servicePages.performanceTestingDesc")}</li>
-                  <li>• <span className="font-semibold text-foreground">{t("servicePages.motivation")}</span> {t("servicePages.motivationDesc")}</li>
-                  <li>• <span className="font-semibold text-foreground">{t("servicePages.eliteFeedback")}</span> {t("servicePages.eliteFeedbackDesc")}</li>
-                </ul>
+              <div className="bg-card/50 rounded-lg p-4 border border-border text-center">
+                <p className="text-sm font-semibold text-foreground">{t("servicePages.inPersonBenefits")}</p>
               </div>
             </CardContent>
           </Card>
