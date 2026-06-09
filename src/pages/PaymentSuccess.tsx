@@ -252,7 +252,19 @@ const PaymentSuccess = () => {
               </CardContent>
             </Card>
           )}
-          
+
+          {webhookPolling && (
+            <p className="text-sm text-muted-foreground mb-4 flex items-center justify-center gap-2">
+              <Loader2 className="w-4 h-4 animate-spin" />
+              Finalizing your purchase…
+            </p>
+          )}
+          {!webhookPolling && !webhookConfirmed && searchParams.get("session_id") && (
+            <p className="text-sm text-muted-foreground mb-4">
+              Your payment was received — confirmation may take a few minutes to arrive by email.
+            </p>
+          )}
+
           <p className="text-muted-foreground mb-8">
             {t("paymentSuccess.teamContact")}
           </p>

@@ -37,6 +37,7 @@ import WhatAreWeDoing from "./pages/WhatAreWeDoing";
 import Checkout from "./pages/Checkout";
 import MemberDashboard from "./pages/MemberDashboard";
 import PaymentSuccess from "./pages/PaymentSuccess";
+import PaymentFailed from "./pages/PaymentFailed";
 import VerifyEmail from "./pages/VerifyEmail";
 import ProfileSettings from "./pages/ProfileSettings";
 import AdminDashboard from "./pages/AdminDashboard";
@@ -96,6 +97,7 @@ const App = () => (
               <Route path="/what-are-we-doing" element={<WhatAreWeDoing />} />
               <Route path="/checkout" element={<Checkout />} />
               <Route path="/payment-success" element={<PaymentSuccess />} />
+              <Route path="/payment-failed" element={<PaymentFailed />} />
               <Route path="/verify-email" element={<VerifyEmail />} />
               <Route path="/dashboard" element={<ProtectedRoute><MemberDashboard /></ProtectedRoute>} />
               <Route path="/settings" element={<ProtectedRoute><ProfileSettings /></ProtectedRoute>} />
