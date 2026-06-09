@@ -45,6 +45,7 @@ import AdminPayments from "./pages/AdminPayments";
 import { CookieConsent } from "./components/CookieConsent";
 import { QATranslationsPanel } from "./components/QATranslationsPanel";
 import QATranslationsReport from "./pages/QATranslationsReport";
+import { usePurchaseNotifications } from "@/hooks/usePurchaseNotifications";
 
 const queryClient = new QueryClient();
 
