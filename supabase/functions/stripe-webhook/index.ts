@@ -4,6 +4,10 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0?target=denonext";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
+import { Resend } from "https://esm.sh/resend@2.0.0";
+
+const ADMIN_EMAIL = "startupidea2026@gmail.com";
+const escHtml = (t: string) => t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 
 const log = (step: string, details?: unknown) => {
   const d = details ? ` ${JSON.stringify(details)}` : "";
