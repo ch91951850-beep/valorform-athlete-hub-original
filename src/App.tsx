@@ -74,6 +74,7 @@ const App = () => (
           <Toaster />
           <Sonner />
           <SupportChat />
+          <PurchaseNotificationBridge />
           <BrowserRouter>
             <ScrollToTopOnRouteChange />
             <Routes>
