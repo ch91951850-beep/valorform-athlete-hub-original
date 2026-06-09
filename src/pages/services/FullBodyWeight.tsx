@@ -21,11 +21,11 @@ const FullBodyWeight = () => {
     addItem({
       id: "body-weight-test-single",
       name: t("services.fullBodyWeight"),
-      price: "£20",
+      price: "€35",
       duration: "Single Session",
       category: "service",
       quantity: 1,
-      priceId: "price_1ShdfeCG0ladOQmHr8FMCfy7",
+      priceId: "price_1TgVFWCG0ladOQmHOQDS82wQ",
     });
     toast({
       title: t("common.addedToCart"),
