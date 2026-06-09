@@ -9,6 +9,7 @@ import { Activity, TrendingUp, Target, BarChart3 } from "lucide-react";
 import vo2MaxImage from "@/assets/services/vo2-max.jpg";
 import { useTranslation } from "react-i18next";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
+import { ComingSoonButton } from "@/components/ComingSoonButton";
 
 const VO2Max = () => {
   const { t } = useTranslation();
@@ -121,35 +122,8 @@ const VO2Max = () => {
               </div>
               
               <div className="grid grid-cols-2 gap-3">
-                <Button 
-                  className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
-                  size="lg"
-                  onClick={handleAddToCart}
-                >
-                  {t("servicePages.addToCart")}
-                </Button>
-                <Button 
-                  className="w-full"
-                  size="lg"
-                  variant="outline"
-                  onClick={() => {
-                    addItem({
-                      id: "lactate-vo2max-combo",
-                      name: t("servicePages.lactateVo2Combo"),
-                      price: "£150",
-                      duration: "Single Session",
-                      category: "service",
-                      quantity: 1,
-                      priceId: "price_1THgwJCG0ladOQmHY9NxICjm",
-                    });
-                    toast({
-                      title: t("common.addedToCart"),
-                      description: `${t("servicePages.lactateVo2Combo")} ${t("common.hasBeenAdded")}`,
-                    });
-                  }}
-                >
-                  {t("servicePages.addComboToCart")}
-                </Button>
+                <ComingSoonButton />
+                <ComingSoonButton />
               </div>
             </CardContent>
           </Card>

@@ -10,6 +10,7 @@ import { useCart } from "@/contexts/CartContext";
 import { useToast } from "@/hooks/use-toast";
 import { useTranslation } from "react-i18next";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
+import { ComingSoonButton } from "@/components/ComingSoonButton";
 
 const LactateTest = () => {
   const { t } = useTranslation();
@@ -122,35 +123,8 @@ const LactateTest = () => {
               </div>
               
               <div className="grid grid-cols-2 gap-3">
-                <Button 
-                  className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
-                  size="lg"
-                  onClick={handleAddToCart}
-                >
-                  {t("servicePages.addToCart")}
-                </Button>
-                <Button 
-                  className="w-full"
-                  size="lg"
-                  variant="outline"
-                  onClick={() => {
-                    addItem({
-                      id: "lactate-vo2max-combo",
-                      name: t("servicePages.lactateVo2Combo"),
-                      price: "£150",
-                      duration: "Single Session",
-                      category: "service",
-                      quantity: 1,
-                      priceId: "price_1THgwJCG0ladOQmHY9NxICjm",
-                    });
-                    toast({
-                      title: t("common.addedToCart"),
-                      description: `${t("servicePages.lactateVo2Combo")} ${t("common.hasBeenAdded")}`,
-                    });
-                  }}
-                >
-                  {t("servicePages.addComboToCart")}
-                </Button>
+                <ComingSoonButton />
+                <ComingSoonButton />
               </div>
             </CardContent>
           </Card>

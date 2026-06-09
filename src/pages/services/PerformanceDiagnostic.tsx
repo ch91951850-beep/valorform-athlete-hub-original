@@ -10,6 +10,7 @@ import { useCart } from "@/contexts/CartContext";
 import { useToast } from "@/hooks/use-toast";
 import { useTranslation } from "react-i18next";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
+import { ComingSoonButton } from "@/components/ComingSoonButton";
 
 const PerformanceDiagnostic = () => {
   const { t } = useTranslation();
@@ -107,13 +108,7 @@ const PerformanceDiagnostic = () => {
                 </div>
               </div>
 
-              <Button 
-                className="w-full bg-primary text-primary-foreground hover:bg-primary/90 mb-4"
-                size="lg"
-                onClick={handleAddToCart}
-              >
-                {t("servicePages.addToCart")}
-              </Button>
+              <ComingSoonButton className="mb-4" />
 
               <div>
                 <h3 className="text-lg font-semibold text-foreground mb-2">{t("servicePages.periodizedPlans")}</h3>
