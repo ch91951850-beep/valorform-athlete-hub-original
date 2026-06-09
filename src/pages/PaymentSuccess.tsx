@@ -188,25 +188,39 @@ const PaymentSuccess = () => {
     sendConfirmationEmail();
   }, [items, clearCart, searchParams, emailSent, sending, t]);
 
-  // Poll the purchases table for webhook confirmation (up to 15s)
-  const [webhookConfirmed, setWebhookConfirmed] = useState(false);
-  const [webhookPolling, setWebhookPolling] = useState(true);
+  // Live webhook finalization via Supabase Realtime — replaces polling.
+  // States: 'waiting' (no signal yet), 'confirmed' (purchase row appeared),
+  // 'delayed' (no signal after 20s — webhook is taking longer than usual).
+  const [finalizationState, setFinalizationState] = useState<"waiting" | "confirmed" | "delayed">("waiting");
   useEffect(() => {
     const sessionId = searchParams.get("session_id");
-    if (!sessionId) { setWebhookPolling(false); return; }
-    let attempts = 0;
-    const tick = async () => {
-      attempts++;
-      const { data } = await supabase
-        .from("purchases")
-        .select("id")
-        .eq("stripe_session_id", sessionId)
-        .maybeSingle();
-      if (data) { setWebhookConfirmed(true); setWebhookPolling(false); return; }
-      if (attempts >= 15) { setWebhookPolling(false); return; }
-      setTimeout(tick, 1000);
+    if (!sessionId) { setFinalizationState("confirmed"); return; }
+
+    let resolved = false;
+    const markConfirmed = () => { if (!resolved) { resolved = true; setFinalizationState("confirmed"); } };
+
+    // 1. Catch-up check: row may already exist before we subscribed
+    supabase.from("purchases").select("id").eq("stripe_session_id", sessionId).maybeSingle()
+      .then(({ data }) => { if (data) markConfirmed(); });
+
+    // 2. Live stream of INSERT events
+    const channel = supabase
+      .channel(`purchase-finalize-${sessionId}`)
+      .on("postgres_changes",
+        { event: "INSERT", schema: "public", table: "purchases", filter: `stripe_session_id=eq.${sessionId}` },
+        () => markConfirmed()
+      )
+      .subscribe();
+
+    // 3. Soft timeout: move to "delayed" state but keep listening
+    const delayTimer = setTimeout(() => {
+      if (!resolved) setFinalizationState("delayed");
+    }, 20_000);
+
+    return () => {
+      clearTimeout(delayTimer);
+      supabase.removeChannel(channel);
     };
-    tick();
   }, [searchParams]);
 
   return (
