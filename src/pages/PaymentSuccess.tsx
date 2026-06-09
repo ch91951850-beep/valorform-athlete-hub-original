@@ -267,16 +267,28 @@ const PaymentSuccess = () => {
             </Card>
           )}
 
-          {webhookPolling && (
+          {finalizationState === "waiting" && (
             <p className="text-sm text-muted-foreground mb-4 flex items-center justify-center gap-2">
               <Loader2 className="w-4 h-4 animate-spin" />
               Finalizing your purchase…
             </p>
           )}
-          {!webhookPolling && !webhookConfirmed && searchParams.get("session_id") && (
-            <p className="text-sm text-muted-foreground mb-4">
-              Your payment was received — confirmation may take a few minutes to arrive by email.
+          {finalizationState === "confirmed" && searchParams.get("session_id") && (
+            <p className="text-sm text-green-600 mb-4 flex items-center justify-center gap-2">
+              <CheckCircle className="w-4 h-4" />
+              Purchase confirmed and entitlements activated.
             </p>
+          )}
+          {finalizationState === "delayed" && (
+            <Card className="bg-amber-500/10 border-amber-500/30 mb-4">
+              <CardContent className="p-4 text-sm text-left">
+                <p className="font-semibold mb-1">Still finalizing — this is taking longer than usual.</p>
+                <p className="text-muted-foreground">
+                  Your payment was received successfully. Stripe is delivering the confirmation event to our server.
+                  This usually clears within a couple of minutes; you can safely close this tab and your receipt will still arrive by email.
+                </p>
+              </CardContent>
+            </Card>
           )}
 
           <p className="text-muted-foreground mb-8">
