@@ -4,14 +4,18 @@ import { Footer } from "@/components/Footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import { useUserProfile } from "@/hooks/useUserProfile";
 import { useNavigate } from "react-router-dom";
-import { Loader2, AlertTriangle, TrendingUp, Activity, CalendarClock } from "lucide-react";
+import { Loader2, AlertTriangle, TrendingUp, Activity, CalendarClock, Play, RefreshCw } from "lucide-react";
 import { format } from "date-fns";
+import { toast } from "sonner";
 
 type Purchase = {
   id: string; user_email: string; price_id: string; amount_cents: number;
@@ -165,6 +169,7 @@ const AdminPayments = () => {
               <TabsTrigger value="purchases">Purchases ({filtered.length})</TabsTrigger>
               <TabsTrigger value="expiring">Expiring soon ({expiringSoon.length})</TabsTrigger>
               <TabsTrigger value="failures">Failed payments ({recentFailures.length})</TabsTrigger>
+              <TabsTrigger value="replay">Webhook replay</TabsTrigger>
             </TabsList>
 
             <TabsContent value="purchases">
@@ -240,6 +245,10 @@ const AdminPayments = () => {
                 </Table>
               </CardContent></Card>
             </TabsContent>
+
+            <TabsContent value="replay">
+              <WebhookReplayPanel />
+            </TabsContent>
           </Tabs>
         </div>
       </div>
@@ -258,6 +267,143 @@ const StatusBadge = ({ status }: { status: string }) => {
     active: "default", past_due: "destructive", canceled: "outline", refunded: "secondary", expired: "outline",
   };
   return <Badge variant={variants[status] || "outline"}>{status}</Badge>;
+};
+
+type ReplayLogRow = {
+  id: string;
+  stripe_event_id: string;
+  event_type: string | null;
+  forced: boolean;
+  result: string;
+  notes: string | null;
+  created_at: string;
+};
+
+const WebhookReplayPanel = () => {
+  const [eventId, setEventId] = useState("");
+  const [force, setForce] = useState(false);
+  const [running, setRunning] = useState(false);
+  const [lastResult, setLastResult] = useState<{ ok: boolean; status: number; eventType: string; response: string } | null>(null);
+  const [history, setHistory] = useState<ReplayLogRow[]>([]);
+  const [loadingHistory, setLoadingHistory] = useState(true);
+
+  const loadHistory = async () => {
+    setLoadingHistory(true);
+    const { data } = await supabase
+      .from("webhook_replay_log")
+      .select("*")
+      .order("created_at", { ascending: false })
+      .limit(50);
+    if (data) setHistory(data as ReplayLogRow[]);
+    setLoadingHistory(false);
+  };
+
+  useEffect(() => { loadHistory(); }, []);
+
+  const replay = async () => {
+    const id = eventId.trim();
+    if (!id.startsWith("evt_")) {
+      toast.error("Event ID must start with evt_");
+      return;
+    }
+    setRunning(true);
+    setLastResult(null);
+    try {
+      const { data, error } = await supabase.functions.invoke("stripe-webhook-replay", {
+        body: { eventId: id, force },
+      });
+      if (error) throw error;
+      setLastResult(data as { ok: boolean; status: number; eventType: string; response: string });
+      if (data?.ok) {
+        toast.success(`Replayed ${data.eventType} successfully`);
+      } else {
+        toast.error(`Replay returned status ${data?.status}`);
+      }
+      await loadHistory();
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Replay failed");
+    } finally {
+      setRunning(false);
+    }
+  };
+
+  return (
+    <Card>
+      <CardContent className="p-6 space-y-6">
+        <div>
+          <h3 className="text-lg font-semibold text-foreground mb-2">Replay a Stripe webhook event</h3>
+          <p className="text-sm text-muted-foreground mb-4">
+            Fetches an event from Stripe by its ID and re-runs the production webhook handler against it — no real
+            charge is created. Idempotent by default (a previously-processed event is a no-op). Enable <em>Force</em> to
+            clear the idempotency record first and verify entitlements actually re-apply.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-[1fr,auto,auto] gap-3 items-end">
+            <div>
+              <Label htmlFor="evt">Stripe event ID</Label>
+              <Input
+                id="evt"
+                placeholder="evt_1Nq…"
+                value={eventId}
+                onChange={(e) => setEventId(e.target.value)}
+                className="font-mono"
+              />
+            </div>
+            <label className="flex items-center gap-2 text-sm pb-2">
+              <Checkbox checked={force} onCheckedChange={(v) => setForce(v === true)} />
+              Force (bypass idempotency)
+            </label>
+            <Button onClick={replay} disabled={running || !eventId.trim()} className="shadow-accent-glow">
+              {running ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Play className="mr-2 h-4 w-4" />}
+              Replay
+            </Button>
+          </div>
+        </div>
+
+        {lastResult && (
+          <Card className={lastResult.ok ? "border-green-500/40 bg-green-500/5" : "border-destructive/40 bg-destructive/5"}>
+            <CardContent className="p-4 text-sm space-y-1">
+              <p><strong>Result:</strong> HTTP {lastResult.status} — {lastResult.eventType}</p>
+              <pre className="text-xs whitespace-pre-wrap break-all bg-muted/40 p-2 rounded max-h-40 overflow-auto">{lastResult.response}</pre>
+            </CardContent>
+          </Card>
+        )}
+
+        <div>
+          <div className="flex items-center justify-between mb-2">
+            <h4 className="font-semibold text-foreground">Recent replays</h4>
+            <Button onClick={loadHistory} variant="ghost" size="sm">
+              <RefreshCw className="w-3 h-3 mr-1" /> Refresh
+            </Button>
+          </div>
+          {loadingHistory ? (
+            <div className="p-4 text-center"><Loader2 className="w-5 h-5 animate-spin mx-auto" /></div>
+          ) : history.length === 0 ? (
+            <p className="text-sm text-muted-foreground text-center py-4">No replays yet.</p>
+          ) : (
+            <Table>
+              <TableHeader><TableRow>
+                <TableHead>When</TableHead><TableHead>Event</TableHead><TableHead>Type</TableHead>
+                <TableHead>Forced</TableHead><TableHead>Result</TableHead>
+              </TableRow></TableHeader>
+              <TableBody>
+                {history.map((r) => (
+                  <TableRow key={r.id}>
+                    <TableCell className="text-xs">{format(new Date(r.created_at), "PPp")}</TableCell>
+                    <TableCell className="text-xs font-mono">{r.stripe_event_id}</TableCell>
+                    <TableCell className="text-xs">{r.event_type || "—"}</TableCell>
+                    <TableCell>{r.forced ? <Badge variant="destructive">forced</Badge> : <Badge variant="outline">no</Badge>}</TableCell>
+                    <TableCell>
+                      <Badge variant={r.result === "success" ? "default" : "destructive"}>{r.result}</Badge>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          )}
+        </div>
+      </CardContent>
+    </Card>
+  );
 };
 
 export default AdminPayments;

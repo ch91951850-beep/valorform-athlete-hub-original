@@ -45,6 +45,7 @@ import AdminPayments from "./pages/AdminPayments";
 import { CookieConsent } from "./components/CookieConsent";
 import { QATranslationsPanel } from "./components/QATranslationsPanel";
 import QATranslationsReport from "./pages/QATranslationsReport";
+import { usePurchaseNotifications } from "@/hooks/usePurchaseNotifications";
 
 const queryClient = new QueryClient();
 
@@ -59,6 +60,12 @@ const ScrollToTopOnRouteChange = () => {
   return null;
 };
 
+// Live refund / cancellation / past-due notifier (runs inside UserProfileProvider)
+const PurchaseNotificationBridge = () => {
+  usePurchaseNotifications();
+  return null;
+};
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <UserProfileProvider>
@@ -67,6 +74,7 @@ const App = () => (
           <Toaster />
           <Sonner />
           <SupportChat />
+          <PurchaseNotificationBridge />
           <BrowserRouter>
             <ScrollToTopOnRouteChange />
             <Routes>

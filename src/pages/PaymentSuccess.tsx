@@ -188,25 +188,39 @@ const PaymentSuccess = () => {
     sendConfirmationEmail();
   }, [items, clearCart, searchParams, emailSent, sending, t]);
 
-  // Poll the purchases table for webhook confirmation (up to 15s)
-  const [webhookConfirmed, setWebhookConfirmed] = useState(false);
-  const [webhookPolling, setWebhookPolling] = useState(true);
+  // Live webhook finalization via Supabase Realtime — replaces polling.
+  // States: 'waiting' (no signal yet), 'confirmed' (purchase row appeared),
+  // 'delayed' (no signal after 20s — webhook is taking longer than usual).
+  const [finalizationState, setFinalizationState] = useState<"waiting" | "confirmed" | "delayed">("waiting");
   useEffect(() => {
     const sessionId = searchParams.get("session_id");
-    if (!sessionId) { setWebhookPolling(false); return; }
-    let attempts = 0;
-    const tick = async () => {
-      attempts++;
-      const { data } = await supabase
-        .from("purchases")
-        .select("id")
-        .eq("stripe_session_id", sessionId)
-        .maybeSingle();
-      if (data) { setWebhookConfirmed(true); setWebhookPolling(false); return; }
-      if (attempts >= 15) { setWebhookPolling(false); return; }
-      setTimeout(tick, 1000);
+    if (!sessionId) { setFinalizationState("confirmed"); return; }
+
+    let resolved = false;
+    const markConfirmed = () => { if (!resolved) { resolved = true; setFinalizationState("confirmed"); } };
+
+    // 1. Catch-up check: row may already exist before we subscribed
+    supabase.from("purchases").select("id").eq("stripe_session_id", sessionId).maybeSingle()
+      .then(({ data }) => { if (data) markConfirmed(); });
+
+    // 2. Live stream of INSERT events
+    const channel = supabase
+      .channel(`purchase-finalize-${sessionId}`)
+      .on("postgres_changes",
+        { event: "INSERT", schema: "public", table: "purchases", filter: `stripe_session_id=eq.${sessionId}` },
+        () => markConfirmed()
+      )
+      .subscribe();
+
+    // 3. Soft timeout: move to "delayed" state but keep listening
+    const delayTimer = setTimeout(() => {
+      if (!resolved) setFinalizationState("delayed");
+    }, 20_000);
+
+    return () => {
+      clearTimeout(delayTimer);
+      supabase.removeChannel(channel);
     };
-    tick();
   }, [searchParams]);
 
   return (
@@ -253,16 +267,28 @@ const PaymentSuccess = () => {
             </Card>
           )}
 
-          {webhookPolling && (
+          {finalizationState === "waiting" && (
             <p className="text-sm text-muted-foreground mb-4 flex items-center justify-center gap-2">
               <Loader2 className="w-4 h-4 animate-spin" />
               Finalizing your purchase…
             </p>
           )}
-          {!webhookPolling && !webhookConfirmed && searchParams.get("session_id") && (
-            <p className="text-sm text-muted-foreground mb-4">
-              Your payment was received — confirmation may take a few minutes to arrive by email.
+          {finalizationState === "confirmed" && searchParams.get("session_id") && (
+            <p className="text-sm text-green-600 mb-4 flex items-center justify-center gap-2">
+              <CheckCircle className="w-4 h-4" />
+              Purchase confirmed and entitlements activated.
             </p>
+          )}
+          {finalizationState === "delayed" && (
+            <Card className="bg-amber-500/10 border-amber-500/30 mb-4">
+              <CardContent className="p-4 text-sm text-left">
+                <p className="font-semibold mb-1">Still finalizing — this is taking longer than usual.</p>
+                <p className="text-muted-foreground">
+                  Your payment was received successfully. Stripe is delivering the confirmation event to our server.
+                  This usually clears within a couple of minutes; you can safely close this tab and your receipt will still arrive by email.
+                </p>
+              </CardContent>
+            </Card>
           )}
 
           <p className="text-muted-foreground mb-8">

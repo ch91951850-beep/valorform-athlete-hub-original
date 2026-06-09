@@ -2,12 +2,13 @@ import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { AlertCircle, RefreshCcw, MessageSquare, Loader2 } from "lucide-react";
+import { AlertCircle, RefreshCcw, MessageSquare, Loader2, RotateCw } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { useState } from "react";
-import { useCart } from "@/contexts/CartContext";
+import { useState, useEffect } from "react";
+import { useCart, CartItem } from "@/contexts/CartContext";
 import { supabase } from "@/integrations/supabase/client";
 import { resolvePlan } from "@/lib/stripePrices";
+import { toast } from "sonner";
 
 const DECLINE_MESSAGES: Record<string, { title: string; body: string }> = {
   card_declined:           { title: "Card was declined",          body: "Your bank declined the charge. Please try a different card or contact your bank." },
@@ -20,47 +21,100 @@ const DECLINE_MESSAGES: Record<string, { title: string; body: string }> = {
   create_failed:           { title: "Couldn't start checkout",    body: "We couldn't reach Stripe to start checkout. Please try again." },
 };
 
+type Snapshot = {
+  items: CartItem[];
+  stripeItems: Array<{
+    priceId: string;
+    mode?: "payment" | "subscription";
+    monthsCount?: number;
+    quantity: number;
+    name?: string;
+    category?: string;
+    packType?: string;
+    duration?: string;
+  }>;
+  email: string;
+  idempotencyKey: string;
+  savedAt: number;
+};
+
+const SNAPSHOT_TTL_MS = 60 * 60 * 1000; // 1 hour
+
 const PaymentFailed = () => {
   const [params] = useSearchParams();
   const navigate = useNavigate();
-  const { items } = useCart();
+  const { items, addItem, clearCart } = useCart();
   const [retrying, setRetrying] = useState(false);
+  const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
   const reason = params.get("reason") || "card_declined";
   const info = DECLINE_MESSAGES[reason] || DECLINE_MESSAGES.card_declined;
-  const email = params.get("email") || "";
+  const emailParam = params.get("email") || "";
+
+  // Recover the last checkout snapshot — same cart, currency, and resolved Stripe prices.
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem("valorform:lastCheckout");
+      if (!raw) return;
+      const snap: Snapshot = JSON.parse(raw);
+      if (!snap?.savedAt || Date.now() - snap.savedAt > SNAPSHOT_TTL_MS) {
+        sessionStorage.removeItem("valorform:lastCheckout");
+        return;
+      }
+      setSnapshot(snap);
+    } catch {/* ignore */}
+  }, []);
+
+  const restoreCartFromSnapshot = () => {
+    if (!snapshot) return;
+    clearCart();
+    snapshot.items.forEach(it => addItem(it));
+    toast.success("Your cart has been restored");
+  };
 
   const retry = async () => {
-    if (items.length === 0) {
+    // Prefer the snapshot — it locks in the exact resolved priceId / mode / currency
+    // so there is no re-pricing mismatch between attempts.
+    const stripeItems = snapshot?.stripeItems ?? items.map(i => {
+      const r = resolvePlan(i.category, i.packType || "", i.duration || "");
+      return {
+        priceId: r?.priceId || i.priceId || "",
+        mode: r?.mode || i.mode || "payment" as const,
+        monthsCount: r?.monthsCount,
+        quantity: i.quantity,
+        name: i.name,
+        category: i.category,
+        packType: i.packType,
+        duration: i.duration,
+      };
+    });
+
+    if (stripeItems.length === 0 || stripeItems.some(s => !s.priceId)) {
       navigate("/view-plans");
       return;
     }
+
+    const email = snapshot?.email || emailParam;
+    const idempotencyKey = snapshot?.idempotencyKey ?? `ck_${crypto.randomUUID()}`;
+
     setRetrying(true);
     try {
-      const stripeItems = items.map(i => {
-        const r = resolvePlan(i.category, i.packType || "", i.duration || "");
-        return {
-          priceId: r?.priceId || i.priceId,
-          mode: r?.mode || i.mode || "payment",
-          monthsCount: r?.monthsCount,
-          quantity: i.quantity,
-          name: i.name,
-          category: i.category,
-          packType: i.packType,
-          duration: i.duration,
-        };
-      });
       const { data, error } = await supabase.functions.invoke("create-payment", {
-        body: { items: stripeItems, customerEmail: email || undefined },
+        body: { items: stripeItems, customerEmail: email || undefined, clientIdempotencyKey: idempotencyKey },
       });
       if (error) throw error;
       const urls: string[] = data?.urls?.map((u: { url: string }) => u.url) ?? (data?.url ? [data.url] : []);
+      if (urls.length === 0) throw new Error("No checkout URL");
       urls.forEach((url, idx) => setTimeout(() => window.open(url, "_blank"), idx * 300));
+      toast.success("Reopening Stripe checkout with the same cart…");
     } catch (e) {
       console.error(e);
+      toast.error("Could not restart checkout. Please try again.");
     } finally {
       setRetrying(false);
     }
   };
+
+  const canRetry = (snapshot && snapshot.stripeItems.length > 0) || items.length > 0;
 
   return (
     <div className="min-h-screen bg-background">
@@ -73,7 +127,7 @@ const PaymentFailed = () => {
           <h1 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">{info.title}</h1>
           <p className="text-lg text-muted-foreground mb-8">{info.body}</p>
 
-          <Card className="bg-card border-border mb-8">
+          <Card className="bg-card border-border mb-6">
             <CardContent className="p-6 text-left text-sm text-muted-foreground space-y-2">
               <p><strong className="text-foreground">No charge was made.</strong> If your bank shows a pending hold, it will release within a few business days.</p>
               <p>If the problem persists, contact your card issuer or try a different payment method (we accept Card, Link, Google/Apple Pay).</p>
@@ -81,8 +135,32 @@ const PaymentFailed = () => {
             </CardContent>
           </Card>
 
+          {snapshot && snapshot.items.length > 0 && (
+            <Card className="bg-primary/5 border-primary/30 mb-6 text-left">
+              <CardContent className="p-6">
+                <p className="font-semibold text-foreground mb-2">We saved your last cart</p>
+                <ul className="text-sm text-muted-foreground space-y-1 mb-3">
+                  {snapshot.items.map((it, idx) => (
+                    <li key={idx} className="flex justify-between">
+                      <span>{it.name}{it.duration ? ` — ${it.duration}` : ""} × {it.quantity}</span>
+                      <span className="text-primary font-semibold">{it.price}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-xs text-muted-foreground">
+                  Retry uses the exact same Stripe price{snapshot.stripeItems.length > 1 ? "s" : ""} and currency — no re-pricing.
+                </p>
+                {items.length === 0 && (
+                  <Button onClick={restoreCartFromSnapshot} variant="outline" size="sm" className="mt-3">
+                    <RotateCw className="mr-2 h-3 w-3" /> Restore to cart
+                  </Button>
+                )}
+              </CardContent>
+            </Card>
+          )}
+
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button onClick={retry} size="lg" disabled={retrying || items.length === 0} className="shadow-accent-glow">
+            <Button onClick={retry} size="lg" disabled={retrying || !canRetry} className="shadow-accent-glow">
               {retrying ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <RefreshCcw className="mr-2 h-4 w-4" />}
               Retry payment
             </Button>

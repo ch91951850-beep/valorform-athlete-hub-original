@@ -1,5 +1,7 @@
-// create-payment: handles one-time + subscription checkout sessions.
-// Subscriptions auto-cancel after `monthsCount` months via subscription_data.cancel_at.
+// create-payment: one-time + subscription checkout sessions with Stripe idempotency keys.
+// - All Stripe writes use idempotencyKey so client retries never duplicate subscriptions/sessions.
+// - One-time sessions set receipt_email so Stripe sends a built-in receipt automatically.
+// - Subscriptions auto-cancel after `monthsCount` months via subscription_data.cancel_at.
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0?target=denonext";
 
@@ -40,6 +42,14 @@ interface ItemIn {
   duration?: string;
 }
 
+// Deterministic checkout key — same cart + email within a short window dedupes server-side.
+async function makeIdemKey(prefix: string, parts: unknown): Promise<string> {
+  const enc = new TextEncoder().encode(JSON.stringify(parts));
+  const digest = await crypto.subtle.digest("SHA-256", enc);
+  const hex = Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+  return `${prefix}_${hex.slice(0, 40)}`;
+}
+
 serve(async (req) => {
   const corsHeaders = getCorsHeaders(req.headers.get("origin"));
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
@@ -49,7 +59,11 @@ serve(async (req) => {
     if (!stripeKey) throw new Error("STRIPE_SECRET_KEY is not set");
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
 
-    const { items, customerEmail } = (await req.json()) as { items: ItemIn[]; customerEmail?: string };
+    const { items, customerEmail, clientIdempotencyKey } = (await req.json()) as {
+      items: ItemIn[];
+      customerEmail?: string;
+      clientIdempotencyKey?: string;
+    };
     if (!items?.length || items.length > 50) throw new Error("Invalid items");
 
     let email: string | undefined;
@@ -61,7 +75,6 @@ serve(async (req) => {
       log("email", { masked: maskEmail(email) });
     }
 
-    // Validate & split by mode
     const oneTime: ItemIn[] = [];
     const subs: ItemIn[] = [];
     for (const item of items) {
@@ -72,7 +85,7 @@ serve(async (req) => {
       else oneTime.push(item);
     }
 
-    // Reuse existing customer if any
+    // Find or reuse customer (idempotent: same email returns same customer)
     let customerId: string | undefined;
     if (email) {
       const customers = await stripe.customers.list({ email, limit: 1 });
@@ -81,26 +94,30 @@ serve(async (req) => {
 
     const origin = req.headers.get("origin") || ALLOWED_ORIGINS[0];
     const urls: { url: string; mode: "payment" | "subscription" }[] = [];
+    const baseKey = clientIdempotencyKey || (await makeIdemKey("checkout", { items, email, t: Math.floor(Date.now() / 60000) }));
 
     if (oneTime.length > 0) {
+      const oneTimeKey = await makeIdemKey("ot", { baseKey, items: oneTime });
       const session = await stripe.checkout.sessions.create({
         customer: customerId,
         customer_email: customerId ? undefined : email,
         line_items: oneTime.map((i) => ({ price: i.priceId, quantity: i.quantity! })),
         mode: "payment",
+        // Stripe will email a built-in receipt to this address after successful charge.
+        payment_intent_data: email ? { receipt_email: email } : undefined,
         success_url: `${origin}/payment-success?session_id={CHECKOUT_SESSION_ID}${email ? `&email=${encodeURIComponent(email)}` : ""}`,
         cancel_url: `${origin}/payment-failed?reason=canceled`,
         billing_address_collection: "required",
         payment_method_types: ["card", "link"],
         metadata: {
           items: JSON.stringify(oneTime.slice(0, 10).map((i) => ({ name: (i.name || "").slice(0, 80), priceId: i.priceId, qty: i.quantity }))),
+          idem_base: baseKey.slice(0, 40),
         },
-      });
+      }, { idempotencyKey: oneTimeKey });
       urls.push({ url: session.url!, mode: "payment" });
-      log("one-time session created", { id: session.id });
+      log("one-time session created", { id: session.id, idem: oneTimeKey });
     }
 
-    // Group subscriptions by monthsCount so each session has a single cancel_at
     if (subs.length > 0) {
       const byMonths = new Map<number, ItemIn[]>();
       for (const s of subs) {
@@ -112,6 +129,7 @@ serve(async (req) => {
       for (const [months, group] of byMonths) {
         const cancelAt = Math.floor(Date.now() / 1000) + months * 30 * 24 * 3600;
         const first = group[0];
+        const subKey = await makeIdemKey("sub", { baseKey, months, group });
         const session = await stripe.checkout.sessions.create({
           customer: customerId,
           customer_email: customerId ? undefined : email,
@@ -127,6 +145,8 @@ serve(async (req) => {
               duration: first.duration || "",
             },
           },
+          // Stripe emails an invoice receipt for each renewal automatically
+          // when customer email is set on the customer record.
           success_url: `${origin}/payment-success?session_id={CHECKOUT_SESSION_ID}${email ? `&email=${encodeURIComponent(email)}` : ""}`,
           cancel_url: `${origin}/payment-failed?reason=canceled`,
           billing_address_collection: "required",
@@ -138,14 +158,15 @@ serve(async (req) => {
             category: first.category || "",
             pack_type: first.packType || "",
             duration: first.duration || "",
+            idem_base: baseKey.slice(0, 40),
           },
-        });
+        }, { idempotencyKey: subKey });
         urls.push({ url: session.url!, mode: "subscription" });
-        log("subscription session created", { id: session.id, months });
+        log("subscription session created", { id: session.id, months, idem: subKey });
       }
     }
 
-    return new Response(JSON.stringify({ urls, url: urls[0]?.url }), {
+    return new Response(JSON.stringify({ urls, url: urls[0]?.url, idempotencyKey: baseKey }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
       status: 200,
     });
