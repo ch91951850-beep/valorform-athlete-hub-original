@@ -101,7 +101,7 @@ const PerformanceDiagnostic = () => {
                     <p className="text-muted-foreground">{t("whatWeDo.performanceDiagnostic.description")}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-4xl font-bold text-primary">{formatPrice(25)}</p>
+                    <p className="text-4xl font-bold text-primary">{formatPrice(49)}</p>
                     <p className="text-sm text-muted-foreground">{t("servicePages.perSession")}</p>
                   </div>
                 </div>
