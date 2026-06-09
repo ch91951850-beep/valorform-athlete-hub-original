@@ -103,7 +103,7 @@ const AdminPayments = () => {
     .filter(p => p.period_end && new Date(p.period_end).getTime() - Date.now() < 30 * 24 * 3600 * 1000 && p.status === "active")
     .sort((a, b) => new Date(a.period_end!).getTime() - new Date(b.period_end!).getTime()), [filtered]);
 
-  if (profileLoading || !isAdmin) {
+  if (profileLoading || isAdmin === null || !isAdmin) {
     return <div className="min-h-screen flex items-center justify-center"><Loader2 className="w-8 h-8 animate-spin" /></div>;
   }
 
