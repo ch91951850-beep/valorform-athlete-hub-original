@@ -20,11 +20,11 @@ const FatAnalysis = () => {
     addItem({
       id: "fat-analysis",
       name: t("services.fatAnalysis"),
-      price: "£0",
+      price: "€49",
       duration: "Single Session",
       category: "service",
       quantity: 1,
-      priceId: "price_1THgxoCG0ladOQmHStxItCgp",
+      priceId: "price_1TgVFGCG0ladOQmH6uCBRPTZ",
     });
     toast.success(t("common.addedToCart"));
   };
