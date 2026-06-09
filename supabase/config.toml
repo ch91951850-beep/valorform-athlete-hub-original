@@ -12,6 +12,12 @@ verify_jwt = false
 [functions.stripe-webhook]
 verify_jwt = false
 
+[functions.stripe-webhook-replay]
+verify_jwt = true
+
+[functions.send-refund-notification]
+verify_jwt = false
+
 [functions.send-booking-notification]
 verify_jwt = true
 
