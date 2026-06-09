@@ -213,3 +213,47 @@ export function resolvePlan(
 export function getStripePriceId(category: string, packType: string, duration: string): string | null {
   return resolvePlan(category, packType, duration)?.priceId ?? null;
 }
+
+// ============================================================
+// Back-compat exports (legacy callsites — to be migrated)
+// ============================================================
+export const STRIPE_PRICES = {
+  fitness: {
+    "1-Pack": { "1 Month": ONE_TIME_PLAN_PRICES.fitness["1-Pack"], "3 Months": SUBSCRIPTION_PRICES.fitness["1-Pack"][3], "6 Months": SUBSCRIPTION_PRICES.fitness["1-Pack"][6], "12 Months": SUBSCRIPTION_PRICES.fitness["1-Pack"][12] },
+    "2-Pack": { "1 Month": ONE_TIME_PLAN_PRICES.fitness["2-Pack"], "3 Months": SUBSCRIPTION_PRICES.fitness["2-Pack"][3], "6 Months": SUBSCRIPTION_PRICES.fitness["2-Pack"][6], "12 Months": SUBSCRIPTION_PRICES.fitness["2-Pack"][12] },
+    "3-Pack": { "1 Month": ONE_TIME_PLAN_PRICES.fitness["3-Pack"], "3 Months": SUBSCRIPTION_PRICES.fitness["3-Pack"][3], "6 Months": SUBSCRIPTION_PRICES.fitness["3-Pack"][6], "12 Months": SUBSCRIPTION_PRICES.fitness["3-Pack"][12] },
+  },
+  elite: {
+    "1-Pack": { "1 Month": ONE_TIME_PLAN_PRICES.elite["1-Pack"], "3 Months": SUBSCRIPTION_PRICES.elite["1-Pack"][3], "6 Months": SUBSCRIPTION_PRICES.elite["1-Pack"][6], "12 Months": SUBSCRIPTION_PRICES.elite["1-Pack"][12] },
+    "2-Pack": { "1 Month": ONE_TIME_PLAN_PRICES.elite["2-Pack"], "3 Months": SUBSCRIPTION_PRICES.elite["2-Pack"][3], "6 Months": SUBSCRIPTION_PRICES.elite["2-Pack"][6], "12 Months": SUBSCRIPTION_PRICES.elite["2-Pack"][12] },
+    "3-Pack": { "1 Month": ONE_TIME_PLAN_PRICES.elite["3-Pack"], "3 Months": SUBSCRIPTION_PRICES.elite["3-Pack"][3], "6 Months": SUBSCRIPTION_PRICES.elite["3-Pack"][6], "12 Months": SUBSCRIPTION_PRICES.elite["3-Pack"][12] },
+  },
+  football: {
+    "1-Pack": { "1 Month": ONE_TIME_PLAN_PRICES.football["1-Pack"], "3 Months": SUBSCRIPTION_PRICES.football["1-Pack"][3], "6 Months": SUBSCRIPTION_PRICES.football["1-Pack"][6], "12 Months": SUBSCRIPTION_PRICES.football["1-Pack"][12] },
+    "2-Pack": { "1 Month": ONE_TIME_PLAN_PRICES.football["2-Pack"], "3 Months": SUBSCRIPTION_PRICES.football["2-Pack"][3], "6 Months": SUBSCRIPTION_PRICES.football["2-Pack"][6], "12 Months": SUBSCRIPTION_PRICES.football["2-Pack"][12] },
+    "3-Pack": { "1 Month": ONE_TIME_PLAN_PRICES.football["3-Pack"], "3 Months": SUBSCRIPTION_PRICES.football["3-Pack"][3], "6 Months": SUBSCRIPTION_PRICES.football["3-Pack"][6], "12 Months": SUBSCRIPTION_PRICES.football["3-Pack"][12] },
+  },
+} as const;
+
+export const PREMIUM_ELITE_PRICES = {
+  premium: {
+    "1-Pack": { "1 Month": ONE_TIME_PLAN_PRICES.premium["1-Pack"], "3 Months": SUBSCRIPTION_PRICES.premium["1-Pack"][3], "6 Months": SUBSCRIPTION_PRICES.premium["1-Pack"][6], "12 Months": SUBSCRIPTION_PRICES.premium["1-Pack"][12] },
+    "2-Pack": { "1 Month": ONE_TIME_PLAN_PRICES.premium["2-Pack"], "3 Months": SUBSCRIPTION_PRICES.premium["2-Pack"][3], "6 Months": SUBSCRIPTION_PRICES.premium["2-Pack"][6], "12 Months": SUBSCRIPTION_PRICES.premium["2-Pack"][12] },
+    "3-Pack": { "1 Month": ONE_TIME_PLAN_PRICES.premium["3-Pack"], "3 Months": SUBSCRIPTION_PRICES.premium["3-Pack"][3], "6 Months": SUBSCRIPTION_PRICES.premium["3-Pack"][6], "12 Months": SUBSCRIPTION_PRICES.premium["3-Pack"][12] },
+  },
+} as const;
+
+export function getElitePriceId(packType: string, duration: string): string | null {
+  return resolvePlan("elite", packType, duration)?.priceId ?? null;
+}
+export function getPremiumElitePriceId(packType: string, duration: string): string | null {
+  // Force premium resolution regardless of pack wording
+  const pack = normalizePackType(packType);
+  const months = durationToMonths(duration);
+  if (!months) return null;
+  if (months === 1) return ONE_TIME_PLAN_PRICES.premium[pack] ?? null;
+  return SUBSCRIPTION_PRICES.premium[pack]?.[months] ?? null;
+}
+export function getFootballSessionPriceId(packType: string, _sessions: string): string | null {
+  return resolveFootballSession(packType)?.priceId ?? null;
+}
