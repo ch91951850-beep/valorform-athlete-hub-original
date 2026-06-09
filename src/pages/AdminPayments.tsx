@@ -32,8 +32,9 @@ const fmtMoney = (cents: number | null, ccy: string | null) =>
   cents == null ? "—" : new Intl.NumberFormat("en", { style: "currency", currency: (ccy || "eur").toUpperCase() }).format(cents / 100);
 
 const AdminPayments = () => {
-  const { isAdmin, isLoading: profileLoading } = useUserProfile();
+  const { user, loading: profileLoading } = useUserProfile();
   const navigate = useNavigate();
+  const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
   const [purchases, setPurchases] = useState<Purchase[]>([]);
   const [failures, setFailures] = useState<Failure[]>([]);
   const [loading, setLoading] = useState(true);
@@ -43,8 +44,20 @@ const AdminPayments = () => {
   const [status, setStatus] = useState<string>("all");
 
   useEffect(() => {
-    if (!profileLoading && !isAdmin) navigate("/");
-  }, [profileLoading, isAdmin, navigate]);
+    if (profileLoading) return;
+    if (!user) { navigate("/login"); return; }
+    (async () => {
+      const { data } = await supabase
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", user.id)
+        .eq("role", "admin")
+        .maybeSingle();
+      const admin = !!data;
+      setIsAdmin(admin);
+      if (!admin) navigate("/");
+    })();
+  }, [user, profileLoading, navigate]);
 
   useEffect(() => {
     if (!isAdmin) return;
