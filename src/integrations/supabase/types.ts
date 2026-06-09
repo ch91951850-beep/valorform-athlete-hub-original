@@ -269,6 +269,7 @@ export type Database = {
         Row: {
           amount_cents: number
           billing_mode: string
+          canceled_at: string | null
           category: string | null
           created_at: string
           currency: string
@@ -276,11 +277,14 @@ export type Database = {
           id: string
           metadata: Json | null
           months_count: number | null
+          notification_status: string | null
           pack_type: string | null
           period_end: string | null
           period_start: string | null
           plan_name: string | null
           price_id: string
+          refund_amount_cents: number | null
+          refunded_at: string | null
           status: string
           stripe_customer_id: string | null
           stripe_invoice_id: string | null
@@ -293,6 +297,7 @@ export type Database = {
         Insert: {
           amount_cents: number
           billing_mode: string
+          canceled_at?: string | null
           category?: string | null
           created_at?: string
           currency?: string
@@ -300,11 +305,14 @@ export type Database = {
           id?: string
           metadata?: Json | null
           months_count?: number | null
+          notification_status?: string | null
           pack_type?: string | null
           period_end?: string | null
           period_start?: string | null
           plan_name?: string | null
           price_id: string
+          refund_amount_cents?: number | null
+          refunded_at?: string | null
           status?: string
           stripe_customer_id?: string | null
           stripe_invoice_id?: string | null
@@ -317,6 +325,7 @@ export type Database = {
         Update: {
           amount_cents?: number
           billing_mode?: string
+          canceled_at?: string | null
           category?: string | null
           created_at?: string
           currency?: string
@@ -324,11 +333,14 @@ export type Database = {
           id?: string
           metadata?: Json | null
           months_count?: number | null
+          notification_status?: string | null
           pack_type?: string | null
           period_end?: string | null
           period_start?: string | null
           plan_name?: string | null
           price_id?: string
+          refund_amount_cents?: number | null
+          refunded_at?: string | null
           status?: string
           stripe_customer_id?: string | null
           stripe_invoice_id?: string | null
@@ -418,6 +430,39 @@ export type Database = {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
           user_id?: string
+        }
+        Relationships: []
+      }
+      webhook_replay_log: {
+        Row: {
+          admin_user_id: string | null
+          created_at: string
+          event_type: string | null
+          forced: boolean
+          id: string
+          notes: string | null
+          result: string
+          stripe_event_id: string
+        }
+        Insert: {
+          admin_user_id?: string | null
+          created_at?: string
+          event_type?: string | null
+          forced?: boolean
+          id?: string
+          notes?: string | null
+          result: string
+          stripe_event_id: string
+        }
+        Update: {
+          admin_user_id?: string | null
+          created_at?: string
+          event_type?: string | null
+          forced?: boolean
+          id?: string
+          notes?: string | null
+          result?: string
+          stripe_event_id?: string
         }
         Relationships: []
       }
