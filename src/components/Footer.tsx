@@ -37,6 +37,9 @@ export const Footer = () => {
               <Link to="/categories/elite-athletes" className="text-muted-foreground hover:text-primary transition-colors">
                 {t('footer.eliteAthletePlans')}
               </Link>
+              <Link to="/categories/athletic-training" className="text-muted-foreground hover:text-primary transition-colors">
+                {t('footer.athleticTraining')}
+              </Link>
               <Link to="/reviews" className="text-muted-foreground hover:text-primary transition-colors">
                 {t('footer.caseStudy')}
               </Link>
