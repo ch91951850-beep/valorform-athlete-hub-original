@@ -20,11 +20,10 @@ const Evaluation = () => {
     addItem({
       id: "evaluation",
       name: t("services.evaluation"),
-      price: "£20",
+      price: "£0",
       duration: "Single Session",
       category: "service",
       quantity: 1,
-      priceId: "price_1TIXhECG0ladOQmHHq59H6iv",
     });
     toast.success(t("common.addedToCart"));
   };
@@ -100,7 +99,7 @@ const Evaluation = () => {
                     <p className="text-muted-foreground">{t("whatWeDo.evaluation.description")}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-4xl font-bold text-primary">{formatPrice(69)}</p>
+                    <p className="text-4xl font-bold text-primary">{t("servicePages.free")}</p>
                     <p className="text-sm text-muted-foreground">{t("servicePages.perSession")}</p>
                   </div>
                 </div>
