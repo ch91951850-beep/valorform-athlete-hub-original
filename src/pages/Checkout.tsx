@@ -74,9 +74,25 @@ const Checkout = () => {
 
     setIsLoading(true);
 
+    // Snapshot the exact cart, email, currency, and resolved Stripe items so the
+    // PaymentFailed page can restore the same prices on retry — no re-pricing drift.
+    const idempotencyKey = `ck_${crypto.randomUUID()}`;
+    try {
+      sessionStorage.setItem(
+        "valorform:lastCheckout",
+        JSON.stringify({
+          items,
+          stripeItems,
+          email: validatedEmail,
+          idempotencyKey,
+          savedAt: Date.now(),
+        })
+      );
+    } catch { /* ignore quota errors */ }
+
     try {
       const { data, error } = await supabase.functions.invoke("create-payment", {
-        body: { items: stripeItems, customerEmail: validatedEmail },
+        body: { items: stripeItems, customerEmail: validatedEmail, clientIdempotencyKey: idempotencyKey },
       });
 
       if (error) throw error;
