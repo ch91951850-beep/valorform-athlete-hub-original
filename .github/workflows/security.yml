@@ -1,0 +1,30 @@
+name: Security Hardening Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  edge-function-auth-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Edge-function auth lint
+        run: bash scripts/edge-function-auth-check.sh
+
+  db-hardening:
+    runs-on: ubuntu-latest
+    if: ${{ secrets.SUPABASE_DB_URL != '' }}
+    env:
+      PGPASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install psql
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: DB hardening lint
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          export PGSERVICE=
+          bash scripts/security-hardening-check.sh
