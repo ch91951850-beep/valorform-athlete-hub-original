@@ -9,10 +9,14 @@ verify_jwt = false
 [functions.send-order-confirmation]
 verify_jwt = false
 
+[functions.stripe-webhook]
+verify_jwt = false
+
 [functions.send-booking-notification]
 verify_jwt = true
 
 [functions.send-booking-confirmation]
 verify_jwt = true
+
 [functions.process-email-queue]
 verify_jwt = true

@@ -101,6 +101,41 @@ export type Database = {
         }
         Relationships: []
       }
+      expiration_reminders: {
+        Row: {
+          created_at: string
+          id: string
+          purchase_id: string
+          send_at: string
+          sent_at: string | null
+          user_email: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          purchase_id: string
+          send_at: string
+          sent_at?: string | null
+          user_email: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          purchase_id?: string
+          send_at?: string
+          sent_at?: string | null
+          user_email?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "expiration_reminders_purchase_id_fkey"
+            columns: ["purchase_id"]
+            isOneToOne: false
+            referencedRelation: "purchases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       newsletter_subscribers: {
         Row: {
           created_at: string
@@ -128,6 +163,72 @@ export type Database = {
           last_topic_sent?: string | null
           topics_sent_count?: number
           updated_at?: string
+        }
+        Relationships: []
+      }
+      payment_failures: {
+        Row: {
+          amount_cents: number | null
+          created_at: string
+          currency: string | null
+          decline_code: string | null
+          failure_code: string | null
+          failure_message: string | null
+          id: string
+          next_payment_attempt: string | null
+          stripe_customer_id: string | null
+          stripe_event_id: string | null
+          stripe_invoice_id: string | null
+          stripe_subscription_id: string | null
+          user_email: string | null
+        }
+        Insert: {
+          amount_cents?: number | null
+          created_at?: string
+          currency?: string | null
+          decline_code?: string | null
+          failure_code?: string | null
+          failure_message?: string | null
+          id?: string
+          next_payment_attempt?: string | null
+          stripe_customer_id?: string | null
+          stripe_event_id?: string | null
+          stripe_invoice_id?: string | null
+          stripe_subscription_id?: string | null
+          user_email?: string | null
+        }
+        Update: {
+          amount_cents?: number | null
+          created_at?: string
+          currency?: string | null
+          decline_code?: string | null
+          failure_code?: string | null
+          failure_message?: string | null
+          id?: string
+          next_payment_attempt?: string | null
+          stripe_customer_id?: string | null
+          stripe_event_id?: string | null
+          stripe_invoice_id?: string | null
+          stripe_subscription_id?: string | null
+          user_email?: string | null
+        }
+        Relationships: []
+      }
+      processed_webhooks: {
+        Row: {
+          event_id: string
+          event_type: string
+          processed_at: string
+        }
+        Insert: {
+          event_id: string
+          event_type: string
+          processed_at?: string
+        }
+        Update: {
+          event_id?: string
+          event_type?: string
+          processed_at?: string
         }
         Relationships: []
       }
@@ -161,6 +262,81 @@ export type Database = {
           updated_at?: string
           user_id?: string
           username?: string | null
+        }
+        Relationships: []
+      }
+      purchases: {
+        Row: {
+          amount_cents: number
+          billing_mode: string
+          category: string | null
+          created_at: string
+          currency: string
+          duration: string | null
+          id: string
+          metadata: Json | null
+          months_count: number | null
+          pack_type: string | null
+          period_end: string | null
+          period_start: string | null
+          plan_name: string | null
+          price_id: string
+          status: string
+          stripe_customer_id: string | null
+          stripe_invoice_id: string | null
+          stripe_session_id: string | null
+          stripe_subscription_id: string | null
+          updated_at: string
+          user_email: string
+          user_id: string | null
+        }
+        Insert: {
+          amount_cents: number
+          billing_mode: string
+          category?: string | null
+          created_at?: string
+          currency?: string
+          duration?: string | null
+          id?: string
+          metadata?: Json | null
+          months_count?: number | null
+          pack_type?: string | null
+          period_end?: string | null
+          period_start?: string | null
+          plan_name?: string | null
+          price_id: string
+          status?: string
+          stripe_customer_id?: string | null
+          stripe_invoice_id?: string | null
+          stripe_session_id?: string | null
+          stripe_subscription_id?: string | null
+          updated_at?: string
+          user_email: string
+          user_id?: string | null
+        }
+        Update: {
+          amount_cents?: number
+          billing_mode?: string
+          category?: string | null
+          created_at?: string
+          currency?: string
+          duration?: string | null
+          id?: string
+          metadata?: Json | null
+          months_count?: number | null
+          pack_type?: string | null
+          period_end?: string | null
+          period_start?: string | null
+          plan_name?: string | null
+          price_id?: string
+          status?: string
+          stripe_customer_id?: string | null
+          stripe_invoice_id?: string | null
+          stripe_session_id?: string | null
+          stripe_subscription_id?: string | null
+          updated_at?: string
+          user_email?: string
+          user_id?: string | null
         }
         Relationships: []
       }

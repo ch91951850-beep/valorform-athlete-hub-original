@@ -1,0 +1,234 @@
+// Stripe webhook handler: entitlements + payment failures + expiration reminders
+import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import Stripe from "https://esm.sh/stripe@18.5.0?target=denonext";
+import { createClient } from "npm:@supabase/supabase-js@2.57.2";
+
+const log = (step: string, details?: unknown) => {
+  const d = details ? ` ${JSON.stringify(details)}` : "";
+  console.log(`[STRIPE-WEBHOOK] ${step}${d}`);
+};
+
+serve(async (req) => {
+  if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
+
+  const stripeKey = Deno.env.get("STRIPE_SECRET_KEY");
+  const webhookSecret = Deno.env.get("STRIPE_WEBHOOK_SECRET");
+  if (!stripeKey || !webhookSecret) {
+    log("Missing secrets", { hasKey: !!stripeKey, hasSecret: !!webhookSecret });
+    return new Response("Misconfigured", { status: 500 });
+  }
+
+  const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
+  const sig = req.headers.get("stripe-signature");
+  if (!sig) return new Response("Missing signature", { status: 400 });
+
+  const body = await req.text();
+  let event: Stripe.Event;
+  try {
+    event = await stripe.webhooks.constructEventAsync(body, sig, webhookSecret);
+  } catch (err) {
+    log("Signature verification failed", { error: String(err) });
+    return new Response("Invalid signature", { status: 400 });
+  }
+
+  const supabase = createClient(
+    Deno.env.get("SUPABASE_URL")!,
+    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+    { auth: { persistSession: false } }
+  );
+
+  // Idempotency
+  const { error: dupErr } = await supabase
+    .from("processed_webhooks")
+    .insert({ event_id: event.id, event_type: event.type });
+  if (dupErr) {
+    if (dupErr.code === "23505") {
+      log("Duplicate event ignored", { id: event.id });
+      return new Response(JSON.stringify({ received: true, duplicate: true }), { status: 200 });
+    }
+    log("Idempotency insert failed", { err: dupErr.message });
+  }
+
+  try {
+    switch (event.type) {
+      case "checkout.session.completed":
+        await handleCheckoutCompleted(stripe, supabase, event.data.object as Stripe.Checkout.Session);
+        break;
+      case "invoice.payment_succeeded":
+        await handleInvoiceSucceeded(supabase, event.data.object as Stripe.Invoice);
+        break;
+      case "invoice.payment_failed":
+        await handleInvoiceFailed(supabase, event.data.object as Stripe.Invoice, event.id);
+        break;
+      case "customer.subscription.deleted":
+        await handleSubscriptionDeleted(supabase, event.data.object as Stripe.Subscription);
+        break;
+      case "charge.refunded":
+        await handleRefund(supabase, event.data.object as Stripe.Charge);
+        break;
+      default:
+        log("Unhandled event type", { type: event.type });
+    }
+  } catch (err) {
+    log("Handler error", { type: event.type, err: String(err) });
+    return new Response("Handler failed", { status: 500 });
+  }
+
+  return new Response(JSON.stringify({ received: true }), {
+    headers: { "Content-Type": "application/json" },
+    status: 200,
+  });
+});
+
+async function handleCheckoutCompleted(
+  stripe: Stripe,
+  supabase: ReturnType<typeof createClient>,
+  session: Stripe.Checkout.Session,
+) {
+  const email = (session.customer_details?.email || session.customer_email || "").toLowerCase();
+  if (!email) {
+    log("No email on session", { id: session.id });
+    return;
+  }
+
+  const meta = session.metadata || {};
+  const billingMode = session.mode === "subscription" ? "subscription" : "payment";
+
+  let periodEnd: string | null = null;
+  let periodStart: string | null = null;
+  let subscriptionId: string | null = null;
+  let invoiceId: string | null = null;
+  let priceId = meta.priceId || "";
+  let monthsCount = meta.monthsCount ? Number(meta.monthsCount) : null;
+
+  if (billingMode === "subscription" && session.subscription) {
+    subscriptionId = String(session.subscription);
+    const sub = await stripe.subscriptions.retrieve(subscriptionId);
+    periodStart = new Date(sub.current_period_start * 1000).toISOString();
+    periodEnd = sub.cancel_at
+      ? new Date(sub.cancel_at * 1000).toISOString()
+      : new Date(sub.current_period_end * 1000).toISOString();
+    priceId = sub.items.data[0]?.price?.id || priceId;
+  } else {
+    // One-time: derive period_end from months_count (default 1)
+    const months = monthsCount || 1;
+    periodStart = new Date().toISOString();
+    periodEnd = new Date(Date.now() + months * 30 * 24 * 3600 * 1000).toISOString();
+  }
+  if (session.invoice) invoiceId = String(session.invoice);
+
+  // Lookup user_id by email if exists
+  const { data: profileRow } = await supabase
+    .from("profiles")
+    .select("user_id")
+    .ilike("user_id", "%") // placeholder; we'll look up via auth.users via RPC pattern
+    .limit(0);
+
+  const row = {
+    user_email: email,
+    stripe_session_id: session.id,
+    stripe_subscription_id: subscriptionId,
+    stripe_customer_id: session.customer ? String(session.customer) : null,
+    stripe_invoice_id: invoiceId,
+    price_id: priceId || "unknown",
+    amount_cents: session.amount_total || 0,
+    currency: (session.currency || "eur").toLowerCase(),
+    plan_name: meta.plan_name || null,
+    category: meta.category || null,
+    pack_type: meta.pack_type || null,
+    duration: meta.duration || null,
+    billing_mode: billingMode,
+    months_count: monthsCount,
+    status: "active",
+    period_start: periodStart,
+    period_end: periodEnd,
+    metadata: meta,
+  };
+
+  const { data: inserted, error } = await supabase
+    .from("purchases")
+    .upsert(row, { onConflict: "stripe_session_id" })
+    .select("id")
+    .single();
+
+  if (error) {
+    log("Failed to insert purchase", { err: error.message });
+    return;
+  }
+
+  // Schedule 7-day-before-expiration reminder
+  if (periodEnd && inserted) {
+    const sendAt = new Date(new Date(periodEnd).getTime() - 7 * 24 * 3600 * 1000);
+    if (sendAt.getTime() > Date.now()) {
+      await supabase.from("expiration_reminders").insert({
+        purchase_id: inserted.id,
+        user_email: email,
+        send_at: sendAt.toISOString(),
+      });
+    }
+  }
+
+  log("Purchase recorded", { id: inserted?.id, mode: billingMode });
+}
+
+async function handleInvoiceSucceeded(supabase: ReturnType<typeof createClient>, invoice: Stripe.Invoice) {
+  const subId = invoice.subscription ? String(invoice.subscription) : null;
+  if (!subId) return;
+  const periodEnd = invoice.lines.data[0]?.period?.end;
+  await supabase
+    .from("purchases")
+    .update({
+      status: "active",
+      period_end: periodEnd ? new Date(periodEnd * 1000).toISOString() : undefined,
+    })
+    .eq("stripe_subscription_id", subId);
+  log("Subscription renewed", { sub: subId });
+}
+
+async function handleInvoiceFailed(
+  supabase: ReturnType<typeof createClient>,
+  invoice: Stripe.Invoice,
+  eventId: string,
+) {
+  const subId = invoice.subscription ? String(invoice.subscription) : null;
+  const email = (invoice.customer_email || "").toLowerCase();
+  const lastErr = invoice.last_finalization_error || (invoice as unknown as { last_payment_error?: Stripe.PaymentIntent.LastPaymentError }).last_payment_error;
+
+  await supabase.from("payment_failures").insert({
+    stripe_event_id: eventId,
+    stripe_invoice_id: invoice.id,
+    stripe_subscription_id: subId,
+    stripe_customer_id: invoice.customer ? String(invoice.customer) : null,
+    user_email: email || null,
+    amount_cents: invoice.amount_due || 0,
+    currency: (invoice.currency || "eur").toLowerCase(),
+    decline_code: (lastErr as { decline_code?: string })?.decline_code || null,
+    failure_code: (lastErr as { code?: string })?.code || null,
+    failure_message: (lastErr as { message?: string })?.message || null,
+    next_payment_attempt: invoice.next_payment_attempt
+      ? new Date(invoice.next_payment_attempt * 1000).toISOString()
+      : null,
+  });
+
+  if (subId) {
+    await supabase
+      .from("purchases")
+      .update({ status: "past_due" })
+      .eq("stripe_subscription_id", subId);
+  }
+  log("Payment failed recorded", { sub: subId });
+}
+
+async function handleSubscriptionDeleted(supabase: ReturnType<typeof createClient>, sub: Stripe.Subscription) {
+  await supabase
+    .from("purchases")
+    .update({ status: "canceled" })
+    .eq("stripe_subscription_id", sub.id);
+  log("Subscription canceled", { id: sub.id });
+}
+
+async function handleRefund(supabase: ReturnType<typeof createClient>, charge: Stripe.Charge) {
+  if (!charge.payment_intent) return;
+  // Refunds: match by stripe_invoice or session via metadata — best-effort
+  log("Refund received", { charge: charge.id });
+}

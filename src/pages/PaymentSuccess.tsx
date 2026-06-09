@@ -186,7 +186,28 @@ const PaymentSuccess = () => {
     };
 
     sendConfirmationEmail();
-  }, [items, clearCart, searchParams, emailSent, sending]);
+  }, [items, clearCart, searchParams, emailSent, sending, t]);
+
+  // Poll the purchases table for webhook confirmation (up to 15s)
+  const [webhookConfirmed, setWebhookConfirmed] = useState(false);
+  const [webhookPolling, setWebhookPolling] = useState(true);
+  useEffect(() => {
+    const sessionId = searchParams.get("session_id");
+    if (!sessionId) { setWebhookPolling(false); return; }
+    let attempts = 0;
+    const tick = async () => {
+      attempts++;
+      const { data } = await supabase
+        .from("purchases")
+        .select("id")
+        .eq("stripe_session_id", sessionId)
+        .maybeSingle();
+      if (data) { setWebhookConfirmed(true); setWebhookPolling(false); return; }
+      if (attempts >= 15) { setWebhookPolling(false); return; }
+      setTimeout(tick, 1000);
+    };
+    tick();
+  }, [searchParams]);
 
   return (
     <div className="min-h-screen bg-background">
@@ -231,7 +252,19 @@ const PaymentSuccess = () => {
               </CardContent>
             </Card>
           )}
-          
+
+          {webhookPolling && (
+            <p className="text-sm text-muted-foreground mb-4 flex items-center justify-center gap-2">
+              <Loader2 className="w-4 h-4 animate-spin" />
+              Finalizing your purchase…
+            </p>
+          )}
+          {!webhookPolling && !webhookConfirmed && searchParams.get("session_id") && (
+            <p className="text-sm text-muted-foreground mb-4">
+              Your payment was received — confirmation may take a few minutes to arrive by email.
+            </p>
+          )}
+
           <p className="text-muted-foreground mb-8">
             {t("paymentSuccess.teamContact")}
           </p>

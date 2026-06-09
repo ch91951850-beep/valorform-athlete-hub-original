@@ -9,6 +9,8 @@ export interface CartItem {
   packType?: string;
   quantity: number;
   priceId?: string; // Stripe price ID
+  mode?: 'payment' | 'subscription';
+  monthsCount?: number; // for subscriptions: total cycles before auto-cancel
 }
 
 interface CartContextType {
