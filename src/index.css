@@ -69,3 +69,33 @@ All colors MUST be HSL.
     line-height: 1.5;
   }
 }
+
+/* Coming Soon button shimmer animation */
+@keyframes coming-soon-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes coming-soon-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.03); opacity: 0.92; }
+}
+.coming-soon-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(110deg, hsl(var(--muted)) 0%, hsl(var(--primary) / 0.35) 40%, hsl(var(--primary) / 0.6) 50%, hsl(var(--primary) / 0.35) 60%, hsl(var(--muted)) 100%);
+  background-size: 200% 100%;
+  animation: coming-soon-shimmer 2.4s linear infinite, coming-soon-pulse 2.4s ease-in-out infinite;
+  color: hsl(var(--primary-foreground));
+  cursor: not-allowed;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+}
+.coming-soon-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, hsl(var(--primary-foreground) / 0.25) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: coming-soon-shimmer 1.6s linear infinite;
+  pointer-events: none;
+}
