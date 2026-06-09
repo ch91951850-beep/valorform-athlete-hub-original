@@ -11,13 +11,12 @@ import { useToast } from "@/hooks/use-toast";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Loader2, CreditCard, Trash2 } from "lucide-react";
-import { getStripePriceId, normalizeDuration, normalizePackType } from "@/lib/stripePrices";
+import { getStripePriceId, normalizeDuration, normalizePackType, resolvePlan } from "@/lib/stripePrices";
 import { z } from "zod";
 import { useTranslation } from "react-i18next";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 import { Skeleton } from "@/components/ui/skeleton";
 
-// Email validation schema
 const emailSchema = z.string()
   .trim()
   .email({ message: "Please enter a valid email address" })
@@ -46,30 +45,28 @@ const Checkout = () => {
     const validatedEmail = emailResult.data;
 
     const stripeItems = items.map(item => {
-      let priceId = item.priceId;
-      
-      if (!priceId && item.packType && item.duration) {
-        const normalizedDuration = normalizeDuration(item.duration);
-        const normalizedPackType = normalizePackType(item.packType);
-        priceId = getStripePriceId(item.category, normalizedPackType, normalizedDuration) || undefined;
-      }
-
-      if (!priceId) {
-        console.warn(`No price ID found for item: ${item.name}`, item);
-      }
+      // Resolve from price map if not pre-set
+      const resolved = (item.priceId && item.mode)
+        ? { priceId: item.priceId, mode: item.mode, monthsCount: item.monthsCount }
+        : resolvePlan(item.category, item.packType || "", item.duration || "");
 
       return {
-        priceId,
+        priceId: resolved?.priceId || item.priceId,
+        mode: resolved?.mode || item.mode || "payment",
+        monthsCount: resolved?.monthsCount || item.monthsCount,
         quantity: item.quantity,
         name: item.name,
+        category: item.category,
+        packType: item.packType,
+        duration: item.duration,
       };
     });
 
-    const itemsWithoutPriceId = stripeItems.filter(item => !item.priceId);
-    if (itemsWithoutPriceId.length > 0) {
+    const missing = stripeItems.filter(i => !i.priceId);
+    if (missing.length > 0) {
       toast({
         title: "Some items cannot be processed",
-        description: `Please contact support for: ${itemsWithoutPriceId.map(i => i.name).join(", ")}`,
+        description: `Please contact support for: ${missing.map(i => i.name).join(", ")}`,
         variant: "destructive",
       });
       return;
@@ -79,25 +76,24 @@ const Checkout = () => {
 
     try {
       const { data, error } = await supabase.functions.invoke("create-payment", {
-        body: {
-          items: stripeItems,
-          customerEmail: validatedEmail,
-        },
+        body: { items: stripeItems, customerEmail: validatedEmail },
       });
 
-      if (error) {
-        throw error;
-      }
+      if (error) throw error;
 
-      if (data?.url) {
-        window.open(data.url, "_blank");
-        toast({
-          title: t("checkout.redirecting"),
-          description: t("checkout.newTabOpened"),
-        });
-      } else {
-        throw new Error("No checkout URL received");
-      }
+      const urls: string[] = data?.urls?.map((u: { url: string }) => u.url) ?? (data?.url ? [data.url] : []);
+      if (urls.length === 0) throw new Error("No checkout URL received");
+
+      // Open each session sequentially so mixed carts (one-time + sub) both get paid
+      urls.forEach((url, idx) => {
+        setTimeout(() => window.open(url, "_blank"), idx * 300);
+      });
+      toast({
+        title: t("checkout.redirecting"),
+        description: urls.length > 1
+          ? "Two checkout tabs are opening — please complete both."
+          : t("checkout.newTabOpened"),
+      });
     } catch (error) {
       console.error("Checkout error:", error);
       toast({
@@ -105,6 +101,7 @@ const Checkout = () => {
         description: error instanceof Error ? error.message : t("checkout.tryAgain"),
         variant: "destructive",
       });
+      navigate(`/payment-failed?reason=create_failed`);
     } finally {
       setIsLoading(false);
     }
