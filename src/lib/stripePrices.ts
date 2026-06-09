@@ -1,226 +1,215 @@
-// Stripe Price ID mapping for all products (EUR, one-time)
-// Category -> Pack Type -> Duration -> Price ID
+// Stripe Price ID mapping (EUR)
+// - "1 Month" plans + individual services -> one-time payment
+// - "3/6/12 Months" plans -> recurring monthly subscription, auto-cancelled after N months
 
-export interface PriceMapping {
-  [category: string]: {
-    [packType: string]: {
-      [duration: string]: string;
-    };
-  };
+export type BillingMode = "payment" | "subscription";
+
+export interface PlanResolution {
+  priceId: string;
+  mode: BillingMode;
+  /** number of monthly billing cycles before auto-cancel (subscriptions only) */
+  monthsCount?: number;
 }
 
-// EUR price IDs — created 2026-06 from live GBP→EUR conversion, rounded to nearest €5
-export const STRIPE_PRICES: PriceMapping = {
+// One-time EUR prices for "1 Month" plans
+const ONE_TIME_PLAN_PRICES: Record<string, Record<string, string>> = {
+  fitness: {
+    "1-Pack": "price_1TgVFvCG0ladOQmHAR3tBzMw", // €75
+    "2-Pack": "price_1TgVH9CG0ladOQmHByM2lpTX", // €130
+    "3-Pack": "price_1TgVHjCG0ladOQmH3Ql9Rv3e", // €150
+  },
+  elite: {
+    "1-Pack": "price_1TgVHlCG0ladOQmHqJfSpUai", // €175
+    "2-Pack": "price_1TgVHoCG0ladOQmHezNkqTNs", // €295
+    "3-Pack": "price_1TgVHqCG0ladOQmHZBsOkV6T", // €410
+  },
+  football: {
+    "1-Pack": "price_1TgVI0CG0ladOQmHN9Lq2AhX", // €175
+    "2-Pack": "price_1TgVI2CG0ladOQmHygNDPxsu", // €295
+    "3-Pack": "price_1TgVI5CG0ladOQmHCVpfKjju", // €410
+  },
+  premium: {
+    "1-Pack": "price_1TgVHsCG0ladOQmHyC6kcInO", // €305
+    "2-Pack": "price_1TgVHvCG0ladOQmHrVC8GIjP", // €525
+    "3-Pack": "price_1TgVHxCG0ladOQmHeWyFvNjg", // €725
+  },
+};
+
+// Recurring monthly EUR prices for "3/6/12 Months" plans
+// category -> pack -> months -> price ID
+const SUBSCRIPTION_PRICES: Record<string, Record<string, Record<number, string>>> = {
   fitness: {
     "1-Pack": {
-      "1 Month":   "price_1TgVFvCG0ladOQmHAR3tBzMw", // €75
-      "3 Months":  "price_1TgVGDCG0ladOQmHSOpC4TlH", // €205
-      "6 Months":  "price_1TgVGaCG0ladOQmHCOyY3KOw", // €375
-      "12 Months": "price_1TgVGrCG0ladOQmHJF2AyYMh", // €725
+      3: "price_1TgVPxCG0ladOQmHakbV0oxN", // €68/mo
+      6: "price_1TgVPxCG0ladOQmHLLVito7L", // €63/mo
+      12: "price_1TgVPyCG0ladOQmHC5ECySEb", // €60/mo
     },
     "2-Pack": {
-      "1 Month":   "price_1TgVH9CG0ladOQmHByM2lpTX", // €130
-      "3 Months":  "price_1TgVHSCG0ladOQmHXDZlwnnN", // €345
-      "6 Months":  "price_1TgVHiCG0ladOQmHe9U8Aaiz", // €640
-      "12 Months": "price_1TgVHiCG0ladOQmHeS8qayGu", // €1,230
+      3: "price_1TgVPyCG0ladOQmHSw73jFQu", // €115/mo
+      6: "price_1TgVPzCG0ladOQmHvkr4ekMQ", // €107/mo
+      12: "price_1TgVPzCG0ladOQmHAiEoSpTe", // €103/mo
     },
     "3-Pack": {
-      "1 Month":   "price_1TgVHjCG0ladOQmH3Ql9Rv3e", // €150
-      "3 Months":  "price_1TgVHjCG0ladOQmHlaor2ZAH", // €435
-      "6 Months":  "price_1TgVHkCG0ladOQmHUHdThmuQ", // €795
-      "12 Months": "price_1TgVHlCG0ladOQmHE7D0Ue3u", // €1,405
+      3: "price_1TgVPzCG0ladOQmHYXXspmMS", // €145/mo
+      6: "price_1TgVQ0CG0ladOQmHelEyC99E", // €133/mo
+      12: "price_1TgVQ0CG0ladOQmHCfaHbIrU", // €117/mo
     },
   },
   elite: {
     "1-Pack": {
-      "1 Month":   "price_1TgVHlCG0ladOQmHqJfSpUai", // €175
-      "3 Months":  "price_1TgVHmCG0ladOQmH9xyb68aP", // €475
-      "6 Months":  "price_1TgVHmCG0ladOQmH7otgEMSk", // €895
-      "12 Months": "price_1TgVHnCG0ladOQmHBl27kdia", // €1,685
+      3: "price_1TgVQ1CG0ladOQmHTgNuZYKX", // €158/mo
+      6: "price_1TgVQ1CG0ladOQmHD8qXATDS", // €149/mo
+      12: "price_1TgVQ1CG0ladOQmH4pOQgd2T", // €140/mo
     },
     "2-Pack": {
-      "1 Month":   "price_1TgVHoCG0ladOQmHezNkqTNs", // €295
-      "3 Months":  "price_1TgVHoCG0ladOQmHhuRzeuSv", // €790
-      "6 Months":  "price_1TgVHpCG0ladOQmHxD2OcfnS", // €1,490
-      "12 Months": "price_1TgVHpCG0ladOQmHarw5W3TA", // €2,810
+      3: "price_1TgVQ2CG0ladOQmHe0Kck34A", // €263/mo
+      6: "price_1TgVQ2CG0ladOQmHG1RrH7mb", // €248/mo
+      12: "price_1TgVQ3CG0ladOQmHgzrjZH1c", // €234/mo
     },
     "3-Pack": {
-      "1 Month":   "price_1TgVHqCG0ladOQmHZBsOkV6T", // €410
-      "3 Months":  "price_1TgVHrCG0ladOQmHkn03A5Re", // €1,105
-      "6 Months":  "price_1TgVHrCG0ladOQmHOUtXC0fz", // €2,090
-      "12 Months": "price_1TgVHsCG0ladOQmH6hPij6jh", // €3,930
+      3: "price_1TgVQ3CG0ladOQmHRao7szYX", // €368/mo
+      6: "price_1TgVQ3CG0ladOQmHluL3Z7E9", // €348/mo
+      12: "price_1TgVQ4CG0ladOQmHsBlnTtyX", // €328/mo
     },
   },
   football: {
     "1-Pack": {
-      "1 Month":   "price_1TgVI0CG0ladOQmHN9Lq2AhX", // €175
-      "3 Months":  "price_1TgVI0CG0ladOQmHPIcUs2oL", // €475
-      "6 Months":  "price_1TgVI1CG0ladOQmHorTfJ6JT", // €895
-      "12 Months": "price_1TgVI2CG0ladOQmH0S8nFexh", // €1,685
+      3: "price_1TgVQ4CG0ladOQmHwZhEiFH1", // €158/mo
+      6: "price_1TgVQ5CG0ladOQmH6nc8AmFY", // €149/mo
+      12: "price_1TgVQ5CG0ladOQmHcSIRnPRu", // €140/mo
     },
     "2-Pack": {
-      "1 Month":   "price_1TgVI2CG0ladOQmHygNDPxsu", // €295
-      "3 Months":  "price_1TgVI3CG0ladOQmHlN13uL0S", // €790
-      "6 Months":  "price_1TgVI3CG0ladOQmH9S2lmsE1", // €1,490
-      "12 Months": "price_1TgVI4CG0ladOQmHTPJRjWtY", // €2,810
+      3: "price_1TgVQ6CG0ladOQmHreigtsEq", // €263/mo
+      6: "price_1TgVQ6CG0ladOQmHeVrNrW79", // €248/mo
+      12: "price_1TgVQ6CG0ladOQmHljo59jmp", // €234/mo
     },
     "3-Pack": {
-      "1 Month":   "price_1TgVI5CG0ladOQmHCVpfKjju", // €410
-      "3 Months":  "price_1TgVI5CG0ladOQmHUpS3dJwe", // €1,105
-      "6 Months":  "price_1TgVI6CG0ladOQmHD0mrg0Lq", // €2,090
-      "12 Months": "price_1TgVI6CG0ladOQmHfFhSTdSF", // €3,930
+      3: "price_1TgVQ7CG0ladOQmHl9Q19SUz", // €368/mo
+      6: "price_1TgVQ7CG0ladOQmHp3CTSlSu", // €348/mo
+      12: "price_1TgVQ8CG0ladOQmHNsw7BSwq", // €328/mo
+    },
+  },
+  premium: {
+    "1-Pack": {
+      3: "price_1TgVQ8CG0ladOQmH2clyxWGy", // €273/mo
+      6: "price_1TgVQ8CG0ladOQmH4u146MJ6", // €258/mo
+      12: "price_1TgVQ9CG0ladOQmHj8Gw2xVm", // €243/mo
+    },
+    "2-Pack": {
+      3: "price_1TgVQ9CG0ladOQmH43GjH7TS", // €473/mo
+      6: "price_1TgVQACG0ladOQmH1dSK8nRB", // €448/mo
+      12: "price_1TgVQACG0ladOQmHT4bt57sR", // €421/mo
+    },
+    "3-Pack": {
+      3: "price_1TgVQACG0ladOQmHWmhwhUer", // €653/mo
+      6: "price_1TgVQBCG0ladOQmHNXxnV9ph", // €617/mo
+      12: "price_1TgVQBCG0ladOQmHwcfNl9i1", // €580/mo
     },
   },
 };
 
 // Individual service price IDs (EUR, one-time)
-export const SERVICE_PRICES: { [key: string]: string } = {
-  "body-weight-test": "price_1TgVFWCG0ladOQmHOQDS82wQ", // €35 Body Composition Analysis
-  "fat-analysis":     "price_1TgVFGCG0ladOQmH6uCBRPTZ", // €49 Fat Analysis + Report
-  // Coming-soon services — no checkout; kept here only for legacy lookups
+export const SERVICE_PRICES: Record<string, string> = {
+  "body-weight-test": "price_1TgVFWCG0ladOQmHOQDS82wQ", // €35 Body Composition
+  "fat-analysis":     "price_1TgVFGCG0ladOQmH6uCBRPTZ", // €49 Fat Analysis
   "vo2max-test":             "",
   "lactate-test":            "",
   "performance-diagnostic":  "",
   "lactate-vo2max-combo":    "",
   "psychology-session":      "",
-  "evaluation":              "", // Evaluation is free
+  "evaluation":              "",
 };
 
-// Football single-session prices (EUR). Quantity multiplies via cart.
-export const FOOTBALL_SESSION_PRICES: { [key: string]: string } = {
-  "solo":    "price_1TgVI7CG0ladOQmH42bg3BDM", // €40
-  "dual":    "price_1TgVI8CG0ladOQmHDGnZ76BV", // €60
-  "trio":    "price_1TgVI8CG0ladOQmHQ9YWQ1vE", // €70
-  "striker": "price_1TgVI9CG0ladOQmHdfzMW56D", // €75
+// Football single-session prices (EUR, one-time)
+export const FOOTBALL_SESSION_PRICES: Record<string, string> = {
+  solo:    "price_1TgVI7CG0ladOQmH42bg3BDM", // €40
+  dual:    "price_1TgVI8CG0ladOQmHDGnZ76BV", // €60
+  trio:    "price_1TgVI8CG0ladOQmHQ9YWQ1vE", // €70
+  striker: "price_1TgVI9CG0ladOQmHdfzMW56D", // €75
 };
 
-// Premium Elite plans share Elite Athletes 2-Pack pricing (see EliteAthletesCategory).
-// Premium price IDs (separate EUR products) for richer per-pack accuracy
-export const PREMIUM_ELITE_PRICES: PriceMapping = {
-  premium: {
-    "1-Pack": {
-      "1 Month":   "price_1TgVHsCG0ladOQmHyC6kcInO", // €305
-      "3 Months":  "price_1TgVHtCG0ladOQmHF9gZN998", // €820
-      "6 Months":  "price_1TgVHuCG0ladOQmHTNkXqEjo", // €1,550
-      "12 Months": "price_1TgVHuCG0ladOQmHmOooI9Bp", // €2,920
-    },
-    "2-Pack": {
-      "1 Month":   "price_1TgVHvCG0ladOQmHrVC8GIjP", // €525
-      "3 Months":  "price_1TgVHvCG0ladOQmHk96nPZdJ", // €1,420
-      "6 Months":  "price_1TgVHwCG0ladOQmHjtYeJLS0", // €2,685
-      "12 Months": "price_1TgVHxCG0ladOQmHm0uKKZW3", // €5,055
-    },
-    "3-Pack": {
-      "1 Month":   "price_1TgVHxCG0ladOQmHeWyFvNjg", // €725
-      "3 Months":  "price_1TgVHyCG0ladOQmHMmhbaGrq", // €1,960
-      "6 Months":  "price_1TgVHyCG0ladOQmHTdAG950Y", // €3,700
-      "12 Months": "price_1TgVHzCG0ladOQmHU4YkMS0d", // €6,965
-    },
-  },
-};
-
-// Get Elite price ID
-export function getElitePriceId(packType: string, duration: string): string | null {
-  const normalizedPackType = normalizePackType(packType);
-  const normalizedDuration = normalizeDuration(duration);
-  return STRIPE_PRICES.elite[normalizedPackType]?.[normalizedDuration] || null;
-}
-
-// Get Premium Elite price ID
-export function getPremiumElitePriceId(packType: string, duration: string): string | null {
-  const normalizedPackType = normalizePackType(packType);
-  const normalizedDuration = normalizeDuration(duration);
-  return PREMIUM_ELITE_PRICES.premium[normalizedPackType]?.[normalizedDuration] || null;
-}
-
-// Get football session price ID — sessions handled by cart quantity
-export function getFootballSessionPriceId(packType: string, _sessions: string): string | null {
-  const p = packType.toLowerCase();
-  if (p.includes("solo")) return FOOTBALL_SESSION_PRICES.solo;
-  if (p.includes("dual") || p.includes("force")) return FOOTBALL_SESSION_PRICES.dual;
-  if (p.includes("trio")) return FOOTBALL_SESSION_PRICES.trio;
-  if (p.includes("striker")) return FOOTBALL_SESSION_PRICES.striker;
+// Localized duration -> canonical month count
+export function durationToMonths(duration: string): number | null {
+  const d = duration.toLowerCase().trim();
+  if (/(^|\b)1\b/.test(d) && /(month|monat|miesi|maand)/.test(d)) return 1;
+  if (/^(monthly|monatlich|miesięczn|maandelijks)$/.test(d)) return 1;
+  if (/\b3\b/.test(d) && /(month|monat|miesi|maand)/.test(d)) return 3;
+  if (/\b6\b/.test(d) && /(month|monat|miesi|maand)/.test(d)) return 6;
+  if ((/\b12\b/.test(d) || /(year|jahr|rok|jaar)/.test(d)) &&
+      /(month|monat|miesi|maand|year|jahr|rok|jaar)/.test(d)) return 12;
   return null;
 }
 
-export function getStripePriceId(
-  category: string,
-  packType: string,
-  duration: string
-): string | null {
-  // Handle Premium Elite plans
-  if (packType.toLowerCase().includes("2 in-person") || packType.toLowerCase().includes("2 präsenz") || packType.toLowerCase().includes("2 sesje") || packType.toLowerCase().includes("2 persoonlijk")) {
-    return getPremiumElitePriceId(packType, duration);
-  }
-
-  // Handle football session packs (Solo, Dual, Trio, Striker with session counts)
-  if (category === 'football') {
-    const packTypeLower = packType.toLowerCase();
-    if (packTypeLower.includes("solo") || packTypeLower.includes("dual") || packTypeLower.includes("force") ||
-        packTypeLower.includes("trio") || packTypeLower.includes("striker special")) {
-      return getFootballSessionPriceId(packType, duration);
-    }
-    if (packTypeLower.includes("mastery") || packTypeLower.includes("no. 9") || packTypeLower.includes("blueprint")) {
-      return null;
-    }
-  }
-
-  // Handle service prices
-  if (category === 'service') {
-    const packTypeLower = packType.toLowerCase();
-    if (packTypeLower.includes("body") || packTypeLower.includes("weight") || packTypeLower.includes("composition")) return SERVICE_PRICES["body-weight-test"];
-    if (packTypeLower.includes("fat") || packTypeLower.includes("fett") || packTypeLower.includes("tłuszcz") || packTypeLower.includes("vet")) return SERVICE_PRICES["fat-analysis"];
-    return null;
-  }
-
-  const categoryPrices = STRIPE_PRICES[category.toLowerCase()];
-  if (!categoryPrices) return null;
-
-  const normalizedPackType = normalizePackType(packType);
-  const packPrices = categoryPrices[normalizedPackType];
-  if (!packPrices) return null;
-
-  const normalizedDuration = normalizeDuration(duration);
-  return packPrices[normalizedDuration] || null;
-}
-
-// Helper function to normalize duration string - supports EN, DE, PL, NL
-export function normalizeDuration(duration: string): string {
-  const d = duration.toLowerCase().trim();
-
-  if (d.includes("1") && (d.includes("month") || d.includes("monat") || d.includes("miesi") || d.includes("maand"))) {
-    return "1 Month";
-  }
-  if (d === "monthly" || d === "monatlich" || d === "miesięczn" || d === "maandelijks") {
-    return "1 Month";
-  }
-  if (d.includes("3") && (d.includes("month") || d.includes("monat") || d.includes("miesi") || d.includes("maand"))) {
-    return "3 Months";
-  }
-  if (d.includes("6") && (d.includes("month") || d.includes("monat") || d.includes("miesi") || d.includes("maand"))) {
-    return "6 Months";
-  }
-  if ((d.includes("12") || d.includes("year") || d.includes("jahr") || d.includes("rok") || d.includes("jaar")) &&
-      (d.includes("month") || d.includes("monat") || d.includes("miesi") || d.includes("maand") || d.includes("year") || d.includes("jahr") || d.includes("rok") || d.includes("jaar"))) {
-    return "12 Months";
-  }
-
-  return duration;
-}
-
-// Helper function to normalize pack type - supports all languages
 export function normalizePackType(packType: string): string {
   const p = packType.toLowerCase();
-
-  const isPackLike = p.includes("pack") || p.includes("paket") || p.includes("pakiet") || p.includes("pakket") || p.includes("session");
-
-  if (p.includes("1") && isPackLike) return "1-Pack";
-  if (p.includes("2") && isPackLike) return "2-Pack";
-  if (p.includes("3") && isPackLike) return "3-Pack";
-
+  const packish = /(pack|paket|pakiet|pakket|session)/.test(p);
+  if (/\b1\b/.test(p) && packish) return "1-Pack";
+  if (/\b2\b/.test(p) && packish) return "2-Pack";
+  if (/\b3\b/.test(p) && packish) return "3-Pack";
   if (packType === "1 Pack") return "1-Pack";
   if (packType === "2 Packs") return "2-Pack";
   if (packType === "3 Packs") return "3-Pack";
-
   return packType;
+}
+
+// Back-compat
+export const normalizeDuration = (d: string): string => {
+  const m = durationToMonths(d);
+  return m === 1 ? "1 Month" : m ? `${m} Months` : d;
+};
+
+function resolveFootballSession(packType: string): PlanResolution | null {
+  const p = packType.toLowerCase();
+  if (p.includes("solo"))    return { priceId: FOOTBALL_SESSION_PRICES.solo, mode: "payment" };
+  if (p.includes("dual") || p.includes("force")) return { priceId: FOOTBALL_SESSION_PRICES.dual, mode: "payment" };
+  if (p.includes("trio"))    return { priceId: FOOTBALL_SESSION_PRICES.trio, mode: "payment" };
+  if (p.includes("striker")) return { priceId: FOOTBALL_SESSION_PRICES.striker, mode: "payment" };
+  return null;
+}
+
+// Main resolver — returns price + billing mode + months count
+export function resolvePlan(
+  category: string,
+  packType: string,
+  duration: string
+): PlanResolution | null {
+  const catKey = category.toLowerCase();
+
+  // Premium Elite plans are identified by special pack type wording
+  const isPremium = /(2 in-person|2 präsenz|2 sesje|2 persoonlijk)/i.test(packType);
+  const effectiveCategory = isPremium ? "premium" : catKey;
+
+  // Football session packs (Solo/Dual/Trio/Striker) — always one-time
+  if (catKey === "football") {
+    const pl = packType.toLowerCase();
+    if (/(solo|dual|force|trio|striker special)/.test(pl)) {
+      return resolveFootballSession(packType);
+    }
+    if (/(mastery|no\. 9|blueprint)/.test(pl)) return null; // coming soon
+  }
+
+  // Individual services
+  if (catKey === "service") {
+    const pl = packType.toLowerCase();
+    if (/(body|weight|composition)/.test(pl)) return { priceId: SERVICE_PRICES["body-weight-test"], mode: "payment" };
+    if (/(fat|fett|tłuszcz|vet)/.test(pl))     return { priceId: SERVICE_PRICES["fat-analysis"],     mode: "payment" };
+    return null;
+  }
+
+  const pack = normalizePackType(packType);
+  const months = durationToMonths(duration);
+  if (!months) return null;
+
+  if (months === 1) {
+    const priceId = ONE_TIME_PLAN_PRICES[effectiveCategory]?.[pack];
+    return priceId ? { priceId, mode: "payment" } : null;
+  }
+
+  const priceId = SUBSCRIPTION_PRICES[effectiveCategory]?.[pack]?.[months];
+  return priceId ? { priceId, mode: "subscription", monthsCount: months } : null;
+}
+
+// Back-compat: returns just the price ID
+export function getStripePriceId(category: string, packType: string, duration: string): string | null {
+  return resolvePlan(category, packType, duration)?.priceId ?? null;
 }
