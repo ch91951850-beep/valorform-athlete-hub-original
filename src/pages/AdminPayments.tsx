@@ -241,6 +241,10 @@ const AdminPayments = () => {
                 </Table>
               </CardContent></Card>
             </TabsContent>
+
+            <TabsContent value="replay">
+              <WebhookReplayPanel />
+            </TabsContent>
           </Tabs>
         </div>
       </div>
