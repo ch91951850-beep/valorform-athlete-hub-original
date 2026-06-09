@@ -100,7 +100,7 @@ const VO2Max = () => {
                     <p className="text-muted-foreground">{t("whatWeDo.vo2Max.description")}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-4xl font-bold text-primary">{formatPrice(100)}</p>
+                    <p className="text-4xl font-bold text-primary">{formatPrice(149)}</p>
                     <p className="text-sm text-muted-foreground">{t("servicePages.perTest")}</p>
                   </div>
                 </div>
@@ -113,9 +113,9 @@ const VO2Max = () => {
                     <p className="text-muted-foreground">{t("servicePages.comboDescription")}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-sm text-muted-foreground line-through">{formatPrice(200)}</p>
-                    <p className="text-4xl font-bold text-primary">{formatPrice(150)}</p>
-                    <p className="text-sm text-primary font-semibold">{t("servicePages.saveAmount", { amount: formatPrice(50) })}</p>
+                    <p className="text-sm text-muted-foreground line-through">{formatPrice(278)}</p>
+                    <p className="text-4xl font-bold text-primary">{formatPrice(229)}</p>
+                    <p className="text-sm text-primary font-semibold">{t("servicePages.saveAmount", { amount: formatPrice(49) })}</p>
                   </div>
                 </div>
               </div>
