@@ -1,4 +1,6 @@
-// Stripe webhook handler: entitlements + payment failures + expiration reminders
+// Stripe webhook: entitlements, payment failures, expiration reminders,
+// refunds, and subscription cancellations. Branded confirmation email
+// triggered server-side so it works even if the user closes the success tab.
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0?target=denonext";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
@@ -7,6 +9,21 @@ const log = (step: string, details?: unknown) => {
   const d = details ? ` ${JSON.stringify(details)}` : "";
   console.log(`[STRIPE-WEBHOOK] ${step}${d}`);
 };
+
+// Allow the admin replay function (or a future internal trigger) to invoke
+// this handler with an already-verified Stripe event. Requires
+// `x-internal-replay-secret` matching STRIPE_WEBHOOK_SECRET and a JSON
+// body of { event: <stripe event object>, force?: boolean }.
+async function tryInternalReplay(req: Request, stripe: Stripe, supabase: ReturnType<typeof createClient>) {
+  const replayHeader = req.headers.get("x-internal-replay-secret");
+  if (!replayHeader) return null;
+  if (replayHeader !== Deno.env.get("STRIPE_WEBHOOK_SECRET")) {
+    return new Response("Unauthorized replay", { status: 401 });
+  }
+  const body = await req.json().catch(() => null) as { event?: Stripe.Event; force?: boolean } | null;
+  if (!body?.event) return new Response("Missing event", { status: 400 });
+  return await dispatch(stripe, supabase, body.event, body.force === true);
+}
 
 serve(async (req) => {
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
@@ -19,6 +36,16 @@ serve(async (req) => {
   }
 
   const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
+  const supabase = createClient(
+    Deno.env.get("SUPABASE_URL")!,
+    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+    { auth: { persistSession: false } }
+  );
+
+  // Internal replay path (admin tool) — bypasses signature requirement.
+  const replayResult = await tryInternalReplay(req.clone(), stripe, supabase);
+  if (replayResult) return replayResult;
+
   const sig = req.headers.get("stripe-signature");
   if (!sig) return new Response("Missing signature", { status: 400 });
 
@@ -31,22 +58,29 @@ serve(async (req) => {
     return new Response("Invalid signature", { status: 400 });
   }
 
-  const supabase = createClient(
-    Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
-    { auth: { persistSession: false } }
-  );
+  return await dispatch(stripe, supabase, event, false);
+});
 
+async function dispatch(
+  stripe: Stripe,
+  supabase: ReturnType<typeof createClient>,
+  event: Stripe.Event,
+  force: boolean,
+): Promise<Response> {
   // Idempotency
   const { error: dupErr } = await supabase
     .from("processed_webhooks")
     .insert({ event_id: event.id, event_type: event.type });
   if (dupErr) {
     if (dupErr.code === "23505") {
-      log("Duplicate event ignored", { id: event.id });
-      return new Response(JSON.stringify({ received: true, duplicate: true }), { status: 200 });
+      if (!force) {
+        log("Duplicate event ignored", { id: event.id });
+        return new Response(JSON.stringify({ received: true, duplicate: true }), { status: 200 });
+      }
+      log("Duplicate event — forced replay", { id: event.id });
+    } else {
+      log("Idempotency insert failed", { err: dupErr.message });
     }
-    log("Idempotency insert failed", { err: dupErr.message });
   }
 
   try {
@@ -64,7 +98,7 @@ serve(async (req) => {
         await handleSubscriptionDeleted(supabase, event.data.object as Stripe.Subscription);
         break;
       case "charge.refunded":
-        await handleRefund(supabase, event.data.object as Stripe.Charge);
+        await handleRefund(stripe, supabase, event.data.object as Stripe.Charge);
         break;
       default:
         log("Unhandled event type", { type: event.type });
@@ -74,11 +108,48 @@ serve(async (req) => {
     return new Response("Handler failed", { status: 500 });
   }
 
-  return new Response(JSON.stringify({ received: true }), {
+  return new Response(JSON.stringify({ received: true, type: event.type, id: event.id }), {
     headers: { "Content-Type": "application/json" },
     status: 200,
   });
-});
+}
+
+async function sendBrandedReceipt(
+  supabase: ReturnType<typeof createClient>,
+  args: { email: string; items: { name: string; price: string; duration?: string; quantity: number }[]; total: string },
+) {
+  try {
+    await supabase.functions.invoke("send-order-confirmation", {
+      body: { email: args.email, orderItems: args.items, totalAmount: args.total, source: "webhook" },
+    });
+  } catch (e) {
+    log("Branded receipt invoke failed", { err: String(e) });
+  }
+}
+
+async function sendRefundNotification(
+  supabase: ReturnType<typeof createClient>,
+  args: { email: string; amount: string; reason: "refund" | "cancellation" },
+) {
+  try {
+    await supabase.functions.invoke("send-refund-notification", {
+      body: { email: args.email, amount: args.amount, reason: args.reason },
+    });
+  } catch (e) {
+    log("Refund notification invoke failed", { err: String(e) });
+  }
+}
+
+function formatMoney(cents: number, currency: string) {
+  try {
+    return new Intl.NumberFormat("en", {
+      style: "currency",
+      currency: currency.toUpperCase(),
+    }).format(cents / 100);
+  } catch {
+    return `${(cents / 100).toFixed(2)} ${currency.toUpperCase()}`;
+  }
+}
 
 async function handleCheckoutCompleted(
   stripe: Stripe,
@@ -110,19 +181,14 @@ async function handleCheckoutCompleted(
       : new Date(sub.current_period_end * 1000).toISOString();
     priceId = sub.items.data[0]?.price?.id || priceId;
   } else {
-    // One-time: derive period_end from months_count (default 1)
     const months = monthsCount || 1;
     periodStart = new Date().toISOString();
     periodEnd = new Date(Date.now() + months * 30 * 24 * 3600 * 1000).toISOString();
   }
   if (session.invoice) invoiceId = String(session.invoice);
 
-  // Lookup user_id by email if exists
-  const { data: profileRow } = await supabase
-    .from("profiles")
-    .select("user_id")
-    .ilike("user_id", "%") // placeholder; we'll look up via auth.users via RPC pattern
-    .limit(0);
+  const amountCents = session.amount_total || 0;
+  const currency = (session.currency || "eur").toLowerCase();
 
   const row = {
     user_email: email,
@@ -131,8 +197,8 @@ async function handleCheckoutCompleted(
     stripe_customer_id: session.customer ? String(session.customer) : null,
     stripe_invoice_id: invoiceId,
     price_id: priceId || "unknown",
-    amount_cents: session.amount_total || 0,
-    currency: (session.currency || "eur").toLowerCase(),
+    amount_cents: amountCents,
+    currency,
     plan_name: meta.plan_name || null,
     category: meta.category || null,
     pack_type: meta.pack_type || null,
@@ -143,6 +209,7 @@ async function handleCheckoutCompleted(
     period_start: periodStart,
     period_end: periodEnd,
     metadata: meta,
+    notification_status: "purchased",
   };
 
   const { data: inserted, error } = await supabase
@@ -156,7 +223,7 @@ async function handleCheckoutCompleted(
     return;
   }
 
-  // Schedule 7-day-before-expiration reminder
+  // 7-day-before-expiration reminder
   if (periodEnd && inserted) {
     const sendAt = new Date(new Date(periodEnd).getTime() - 7 * 24 * 3600 * 1000);
     if (sendAt.getTime() > Date.now()) {
@@ -166,6 +233,34 @@ async function handleCheckoutCompleted(
         send_at: sendAt.toISOString(),
       });
     }
+  }
+
+  // Branded receipt email (server-side, fire-and-forget)
+  try {
+    let items: { name: string; price: string; quantity: number; duration?: string }[] = [];
+    try {
+      const raw = JSON.parse(meta.items || "[]") as { name: string; qty: number }[];
+      items = raw.map(i => ({
+        name: i.name,
+        price: formatMoney(amountCents, currency),
+        quantity: i.qty || 1,
+      }));
+    } catch { /* ignore parse error */ }
+    if (items.length === 0) {
+      items = [{
+        name: meta.plan_name || `${meta.category || "Plan"} ${meta.pack_type || ""} ${meta.duration || ""}`.trim(),
+        price: formatMoney(amountCents, currency),
+        quantity: 1,
+        duration: meta.duration || undefined,
+      }];
+    }
+    await sendBrandedReceipt(supabase, {
+      email,
+      items,
+      total: formatMoney(amountCents, currency),
+    });
+  } catch (e) {
+    log("Branded receipt prep failed", { err: String(e) });
   }
 
   log("Purchase recorded", { id: inserted?.id, mode: billingMode });
@@ -213,22 +308,104 @@ async function handleInvoiceFailed(
   if (subId) {
     await supabase
       .from("purchases")
-      .update({ status: "past_due" })
+      .update({ status: "past_due", notification_status: "payment_failed" })
       .eq("stripe_subscription_id", subId);
   }
   log("Payment failed recorded", { sub: subId });
 }
 
 async function handleSubscriptionDeleted(supabase: ReturnType<typeof createClient>, sub: Stripe.Subscription) {
-  await supabase
+  const { data } = await supabase
     .from("purchases")
-    .update({ status: "canceled" })
-    .eq("stripe_subscription_id", sub.id);
+    .update({
+      status: "canceled",
+      canceled_at: new Date().toISOString(),
+      notification_status: "canceled",
+    })
+    .eq("stripe_subscription_id", sub.id)
+    .select("user_email, amount_cents, currency")
+    .maybeSingle();
+
+  if (data?.user_email) {
+    await sendRefundNotification(supabase, {
+      email: data.user_email,
+      amount: formatMoney(data.amount_cents || 0, data.currency || "eur"),
+      reason: "cancellation",
+    });
+  }
   log("Subscription canceled", { id: sub.id });
 }
 
-async function handleRefund(supabase: ReturnType<typeof createClient>, charge: Stripe.Charge) {
-  if (!charge.payment_intent) return;
-  // Refunds: match by stripe_invoice or session via metadata — best-effort
-  log("Refund received", { charge: charge.id });
+async function handleRefund(
+  stripe: Stripe,
+  supabase: ReturnType<typeof createClient>,
+  charge: Stripe.Charge,
+) {
+  const refundedCents = charge.amount_refunded || 0;
+  const currency = (charge.currency || "eur").toLowerCase();
+  const customerEmail = (charge.billing_details?.email || charge.receipt_email || "").toLowerCase();
+
+  // Find purchase via invoice (subscription) or session (one-time)
+  let purchaseRow: { id: string; user_email: string } | null = null;
+
+  if (charge.invoice) {
+    const { data } = await supabase
+      .from("purchases")
+      .select("id, user_email")
+      .eq("stripe_invoice_id", String(charge.invoice))
+      .maybeSingle();
+    if (data) purchaseRow = data as { id: string; user_email: string };
+  }
+
+  if (!purchaseRow && charge.payment_intent) {
+    // Walk PaymentIntent → Checkout Session
+    try {
+      const sessions = await stripe.checkout.sessions.list({
+        payment_intent: String(charge.payment_intent),
+        limit: 1,
+      });
+      const sessionId = sessions.data[0]?.id;
+      if (sessionId) {
+        const { data } = await supabase
+          .from("purchases")
+          .select("id, user_email")
+          .eq("stripe_session_id", sessionId)
+          .maybeSingle();
+        if (data) purchaseRow = data as { id: string; user_email: string };
+      }
+    } catch (e) {
+      log("Session lookup for refund failed", { err: String(e) });
+    }
+  }
+
+  if (purchaseRow) {
+    await supabase
+      .from("purchases")
+      .update({
+        status: "refunded",
+        refunded_at: new Date().toISOString(),
+        refund_amount_cents: refundedCents,
+        notification_status: "refunded",
+      })
+      .eq("id", purchaseRow.id);
+
+    if (purchaseRow.user_email) {
+      await sendRefundNotification(supabase, {
+        email: purchaseRow.user_email,
+        amount: formatMoney(refundedCents, currency),
+        reason: "refund",
+      });
+    }
+    log("Refund applied to purchase", { id: purchaseRow.id, refundedCents });
+  } else {
+    // Fallback notification even when we couldn't match a purchase
+    if (customerEmail) {
+      await sendRefundNotification(supabase, {
+        email: customerEmail,
+        amount: formatMoney(refundedCents, currency),
+        reason: "refund",
+      });
+    }
+    log("Refund received but no matching purchase", { charge: charge.id });
+  }
 }
