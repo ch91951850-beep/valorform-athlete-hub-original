@@ -129,6 +129,53 @@ const ViewPlans = () => {
             </Card>
           </div>
 
+          {/* Assessments & Testing */}
+          <div className="mb-20">
+            <div className="text-center mb-8">
+              <h2 className="text-4xl font-bold text-primary mb-2">Assessments & Testing</h2>
+              <p className="text-muted-foreground">Individual assessments and lab-grade performance tests.</p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+              {[
+                { name: "Body Composition Analysis", price: 35, id: "assess-body-comp" },
+                { name: "Fat Analysis + Report", price: 49, id: "assess-fat-analysis" },
+                { name: "Performance Diagnostic", price: 49, id: "assess-perf-diag" },
+                { name: "Full Athletic Evaluation (60 min)", price: 69, id: "assess-full-eval" },
+                { name: "Lactate Test", price: 129, id: "assess-lactate" },
+                { name: "Lactate + VO₂ Max Test", price: 229, id: "assess-lactate-vo2", popular: true },
+              ].map((item) => (
+                <Card key={item.id} className={`bg-card border-border ${item.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
+                  {item.popular && (
+                    <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground">
+                      {t("viewPlans.mostPopular")}
+                    </Badge>
+                  )}
+                  <CardContent className="p-6 flex flex-col h-full">
+                    <p className="text-base font-semibold text-foreground text-center mb-2 min-h-[3rem]">{item.name}</p>
+                    <p className="text-3xl font-bold text-primary text-center mb-4">
+                      {isLoading ? <Skeleton className="h-9 w-20 mx-auto" /> : formatPrice(item.price)}
+                    </p>
+                    <Button
+                      className="w-full shadow-accent-glow mt-auto"
+                      variant="outline"
+                      onClick={() => openPlanDetails({
+                        id: item.id,
+                        name: item.name,
+                        price: formatPrice(item.price),
+                        duration: "One-time",
+                        category: 'service',
+                        packType: item.name,
+                      })}
+                    >
+                      {t("viewPlans.viewDetails")}
+                    </Button>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+
+
           {/* Football Training Plans */}
           <div className="mb-20">
             <div className="text-center mb-8">

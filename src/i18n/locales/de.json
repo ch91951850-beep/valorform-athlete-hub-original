@@ -26,7 +26,7 @@
     "performanceDiagnostic": "Leistungsdiagnostik",
     "psychology": "Psychologie",
     "vo2Max": "VO2 Max",
-    "evaluation": "Bewertung"
+    "evaluation": "Evaluation"
   },
   "hero": {
     "title": "Auf Wissenschaft gebaut.",
@@ -49,7 +49,7 @@
       "text": "Hunderte von Kunden haben ihre Fitnessziele durch unsere strukturierten Programme erreicht. Nachhaltige Systeme schaffen wiederholbare Ergebnisse."
     },
     "science": {
-      "title": "Wissenschaftsbasiert",
+      "title": "Evidenzbasiert",
       "text": "Jedes Programm basiert auf der neuesten Forschung in Sportwissenschaft und Leistungsoptimierung. Entscheidungen basierend auf Daten, nicht auf Meinungen."
     },
     "psychology": {
@@ -175,6 +175,7 @@
     "fitnessEnthusiastPlans": "Fitness-Enthusiast Pläne",
     "eliteAthletePlans": "Elite-Athleten Pläne",
     "caseStudy": "Fallstudie",
+    "athleticTraining": "Athletiktraining",
     "followUs": "Folge Uns",
     "copyright": "© {{year}} Valorform. Alle Rechte vorbehalten."
   },
