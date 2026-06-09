@@ -165,6 +165,7 @@ const AdminPayments = () => {
               <TabsTrigger value="purchases">Purchases ({filtered.length})</TabsTrigger>
               <TabsTrigger value="expiring">Expiring soon ({expiringSoon.length})</TabsTrigger>
               <TabsTrigger value="failures">Failed payments ({recentFailures.length})</TabsTrigger>
+              <TabsTrigger value="replay">Webhook replay</TabsTrigger>
             </TabsList>
 
             <TabsContent value="purchases">
