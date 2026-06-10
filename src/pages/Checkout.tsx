@@ -135,7 +135,7 @@ const Checkout = () => {
 
     try {
       const { data, error } = await supabase.functions.invoke("create-payment", {
-        body: { items: stripeItems, customerEmail: validatedEmail, clientIdempotencyKey: idempotencyKey },
+        body: { items: stripeItems, customerEmail: validatedEmail, clientIdempotencyKey: idempotencyKey, inPersonLocation: location },
       });
 
       if (error) throw error;
