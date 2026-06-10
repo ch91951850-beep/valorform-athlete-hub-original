@@ -161,6 +161,7 @@ serve(async (req) => {
             pack_type: first.packType || "",
             duration: first.duration || "",
             idem_base: baseKey.slice(0, 40),
+            service_location: "online",
           },
         }, { idempotencyKey: subKey });
         urls.push({ url: session.url!, mode: "subscription" });
