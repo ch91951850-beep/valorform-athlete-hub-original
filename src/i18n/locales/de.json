@@ -197,7 +197,13 @@
     "redirecting": "Weiterleitung zur Zahlung",
     "newTabOpened": "Ein neuer Tab wurde für sichere Zahlung geöffnet.",
     "checkoutFailed": "Bezahlung fehlgeschlagen",
-    "tryAgain": "Bitte versuchen Sie es später erneut."
+    "tryAgain": "Bitte versuchen Sie es später erneut.",
+    "serviceLocation": "Servicestandort",
+    "serviceLocationHelp": "Wählen Sie, wo Ihre Vor-Ort-Sitzungen stattfinden sollen.",
+    "locationOnline": "Online (remote durchgeführt)",
+    "locationOnlineNote": "Monatspläne werden online durchgeführt.",
+    "locationMunich": "München und Umgebung",
+    "selectLocation": "Standort auswählen"
   },
   "reviews": {
     "title": "Fallstudien",
