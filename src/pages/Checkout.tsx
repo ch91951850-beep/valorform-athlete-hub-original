@@ -16,6 +16,13 @@ import { z } from "zod";
 import { useTranslation } from "react-i18next";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { MapPin, Globe } from "lucide-react";
+
+const LOCATION_OPTIONS = [
+  { value: "munich", labelKey: "checkout.locationMunich" },
+];
+const DEFAULT_LOCATION = LOCATION_OPTIONS[0].value;
 
 const emailSchema = z.string()
   .trim()
