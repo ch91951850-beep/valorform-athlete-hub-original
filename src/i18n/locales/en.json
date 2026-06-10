@@ -197,7 +197,13 @@
     "redirecting": "Redirecting to payment",
     "newTabOpened": "A new tab has been opened for secure payment.",
     "checkoutFailed": "Checkout failed",
-    "tryAgain": "Please try again later."
+    "tryAgain": "Please try again later.",
+    "serviceLocation": "Service location",
+    "serviceLocationHelp": "Choose where your in-person sessions take place.",
+    "locationOnline": "Online (delivered remotely)",
+    "locationOnlineNote": "Monthly plans are delivered online.",
+    "locationMunich": "Munich and surrounding area",
+    "selectLocation": "Select a location"
   },
   "reviews": {
     "title": "Case Studies",
