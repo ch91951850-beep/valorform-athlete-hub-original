@@ -33,6 +33,7 @@ const Checkout = () => {
   const { t } = useTranslation();
   const { items, clearCart, removeItem } = useCart();
   const [email, setEmail] = useState("");
+  const [location, setLocation] = useState<string>(DEFAULT_LOCATION);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
   const navigate = useNavigate();
