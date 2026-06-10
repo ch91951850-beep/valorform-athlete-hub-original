@@ -11,7 +11,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Loader2, CreditCard, Trash2 } from "lucide-react";
-import { getStripePriceId, normalizeDuration, normalizePackType, resolvePlan } from "@/lib/stripePrices";
+import { getStripePriceId, normalizeDuration, normalizePackType, resolvePlan, SERVICE_PRICES } from "@/lib/stripePrices";
 import { z } from "zod";
 import { useTranslation } from "react-i18next";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
