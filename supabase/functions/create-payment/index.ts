@@ -113,6 +113,7 @@ serve(async (req) => {
         metadata: {
           items: JSON.stringify(oneTime.slice(0, 10).map((i) => ({ name: (i.name || "").slice(0, 80), priceId: i.priceId, qty: i.quantity }))),
           idem_base: baseKey.slice(0, 40),
+          service_location: (inPersonLocation || "munich").slice(0, 60),
         },
       }, { idempotencyKey: oneTimeKey });
       urls.push({ url: session.url!, mode: "payment" });
