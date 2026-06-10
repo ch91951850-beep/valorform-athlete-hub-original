@@ -189,6 +189,8 @@ const Checkout = () => {
   };
 
   const formattedTotal = formatPrice(calculateTotal());
+  const hasSubscription = items.some(i => i.mode === "subscription");
+  const hasInPerson = items.some(i => i.mode !== "subscription");
 
   return (
     <div className="min-h-screen bg-background">
