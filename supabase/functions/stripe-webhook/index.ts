@@ -118,57 +118,64 @@ async function dispatch(
   });
 }
 
-// Branded receipt email — Resend direct (no auth dependency, runs reliably from webhook context).
-// Also BCCs the admin so the team always sees every confirmed purchase.
+// Branded receipt emails — routed through Lovable Emails (send-transactional-email).
+// Sends two emails: one to the client, one to the admin (with the client's email
+// embedded so the admin can reply/contact directly).
 async function sendBrandedReceipt(
-  _supabase: ReturnType<typeof createClient>,
-  args: { email: string; items: { name: string; price: string; duration?: string; quantity: number }[]; total: string },
+  supabase: ReturnType<typeof createClient>,
+  args: {
+    email: string;
+    customerName?: string | null;
+    items: { name: string; price: string; duration?: string; quantity: number }[];
+    total: string;
+    currency: string;
+    billingMode: "payment" | "subscription";
+    renewalDate?: string | null;
+    stripeSessionId?: string;
+  },
 ) {
+  const baseData = {
+    customerName: args.customerName || undefined,
+    items: args.items,
+    total: args.total,
+    currency: args.currency,
+    billingMode: args.billingMode,
+    renewalDate: args.renewalDate || null,
+  };
+
+  // Client receipt
   try {
-    const apiKey = Deno.env.get("RESEND_API_KEY");
-    if (!apiKey) { log("RESEND_API_KEY not set, skipping branded receipt"); return; }
-    const resend = new Resend(apiKey);
-    const date = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
-    const rows = args.items.map((it) => `
-      <tr>
-        <td style="padding:12px;border-bottom:1px solid #e5e7eb;">${escHtml(it.name)}</td>
-        <td style="padding:12px;border-bottom:1px solid #e5e7eb;text-align:center;">${escHtml(it.duration || "-")}</td>
-        <td style="padding:12px;border-bottom:1px solid #e5e7eb;text-align:center;">${it.quantity}</td>
-        <td style="padding:12px;border-bottom:1px solid #e5e7eb;text-align:right;">${escHtml(it.price)}</td>
-      </tr>`).join("");
-    const html = `<!DOCTYPE html><html><body style="font-family:Arial,sans-serif;max-width:700px;margin:0 auto;padding:40px;color:#333;">
-      <div style="text-align:center;border-bottom:3px solid #f97316;padding-bottom:20px;margin-bottom:30px;">
-        <h1 style="color:#f97316;margin:0;">VALORFORM</h1>
-        <p style="color:#666;margin:5px 0 0;">Built on Science. Driven by You</p>
-      </div>
-      <h2 style="text-align:center;">Payment Receipt</h2>
-      <p style="text-align:center;color:#666;">${date}</p>
-      <table style="width:100%;border-collapse:collapse;margin:20px 0;">
-        <thead><tr>
-          <th style="background:#f9fafb;padding:12px;text-align:left;border-bottom:2px solid #e5e7eb;">Item</th>
-          <th style="background:#f9fafb;padding:12px;text-align:center;border-bottom:2px solid #e5e7eb;">Duration</th>
-          <th style="background:#f9fafb;padding:12px;text-align:center;border-bottom:2px solid #e5e7eb;">Qty</th>
-          <th style="background:#f9fafb;padding:12px;text-align:right;border-bottom:2px solid #e5e7eb;">Price</th>
-        </tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
-      <div style="text-align:right;font-size:20px;font-weight:bold;color:#f97316;">Total: ${escHtml(args.total)}</div>
-      <p style="color:#16a34a;text-align:center;margin-top:24px;">Paid ✓ — Stripe will also send you their official receipt.</p>
-      <p style="color:#999;font-size:12px;text-align:center;margin-top:40px;border-top:1px solid #e5e7eb;padding-top:20px;">
-        Valorform © ${new Date().getFullYear()} • All rights reserved
-      </p>
-    </body></html>`;
-    await resend.emails.send({
-      from: "Valorform <onboarding@resend.dev>",
-      to: [args.email],
-      bcc: [ADMIN_EMAIL],
-      subject: "Your Valorform receipt",
-      html,
+    await supabase.functions.invoke("send-transactional-email", {
+      body: {
+        templateName: "purchase-receipt-client",
+        recipientEmail: args.email,
+        idempotencyKey: `receipt-client-${args.stripeSessionId || crypto.randomUUID()}`,
+        templateData: baseData,
+      },
     });
   } catch (e) {
-    log("Branded receipt send failed", { err: String(e) });
+    log("Client receipt invoke failed", { err: String(e) });
+  }
+
+  // Admin notification (includes client email so admin can contact directly)
+  try {
+    await supabase.functions.invoke("send-transactional-email", {
+      body: {
+        templateName: "purchase-receipt-admin",
+        recipientEmail: ADMIN_EMAIL,
+        idempotencyKey: `receipt-admin-${args.stripeSessionId || crypto.randomUUID()}`,
+        templateData: {
+          ...baseData,
+          customerEmail: args.email,
+          stripeSessionId: args.stripeSessionId,
+        },
+      },
+    });
+  } catch (e) {
+    log("Admin receipt invoke failed", { err: String(e) });
   }
 }
+
 
 // Refund / cancellation notification — call the dedicated function which is public (no auth).
 async function sendRefundNotification(
