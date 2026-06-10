@@ -110,14 +110,14 @@ const SUBSCRIPTION_PRICES: Record<string, Record<string, Record<number, string>>
 
 // Individual service price IDs (EUR, one-time)
 export const SERVICE_PRICES: Record<string, string> = {
-  "body-weight-test": "price_1TgVFWCG0ladOQmHOQDS82wQ", // €35 Body Composition
-  "fat-analysis":     "price_1TgVFGCG0ladOQmH6uCBRPTZ", // €49 Fat Analysis
-  "vo2max-test":             "",
-  "lactate-test":            "",
-  "performance-diagnostic":  "",
-  "lactate-vo2max-combo":    "",
-  "psychology-session":      "",
-  "evaluation":              "",
+  "body-weight-test":        "price_1TgVFWCG0ladOQmHOQDS82wQ", // €35
+  "fat-analysis":            "price_1TgVFGCG0ladOQmH6uCBRPTZ", // €49
+  "vo2max-test":             "price_1TggctCG0ladOQmHUAAf11Hn", // €149
+  "lactate-test":            "price_1Tggd0CG0ladOQmHmYg5nC3R", // €129
+  "performance-diagnostic":  "price_1Tggd1CG0ladOQmHPGc4s8FM", // €35
+  "lactate-vo2max-combo":    "price_1Tggd2CG0ladOQmHO7VTl2aR", // €229
+  "psychology-session":      "price_1TggcUCG0ladOQmHTOD4Gbpk", // €45
+  "evaluation":              "price_1Tggd3CG0ladOQmHag1TbIsw", // €1 booking fee
 };
 
 // Football single-session prices (EUR, one-time)
@@ -188,11 +188,17 @@ export function resolvePlan(
     if (/(mastery|no\. 9|blueprint)/.test(pl)) return null; // coming soon
   }
 
-  // Individual services
+  // Individual services — match by packType OR fall back to a name search
   if (catKey === "service") {
     const pl = packType.toLowerCase();
-    if (/(body|weight|composition)/.test(pl)) return { priceId: SERVICE_PRICES["body-weight-test"], mode: "payment" };
-    if (/(fat|fett|tłuszcz|vet)/.test(pl))     return { priceId: SERVICE_PRICES["fat-analysis"],     mode: "payment" };
+    if (/(body|weight|composition|skład)/.test(pl)) return { priceId: SERVICE_PRICES["body-weight-test"], mode: "payment" };
+    if (/(fat|fett|tłuszcz|vet)/.test(pl))           return { priceId: SERVICE_PRICES["fat-analysis"], mode: "payment" };
+    if (/combo|kombi/.test(pl))                      return { priceId: SERVICE_PRICES["lactate-vo2max-combo"], mode: "payment" };
+    if (/vo2/.test(pl))                              return { priceId: SERVICE_PRICES["vo2max-test"], mode: "payment" };
+    if (/lactat|mleczan/.test(pl))                   return { priceId: SERVICE_PRICES["lactate-test"], mode: "payment" };
+    if (/(diagnost|performance|wydaj)/.test(pl))     return { priceId: SERVICE_PRICES["performance-diagnostic"], mode: "payment" };
+    if (/(psych|mental)/.test(pl))                   return { priceId: SERVICE_PRICES["psychology-session"], mode: "payment" };
+    if (/(eval|assess|ocena|beoord|bewert)/.test(pl)) return { priceId: SERVICE_PRICES["evaluation"], mode: "payment" };
     return null;
   }
 
