@@ -117,7 +117,11 @@ const AdminPayments = () => {
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-7xl">
           <h1 className="text-4xl font-bold text-foreground mb-2">Payments Monitoring</h1>
-          <p className="text-muted-foreground mb-8">Active subscriptions, expirations, and failed payments across all currencies and plans.</p>
+          <p className="text-muted-foreground mb-4">Active subscriptions, expirations, and failed payments across all currencies and plans.</p>
+          <div className="flex flex-wrap gap-2 mb-8">
+            <Button size="sm" variant="outline" onClick={() => navigate("/admin/catalog-health")}>Catalog Health →</Button>
+            <Button size="sm" variant="outline" onClick={() => navigate("/admin/email-log")}>Email Delivery Log →</Button>
+          </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
             <StatCard icon={<Activity className="w-5 h-5" />} label="Active" value={String(stats.activeCount)} />
