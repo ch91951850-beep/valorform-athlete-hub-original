@@ -10,6 +10,12 @@ export interface TemplateEntry {
   displayName?: string
   previewData?: Record<string, unknown>
   to?: string | ((data: Record<string, unknown>) => string)
+  /**
+   * Mandatory transactional emails (e.g. payment receipts) bypass the
+   * suppression list and the unsubscribe footer. Buyers must always receive
+   * proof of payment regardless of marketing opt-out status.
+   */
+  mandatory?: boolean
 }
 
 export const TEMPLATES: Record<string, TemplateEntry> = {
