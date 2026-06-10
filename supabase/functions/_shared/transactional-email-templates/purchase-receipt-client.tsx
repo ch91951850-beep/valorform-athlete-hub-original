@@ -99,6 +99,7 @@ export const template = {
   component: Email,
   subject: 'Your Valorform receipt',
   displayName: 'Purchase receipt (client)',
+  mandatory: true,
   previewData: {
     customerName: 'Alex',
     items: [{ name: 'VO2 Max Test', price: '€149.00', quantity: 1, duration: '1 session' }],
@@ -106,3 +107,4 @@ export const template = {
     billingMode: 'payment',
   },
 } satisfies TemplateEntry
+

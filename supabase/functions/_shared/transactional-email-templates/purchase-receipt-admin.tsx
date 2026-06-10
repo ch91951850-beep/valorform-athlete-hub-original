@@ -114,6 +114,8 @@ export const template = {
     return `New purchase from ${who}${total ? ` — ${total}` : ''}`
   },
   displayName: 'Purchase receipt (admin)',
+  mandatory: true,
+  to: 'startupidea2026@gmail.com',
   previewData: {
     customerEmail: 'client@example.com',
     customerName: 'Alex Sample',

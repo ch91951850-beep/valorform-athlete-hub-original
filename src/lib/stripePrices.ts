@@ -263,3 +263,72 @@ export function getPremiumElitePriceId(packType: string, duration: string): stri
 export function getFootballSessionPriceId(packType: string, _sessions: string): string | null {
   return resolveFootballSession(packType)?.priceId ?? null;
 }
+
+// ============================================================
+// Catalog inventory (admin Catalog Health page)
+// ============================================================
+export interface CatalogItem {
+  id: string;
+  group: "Plan (one-off)" | "Plan (subscription)" | "Service" | "Football session";
+  label: string;
+  category: string;
+  packType?: string;
+  duration?: string;
+  monthsCount?: number;
+  priceId: string;
+  mode: BillingMode;
+}
+
+export function getCatalogItems(): CatalogItem[] {
+  const out: CatalogItem[] = [];
+
+  // One-off plans
+  for (const [cat, packs] of Object.entries(ONE_TIME_PLAN_PRICES)) {
+    for (const [pack, priceId] of Object.entries(packs)) {
+      out.push({
+        id: `plan:${cat}:${pack}:1`,
+        group: "Plan (one-off)",
+        label: `${cat} • ${pack} • 1 Month`,
+        category: cat, packType: pack, duration: "1 Month",
+        priceId, mode: "payment",
+      });
+    }
+  }
+  // Subscriptions
+  for (const [cat, packs] of Object.entries(SUBSCRIPTION_PRICES)) {
+    for (const [pack, byMonths] of Object.entries(packs)) {
+      for (const [months, priceId] of Object.entries(byMonths)) {
+        out.push({
+          id: `plan:${cat}:${pack}:${months}`,
+          group: "Plan (subscription)",
+          label: `${cat} • ${pack} • ${months} Months`,
+          category: cat, packType: pack, duration: `${months} Months`,
+          monthsCount: Number(months),
+          priceId, mode: "subscription",
+        });
+      }
+    }
+  }
+  // Individual services
+  for (const [id, priceId] of Object.entries(SERVICE_PRICES)) {
+    out.push({
+      id: `service:${id}`,
+      group: "Service",
+      label: id.replace(/-/g, " "),
+      category: "service",
+      priceId, mode: "payment",
+    });
+  }
+  // Football sessions
+  for (const [id, priceId] of Object.entries(FOOTBALL_SESSION_PRICES)) {
+    out.push({
+      id: `football:${id}`,
+      group: "Football session",
+      label: `Football • ${id}`,
+      category: "football", packType: id,
+      priceId, mode: "payment",
+    });
+  }
+  return out;
+}
+

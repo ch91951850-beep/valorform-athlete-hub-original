@@ -74,13 +74,38 @@ const Checkout = () => {
 
     const missing = stripeItems.filter(i => !i.priceId);
     if (missing.length > 0) {
+      const cartDump = items.map(i =>
+        `• ${i.name} (id=${i.id}, category=${i.category || "—"}, pack=${i.packType || "—"}, duration=${i.duration || "—"}, qty=${i.quantity})`
+      ).join("\n");
+      const failedDump = missing.map(m =>
+        `• ${m.name} (category=${m.category || "—"}, pack=${m.packType || "—"}, duration=${m.duration || "—"})`
+      ).join("\n");
+      const body = encodeURIComponent(
+        `Hi Valorform team,\n\nI couldn't complete a purchase because the items below aren't mapped to a Stripe price.\n\n` +
+        `Failing items:\n${failedDump}\n\nFull cart:\n${cartDump}\n\nMy email: ${email || "(not entered)"}\n\nThanks!`
+      );
+      const subject = encodeURIComponent(`Checkout error — ${missing.length} unmapped item(s)`);
+      const mailto = `mailto:startupidea2026@gmail.com?subject=${subject}&body=${body}`;
+
       toast({
-        title: "Some items cannot be processed",
-        description: `Please contact support for: ${missing.map(i => i.name).join(", ")}`,
+        title: `Can't purchase: ${missing.map(i => i.name).join(", ")}`,
+        description: (
+          <div className="space-y-2">
+            <p>The following item{missing.length > 1 ? "s aren't" : " isn't"} available for checkout right now:</p>
+            <ul className="text-xs list-disc pl-4">
+              {missing.map((m, idx) => (
+                <li key={idx}><span className="font-semibold">{m.name}</span> <span className="opacity-70">(id: {items.find(i => i.name === m.name)?.id || "unknown"})</span></li>
+              ))}
+            </ul>
+            <a href={mailto} className="inline-block underline font-medium">Contact support (pre-filled email)</a>
+          </div>
+        ),
         variant: "destructive",
+        duration: 15000,
       });
       return;
     }
+
 
     setIsLoading(true);
 
