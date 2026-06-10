@@ -197,7 +197,13 @@
     "redirecting": "Przekierowywanie do płatności",
     "newTabOpened": "Otwarto nową kartę dla bezpiecznej płatności.",
     "checkoutFailed": "Płatność nie powiodła się",
-    "tryAgain": "Spróbuj ponownie później."
+    "tryAgain": "Spróbuj ponownie później.",
+    "serviceLocation": "Lokalizacja usługi",
+    "serviceLocationHelp": "Wybierz, gdzie odbędą się sesje stacjonarne.",
+    "locationOnline": "Online (zdalnie)",
+    "locationOnlineNote": "Plany miesięczne są realizowane online.",
+    "locationMunich": "Monachium i okolice",
+    "selectLocation": "Wybierz lokalizację"
   },
   "reviews": {
     "title": "Studia Przypadków",

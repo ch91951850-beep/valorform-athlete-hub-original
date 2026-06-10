@@ -3,7 +3,7 @@
     "home": "Startseite",
     "whoAreWe": "Wer wir sind",
     "whatAreWeDoing": "Was wir tun",
-    "caseStudy": "Fallstudie",
+    "caseStudy": "Beurteilungen",
     "viewPlans": "Pläne ansehen",
     "viewAllPlans": "Alle Pläne ansehen",
     "newsletter": "Newsletter",
@@ -124,7 +124,7 @@
       "description": "Test der maximalen Sauerstoffverwertung"
     },
     "evaluation": {
-      "title": "Bewertung",
+      "title": "Evaluation",
       "description": "Umfassende Erstbewertung deines Fitness- und Leistungsniveaus"
     }
   },
@@ -174,7 +174,7 @@
     "home": "Startseite",
     "fitnessEnthusiastPlans": "Fitness-Enthusiast Pläne",
     "eliteAthletePlans": "Elite-Athleten Pläne",
-    "caseStudy": "Fallstudie",
+    "caseStudy": "Beurteilungen",
     "athleticTraining": "Athletiktraining",
     "followUs": "Folge Uns",
     "copyright": "© {{year}} Valorform. Alle Rechte vorbehalten."
@@ -197,10 +197,16 @@
     "redirecting": "Weiterleitung zur Zahlung",
     "newTabOpened": "Ein neuer Tab wurde für sichere Zahlung geöffnet.",
     "checkoutFailed": "Bezahlung fehlgeschlagen",
-    "tryAgain": "Bitte versuchen Sie es später erneut."
+    "tryAgain": "Bitte versuchen Sie es später erneut.",
+    "serviceLocation": "Servicestandort",
+    "serviceLocationHelp": "Wählen Sie, wo Ihre Vor-Ort-Sitzungen stattfinden sollen.",
+    "locationOnline": "Online (remote durchgeführt)",
+    "locationOnlineNote": "Monatspläne werden online durchgeführt.",
+    "locationMunich": "München und Umgebung",
+    "selectLocation": "Standort auswählen"
   },
   "reviews": {
-    "title": "Fallstudien",
+    "title": "Beurteilungen",
     "subtitle": "Echte Transformationen. Echte Athleten. Echte Ergebnisse.",
     "programDuration": "Programmdauer",
     "athletesTransformed": "Athleten transformiert",

@@ -59,10 +59,11 @@ serve(async (req) => {
     if (!stripeKey) throw new Error("STRIPE_SECRET_KEY is not set");
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
 
-    const { items, customerEmail, clientIdempotencyKey } = (await req.json()) as {
+    const { items, customerEmail, clientIdempotencyKey, inPersonLocation } = (await req.json()) as {
       items: ItemIn[];
       customerEmail?: string;
       clientIdempotencyKey?: string;
+      inPersonLocation?: string;
     };
     if (!items?.length || items.length > 50) throw new Error("Invalid items");
 
@@ -112,6 +113,7 @@ serve(async (req) => {
         metadata: {
           items: JSON.stringify(oneTime.slice(0, 10).map((i) => ({ name: (i.name || "").slice(0, 80), priceId: i.priceId, qty: i.quantity }))),
           idem_base: baseKey.slice(0, 40),
+          service_location: (inPersonLocation || "munich").slice(0, 60),
         },
       }, { idempotencyKey: oneTimeKey });
       urls.push({ url: session.url!, mode: "payment" });
@@ -159,6 +161,7 @@ serve(async (req) => {
             pack_type: first.packType || "",
             duration: first.duration || "",
             idem_base: baseKey.slice(0, 40),
+            service_location: "online",
           },
         }, { idempotencyKey: subKey });
         urls.push({ url: session.url!, mode: "subscription" });

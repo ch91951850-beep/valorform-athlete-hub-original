@@ -16,6 +16,13 @@ import { z } from "zod";
 import { useTranslation } from "react-i18next";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { MapPin, Globe } from "lucide-react";
+
+const LOCATION_OPTIONS = [
+  { value: "munich", labelKey: "checkout.locationMunich" },
+];
+const DEFAULT_LOCATION = LOCATION_OPTIONS[0].value;
 
 const emailSchema = z.string()
   .trim()
@@ -26,6 +33,7 @@ const Checkout = () => {
   const { t } = useTranslation();
   const { items, clearCart, removeItem } = useCart();
   const [email, setEmail] = useState("");
+  const [location, setLocation] = useState<string>(DEFAULT_LOCATION);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
   const navigate = useNavigate();
@@ -127,7 +135,7 @@ const Checkout = () => {
 
     try {
       const { data, error } = await supabase.functions.invoke("create-payment", {
-        body: { items: stripeItems, customerEmail: validatedEmail, clientIdempotencyKey: idempotencyKey },
+        body: { items: stripeItems, customerEmail: validatedEmail, clientIdempotencyKey: idempotencyKey, inPersonLocation: location },
       });
 
       if (error) throw error;
@@ -181,6 +189,8 @@ const Checkout = () => {
   };
 
   const formattedTotal = formatPrice(calculateTotal());
+  const hasSubscription = items.some(i => i.mode === "subscription");
+  const hasInPerson = items.some(i => i.mode !== "subscription");
 
   return (
     <div className="min-h-screen bg-background">
@@ -264,7 +274,44 @@ const Checkout = () => {
                     </p>
                   </div>
 
+                  <div className="space-y-2">
+                    <Label className="text-foreground flex items-center gap-2">
+                      <MapPin className="h-4 w-4" />
+                      {t("checkout.serviceLocation")}
+                    </Label>
+                    {hasInPerson && (
+                      <Select value={location} onValueChange={setLocation}>
+                        <SelectTrigger className="bg-background">
+                          <SelectValue placeholder={t("checkout.selectLocation")} />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {LOCATION_OPTIONS.map((opt) => (
+                            <SelectItem key={opt.value} value={opt.value}>
+                              {t(opt.labelKey)}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    )}
+                    {hasSubscription && (
+                      <div className="flex items-start gap-2 text-sm text-muted-foreground bg-muted/30 rounded-md p-3">
+                        <Globe className="h-4 w-4 mt-0.5 shrink-0" />
+                        <span>
+                          <span className="font-medium text-foreground">{t("checkout.locationOnline")}</span>
+                          <br />
+                          {t("checkout.locationOnlineNote")}
+                        </span>
+                      </div>
+                    )}
+                    {hasInPerson && (
+                      <p className="text-xs text-muted-foreground">
+                        {t("checkout.serviceLocationHelp")}
+                      </p>
+                    )}
+                  </div>
+
                   <div className="bg-muted/50 rounded-lg p-4">
+
                     <div className="flex items-center gap-2 text-sm text-muted-foreground">
                       <CreditCard className="h-4 w-4" />
                       <span>{t("checkout.securePayment")}</span>
