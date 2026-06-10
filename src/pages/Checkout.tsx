@@ -45,15 +45,25 @@ const Checkout = () => {
     const validatedEmail = emailResult.data;
 
     const stripeItems = items.map(item => {
-      // Resolve from price map if not pre-set
-      const resolved = (item.priceId && item.mode)
+      // 1. Already resolved on cart-add
+      let resolved = (item.priceId && item.mode)
         ? { priceId: item.priceId, mode: item.mode, monthsCount: item.monthsCount }
         : resolvePlan(item.category, item.packType || "", item.duration || "");
 
+      // 2. Fallback: known service id (e.g. "psychology-session", "vo2max-test")
+      if (!resolved?.priceId && SERVICE_PRICES[item.id]) {
+        resolved = { priceId: SERVICE_PRICES[item.id], mode: "payment" };
+      }
+
+      // 3. Fallback: an explicit priceId on the cart item without mode
+      if (!resolved?.priceId && item.priceId) {
+        resolved = { priceId: item.priceId, mode: item.mode || "payment", monthsCount: item.monthsCount };
+      }
+
       return {
-        priceId: resolved?.priceId || item.priceId,
-        mode: resolved?.mode || item.mode || "payment",
-        monthsCount: resolved?.monthsCount || item.monthsCount,
+        priceId: resolved?.priceId || "",
+        mode: resolved?.mode || "payment",
+        monthsCount: resolved?.monthsCount,
         quantity: item.quantity,
         name: item.name,
         category: item.category,
