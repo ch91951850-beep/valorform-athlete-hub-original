@@ -307,8 +307,13 @@ async function handleCheckoutCompleted(
     }
     await sendBrandedReceipt(supabase, {
       email,
+      customerName: session.customer_details?.name || null,
       items,
       total: formatMoney(amountCents, currency),
+      currency,
+      billingMode,
+      renewalDate: billingMode === "subscription" ? periodEnd : null,
+      stripeSessionId: session.id,
     });
   } catch (e) {
     log("Branded receipt prep failed", { err: String(e) });
