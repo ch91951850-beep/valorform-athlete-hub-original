@@ -197,7 +197,13 @@
     "redirecting": "Doorsturen naar betaling",
     "newTabOpened": "Er is een nieuw tabblad geopend voor veilige betaling.",
     "checkoutFailed": "Afrekenen mislukt",
-    "tryAgain": "Probeer het later opnieuw."
+    "tryAgain": "Probeer het later opnieuw.",
+    "serviceLocation": "Servicelocatie",
+    "serviceLocationHelp": "Kies waar je sessies op locatie plaatsvinden.",
+    "locationOnline": "Online (op afstand)",
+    "locationOnlineNote": "Maandplannen worden online gegeven.",
+    "locationMunich": "München en omgeving",
+    "selectLocation": "Kies een locatie"
   },
   "reviews": {
     "title": "Praktijkvoorbeelden",
