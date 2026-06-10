@@ -59,10 +59,11 @@ serve(async (req) => {
     if (!stripeKey) throw new Error("STRIPE_SECRET_KEY is not set");
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
 
-    const { items, customerEmail, clientIdempotencyKey } = (await req.json()) as {
+    const { items, customerEmail, clientIdempotencyKey, inPersonLocation } = (await req.json()) as {
       items: ItemIn[];
       customerEmail?: string;
       clientIdempotencyKey?: string;
+      inPersonLocation?: string;
     };
     if (!items?.length || items.length > 50) throw new Error("Invalid items");
 
