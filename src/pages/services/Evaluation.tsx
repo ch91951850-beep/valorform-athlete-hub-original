@@ -8,6 +8,7 @@ import evaluationImage from "@/assets/services/evaluation.jpg";
 import { Link } from "react-router-dom";
 import { useCart } from "@/contexts/CartContext";
 import { toast } from "sonner";
+import { SERVICE_PRICES } from "@/lib/stripePrices";
 import { useTranslation } from "react-i18next";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 
@@ -20,10 +21,11 @@ const Evaluation = () => {
     addItem({
       id: "evaluation",
       name: t("services.evaluation"),
-      price: "£0",
+      price: "£1",
       duration: "Single Session",
       category: "service",
       quantity: 1,
+      priceId: SERVICE_PRICES["evaluation"],
     });
     toast.success(t("common.addedToCart"));
   };
