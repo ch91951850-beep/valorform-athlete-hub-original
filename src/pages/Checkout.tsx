@@ -274,7 +274,44 @@ const Checkout = () => {
                     </p>
                   </div>
 
+                  <div className="space-y-2">
+                    <Label className="text-foreground flex items-center gap-2">
+                      <MapPin className="h-4 w-4" />
+                      {t("checkout.serviceLocation")}
+                    </Label>
+                    {hasInPerson && (
+                      <Select value={location} onValueChange={setLocation}>
+                        <SelectTrigger className="bg-background">
+                          <SelectValue placeholder={t("checkout.selectLocation")} />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {LOCATION_OPTIONS.map((opt) => (
+                            <SelectItem key={opt.value} value={opt.value}>
+                              {t(opt.labelKey)}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    )}
+                    {hasSubscription && (
+                      <div className="flex items-start gap-2 text-sm text-muted-foreground bg-muted/30 rounded-md p-3">
+                        <Globe className="h-4 w-4 mt-0.5 shrink-0" />
+                        <span>
+                          <span className="font-medium text-foreground">{t("checkout.locationOnline")}</span>
+                          <br />
+                          {t("checkout.locationOnlineNote")}
+                        </span>
+                      </div>
+                    )}
+                    {hasInPerson && (
+                      <p className="text-xs text-muted-foreground">
+                        {t("checkout.serviceLocationHelp")}
+                      </p>
+                    )}
+                  </div>
+
                   <div className="bg-muted/50 rounded-lg p-4">
+
                     <div className="flex items-center gap-2 text-sm text-muted-foreground">
                       <CreditCard className="h-4 w-4" />
                       <span>{t("checkout.securePayment")}</span>
