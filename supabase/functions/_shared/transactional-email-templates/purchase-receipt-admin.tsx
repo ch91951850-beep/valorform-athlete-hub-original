@@ -83,6 +83,10 @@ const Email = ({
               : ''}
           </Text>
 
+          <Text style={label}>Service location</Text>
+          <Text style={value}>{formatLocation(serviceLocation)}</Text>
+
+
           {stripeSessionId ? (
             <>
               <Text style={label}>Stripe session</Text>
