@@ -24,6 +24,17 @@ type Purchase = {
   months_count: number | null; status: string; period_start: string | null;
   period_end: string | null; created_at: string;
   stripe_subscription_id: string | null;
+  metadata: Record<string, unknown> | null;
+};
+
+const LOCATION_LABELS: Record<string, string> = {
+  munich: "Munich & area",
+  online: "Online",
+};
+const renderLocation = (p: { metadata: Record<string, unknown> | null; billing_mode: string }) => {
+  const raw = (p.metadata?.service_location as string) || (p.billing_mode === "subscription" ? "online" : "");
+  if (!raw) return "—";
+  return LOCATION_LABELS[raw] || raw;
 };
 type Failure = {
   id: string; user_email: string | null; amount_cents: number | null; currency: string | null;
@@ -182,6 +193,7 @@ const AdminPayments = () => {
                 <Table>
                   <TableHeader><TableRow>
                     <TableHead>Created</TableHead><TableHead>Customer</TableHead><TableHead>Plan</TableHead>
+                    <TableHead>Location</TableHead>
                     <TableHead>Mode</TableHead><TableHead>Amount</TableHead><TableHead>Status</TableHead><TableHead>Period end</TableHead>
                   </TableRow></TableHeader>
                   <TableBody>
@@ -190,13 +202,14 @@ const AdminPayments = () => {
                         <TableCell className="text-xs">{format(new Date(p.created_at), "PP")}</TableCell>
                         <TableCell className="text-xs">{p.user_email}</TableCell>
                         <TableCell className="text-xs">{p.plan_name || `${p.category} ${p.pack_type} ${p.duration}`}</TableCell>
+                        <TableCell className="text-xs"><Badge variant="outline">{renderLocation(p)}</Badge></TableCell>
                         <TableCell><Badge variant={p.billing_mode === "subscription" ? "default" : "secondary"}>{p.billing_mode}</Badge></TableCell>
                         <TableCell>{fmtMoney(p.amount_cents, p.currency)}{p.months_count ? `/mo×${p.months_count}` : ""}</TableCell>
                         <TableCell><StatusBadge status={p.status} /></TableCell>
                         <TableCell className="text-xs">{p.period_end ? format(new Date(p.period_end), "PP") : "—"}</TableCell>
                       </TableRow>
                     ))}
-                    {filtered.length === 0 && <TableRow><TableCell colSpan={7} className="text-center text-muted-foreground py-8">No purchases match filters.</TableCell></TableRow>}
+                    {filtered.length === 0 && <TableRow><TableCell colSpan={8} className="text-center text-muted-foreground py-8">No purchases match filters.</TableCell></TableRow>}
                   </TableBody>
                 </Table>
                 )}
