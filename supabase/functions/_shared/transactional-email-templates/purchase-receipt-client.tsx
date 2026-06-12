@@ -19,7 +19,15 @@ interface Props {
   orderDate?: string
   renewalDate?: string | null
   billingMode?: 'payment' | 'subscription'
+  serviceLocation?: string | null
 }
+
+const LOCATION_LABELS: Record<string, string> = {
+  munich: 'Munich and surrounding area (in person)',
+  online: 'Online (remote)',
+}
+const formatLocation = (loc?: string | null) =>
+  loc ? (LOCATION_LABELS[loc] || loc) : null
 
 const main = { backgroundColor: '#ffffff', fontFamily: 'Arial, sans-serif', color: '#1f2937' }
 const container = { maxWidth: '640px', margin: '0 auto', padding: '32px 24px' }
@@ -31,6 +39,7 @@ const muted = { color: '#6b7280', fontSize: '14px', margin: 0 }
 const rowStyle = { padding: '12px 0', borderBottom: '1px solid #e5e7eb', fontSize: '14px' }
 const totalRow = { padding: '16px 0', fontWeight: 700, fontSize: '18px', color: '#f97316', textAlign: 'right' as const }
 const noteBox = { background: '#f9fafb', borderRadius: '8px', padding: '16px', marginTop: '24px', fontSize: '14px', color: '#374151' }
+const actionBox = { background: '#fff7ed', border: '1px solid #fed7aa', borderRadius: '8px', padding: '16px', marginTop: '16px', fontSize: '14px', color: '#9a3412' }
 const footer = { color: '#9ca3af', fontSize: '12px', textAlign: 'center' as const, marginTop: '32px' }
 
 const Email = ({
