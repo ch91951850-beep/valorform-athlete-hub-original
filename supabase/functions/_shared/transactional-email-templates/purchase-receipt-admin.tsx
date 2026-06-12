@@ -21,7 +21,15 @@ interface Props {
   renewalDate?: string | null
   billingMode?: 'payment' | 'subscription'
   stripeSessionId?: string
+  serviceLocation?: string | null
 }
+
+const LOCATION_LABELS: Record<string, string> = {
+  munich: 'Munich and surrounding area (in person)',
+  online: 'Online (remote)',
+}
+const formatLocation = (loc?: string | null) =>
+  loc ? (LOCATION_LABELS[loc] || loc) : '—'
 
 const main = { backgroundColor: '#ffffff', fontFamily: 'Arial, sans-serif', color: '#111827' }
 const container = { maxWidth: '640px', margin: '0 auto', padding: '32px 24px' }
