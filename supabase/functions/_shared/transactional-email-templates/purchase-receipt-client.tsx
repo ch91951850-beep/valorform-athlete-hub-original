@@ -49,8 +49,10 @@ const Email = ({
   orderDate,
   renewalDate,
   billingMode = 'payment',
+  serviceLocation,
 }: Props) => {
   const date = orderDate || new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+  const locationLabel = formatLocation(serviceLocation)
   return (
     <Html lang="en" dir="ltr">
       <Head />
@@ -81,6 +83,14 @@ const Email = ({
 
           <Section style={totalRow}>Total: {total}</Section>
 
+          {locationLabel ? (
+            <Section style={noteBox}>
+              <Text style={{ margin: 0 }}>
+                <strong>Where you'll train:</strong> {locationLabel}
+              </Text>
+            </Section>
+          ) : null}
+
           {billingMode === 'subscription' && renewalDate ? (
             <Section style={noteBox}>
               <Text style={{ margin: 0 }}>
@@ -92,9 +102,17 @@ const Email = ({
             </Section>
           ) : null}
 
-          <Section style={noteBox}>
-            <Text style={{ margin: 0 }}>We'll be in touch within 24 hours to schedule your first session.</Text>
+          <Section style={actionBox}>
+            <Text style={{ margin: 0, fontWeight: 700 }}>One quick step — please reply with:</Text>
+            <Text style={{ margin: '8px 0 0' }}>
+              1. Your <strong>phone number</strong> (so we can reach you fast)<br />
+              2. The <strong>days and times you're available</strong> for your first session
+            </Text>
+            <Text style={{ margin: '8px 0 0', color: '#7c2d12' }}>
+              Just reply to this email or write to <strong>startupidea2026@gmail.com</strong> and we'll lock in your slot.
+            </Text>
           </Section>
+
 
           <Hr style={{ borderColor: '#e5e7eb', margin: '32px 0 12px' }} />
           <Text style={footer}>Valorform © {new Date().getFullYear()} • All rights reserved</Text>
