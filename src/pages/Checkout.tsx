@@ -22,7 +22,6 @@ import { MapPin, Globe } from "lucide-react";
 const LOCATION_OPTIONS = [
   { value: "munich", labelKey: "checkout.locationMunich" },
 ];
-const DEFAULT_LOCATION = LOCATION_OPTIONS[0].value;
 
 const emailSchema = z.string()
   .trim()
@@ -33,7 +32,7 @@ const Checkout = () => {
   const { t } = useTranslation();
   const { items, clearCart, removeItem } = useCart();
   const [email, setEmail] = useState("");
-  const [location, setLocation] = useState<string>(DEFAULT_LOCATION);
+  const [location, setLocation] = useState<string>("");
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
   const navigate = useNavigate();
