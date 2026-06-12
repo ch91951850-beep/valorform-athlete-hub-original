@@ -51,6 +51,7 @@ const Email = ({
   renewalDate,
   billingMode = 'payment',
   stripeSessionId,
+  serviceLocation,
 }: Props) => {
   const date = orderDate || new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
   return (
