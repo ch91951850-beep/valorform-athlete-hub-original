@@ -22,7 +22,6 @@ import { MapPin, Globe } from "lucide-react";
 const LOCATION_OPTIONS = [
   { value: "munich", labelKey: "checkout.locationMunich" },
 ];
-const DEFAULT_LOCATION = LOCATION_OPTIONS[0].value;
 
 const emailSchema = z.string()
   .trim()
@@ -33,7 +32,7 @@ const Checkout = () => {
   const { t } = useTranslation();
   const { items, clearCart, removeItem } = useCart();
   const [email, setEmail] = useState("");
-  const [location, setLocation] = useState<string>(DEFAULT_LOCATION);
+  const [location, setLocation] = useState<string>("");
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
   const navigate = useNavigate();
@@ -51,6 +50,20 @@ const Checkout = () => {
     }
 
     const validatedEmail = emailResult.data;
+
+    const hasInPersonItems = items.some(i => i.mode !== "subscription");
+    if (hasInPersonItems && !location) {
+      toast({
+        title: t("checkout.locationRequiredTitle", "Please choose a location"),
+        description: t(
+          "checkout.locationRequiredDesc",
+          "In-person services need a training location before checkout."
+        ),
+        variant: "destructive",
+      });
+      return;
+    }
+
 
     const stripeItems = items.map(item => {
       // 1. Already resolved on cart-add

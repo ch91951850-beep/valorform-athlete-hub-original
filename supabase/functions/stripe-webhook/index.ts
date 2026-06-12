@@ -132,6 +132,7 @@ async function sendBrandedReceipt(
     billingMode: "payment" | "subscription";
     renewalDate?: string | null;
     stripeSessionId?: string;
+    serviceLocation?: string | null;
   },
 ) {
   const baseData = {
@@ -141,6 +142,7 @@ async function sendBrandedReceipt(
     currency: args.currency,
     billingMode: args.billingMode,
     renewalDate: args.renewalDate || null,
+    serviceLocation: args.serviceLocation || null,
   };
 
   // Client receipt
@@ -157,7 +159,6 @@ async function sendBrandedReceipt(
     log("Client receipt invoke failed", { err: String(e) });
   }
 
-  // Admin notification (includes client email so admin can contact directly)
   try {
     await supabase.functions.invoke("send-transactional-email", {
       body: {
@@ -305,6 +306,7 @@ async function handleCheckoutCompleted(
         duration: meta.duration || undefined,
       }];
     }
+    const serviceLocation = (meta.service_location as string) || (billingMode === "subscription" ? "online" : null);
     await sendBrandedReceipt(supabase, {
       email,
       customerName: session.customer_details?.name || null,
@@ -314,6 +316,7 @@ async function handleCheckoutCompleted(
       billingMode,
       renewalDate: billingMode === "subscription" ? periodEnd : null,
       stripeSessionId: session.id,
+      serviceLocation,
     });
   } catch (e) {
     log("Branded receipt prep failed", { err: String(e) });

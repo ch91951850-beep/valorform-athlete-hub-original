@@ -19,7 +19,15 @@ interface Props {
   orderDate?: string
   renewalDate?: string | null
   billingMode?: 'payment' | 'subscription'
+  serviceLocation?: string | null
 }
+
+const LOCATION_LABELS: Record<string, string> = {
+  munich: 'Munich and surrounding area (in person)',
+  online: 'Online (remote)',
+}
+const formatLocation = (loc?: string | null) =>
+  loc ? (LOCATION_LABELS[loc] || loc) : null
 
 const main = { backgroundColor: '#ffffff', fontFamily: 'Arial, sans-serif', color: '#1f2937' }
 const container = { maxWidth: '640px', margin: '0 auto', padding: '32px 24px' }
@@ -31,6 +39,7 @@ const muted = { color: '#6b7280', fontSize: '14px', margin: 0 }
 const rowStyle = { padding: '12px 0', borderBottom: '1px solid #e5e7eb', fontSize: '14px' }
 const totalRow = { padding: '16px 0', fontWeight: 700, fontSize: '18px', color: '#f97316', textAlign: 'right' as const }
 const noteBox = { background: '#f9fafb', borderRadius: '8px', padding: '16px', marginTop: '24px', fontSize: '14px', color: '#374151' }
+const actionBox = { background: '#fff7ed', border: '1px solid #fed7aa', borderRadius: '8px', padding: '16px', marginTop: '16px', fontSize: '14px', color: '#9a3412' }
 const footer = { color: '#9ca3af', fontSize: '12px', textAlign: 'center' as const, marginTop: '32px' }
 
 const Email = ({
@@ -40,8 +49,10 @@ const Email = ({
   orderDate,
   renewalDate,
   billingMode = 'payment',
+  serviceLocation,
 }: Props) => {
   const date = orderDate || new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+  const locationLabel = formatLocation(serviceLocation)
   return (
     <Html lang="en" dir="ltr">
       <Head />
@@ -72,6 +83,14 @@ const Email = ({
 
           <Section style={totalRow}>Total: {total}</Section>
 
+          {locationLabel ? (
+            <Section style={noteBox}>
+              <Text style={{ margin: 0 }}>
+                <strong>Where you'll train:</strong> {locationLabel}
+              </Text>
+            </Section>
+          ) : null}
+
           {billingMode === 'subscription' && renewalDate ? (
             <Section style={noteBox}>
               <Text style={{ margin: 0 }}>
@@ -83,9 +102,17 @@ const Email = ({
             </Section>
           ) : null}
 
-          <Section style={noteBox}>
-            <Text style={{ margin: 0 }}>We'll be in touch within 24 hours to schedule your first session.</Text>
+          <Section style={actionBox}>
+            <Text style={{ margin: 0, fontWeight: 700 }}>One quick step — please reply with:</Text>
+            <Text style={{ margin: '8px 0 0' }}>
+              1. Your <strong>phone number</strong> (so we can reach you fast)<br />
+              2. The <strong>days and times you're available</strong> for your first session
+            </Text>
+            <Text style={{ margin: '8px 0 0', color: '#7c2d12' }}>
+              Just reply to this email or write to <strong>startupidea2026@gmail.com</strong> and we'll lock in your slot.
+            </Text>
           </Section>
+
 
           <Hr style={{ borderColor: '#e5e7eb', margin: '32px 0 12px' }} />
           <Text style={footer}>Valorform © {new Date().getFullYear()} • All rights reserved</Text>
