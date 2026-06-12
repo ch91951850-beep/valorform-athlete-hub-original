@@ -51,6 +51,20 @@ const Checkout = () => {
 
     const validatedEmail = emailResult.data;
 
+    const hasInPersonItems = items.some(i => i.mode !== "subscription");
+    if (hasInPersonItems && !location) {
+      toast({
+        title: t("checkout.locationRequiredTitle", "Please choose a location"),
+        description: t(
+          "checkout.locationRequiredDesc",
+          "In-person services need a training location before checkout."
+        ),
+        variant: "destructive",
+      });
+      return;
+    }
+
+
     const stripeItems = items.map(item => {
       // 1. Already resolved on cart-add
       let resolved = (item.priceId && item.mode)
