@@ -3,7 +3,7 @@
     "home": "Startseite",
     "whoAreWe": "Wer wir sind",
     "whatAreWeDoing": "Was wir tun",
-    "caseStudy": "Beurteilungen",
+    "caseStudy": "Fallstudien",
     "viewPlans": "Pläne ansehen",
     "viewAllPlans": "Alle Pläne ansehen",
     "newsletter": "Newsletter",
@@ -29,7 +29,7 @@
     "evaluation": "Evaluation"
   },
   "hero": {
-    "title": "Auf Wissenschaft gebaut.",
+    "title": "Wissenschaftlich fundiert.",
     "subtitle": "Von dir angetrieben",
     "cta": "Jetzt starten"
   },
@@ -38,7 +38,7 @@
     "description": "Valorform ist ein leistungsorientiertes Trainingsunternehmen, das sich der Aufgabe verschrieben hat, Einzelpersonen und Athleten zu helfen, ihr volles Potenzial durch wissenschaftlich fundierte Methoden und personalisierte Programme zu erreichen.",
     "mission": {
       "title": "Unsere Mission",
-      "text": "Jedes Individuum mit den Werkzeugen und dem Wissen zu befähigen, seine körperliche Leistung zu transformieren. Wir existieren, um durch das Rauschen zu schneiden und Ergebnisse zu liefern, die wirklich anhalten."
+      "text": "Jedes Individuum mit den Werkzeugen und dem Wissen zu befähigen, seine körperliche Leistung zu transformieren. Wir existieren, um den Lärm auszublenden und Ergebnisse zu liefern, die wirklich nachhaltig sind."
     },
     "team": {
       "title": "Expertenteam",
@@ -168,13 +168,13 @@
     "title": "Kontaktiere Uns"
   },
   "footer": {
-    "tagline": "Auf Wissenschaft gebaut. Von dir angetrieben",
+    "tagline": "Wissenschaftlich fundiert. Von dir angetrieben",
     "description": "Elite-Trainingsprogramme, die Sportwissenschaft mit personalisiertem Coaching für Spitzenleistung verbinden.",
     "quickLinks": "Schnelllinks",
     "home": "Startseite",
     "fitnessEnthusiastPlans": "Fitness-Enthusiast Pläne",
     "eliteAthletePlans": "Elite-Athleten Pläne",
-    "caseStudy": "Beurteilungen",
+    "caseStudy": "Fallstudien",
     "athleticTraining": "Athletiktraining",
     "followUs": "Folge Uns",
     "copyright": "© {{year}} Valorform. Alle Rechte vorbehalten."
