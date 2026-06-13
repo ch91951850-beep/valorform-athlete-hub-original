@@ -109,7 +109,7 @@ serve(async (req) => {
         success_url: `${origin}/payment-success?session_id={CHECKOUT_SESSION_ID}${email ? `&email=${encodeURIComponent(email)}` : ""}`,
         cancel_url: `${origin}/payment-failed?reason=canceled`,
         billing_address_collection: "required",
-        payment_method_types: ["card", "link"],
+        payment_method_types: ["card", "link", "paypal"],
         metadata: {
           items: JSON.stringify(oneTime.slice(0, 10).map((i) => ({ name: (i.name || "").slice(0, 80), priceId: i.priceId, qty: i.quantity }))),
           idem_base: baseKey.slice(0, 40),
@@ -152,7 +152,7 @@ serve(async (req) => {
           success_url: `${origin}/payment-success?session_id={CHECKOUT_SESSION_ID}${email ? `&email=${encodeURIComponent(email)}` : ""}`,
           cancel_url: `${origin}/payment-failed?reason=canceled`,
           billing_address_collection: "required",
-          payment_method_types: ["card", "link"],
+          payment_method_types: ["card", "link", "paypal"],
           metadata: {
             monthsCount: String(months),
             priceId: first.priceId,
