@@ -81,11 +81,13 @@ const handler = async (req: Request): Promise<Response> => {
       headers: { "Content-Type": "application/json", ...corsHeaders },
     });
   }
+  let callerEmail: string | undefined;
   {
     const token = authHeader.replace("Bearer ", "");
     const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { global: { headers: { Authorization: authHeader } } });
     const { data, error } = await sb.auth.getClaims(token);
-    if (error || !data?.claims?.sub) {
+    callerEmail = data?.claims?.email as string | undefined;
+    if (error || !data?.claims?.sub || !callerEmail) {
       return new Response(JSON.stringify({ error: "Unauthorized" }), {
         status: 401,
         headers: { "Content-Type": "application/json", ...corsHeaders },
@@ -96,7 +98,10 @@ const handler = async (req: Request): Promise<Response> => {
   try {
     logStep("Function started");
 
-    const { customerEmail, customerName, items, total, orderDate }: OrderConfirmationRequest = await req.json();
+    const { customerName, items, total, orderDate }: OrderConfirmationRequest = await req.json();
+    // Always use the authenticated caller's email — prevents sending fake order
+    // confirmations to arbitrary recipients.
+    const customerEmail = callerEmail;
     logStep("Request parsed", { itemCount: items?.length });
 
     // Validate email format

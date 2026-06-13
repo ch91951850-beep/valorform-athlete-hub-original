@@ -60,7 +60,8 @@ const handler = async (req: Request): Promise<Response> => {
     global: { headers: { Authorization: authHeader } },
   });
   const { data: claims, error: authErr } = await supabase.auth.getClaims(token);
-  if (authErr || !claims?.claims?.sub) {
+  const callerEmail = claims?.claims?.email as string | undefined;
+  if (authErr || !claims?.claims?.sub || !callerEmail) {
     return new Response(JSON.stringify({ error: "Unauthorized" }), {
       status: 401,
       headers: { "Content-Type": "application/json", ...corsHeaders },
@@ -70,13 +71,15 @@ const handler = async (req: Request): Promise<Response> => {
   try {
     const {
       bookingId,
-      userEmail,
       userName,
       sessionType,
       sessionDate,
       sessionTime,
       notes,
     }: BookingNotificationRequest = await req.json();
+    // Ignore any caller-supplied email — always use the authenticated user's email
+    // to prevent attackers sending booking emails to arbitrary recipients.
+    const userEmail = callerEmail;
 
     const sessionLabel = sessionTypeLabels[sessionType] || sessionType;
     const formattedDate = new Date(sessionDate).toLocaleDateString("en-US", {

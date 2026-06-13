@@ -25,14 +25,33 @@ function generateToken(): string {
     .join('')
 }
 
-// Auth note: this function uses verify_jwt = true in config.toml, so Supabase's
-// gateway validates the caller's JWT (anon or service_role) before the request
-// reaches this code. No in-function auth check is needed.
+// Auth: only service_role callers (other edge functions) may dispatch templates.
+// The anon JWT is public, so accepting it would allow anyone to send Valorform-branded
+// emails to arbitrary recipients (template phishing). We parse the JWT and reject
+// anything that isn't role=service_role.
+function isServiceRole(req: Request): boolean {
+  try {
+    const auth = req.headers.get('Authorization') || ''
+    const token = auth.replace(/^Bearer\s+/i, '')
+    if (!token) return false
+    const payload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')))
+    return payload?.role === 'service_role'
+  } catch {
+    return false
+  }
+}
 
 Deno.serve(async (req) => {
   // Handle CORS preflight
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders })
+  }
+
+  if (!isServiceRole(req)) {
+    return new Response(
+      JSON.stringify({ error: 'Forbidden: service_role required' }),
+      { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+    )
   }
 
   const supabaseUrl = Deno.env.get('SUPABASE_URL')

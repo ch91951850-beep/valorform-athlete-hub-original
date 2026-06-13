@@ -25,14 +25,36 @@ const cors = (origin: string | null) => {
 const esc = (t: string) => t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 
+// Only service_role callers (stripe-webhook) may trigger refund / cancellation emails.
+// Without this check, anonymous attackers could send Valorform-branded refund emails
+// to any address (phishing). The anon JWT is public, so we must check role explicitly.
+function isServiceRole(req: Request): boolean {
+  try {
+    const auth = req.headers.get("Authorization") || "";
+    const token = auth.replace(/^Bearer\s+/i, "");
+    if (!token) return false;
+    const payload = JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+    return payload?.role === "service_role";
+  } catch {
+    return false;
+  }
+}
+
 serve(async (req) => {
   const corsHeaders = cors(req.headers.get("origin"));
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+
+  if (!isServiceRole(req)) {
+    return new Response(JSON.stringify({ error: "Forbidden: service_role required" }), {
+      status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
 
   try {
     const { email, amount, reason } = await req.json() as { email: string; amount: string; reason: "refund" | "cancellation" };
     if (!email || !emailRegex.test(email)) throw new Error("Invalid email");
     if (!["refund", "cancellation"].includes(reason)) throw new Error("Invalid reason");
+
 
     const title = reason === "refund" ? "Your refund has been processed" : "Your subscription has been cancelled";
     const intro = reason === "refund"
