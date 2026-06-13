@@ -42,7 +42,7 @@ const timeSlots = [
 ];
 
 export const SessionBooking = ({ trigger }: SessionBookingProps) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { user } = useUserProfile();
   const [open, setOpen] = useState(false);
   const [date, setDate] = useState<Date | undefined>();
@@ -80,6 +80,7 @@ export const SessionBooking = ({ trigger }: SessionBookingProps) => {
         session_date: format(date, "yyyy-MM-dd"),
         session_time: time,
         notes: notes || null,
+        language: i18n.language?.slice(0, 2) || "en",
       }).select().single();
 
       if (error) throw error;
@@ -101,6 +102,7 @@ export const SessionBooking = ({ trigger }: SessionBookingProps) => {
             sessionDate: format(date, "yyyy-MM-dd"),
             sessionTime: time,
             notes: notes || undefined,
+            language: i18n.language,
           },
         });
       } catch (emailError) {

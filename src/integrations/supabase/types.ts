@@ -356,6 +356,7 @@ export type Database = {
         Row: {
           created_at: string
           id: string
+          language: string
           notes: string | null
           session_date: string
           session_time: string
@@ -367,6 +368,7 @@ export type Database = {
         Insert: {
           created_at?: string
           id?: string
+          language?: string
           notes?: string | null
           session_date: string
           session_time: string
@@ -378,6 +380,7 @@ export type Database = {
         Update: {
           created_at?: string
           id?: string
+          language?: string
           notes?: string | null
           session_date?: string
           session_time?: string

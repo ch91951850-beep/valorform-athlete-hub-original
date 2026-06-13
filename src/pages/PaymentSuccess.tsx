@@ -20,7 +20,7 @@ const emailSchema = z.string()
   .max(254);
 
 const PaymentSuccess = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { items, clearCart } = useCart();
@@ -168,6 +168,7 @@ const PaymentSuccess = () => {
               quantity: item.quantity,
             })),
             total: totalStr,
+            language: i18n.language,
           },
         });
 

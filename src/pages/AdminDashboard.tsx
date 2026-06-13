@@ -181,6 +181,7 @@ const AdminDashboard = () => {
                 sessionDate: booking.session_date,
                 sessionTime: booking.session_time,
                 notes: booking.notes,
+                language: (booking as { language?: string }).language || "en",
               },
             });
             console.log("Confirmation email sent");

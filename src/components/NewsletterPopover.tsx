@@ -43,7 +43,7 @@ const motivationalQuotes = [
 ];
 
 export const NewsletterPopover = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [email, setEmail] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isSubscribed, setIsSubscribed] = useState(false);
@@ -103,7 +103,7 @@ export const NewsletterPopover = () => {
 
       // Send confirmation email via edge function
       const { error: emailError } = await supabase.functions.invoke("send-newsletter-confirmation", {
-        body: { email: validatedEmail },
+        body: { email: validatedEmail, language: i18n.language },
       });
 
       if (emailError) {
