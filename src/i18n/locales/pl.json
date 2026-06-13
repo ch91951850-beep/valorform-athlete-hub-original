@@ -787,9 +787,9 @@
   "supportChat": {
     "title": "Wsparcie AI",
     "alwaysOnline": "Zawsze Online",
-    "welcome": "👋 Witamy w Valorform AI Support! Jestem tutaj, aby pomóc Ci znaleźć idealny plan treningowy i odpowiedzieć na wszystkie pytania. Co chciałbyś wiedzieć?",
-    "askAnything": "Zapytaj mnie o cokolwiek...",
-    "poweredBy": "Powered by AI • Dla złożonych zapytań odwiedź Kontakt",
+    "welcome": "Cześć, jestem asystentem AI Valorform. Powiedz, czego potrzebujesz – plany, ceny, rezerwacje, konto, płatności – i podam Ci odpowiedź.",
+    "askAnything": "Wpisz swoje pytanie…",
+    "poweredBy": "Valorform AI • Czego nie rozwiążę: support@valorform.com",
     "quickQuestions": "Szybkie pytania:",
     "plans": "Plany",
     "pricing": "Cennik",
@@ -805,7 +805,7 @@
     "fitnessResponse": "Plany dla entuzjastów fitnessu są idealne dla początkujących lub osób chcących ustrukturyzowanego treningu:\n\n**Wybierz pakiety:**\n- 1-Pakiet: Trening LUB Odżywianie LUB Psychologia\n- 2-Pakiet: Dowolne dwa z powyższych\n- 3-Pakiet: Wszystkie trzy połączone\n\n**Okresy:** 1, 3, 6 lub 12 miesięcy\n\nTo elastyczne podejście pozwala skupić się na tym, co najważniejsze, zachowując przystępność cenową. Gotowy, żeby zacząć?",
     "contactResponse": "Aby uzyskać spersonalizowaną pomoc, odwiedź naszą sekcję Kontakt na dole każdej strony. Mamy dedykowane formularze dla:\n\n- Entuzjastów fitnessu\n- Elitarnych sportowców\n- Piłkarzy\n\nMożesz też napisać do nas na: startupidea2026@gmail.com\n\nCzy mogę Ci jeszcze w czymś pomóc przed bezpośrednim kontaktem?",
     "howItWorksResponse": "Rozpoczęcie jest proste:\n\n1. **Wybierz plan** – Przeglądaj nasze opcje Fitness, Elite lub Trening piłkarski\n2. **Wybierz opcje** – Określ swoje obszary treningowe i okres\n3. **Dodaj do koszyka** – Sprawdź swój wybór\n4. **Zakończ zakup** – Skorzystaj z naszych bezpiecznych opcji płatności\n5. **Zacznij** – Skontaktujemy się z Tobą, aby zaplanować pierwszą sesję\n\nPotrzebujesz pomocy w wyborze odpowiedniego planu? Mogę Cię poprowadzić!",
-    "defaultResponse": "Chętnie Ci w tym pomogę! Dla szczegółowych informacji o Twoich konkretnych potrzebach polecam odwiedzić nasz formularz kontaktowy, gdzie nasz zespół zapewni spersonalizowaną pomoc.\n\nMożesz też przeglądać:\n- **Zobacz plany** – Wszystkie dostępne opcje treningowe\n- **Co robimy** – Dowiedz się więcej o naszych usługach\n- **Opinie** – Zobacz, co mówią nasi klienci\n\nCzy jest coś konkretnego dotyczącego naszych planów lub usług, w czym mogę pomóc?"
+    "defaultResponse": "Oto, co mogę zrobić od razu:\n\n• Zarekomendować plan dopasowany do Twojego celu\n• Wyjaśnić ceny, sesje i zasady\n• Przeprowadzić Cię przez rezerwację, płatność lub konto\n\nPodaj kilka szczegółów, a zajmę się resztą. Sprawy konta: support@valorform.com."
   },
   "dashboard": {
     "title": "Mój Panel",
