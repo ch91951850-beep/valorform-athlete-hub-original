@@ -106,7 +106,7 @@ const Checkout = () => {
         `Failing items:\n${failedDump}\n\nFull cart:\n${cartDump}\n\nMy email: ${email || "(not entered)"}\n\nThanks!`
       );
       const subject = encodeURIComponent(`Checkout error — ${missing.length} unmapped item(s)`);
-      const mailto = `mailto:startupidea2026@gmail.com?subject=${subject}&body=${body}`;
+      const mailto = `mailto:support@valorform.com?subject=${subject}&body=${body}`;
 
       toast({
         title: `Can't purchase: ${missing.map(i => i.name).join(", ")}`,
