@@ -100,11 +100,13 @@ const handler = async (req: Request): Promise<Response> => {
   try {
     logStep("Function started");
 
-    const { customerName, items, total, orderDate }: OrderConfirmationRequest = await req.json();
+    const { customerName, items, total, orderDate, language }: OrderConfirmationRequest = await req.json();
     // Always use the authenticated caller's email — prevents sending fake order
     // confirmations to arbitrary recipients.
     const customerEmail = callerEmail;
-    logStep("Request parsed", { itemCount: items?.length });
+    const lang = normalizeLang(language);
+    const t = orderConfirmation[lang];
+    logStep("Request parsed", { itemCount: items?.length, lang });
 
     // Validate email format
     if (!customerEmail || typeof customerEmail !== "string" || customerEmail.length > 254 || !emailRegex.test(customerEmail)) {
@@ -129,7 +131,7 @@ const handler = async (req: Request): Promise<Response> => {
 
     logStep("Sending to", { maskedEmail: maskEmail(sanitizedEmail) });
 
-    const formattedDate = orderDate || new Date().toLocaleDateString('en-GB', {
+    const formattedDate = orderDate || new Date().toLocaleDateString(dateLocale(lang), {
       day: 'numeric',
       month: 'long',
       year: 'numeric'
