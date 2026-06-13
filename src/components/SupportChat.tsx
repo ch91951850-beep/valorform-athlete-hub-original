@@ -1,12 +1,13 @@
 import { useState, useEffect, useRef } from "react";
-import { MessageCircle, X, Send, Sparkles } from "lucide-react";
+import { MessageCircle, X, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
-
 import { Badge } from "@/components/ui/badge";
 import { useTranslation } from "react-i18next";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "@/hooks/use-toast";
 
 interface Message {
   id: number;
@@ -21,20 +22,16 @@ export const SupportChat = () => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState("");
   const [isTyping, setIsTyping] = useState(false);
-  // Locks the chat session to the language active when the chat was opened.
-  // Stays stable even if the user switches website language or currency mid-chat.
   const [sessionLang, setSessionLang] = useState<string | null>(null);
-  
   const scrollRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  // Translator fixed to the session language (falls back to current language until session starts)
   const tt = (key: string): string =>
     i18n.getFixedT(sessionLang || i18n.language)(key);
 
-  // Initialize welcome message + lock language when chat opens
   useEffect(() => {
     if (isOpen && messages.length === 0) {
-      const lang = i18n.language;
+      const lang = (i18n.language || "en").slice(0, 2);
       setSessionLang(lang);
       setMessages([
         {
@@ -44,14 +41,11 @@ export const SupportChat = () => {
           timestamp: new Date(),
         },
       ]);
+      setTimeout(() => inputRef.current?.focus(), 100);
     }
-    if (!isOpen && messages.length === 0) {
-      // Allow next opening to pick up the then-current language
-      setSessionLang(null);
-    }
+    if (!isOpen && messages.length === 0) setSessionLang(null);
   }, [isOpen, i18n, messages.length]);
 
-  // Manual reset when the user closes the chat fully
   const handleClose = () => {
     setIsOpen(false);
     setMessages([]);
@@ -59,84 +53,73 @@ export const SupportChat = () => {
   };
 
   useEffect(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollIntoView({ behavior: "smooth" });
-    }
-  }, [messages]);
+    scrollRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, isTyping]);
 
-  const knowledgeBase = {
-    pricing: {
-      keywords: ["price", "cost", "how much", "pricing", "payment", "pay", "expensive", "cheap", "afford", "preis", "kosten", "kostet", "cena", "kosztuje", "ile", "prijs", "kost"],
-      response: tt("supportChat.pricingResponse")
-    },
-    plans: {
-      keywords: ["plan", "package", "membership", "subscription", "choose", "which plan", "what plan", "recommend", "paket", "pakiet", "abonnement", "pläne", "plany", "plannen"],
-      response: tt("supportChat.plansResponse")
-    },
-    services: {
-      keywords: ["service", "offer", "what do you do", "training type", "evaluation", "test", "analysis", "dienst", "usługi", "angebot", "diensten"],
-      response: tt("supportChat.servicesResponse")
-    },
-    football: {
-      keywords: ["football", "soccer", "footballer", "pitch", "match", "game", "fußball", "piłka", "voetbal", "piłkarski"],
-      response: tt("supportChat.footballResponse")
-    },
-    elite: {
-      keywords: ["elite", "athlete", "professional", "advanced", "serious", "committed", "elitarny", "profi", "elitär", "atleet"],
-      response: tt("supportChat.eliteResponse")
-    },
-    fitness: {
-      keywords: ["fitness", "beginner", "normal", "enthusiast", "general fitness", "anfänger", "początkujący", "beginner"],
-      response: tt("supportChat.fitnessResponse")
-    },
-    contact: {
-      keywords: ["contact", "reach", "email", "phone", "speak", "talk", "human", "person", "kontakt", "kontaktieren", "kontaktformular"],
-      response: tt("supportChat.contactResponse")
-    },
-    howItWorks: {
-      keywords: ["how does it work", "how to start", "process", "first step", "sign up", "wie funktioniert", "jak zacząć", "hoe werkt", "anfangen", "starten", "beginnen"],
-      response: tt("supportChat.howItWorksResponse")
-    }
+  const sendToAI = async (history: Message[]) => {
+    const payload = {
+      lang: sessionLang || i18n.language || "en",
+      messages: history.map((m) => ({
+        role: m.sender === "user" ? "user" : "assistant",
+        content: m.text,
+      })),
+    };
+
+    const { data, error } = await supabase.functions.invoke("support-chat", {
+      body: payload,
+    });
+
+    if (error) throw error;
+    if (data?.error) throw new Error(data.error);
+    return (data?.reply as string) || "";
   };
 
-  const findBestResponse = (userMessage: string): string => {
-    const lowerMessage = userMessage.toLowerCase();
-    
-    for (const [key, value] of Object.entries(knowledgeBase)) {
-      if (value.keywords.some(keyword => lowerMessage.includes(keyword))) {
-        return value.response;
-      }
-    }
-    
-    return tt("supportChat.defaultResponse");
-  };
-
-  const handleSendMessage = (text?: string) => {
+  const handleSendMessage = async (text?: string) => {
     const messageText = (text ?? inputValue).trim();
-    if (!messageText) return;
+    if (!messageText || isTyping) return;
 
-    const newMessage: Message = {
-      id: messages.length + 1,
+    const userMsg: Message = {
+      id: Date.now(),
       text: messageText,
       sender: "user",
       timestamp: new Date(),
     };
-
-    setMessages((prev) => [...prev, newMessage]);
+    const next = [...messages, userMsg];
+    setMessages(next);
     setInputValue("");
     setIsTyping(true);
 
-    setTimeout(() => {
-      const aiResponse = findBestResponse(messageText);
-      const supportResponse: Message = {
-        id: Date.now(),
-        text: aiResponse,
-        sender: "support",
-        timestamp: new Date(),
-      };
-      setMessages((prev) => [...prev, supportResponse]);
+    try {
+      const reply = await sendToAI(next);
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: Date.now() + 1,
+          text: reply || tt("supportChat.defaultResponse"),
+          sender: "support",
+          timestamp: new Date(),
+        },
+      ]);
+    } catch (e: any) {
+      console.error("support-chat error", e);
+      toast({
+        title: "Support",
+        description: e?.message || "Connection issue. Please try again.",
+        variant: "destructive",
+      });
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: Date.now() + 1,
+          text: tt("supportChat.defaultResponse"),
+          sender: "support",
+          timestamp: new Date(),
+        },
+      ]);
+    } finally {
       setIsTyping(false);
-    }, 800 + Math.random() * 400);
+      setTimeout(() => inputRef.current?.focus(), 50);
+    }
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
@@ -146,27 +129,26 @@ export const SupportChat = () => {
     }
   };
 
-  const handleQuickAction = (action: string) => {
-    handleSendMessage(action);
-  };
-
   return (
     <>
       {!isOpen && (
         <Button
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-6 right-6 h-14 w-14 rounded-full shadow-accent-glow hover:scale-110 transition-transform z-50 animate-pulse"
+          className="fixed bottom-6 right-6 h-14 w-14 rounded-full shadow-accent-glow hover:scale-110 transition-transform z-50"
           size="icon"
+          aria-label="Open AI Support"
         >
           <MessageCircle className="h-6 w-6" />
         </Button>
       )}
 
       {isOpen && (
-        <Card className="fixed bottom-6 right-6 w-[400px] h-[600px] shadow-2xl z-50 bg-card border-2 border-primary/20 flex flex-col backdrop-blur-sm">
+        <Card className="fixed bottom-6 right-6 w-[400px] max-w-[calc(100vw-2rem)] h-[600px] max-h-[calc(100vh-2rem)] shadow-2xl z-50 bg-card border-2 border-primary/20 flex flex-col backdrop-blur-sm">
           <CardHeader className="bg-gradient-to-r from-primary to-primary/80 text-primary-foreground rounded-t-lg p-4 flex flex-row items-center justify-between">
             <div className="flex items-center gap-2">
-              <Sparkles className="h-5 w-5 animate-pulse" />
+              <div className="h-8 w-8 rounded-full bg-primary-foreground/20 flex items-center justify-center text-base font-bold">
+                V
+              </div>
               <div>
                 <CardTitle className="text-lg">{tt("supportChat.title")}</CardTitle>
                 <Badge variant="secondary" className="text-xs mt-1">{tt("supportChat.alwaysOnline")}</Badge>
@@ -176,47 +158,42 @@ export const SupportChat = () => {
               variant="ghost"
               size="icon"
               onClick={handleClose}
-              className="text-primary-foreground hover:bg-primary-foreground/20 hover:rotate-90 transition-transform"
+              className="text-primary-foreground hover:bg-primary-foreground/20"
+              aria-label="Close"
             >
               <X className="h-5 w-5" />
             </Button>
           </CardHeader>
-          
+
           <CardContent className="flex-1 p-0 flex flex-col overflow-hidden">
             <ScrollArea className="flex-1 p-4">
               <div className="space-y-4">
-                {messages.map((message, index) => (
+                {messages.map((message) => (
                   <div
                     key={message.id}
-                    className={`flex ${
-                      message.sender === "user" ? "justify-end" : "justify-start"
-                    } animate-in fade-in slide-in-from-bottom-2 duration-300`}
-                    style={{ animationDelay: `${index * 50}ms` }}
+                    className={`flex ${message.sender === "user" ? "justify-end" : "justify-start"}`}
                   >
                     <div
                       className={`max-w-[85%] rounded-lg p-3 ${
                         message.sender === "user"
-                          ? "bg-primary text-primary-foreground shadow-lg"
+                          ? "bg-primary text-primary-foreground"
                           : "bg-muted/80 text-foreground border border-border"
                       }`}
                     >
                       <p className="text-sm whitespace-pre-line leading-relaxed">{message.text}</p>
                       <span className="text-xs opacity-70 mt-1 block">
-                        {message.timestamp.toLocaleTimeString([], {
-                          hour: "2-digit",
-                          minute: "2-digit",
-                        })}
+                        {message.timestamp.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                       </span>
                     </div>
                   </div>
                 ))}
                 {isTyping && (
                   <div className="flex justify-start">
-                    <div className="bg-muted/80 text-foreground rounded-lg p-3 border border-border">
+                    <div className="bg-muted/80 rounded-lg p-3 border border-border">
                       <div className="flex gap-1">
-                        <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: "0ms" }}></div>
-                        <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: "150ms" }}></div>
-                        <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: "300ms" }}></div>
+                        <div className="w-2 h-2 bg-primary rounded-full animate-bounce" />
+                        <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: "150ms" }} />
+                        <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: "300ms" }} />
                       </div>
                     </div>
                   </div>
@@ -224,54 +201,44 @@ export const SupportChat = () => {
                 <div ref={scrollRef} />
               </div>
             </ScrollArea>
-            
+
             {messages.length <= 1 && (
               <div className="px-4 py-2 border-t border-border bg-muted/30">
                 <p className="text-xs text-muted-foreground mb-2">{tt("supportChat.quickQuestions")}</p>
                 <div className="flex flex-wrap gap-2">
-                  <Button 
-                    size="sm" 
-                    variant="outline" 
-                    className="text-xs h-7"
-                    onClick={() => handleQuickAction(tt("supportChat.whatPlansOffer"))}
-                  >
+                  <Button size="sm" variant="outline" className="text-xs h-7"
+                    onClick={() => handleSendMessage(tt("supportChat.whatPlansOffer"))}>
                     {tt("supportChat.plans")}
                   </Button>
-                  <Button 
-                    size="sm" 
-                    variant="outline" 
-                    className="text-xs h-7"
-                    onClick={() => handleQuickAction(tt("supportChat.howMuchCost"))}
-                  >
+                  <Button size="sm" variant="outline" className="text-xs h-7"
+                    onClick={() => handleSendMessage(tt("supportChat.howMuchCost"))}>
                     {tt("supportChat.pricing")}
                   </Button>
-                  <Button 
-                    size="sm" 
-                    variant="outline" 
-                    className="text-xs h-7"
-                    onClick={() => handleQuickAction(tt("supportChat.tellFootball"))}
-                  >
+                  <Button size="sm" variant="outline" className="text-xs h-7"
+                    onClick={() => handleSendMessage(tt("supportChat.tellFootball"))}>
                     {tt("supportChat.football")}
                   </Button>
                 </div>
               </div>
             )}
-            
+
             <div className="p-4 border-t border-border bg-background/50">
               <div className="flex gap-2">
                 <Input
+                  ref={inputRef}
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
                   onKeyPress={handleKeyPress}
                   placeholder={tt("supportChat.askAnything")}
-                  className="bg-background border-border focus:border-primary transition-colors"
+                  className="bg-background border-border focus:border-primary"
                   disabled={isTyping}
                 />
-                <Button 
-                  onClick={() => handleSendMessage()} 
-                  size="icon" 
-                  className="shadow-accent-glow hover:scale-105 transition-transform"
+                <Button
+                  onClick={() => handleSendMessage()}
+                  size="icon"
+                  className="shadow-accent-glow"
                   disabled={isTyping || !inputValue.trim()}
+                  aria-label="Send"
                 >
                   <Send className="h-4 w-4" />
                 </Button>
