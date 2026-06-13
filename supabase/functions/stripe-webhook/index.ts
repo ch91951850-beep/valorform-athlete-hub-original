@@ -227,9 +227,21 @@ async function handleCheckoutCompleted(
   if (billingMode === "subscription" && session.subscription) {
     subscriptionId = String(session.subscription);
     const sub = await stripe.subscriptions.retrieve(subscriptionId);
+    // Apply cancel_at from metadata if not already set (Stripe Checkout doesn't
+    // accept subscription_data.cancel_at on creation, so we set it here).
+    const desiredCancelAt = sub.metadata?.cancel_at ? Number(sub.metadata.cancel_at) : null;
+    let effectiveCancelAt = sub.cancel_at;
+    if (desiredCancelAt && !sub.cancel_at) {
+      try {
+        const updated = await stripe.subscriptions.update(subscriptionId, { cancel_at: desiredCancelAt });
+        effectiveCancelAt = updated.cancel_at;
+      } catch (e) {
+        console.error("[stripe-webhook] failed to set cancel_at", e);
+      }
+    }
     periodStart = new Date(sub.current_period_start * 1000).toISOString();
-    periodEnd = sub.cancel_at
-      ? new Date(sub.cancel_at * 1000).toISOString()
+    periodEnd = effectiveCancelAt
+      ? new Date(effectiveCancelAt * 1000).toISOString()
       : new Date(sub.current_period_end * 1000).toISOString();
     priceId = sub.items.data[0]?.price?.id || priceId;
   } else {
