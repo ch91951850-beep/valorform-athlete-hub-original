@@ -64,6 +64,7 @@ interface OrderConfirmationRequest {
   items: OrderItem[];
   total: string;
   orderDate?: string;
+  language?: string;
 }
 
 const handler = async (req: Request): Promise<Response> => {
