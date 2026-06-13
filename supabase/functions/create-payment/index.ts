@@ -152,7 +152,7 @@ serve(async (req) => {
           success_url: `${origin}/payment-success?session_id={CHECKOUT_SESSION_ID}${email ? `&email=${encodeURIComponent(email)}` : ""}`,
           cancel_url: `${origin}/payment-failed?reason=canceled`,
           billing_address_collection: "required",
-          payment_method_types: ["card", "link", "paypal"],
+          payment_method_types: ["card", "link"],
           metadata: {
             monthsCount: String(months),
             priceId: first.priceId,
