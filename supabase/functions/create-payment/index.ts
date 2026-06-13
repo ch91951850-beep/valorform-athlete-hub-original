@@ -138,9 +138,12 @@ serve(async (req) => {
           line_items: group.map((i) => ({ price: i.priceId, quantity: i.quantity! })),
           mode: "subscription",
           subscription_data: {
-            cancel_at: cancelAt,
+            // monthsCount lives in metadata; stripe-webhook reads it on
+            // customer.subscription.created and schedules cancel_at via the
+            // Subscription API (cancel_at is not accepted on checkout creation).
             metadata: {
               monthsCount: String(months),
+              cancel_at: String(cancelAt),
               plan_name: first.name || "",
               category: first.category || "",
               pack_type: first.packType || "",
