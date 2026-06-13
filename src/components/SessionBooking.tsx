@@ -101,6 +101,7 @@ export const SessionBooking = ({ trigger }: SessionBookingProps) => {
             sessionDate: format(date, "yyyy-MM-dd"),
             sessionTime: time,
             notes: notes || undefined,
+            language: i18n.language,
           },
         });
       } catch (emailError) {
