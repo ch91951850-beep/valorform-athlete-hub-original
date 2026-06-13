@@ -103,7 +103,7 @@ export const NewsletterPopover = () => {
 
       // Send confirmation email via edge function
       const { error: emailError } = await supabase.functions.invoke("send-newsletter-confirmation", {
-        body: { email: validatedEmail },
+        body: { email: validatedEmail, language: i18n.language },
       });
 
       if (emailError) {
