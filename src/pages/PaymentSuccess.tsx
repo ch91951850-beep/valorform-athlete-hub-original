@@ -168,6 +168,7 @@ const PaymentSuccess = () => {
               quantity: item.quantity,
             })),
             total: totalStr,
+            language: i18n.language,
           },
         });
 
