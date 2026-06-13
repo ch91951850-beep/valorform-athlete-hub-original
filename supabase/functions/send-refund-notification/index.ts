@@ -52,27 +52,26 @@ serve(async (req) => {
   }
 
   try {
-    const { email, amount, reason } = await req.json() as { email: string; amount: string; reason: "refund" | "cancellation" };
+    const { email, amount, reason, language } = await req.json() as { email: string; amount: string; reason: "refund" | "cancellation"; language?: string };
     if (!email || !emailRegex.test(email)) throw new Error("Invalid email");
     if (!["refund", "cancellation"].includes(reason)) throw new Error("Invalid reason");
 
-
-    const title = reason === "refund" ? "Your refund has been processed" : "Your subscription has been cancelled";
-    const intro = reason === "refund"
-      ? `We've processed your refund of <strong>${esc(amount)}</strong>. Funds typically arrive in 5–10 business days, depending on your bank.`
-      : `Your Valorform subscription has been cancelled. You won't be charged again. Any remaining time on your current period will still apply.`;
+    const lang = normalizeLang(language);
+    const t = refundI18n[lang];
+    const title = reason === "refund" ? t.refundTitle : t.cancelTitle;
+    const intro = reason === "refund" ? t.refundIntro(esc(amount)) : t.cancelIntro;
 
     const html = `
-      <!DOCTYPE html><html><body style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:40px;color:#333;">
+      <!DOCTYPE html><html lang="${lang}"><body style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:40px;color:#333;">
         <div style="text-align:center;border-bottom:3px solid #f97316;padding-bottom:20px;margin-bottom:30px;">
           <h1 style="color:#f97316;margin:0;">VALORFORM</h1>
-          <p style="color:#666;margin:5px 0 0;">Built on Science. Driven by You</p>
+          <p style="color:#666;margin:5px 0 0;">${t.tagline}</p>
         </div>
         <h2>${esc(title)}</h2>
         <p>${intro}</p>
-        <p style="margin-top:30px;">If you have any questions, just reply to this email or contact our team.</p>
+        <p style="margin-top:30px;">${t.questions}</p>
         <p style="color:#999;font-size:12px;text-align:center;margin-top:40px;border-top:1px solid #e5e7eb;padding-top:20px;">
-          Valorform © ${new Date().getFullYear()} • All rights reserved
+          Valorform © ${new Date().getFullYear()} • ${t.rights}
         </p>
       </body></html>`;
 
