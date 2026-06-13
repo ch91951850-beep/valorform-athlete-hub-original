@@ -43,7 +43,7 @@ const motivationalQuotes = [
 ];
 
 export const NewsletterPopover = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [email, setEmail] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isSubscribed, setIsSubscribed] = useState(false);
