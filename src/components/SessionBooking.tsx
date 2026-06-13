@@ -42,7 +42,7 @@ const timeSlots = [
 ];
 
 export const SessionBooking = ({ trigger }: SessionBookingProps) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { user } = useUserProfile();
   const [open, setOpen] = useState(false);
   const [date, setDate] = useState<Date | undefined>();
