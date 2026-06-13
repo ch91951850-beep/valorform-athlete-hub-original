@@ -80,6 +80,7 @@ export const SessionBooking = ({ trigger }: SessionBookingProps) => {
         session_date: format(date, "yyyy-MM-dd"),
         session_time: time,
         notes: notes || null,
+        language: i18n.language?.slice(0, 2) || "en",
       }).select().single();
 
       if (error) throw error;
