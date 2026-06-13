@@ -68,7 +68,7 @@ Message:
 ${messageValue}
     `.trim();
 
-    const mailtoLink = `mailto:startupidea2026@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+    const mailtoLink = `mailto:support@valorform.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
     window.location.href = mailtoLink;
     
     toast({
