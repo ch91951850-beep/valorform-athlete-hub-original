@@ -853,7 +853,7 @@
     "cancellation": {
       "title": "4. Annuleringsbeleid",
       "text1": "Individuele sessies moeten minimaal 24 uur van tevoren worden geannuleerd om kosten te vermijden. Maandplannen vereisen 30 dagen opzegtermijn.",
-      "text2": "Als een atleet meer dan 10 minuten te laat komt voor de training, wordt de sessie geannuleerd. Elke vertraging resulteert in het aftrekken van de verlate minuten van de sessietijd."
+      "text2": "Als een atleet meer dan 10 minuten te laat komt voor de training, wordt de sessie geannuleerd. Elke vertraging wordt afgetrokken van de resterende sessietijd."
     },
     "liability": {
       "title": "5. Aansprakelijkheidsverklaring",
@@ -870,7 +870,7 @@
     },
     "rights": {
       "title": "7. Uw Rechten",
-      "text": "U heeft het recht om op elk moment toegang te krijgen tot, correctie van of verwijdering van uw persoonlijke gegevens te verzoeken. U kunt ook gegevensoverdraagbaarheid verzoeken of uw toestemming voor gegevensverwerking intrekken. Neem contact met ons op via contact@valorform.com om deze rechten uit te oefenen."
+      "text": "U heeft het recht om uw persoonsgegevens op elk moment in te zien, te laten corrigeren of te laten verwijderen. U kunt ook gegevensoverdraagbaarheid aanvragen of uw toestemming voor gegevensverwerking intrekken. Neem contact met ons op via contact@valorform.com om deze rechten uit te oefenen."
     },
     "ip": {
       "title": "8. Intellectueel Eigendom",
@@ -886,7 +886,7 @@
     }
   },
   "imprint": {
-    "title": "Impressum",
+    "title": "Colofon",
     "companyInfo": {
       "title": "Bedrijfsinformatie",
       "name": "Bedrijfsnaam",
