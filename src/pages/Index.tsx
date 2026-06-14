@@ -36,7 +36,7 @@ const Index = () => {
       
       
       {/* Hero Section */}
-      <section className="relative h-screen flex items-start justify-center overflow-hidden mt-20 pt-[28vh] md:pt-[32vh]">
+      <section className="relative flex flex-col items-center overflow-hidden mt-20">
         <video
           src={heroVideo.url}
           autoPlay
@@ -45,10 +45,9 @@ const Index = () => {
           playsInline
           preload="auto"
           aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover z-0"
+          className="w-full h-[35vh] md:h-[45vh] object-cover"
         />
-        <div className="absolute inset-0 z-[1] bg-background/40" aria-hidden="true" />
-        <div className="relative z-10 text-center px-4">
+        <div className="relative z-10 text-center px-4 py-12 md:py-16">
           <img 
             src={logo} 
             alt="Valorform Logo" 
@@ -56,9 +55,9 @@ const Index = () => {
             decoding="async"
             width={384}
             height={384}
-            className="mx-auto mb-8 w-48 h-48 md:w-64 md:h-64 object-contain opacity-30 pointer-events-none mix-blend-lighten"
+            className="mx-auto mb-8 w-40 h-40 md:w-56 md:h-56 object-contain opacity-30 pointer-events-none mix-blend-lighten"
           />
-          <h1 className="text-6xl md:text-8xl font-bold text-foreground mb-6 animate-in fade-in duration-1000 drop-shadow-[0_4px_24px_rgba(0,0,0,0.7)]">
+          <h1 className="text-6xl md:text-8xl font-bold text-foreground mb-6 animate-in fade-in duration-1000">
             {t('hero.title')}<br />{t('hero.subtitle')}
           </h1>
           <Button 
