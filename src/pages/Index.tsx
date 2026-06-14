@@ -12,6 +12,7 @@ import {
 import { Link } from "react-router-dom";
 import logo from "@/assets/logo.png";
 import heroBg from "@/assets/hero-bg.jpg";
+import heroVideo from "@/assets/hero-bg.mp4.asset.json";
 import { Questionnaire } from "@/components/Questionnaire";
 import { ContactForm } from "@/components/ContactForm";
 import { WelcomePopup } from "@/components/WelcomePopup";
@@ -35,7 +36,18 @@ const Index = () => {
       
       
       {/* Hero Section */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden mt-20">
+      <section className="relative h-screen flex items-start justify-center overflow-hidden mt-20 pt-[28vh] md:pt-[32vh]">
+        <video
+          src={heroVideo.url}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover z-0"
+        />
+        <div className="absolute inset-0 z-[1] bg-background/40" aria-hidden="true" />
         <div className="relative z-10 text-center px-4">
           <img 
             src={logo} 
@@ -44,9 +56,9 @@ const Index = () => {
             decoding="async"
             width={384}
             height={384}
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 object-contain opacity-10 pointer-events-none mix-blend-lighten"
+            className="mx-auto mb-8 w-48 h-48 md:w-64 md:h-64 object-contain opacity-30 pointer-events-none mix-blend-lighten"
           />
-          <h1 className="text-6xl md:text-8xl font-bold text-foreground mb-6 animate-in fade-in duration-1000">
+          <h1 className="text-6xl md:text-8xl font-bold text-foreground mb-6 animate-in fade-in duration-1000 drop-shadow-[0_4px_24px_rgba(0,0,0,0.7)]">
             {t('hero.title')}<br />{t('hero.subtitle')}
           </h1>
           <Button 
