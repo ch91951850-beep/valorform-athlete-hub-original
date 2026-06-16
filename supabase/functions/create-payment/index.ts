@@ -130,10 +130,6 @@ serve(async (req) => {
       urls.push({ url: session.url!, mode: "payment" });
       log("one-time session created", { id: session.id, idem: oneTimeKey });
     }
-      }, { idempotencyKey: oneTimeKey });
-      urls.push({ url: session.url!, mode: "payment" });
-      log("one-time session created", { id: session.id, idem: oneTimeKey });
-    }
 
     if (subs.length > 0) {
       const byMonths = new Map<number, ItemIn[]>();
