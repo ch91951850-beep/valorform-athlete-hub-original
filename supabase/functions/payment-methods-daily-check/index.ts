@@ -28,12 +28,12 @@ Deno.serve(async (req) => {
     const mode = stripeKey.startsWith("sk_live_") ? "live" : "test";
 
     const pmcRes = await fetch(
-      "https://api.stripe.com/v1/payment_method_configurations?is_default=true",
+      "https://api.stripe.com/v1/payment_method_configurations",
       { headers: { Authorization: `Bearer ${stripeKey}` } },
     );
     const pmcJson = await pmcRes.json();
     if (!pmcRes.ok) throw new Error(pmcJson.error?.message || `Stripe PMC ${pmcRes.status}`);
-    const cfg = pmcJson.data?.[0];
+    const cfg = (pmcJson.data || []).find((c: { is_default?: boolean }) => c.is_default) || pmcJson.data?.[0];
 
     const all: { method: string; enabled: boolean; detail: string }[] = [];
     for (const m of REQUIRED) {
