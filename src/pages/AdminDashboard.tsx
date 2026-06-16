@@ -4,6 +4,8 @@ import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { StripeModeBadge } from "@/components/StripeModeBadge";
 import { ReprocessLatestWebhookButton } from "@/components/ReprocessLatestWebhookButton";
+import { WebhookReprocessAuditLog } from "@/components/WebhookReprocessAuditLog";
+import { StripePortalHealthCheck } from "@/components/StripePortalHealthCheck";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -284,6 +286,8 @@ const AdminDashboard = () => {
           <div className="mb-6 grid md:grid-cols-2 gap-4 items-start">
             <StripeModeBadge />
             <ReprocessLatestWebhookButton />
+            <StripePortalHealthCheck />
+            <WebhookReprocessAuditLog />
           </div>
 
 
