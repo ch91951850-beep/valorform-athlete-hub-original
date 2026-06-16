@@ -11,6 +11,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { z } from "zod";
 import { useTranslation } from "react-i18next";
+import { ResendReceiptButton } from "@/components/ResendReceiptButton";
 
 // Email validation schema
 const emailSchema = z.string()
@@ -296,7 +297,10 @@ const PaymentSuccess = () => {
             {t("paymentSuccess.teamContact")}
           </p>
           
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center flex-wrap">
+            {searchParams.get("session_id") && (
+              <ResendReceiptButton stripeSessionId={searchParams.get("session_id")!} className="flex flex-wrap gap-2 justify-center" />
+            )}
             {orderItems.length > 0 && (
               <Button
                 onClick={generateReceiptPDF}

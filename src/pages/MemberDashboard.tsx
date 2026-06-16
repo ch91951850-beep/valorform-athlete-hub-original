@@ -10,6 +10,7 @@ import { useTranslation } from "react-i18next";
 import { useUserProfile } from "@/hooks/useUserProfile";
 import { SessionBooking } from "@/components/SessionBooking";
 import { MyBookings } from "@/components/MyBookings";
+import { MyPurchases } from "@/components/MyPurchases";
 
 const MemberDashboard = () => {
   const { t } = useTranslation();
@@ -95,8 +96,12 @@ const MemberDashboard = () => {
           </Card>
 
           <div className="grid md:grid-cols-2 gap-8">
+            {/* My orders + Resend receipt + Download invoice */}
+            <MyPurchases />
+
             {/* My Bookings - Real data from database */}
             <MyBookings />
+
 
             {/* Book New Session */}
             <Card className="bg-card border-border">

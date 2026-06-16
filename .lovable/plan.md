@@ -1,123 +1,94 @@
-# Stripe Hardening & Subscription Conversion Plan
+# Purchase Confirmation Reliability + Invoicing
 
-This is a large change. I'm splitting it into 7 phases. Phase 1 is a **billing model change** that rewires almost everything downstream, so please confirm before I start.
+Builds on the existing Stripe webhook → `send-transactional-email` pipeline, `email_send_log`, `purchases`, and `expiration_reminders` tables already in place.
 
----
+## 1. PDF invoice generation
 
-## Phase 1 — Convert multi-month plans to recurring monthly (BREAKING)
+New edge function **`generate-invoice-pdf`** (Deno + `npm:pdf-lib`):
+- Input: `purchase_id` (or session id) + auth check (owner OR admin).
+- Renders branded A4 invoice: Valorform header, invoice number (`INV-<yyyymm>-<short-id>`), date, customer name/email, billing address (from Stripe session), itemized lines, subtotal, total, currency, billing mode, renewal date if subscription, payment method footer.
+- Returns `{ pdfBase64, fileName }` so callers can attach to email or download.
 
-Today every plan in `src/lib/stripePrices.ts` is a **one-time EUR price**. You want:
-- 1 Month → single charge (one-time, unchanged)
-- 3 / 6 / 12 Months → **recurring monthly** subscription, auto-cancel after N cycles
+New storage bucket **`invoices`** (private). After generation the PDF is also uploaded to `invoices/<purchase_id>.pdf` and the signed URL is cached on `purchases.invoice_pdf_path`.
 
-To do this I will:
-1. In Stripe, create new **recurring monthly** prices for every 3/6/12-month plan across Fitness (12 new), Elite (12), Football packs (12), Premium Elite (12). Per-month amount = total ÷ months, rounded to nearest €1.
-2. Keep the existing one-time prices ONLY for the "1 Month" plans and individual services (Fat Analysis €49, Body Composition €35, single football sessions).
-3. Rewrite `stripePrices.ts` with two maps: `ONE_TIME_PRICES` and `SUBSCRIPTION_PRICES` (+ `monthsCount` so checkout knows when to cancel).
-4. Update `create-payment` edge function to split the cart: one-time items use `mode: "payment"`, subscription items create a separate `mode: "subscription"` session with `subscription_data.cancel_at_period_end` scheduling via `cancel_at = now + N months`. If a cart mixes both, we create two sessions and open them sequentially (or block-mix with a clear UI message — your call).
+## 2. Auto-attach + on-demand
 
-**Decision needed**: When a cart mixes a one-time service (e.g. Fat Analysis) with a 3-month subscription, do you want (a) two sequential checkouts, (b) force user to pay separately, or (c) only allow one-time OR subscription per checkout?
+- **Auto-attach (server):** Extend `send-transactional-email` to accept an optional `attachments: [{filename, contentBase64}]` field and forward to Resend's `attachments` API. In `stripe-webhook` after `sendBrandedReceipt`, generate the PDF once and attach it to BOTH the client and admin receipt invokes.
+- **On-demand button:**
+  - `PaymentSuccess.tsx`: "Resend confirmation email" + "Download invoice PDF".
+  - `MemberDashboard.tsx` Orders/Purchases list: one "Resend receipt" + "Download invoice" per row.
+  - Both call a new edge function **`resend-purchase-confirmation`** which re-invokes the receipt emails (with PDF attached) for a purchase the caller owns (or any, for admins). Rate-limited per purchase/hour.
 
----
+## 3. Renewal vs first purchase templates
 
-## Phase 2 — Stripe webhooks & entitlements
+Two new templates in `_shared/transactional-email-templates/`:
+- `subscription-renewal-client.tsx` — subject "Your Valorform subscription renewed — {total}". Different copy: thanks for staying, next renewal date, cancel link.
+- `subscription-renewal-admin.tsx` — subject "Renewal: {customer} — {total}".
 
-New edge function `stripe-webhook` (public, signature-verified, `verify_jwt = false`):
-- `checkout.session.completed` → upsert into new `purchases` table (user_email, price_id, currency, amount, status='active', period_end, plan metadata).
-- `invoice.payment_succeeded` → extend `period_end`, status='active'.
-- `invoice.payment_failed` → status='past_due', store `last_error`, enqueue retry email.
-- `customer.subscription.deleted` → status='canceled'.
-- `charge.refunded` → status='refunded'.
+Registered in `registry.ts`. Used from `handleInvoiceSucceeded` when the invoice is a renewal (`billing_reason === 'subscription_cycle'`). First purchase keeps using `purchase-receipt-*`.
 
-New tables (with GRANTs + RLS):
-- `purchases` — entitlement ledger
-- `payment_failures` — audit trail for admin view
+## 4. Expiry reminder (T-7 days, both parties)
 
-Requires `STRIPE_WEBHOOK_SECRET` (I'll request via add_secret once you approve).
+`expiration_reminders` already populated by the webhook. New scheduled edge function **`send-expiration-reminders`** (pg_cron every 30 min):
+- Selects rows where `send_at <= now()` and `sent_at IS NULL`.
+- For each: sends new template `expiry-reminder-client` to customer AND `expiry-reminder-admin` to startupidea2026@gmail.com (includes customer email + plan + expiry date so you can follow up).
+- Marks `sent_at`.
 
----
+## 5. Email-health dashboard + failure alert
 
-## Phase 3 — Failure handling UX
+New admin page **`/admin/email-health`** (protected by `has_role admin`):
+- Time range filter (24h / 7d / 30d / custom), template filter, status filter (sent / failed / dlq / suppressed / bounced / complained).
+- Stat cards: total, sent, failed, suppressed (deduped by `message_id`, latest status per email).
+- Paginated table: template, recipient, status badge, timestamp, error message, retry-resend button for failed admin receipts.
 
-- New `/payment-failed` route with clear messages mapped from Stripe decline codes (`card_declined`, `insufficient_funds`, `expired_card`, `authentication_required`, etc.)
-- "Retry payment" button → creates a fresh checkout session with the same line items (resumable from cart, which we preserve in `localStorage`).
-- Toast + banner in cart when webhook is delayed (>5s polling on `/payment-success`).
-- i18n strings in EN/DE/PL/NL.
+**Automatic alert:** New edge function **`alert-email-failures`** (pg_cron every 5 min):
+- Queries `email_send_log` for rows in the last 10 min where status ∈ (`dlq`,`bounced`,`complained`) AND `template_name` in receipt templates AND not yet alerted (tracked by new `email_failure_alerts` table on `message_id`).
+- Sends plain alert to startupidea2026@gmail.com via new template `email-delivery-alert` with recipient, template, error, link to /admin/email-health.
 
----
+## 6. Database changes (one migration)
 
-## Phase 4 — Success & receipt pages
+```sql
+ALTER TABLE public.purchases
+  ADD COLUMN invoice_number text,
+  ADD COLUMN invoice_pdf_path text,
+  ADD COLUMN last_receipt_resent_at timestamptz;
 
-- Rebuild `/payment-success` to poll `purchases` by `session_id` until webhook lands (max 15s, then show "email is on the way").
-- New `/receipt/:sessionId` page: itemized purchase, total in user currency, payment method last 4, next billing date (for subs), download PDF button (reuses existing `send-order-confirmation` PDF generator).
-- On webhook `checkout.session.completed`, schedule the **7-day-before-expiration reminder** by inserting into `email_send_state` with `send_at = period_end - 7 days`, processed by existing `process-email-queue` cron.
+CREATE TABLE public.email_failure_alerts (
+  id uuid primary key default gen_random_uuid(),
+  message_id text unique not null,
+  alerted_at timestamptz not null default now()
+);
+-- + GRANTs to service_role, RLS admin-read
 
----
+-- Private storage bucket 'invoices' (insert via storage policies)
+```
 
-## Phase 5 — Admin monitoring view
+Plus pg_cron jobs for `send-expiration-reminders` (every 30 min) and `alert-email-failures` (every 5 min), and the migration to backfill `invoice_number` for existing rows.
 
-New tab in `/admin` (gated by `has_role(admin)`):
-- Active subscriptions table (filter by currency, plan, category)
-- Upcoming expirations (next 30 days)
-- Failed payments (last 30 days) with retry link to Stripe dashboard
-- Stat cards: MRR, active subs, failed-payment count, churn rate
-- All driven by `purchases` + `payment_failures` tables.
+## Files touched (technical)
 
----
+New:
+- `supabase/functions/generate-invoice-pdf/index.ts`
+- `supabase/functions/resend-purchase-confirmation/index.ts`
+- `supabase/functions/send-expiration-reminders/index.ts`
+- `supabase/functions/alert-email-failures/index.ts`
+- `supabase/functions/_shared/transactional-email-templates/subscription-renewal-{client,admin}.tsx`
+- `supabase/functions/_shared/transactional-email-templates/expiry-reminder-{client,admin}.tsx`
+- `supabase/functions/_shared/transactional-email-templates/email-delivery-alert.tsx`
+- `src/pages/AdminEmailHealth.tsx` + route in `App.tsx`
+- `src/components/ResendReceiptButton.tsx`
 
-## Phase 6 — Automated smoke tests
+Edited:
+- `supabase/functions/send-transactional-email/index.ts` (attachments passthrough)
+- `supabase/functions/stripe-webhook/index.ts` (PDF attach on first purchase + renewal-template branching in `handleInvoiceSucceeded`)
+- `supabase/functions/_shared/transactional-email-templates/registry.ts`
+- `src/pages/PaymentSuccess.tsx`, `src/pages/MemberDashboard.tsx`
+- `src/pages/AdminDashboard.tsx` (link to email health)
 
-New `src/test/stripe-prices.smoke.test.ts`:
-- Iterate every entry in `STRIPE_PRICES`, `PREMIUM_ELITE_PRICES`, `SERVICE_PRICES`, `FOOTBALL_SESSION_PRICES`.
-- For each: assert `getStripePriceId(category, pack, duration)` returns a non-empty `price_*` ID.
-- Assert mapping is unique (no two plans share a price ID).
-- Assert displayed amount on the UI (`PricingCalculator` source of truth) matches the Stripe price amount fetched live via a mock fixture committed to repo (snapshotted from Stripe API).
-- Currency conversion test: for each base GBP amount, assert `useCurrencyFormat` produces non-NaN values in GBP/EUR/USD/PLN.
-- Add to `vitest` CI.
+## Out of scope (ask if you want them)
 
-Test runs offline against a committed fixture; an opt-in `STRIPE_LIVE_CHECK=1` env triggers live verification.
+- Stripe-hosted invoice (we render our own branded PDF instead).
+- SMS alerts.
+- Per-language renewal copy beyond the 4 already supported via `email-i18n.ts`.
 
----
-
-## Phase 7 — Universal "any product can check out" audit
-
-Sweep every page that renders a "Add to Cart"/"Buy" button:
-- All 10 service pages
-- All 4 category pages (Fitness, Elite, Football, Premium)
-- Individual service standalone buttons
-- Football session packs
-
-For each, confirm the cart item carries a valid `priceId` OR enough metadata (`category`, `packType`, `duration`) for `getStripePriceId` to resolve. Anything that can't resolve gets blocked at the source with a clear "Coming soon" state instead of a broken checkout.
-
----
-
-## Technical notes
-
-- **Stripe API version**: `2025-08-27.basil` (already in use).
-- **Recurring cancel after N cycles**: use `subscription_data.cancel_at` (Unix timestamp) on checkout session creation — cleaner than schedules for fixed-term subs.
-- **Currency**: all Stripe prices stay EUR-denominated. Display conversion via `useCurrencyFormat` is unchanged; Stripe handles FX at checkout for card networks.
-- **Idempotency**: webhook handler uses `event.id` as dedup key in a `processed_webhooks` table.
-- **Backwards compatibility**: Existing one-time price IDs remain valid; only multi-month plans get new recurring IDs swapped in.
-
----
-
-## Estimated effort & order
-
-I'll execute in this order, pausing after each for you to verify:
-1. Phase 1 (Stripe products + price map rewrite) — ~30 min of tool calls
-2. Phase 2 (webhook + tables) — needs you to add `STRIPE_WEBHOOK_SECRET` after deploy
-3. Phases 3+4 (UX)
-4. Phase 5 (admin)
-5. Phase 6 (tests)
-6. Phase 7 (audit + fixes)
-
----
-
-## Please confirm
-
-1. **Mixed cart behavior** (one-time + subscription): a, b, or c above?
-2. **Per-month rounding**: round to nearest €1, or keep exact (€105.83/mo for €317 ÷ 3)?
-3. **Webhook secret**: OK for me to request `STRIPE_WEBHOOK_SECRET` via the secrets dialog after Phase 2 code is in place?
-4. **Existing customers** who already paid one-time for 3/6/12-month plans — leave them alone (they keep their existing access), correct?
-
-Once you answer, I'll start Phase 1.
+Reply "go" and I'll build it.

@@ -14,6 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
+      email_failure_alerts: {
+        Row: {
+          alerted_at: string
+          error_message: string | null
+          id: string
+          message_id: string
+          recipient_email: string | null
+          status: string | null
+          template_name: string | null
+        }
+        Insert: {
+          alerted_at?: string
+          error_message?: string | null
+          id?: string
+          message_id: string
+          recipient_email?: string | null
+          status?: string | null
+          template_name?: string | null
+        }
+        Update: {
+          alerted_at?: string
+          error_message?: string | null
+          id?: string
+          message_id?: string
+          recipient_email?: string | null
+          status?: string | null
+          template_name?: string | null
+        }
+        Relationships: []
+      }
       email_send_log: {
         Row: {
           created_at: string
@@ -275,6 +305,9 @@ export type Database = {
           currency: string
           duration: string | null
           id: string
+          invoice_number: string | null
+          invoice_pdf_path: string | null
+          last_receipt_resent_at: string | null
           metadata: Json | null
           months_count: number | null
           notification_status: string | null
@@ -303,6 +336,9 @@ export type Database = {
           currency?: string
           duration?: string | null
           id?: string
+          invoice_number?: string | null
+          invoice_pdf_path?: string | null
+          last_receipt_resent_at?: string | null
           metadata?: Json | null
           months_count?: number | null
           notification_status?: string | null
@@ -331,6 +367,9 @@ export type Database = {
           currency?: string
           duration?: string | null
           id?: string
+          invoice_number?: string | null
+          invoice_pdf_path?: string | null
+          last_receipt_resent_at?: string | null
           metadata?: Json | null
           months_count?: number | null
           notification_status?: string | null
