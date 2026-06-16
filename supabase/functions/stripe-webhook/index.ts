@@ -114,6 +114,10 @@ async function dispatch(
       case "charge.refunded":
         await handleRefund(stripe, supabase, event.data.object as Stripe.Charge);
         break;
+      case "payment_method_configuration.updated":
+      case "payment_method_configuration.created":
+        await handlePMCUpdated(stripe, supabase, event.data.object as Record<string, unknown>);
+        break;
       default:
         log("Unhandled event type", { type: event.type });
     }
