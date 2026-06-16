@@ -657,15 +657,16 @@ async function handlePMCUpdated(
   }
 
   // Persist snapshot regardless (for next diff).
+  const willAlert = changes.length > 0;
   await supabase.from("stripe_pm_snapshots").insert({
     mode: "live",
     snapshot: { configuration_id: String(cfg.id || ""), methods: current },
     source: "webhook",
     diff: changes.length ? changes : null,
-    alert_sent: false,
+    alert_sent: willAlert,
   });
 
-  if (changes.length === 0) {
+  if (!willAlert) {
     log("PMC event with no method changes", { id: String(cfg.id || "") });
     return;
   }
@@ -686,12 +687,6 @@ async function handlePMCUpdated(
         },
       },
     });
-    await supabase.from("stripe_pm_snapshots")
-      .update({ alert_sent: true })
-      .eq("snapshot->>configuration_id", String(cfg.id || ""))
-      .eq("source", "webhook")
-      .order("created_at", { ascending: false })
-      .limit(1);
   } catch (e) {
     log("PMC alert email failed", { err: String(e) });
   }
