@@ -139,6 +139,8 @@ const Email = ({
   billingMode = 'payment',
   serviceLocation,
   invoiceUrl,
+  receiptUrl,
+  displayId,
 }: Props) => {
   const date = orderDate || new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
   const locationLabel = formatLocation(serviceLocation)
@@ -146,7 +148,7 @@ const Email = ({
   return (
     <Html lang="en" dir="ltr">
       <Head />
-      <Preview>Receipt — {total} • Valorform. Built on Science. Driven by You.</Preview>
+      <Preview>Receipt {displayId ? `#${displayId}` : ''} — {total} • Thank you for trusting Valorform.</Preview>
       <Body style={main}>
         <Container style={wrap}>
           {/* HERO */}
@@ -155,9 +157,14 @@ const Email = ({
             <Heading style={brand}>VALORFORM</Heading>
             <Text style={slogan}>Built on Science · Driven by You</Text>
             <Text style={heroLine}>
-              {firstName ? `Welcome aboard, ${firstName}.` : 'Welcome aboard.'}
+              {firstName ? `Thank you, ${firstName}.` : 'Thank you for your purchase.'}
             </Text>
             <Text style={heroSub}>Your training journey is officially underway.</Text>
+            {displayId ? (
+              <Text style={{ color: '#9CA3AF', margin: '14px 0 0', fontSize: '11px', letterSpacing: '2px' }}>
+                RECEIPT #<span style={{ color: '#FFFFFF', fontWeight: 700 }}>{displayId}</span>
+              </Text>
+            ) : null}
           </Section>
 
           {/* META */}
