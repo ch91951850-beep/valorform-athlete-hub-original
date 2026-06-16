@@ -162,6 +162,7 @@ async function sendBrandedReceipt(
   args: {
     email: string;
     customerName?: string | null;
+    customerPhone?: string | null;
     items: { name: string; price: string; duration?: string; quantity: number }[];
     total: string;
     currency: string;
@@ -171,6 +172,8 @@ async function sendBrandedReceipt(
     stripeSubscriptionId?: string;
     serviceLocation?: string | null;
     invoiceUrl?: string | null;
+    receiptUrl?: string | null;
+    displayId?: string | null;
     mode?: "purchase" | "renewal";
   },
 ) {
@@ -188,9 +191,10 @@ async function sendBrandedReceipt(
     renewalDate: args.renewalDate || null,
     serviceLocation: args.serviceLocation || null,
     invoiceUrl: args.invoiceUrl || null,
+    receiptUrl: args.receiptUrl || null,
+    displayId: args.displayId || undefined,
   };
 
-  // Client receipt
   try {
     await supabase.functions.invoke("send-transactional-email", {
       body: {
@@ -213,6 +217,7 @@ async function sendBrandedReceipt(
         templateData: {
           ...baseData,
           customerEmail: args.email,
+          customerPhone: args.customerPhone || undefined,
           stripeSessionId: args.stripeSessionId,
           stripeSubscriptionId: args.stripeSubscriptionId,
         },
