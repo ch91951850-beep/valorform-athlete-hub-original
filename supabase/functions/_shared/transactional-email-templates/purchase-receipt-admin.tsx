@@ -9,6 +9,7 @@ interface Item { name: string; price: string; quantity?: number; duration?: stri
 interface Props {
   customerEmail?: string
   customerName?: string
+  customerPhone?: string
   items?: Item[]
   total?: string
   currency?: string
@@ -17,6 +18,8 @@ interface Props {
   billingMode?: 'payment' | 'subscription'
   stripeSessionId?: string
   serviceLocation?: string | null
+  displayId?: string
+  receiptUrl?: string | null
 }
 
 const LOCATION_LABELS: Record<string, string> = {
