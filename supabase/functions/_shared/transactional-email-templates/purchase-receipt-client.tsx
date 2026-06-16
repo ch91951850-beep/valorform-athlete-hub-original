@@ -281,12 +281,3 @@ export const template = {
     billingMode: 'payment',
   },
 } satisfies TemplateEntry
-  displayName: 'Purchase receipt (client)',
-  mandatory: true,
-  previewData: {
-    customerName: 'Alex Sample',
-    items: [{ name: 'VO2 Max Test', price: '€149.00', quantity: 1, duration: '1 session' }],
-    total: '€149.00',
-    billingMode: 'payment',
-  },
-} satisfies TemplateEntry
