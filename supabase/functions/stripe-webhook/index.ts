@@ -58,7 +58,17 @@ serve(async (req) => {
   try {
     event = await stripe.webhooks.constructEventAsync(body, sig, webhookSecret);
   } catch (err) {
-    log("Signature verification failed", { error: String(err) });
+    const msg = String(err);
+    log("Signature verification failed", { error: msg });
+    // Persist to email_failure_alerts so it appears in the admin dashboard.
+    try {
+      await supabase.from("email_failure_alerts").insert({
+        kind: "stripe_webhook_signature_failure",
+        recipient: "stripe-webhook",
+        error_message: msg.slice(0, 1000),
+        metadata: { mode: stripeKey.startsWith("sk_live_") ? "live" : "test", hint: "STRIPE_WEBHOOK_SECRET likely does not match Stripe endpoint mode" },
+      });
+    } catch (_) { /* table may not exist on first run */ }
     return new Response("Invalid signature", { status: 400 });
   }
 
