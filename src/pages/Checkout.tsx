@@ -28,10 +28,16 @@ const emailSchema = z.string()
   .email({ message: "Please enter a valid email address" })
   .max(254, { message: "Email must be less than 254 characters" });
 
+const nameSchema = z.string().trim().min(2, { message: "Please enter your full name" }).max(120);
+const phoneSchema = z.string().trim().min(6, { message: "Please enter a valid phone number" }).max(32)
+  .regex(/^[\d+\-\s()]+$/, { message: "Phone may contain digits, +, -, spaces, ()" });
+
 const Checkout = () => {
   const { t } = useTranslation();
   const { items, clearCart, removeItem } = useCart();
   const [email, setEmail] = useState("");
+  const [fullName, setFullName] = useState("");
+  const [phone, setPhone] = useState("");
   const [location, setLocation] = useState<string>("");
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
