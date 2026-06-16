@@ -161,6 +161,29 @@ serve(async (req) => {
     }
 
     const allOk = steps.length > 0 && steps.every(s => s.ok);
+
+    // Email the admin whenever any step failed so we hear about regressions immediately.
+    if (!allOk) {
+      try {
+        await admin.functions.invoke("send-transactional-email", {
+          body: {
+            templateName: "plan-switch-failure-alert",
+            recipientEmail: "startupidea2026@gmail.com",
+            idempotencyKey: `plan-switch-fail-${sub.id}-${Date.now()}`,
+            templateData: {
+              subscriptionId: sub.id,
+              originalPriceId: originalPrice,
+              restored,
+              steps,
+              dashboardUrl: "https://valorform.com/admin",
+            },
+          },
+        });
+      } catch (e) {
+        console.error("[plan-switch-smoke-test] alert email failed", e);
+      }
+    }
+
     return new Response(JSON.stringify({
       ok: allOk,
       subscriptionId: sub.id,
