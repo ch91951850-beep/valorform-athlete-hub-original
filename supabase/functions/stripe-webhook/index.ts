@@ -324,8 +324,13 @@ async function handleCheckoutCompleted(
   const amountCents = session.amount_total || 0;
   const currency = (session.currency || "eur").toLowerCase();
 
+  const customerName = session.customer_details?.name || meta.customer_name || null;
+  const customerPhone = session.customer_details?.phone || meta.customer_phone || null;
+
   const row = {
     user_email: email,
+    customer_name: customerName,
+    customer_phone: customerPhone,
     stripe_session_id: session.id,
     stripe_subscription_id: subscriptionId,
     stripe_customer_id: session.customer ? String(session.customer) : null,
@@ -349,7 +354,7 @@ async function handleCheckoutCompleted(
   const { data: inserted, error } = await supabase
     .from("purchases")
     .upsert(row, { onConflict: "stripe_session_id" })
-    .select("id")
+    .select("id, display_id")
     .single();
 
   if (error) {
