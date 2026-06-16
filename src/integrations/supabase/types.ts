@@ -244,6 +244,51 @@ export type Database = {
         }
         Relationships: []
       }
+      plan_switch_smoke_log: {
+        Row: {
+          admin_user_id: string | null
+          applies_at_period_end: boolean | null
+          created_at: string
+          from_months: number | null
+          from_price_id: string | null
+          history_preserved: boolean | null
+          id: string
+          notes: string | null
+          result: string
+          stripe_subscription_id: string | null
+          to_months: number | null
+          to_price_id: string | null
+        }
+        Insert: {
+          admin_user_id?: string | null
+          applies_at_period_end?: boolean | null
+          created_at?: string
+          from_months?: number | null
+          from_price_id?: string | null
+          history_preserved?: boolean | null
+          id?: string
+          notes?: string | null
+          result: string
+          stripe_subscription_id?: string | null
+          to_months?: number | null
+          to_price_id?: string | null
+        }
+        Update: {
+          admin_user_id?: string | null
+          applies_at_period_end?: boolean | null
+          created_at?: string
+          from_months?: number | null
+          from_price_id?: string | null
+          history_preserved?: boolean | null
+          id?: string
+          notes?: string | null
+          result?: string
+          stripe_subscription_id?: string | null
+          to_months?: number | null
+          to_price_id?: string | null
+        }
+        Relationships: []
+      }
       processed_webhooks: {
         Row: {
           event_id: string
