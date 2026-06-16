@@ -643,15 +643,15 @@ async function handlePMCUpdated(
   // Load previous snapshot (most recent) to diff.
   const { data: prevRows } = await supabase
     .from("stripe_pm_snapshots")
-    .select("methods")
+    .select("snapshot")
     .eq("mode", "live")
-    .order("checked_at", { ascending: false })
+    .order("created_at", { ascending: false })
     .limit(1);
-  const prev = (prevRows?.[0]?.methods as Record<string, "enabled" | "disabled" | "unknown"> | undefined) || {};
+  const prevMethods = ((prevRows?.[0]?.snapshot as Record<string, unknown> | undefined)?.methods as Record<string, "enabled" | "disabled" | "unknown"> | undefined) || {};
 
   const changes: { method: string; before: string; after: string }[] = [];
   for (const m of TARGET) {
-    const before = prev[m] || "unknown";
+    const before = prevMethods[m] || "unknown";
     const after = current[m];
     if (before !== after) changes.push({ method: PRETTY[m], before, after });
   }
@@ -659,10 +659,10 @@ async function handlePMCUpdated(
   // Persist snapshot regardless (for next diff).
   await supabase.from("stripe_pm_snapshots").insert({
     mode: "live",
-    configuration_id: String(cfg.id || ""),
-    methods: current,
+    snapshot: { configuration_id: String(cfg.id || ""), methods: current },
     source: "webhook",
-    all_ok: Object.values(current).every(v => v === "enabled"),
+    diff: changes.length ? changes : null,
+    alert_sent: false,
   });
 
   if (changes.length === 0) {
@@ -686,6 +686,12 @@ async function handlePMCUpdated(
         },
       },
     });
+    await supabase.from("stripe_pm_snapshots")
+      .update({ alert_sent: true })
+      .eq("snapshot->>configuration_id", String(cfg.id || ""))
+      .eq("source", "webhook")
+      .order("created_at", { ascending: false })
+      .limit(1);
   } catch (e) {
     log("PMC alert email failed", { err: String(e) });
   }
