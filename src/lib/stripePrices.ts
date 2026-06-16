@@ -11,121 +11,72 @@ export interface PlanResolution {
   monthsCount?: number;
 }
 
-// One-time EUR prices for "1 Month" plans
+// One-time EUR prices for "1 Month" plans (LIVE mode)
 const ONE_TIME_PLAN_PRICES: Record<string, Record<string, string>> = {
   fitness: {
-    "1-Pack": "price_1TgVFvCG0ladOQmHAR3tBzMw", // €75
-    "2-Pack": "price_1TgVH9CG0ladOQmHByM2lpTX", // €130
-    "3-Pack": "price_1TgVHjCG0ladOQmH3Ql9Rv3e", // €150
+    "1-Pack": "price_1Tj0FJC9xg1C8LDYsJYIwTic", // €75
+    "2-Pack": "price_1Tj0FKC9xg1C8LDYWzJXGNIt", // €130
+    "3-Pack": "price_1Tj0FLC9xg1C8LDYhrKzMlS2", // €150
   },
   elite: {
-    "1-Pack": "price_1TgVHlCG0ladOQmHqJfSpUai", // €175
-    "2-Pack": "price_1TgVHoCG0ladOQmHezNkqTNs", // €295
-    "3-Pack": "price_1TgVHqCG0ladOQmHZBsOkV6T", // €410
+    "1-Pack": "price_1Tj0FMC9xg1C8LDYHRpktcCj", // €175
+    "2-Pack": "price_1Tj0FNC9xg1C8LDYUhhKmYGU", // €295
+    "3-Pack": "price_1Tj0FOC9xg1C8LDYqej5jQSH", // €410
   },
   football: {
-    "1-Pack": "price_1TgVI0CG0ladOQmHN9Lq2AhX", // €175
-    "2-Pack": "price_1TgVI2CG0ladOQmHygNDPxsu", // €295
-    "3-Pack": "price_1TgVI5CG0ladOQmHCVpfKjju", // €410
+    "1-Pack": "price_1Tj0FPC9xg1C8LDYvmtm60pf", // €175
+    "2-Pack": "price_1Tj0FQC9xg1C8LDYb3msORKp", // €295
+    "3-Pack": "price_1Tj0FRC9xg1C8LDYb26XRlYd", // €410
   },
   premium: {
-    "1-Pack": "price_1TgVHsCG0ladOQmHyC6kcInO", // €305
-    "2-Pack": "price_1TgVHvCG0ladOQmHrVC8GIjP", // €525
-    "3-Pack": "price_1TgVHxCG0ladOQmHeWyFvNjg", // €725
+    "1-Pack": "price_1Tj0FSC9xg1C8LDYGo2t5fU1", // €305
+    "2-Pack": "price_1Tj0FTC9xg1C8LDYc01RooXR", // €525
+    "3-Pack": "price_1Tj0FUC9xg1C8LDYc6unkOAs", // €725
   },
 };
 
-// Recurring monthly EUR prices for "3/6/12 Months" plans
-// category -> pack -> months -> price ID
+// Recurring monthly EUR prices for "3/6/12 Months" plans (LIVE mode)
 const SUBSCRIPTION_PRICES: Record<string, Record<string, Record<number, string>>> = {
   fitness: {
-    "1-Pack": {
-      3: "price_1TgVPxCG0ladOQmHakbV0oxN", // €68/mo
-      6: "price_1TgVPxCG0ladOQmHLLVito7L", // €63/mo
-      12: "price_1TgVPyCG0ladOQmHC5ECySEb", // €60/mo
-    },
-    "2-Pack": {
-      3: "price_1TgVPyCG0ladOQmHSw73jFQu", // €115/mo
-      6: "price_1TgVPzCG0ladOQmHvkr4ekMQ", // €107/mo
-      12: "price_1TgVPzCG0ladOQmHAiEoSpTe", // €103/mo
-    },
-    "3-Pack": {
-      3: "price_1TgVPzCG0ladOQmHYXXspmMS", // €145/mo
-      6: "price_1TgVQ0CG0ladOQmHelEyC99E", // €133/mo
-      12: "price_1TgVQ0CG0ladOQmHCfaHbIrU", // €117/mo
-    },
+    "1-Pack": { 3: "price_1Tj0FJC9xg1C8LDYaF1S8N08", 6: "price_1Tj0FJC9xg1C8LDYGiZNs7RU", 12: "price_1Tj0FKC9xg1C8LDYfPzNgnmj" },
+    "2-Pack": { 3: "price_1Tj0FKC9xg1C8LDYDzWOV4nf", 6: "price_1Tj0FKC9xg1C8LDYI5znK9cz", 12: "price_1Tj0FLC9xg1C8LDYhu7VFteo" },
+    "3-Pack": { 3: "price_1Tj0FLC9xg1C8LDYwK8m7Gc2", 6: "price_1Tj0FLC9xg1C8LDY2QbyGfz3", 12: "price_1Tj0FMC9xg1C8LDYqho24W3W" },
   },
   elite: {
-    "1-Pack": {
-      3: "price_1TgVQ1CG0ladOQmHTgNuZYKX", // €158/mo
-      6: "price_1TgVQ1CG0ladOQmHD8qXATDS", // €149/mo
-      12: "price_1TgVQ1CG0ladOQmH4pOQgd2T", // €140/mo
-    },
-    "2-Pack": {
-      3: "price_1TgVQ2CG0ladOQmHe0Kck34A", // €263/mo
-      6: "price_1TgVQ2CG0ladOQmHG1RrH7mb", // €248/mo
-      12: "price_1TgVQ3CG0ladOQmHgzrjZH1c", // €234/mo
-    },
-    "3-Pack": {
-      3: "price_1TgVQ3CG0ladOQmHRao7szYX", // €368/mo
-      6: "price_1TgVQ3CG0ladOQmHluL3Z7E9", // €348/mo
-      12: "price_1TgVQ4CG0ladOQmHsBlnTtyX", // €328/mo
-    },
+    "1-Pack": { 3: "price_1Tj0FMC9xg1C8LDY04FLpt17", 6: "price_1Tj0FNC9xg1C8LDYEQI5IWhn", 12: "price_1Tj0FNC9xg1C8LDYgjO1eoqh" },
+    "2-Pack": { 3: "price_1Tj0FNC9xg1C8LDYhoYaHCUQ", 6: "price_1Tj0FOC9xg1C8LDYR1Mdf60h", 12: "price_1Tj0FOC9xg1C8LDY247SvM6K" },
+    "3-Pack": { 3: "price_1Tj0FOC9xg1C8LDYRFJtsWZ1", 6: "price_1Tj0FPC9xg1C8LDYeuHjt4AV", 12: "price_1Tj0FPC9xg1C8LDYpv8NyKel" },
   },
   football: {
-    "1-Pack": {
-      3: "price_1TgVQ4CG0ladOQmHwZhEiFH1", // €158/mo
-      6: "price_1TgVQ5CG0ladOQmH6nc8AmFY", // €149/mo
-      12: "price_1TgVQ5CG0ladOQmHcSIRnPRu", // €140/mo
-    },
-    "2-Pack": {
-      3: "price_1TgVQ6CG0ladOQmHreigtsEq", // €263/mo
-      6: "price_1TgVQ6CG0ladOQmHeVrNrW79", // €248/mo
-      12: "price_1TgVQ6CG0ladOQmHljo59jmp", // €234/mo
-    },
-    "3-Pack": {
-      3: "price_1TgVQ7CG0ladOQmHl9Q19SUz", // €368/mo
-      6: "price_1TgVQ7CG0ladOQmHp3CTSlSu", // €348/mo
-      12: "price_1TgVQ8CG0ladOQmHNsw7BSwq", // €328/mo
-    },
+    "1-Pack": { 3: "price_1Tj0FQC9xg1C8LDYB30RgKVI", 6: "price_1Tj0FQC9xg1C8LDYLsxLsIH6", 12: "price_1Tj0FQC9xg1C8LDYosCqcK4r" },
+    "2-Pack": { 3: "price_1Tj0FRC9xg1C8LDYyyrZqob9", 6: "price_1Tj0FRC9xg1C8LDYh8jjtVDj", 12: "price_1Tj0FRC9xg1C8LDY7mNWremi" },
+    "3-Pack": { 3: "price_1Tj0FSC9xg1C8LDYPFhrfI1D", 6: "price_1Tj0FSC9xg1C8LDYDog3HOi3", 12: "price_1Tj0FSC9xg1C8LDYGzdHDfT8" },
   },
   premium: {
-    "1-Pack": {
-      3: "price_1TgVQ8CG0ladOQmH2clyxWGy", // €273/mo
-      6: "price_1TgVQ8CG0ladOQmH4u146MJ6", // €258/mo
-      12: "price_1TgVQ9CG0ladOQmHj8Gw2xVm", // €243/mo
-    },
-    "2-Pack": {
-      3: "price_1TgVQ9CG0ladOQmH43GjH7TS", // €473/mo
-      6: "price_1TgVQACG0ladOQmH1dSK8nRB", // €448/mo
-      12: "price_1TgVQACG0ladOQmHT4bt57sR", // €421/mo
-    },
-    "3-Pack": {
-      3: "price_1TgVQACG0ladOQmHWmhwhUer", // €653/mo
-      6: "price_1TgVQBCG0ladOQmHNXxnV9ph", // €617/mo
-      12: "price_1TgVQBCG0ladOQmHwcfNl9i1", // €580/mo
-    },
+    "1-Pack": { 3: "price_1Tj0FTC9xg1C8LDYg2O2fMse", 6: "price_1Tj0FTC9xg1C8LDYGC3BoWJA", 12: "price_1Tj0FTC9xg1C8LDYuHTWM4mM" },
+    "2-Pack": { 3: "price_1Tj0FUC9xg1C8LDYXjLkY6Tw", 6: "price_1Tj0FUC9xg1C8LDYtNydLVQy", 12: "price_1Tj0FUC9xg1C8LDYqgh1YWFj" },
+    "3-Pack": { 3: "price_1Tj0FVC9xg1C8LDYSOHPHFVY", 6: "price_1Tj0FVC9xg1C8LDYvVNJjXGC", 12: "price_1Tj0FVC9xg1C8LDYiDI3jb8z" },
   },
 };
 
-// Individual service price IDs (EUR, one-time)
+// Individual service price IDs (EUR, one-time, LIVE mode)
 export const SERVICE_PRICES: Record<string, string> = {
-  "body-weight-test":        "price_1TgVFWCG0ladOQmHOQDS82wQ", // €35
-  "fat-analysis":            "price_1TgVFGCG0ladOQmH6uCBRPTZ", // €49
-  "vo2max-test":             "price_1TggctCG0ladOQmHUAAf11Hn", // €149
-  "lactate-test":            "price_1Tggd0CG0ladOQmHmYg5nC3R", // €129
-  "performance-diagnostic":  "price_1Tggd1CG0ladOQmHPGc4s8FM", // €35
-  "lactate-vo2max-combo":    "price_1Tggd2CG0ladOQmHO7VTl2aR", // €229
-  "psychology-session":      "price_1TggcUCG0ladOQmHTOD4Gbpk", // €45
-  "evaluation":              "price_1Tggd3CG0ladOQmHag1TbIsw", // €1 booking fee
+  "body-weight-test":        "price_1Tj0FVC9xg1C8LDYxEFCksfe", // €35
+  "fat-analysis":            "price_1Tj0FWC9xg1C8LDYQQt6CyoJ", // €49
+  "vo2max-test":             "price_1Tj0FWC9xg1C8LDY8dwcdBia", // €149
+  "lactate-test":            "price_1Tj0FXC9xg1C8LDYllMQA0RE", // €129
+  "performance-diagnostic":  "price_1Tj0FXC9xg1C8LDYUxfCmqI7", // €35
+  "lactate-vo2max-combo":    "price_1Tj0FYC9xg1C8LDY78UyGzxI", // €229
+  "psychology-session":      "price_1Tj0FYC9xg1C8LDYhUYB98j8", // €45
+  "evaluation":              "price_1Tj0FYC9xg1C8LDYI3zEwkbJ", // €1 booking fee
 };
 
-// Football single-session prices (EUR, one-time)
+// Football single-session prices (EUR, one-time, LIVE mode)
 export const FOOTBALL_SESSION_PRICES: Record<string, string> = {
-  solo:    "price_1TgVI7CG0ladOQmH42bg3BDM", // €40
-  dual:    "price_1TgVI8CG0ladOQmHDGnZ76BV", // €60
-  trio:    "price_1TgVI8CG0ladOQmHQ9YWQ1vE", // €70
-  striker: "price_1TgVI9CG0ladOQmHdfzMW56D", // €75
+  solo:    "price_1Tj0FZC9xg1C8LDYvZa7ZZFp", // €40
+  dual:    "price_1Tj0FZC9xg1C8LDYHcEfAk0P", // €60
+  trio:    "price_1Tj0FaC9xg1C8LDYeGTIwStA", // €70
+  striker: "price_1Tj0FaC9xg1C8LDYGsVji7eK", // €75
 };
 
 // Localized duration -> canonical month count
