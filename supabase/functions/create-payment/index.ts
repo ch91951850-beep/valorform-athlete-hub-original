@@ -161,13 +161,10 @@ serve(async (req) => {
               duration: first.duration || "",
             },
           },
-          // Stripe emails an invoice receipt for each renewal automatically
-          // when customer email is set on the customer record.
+          phone_number_collection: { enabled: true },
           success_url: `${origin}/payment-success?session_id={CHECKOUT_SESSION_ID}${email ? `&email=${encodeURIComponent(email)}` : ""}`,
           cancel_url: `${origin}/payment-failed?reason=canceled`,
           billing_address_collection: "required",
-          // Omit payment_method_types — Stripe uses every subscription-capable
-          // method activated in the Dashboard.
 
           metadata: {
             monthsCount: String(months),
@@ -178,6 +175,8 @@ serve(async (req) => {
             duration: first.duration || "",
             idem_base: baseKey.slice(0, 40),
             service_location: "online",
+            customer_phone: phone || "",
+            customer_name: name || "",
           },
         }, { idempotencyKey: subKey });
         urls.push({ url: session.url!, mode: "subscription" });
