@@ -114,6 +114,10 @@ async function dispatch(
       case "charge.refunded":
         await handleRefund(stripe, supabase, event.data.object as Stripe.Charge);
         break;
+      case "payment_method_configuration.updated":
+      case "payment_method_configuration.created":
+        await handlePMCUpdated(stripe, supabase, event.data.object as Record<string, unknown>);
+        break;
       default:
         log("Unhandled event type", { type: event.type });
     }
@@ -129,7 +133,6 @@ async function dispatch(
 }
 
 // Generate the branded PDF invoice and get a 7-day signed download URL.
-// Returns null on failure — receipts still send without the link.
 async function generateInvoiceLink(
   supabase: ReturnType<typeof createClient>,
   purchaseId: string,
@@ -149,6 +152,26 @@ async function generateInvoiceLink(
   }
 }
 
+// Generate the branded "thank you / receipt" PDF and return a 7-day signed URL.
+async function generateReceiptLink(
+  supabase: ReturnType<typeof createClient>,
+  purchaseId: string,
+): Promise<string | null> {
+  try {
+    const { data, error } = await supabase.functions.invoke("generate-receipt-pdf", {
+      body: { purchase_id: purchaseId },
+    });
+    if (error) {
+      log("Receipt generation error", { err: error.message });
+      return null;
+    }
+    return (data as { url?: string } | null)?.url || null;
+  } catch (e) {
+    log("Receipt generation invoke failed", { err: String(e) });
+    return null;
+  }
+}
+
 // Branded receipt emails — routed through Lovable Emails (send-transactional-email).
 // Sends two emails: one to the client, one to the admin (with the client's email
 // embedded so the admin can reply/contact directly).
@@ -158,6 +181,7 @@ async function sendBrandedReceipt(
   args: {
     email: string;
     customerName?: string | null;
+    customerPhone?: string | null;
     items: { name: string; price: string; duration?: string; quantity: number }[];
     total: string;
     currency: string;
@@ -167,6 +191,8 @@ async function sendBrandedReceipt(
     stripeSubscriptionId?: string;
     serviceLocation?: string | null;
     invoiceUrl?: string | null;
+    receiptUrl?: string | null;
+    displayId?: string | null;
     mode?: "purchase" | "renewal";
   },
 ) {
@@ -184,9 +210,10 @@ async function sendBrandedReceipt(
     renewalDate: args.renewalDate || null,
     serviceLocation: args.serviceLocation || null,
     invoiceUrl: args.invoiceUrl || null,
+    receiptUrl: args.receiptUrl || null,
+    displayId: args.displayId || undefined,
   };
 
-  // Client receipt
   try {
     await supabase.functions.invoke("send-transactional-email", {
       body: {
@@ -209,6 +236,7 @@ async function sendBrandedReceipt(
         templateData: {
           ...baseData,
           customerEmail: args.email,
+          customerPhone: args.customerPhone || undefined,
           stripeSessionId: args.stripeSessionId,
           stripeSubscriptionId: args.stripeSubscriptionId,
         },
@@ -296,8 +324,13 @@ async function handleCheckoutCompleted(
   const amountCents = session.amount_total || 0;
   const currency = (session.currency || "eur").toLowerCase();
 
+  const customerName = session.customer_details?.name || meta.customer_name || null;
+  const customerPhone = session.customer_details?.phone || meta.customer_phone || null;
+
   const row = {
     user_email: email,
+    customer_name: customerName,
+    customer_phone: customerPhone,
     stripe_session_id: session.id,
     stripe_subscription_id: subscriptionId,
     stripe_customer_id: session.customer ? String(session.customer) : null,
@@ -321,7 +354,7 @@ async function handleCheckoutCompleted(
   const { data: inserted, error } = await supabase
     .from("purchases")
     .upsert(row, { onConflict: "stripe_session_id" })
-    .select("id")
+    .select("id, display_id")
     .single();
 
   if (error) {
@@ -362,9 +395,11 @@ async function handleCheckoutCompleted(
     }
     const serviceLocation = (meta.service_location as string) || (billingMode === "subscription" ? "online" : null);
     const invoiceUrl = inserted ? await generateInvoiceLink(supabase, inserted.id) : null;
+    const receiptUrl = inserted ? await generateReceiptLink(supabase, inserted.id) : null;
     await sendBrandedReceipt(supabase, {
       email,
-      customerName: session.customer_details?.name || null,
+      customerName,
+      customerPhone,
       items,
       total: formatMoney(amountCents, currency),
       currency,
@@ -374,6 +409,8 @@ async function handleCheckoutCompleted(
       stripeSubscriptionId: subscriptionId || undefined,
       serviceLocation,
       invoiceUrl,
+      receiptUrl,
+      displayId: (inserted as { display_id?: string } | null)?.display_id || null,
       mode: "purchase",
     });
   } catch (e) {
@@ -571,4 +608,87 @@ async function handleRefund(
     }
     log("Refund received but no matching purchase", { charge: charge.id });
   }
+}
+
+// Detect changes in Stripe payment-method configuration in LIVE mode and
+// immediately alert the admin via email. Persists a snapshot to
+// public.stripe_pm_snapshots so we can show diffs against last known state.
+async function handlePMCUpdated(
+  stripe: Stripe,
+  supabase: ReturnType<typeof createClient>,
+  cfg: Record<string, unknown>,
+) {
+  const stripeKey = Deno.env.get("STRIPE_SECRET_KEY") || "";
+  const mode = stripeKey.startsWith("sk_live_") ? "live" : "test";
+  if (mode !== "live") {
+    log("PMC change ignored (test mode)", { id: String(cfg.id || "") });
+    return;
+  }
+
+  const TARGET = ["card", "apple_pay", "google_pay", "paypal", "link"] as const;
+  const PRETTY: Record<string, string> = {
+    card: "Card", apple_pay: "Apple Pay", google_pay: "Google Pay", paypal: "PayPal", link: "Link",
+  };
+
+  const readState = (c: Record<string, unknown>, m: string): "enabled" | "disabled" => {
+    const entry = (c[m] as Record<string, unknown> | undefined) || {};
+    const dp = (entry.display_preference as Record<string, unknown> | undefined) || {};
+    const v = (dp.value as string) || (dp.preference as string) || "";
+    return (v === "on" || v === "default") ? "enabled" : "disabled";
+  };
+
+  const current: Record<string, "enabled" | "disabled"> = {};
+  for (const m of TARGET) current[m] = readState(cfg, m);
+
+  // Load previous snapshot (most recent) to diff.
+  const { data: prevRows } = await supabase
+    .from("stripe_pm_snapshots")
+    .select("snapshot")
+    .eq("mode", "live")
+    .order("created_at", { ascending: false })
+    .limit(1);
+  const prevMethods = ((prevRows?.[0]?.snapshot as Record<string, unknown> | undefined)?.methods as Record<string, "enabled" | "disabled" | "unknown"> | undefined) || {};
+
+  const changes: { method: string; before: string; after: string }[] = [];
+  for (const m of TARGET) {
+    const before = prevMethods[m] || "unknown";
+    const after = current[m];
+    if (before !== after) changes.push({ method: PRETTY[m], before, after });
+  }
+
+  // Persist snapshot regardless (for next diff).
+  const willAlert = changes.length > 0;
+  await supabase.from("stripe_pm_snapshots").insert({
+    mode: "live",
+    snapshot: { configuration_id: String(cfg.id || ""), methods: current },
+    source: "webhook",
+    diff: changes.length ? changes : null,
+    alert_sent: willAlert,
+  });
+
+  if (!willAlert) {
+    log("PMC event with no method changes", { id: String(cfg.id || "") });
+    return;
+  }
+
+  try {
+    await supabase.functions.invoke("send-transactional-email", {
+      body: {
+        templateName: "payment-methods-changed",
+        recipientEmail: ADMIN_EMAIL,
+        idempotencyKey: `pmc-${String(cfg.id || "")}-${Date.now()}`,
+        templateData: {
+          mode: "live",
+          changes,
+          allEnabled: TARGET.filter(m => current[m] === "enabled").map(m => PRETTY[m]),
+          allDisabled: TARGET.filter(m => current[m] === "disabled").map(m => PRETTY[m]),
+          detectedAt: new Date().toISOString(),
+          dashboardUrl: "https://dashboard.stripe.com/settings/payment_methods",
+        },
+      },
+    });
+  } catch (e) {
+    log("PMC alert email failed", { err: String(e) });
+  }
+  log("PMC change alert sent", { changes });
 }

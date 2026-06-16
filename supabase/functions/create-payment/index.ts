@@ -59,9 +59,11 @@ serve(async (req) => {
     if (!stripeKey) throw new Error("STRIPE_SECRET_KEY is not set");
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
 
-    const { items, customerEmail, clientIdempotencyKey, inPersonLocation } = (await req.json()) as {
+    const { items, customerEmail, customerPhone, customerName, clientIdempotencyKey, inPersonLocation } = (await req.json()) as {
       items: ItemIn[];
       customerEmail?: string;
+      customerPhone?: string;
+      customerName?: string;
       clientIdempotencyKey?: string;
       inPersonLocation?: string;
     };
@@ -75,6 +77,13 @@ serve(async (req) => {
       email = customerEmail.trim().toLowerCase();
       log("email", { masked: maskEmail(email) });
     }
+
+    const phone = typeof customerPhone === "string"
+      ? customerPhone.trim().slice(0, 32).replace(/[^\d+\-\s()]/g, "")
+      : undefined;
+    const name = typeof customerName === "string"
+      ? customerName.trim().slice(0, 120)
+      : undefined;
 
     const oneTime: ItemIn[] = [];
     const subs: ItemIn[] = [];
@@ -104,19 +113,18 @@ serve(async (req) => {
         customer_email: customerId ? undefined : email,
         line_items: oneTime.map((i) => ({ price: i.priceId, quantity: i.quantity! })),
         mode: "payment",
-        // Stripe will email a built-in receipt to this address after successful charge.
+        phone_number_collection: { enabled: true },
         payment_intent_data: email ? { receipt_email: email } : undefined,
         success_url: `${origin}/payment-success?session_id={CHECKOUT_SESSION_ID}${email ? `&email=${encodeURIComponent(email)}` : ""}`,
         cancel_url: `${origin}/payment-failed?reason=canceled`,
         billing_address_collection: "required",
-        // Omit payment_method_types so Stripe Checkout offers every method
-        // activated in the Dashboard (cards, Apple Pay, Google Pay, Link,
-        // PayPal, SEPA, etc.) — adding/removing methods needs no code change.
 
         metadata: {
           items: JSON.stringify(oneTime.slice(0, 10).map((i) => ({ name: (i.name || "").slice(0, 80), priceId: i.priceId, qty: i.quantity }))),
           idem_base: baseKey.slice(0, 40),
           service_location: (inPersonLocation || "munich").slice(0, 60),
+          customer_phone: phone || "",
+          customer_name: name || "",
         },
       }, { idempotencyKey: oneTimeKey });
       urls.push({ url: session.url!, mode: "payment" });
@@ -153,13 +161,10 @@ serve(async (req) => {
               duration: first.duration || "",
             },
           },
-          // Stripe emails an invoice receipt for each renewal automatically
-          // when customer email is set on the customer record.
+          phone_number_collection: { enabled: true },
           success_url: `${origin}/payment-success?session_id={CHECKOUT_SESSION_ID}${email ? `&email=${encodeURIComponent(email)}` : ""}`,
           cancel_url: `${origin}/payment-failed?reason=canceled`,
           billing_address_collection: "required",
-          // Omit payment_method_types — Stripe uses every subscription-capable
-          // method activated in the Dashboard.
 
           metadata: {
             monthsCount: String(months),
@@ -170,6 +175,8 @@ serve(async (req) => {
             duration: first.duration || "",
             idem_base: baseKey.slice(0, 40),
             service_location: "online",
+            customer_phone: phone || "",
+            customer_name: name || "",
           },
         }, { idempotencyKey: subKey });
         urls.push({ url: session.url!, mode: "subscription" });

@@ -28,10 +28,16 @@ const emailSchema = z.string()
   .email({ message: "Please enter a valid email address" })
   .max(254, { message: "Email must be less than 254 characters" });
 
+const nameSchema = z.string().trim().min(2, { message: "Please enter your full name" }).max(120);
+const phoneSchema = z.string().trim().min(6, { message: "Please enter a valid phone number" }).max(32)
+  .regex(/^[\d+\-\s()]+$/, { message: "Phone may contain digits, +, -, spaces, ()" });
+
 const Checkout = () => {
   const { t } = useTranslation();
   const { items, clearCart, removeItem } = useCart();
   const [email, setEmail] = useState("");
+  const [fullName, setFullName] = useState("");
+  const [phone, setPhone] = useState("");
   const [location, setLocation] = useState<string>("");
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
@@ -41,11 +47,17 @@ const Checkout = () => {
   const handleCheckout = async () => {
     const emailResult = emailSchema.safeParse(email);
     if (!emailResult.success) {
-      toast({
-        title: t("checkout.validEmail"),
-        description: emailResult.error.errors[0]?.message || t("checkout.emailHelp"),
-        variant: "destructive",
-      });
+      toast({ title: t("checkout.validEmail"), description: emailResult.error.errors[0]?.message || t("checkout.emailHelp"), variant: "destructive" });
+      return;
+    }
+    const nameResult = nameSchema.safeParse(fullName);
+    if (!nameResult.success) {
+      toast({ title: "Please enter your full name", description: nameResult.error.errors[0]?.message, variant: "destructive" });
+      return;
+    }
+    const phoneResult = phoneSchema.safeParse(phone);
+    if (!phoneResult.success) {
+      toast({ title: "Please enter your phone number", description: phoneResult.error.errors[0]?.message, variant: "destructive" });
       return;
     }
 
@@ -148,7 +160,7 @@ const Checkout = () => {
 
     try {
       const { data, error } = await supabase.functions.invoke("create-payment", {
-        body: { items: stripeItems, customerEmail: validatedEmail, clientIdempotencyKey: idempotencyKey, inPersonLocation: location },
+        body: { items: stripeItems, customerEmail: validatedEmail, customerName: nameResult.data, customerPhone: phoneResult.data, clientIdempotencyKey: idempotencyKey, inPersonLocation: location },
       });
 
       if (error) throw error;
@@ -272,6 +284,20 @@ const Checkout = () => {
               <Card className="bg-card border-border">
                 <CardContent className="p-6 space-y-6">
                   <div className="space-y-2">
+                    <Label htmlFor="fullName" className="text-foreground">Full name</Label>
+                    <Input
+                      id="fullName"
+                      type="text"
+                      placeholder="Jane Doe"
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      className="bg-background"
+                      maxLength={120}
+                      autoComplete="name"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
                     <Label htmlFor="email" className="text-foreground">{t("checkout.emailAddress")}</Label>
                     <Input
                       id="email"
@@ -284,6 +310,23 @@ const Checkout = () => {
                     />
                     <p className="text-xs text-muted-foreground">
                       {t("checkout.emailHelp")}
+                    </p>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="phone" className="text-foreground">Phone number</Label>
+                    <Input
+                      id="phone"
+                      type="tel"
+                      placeholder="+49 170 1234567"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      className="bg-background"
+                      maxLength={32}
+                      autoComplete="tel"
+                    />
+                    <p className="text-xs text-muted-foreground">
+                      So we can reach you for booking and session updates. Also collected by Stripe at payment.
                     </p>
                   </div>
 

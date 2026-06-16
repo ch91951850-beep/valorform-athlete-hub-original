@@ -64,9 +64,9 @@ const ctaText = { margin: 0, color: '#065F46', fontSize: '13px', lineHeight: 1.6
 const footer = { padding: '24px 32px 28px', textAlign: 'center' as const, color: C.muted, fontSize: '11px' }
 
 const Email = ({
-  customerEmail = '', customerName, items = [], total = '',
+  customerEmail = '', customerName, customerPhone, items = [], total = '',
   orderDate, renewalDate, billingMode = 'payment',
-  stripeSessionId, serviceLocation,
+  stripeSessionId, serviceLocation, displayId, receiptUrl,
 }: Props) => {
   const date = orderDate || new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
   return (
@@ -81,6 +81,7 @@ const Email = ({
             <Text style={heroTitle}>
               New {billingMode === 'subscription' ? 'subscription' : 'sale'}
               {customerName ? ` from ${customerName}` : ''}
+              {displayId ? ` · #${displayId}` : ''}
             </Text>
             <Text style={heroTotal}>{total}</Text>
           </Section>
@@ -92,10 +93,19 @@ const Email = ({
               <Text style={{ margin: '2px 0 0' }}>
                 <Link href={`mailto:${customerEmail}`} style={linkStyle}>{customerEmail}</Link>
               </Text>
+              {customerPhone ? (
+                <Text style={{ margin: '2px 0 0' }}>
+                  <Link href={`tel:${customerPhone}`} style={linkStyle}>{customerPhone}</Link>
+                </Text>
+              ) : null}
             </Section>
             <Section style={{ display: 'inline-block', width: '50%', verticalAlign: 'top' }}>
               <Text style={label}>Date</Text>
               <Text style={val}>{date}</Text>
+              {displayId ? (<>
+                <Text style={{ ...label, marginTop: '10px' }}>Receipt #</Text>
+                <Text style={{ ...val, fontFamily: 'monospace' }}>{displayId}</Text>
+              </>) : null}
             </Section>
           </Section>
 
@@ -165,7 +175,9 @@ export const template = {
   subject: (data: Record<string, unknown>) => {
     const who = (data?.customerName as string) || (data?.customerEmail as string) || 'a client'
     const total = (data?.total as string) || ''
-    return `New ${data?.billingMode === 'subscription' ? 'subscription' : 'sale'} from ${who}${total ? ` — ${total}` : ''}`
+    const id = (data?.displayId as string) || ''
+    const idPart = id ? ` [#${id}]` : ''
+    return `New ${data?.billingMode === 'subscription' ? 'subscription' : 'sale'} from ${who}${total ? ` — ${total}` : ''}${idPart}`
   },
   displayName: 'Purchase receipt (admin)',
   mandatory: true,
