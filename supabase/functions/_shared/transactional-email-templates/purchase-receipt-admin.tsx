@@ -81,6 +81,7 @@ const Email = ({
             <Text style={heroTitle}>
               New {billingMode === 'subscription' ? 'subscription' : 'sale'}
               {customerName ? ` from ${customerName}` : ''}
+              {displayId ? ` · #${displayId}` : ''}
             </Text>
             <Text style={heroTotal}>{total}</Text>
           </Section>
@@ -92,10 +93,19 @@ const Email = ({
               <Text style={{ margin: '2px 0 0' }}>
                 <Link href={`mailto:${customerEmail}`} style={linkStyle}>{customerEmail}</Link>
               </Text>
+              {customerPhone ? (
+                <Text style={{ margin: '2px 0 0' }}>
+                  <Link href={`tel:${customerPhone}`} style={linkStyle}>{customerPhone}</Link>
+                </Text>
+              ) : null}
             </Section>
             <Section style={{ display: 'inline-block', width: '50%', verticalAlign: 'top' }}>
               <Text style={label}>Date</Text>
               <Text style={val}>{date}</Text>
+              {displayId ? (<>
+                <Text style={{ ...label, marginTop: '10px' }}>Receipt #</Text>
+                <Text style={{ ...val, fontFamily: 'monospace' }}>{displayId}</Text>
+              </>) : null}
             </Section>
           </Section>
 
