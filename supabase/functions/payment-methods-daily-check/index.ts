@@ -56,6 +56,16 @@ Deno.serve(async (req) => {
     const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const admin = createClient(supaUrl, serviceKey);
 
+    // Detect manual invocation (admin "Run now" button) via header.
+    const source = req.headers.get("x-invocation-source") === "manual" ? "manual" : "daily-cron";
+
+    // Build a methods map identical to the webhook snapshot shape.
+    const methods: Record<string, "enabled" | "disabled"> = {};
+    for (const c of all) {
+      const key = (Object.keys(PRETTY) as (keyof typeof PRETTY)[]).find(k => PRETTY[k] === c.method)!;
+      methods[key] = c.enabled ? "enabled" : "disabled";
+    }
+
     let emailed = false;
     if (disabled.length > 0 && mode === "live") {
       const today = new Date().toISOString().slice(0, 10);
@@ -70,7 +80,17 @@ Deno.serve(async (req) => {
       emailed = true;
     }
 
-    return new Response(JSON.stringify({ ok: disabled.length === 0, mode, disabled, all, emailed }), {
+    // Persist snapshot so the admin UI can show "last checked" and the
+    // webhook diff has a stable baseline.
+    await admin.from("stripe_pm_snapshots").insert({
+      mode,
+      snapshot: { configuration_id: cfg?.id || null, methods, all },
+      source,
+      diff: null,
+      alert_sent: emailed,
+    });
+
+    return new Response(JSON.stringify({ ok: disabled.length === 0, mode, disabled, all, emailed, source }), {
       headers: { ...cors, "Content-Type": "application/json" },
     });
   } catch (e) {
