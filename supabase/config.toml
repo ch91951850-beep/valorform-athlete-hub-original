@@ -27,8 +27,6 @@ project_id = "xlsfqlezabkohyqoutac"
     verify_jwt = true
   [functions.stripe-webhook]
     verify_jwt = false
-  [functions.seed-live-catalog]
-    verify_jwt = false
   [functions.stripe-webhook-replay]
     verify_jwt = true
   [functions.support-chat]
