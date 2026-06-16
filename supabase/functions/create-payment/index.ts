@@ -59,9 +59,11 @@ serve(async (req) => {
     if (!stripeKey) throw new Error("STRIPE_SECRET_KEY is not set");
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
 
-    const { items, customerEmail, clientIdempotencyKey, inPersonLocation } = (await req.json()) as {
+    const { items, customerEmail, customerPhone, customerName, clientIdempotencyKey, inPersonLocation } = (await req.json()) as {
       items: ItemIn[];
       customerEmail?: string;
+      customerPhone?: string;
+      customerName?: string;
       clientIdempotencyKey?: string;
       inPersonLocation?: string;
     };
@@ -75,6 +77,13 @@ serve(async (req) => {
       email = customerEmail.trim().toLowerCase();
       log("email", { masked: maskEmail(email) });
     }
+
+    const phone = typeof customerPhone === "string"
+      ? customerPhone.trim().slice(0, 32).replace(/[^\d+\-\s()]/g, "")
+      : undefined;
+    const name = typeof customerName === "string"
+      ? customerName.trim().slice(0, 120)
+      : undefined;
 
     const oneTime: ItemIn[] = [];
     const subs: ItemIn[] = [];
