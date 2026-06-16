@@ -348,6 +348,9 @@ export type Database = {
           category: string | null
           created_at: string
           currency: string
+          customer_name: string | null
+          customer_phone: string | null
+          display_id: string | null
           duration: string | null
           id: string
           invoice_number: string | null
@@ -361,6 +364,7 @@ export type Database = {
           period_start: string | null
           plan_name: string | null
           price_id: string
+          receipt_pdf_path: string | null
           refund_amount_cents: number | null
           refunded_at: string | null
           status: string
@@ -379,6 +383,9 @@ export type Database = {
           category?: string | null
           created_at?: string
           currency?: string
+          customer_name?: string | null
+          customer_phone?: string | null
+          display_id?: string | null
           duration?: string | null
           id?: string
           invoice_number?: string | null
@@ -392,6 +399,7 @@ export type Database = {
           period_start?: string | null
           plan_name?: string | null
           price_id: string
+          receipt_pdf_path?: string | null
           refund_amount_cents?: number | null
           refunded_at?: string | null
           status?: string
@@ -410,6 +418,9 @@ export type Database = {
           category?: string | null
           created_at?: string
           currency?: string
+          customer_name?: string | null
+          customer_phone?: string | null
+          display_id?: string | null
           duration?: string | null
           id?: string
           invoice_number?: string | null
@@ -423,6 +434,7 @@ export type Database = {
           period_start?: string | null
           plan_name?: string | null
           price_id?: string
+          receipt_pdf_path?: string | null
           refund_amount_cents?: number | null
           refunded_at?: string | null
           status?: string
@@ -472,6 +484,36 @@ export type Database = {
           status?: string
           updated_at?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      stripe_pm_snapshots: {
+        Row: {
+          alert_sent: boolean | null
+          created_at: string
+          diff: Json | null
+          id: string
+          mode: string
+          snapshot: Json
+          source: string
+        }
+        Insert: {
+          alert_sent?: boolean | null
+          created_at?: string
+          diff?: Json | null
+          id?: string
+          mode: string
+          snapshot: Json
+          source: string
+        }
+        Update: {
+          alert_sent?: boolean | null
+          created_at?: string
+          diff?: Json | null
+          id?: string
+          mode?: string
+          snapshot?: Json
+          source?: string
         }
         Relationships: []
       }
@@ -566,6 +608,7 @@ export type Database = {
         Args: { payload: Json; queue_name: string }
         Returns: number
       }
+      generate_purchase_display_id: { Args: never; Returns: string }
       get_email_by_username: { Args: { _username: string }; Returns: string }
       has_role: {
         Args: {
