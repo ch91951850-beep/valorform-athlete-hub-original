@@ -21,6 +21,8 @@ interface Props {
   billingMode?: 'payment' | 'subscription'
   serviceLocation?: string | null
   invoiceUrl?: string | null
+  receiptUrl?: string | null
+  displayId?: string
 }
 
 const LOCATION_LABELS: Record<string, string> = {
@@ -137,6 +139,8 @@ const Email = ({
   billingMode = 'payment',
   serviceLocation,
   invoiceUrl,
+  receiptUrl,
+  displayId,
 }: Props) => {
   const date = orderDate || new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
   const locationLabel = formatLocation(serviceLocation)
@@ -144,7 +148,7 @@ const Email = ({
   return (
     <Html lang="en" dir="ltr">
       <Head />
-      <Preview>Receipt — {total} • Valorform. Built on Science. Driven by You.</Preview>
+      <Preview>Receipt {displayId ? `#${displayId}` : ''} — {total} • Thank you for trusting Valorform.</Preview>
       <Body style={main}>
         <Container style={wrap}>
           {/* HERO */}
@@ -153,9 +157,14 @@ const Email = ({
             <Heading style={brand}>VALORFORM</Heading>
             <Text style={slogan}>Built on Science · Driven by You</Text>
             <Text style={heroLine}>
-              {firstName ? `Welcome aboard, ${firstName}.` : 'Welcome aboard.'}
+              {firstName ? `Thank you, ${firstName}.` : 'Thank you for your purchase.'}
             </Text>
             <Text style={heroSub}>Your training journey is officially underway.</Text>
+            {displayId ? (
+              <Text style={{ color: '#9CA3AF', margin: '14px 0 0', fontSize: '11px', letterSpacing: '2px' }}>
+                RECEIPT #<span style={{ color: '#FFFFFF', fontWeight: 700 }}>{displayId}</span>
+              </Text>
+            ) : null}
           </Section>
 
           {/* META */}
@@ -220,11 +229,19 @@ const Email = ({
             </Text>
           </Section>
 
-          {/* Invoice */}
-          {invoiceUrl ? (
+          {/* Receipt PDF (primary) — platform email queue doesn't support
+              file attachments, so we send a signed download button instead. */}
+          {receiptUrl ? (
             <Section style={{ textAlign: 'center', margin: '24px 32px 0' }}>
-              <Link href={invoiceUrl} style={btn}>Download invoice PDF</Link>
-              <Text style={{ margin: '10px 0 0', color: C.muted, fontSize: '11px' }}>Link valid for 7 days</Text>
+              <Link href={receiptUrl} style={btn}>Download receipt PDF</Link>
+              <Text style={{ margin: '10px 0 0', color: C.muted, fontSize: '11px' }}>
+                Receipt {displayId ? `#${displayId} · ` : ''}link valid for 7 days
+              </Text>
+            </Section>
+          ) : null}
+          {invoiceUrl ? (
+            <Section style={{ textAlign: 'center', margin: '12px 32px 0' }}>
+              <Link href={invoiceUrl} style={{ ...btn, background: '#fff', color: C.accent, border: `2px solid ${C.accent}` }}>Download invoice PDF</Link>
             </Section>
           ) : null}
 
@@ -247,11 +264,18 @@ const Email = ({
 
 export const template = {
   component: Email,
-  subject: (d: Record<string, unknown>) => `Receipt — ${(d?.total as string) || 'Valorform'} · Welcome to Valorform`,
+  subject: (d: Record<string, unknown>) => {
+    const id = (d?.displayId as string) || ''
+    const total = (d?.total as string) || 'Valorform'
+    return id
+      ? `Receipt #${id} — Thank you for your purchase (${total})`
+      : `Receipt — Thank you for your purchase (${total})`
+  },
   displayName: 'Purchase receipt (client)',
   mandatory: true,
   previewData: {
     customerName: 'Alex Sample',
+    displayId: 'A3kP9z',
     items: [{ name: 'VO2 Max Test', price: '€149.00', quantity: 1, duration: '1 session' }],
     total: '€149.00',
     billingMode: 'payment',
