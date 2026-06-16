@@ -7,6 +7,8 @@ import { template as subscriptionRenewalAdmin } from './subscription-renewal-adm
 import { template as expiryReminderClient } from './expiry-reminder-client.tsx'
 import { template as expiryReminderAdmin } from './expiry-reminder-admin.tsx'
 import { template as emailDeliveryAlert } from './email-delivery-alert.tsx'
+import { template as paymentMethodsAlert } from './payment-methods-alert.tsx'
+import { template as planSwitchFailureAlert } from './plan-switch-failure-alert.tsx'
 
 export interface TemplateEntry {
   // deno-lint-ignore no-explicit-any
@@ -26,4 +28,6 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'expiry-reminder-client': expiryReminderClient,
   'expiry-reminder-admin': expiryReminderAdmin,
   'email-delivery-alert': emailDeliveryAlert,
+  'payment-methods-alert': paymentMethodsAlert,
+  'plan-switch-failure-alert': planSwitchFailureAlert,
 }
