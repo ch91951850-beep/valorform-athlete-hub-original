@@ -229,11 +229,19 @@ const Email = ({
             </Text>
           </Section>
 
-          {/* Invoice */}
-          {invoiceUrl ? (
+          {/* Receipt PDF (primary) — platform email queue doesn't support
+              file attachments, so we send a signed download button instead. */}
+          {receiptUrl ? (
             <Section style={{ textAlign: 'center', margin: '24px 32px 0' }}>
-              <Link href={invoiceUrl} style={btn}>Download invoice PDF</Link>
-              <Text style={{ margin: '10px 0 0', color: C.muted, fontSize: '11px' }}>Link valid for 7 days</Text>
+              <Link href={receiptUrl} style={btn}>Download receipt PDF</Link>
+              <Text style={{ margin: '10px 0 0', color: C.muted, fontSize: '11px' }}>
+                Receipt {displayId ? `#${displayId} · ` : ''}link valid for 7 days
+              </Text>
+            </Section>
+          ) : null}
+          {invoiceUrl ? (
+            <Section style={{ textAlign: 'center', margin: '12px 32px 0' }}>
+              <Link href={invoiceUrl} style={{ ...btn, background: '#fff', color: C.accent, border: `2px solid ${C.accent}` }}>Download invoice PDF</Link>
             </Section>
           ) : null}
 
