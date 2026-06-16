@@ -284,6 +284,20 @@ const Checkout = () => {
               <Card className="bg-card border-border">
                 <CardContent className="p-6 space-y-6">
                   <div className="space-y-2">
+                    <Label htmlFor="fullName" className="text-foreground">Full name</Label>
+                    <Input
+                      id="fullName"
+                      type="text"
+                      placeholder="Jane Doe"
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      className="bg-background"
+                      maxLength={120}
+                      autoComplete="name"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
                     <Label htmlFor="email" className="text-foreground">{t("checkout.emailAddress")}</Label>
                     <Input
                       id="email"
@@ -296,6 +310,23 @@ const Checkout = () => {
                     />
                     <p className="text-xs text-muted-foreground">
                       {t("checkout.emailHelp")}
+                    </p>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="phone" className="text-foreground">Phone number</Label>
+                    <Input
+                      id="phone"
+                      type="tel"
+                      placeholder="+49 170 1234567"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      className="bg-background"
+                      maxLength={32}
+                      autoComplete="tel"
+                    />
+                    <p className="text-xs text-muted-foreground">
+                      So we can reach you for booking and session updates. Also collected by Stripe at payment.
                     </p>
                   </div>
 
