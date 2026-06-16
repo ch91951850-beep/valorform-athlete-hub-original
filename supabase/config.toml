@@ -43,4 +43,6 @@ project_id = "xlsfqlezabkohyqoutac"
     verify_jwt = true
   [functions.plan-switch-smoke-test]
     verify_jwt = true
+  [functions.payment-methods-daily-check]
+    verify_jwt = false
 

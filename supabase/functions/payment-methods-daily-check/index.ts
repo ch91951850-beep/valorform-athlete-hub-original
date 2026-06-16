@@ -1,0 +1,80 @@
+// payment-methods-daily-check
+// Cron-driven (daily): queries Stripe LIVE default Payment Method
+// Configuration. If Apple Pay, Google Pay, PayPal, or Link are not enabled
+// it emails the admin via the existing transactional-email pipeline.
+// Public (verify_jwt = false) so pg_cron can invoke it without a user token.
+import { createClient } from "npm:@supabase/supabase-js@2.57.2";
+
+const REQUIRED = ["card", "apple_pay", "google_pay", "paypal", "link"] as const;
+const PRETTY: Record<string, string> = {
+  card: "Card (Visa/Mastercard/Amex)",
+  apple_pay: "Apple Pay",
+  google_pay: "Google Pay",
+  paypal: "PayPal",
+  link: "Link",
+};
+
+const cors = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+};
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response(null, { headers: cors });
+
+  try {
+    const stripeKey = Deno.env.get("STRIPE_SECRET_KEY");
+    if (!stripeKey) throw new Error("STRIPE_SECRET_KEY not set");
+    const mode = stripeKey.startsWith("sk_live_") ? "live" : "test";
+
+    const pmcRes = await fetch(
+      "https://api.stripe.com/v1/payment_method_configurations?is_default=true",
+      { headers: { Authorization: `Bearer ${stripeKey}` } },
+    );
+    const pmcJson = await pmcRes.json();
+    if (!pmcRes.ok) throw new Error(pmcJson.error?.message || `Stripe PMC ${pmcRes.status}`);
+    const cfg = pmcJson.data?.[0];
+
+    const all: { method: string; enabled: boolean; detail: string }[] = [];
+    for (const m of REQUIRED) {
+      const entry = cfg?.[m];
+      const display = entry?.display_preference?.value || entry?.display_preference?.preference;
+      const enabled = !!cfg && (display === "on" || display === "default" || (entry?.available === true && display !== "off"));
+      all.push({
+        method: PRETTY[m],
+        enabled,
+        detail: !cfg
+          ? "No default Payment Method Configuration in Stripe."
+          : enabled
+            ? `Enabled (display: ${display || "default"})`
+            : `Not enabled${display ? ` (display: ${display})` : ""}`,
+      });
+    }
+    const disabled = all.filter(c => !c.enabled);
+
+    const supaUrl = Deno.env.get("SUPABASE_URL")!;
+    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const admin = createClient(supaUrl, serviceKey);
+
+    let emailed = false;
+    if (disabled.length > 0 && mode === "live") {
+      const today = new Date().toISOString().slice(0, 10);
+      await admin.functions.invoke("send-transactional-email", {
+        body: {
+          templateName: "payment-methods-alert",
+          recipientEmail: "startupidea2026@gmail.com",
+          idempotencyKey: `pm-alert-${today}-${disabled.map(d => d.method).join("_")}`,
+          templateData: { mode, disabled, all, dashboardUrl: "https://valorform.com/admin" },
+        },
+      });
+      emailed = true;
+    }
+
+    return new Response(JSON.stringify({ ok: disabled.length === 0, mode, disabled, all, emailed }), {
+      headers: { ...cors, "Content-Type": "application/json" },
+    });
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e);
+    return new Response(JSON.stringify({ error: msg }), { status: 500, headers: { ...cors, "Content-Type": "application/json" } });
+  }
+});
