@@ -257,12 +257,29 @@ const AdminDashboard = () => {
       
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-7xl">
-          <div className="flex items-center gap-3 mb-8">
-            <Shield className="h-8 w-8 text-primary" />
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground">
-              {t("admin.title") || "Admin Dashboard"}
-            </h1>
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
+            <div className="flex items-center gap-3">
+              <Shield className="h-8 w-8 text-primary" />
+              <h1 className="text-4xl md:text-5xl font-bold text-foreground">
+                {t("admin.title") || "Admin Dashboard"}
+              </h1>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Button variant="outline" size="sm" asChild>
+                <a href="/admin/email-health">Email Health</a>
+              </Button>
+              <Button variant="outline" size="sm" asChild>
+                <a href="/admin/email-log">Email Log</a>
+              </Button>
+              <Button variant="outline" size="sm" asChild>
+                <a href="/admin/payments">Payments</a>
+              </Button>
+              <Button variant="outline" size="sm" asChild>
+                <a href="/admin/catalog-health">Catalog Health</a>
+              </Button>
+            </div>
           </div>
+
 
           {/* Stats Cards */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
