@@ -279,6 +279,9 @@ const AdminDashboard = () => {
               </Button>
             </div>
           </div>
+          <div className="mb-6"><StripeModeBadge /></div>
+
+
 
 
           {/* Stats Cards */}
