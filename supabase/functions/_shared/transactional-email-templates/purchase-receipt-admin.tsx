@@ -64,9 +64,9 @@ const ctaText = { margin: 0, color: '#065F46', fontSize: '13px', lineHeight: 1.6
 const footer = { padding: '24px 32px 28px', textAlign: 'center' as const, color: C.muted, fontSize: '11px' }
 
 const Email = ({
-  customerEmail = '', customerName, items = [], total = '',
+  customerEmail = '', customerName, customerPhone, items = [], total = '',
   orderDate, renewalDate, billingMode = 'payment',
-  stripeSessionId, serviceLocation,
+  stripeSessionId, serviceLocation, displayId, receiptUrl,
 }: Props) => {
   const date = orderDate || new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
   return (
