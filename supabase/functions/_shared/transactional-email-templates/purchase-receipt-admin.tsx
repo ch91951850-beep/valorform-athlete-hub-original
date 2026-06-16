@@ -175,7 +175,9 @@ export const template = {
   subject: (data: Record<string, unknown>) => {
     const who = (data?.customerName as string) || (data?.customerEmail as string) || 'a client'
     const total = (data?.total as string) || ''
-    return `New ${data?.billingMode === 'subscription' ? 'subscription' : 'sale'} from ${who}${total ? ` — ${total}` : ''}`
+    const id = (data?.displayId as string) || ''
+    const idPart = id ? ` [#${id}]` : ''
+    return `New ${data?.billingMode === 'subscription' ? 'subscription' : 'sale'} from ${who}${total ? ` — ${total}` : ''}${idPart}`
   },
   displayName: 'Purchase receipt (admin)',
   mandatory: true,
