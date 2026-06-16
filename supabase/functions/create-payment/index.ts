@@ -113,20 +113,23 @@ serve(async (req) => {
         customer_email: customerId ? undefined : email,
         line_items: oneTime.map((i) => ({ price: i.priceId, quantity: i.quantity! })),
         mode: "payment",
-        // Stripe will email a built-in receipt to this address after successful charge.
+        phone_number_collection: { enabled: true },
         payment_intent_data: email ? { receipt_email: email } : undefined,
         success_url: `${origin}/payment-success?session_id={CHECKOUT_SESSION_ID}${email ? `&email=${encodeURIComponent(email)}` : ""}`,
         cancel_url: `${origin}/payment-failed?reason=canceled`,
         billing_address_collection: "required",
-        // Omit payment_method_types so Stripe Checkout offers every method
-        // activated in the Dashboard (cards, Apple Pay, Google Pay, Link,
-        // PayPal, SEPA, etc.) — adding/removing methods needs no code change.
 
         metadata: {
           items: JSON.stringify(oneTime.slice(0, 10).map((i) => ({ name: (i.name || "").slice(0, 80), priceId: i.priceId, qty: i.quantity }))),
           idem_base: baseKey.slice(0, 40),
           service_location: (inPersonLocation || "munich").slice(0, 60),
+          customer_phone: phone || "",
+          customer_name: name || "",
         },
+      }, { idempotencyKey: oneTimeKey });
+      urls.push({ url: session.url!, mode: "payment" });
+      log("one-time session created", { id: session.id, idem: oneTimeKey });
+    }
       }, { idempotencyKey: oneTimeKey });
       urls.push({ url: session.url!, mode: "payment" });
       log("one-time session created", { id: session.id, idem: oneTimeKey });
