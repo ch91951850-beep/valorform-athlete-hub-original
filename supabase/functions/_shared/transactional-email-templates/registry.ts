@@ -31,4 +31,5 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'email-delivery-alert': emailDeliveryAlert,
   'payment-methods-alert': paymentMethodsAlert,
   'plan-switch-failure-alert': planSwitchFailureAlert,
+  'payment-methods-changed': paymentMethodsChanged,
 }
