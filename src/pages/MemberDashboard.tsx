@@ -11,6 +11,9 @@ import { useUserProfile } from "@/hooks/useUserProfile";
 import { SessionBooking } from "@/components/SessionBooking";
 import { MyBookings } from "@/components/MyBookings";
 import { MyPurchases } from "@/components/MyPurchases";
+import { MyPaymentFailures } from "@/components/MyPaymentFailures";
+import { CustomerPortalButtons } from "@/components/CustomerPortalButtons";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const MemberDashboard = () => {
   const { t } = useTranslation();
@@ -95,12 +98,33 @@ const MemberDashboard = () => {
             </CardContent>
           </Card>
 
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* My orders + Resend receipt + Download invoice */}
-            <MyPurchases />
+          <Tabs defaultValue="overview" className="w-full mb-8">
+            <TabsList>
+              <TabsTrigger value="overview">{t("dashboard.tabOverview") || "Overview"}</TabsTrigger>
+              <TabsTrigger value="billing">{t("dashboard.tabBilling") || "Billing"}</TabsTrigger>
+              <TabsTrigger value="issues">{t("dashboard.tabIssues") || "Payment issues"}</TabsTrigger>
+            </TabsList>
+            <TabsContent value="overview" className="mt-6">
+              <div className="grid md:grid-cols-2 gap-8">
+                <MyPurchases />
+                <MyBookings />
+              </div>
+            </TabsContent>
+            <TabsContent value="billing" className="mt-6">
+              <div className="grid md:grid-cols-2 gap-8">
+                <CustomerPortalButtons />
+                <MyPurchases />
+              </div>
+            </TabsContent>
+            <TabsContent value="issues" className="mt-6">
+              <div className="grid md:grid-cols-2 gap-8">
+                <MyPaymentFailures />
+              </div>
+            </TabsContent>
+          </Tabs>
 
-            {/* My Bookings - Real data from database */}
-            <MyBookings />
+          <div className="grid md:grid-cols-2 gap-8">
+
 
 
             {/* Book New Session */}
