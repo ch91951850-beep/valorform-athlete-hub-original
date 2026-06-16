@@ -609,3 +609,85 @@ async function handleRefund(
     log("Refund received but no matching purchase", { charge: charge.id });
   }
 }
+
+// Detect changes in Stripe payment-method configuration in LIVE mode and
+// immediately alert the admin via email. Persists a snapshot to
+// public.stripe_pm_snapshots so we can show diffs against last known state.
+async function handlePMCUpdated(
+  stripe: Stripe,
+  supabase: ReturnType<typeof createClient>,
+  cfg: Record<string, unknown>,
+) {
+  const stripeKey = Deno.env.get("STRIPE_SECRET_KEY") || "";
+  const mode = stripeKey.startsWith("sk_live_") ? "live" : "test";
+  if (mode !== "live") {
+    log("PMC change ignored (test mode)", { id: String(cfg.id || "") });
+    return;
+  }
+
+  const TARGET = ["card", "apple_pay", "google_pay", "paypal", "link"] as const;
+  const PRETTY: Record<string, string> = {
+    card: "Card", apple_pay: "Apple Pay", google_pay: "Google Pay", paypal: "PayPal", link: "Link",
+  };
+
+  const readState = (c: Record<string, unknown>, m: string): "enabled" | "disabled" => {
+    const entry = (c[m] as Record<string, unknown> | undefined) || {};
+    const dp = (entry.display_preference as Record<string, unknown> | undefined) || {};
+    const v = (dp.value as string) || (dp.preference as string) || "";
+    return (v === "on" || v === "default") ? "enabled" : "disabled";
+  };
+
+  const current: Record<string, "enabled" | "disabled"> = {};
+  for (const m of TARGET) current[m] = readState(cfg, m);
+
+  // Load previous snapshot (most recent) to diff.
+  const { data: prevRows } = await supabase
+    .from("stripe_pm_snapshots")
+    .select("methods")
+    .eq("mode", "live")
+    .order("checked_at", { ascending: false })
+    .limit(1);
+  const prev = (prevRows?.[0]?.methods as Record<string, "enabled" | "disabled" | "unknown"> | undefined) || {};
+
+  const changes: { method: string; before: string; after: string }[] = [];
+  for (const m of TARGET) {
+    const before = prev[m] || "unknown";
+    const after = current[m];
+    if (before !== after) changes.push({ method: PRETTY[m], before, after });
+  }
+
+  // Persist snapshot regardless (for next diff).
+  await supabase.from("stripe_pm_snapshots").insert({
+    mode: "live",
+    configuration_id: String(cfg.id || ""),
+    methods: current,
+    source: "webhook",
+    all_ok: Object.values(current).every(v => v === "enabled"),
+  });
+
+  if (changes.length === 0) {
+    log("PMC event with no method changes", { id: String(cfg.id || "") });
+    return;
+  }
+
+  try {
+    await supabase.functions.invoke("send-transactional-email", {
+      body: {
+        templateName: "payment-methods-changed",
+        recipientEmail: ADMIN_EMAIL,
+        idempotencyKey: `pmc-${String(cfg.id || "")}-${Date.now()}`,
+        templateData: {
+          mode: "live",
+          changes,
+          allEnabled: TARGET.filter(m => current[m] === "enabled").map(m => PRETTY[m]),
+          allDisabled: TARGET.filter(m => current[m] === "disabled").map(m => PRETTY[m]),
+          detectedAt: new Date().toISOString(),
+          dashboardUrl: "https://dashboard.stripe.com/settings/payment_methods",
+        },
+      },
+    });
+  } catch (e) {
+    log("PMC alert email failed", { err: String(e) });
+  }
+  log("PMC change alert sent", { changes });
+}
