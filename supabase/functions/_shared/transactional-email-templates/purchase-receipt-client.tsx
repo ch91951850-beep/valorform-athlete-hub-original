@@ -21,6 +21,8 @@ interface Props {
   billingMode?: 'payment' | 'subscription'
   serviceLocation?: string | null
   invoiceUrl?: string | null
+  receiptUrl?: string | null
+  displayId?: string
 }
 
 const LOCATION_LABELS: Record<string, string> = {
