@@ -133,7 +133,6 @@ async function dispatch(
 }
 
 // Generate the branded PDF invoice and get a 7-day signed download URL.
-// Returns null on failure — receipts still send without the link.
 async function generateInvoiceLink(
   supabase: ReturnType<typeof createClient>,
   purchaseId: string,
@@ -149,6 +148,26 @@ async function generateInvoiceLink(
     return (data as { url?: string } | null)?.url || null;
   } catch (e) {
     log("Invoice generation invoke failed", { err: String(e) });
+    return null;
+  }
+}
+
+// Generate the branded "thank you / receipt" PDF and return a 7-day signed URL.
+async function generateReceiptLink(
+  supabase: ReturnType<typeof createClient>,
+  purchaseId: string,
+): Promise<string | null> {
+  try {
+    const { data, error } = await supabase.functions.invoke("generate-receipt-pdf", {
+      body: { purchase_id: purchaseId },
+    });
+    if (error) {
+      log("Receipt generation error", { err: error.message });
+      return null;
+    }
+    return (data as { url?: string } | null)?.url || null;
+  } catch (e) {
+    log("Receipt generation invoke failed", { err: String(e) });
     return null;
   }
 }
