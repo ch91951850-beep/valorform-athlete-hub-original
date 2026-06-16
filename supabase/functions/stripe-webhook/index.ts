@@ -395,9 +395,11 @@ async function handleCheckoutCompleted(
     }
     const serviceLocation = (meta.service_location as string) || (billingMode === "subscription" ? "online" : null);
     const invoiceUrl = inserted ? await generateInvoiceLink(supabase, inserted.id) : null;
+    const receiptUrl = inserted ? await generateReceiptLink(supabase, inserted.id) : null;
     await sendBrandedReceipt(supabase, {
       email,
-      customerName: session.customer_details?.name || null,
+      customerName,
+      customerPhone,
       items,
       total: formatMoney(amountCents, currency),
       currency,
@@ -407,6 +409,8 @@ async function handleCheckoutCompleted(
       stripeSubscriptionId: subscriptionId || undefined,
       serviceLocation,
       invoiceUrl,
+      receiptUrl,
+      displayId: (inserted as { display_id?: string } | null)?.display_id || null,
       mode: "purchase",
     });
   } catch (e) {
