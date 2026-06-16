@@ -13,6 +13,7 @@ import { MyBookings } from "@/components/MyBookings";
 import { MyPurchases } from "@/components/MyPurchases";
 import { MyPaymentFailures } from "@/components/MyPaymentFailures";
 import { CustomerPortalButtons } from "@/components/CustomerPortalButtons";
+import { StripePaymentMethodsCheck } from "@/components/StripePaymentMethodsCheck";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const MemberDashboard = () => {
@@ -114,6 +115,7 @@ const MemberDashboard = () => {
               <div className="grid md:grid-cols-2 gap-8">
                 <CustomerPortalButtons />
                 <MyPurchases />
+                <StripePaymentMethodsCheck />
               </div>
             </TabsContent>
             <TabsContent value="issues" className="mt-6">

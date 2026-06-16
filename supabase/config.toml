@@ -39,3 +39,8 @@ project_id = "xlsfqlezabkohyqoutac"
     verify_jwt = true
   [functions.stripe-portal-health]
     verify_jwt = true
+  [functions.stripe-payment-methods-check]
+    verify_jwt = true
+  [functions.plan-switch-smoke-test]
+    verify_jwt = true
+
