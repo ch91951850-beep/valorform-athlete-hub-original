@@ -109,7 +109,10 @@ serve(async (req) => {
         success_url: `${origin}/payment-success?session_id={CHECKOUT_SESSION_ID}${email ? `&email=${encodeURIComponent(email)}` : ""}`,
         cancel_url: `${origin}/payment-failed?reason=canceled`,
         billing_address_collection: "required",
-        payment_method_types: ["card", "link", "paypal"],
+        // Let Stripe present every payment method that's activated on the account
+        // in the Dashboard — cards, Apple Pay, Google Pay, Link, PayPal, etc.
+        // Avoids hard-coded lists that 500 when a method isn't enabled.
+        automatic_payment_methods: { enabled: true },
         metadata: {
           items: JSON.stringify(oneTime.slice(0, 10).map((i) => ({ name: (i.name || "").slice(0, 80), priceId: i.priceId, qty: i.quantity }))),
           idem_base: baseKey.slice(0, 40),
@@ -155,7 +158,8 @@ serve(async (req) => {
           success_url: `${origin}/payment-success?session_id={CHECKOUT_SESSION_ID}${email ? `&email=${encodeURIComponent(email)}` : ""}`,
           cancel_url: `${origin}/payment-failed?reason=canceled`,
           billing_address_collection: "required",
-          payment_method_types: ["card", "link"],
+          // Auto-detect activated subscription-capable methods (card, Link, SEPA, etc.)
+          automatic_payment_methods: { enabled: true },
           metadata: {
             monthsCount: String(months),
             priceId: first.priceId,
