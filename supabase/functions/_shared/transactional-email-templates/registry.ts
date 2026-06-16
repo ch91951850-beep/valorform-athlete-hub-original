@@ -9,6 +9,7 @@ import { template as expiryReminderAdmin } from './expiry-reminder-admin.tsx'
 import { template as emailDeliveryAlert } from './email-delivery-alert.tsx'
 import { template as paymentMethodsAlert } from './payment-methods-alert.tsx'
 import { template as planSwitchFailureAlert } from './plan-switch-failure-alert.tsx'
+import { template as paymentMethodsChanged } from './payment-methods-changed.tsx'
 
 export interface TemplateEntry {
   // deno-lint-ignore no-explicit-any
