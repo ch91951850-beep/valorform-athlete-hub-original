@@ -37,3 +37,5 @@ project_id = "xlsfqlezabkohyqoutac"
     verify_jwt = true
   [functions.reprocess-latest-webhook]
     verify_jwt = true
+  [functions.stripe-portal-health]
+    verify_jwt = true

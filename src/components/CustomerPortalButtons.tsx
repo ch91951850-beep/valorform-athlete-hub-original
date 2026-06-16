@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { CreditCard, Repeat, Loader2, Settings2 } from "lucide-react";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { CreditCard, Repeat, Loader2, Settings2, AlertCircle, Info } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useUserProfile } from "@/hooks/useUserProfile";
 import { toast } from "sonner";
@@ -20,6 +21,7 @@ export const CustomerPortalButtons = () => {
   const { user } = useUserProfile();
   const [subs, setSubs] = useState<Sub[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   useEffect(() => {
     if (!user?.id) return;
@@ -44,20 +46,28 @@ export const CustomerPortalButtons = () => {
 
   const open = async (flow: "manage" | "switch_subscription", subscriptionId?: string, key?: string) => {
     setBusy(key || flow);
+    setErrorMsg(null);
     try {
       const { data, error } = await supabase.functions.invoke("customer-portal", {
         body: { flow, subscriptionId, returnUrl: `${window.location.origin}/dashboard` },
       });
       if (error) throw error;
-      if (data?.url) window.location.href = data.url;
-      else throw new Error("No portal URL returned");
+      if (data?.error) throw new Error(data.error);
+      if (data?.url) {
+        toast.success("Opening Stripe billing portal…");
+        window.location.href = data.url;
+      } else throw new Error("No portal URL returned");
     } catch (e) {
       console.error(e);
-      toast.error(e instanceof Error ? e.message : "Could not open billing portal");
+      const msg = e instanceof Error ? e.message : "Could not open billing portal";
+      setErrorMsg(msg);
+      toast.error(msg);
     } finally {
       setBusy(null);
     }
   };
+
+  const isBusy = busy !== null;
 
   return (
     <Card className="bg-card border-border md:col-span-2">
@@ -67,16 +77,36 @@ export const CustomerPortalButtons = () => {
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
+        {errorMsg && (
+          <Alert variant="destructive">
+            <AlertCircle className="h-4 w-4" />
+            <AlertTitle>Couldn't open billing portal</AlertTitle>
+            <AlertDescription className="text-xs">{errorMsg}</AlertDescription>
+          </Alert>
+        )}
+        {isBusy && (
+          <Alert>
+            <Loader2 className="h-4 w-4 animate-spin" />
+            <AlertTitle>Working…</AlertTitle>
+            <AlertDescription className="text-xs">
+              Contacting Stripe — you'll be redirected to the secure billing portal in a moment.
+            </AlertDescription>
+          </Alert>
+        )}
         <div className="flex flex-wrap gap-2">
-          <Button onClick={() => open("manage")} disabled={busy === "manage"}>
+          <Button onClick={() => open("manage")} disabled={isBusy}>
             {busy === "manage" ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <CreditCard className="mr-2 h-4 w-4" />}
             Manage billing &amp; payment methods
           </Button>
         </div>
-        <p className="text-xs text-muted-foreground">
-          Opens Stripe's secure portal to update your card, download invoices, or cancel a subscription.
-          Billing history stays intact — switches take effect at your next renewal.
-        </p>
+        <Alert className="bg-background">
+          <Info className="h-4 w-4" />
+          <AlertDescription className="text-xs">
+            Opens Stripe's secure portal to update your card, download invoices, or cancel a subscription.
+            <strong className="text-foreground"> Plan switches take effect at your next renewal</strong> — your
+            current billing history and active period are preserved.
+          </AlertDescription>
+        </Alert>
 
         {subs.length > 0 && (
           <div className="pt-2 border-t border-border">
