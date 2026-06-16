@@ -3,6 +3,7 @@ import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { StripeModeBadge } from "@/components/StripeModeBadge";
+import { ReprocessLatestWebhookButton } from "@/components/ReprocessLatestWebhookButton";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -280,7 +281,10 @@ const AdminDashboard = () => {
               </Button>
             </div>
           </div>
-          <div className="mb-6"><StripeModeBadge /></div>
+          <div className="mb-6 grid md:grid-cols-2 gap-4 items-start">
+            <StripeModeBadge />
+            <ReprocessLatestWebhookButton />
+          </div>
 
 
 

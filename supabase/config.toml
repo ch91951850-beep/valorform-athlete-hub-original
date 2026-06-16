@@ -31,3 +31,9 @@ project_id = "xlsfqlezabkohyqoutac"
     verify_jwt = true
   [functions.support-chat]
     verify_jwt = false
+  [functions.customer-portal]
+    verify_jwt = true
+  [functions.list-my-payment-failures]
+    verify_jwt = true
+  [functions.reprocess-latest-webhook]
+    verify_jwt = true

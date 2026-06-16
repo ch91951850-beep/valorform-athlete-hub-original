@@ -4,12 +4,7 @@ import {
 } from 'npm:@react-email/components@0.0.22'
 import type { TemplateEntry } from './registry.ts'
 
-interface Item {
-  name: string
-  price: string
-  quantity?: number
-  duration?: string
-}
+interface Item { name: string; price: string; quantity?: number; duration?: string }
 
 interface Props {
   customerEmail?: string
@@ -28,91 +23,134 @@ const LOCATION_LABELS: Record<string, string> = {
   munich: 'Munich and surrounding area (in person)',
   online: 'Online (remote)',
 }
-const formatLocation = (loc?: string | null) =>
-  loc ? (LOCATION_LABELS[loc] || loc) : '—'
+const formatLocation = (loc?: string | null) => loc ? (LOCATION_LABELS[loc] || loc) : '—'
 
-const main = { backgroundColor: '#ffffff', fontFamily: 'Arial, sans-serif', color: '#111827' }
-const container = { maxWidth: '640px', margin: '0 auto', padding: '32px 24px' }
-const header = { textAlign: 'center' as const, borderBottom: '3px solid #f97316', paddingBottom: '16px', marginBottom: '24px' }
-const brand = { color: '#f97316', margin: 0, fontSize: '24px', letterSpacing: '2px' }
-const label = { color: '#6b7280', fontSize: '12px', margin: '12px 0 2px', textTransform: 'uppercase' as const, letterSpacing: '0.5px' }
-const value = { margin: 0, fontSize: '15px', fontWeight: 600 }
-const itemRow = { padding: '10px 0', borderBottom: '1px solid #e5e7eb', fontSize: '14px' }
-const totalRow = { padding: '14px 0', fontWeight: 700, fontSize: '18px', color: '#16a34a', textAlign: 'right' as const }
-const cta = { color: '#f97316', fontWeight: 600 }
-const footer = { color: '#9ca3af', fontSize: '12px', textAlign: 'center' as const, marginTop: '24px' }
+const C = {
+  ink: '#0B0F14', fg: '#111827', body: '#374151', muted: '#6B7280',
+  rule: '#E5E7EB', surface: '#FFFFFF', panelMuted: '#9CA3AF',
+  accent: '#F97316', success: '#16A34A', successSoft: '#ECFDF5',
+}
+
+const main = { backgroundColor: '#FFFFFF', fontFamily: '"Helvetica Neue", Arial, sans-serif', color: C.fg, margin: 0 }
+const wrap = { maxWidth: '640px', margin: '0 auto' }
+
+const hero = { background: C.ink, padding: '28px 32px' }
+const accentBar = { width: '36px', height: '4px', background: C.accent, marginBottom: '16px', display: 'block' as const }
+const brand = { color: C.surface, margin: 0, fontSize: '14px', letterSpacing: '4px', fontWeight: 700 as const }
+const heroTitle = { color: C.surface, margin: '12px 0 0', fontSize: '22px', fontWeight: 700 as const, lineHeight: 1.25 }
+const heroTotal = { color: C.accent, margin: '6px 0 0', fontSize: '28px', fontWeight: 800 as const, letterSpacing: '0.5px' }
+
+const sec = { padding: '20px 32px 0' }
+const label = { fontSize: '10px', letterSpacing: '1.5px', textTransform: 'uppercase' as const, color: C.muted, margin: '14px 0 4px' }
+const val = { margin: 0, fontSize: '14px', color: C.fg, fontWeight: 600 as const, lineHeight: 1.4 }
+const linkStyle = { color: C.accent, textDecoration: 'none', fontWeight: 700 as const }
+
+const itemsBox = { padding: '8px 32px 0' }
+const itemRow = { padding: '12px 0', borderBottom: `1px solid ${C.rule}`, fontSize: '14px' }
+const totalRow = { padding: '16px 32px 0', textAlign: 'right' as const }
+
+const ctaPanel = {
+  margin: '24px 32px 0',
+  padding: '16px 18px',
+  background: C.successSoft,
+  borderLeft: `4px solid ${C.success}`,
+  borderRadius: '4px',
+}
+const ctaText = { margin: 0, color: '#065F46', fontSize: '13px', lineHeight: 1.6 }
+
+const footer = { padding: '24px 32px 28px', textAlign: 'center' as const, color: C.muted, fontSize: '11px' }
 
 const Email = ({
-  customerEmail = '',
-  customerName,
-  items = [],
-  total = '',
-  orderDate,
-  renewalDate,
-  billingMode = 'payment',
-  stripeSessionId,
-  serviceLocation,
+  customerEmail = '', customerName, items = [], total = '',
+  orderDate, renewalDate, billingMode = 'payment',
+  stripeSessionId, serviceLocation,
 }: Props) => {
   const date = orderDate || new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
   return (
     <Html lang="en" dir="ltr">
       <Head />
-      <Preview>New purchase: {total} from {customerEmail}</Preview>
+      <Preview>New {billingMode === 'subscription' ? 'subscription' : 'sale'}: {total} from {customerEmail}</Preview>
       <Body style={main}>
-        <Container style={container}>
-          <Section style={header}>
-            <Heading style={brand}>VALORFORM • New purchase</Heading>
+        <Container style={wrap}>
+          <Section style={hero}>
+            <span style={accentBar} />
+            <Heading style={brand}>VALORFORM · ADMIN</Heading>
+            <Text style={heroTitle}>
+              New {billingMode === 'subscription' ? 'subscription' : 'sale'}
+              {customerName ? ` from ${customerName}` : ''}
+            </Text>
+            <Text style={heroTotal}>{total}</Text>
           </Section>
 
-          <Text style={label}>Date</Text>
-          <Text style={value}>{date}</Text>
+          <Section style={sec}>
+            <Section style={{ display: 'inline-block', width: '50%', verticalAlign: 'top' }}>
+              <Text style={label}>Client</Text>
+              <Text style={val}>{customerName || '—'}</Text>
+              <Text style={{ margin: '2px 0 0' }}>
+                <Link href={`mailto:${customerEmail}`} style={linkStyle}>{customerEmail}</Link>
+              </Text>
+            </Section>
+            <Section style={{ display: 'inline-block', width: '50%', verticalAlign: 'top' }}>
+              <Text style={label}>Date</Text>
+              <Text style={val}>{date}</Text>
+            </Section>
+          </Section>
 
-          <Text style={label}>Client name</Text>
-          <Text style={value}>{customerName || '—'}</Text>
-
-          <Text style={label}>Client email</Text>
-          <Text style={value}>
-            <Link href={`mailto:${customerEmail}`} style={cta}>{customerEmail}</Link>
-          </Text>
-
-          <Text style={label}>Billing</Text>
-          <Text style={value}>
-            {billingMode === 'subscription' ? 'Subscription' : 'One-time payment'}
-            {billingMode === 'subscription' && renewalDate
-              ? ` • Renews ${new Date(renewalDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`
-              : ''}
-          </Text>
-
-          <Text style={label}>Service location</Text>
-          <Text style={value}>{formatLocation(serviceLocation)}</Text>
-
+          <Section style={sec}>
+            <Section style={{ display: 'inline-block', width: '50%', verticalAlign: 'top' }}>
+              <Text style={label}>Billing</Text>
+              <Text style={val}>
+                {billingMode === 'subscription' ? 'Subscription' : 'One-time payment'}
+                {billingMode === 'subscription' && renewalDate
+                  ? ` · Renews ${new Date(renewalDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`
+                  : ''}
+              </Text>
+            </Section>
+            <Section style={{ display: 'inline-block', width: '50%', verticalAlign: 'top' }}>
+              <Text style={label}>Service location</Text>
+              <Text style={val}>{formatLocation(serviceLocation)}</Text>
+            </Section>
+          </Section>
 
           {stripeSessionId ? (
-            <>
+            <Section style={sec}>
               <Text style={label}>Stripe session</Text>
-              <Text style={{ ...value, fontFamily: 'monospace', fontSize: '12px' }}>{stripeSessionId}</Text>
-            </>
+              <Text style={{ ...val, fontFamily: 'monospace', fontSize: '11px', wordBreak: 'break-all' }}>{stripeSessionId}</Text>
+            </Section>
           ) : null}
 
-          <Hr style={{ borderColor: '#e5e7eb', margin: '24px 0 8px' }} />
-          <Text style={label}>Items</Text>
-          <Section>
+          <Section style={itemsBox}>
+            <Text style={{ ...label, marginTop: '20px' }}>Items</Text>
             {items.map((it, i) => (
               <Section key={i} style={itemRow}>
-                <Text style={{ margin: 0, fontWeight: 600 }}>{it.name}</Text>
-                {it.duration ? <Text style={{ margin: '2px 0 0', color: '#6b7280', fontSize: '13px' }}>{it.duration}</Text> : null}
-                <Text style={{ margin: '2px 0 0' }}>{(it.quantity || 1) > 1 ? `Qty ${it.quantity} • ` : ''}{it.price}</Text>
+                <Text style={{ margin: 0, fontWeight: 600, color: C.fg }}>{it.name}</Text>
+                {it.duration ? <Text style={{ margin: '2px 0 0', color: C.muted, fontSize: '12px' }}>{it.duration}</Text> : null}
+                <Text style={{ margin: '4px 0 0', color: C.body }}>
+                  {(it.quantity || 1) > 1 ? `Qty ${it.quantity} · ` : ''}{it.price}
+                </Text>
               </Section>
             ))}
           </Section>
-          <Section style={totalRow}>Total: {total}</Section>
+          <Section style={totalRow}>
+            <Text style={{ margin: 0, color: C.muted, fontSize: '11px', letterSpacing: '1.5px', textTransform: 'uppercase' }}>Total</Text>
+            <Text style={{ margin: '4px 0 0', fontSize: '22px', fontWeight: 800, color: C.success }}>{total}</Text>
+          </Section>
 
-          <Text style={{ marginTop: 16, color: '#6b7280', fontSize: '13px' }}>
-            Reply directly to this email or contact the client at{' '}
-            <Link href={`mailto:${customerEmail}`} style={cta}>{customerEmail}</Link> to schedule their first session.
-          </Text>
+          <Section style={ctaPanel}>
+            <Text style={ctaText}>
+              <strong>Next step:</strong> reach out to{' '}
+              <Link href={`mailto:${customerEmail}`} style={linkStyle}>{customerEmail}</Link>{' '}
+              within 24 hours to schedule their first session.
+            </Text>
+          </Section>
 
-          <Text style={footer}>Valorform admin notification</Text>
+          <Hr style={{ borderColor: C.rule, margin: '28px 32px 0' }} />
+          <Section style={footer}>
+            <Text style={{ margin: 0, color: C.fg, fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', fontSize: '12px' }}>
+              VALORFORM · BUILT ON SCIENCE
+            </Text>
+            <Text style={{ margin: '6px 0 0' }}>Admin notification · Valorform © {new Date().getFullYear()}</Text>
+          </Section>
         </Container>
       </Body>
     </Html>
@@ -124,7 +162,7 @@ export const template = {
   subject: (data: Record<string, unknown>) => {
     const who = (data?.customerName as string) || (data?.customerEmail as string) || 'a client'
     const total = (data?.total as string) || ''
-    return `New purchase from ${who}${total ? ` — ${total}` : ''}`
+    return `New ${data?.billingMode === 'subscription' ? 'subscription' : 'sale'} from ${who}${total ? ` — ${total}` : ''}`
   },
   displayName: 'Purchase receipt (admin)',
   mandatory: true,
