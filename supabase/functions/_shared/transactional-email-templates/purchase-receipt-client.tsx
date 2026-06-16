@@ -264,7 +264,23 @@ const Email = ({
 
 export const template = {
   component: Email,
-  subject: (d: Record<string, unknown>) => `Receipt — ${(d?.total as string) || 'Valorform'} · Welcome to Valorform`,
+  subject: (d: Record<string, unknown>) => {
+    const id = (d?.displayId as string) || ''
+    const total = (d?.total as string) || 'Valorform'
+    return id
+      ? `Receipt #${id} — Thank you for your purchase (${total})`
+      : `Receipt — Thank you for your purchase (${total})`
+  },
+  displayName: 'Purchase receipt (client)',
+  mandatory: true,
+  previewData: {
+    customerName: 'Alex Sample',
+    displayId: 'A3kP9z',
+    items: [{ name: 'VO2 Max Test', price: '€149.00', quantity: 1, duration: '1 session' }],
+    total: '€149.00',
+    billingMode: 'payment',
+  },
+} satisfies TemplateEntry
   displayName: 'Purchase receipt (client)',
   mandatory: true,
   previewData: {
