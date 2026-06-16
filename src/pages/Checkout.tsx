@@ -47,11 +47,17 @@ const Checkout = () => {
   const handleCheckout = async () => {
     const emailResult = emailSchema.safeParse(email);
     if (!emailResult.success) {
-      toast({
-        title: t("checkout.validEmail"),
-        description: emailResult.error.errors[0]?.message || t("checkout.emailHelp"),
-        variant: "destructive",
-      });
+      toast({ title: t("checkout.validEmail"), description: emailResult.error.errors[0]?.message || t("checkout.emailHelp"), variant: "destructive" });
+      return;
+    }
+    const nameResult = nameSchema.safeParse(fullName);
+    if (!nameResult.success) {
+      toast({ title: "Please enter your full name", description: nameResult.error.errors[0]?.message, variant: "destructive" });
+      return;
+    }
+    const phoneResult = phoneSchema.safeParse(phone);
+    if (!phoneResult.success) {
+      toast({ title: "Please enter your phone number", description: phoneResult.error.errors[0]?.message, variant: "destructive" });
       return;
     }
 
