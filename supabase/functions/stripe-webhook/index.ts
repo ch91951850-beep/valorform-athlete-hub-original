@@ -118,9 +118,31 @@ async function dispatch(
   });
 }
 
+// Generate the branded PDF invoice and get a 7-day signed download URL.
+// Returns null on failure — receipts still send without the link.
+async function generateInvoiceLink(
+  supabase: ReturnType<typeof createClient>,
+  purchaseId: string,
+): Promise<string | null> {
+  try {
+    const { data, error } = await supabase.functions.invoke("generate-invoice-pdf", {
+      body: { purchase_id: purchaseId },
+    });
+    if (error) {
+      log("Invoice generation error", { err: error.message });
+      return null;
+    }
+    return (data as { url?: string } | null)?.url || null;
+  } catch (e) {
+    log("Invoice generation invoke failed", { err: String(e) });
+    return null;
+  }
+}
+
 // Branded receipt emails — routed through Lovable Emails (send-transactional-email).
 // Sends two emails: one to the client, one to the admin (with the client's email
 // embedded so the admin can reply/contact directly).
+// `mode` switches between first-purchase and subscription renewal templates.
 async function sendBrandedReceipt(
   supabase: ReturnType<typeof createClient>,
   args: {
@@ -132,9 +154,17 @@ async function sendBrandedReceipt(
     billingMode: "payment" | "subscription";
     renewalDate?: string | null;
     stripeSessionId?: string;
+    stripeSubscriptionId?: string;
     serviceLocation?: string | null;
+    invoiceUrl?: string | null;
+    mode?: "purchase" | "renewal";
   },
 ) {
+  const mode = args.mode || "purchase";
+  const clientTemplate = mode === "renewal" ? "subscription-renewal-client" : "purchase-receipt-client";
+  const adminTemplate = mode === "renewal" ? "subscription-renewal-admin" : "purchase-receipt-admin";
+  const idemBase = args.stripeSessionId || args.stripeSubscriptionId || crypto.randomUUID();
+
   const baseData = {
     customerName: args.customerName || undefined,
     items: args.items,
@@ -143,15 +173,16 @@ async function sendBrandedReceipt(
     billingMode: args.billingMode,
     renewalDate: args.renewalDate || null,
     serviceLocation: args.serviceLocation || null,
+    invoiceUrl: args.invoiceUrl || null,
   };
 
   // Client receipt
   try {
     await supabase.functions.invoke("send-transactional-email", {
       body: {
-        templateName: "purchase-receipt-client",
+        templateName: clientTemplate,
         recipientEmail: args.email,
-        idempotencyKey: `receipt-client-${args.stripeSessionId || crypto.randomUUID()}`,
+        idempotencyKey: `${mode}-client-${idemBase}`,
         templateData: baseData,
       },
     });
@@ -162,13 +193,14 @@ async function sendBrandedReceipt(
   try {
     await supabase.functions.invoke("send-transactional-email", {
       body: {
-        templateName: "purchase-receipt-admin",
+        templateName: adminTemplate,
         recipientEmail: ADMIN_EMAIL,
-        idempotencyKey: `receipt-admin-${args.stripeSessionId || crypto.randomUUID()}`,
+        idempotencyKey: `${mode}-admin-${idemBase}`,
         templateData: {
           ...baseData,
           customerEmail: args.email,
           stripeSessionId: args.stripeSessionId,
+          stripeSubscriptionId: args.stripeSubscriptionId,
         },
       },
     });
@@ -319,6 +351,7 @@ async function handleCheckoutCompleted(
       }];
     }
     const serviceLocation = (meta.service_location as string) || (billingMode === "subscription" ? "online" : null);
+    const invoiceUrl = inserted ? await generateInvoiceLink(supabase, inserted.id) : null;
     await sendBrandedReceipt(supabase, {
       email,
       customerName: session.customer_details?.name || null,
@@ -328,7 +361,10 @@ async function handleCheckoutCompleted(
       billingMode,
       renewalDate: billingMode === "subscription" ? periodEnd : null,
       stripeSessionId: session.id,
+      stripeSubscriptionId: subscriptionId || undefined,
       serviceLocation,
+      invoiceUrl,
+      mode: "purchase",
     });
   } catch (e) {
     log("Branded receipt prep failed", { err: String(e) });
@@ -341,14 +377,60 @@ async function handleInvoiceSucceeded(supabase: ReturnType<typeof createClient>,
   const subId = invoice.subscription ? String(invoice.subscription) : null;
   if (!subId) return;
   const periodEnd = invoice.lines.data[0]?.period?.end;
-  await supabase
+  const newPeriodEnd = periodEnd ? new Date(periodEnd * 1000).toISOString() : undefined;
+
+  const { data: purchase } = await supabase
     .from("purchases")
-    .update({
-      status: "active",
-      period_end: periodEnd ? new Date(periodEnd * 1000).toISOString() : undefined,
-    })
-    .eq("stripe_subscription_id", subId);
+    .update({ status: "active", period_end: newPeriodEnd })
+    .eq("stripe_subscription_id", subId)
+    .select("id, user_email, amount_cents, currency, plan_name, duration, metadata")
+    .maybeSingle();
+
   log("Subscription renewed", { sub: subId });
+
+  // Only treat as renewal email if Stripe says this invoice was a renewal cycle
+  // (subscription_cycle), not the first invoice (subscription_create).
+  if (invoice.billing_reason !== "subscription_cycle") return;
+  if (!purchase) return;
+
+  // Schedule the next T-7 reminder for this period
+  if (newPeriodEnd) {
+    const sendAt = new Date(new Date(newPeriodEnd).getTime() - 7 * 24 * 3600 * 1000);
+    if (sendAt.getTime() > Date.now()) {
+      await supabase.from("expiration_reminders").insert({
+        purchase_id: purchase.id,
+        user_email: purchase.user_email,
+        send_at: sendAt.toISOString(),
+      });
+    }
+  }
+
+  try {
+    const amountCents = invoice.amount_paid || purchase.amount_cents || 0;
+    const currency = (invoice.currency || purchase.currency || "eur").toLowerCase();
+    const total = formatMoney(amountCents, currency);
+    const items = [{
+      name: purchase.plan_name || "Subscription",
+      price: total,
+      quantity: 1,
+      duration: purchase.duration || undefined,
+    }];
+    const invoiceUrl = await generateInvoiceLink(supabase, purchase.id);
+    await sendBrandedReceipt(supabase, {
+      email: purchase.user_email,
+      items,
+      total,
+      currency,
+      billingMode: "subscription",
+      renewalDate: newPeriodEnd || null,
+      stripeSubscriptionId: subId,
+      serviceLocation: (purchase.metadata as Record<string, unknown> | null)?.service_location as string | null,
+      invoiceUrl,
+      mode: "renewal",
+    });
+  } catch (e) {
+    log("Renewal receipt failed", { err: String(e) });
+  }
 }
 
 async function handleInvoiceFailed(
