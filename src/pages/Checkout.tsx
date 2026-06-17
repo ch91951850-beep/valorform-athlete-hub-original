@@ -32,6 +32,8 @@ const nameSchema = z.string().trim().min(2, { message: "Please enter your full n
 const phoneSchema = z.string().trim().min(6, { message: "Please enter a valid phone number" }).max(32)
   .regex(/^[\d+\-\s()]+$/, { message: "Phone may contain digits, +, -, spaces, ()" });
 
+type FieldErrors = { fullName?: string; email?: string; phone?: string };
+
 const Checkout = () => {
   const { t } = useTranslation();
   const { items, clearCart, removeItem } = useCart();
@@ -40,9 +42,33 @@ const Checkout = () => {
   const [phone, setPhone] = useState("");
   const [location, setLocation] = useState<string>("");
   const [isLoading, setIsLoading] = useState(false);
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [touched, setTouched] = useState<Record<keyof FieldErrors, boolean>>({ fullName: false, email: false, phone: false });
   const { toast } = useToast();
   const navigate = useNavigate();
   const { formatPrice, isLoading: isLoadingRates } = useCurrencyFormat();
+
+  const validateField = (field: keyof FieldErrors, value: string): string | undefined => {
+    if (field === "email") {
+      const r = emailSchema.safeParse(value);
+      return r.success ? undefined : r.error.errors[0]?.message;
+    }
+    if (field === "fullName") {
+      const r = nameSchema.safeParse(value);
+      return r.success ? undefined : r.error.errors[0]?.message;
+    }
+    const r = phoneSchema.safeParse(value);
+    return r.success ? undefined : r.error.errors[0]?.message;
+  };
+
+  const handleBlur = (field: keyof FieldErrors, value: string) => {
+    setTouched((t) => ({ ...t, [field]: true }));
+    setErrors((e) => ({ ...e, [field]: validateField(field, value) }));
+  };
+
+  const fieldClass = (field: keyof FieldErrors) =>
+    `bg-background ${touched[field] && errors[field] ? "border-destructive focus-visible:ring-destructive" : touched[field] && !errors[field] ? "border-green-500/60" : ""}`;
+
 
   const handleCheckout = async () => {
     const emailResult = emailSchema.safeParse(email);
