@@ -5,6 +5,7 @@ import { ScrollToTop } from "@/components/ScrollToTop";
 import { StripeModeBadge } from "@/components/StripeModeBadge";
 import { ReprocessLatestWebhookButton } from "@/components/ReprocessLatestWebhookButton";
 import { AdminTestReceiptButton } from "@/components/AdminTestReceiptButton";
+import { AdminSelfTestCheckoutButton } from "@/components/AdminSelfTestCheckoutButton";
 import { WebhookReprocessAuditLog } from "@/components/WebhookReprocessAuditLog";
 import { StripeWebhookStatus } from "@/components/StripeWebhookStatus";
 import { WebhookReplayByIdForm } from "@/components/WebhookReplayByIdForm";
@@ -305,6 +306,7 @@ const AdminDashboard = () => {
             <PlanSwitchSmokeTestButton />
             <WebhookReprocessAuditLog />
             <AdminTestReceiptButton />
+            <AdminSelfTestCheckoutButton />
           </div>
 
           <div className="mb-8">
