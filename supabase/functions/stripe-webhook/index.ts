@@ -440,11 +440,17 @@ async function handleCheckoutCompleted(
   const { data: inserted, error } = await supabase
     .from("purchases")
     .upsert(row, { onConflict: "stripe_session_id" })
-    .select("id, display_id")
+    .select("id, display_id, receipt_email_sent_at")
     .single();
 
   if (error) {
     log("Failed to insert purchase", { err: error.message });
+    await recordWebhookFailure(supabase, {
+      stage: "db_update",
+      eventType: "checkout.session.completed",
+      message: `purchases upsert failed: ${error.message}`,
+      context: { session_id: session.id, email },
+    });
     return;
   }
 
@@ -458,6 +464,15 @@ async function handleCheckoutCompleted(
         send_at: sendAt.toISOString(),
       });
     }
+  }
+
+  // Idempotent receipt send: if we already sent it for this purchase, skip.
+  // This guards against duplicate webhook deliveries that slip past the
+  // processed_webhooks check (e.g. distinct event ids for the same session).
+  if ((inserted as { receipt_email_sent_at?: string | null } | null)?.receipt_email_sent_at) {
+    log("Receipt already sent — skipping duplicate", { id: inserted!.id });
+    log("Purchase recorded", { id: inserted?.id, mode: billingMode });
+    return;
   }
 
   // Branded receipt email (server-side, fire-and-forget)
@@ -499,8 +514,22 @@ async function handleCheckoutCompleted(
       displayId: (inserted as { display_id?: string } | null)?.display_id || null,
       mode: "purchase",
     });
+
+    // Mark receipt as sent so a duplicate webhook never resends it.
+    if (inserted) {
+      await supabase
+        .from("purchases")
+        .update({ receipt_email_sent_at: new Date().toISOString() })
+        .eq("id", inserted.id);
+    }
   } catch (e) {
     log("Branded receipt prep failed", { err: String(e) });
+    await recordWebhookFailure(supabase, {
+      stage: "receipt_send",
+      eventType: "checkout.session.completed",
+      message: String(e),
+      context: { purchase_id: inserted?.id, session_id: session.id },
+    });
   }
 
   log("Purchase recorded", { id: inserted?.id, mode: billingMode });
