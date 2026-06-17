@@ -8,6 +8,7 @@ import { WebhookReprocessAuditLog } from "@/components/WebhookReprocessAuditLog"
 import { StripePortalHealthCheck } from "@/components/StripePortalHealthCheck";
 import { StripePaymentMethodsCheck } from "@/components/StripePaymentMethodsCheck";
 import { PlanSwitchSmokeTestButton } from "@/components/PlanSwitchSmokeTestButton";
+import { PlanSwitchHistoryView } from "@/components/PlanSwitchHistoryView";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
