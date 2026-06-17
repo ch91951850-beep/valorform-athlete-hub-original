@@ -71,21 +71,26 @@ const Checkout = () => {
 
 
   const handleCheckout = async () => {
+    const nextErrors: FieldErrors = {
+      fullName: validateField("fullName", fullName),
+      email: validateField("email", email),
+      phone: validateField("phone", phone),
+    };
+    setTouched({ fullName: true, email: true, phone: true });
+    setErrors(nextErrors);
+    if (nextErrors.fullName || nextErrors.email || nextErrors.phone) {
+      toast({
+        title: "Please complete the form",
+        description: nextErrors.fullName || nextErrors.email || nextErrors.phone,
+        variant: "destructive",
+      });
+      return;
+    }
     const emailResult = emailSchema.safeParse(email);
-    if (!emailResult.success) {
-      toast({ title: t("checkout.validEmail"), description: emailResult.error.errors[0]?.message || t("checkout.emailHelp"), variant: "destructive" });
-      return;
-    }
     const nameResult = nameSchema.safeParse(fullName);
-    if (!nameResult.success) {
-      toast({ title: "Please enter your full name", description: nameResult.error.errors[0]?.message, variant: "destructive" });
-      return;
-    }
     const phoneResult = phoneSchema.safeParse(phone);
-    if (!phoneResult.success) {
-      toast({ title: "Please enter your phone number", description: phoneResult.error.errors[0]?.message, variant: "destructive" });
-      return;
-    }
+    if (!emailResult.success || !nameResult.success || !phoneResult.success) return;
+
 
     const validatedEmail = emailResult.data;
 
