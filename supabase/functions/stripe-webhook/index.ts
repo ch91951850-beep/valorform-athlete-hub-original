@@ -117,10 +117,21 @@ async function dispatch(
     }
   }
 
+  // Capture session id when present so audit rows link to a purchase
+  const sessionIdFromEvent = (() => {
+    const obj = (event.data?.object as { id?: string; object?: string } | undefined);
+    return obj?.object === "checkout.session" ? (obj?.id ?? null) : null;
+  })();
+  await logAudit(supabase, {
+    stage: "webhook_received", status: "success",
+    eventId: event.id, sessionId: sessionIdFromEvent,
+    message: event.type,
+  });
+
   try {
     switch (event.type) {
       case "checkout.session.completed":
-        await handleCheckoutCompleted(stripe, supabase, event.data.object as Stripe.Checkout.Session);
+        await handleCheckoutCompleted(stripe, supabase, event.data.object as Stripe.Checkout.Session, event.id);
         break;
       case "invoice.payment_succeeded":
         await handleInvoiceSucceeded(supabase, event.data.object as Stripe.Invoice);
