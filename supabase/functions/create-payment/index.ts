@@ -50,6 +50,48 @@ async function makeIdemKey(prefix: string, parts: unknown): Promise<string> {
   return `${prefix}_${hex.slice(0, 40)}`;
 }
 
+// Stripe processing-fee pass-through.
+// Uses 2.9% + 30¢ as a conservative baseline that covers EEA card + Klarna +
+// most non-domestic card scenarios. The fee is grossed-up so the seller
+// receives the original subtotal net of Stripe fees:
+//   total = (subtotal + fixed) / (1 - pct)
+//   fee   = total - subtotal
+// Fee line is added as a separate "Payment processing fee" line item so the
+// customer sees it broken out at checkout.
+const FEE_PCT = 0.029;
+const FEE_FIXED_CENTS = 30;
+
+async function buildProcessingFeeLine(
+  stripe: Stripe,
+  items: ItemIn[],
+  recurringInterval?: "month" | "year",
+): Promise<{ price_data: Stripe.Checkout.SessionCreateParams.LineItem.PriceData; quantity: number } | null> {
+  if (!items.length) return null;
+  let subtotal = 0;
+  let currency = "eur";
+  for (const it of items) {
+    const price = await stripe.prices.retrieve(it.priceId);
+    if (!price.unit_amount) continue;
+    subtotal += price.unit_amount * (it.quantity || 1);
+    currency = price.currency || currency;
+  }
+  if (subtotal <= 0) return null;
+  const total = (subtotal + FEE_FIXED_CENTS) / (1 - FEE_PCT);
+  const fee = Math.max(1, Math.ceil(total - subtotal));
+  return {
+    price_data: {
+      currency,
+      unit_amount: fee,
+      product_data: {
+        name: "Payment processing fee",
+        description: "Covers card / wallet processing charges (2.9% + 0.30)",
+      },
+      ...(recurringInterval ? { recurring: { interval: recurringInterval } } : {}),
+    },
+    quantity: 1,
+  };
+}
+
 serve(async (req) => {
   const corsHeaders = getCorsHeaders(req.headers.get("origin"));
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
