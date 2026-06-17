@@ -122,7 +122,15 @@ async function dispatch(
         log("Unhandled event type", { type: event.type });
     }
   } catch (err) {
-    log("Handler error", { type: event.type, err: String(err) });
+    const msg = err instanceof Error ? `${err.message}\n${err.stack || ""}` : String(err);
+    log("Handler error", { type: event.type, err: msg });
+    await recordWebhookFailure(supabase, {
+      stage: "handler",
+      eventId: event.id,
+      eventType: event.type,
+      message: msg,
+      context: { mode: (Deno.env.get("STRIPE_SECRET_KEY") || "").startsWith("sk_live_") ? "live" : "test" },
+    });
     return new Response("Handler failed", { status: 500 });
   }
 
@@ -130,6 +138,58 @@ async function dispatch(
     headers: { "Content-Type": "application/json" },
     status: 200,
   });
+}
+
+// Structured failure logging + throttled admin alert (max 3 alerts per stage per 10 min).
+async function recordWebhookFailure(
+  supabase: ReturnType<typeof createClient>,
+  args: { stage: string; eventId?: string | null; eventType?: string | null; message: string; context?: Record<string, unknown> | null },
+) {
+  try {
+    const { data } = await supabase
+      .from("webhook_failures")
+      .insert({
+        source: "stripe-webhook",
+        event_id: args.eventId || null,
+        event_type: args.eventType || null,
+        stage: args.stage,
+        error_message: args.message.slice(0, 4000),
+        context: args.context || null,
+      })
+      .select("id")
+      .single();
+
+    const tenMinAgo = new Date(Date.now() - 10 * 60 * 1000).toISOString();
+    const { count } = await supabase
+      .from("webhook_failures")
+      .select("id", { count: "exact", head: true })
+      .eq("stage", args.stage)
+      .eq("alert_sent", true)
+      .gte("created_at", tenMinAgo);
+
+    if ((count || 0) < 3) {
+      await supabase.functions.invoke("send-transactional-email", {
+        body: {
+          templateName: "email-delivery-alert",
+          recipientEmail: ADMIN_EMAIL,
+          idempotencyKey: `webhook-failure-${data?.id || crypto.randomUUID()}`,
+          templateData: {
+            subject: `Stripe webhook failure: ${args.stage}`,
+            kind: `stripe-webhook-${args.stage}`,
+            recipient: args.eventType || "n/a",
+            errorMessage: args.message.slice(0, 600),
+            metadata: { event_id: args.eventId || null, ...(args.context || {}) },
+            detectedAt: new Date().toISOString(),
+          },
+        },
+      });
+      if (data?.id) {
+        await supabase.from("webhook_failures").update({ alert_sent: true }).eq("id", data.id);
+      }
+    }
+  } catch (e) {
+    log("recordWebhookFailure failed", { err: String(e) });
+  }
 }
 
 // Generate the branded PDF invoice and get a 7-day signed download URL.
@@ -152,24 +212,50 @@ async function generateInvoiceLink(
   }
 }
 
-// Generate the branded "thank you / receipt" PDF and return a 7-day signed URL.
+// Generate the branded "thank you / receipt" PDF with retry. Updates
+// purchases.receipt_pdf_attempts / receipt_pdf_last_error so a missing receipt
+// is observable. Returns a signed URL or null on permanent failure.
 async function generateReceiptLink(
   supabase: ReturnType<typeof createClient>,
   purchaseId: string,
 ): Promise<string | null> {
-  try {
-    const { data, error } = await supabase.functions.invoke("generate-receipt-pdf", {
-      body: { purchase_id: purchaseId },
-    });
-    if (error) {
-      log("Receipt generation error", { err: error.message });
-      return null;
+  const maxAttempts = 3;
+  let lastErr: string | null = null;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const { data, error } = await supabase.functions.invoke("generate-receipt-pdf", {
+        body: { purchase_id: purchaseId },
+      });
+      if (error) {
+        lastErr = error.message || String(error);
+      } else {
+        const url = (data as { url?: string } | null)?.url || null;
+        if (url) {
+          await supabase
+            .from("purchases")
+            .update({ receipt_pdf_attempts: attempt, receipt_pdf_last_error: null })
+            .eq("id", purchaseId);
+          return url;
+        }
+        lastErr = "no_url_in_response";
+      }
+    } catch (e) {
+      lastErr = String(e);
     }
-    return (data as { url?: string } | null)?.url || null;
-  } catch (e) {
-    log("Receipt generation invoke failed", { err: String(e) });
-    return null;
+    log("Receipt generation attempt failed", { attempt, purchaseId, err: lastErr });
+    // exponential backoff: 400ms, 1.2s
+    if (attempt < maxAttempts) await new Promise(r => setTimeout(r, 400 * attempt * attempt));
   }
+  await supabase
+    .from("purchases")
+    .update({ receipt_pdf_attempts: maxAttempts, receipt_pdf_last_error: (lastErr || "unknown").slice(0, 500) })
+    .eq("id", purchaseId);
+  await recordWebhookFailure(supabase, {
+    stage: "receipt_pdf",
+    message: `Receipt PDF generation failed after ${maxAttempts} attempts: ${lastErr}`,
+    context: { purchase_id: purchaseId },
+  });
+  return null;
 }
 
 // Branded receipt emails — routed through Lovable Emails (send-transactional-email).
@@ -354,11 +440,17 @@ async function handleCheckoutCompleted(
   const { data: inserted, error } = await supabase
     .from("purchases")
     .upsert(row, { onConflict: "stripe_session_id" })
-    .select("id, display_id")
+    .select("id, display_id, receipt_email_sent_at")
     .single();
 
   if (error) {
     log("Failed to insert purchase", { err: error.message });
+    await recordWebhookFailure(supabase, {
+      stage: "db_update",
+      eventType: "checkout.session.completed",
+      message: `purchases upsert failed: ${error.message}`,
+      context: { session_id: session.id, email },
+    });
     return;
   }
 
@@ -372,6 +464,15 @@ async function handleCheckoutCompleted(
         send_at: sendAt.toISOString(),
       });
     }
+  }
+
+  // Idempotent receipt send: if we already sent it for this purchase, skip.
+  // This guards against duplicate webhook deliveries that slip past the
+  // processed_webhooks check (e.g. distinct event ids for the same session).
+  if ((inserted as { receipt_email_sent_at?: string | null } | null)?.receipt_email_sent_at) {
+    log("Receipt already sent — skipping duplicate", { id: inserted!.id });
+    log("Purchase recorded", { id: inserted?.id, mode: billingMode });
+    return;
   }
 
   // Branded receipt email (server-side, fire-and-forget)
@@ -413,8 +514,22 @@ async function handleCheckoutCompleted(
       displayId: (inserted as { display_id?: string } | null)?.display_id || null,
       mode: "purchase",
     });
+
+    // Mark receipt as sent so a duplicate webhook never resends it.
+    if (inserted) {
+      await supabase
+        .from("purchases")
+        .update({ receipt_email_sent_at: new Date().toISOString() })
+        .eq("id", inserted.id);
+    }
   } catch (e) {
     log("Branded receipt prep failed", { err: String(e) });
+    await recordWebhookFailure(supabase, {
+      stage: "receipt_send",
+      eventType: "checkout.session.completed",
+      message: String(e),
+      context: { purchase_id: inserted?.id, session_id: session.id },
+    });
   }
 
   log("Purchase recorded", { id: inserted?.id, mode: billingMode });

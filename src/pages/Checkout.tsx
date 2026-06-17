@@ -32,6 +32,8 @@ const nameSchema = z.string().trim().min(2, { message: "Please enter your full n
 const phoneSchema = z.string().trim().min(6, { message: "Please enter a valid phone number" }).max(32)
   .regex(/^[\d+\-\s()]+$/, { message: "Phone may contain digits, +, -, spaces, ()" });
 
+type FieldErrors = { fullName?: string; email?: string; phone?: string };
+
 const Checkout = () => {
   const { t } = useTranslation();
   const { items, clearCart, removeItem } = useCart();
@@ -40,26 +42,55 @@ const Checkout = () => {
   const [phone, setPhone] = useState("");
   const [location, setLocation] = useState<string>("");
   const [isLoading, setIsLoading] = useState(false);
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [touched, setTouched] = useState<Record<keyof FieldErrors, boolean>>({ fullName: false, email: false, phone: false });
   const { toast } = useToast();
   const navigate = useNavigate();
   const { formatPrice, isLoading: isLoadingRates } = useCurrencyFormat();
 
+  const validateField = (field: keyof FieldErrors, value: string): string | undefined => {
+    if (field === "email") {
+      const r = emailSchema.safeParse(value);
+      return r.success ? undefined : r.error.errors[0]?.message;
+    }
+    if (field === "fullName") {
+      const r = nameSchema.safeParse(value);
+      return r.success ? undefined : r.error.errors[0]?.message;
+    }
+    const r = phoneSchema.safeParse(value);
+    return r.success ? undefined : r.error.errors[0]?.message;
+  };
+
+  const handleBlur = (field: keyof FieldErrors, value: string) => {
+    setTouched((t) => ({ ...t, [field]: true }));
+    setErrors((e) => ({ ...e, [field]: validateField(field, value) }));
+  };
+
+  const fieldClass = (field: keyof FieldErrors) =>
+    `bg-background ${touched[field] && errors[field] ? "border-destructive focus-visible:ring-destructive" : touched[field] && !errors[field] ? "border-green-500/60" : ""}`;
+
+
   const handleCheckout = async () => {
+    const nextErrors: FieldErrors = {
+      fullName: validateField("fullName", fullName),
+      email: validateField("email", email),
+      phone: validateField("phone", phone),
+    };
+    setTouched({ fullName: true, email: true, phone: true });
+    setErrors(nextErrors);
+    if (nextErrors.fullName || nextErrors.email || nextErrors.phone) {
+      toast({
+        title: "Please complete the form",
+        description: nextErrors.fullName || nextErrors.email || nextErrors.phone,
+        variant: "destructive",
+      });
+      return;
+    }
     const emailResult = emailSchema.safeParse(email);
-    if (!emailResult.success) {
-      toast({ title: t("checkout.validEmail"), description: emailResult.error.errors[0]?.message || t("checkout.emailHelp"), variant: "destructive" });
-      return;
-    }
     const nameResult = nameSchema.safeParse(fullName);
-    if (!nameResult.success) {
-      toast({ title: "Please enter your full name", description: nameResult.error.errors[0]?.message, variant: "destructive" });
-      return;
-    }
     const phoneResult = phoneSchema.safeParse(phone);
-    if (!phoneResult.success) {
-      toast({ title: "Please enter your phone number", description: phoneResult.error.errors[0]?.message, variant: "destructive" });
-      return;
-    }
+    if (!emailResult.success || !nameResult.success || !phoneResult.success) return;
+
 
     const validatedEmail = emailResult.data;
 
@@ -290,11 +321,20 @@ const Checkout = () => {
                       type="text"
                       placeholder="Jane Doe"
                       value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
-                      className="bg-background"
+                      onChange={(e) => {
+                        setFullName(e.target.value);
+                        if (touched.fullName) setErrors((er) => ({ ...er, fullName: validateField("fullName", e.target.value) }));
+                      }}
+                      onBlur={() => handleBlur("fullName", fullName)}
+                      className={fieldClass("fullName")}
                       maxLength={120}
                       autoComplete="name"
+                      aria-invalid={!!errors.fullName}
+                      disabled={isLoading}
                     />
+                    {touched.fullName && errors.fullName && (
+                      <p className="text-xs text-destructive">{errors.fullName}</p>
+                    )}
                   </div>
 
                   <div className="space-y-2">
@@ -304,13 +344,21 @@ const Checkout = () => {
                       type="email"
                       placeholder={t("checkout.emailPlaceholder")}
                       value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="bg-background"
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        if (touched.email) setErrors((er) => ({ ...er, email: validateField("email", e.target.value) }));
+                      }}
+                      onBlur={() => handleBlur("email", email)}
+                      className={fieldClass("email")}
                       maxLength={254}
+                      aria-invalid={!!errors.email}
+                      disabled={isLoading}
                     />
-                    <p className="text-xs text-muted-foreground">
-                      {t("checkout.emailHelp")}
-                    </p>
+                    {touched.email && errors.email ? (
+                      <p className="text-xs text-destructive">{errors.email}</p>
+                    ) : (
+                      <p className="text-xs text-muted-foreground">{t("checkout.emailHelp")}</p>
+                    )}
                   </div>
 
                   <div className="space-y-2">
@@ -320,15 +368,26 @@ const Checkout = () => {
                       type="tel"
                       placeholder="+49 170 1234567"
                       value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      className="bg-background"
+                      onChange={(e) => {
+                        setPhone(e.target.value);
+                        if (touched.phone) setErrors((er) => ({ ...er, phone: validateField("phone", e.target.value) }));
+                      }}
+                      onBlur={() => handleBlur("phone", phone)}
+                      className={fieldClass("phone")}
                       maxLength={32}
                       autoComplete="tel"
+                      aria-invalid={!!errors.phone}
+                      disabled={isLoading}
                     />
-                    <p className="text-xs text-muted-foreground">
-                      So we can reach you for booking and session updates. Also collected by Stripe at payment.
-                    </p>
+                    {touched.phone && errors.phone ? (
+                      <p className="text-xs text-destructive">{errors.phone}</p>
+                    ) : (
+                      <p className="text-xs text-muted-foreground">
+                        So we can reach you for booking and session updates. Also collected by Stripe at payment.
+                      </p>
+                    )}
                   </div>
+
 
                   <div className="space-y-2">
                     <Label className="text-foreground flex items-center gap-2">
