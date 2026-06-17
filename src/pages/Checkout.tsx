@@ -384,9 +384,10 @@ const Checkout = () => {
                     ) : (
                       <p className="text-xs text-muted-foreground">
                         So we can reach you for booking and session updates. Also collected by Stripe at payment.
-
-                    </p>
+                      </p>
+                    )}
                   </div>
+
 
                   <div className="space-y-2">
                     <Label className="text-foreground flex items-center gap-2">
