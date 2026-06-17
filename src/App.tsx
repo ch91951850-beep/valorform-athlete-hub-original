@@ -44,6 +44,7 @@ import AdminDashboard from "./pages/AdminDashboard";
 import AdminPayments from "./pages/AdminPayments";
 import AdminCatalogHealth from "./pages/AdminCatalogHealth";
 import AdminEmailLog from "./pages/AdminEmailLog";
+import AdminOrdersLog from "./pages/AdminOrdersLog";
 import AdminEmailHealth from "./pages/AdminEmailHealth";
 import Unsubscribe from "./pages/Unsubscribe";
 import { CookieConsent } from "./components/CookieConsent";
