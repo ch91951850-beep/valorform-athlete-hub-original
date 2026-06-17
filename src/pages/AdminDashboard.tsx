@@ -295,6 +295,11 @@ const AdminDashboard = () => {
             <WebhookReprocessAuditLog />
           </div>
 
+          <div className="mb-8">
+            <PlanSwitchHistoryView />
+          </div>
+
+
 
 
 
