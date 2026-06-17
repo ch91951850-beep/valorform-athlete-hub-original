@@ -122,7 +122,15 @@ async function dispatch(
         log("Unhandled event type", { type: event.type });
     }
   } catch (err) {
-    log("Handler error", { type: event.type, err: String(err) });
+    const msg = err instanceof Error ? `${err.message}\n${err.stack || ""}` : String(err);
+    log("Handler error", { type: event.type, err: msg });
+    await recordWebhookFailure(supabase, {
+      stage: "handler",
+      eventId: event.id,
+      eventType: event.type,
+      message: msg,
+      context: { mode: (Deno.env.get("STRIPE_SECRET_KEY") || "").startsWith("sk_live_") ? "live" : "test" },
+    });
     return new Response("Handler failed", { status: 500 });
   }
 
@@ -130,6 +138,58 @@ async function dispatch(
     headers: { "Content-Type": "application/json" },
     status: 200,
   });
+}
+
+// Structured failure logging + throttled admin alert (max 3 alerts per stage per 10 min).
+async function recordWebhookFailure(
+  supabase: ReturnType<typeof createClient>,
+  args: { stage: string; eventId?: string | null; eventType?: string | null; message: string; context?: Record<string, unknown> | null },
+) {
+  try {
+    const { data } = await supabase
+      .from("webhook_failures")
+      .insert({
+        source: "stripe-webhook",
+        event_id: args.eventId || null,
+        event_type: args.eventType || null,
+        stage: args.stage,
+        error_message: args.message.slice(0, 4000),
+        context: args.context || null,
+      })
+      .select("id")
+      .single();
+
+    const tenMinAgo = new Date(Date.now() - 10 * 60 * 1000).toISOString();
+    const { count } = await supabase
+      .from("webhook_failures")
+      .select("id", { count: "exact", head: true })
+      .eq("stage", args.stage)
+      .eq("alert_sent", true)
+      .gte("created_at", tenMinAgo);
+
+    if ((count || 0) < 3) {
+      await supabase.functions.invoke("send-transactional-email", {
+        body: {
+          templateName: "email-delivery-alert",
+          recipientEmail: ADMIN_EMAIL,
+          idempotencyKey: `webhook-failure-${data?.id || crypto.randomUUID()}`,
+          templateData: {
+            subject: `Stripe webhook failure: ${args.stage}`,
+            kind: `stripe-webhook-${args.stage}`,
+            recipient: args.eventType || "n/a",
+            errorMessage: args.message.slice(0, 600),
+            metadata: { event_id: args.eventId || null, ...(args.context || {}) },
+            detectedAt: new Date().toISOString(),
+          },
+        },
+      });
+      if (data?.id) {
+        await supabase.from("webhook_failures").update({ alert_sent: true }).eq("id", data.id);
+      }
+    }
+  } catch (e) {
+    log("recordWebhookFailure failed", { err: String(e) });
+  }
 }
 
 // Generate the branded PDF invoice and get a 7-day signed download URL.
