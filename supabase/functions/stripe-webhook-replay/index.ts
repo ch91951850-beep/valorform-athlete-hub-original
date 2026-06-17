@@ -70,14 +70,38 @@ serve(async (req) => {
       });
     }
 
-    const { eventId, force } = await req.json() as { eventId: string; force?: boolean };
-    if (!eventId || typeof eventId !== "string" || !eventId.startsWith("evt_")) {
-      return new Response(JSON.stringify({ error: "Invalid eventId (must start with evt_)" }), {
+    const { eventId: rawEventId, sessionId, force } = await req.json() as {
+      eventId?: string; sessionId?: string; force?: boolean;
+    };
+    const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
+
+    let eventId = rawEventId || "";
+    if (!eventId && sessionId) {
+      if (!sessionId.startsWith("cs_")) {
+        return new Response(JSON.stringify({ error: "Invalid sessionId (must start with cs_)" }), {
+          status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      // Find the most recent checkout.session.completed event for this session
+      const list = await stripe.events.list({ type: "checkout.session.completed", limit: 100 });
+      const match = list.data.find(e => {
+        const obj = e.data?.object as { id?: string } | undefined;
+        return obj?.id === sessionId;
+      });
+      if (!match) {
+        return new Response(JSON.stringify({ error: `No checkout.session.completed event found for ${sessionId}` }), {
+          status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      eventId = match.id;
+    }
+
+    if (!eventId || !eventId.startsWith("evt_")) {
+      return new Response(JSON.stringify({ error: "Provide eventId (evt_...) or sessionId (cs_...)" }), {
         status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
-    const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
     const event = await stripe.events.retrieve(eventId);
     log("retrieved event", { id: event.id, type: event.type });
 

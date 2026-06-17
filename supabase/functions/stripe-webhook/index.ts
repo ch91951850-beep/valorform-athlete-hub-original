@@ -14,6 +14,26 @@ const log = (step: string, details?: unknown) => {
   console.log(`[STRIPE-WEBHOOK] ${step}${d}`);
 };
 
+// Append a step row to purchase_audit_log so admins can trace receipt flow.
+async function logAudit(
+  supabase: ReturnType<typeof createClient>,
+  args: { stage: string; status: "success" | "error" | "skip"; message?: string; purchaseId?: string | null; sessionId?: string | null; eventId?: string | null; context?: Record<string, unknown> | null },
+) {
+  try {
+    await supabase.from("purchase_audit_log").insert({
+      purchase_id: args.purchaseId || null,
+      stripe_session_id: args.sessionId || null,
+      stripe_event_id: args.eventId || null,
+      stage: args.stage,
+      status: args.status,
+      message: args.message ? args.message.slice(0, 2000) : null,
+      context: args.context || null,
+    });
+  } catch (e) {
+    log("logAudit failed", { err: String(e) });
+  }
+}
+
 // Allow the admin replay function (or a future internal trigger) to invoke
 // this handler with an already-verified Stripe event. Requires
 // `x-internal-replay-secret` matching STRIPE_WEBHOOK_SECRET and a JSON
@@ -97,10 +117,21 @@ async function dispatch(
     }
   }
 
+  // Capture session id when present so audit rows link to a purchase
+  const sessionIdFromEvent = (() => {
+    const obj = (event.data?.object as { id?: string; object?: string } | undefined);
+    return obj?.object === "checkout.session" ? (obj?.id ?? null) : null;
+  })();
+  await logAudit(supabase, {
+    stage: "webhook_received", status: "success",
+    eventId: event.id, sessionId: sessionIdFromEvent,
+    message: event.type,
+  });
+
   try {
     switch (event.type) {
       case "checkout.session.completed":
-        await handleCheckoutCompleted(stripe, supabase, event.data.object as Stripe.Checkout.Session);
+        await handleCheckoutCompleted(stripe, supabase, event.data.object as Stripe.Checkout.Session, event.id);
         break;
       case "invoice.payment_succeeded":
         await handleInvoiceSucceeded(supabase, event.data.object as Stripe.Invoice);
@@ -363,6 +394,7 @@ async function handleCheckoutCompleted(
   stripe: Stripe,
   supabase: ReturnType<typeof createClient>,
   session: Stripe.Checkout.Session,
+  eventId?: string,
 ) {
   const email = (session.customer_details?.email || session.customer_email || "").toLowerCase();
   if (!email) {
@@ -445,6 +477,11 @@ async function handleCheckoutCompleted(
 
   if (error) {
     log("Failed to insert purchase", { err: error.message });
+    await logAudit(supabase, {
+      stage: "db_upsert", status: "error",
+      sessionId: session.id, eventId,
+      message: error.message,
+    });
     await recordWebhookFailure(supabase, {
       stage: "db_update",
       eventType: "checkout.session.completed",
@@ -453,6 +490,11 @@ async function handleCheckoutCompleted(
     });
     return;
   }
+  await logAudit(supabase, {
+    stage: "db_upsert", status: "success",
+    sessionId: session.id, eventId, purchaseId: inserted?.id || null,
+    message: `purchase ${inserted?.display_id || inserted?.id}`,
+  });
 
   // 7-day-before-expiration reminder
   if (periodEnd && inserted) {
@@ -467,11 +509,13 @@ async function handleCheckoutCompleted(
   }
 
   // Idempotent receipt send: if we already sent it for this purchase, skip.
-  // This guards against duplicate webhook deliveries that slip past the
-  // processed_webhooks check (e.g. distinct event ids for the same session).
   if ((inserted as { receipt_email_sent_at?: string | null } | null)?.receipt_email_sent_at) {
     log("Receipt already sent — skipping duplicate", { id: inserted!.id });
-    log("Purchase recorded", { id: inserted?.id, mode: billingMode });
+    await logAudit(supabase, {
+      stage: "email_sent", status: "skip",
+      sessionId: session.id, eventId, purchaseId: inserted?.id || null,
+      message: "duplicate webhook — receipt already sent",
+    });
     return;
   }
 
@@ -497,6 +541,11 @@ async function handleCheckoutCompleted(
     const serviceLocation = (meta.service_location as string) || (billingMode === "subscription" ? "online" : null);
     const invoiceUrl = inserted ? await generateInvoiceLink(supabase, inserted.id) : null;
     const receiptUrl = inserted ? await generateReceiptLink(supabase, inserted.id) : null;
+    await logAudit(supabase, {
+      stage: "pdf_generated", status: receiptUrl ? "success" : "error",
+      sessionId: session.id, eventId, purchaseId: inserted?.id || null,
+      message: receiptUrl ? "receipt PDF ready" : "receipt PDF generation failed",
+    });
     await sendBrandedReceipt(supabase, {
       email,
       customerName,
@@ -514,6 +563,11 @@ async function handleCheckoutCompleted(
       displayId: (inserted as { display_id?: string } | null)?.display_id || null,
       mode: "purchase",
     });
+    await logAudit(supabase, {
+      stage: "email_sent", status: "success",
+      sessionId: session.id, eventId, purchaseId: inserted?.id || null,
+      message: `client=${email} admin=${ADMIN_EMAIL}`,
+    });
 
     // Mark receipt as sent so a duplicate webhook never resends it.
     if (inserted) {
@@ -524,6 +578,11 @@ async function handleCheckoutCompleted(
     }
   } catch (e) {
     log("Branded receipt prep failed", { err: String(e) });
+    await logAudit(supabase, {
+      stage: "email_sent", status: "error",
+      sessionId: session.id, eventId, purchaseId: inserted?.id || null,
+      message: String(e),
+    });
     await recordWebhookFailure(supabase, {
       stage: "receipt_send",
       eventType: "checkout.session.completed",

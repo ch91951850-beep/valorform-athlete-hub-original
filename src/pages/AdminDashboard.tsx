@@ -5,6 +5,9 @@ import { ScrollToTop } from "@/components/ScrollToTop";
 import { StripeModeBadge } from "@/components/StripeModeBadge";
 import { ReprocessLatestWebhookButton } from "@/components/ReprocessLatestWebhookButton";
 import { WebhookReprocessAuditLog } from "@/components/WebhookReprocessAuditLog";
+import { StripeWebhookStatus } from "@/components/StripeWebhookStatus";
+import { WebhookReplayByIdForm } from "@/components/WebhookReplayByIdForm";
+import { PurchaseAuditLogPanel } from "@/components/PurchaseAuditLogPanel";
 import { StripePortalHealthCheck } from "@/components/StripePortalHealthCheck";
 import { StripePaymentMethodsCheck } from "@/components/StripePaymentMethodsCheck";
 import { PlanSwitchSmokeTestButton } from "@/components/PlanSwitchSmokeTestButton";
@@ -288,11 +291,17 @@ const AdminDashboard = () => {
           </div>
           <div className="mb-6 grid md:grid-cols-2 gap-4 items-start">
             <StripeModeBadge />
+            <StripeWebhookStatus />
             <ReprocessLatestWebhookButton />
+            <WebhookReplayByIdForm />
             <StripePortalHealthCheck />
             <StripePaymentMethodsCheck autoRun />
             <PlanSwitchSmokeTestButton />
             <WebhookReprocessAuditLog />
+          </div>
+
+          <div className="mb-8">
+            <PurchaseAuditLogPanel />
           </div>
 
           <div className="mb-8">
