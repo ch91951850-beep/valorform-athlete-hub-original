@@ -147,8 +147,51 @@ serve(async (req) => {
     }
 
     const confirmationSentAt = new Date().toISOString();
+
+    // Audit + failure alert
+    const overallOk = adminResp.ok && (clientResp === null || clientResp.ok);
+    await admin.from("purchase_audit_log").insert({
+      stripe_session_id: sessionId,
+      stage: "confirmation_emails",
+      status: overallOk ? "ok" : "failed",
+      message: overallOk ? "Confirmation emails dispatched" : "One or more confirmation emails failed",
+      context: {
+        displayId, customerEmail, customerName, customerPhone,
+        admin: adminResp, client: clientResp,
+      },
+    });
+
+    if (!overallOk) {
+      // In-app + email alert so the operator is notified about the failure.
+      try {
+        await admin.from("email_failure_alerts").insert({
+          template_name: "purchase-receipt",
+          recipient_email: customerEmail || "startupidea2026@gmail.com",
+          error_message: `admin ok=${adminResp.ok} status=${adminResp.status}; client ok=${clientResp?.ok ?? "n/a"} status=${clientResp?.status ?? "n/a"}`,
+          context: { sessionId, displayId, adminBody: adminResp.body, clientBody: clientResp?.body },
+        });
+      } catch (e) { log("alert insert failed", { e: String(e) }); }
+
+      // Best-effort: email the operator about the failure.
+      try {
+        await sendEmail({
+          templateName: "email-delivery-alert",
+          recipientEmail: "startupidea2026@gmail.com",
+          idempotencyKey: `confirm-fail-${sessionId}`,
+          templateData: {
+            failedTemplate: "purchase-receipt",
+            recipient: customerEmail || "(no email)",
+            errorMessage: `admin status=${adminResp.status}; client status=${clientResp?.status ?? "n/a"}`,
+            occurredAt: confirmationSentAt,
+            sessionId,
+            displayId: displayId ?? "(none)",
+          },
+        });
+      } catch (e) { log("alert email failed", { e: String(e) }); }
+    }
+
     return new Response(JSON.stringify({
-      ok: adminResp.ok,
+      ok: overallOk,
       admin: adminResp,
       client: clientResp,
       displayId,
