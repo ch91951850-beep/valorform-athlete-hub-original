@@ -477,6 +477,11 @@ async function handleCheckoutCompleted(
 
   if (error) {
     log("Failed to insert purchase", { err: error.message });
+    await logAudit(supabase, {
+      stage: "db_upsert", status: "error",
+      sessionId: session.id, eventId,
+      message: error.message,
+    });
     await recordWebhookFailure(supabase, {
       stage: "db_update",
       eventType: "checkout.session.completed",
@@ -485,6 +490,11 @@ async function handleCheckoutCompleted(
     });
     return;
   }
+  await logAudit(supabase, {
+    stage: "db_upsert", status: "success",
+    sessionId: session.id, eventId, purchaseId: inserted?.id || null,
+    message: `purchase ${inserted?.display_id || inserted?.id}`,
+  });
 
   // 7-day-before-expiration reminder
   if (periodEnd && inserted) {
@@ -499,11 +509,13 @@ async function handleCheckoutCompleted(
   }
 
   // Idempotent receipt send: if we already sent it for this purchase, skip.
-  // This guards against duplicate webhook deliveries that slip past the
-  // processed_webhooks check (e.g. distinct event ids for the same session).
   if ((inserted as { receipt_email_sent_at?: string | null } | null)?.receipt_email_sent_at) {
     log("Receipt already sent — skipping duplicate", { id: inserted!.id });
-    log("Purchase recorded", { id: inserted?.id, mode: billingMode });
+    await logAudit(supabase, {
+      stage: "email_sent", status: "skip",
+      sessionId: session.id, eventId, purchaseId: inserted?.id || null,
+      message: "duplicate webhook — receipt already sent",
+    });
     return;
   }
 
