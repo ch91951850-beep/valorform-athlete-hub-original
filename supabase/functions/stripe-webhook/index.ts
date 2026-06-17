@@ -318,12 +318,17 @@ async function sendBrandedReceipt(
     receiptUrl?: string | null;
     displayId?: string | null;
     mode?: "purchase" | "renewal";
+    selfTestRunId?: string | null;
   },
-) {
+): Promise<{ client: { ok: boolean; messageId: string; error?: string }; admin: { ok: boolean; messageId: string; error?: string } }> {
   const mode = args.mode || "purchase";
   const clientTemplate = mode === "renewal" ? "subscription-renewal-client" : "purchase-receipt-client";
   const adminTemplate = mode === "renewal" ? "subscription-renewal-admin" : "purchase-receipt-admin";
   const idemBase = args.stripeSessionId || args.stripeSubscriptionId || crypto.randomUUID();
+  const result = {
+    client: { ok: false, messageId: `${mode}-client-${idemBase}` },
+    admin: { ok: false, messageId: `${mode}-admin-${idemBase}` },
+  };
 
   const baseData = {
     customerName: args.customerName || undefined,
@@ -339,24 +344,29 @@ async function sendBrandedReceipt(
   };
 
   try {
-    await supabase.functions.invoke("send-transactional-email", {
+    const { error } = await supabase.functions.invoke("send-transactional-email", {
       body: {
         templateName: clientTemplate,
         recipientEmail: args.email,
-        idempotencyKey: `${mode}-client-${idemBase}`,
+        messageId: result.client.messageId,
+        idempotencyKey: result.client.messageId,
         templateData: baseData,
       },
     });
+    if (error) throw error;
+    result.client.ok = true;
   } catch (e) {
     log("Client receipt invoke failed", { err: String(e) });
+    result.client.error = String(e);
   }
 
   try {
-    await supabase.functions.invoke("send-transactional-email", {
+    const { error } = await supabase.functions.invoke("send-transactional-email", {
       body: {
         templateName: adminTemplate,
         recipientEmail: ADMIN_EMAIL,
-        idempotencyKey: `${mode}-admin-${idemBase}`,
+        messageId: result.admin.messageId,
+        idempotencyKey: result.admin.messageId,
         templateData: {
           ...baseData,
           customerEmail: args.email,
@@ -366,9 +376,35 @@ async function sendBrandedReceipt(
         },
       },
     });
+    if (error) throw error;
+    result.admin.ok = true;
   } catch (e) {
     log("Admin receipt invoke failed", { err: String(e) });
+    result.admin.error = String(e);
   }
+
+  if (args.selfTestRunId) {
+    await logAudit(supabase, {
+      stage: "self_test_client_email_queued",
+      status: result.client.ok ? "success" : "error",
+      sessionId: args.stripeSessionId,
+      selfTestRunId: args.selfTestRunId,
+      idempotencyKey: result.client.messageId,
+      message: result.client.ok ? `client receipt queued for ${args.email}` : result.client.error,
+      context: { recipient: args.email, message_id: result.client.messageId },
+    });
+    await logAudit(supabase, {
+      stage: "self_test_admin_email_queued",
+      status: result.admin.ok ? "success" : "error",
+      sessionId: args.stripeSessionId,
+      selfTestRunId: args.selfTestRunId,
+      idempotencyKey: result.admin.messageId,
+      message: result.admin.ok ? `admin notification queued for ${ADMIN_EMAIL}` : result.admin.error,
+      context: { recipient: ADMIN_EMAIL, message_id: result.admin.messageId },
+    });
+  }
+
+  return result;
 }
 
 
