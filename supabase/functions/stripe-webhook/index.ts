@@ -541,6 +541,11 @@ async function handleCheckoutCompleted(
     const serviceLocation = (meta.service_location as string) || (billingMode === "subscription" ? "online" : null);
     const invoiceUrl = inserted ? await generateInvoiceLink(supabase, inserted.id) : null;
     const receiptUrl = inserted ? await generateReceiptLink(supabase, inserted.id) : null;
+    await logAudit(supabase, {
+      stage: "pdf_generated", status: receiptUrl ? "success" : "error",
+      sessionId: session.id, eventId, purchaseId: inserted?.id || null,
+      message: receiptUrl ? "receipt PDF ready" : "receipt PDF generation failed",
+    });
     await sendBrandedReceipt(supabase, {
       email,
       customerName,
@@ -558,6 +563,11 @@ async function handleCheckoutCompleted(
       displayId: (inserted as { display_id?: string } | null)?.display_id || null,
       mode: "purchase",
     });
+    await logAudit(supabase, {
+      stage: "email_sent", status: "success",
+      sessionId: session.id, eventId, purchaseId: inserted?.id || null,
+      message: `client=${email} admin=${ADMIN_EMAIL}`,
+    });
 
     // Mark receipt as sent so a duplicate webhook never resends it.
     if (inserted) {
@@ -568,6 +578,11 @@ async function handleCheckoutCompleted(
     }
   } catch (e) {
     log("Branded receipt prep failed", { err: String(e) });
+    await logAudit(supabase, {
+      stage: "email_sent", status: "error",
+      sessionId: session.id, eventId, purchaseId: inserted?.id || null,
+      message: String(e),
+    });
     await recordWebhookFailure(supabase, {
       stage: "receipt_send",
       eventType: "checkout.session.completed",
