@@ -21,7 +21,7 @@ const Evaluation = () => {
     addItem({
       id: "evaluation",
       name: t("services.evaluation"),
-      price: "£1",
+      price: formatPrice(69),
       duration: "Single Session",
       category: "service",
       quantity: 1,
