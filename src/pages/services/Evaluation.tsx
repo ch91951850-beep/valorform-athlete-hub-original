@@ -21,7 +21,7 @@ const Evaluation = () => {
     addItem({
       id: "evaluation",
       name: t("services.evaluation"),
-      price: "£1",
+      price: formatPrice(69),
       duration: "Single Session",
       category: "service",
       quantity: 1,
@@ -101,7 +101,7 @@ const Evaluation = () => {
                     <p className="text-muted-foreground">{t("whatWeDo.evaluation.description")}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-4xl font-bold text-primary">{t("servicePages.free")}</p>
+                    <p className="text-4xl font-bold text-primary">{formatPrice(69)}</p>
                     <p className="text-sm text-muted-foreground">{t("servicePages.perSession")}</p>
                   </div>
                 </div>
