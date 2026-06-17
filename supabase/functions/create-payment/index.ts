@@ -188,10 +188,13 @@ serve(async (req) => {
         const cancelAt = Math.floor(Date.now() / 1000) + months * 30 * 24 * 3600;
         const first = group[0];
         const subKey = await makeIdemKey("sub", { baseKey, months, group });
+        const subFeeLine = await buildProcessingFeeLine(stripe, group, "month");
+        const subLineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = group.map((i) => ({ price: i.priceId, quantity: i.quantity! }));
+        if (subFeeLine) subLineItems.push(subFeeLine);
         const session = await stripe.checkout.sessions.create({
           customer: customerId,
           customer_email: customerId ? undefined : email,
-          line_items: group.map((i) => ({ price: i.priceId, quantity: i.quantity! })),
+          line_items: subLineItems,
           mode: "subscription",
           subscription_data: {
             // monthsCount lives in metadata; stripe-webhook reads it on
