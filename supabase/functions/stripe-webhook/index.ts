@@ -14,6 +14,26 @@ const log = (step: string, details?: unknown) => {
   console.log(`[STRIPE-WEBHOOK] ${step}${d}`);
 };
 
+// Append a step row to purchase_audit_log so admins can trace receipt flow.
+async function logAudit(
+  supabase: ReturnType<typeof createClient>,
+  args: { stage: string; status: "success" | "error" | "skip"; message?: string; purchaseId?: string | null; sessionId?: string | null; eventId?: string | null; context?: Record<string, unknown> | null },
+) {
+  try {
+    await supabase.from("purchase_audit_log").insert({
+      purchase_id: args.purchaseId || null,
+      stripe_session_id: args.sessionId || null,
+      stripe_event_id: args.eventId || null,
+      stage: args.stage,
+      status: args.status,
+      message: args.message ? args.message.slice(0, 2000) : null,
+      context: args.context || null,
+    });
+  } catch (e) {
+    log("logAudit failed", { err: String(e) });
+  }
+}
+
 // Allow the admin replay function (or a future internal trigger) to invoke
 // this handler with an already-verified Stripe event. Requires
 // `x-internal-replay-secret` matching STRIPE_WEBHOOK_SECRET and a JSON
