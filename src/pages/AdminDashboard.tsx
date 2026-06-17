@@ -294,6 +294,7 @@ const AdminDashboard = () => {
               </Button>
             </div>
           </div>
+          <EmailFailureAlertsBanner />
           <div className="mb-6 grid md:grid-cols-2 gap-4 items-start">
             <StripeModeBadge />
             <StripeWebhookStatus />
