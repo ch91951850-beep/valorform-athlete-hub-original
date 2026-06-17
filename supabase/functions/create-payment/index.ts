@@ -30,6 +30,7 @@ const getCorsHeaders = (origin: string | null) => {
 const maskEmail = (e: string) => (e?.includes("@") ? e.replace(/(.{2})(.*)(@.*)/, "$1***$3") : "[invalid]");
 const log = (s: string, d?: unknown) => console.log(`[CREATE-PAYMENT] ${s}${d ? ` ${JSON.stringify(d)}` : ""}`);
 const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+const ADMIN_EMAIL = "startupidea2026@gmail.com";
 
 interface ItemIn {
   priceId: string;
@@ -165,7 +166,14 @@ serve(async (req) => {
         line_items: lineItems,
         mode: "payment",
         phone_number_collection: { enabled: true },
-        payment_intent_data: email ? { receipt_email: email } : undefined,
+        payment_intent_data: {
+          receipt_email: ADMIN_EMAIL,
+          metadata: {
+            customer_email: email || "",
+            customer_phone: phone || "",
+            customer_name: name || "",
+          },
+        },
         success_url: `${origin}/payment-success?session_id={CHECKOUT_SESSION_ID}${email ? `&email=${encodeURIComponent(email)}` : ""}`,
         cancel_url: `${origin}/payment-failed?reason=canceled`,
         billing_address_collection: "required",
