@@ -50,6 +50,48 @@ async function makeIdemKey(prefix: string, parts: unknown): Promise<string> {
   return `${prefix}_${hex.slice(0, 40)}`;
 }
 
+// Stripe processing-fee pass-through.
+// Uses 2.9% + 30¢ as a conservative baseline that covers EEA card + Klarna +
+// most non-domestic card scenarios. The fee is grossed-up so the seller
+// receives the original subtotal net of Stripe fees:
+//   total = (subtotal + fixed) / (1 - pct)
+//   fee   = total - subtotal
+// Fee line is added as a separate "Payment processing fee" line item so the
+// customer sees it broken out at checkout.
+const FEE_PCT = 0.029;
+const FEE_FIXED_CENTS = 30;
+
+async function buildProcessingFeeLine(
+  stripe: Stripe,
+  items: ItemIn[],
+  recurringInterval?: "month" | "year",
+): Promise<{ price_data: Stripe.Checkout.SessionCreateParams.LineItem.PriceData; quantity: number } | null> {
+  if (!items.length) return null;
+  let subtotal = 0;
+  let currency = "eur";
+  for (const it of items) {
+    const price = await stripe.prices.retrieve(it.priceId);
+    if (!price.unit_amount) continue;
+    subtotal += price.unit_amount * (it.quantity || 1);
+    currency = price.currency || currency;
+  }
+  if (subtotal <= 0) return null;
+  const total = (subtotal + FEE_FIXED_CENTS) / (1 - FEE_PCT);
+  const fee = Math.max(1, Math.ceil(total - subtotal));
+  return {
+    price_data: {
+      currency,
+      unit_amount: fee,
+      product_data: {
+        name: "Payment processing fee",
+        description: "Covers card / wallet processing charges (2.9% + 0.30)",
+      },
+      ...(recurringInterval ? { recurring: { interval: recurringInterval } } : {}),
+    },
+    quantity: 1,
+  };
+}
+
 serve(async (req) => {
   const corsHeaders = getCorsHeaders(req.headers.get("origin"));
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
@@ -108,10 +150,13 @@ serve(async (req) => {
 
     if (oneTime.length > 0) {
       const oneTimeKey = await makeIdemKey("ot", { baseKey, items: oneTime });
+      const feeLine = await buildProcessingFeeLine(stripe, oneTime);
+      const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = oneTime.map((i) => ({ price: i.priceId, quantity: i.quantity! }));
+      if (feeLine) lineItems.push(feeLine);
       const session = await stripe.checkout.sessions.create({
         customer: customerId,
         customer_email: customerId ? undefined : email,
-        line_items: oneTime.map((i) => ({ price: i.priceId, quantity: i.quantity! })),
+        line_items: lineItems,
         mode: "payment",
         phone_number_collection: { enabled: true },
         payment_intent_data: email ? { receipt_email: email } : undefined,
@@ -143,10 +188,13 @@ serve(async (req) => {
         const cancelAt = Math.floor(Date.now() / 1000) + months * 30 * 24 * 3600;
         const first = group[0];
         const subKey = await makeIdemKey("sub", { baseKey, months, group });
+        const subFeeLine = await buildProcessingFeeLine(stripe, group, "month");
+        const subLineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = group.map((i) => ({ price: i.priceId, quantity: i.quantity! }));
+        if (subFeeLine) subLineItems.push(subFeeLine);
         const session = await stripe.checkout.sessions.create({
           customer: customerId,
           customer_email: customerId ? undefined : email,
-          line_items: group.map((i) => ({ price: i.priceId, quantity: i.quantity! })),
+          line_items: subLineItems,
           mode: "subscription",
           subscription_data: {
             // monthsCount lives in metadata; stripe-webhook reads it on
