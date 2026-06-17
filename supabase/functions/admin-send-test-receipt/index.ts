@@ -91,6 +91,26 @@ serve(async (req) => {
       body: JSON.stringify(payload),
     });
     const text = await resp.text();
+
+    // Audit: record who clicked, what inputs were used, and the send outcome.
+    await admin.from("purchase_audit_log").insert({
+      stage: "admin_test_receipt",
+      status: resp.ok ? "ok" : "failed",
+      message: resp.ok ? "Test confirmation email dispatched" : `HTTP ${resp.status}`,
+      context: {
+        clicked_by_user_id: userData.user.id,
+        clicked_by_email: userData.user.email,
+        inputs: {
+          customerName: payload.templateData.customerName,
+          customerEmail: payload.templateData.customerEmail,
+          customerPhone: payload.templateData.customerPhone,
+        },
+        idempotency_key: payload.idempotencyKey,
+        response_status: resp.status,
+        response_body: text.slice(0, 1000),
+      },
+    });
+
     return new Response(JSON.stringify({ ok: resp.ok, status: resp.status, response: text.slice(0, 2000), idempotencyKey: payload.idempotencyKey }), {
       status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
