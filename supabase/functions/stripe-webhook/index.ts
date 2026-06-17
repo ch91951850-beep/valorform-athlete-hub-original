@@ -454,7 +454,7 @@ async function handleCheckoutCompleted(
   let subscriptionId: string | null = null;
   let invoiceId: string | null = null;
   let priceId = meta.priceId || "";
-  let monthsCount = meta.monthsCount ? Number(meta.monthsCount) : null;
+  const monthsCount = meta.monthsCount ? Number(meta.monthsCount) : null;
 
   if (billingMode === "subscription" && session.subscription) {
     subscriptionId = String(session.subscription);
