@@ -200,7 +200,7 @@ const PaymentSuccess = () => {
     if (!sessionId) { setFinalizationState("confirmed"); return; }
 
     // Fire-and-forget admin + client confirmation. Idempotent per session.
-    supabase.functions.invoke("notify-admin-of-purchase", { body: { sessionId } })
+    supabase.functions.invoke("notify-admin-of-purchase", { body: { sessionId, source: "payment_success" } })
       .then(({ data, error }) => {
         if (error) { console.error("admin notify failed", error); return; }
         const d = data as { ok?: boolean; displayId?: string; confirmationSentAt?: string } | null;

@@ -17,7 +17,7 @@ const log = (step: string, details?: unknown) => {
 // Append a step row to purchase_audit_log so admins can trace receipt flow.
 async function logAudit(
   supabase: ReturnType<typeof createClient>,
-  args: { stage: string; status: "success" | "error" | "skip"; message?: string; purchaseId?: string | null; sessionId?: string | null; eventId?: string | null; context?: Record<string, unknown> | null },
+  args: { stage: string; status: "success" | "error" | "skip"; message?: string; purchaseId?: string | null; sessionId?: string | null; eventId?: string | null; selfTestRunId?: string | null; idempotencyKey?: string | null; context?: Record<string, unknown> | null },
 ) {
   try {
     await supabase.from("purchase_audit_log").insert({
@@ -27,6 +27,8 @@ async function logAudit(
       stage: args.stage,
       status: args.status,
       message: args.message ? args.message.slice(0, 2000) : null,
+      self_test_run_id: args.selfTestRunId || null,
+      idempotency_key: args.idempotencyKey || null,
       context: args.context || null,
     });
   } catch (e) {
@@ -122,9 +124,14 @@ async function dispatch(
     const obj = (event.data?.object as { id?: string; object?: string } | undefined);
     return obj?.object === "checkout.session" ? (obj?.id ?? null) : null;
   })();
+  const selfTestRunIdFromEvent = (() => {
+    const obj = event.data?.object as { object?: string; metadata?: Record<string, string> } | undefined;
+    return obj?.object === "checkout.session" ? (obj.metadata?.self_test_run_id || null) : null;
+  })();
   await logAudit(supabase, {
     stage: "webhook_received", status: "success",
     eventId: event.id, sessionId: sessionIdFromEvent,
+    selfTestRunId: selfTestRunIdFromEvent,
     message: event.type,
   });
 
@@ -311,12 +318,17 @@ async function sendBrandedReceipt(
     receiptUrl?: string | null;
     displayId?: string | null;
     mode?: "purchase" | "renewal";
+    selfTestRunId?: string | null;
   },
-) {
+): Promise<{ client: { ok: boolean; messageId: string; error?: string }; admin: { ok: boolean; messageId: string; error?: string } }> {
   const mode = args.mode || "purchase";
   const clientTemplate = mode === "renewal" ? "subscription-renewal-client" : "purchase-receipt-client";
   const adminTemplate = mode === "renewal" ? "subscription-renewal-admin" : "purchase-receipt-admin";
   const idemBase = args.stripeSessionId || args.stripeSubscriptionId || crypto.randomUUID();
+  const result = {
+    client: { ok: false, messageId: `${mode}-client-${idemBase}` },
+    admin: { ok: false, messageId: `${mode}-admin-${idemBase}` },
+  };
 
   const baseData = {
     customerName: args.customerName || undefined,
@@ -332,24 +344,29 @@ async function sendBrandedReceipt(
   };
 
   try {
-    await supabase.functions.invoke("send-transactional-email", {
+    const { error } = await supabase.functions.invoke("send-transactional-email", {
       body: {
         templateName: clientTemplate,
         recipientEmail: args.email,
-        idempotencyKey: `${mode}-client-${idemBase}`,
+        messageId: result.client.messageId,
+        idempotencyKey: result.client.messageId,
         templateData: baseData,
       },
     });
+    if (error) throw error;
+    result.client.ok = true;
   } catch (e) {
     log("Client receipt invoke failed", { err: String(e) });
+    result.client.error = String(e);
   }
 
   try {
-    await supabase.functions.invoke("send-transactional-email", {
+    const { error } = await supabase.functions.invoke("send-transactional-email", {
       body: {
         templateName: adminTemplate,
         recipientEmail: ADMIN_EMAIL,
-        idempotencyKey: `${mode}-admin-${idemBase}`,
+        messageId: result.admin.messageId,
+        idempotencyKey: result.admin.messageId,
         templateData: {
           ...baseData,
           customerEmail: args.email,
@@ -359,9 +376,35 @@ async function sendBrandedReceipt(
         },
       },
     });
+    if (error) throw error;
+    result.admin.ok = true;
   } catch (e) {
     log("Admin receipt invoke failed", { err: String(e) });
+    result.admin.error = String(e);
   }
+
+  if (args.selfTestRunId) {
+    await logAudit(supabase, {
+      stage: "self_test_client_email_queued",
+      status: result.client.ok ? "success" : "error",
+      sessionId: args.stripeSessionId,
+      selfTestRunId: args.selfTestRunId,
+      idempotencyKey: result.client.messageId,
+      message: result.client.ok ? `client receipt queued for ${args.email}` : result.client.error,
+      context: { recipient: args.email, message_id: result.client.messageId },
+    });
+    await logAudit(supabase, {
+      stage: "self_test_admin_email_queued",
+      status: result.admin.ok ? "success" : "error",
+      sessionId: args.stripeSessionId,
+      selfTestRunId: args.selfTestRunId,
+      idempotencyKey: result.admin.messageId,
+      message: result.admin.ok ? `admin notification queued for ${ADMIN_EMAIL}` : result.admin.error,
+      context: { recipient: ADMIN_EMAIL, message_id: result.admin.messageId },
+    });
+  }
+
+  return result;
 }
 
 
@@ -403,6 +446,7 @@ async function handleCheckoutCompleted(
   }
 
   const meta = session.metadata || {};
+  const selfTestRunId = meta.self_test_run_id || null;
   const billingMode = session.mode === "subscription" ? "subscription" : "payment";
 
   let periodEnd: string | null = null;
@@ -410,7 +454,7 @@ async function handleCheckoutCompleted(
   let subscriptionId: string | null = null;
   let invoiceId: string | null = null;
   let priceId = meta.priceId || "";
-  let monthsCount = meta.monthsCount ? Number(meta.monthsCount) : null;
+  const monthsCount = meta.monthsCount ? Number(meta.monthsCount) : null;
 
   if (billingMode === "subscription" && session.subscription) {
     subscriptionId = String(session.subscription);
@@ -480,6 +524,7 @@ async function handleCheckoutCompleted(
     await logAudit(supabase, {
       stage: "db_upsert", status: "error",
       sessionId: session.id, eventId,
+      selfTestRunId,
       message: error.message,
     });
     await recordWebhookFailure(supabase, {
@@ -493,6 +538,7 @@ async function handleCheckoutCompleted(
   await logAudit(supabase, {
     stage: "db_upsert", status: "success",
     sessionId: session.id, eventId, purchaseId: inserted?.id || null,
+    selfTestRunId,
     message: `purchase ${inserted?.display_id || inserted?.id}`,
   });
 
@@ -514,6 +560,7 @@ async function handleCheckoutCompleted(
     await logAudit(supabase, {
       stage: "email_sent", status: "skip",
       sessionId: session.id, eventId, purchaseId: inserted?.id || null,
+      selfTestRunId,
       message: "duplicate webhook — receipt already sent",
     });
     return;
@@ -544,9 +591,10 @@ async function handleCheckoutCompleted(
     await logAudit(supabase, {
       stage: "pdf_generated", status: receiptUrl ? "success" : "error",
       sessionId: session.id, eventId, purchaseId: inserted?.id || null,
+      selfTestRunId,
       message: receiptUrl ? "receipt PDF ready" : "receipt PDF generation failed",
     });
-    await sendBrandedReceipt(supabase, {
+    const emailResult = await sendBrandedReceipt(supabase, {
       email,
       customerName,
       customerPhone,
@@ -562,12 +610,26 @@ async function handleCheckoutCompleted(
       receiptUrl,
       displayId: (inserted as { display_id?: string } | null)?.display_id || null,
       mode: "purchase",
+      selfTestRunId,
     });
+    const emailOk = emailResult.client.ok && emailResult.admin.ok;
     await logAudit(supabase, {
-      stage: "email_sent", status: "success",
+      stage: "email_sent", status: emailOk ? "success" : "error",
       sessionId: session.id, eventId, purchaseId: inserted?.id || null,
-      message: `client=${email} admin=${ADMIN_EMAIL}`,
+      selfTestRunId,
+      message: emailOk ? `client=${email} admin=${ADMIN_EMAIL}` : `client=${emailResult.client.ok} admin=${emailResult.admin.ok}`,
+      context: emailResult,
     });
+
+    if (!emailOk) {
+      await recordWebhookFailure(supabase, {
+        stage: "receipt_send",
+        eventType: "checkout.session.completed",
+        message: `Receipt email queue failed: client=${emailResult.client.error || "ok"}; admin=${emailResult.admin.error || "ok"}`,
+        context: { purchase_id: inserted?.id, session_id: session.id, self_test_run_id: selfTestRunId },
+      });
+      return;
+    }
 
     // Mark receipt as sent so a duplicate webhook never resends it.
     if (inserted) {
@@ -581,6 +643,7 @@ async function handleCheckoutCompleted(
     await logAudit(supabase, {
       stage: "email_sent", status: "error",
       sessionId: session.id, eventId, purchaseId: inserted?.id || null,
+      selfTestRunId,
       message: String(e),
     });
     await recordWebhookFailure(supabase, {

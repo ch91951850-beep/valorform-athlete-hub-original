@@ -5,6 +5,8 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0?target=denonext";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 
+const ADMIN_EMAIL = "startupidea2026@gmail.com";
+
 const ALLOWED_ORIGINS = [
   "https://xlsfqlezabkohyqoutac.lovableproject.com",
   "https://valorform-athlete-hub.lovable.app",
@@ -66,7 +68,7 @@ serve(async (req) => {
     }
 
     const body = await req.json().catch(() => ({})) as {
-      customerEmail?: string; customerName?: string; customerPhone?: string;
+      customerEmail?: string; customerName?: string; customerPhone?: string; retryRunId?: string;
     };
     const customerEmail = body.customerEmail || userData.user.email!;
     const customerName = body.customerName || "Admin Self-Test";
@@ -76,7 +78,10 @@ serve(async (req) => {
 
     const origin = req.headers.get("origin") || ALLOWED_ORIGINS[0];
     const stamp = Date.now();
-    const idempotencyKey = `admin-test-checkout-${userData.user.id}-${stamp}`;
+    const selfTestRunId = body.retryRunId && /^selftest_[A-Za-z0-9_-]{8,80}$/.test(body.retryRunId)
+      ? body.retryRunId
+      : `selftest_${userData.user.id.slice(0, 8)}_${stamp}`;
+    const idempotencyKey = `admin-test-checkout-${selfTestRunId}-${stamp}`;
 
     // Subtotal of €1.00 — below the €5 fee-waiver threshold, so no Stripe fee
     // is added to the customer. Use price_data for a one-off, no catalog needed.
@@ -84,7 +89,17 @@ serve(async (req) => {
       mode: "payment",
       payment_method_types: ["card"],
       customer_email: customerEmail,
-      receipt_email: customerEmail,
+      payment_intent_data: {
+        receipt_email: ADMIN_EMAIL,
+        metadata: {
+          source: "admin-self-test",
+          self_test_run_id: selfTestRunId,
+          admin_user_id: userData.user.id,
+          customer_email: customerEmail,
+          customer_name: customerName,
+          customer_phone: customerPhone,
+        },
+      },
       line_items: [{
         quantity: 1,
         price_data: {
@@ -96,16 +111,9 @@ serve(async (req) => {
           },
         },
       }],
-      payment_intent_data: {
-        metadata: {
-          source: "admin-self-test",
-          admin_user_id: userData.user.id,
-          customer_name: customerName,
-          customer_phone: customerPhone,
-        },
-      },
       metadata: {
         source: "admin-self-test",
+        self_test_run_id: selfTestRunId,
         admin_user_id: userData.user.id,
         customer_name: customerName,
         customer_phone: customerPhone,
@@ -126,6 +134,7 @@ serve(async (req) => {
         session_url: session.url,
       },
       idempotency_key: idempotencyKey,
+      self_test_run_id: selfTestRunId,
     });
 
     return new Response(JSON.stringify({
@@ -133,6 +142,7 @@ serve(async (req) => {
       sessionId: session.id,
       url: session.url,
       idempotencyKey,
+      selfTestRunId,
     }), {
       status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });

@@ -9,6 +9,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { supabase } from "@/integrations/supabase/client";
 import { ResendReceiptButton } from "@/components/ResendReceiptButton";
 import { Loader2, RefreshCw } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
 
 type PurchaseRow = {
   id: string;
@@ -36,10 +37,11 @@ type EmailLogRow = {
 };
 
 const AdminOrdersLog = () => {
+  const [searchParams] = useSearchParams();
   const [rows, setRows] = useState<PurchaseRow[]>([]);
   const [emails, setEmails] = useState<Record<string, EmailLogRow | undefined>>({});
   const [loading, setLoading] = useState(true);
-  const [filter, setFilter] = useState("");
+  const [filter, setFilter] = useState(searchParams.get("search") || "");
 
   const load = async () => {
     setLoading(true);

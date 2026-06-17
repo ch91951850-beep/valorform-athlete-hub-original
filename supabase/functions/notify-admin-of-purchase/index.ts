@@ -33,7 +33,7 @@ serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
-    const { sessionId } = await req.json() as { sessionId?: string };
+    const { sessionId, source } = await req.json() as { sessionId?: string; source?: string };
     if (!sessionId || typeof sessionId !== "string" || !sessionId.startsWith("cs_")) {
       return new Response(JSON.stringify({ error: "Invalid sessionId" }), {
         status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -95,6 +95,7 @@ serve(async (req) => {
     const customerEmail = cd?.email || md.customer_email || "";
     const customerName = cd?.name || md.customer_name || "";
     const customerPhone = cd?.phone || md.customer_phone || "";
+    const selfTestRunId = md.self_test_run_id || null;
     const orderDate = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
     const billingMode = session.mode === "subscription" ? "subscription" : "payment";
     const currency = (session.currency ?? "eur").toUpperCase();
@@ -189,6 +190,17 @@ serve(async (req) => {
           },
         });
       } catch (e) { log("alert email failed", { e: String(e) }); }
+    }
+
+    if (selfTestRunId && source === "payment_success") {
+      await admin.from("purchase_audit_log").insert({
+        stripe_session_id: sessionId,
+        self_test_run_id: selfTestRunId,
+        stage: "self_test_confirmation_card_shown",
+        status: "ok",
+        message: "PaymentSuccess confirmation status displayed",
+        context: { displayId, confirmationSentAt, overallOk },
+      });
     }
 
     return new Response(JSON.stringify({
