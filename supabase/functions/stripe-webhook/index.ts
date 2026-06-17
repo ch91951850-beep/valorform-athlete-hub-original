@@ -17,7 +17,7 @@ const log = (step: string, details?: unknown) => {
 // Append a step row to purchase_audit_log so admins can trace receipt flow.
 async function logAudit(
   supabase: ReturnType<typeof createClient>,
-  args: { stage: string; status: "success" | "error" | "skip"; message?: string; purchaseId?: string | null; sessionId?: string | null; eventId?: string | null; context?: Record<string, unknown> | null },
+  args: { stage: string; status: "success" | "error" | "skip"; message?: string; purchaseId?: string | null; sessionId?: string | null; eventId?: string | null; selfTestRunId?: string | null; idempotencyKey?: string | null; context?: Record<string, unknown> | null },
 ) {
   try {
     await supabase.from("purchase_audit_log").insert({
@@ -27,6 +27,8 @@ async function logAudit(
       stage: args.stage,
       status: args.status,
       message: args.message ? args.message.slice(0, 2000) : null,
+      self_test_run_id: args.selfTestRunId || null,
+      idempotency_key: args.idempotencyKey || null,
       context: args.context || null,
     });
   } catch (e) {
@@ -122,9 +124,14 @@ async function dispatch(
     const obj = (event.data?.object as { id?: string; object?: string } | undefined);
     return obj?.object === "checkout.session" ? (obj?.id ?? null) : null;
   })();
+  const selfTestRunIdFromEvent = (() => {
+    const obj = event.data?.object as { object?: string; metadata?: Record<string, string> } | undefined;
+    return obj?.object === "checkout.session" ? (obj.metadata?.self_test_run_id || null) : null;
+  })();
   await logAudit(supabase, {
     stage: "webhook_received", status: "success",
     eventId: event.id, sessionId: sessionIdFromEvent,
+    selfTestRunId: selfTestRunIdFromEvent,
     message: event.type,
   });
 
