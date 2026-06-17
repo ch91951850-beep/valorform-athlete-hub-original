@@ -394,6 +394,7 @@ async function handleCheckoutCompleted(
   stripe: Stripe,
   supabase: ReturnType<typeof createClient>,
   session: Stripe.Checkout.Session,
+  eventId?: string,
 ) {
   const email = (session.customer_details?.email || session.customer_email || "").toLowerCase();
   if (!email) {
