@@ -340,6 +340,42 @@ export type Database = {
         }
         Relationships: []
       }
+      purchase_audit_log: {
+        Row: {
+          context: Json | null
+          created_at: string
+          id: string
+          message: string | null
+          purchase_id: string | null
+          stage: string
+          status: string
+          stripe_event_id: string | null
+          stripe_session_id: string | null
+        }
+        Insert: {
+          context?: Json | null
+          created_at?: string
+          id?: string
+          message?: string | null
+          purchase_id?: string | null
+          stage: string
+          status: string
+          stripe_event_id?: string | null
+          stripe_session_id?: string | null
+        }
+        Update: {
+          context?: Json | null
+          created_at?: string
+          id?: string
+          message?: string | null
+          purchase_id?: string | null
+          stage?: string
+          status?: string
+          stripe_event_id?: string | null
+          stripe_session_id?: string | null
+        }
+        Relationships: []
+      }
       purchases: {
         Row: {
           amount_cents: number
