@@ -198,6 +198,12 @@ const PaymentSuccess = () => {
     const sessionId = searchParams.get("session_id");
     if (!sessionId) { setFinalizationState("confirmed"); return; }
 
+    // Fire-and-forget admin notification. The function is idempotent per
+    // session and verifies payment with Stripe, so duplicate calls (refresh,
+    // multiple tabs) never re-send and it can't be spoofed.
+    supabase.functions.invoke("notify-admin-of-purchase", { body: { sessionId } })
+      .catch((e) => console.error("admin notify failed", e));
+
     let resolved = false;
     const markConfirmed = () => { if (!resolved) { resolved = true; setFinalizationState("confirmed"); } };
 
