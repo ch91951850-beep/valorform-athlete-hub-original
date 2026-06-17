@@ -194,33 +194,44 @@ const PaymentSuccess = () => {
   // States: 'waiting' (no signal yet), 'confirmed' (purchase row appeared),
   // 'delayed' (no signal after 20s — webhook is taking longer than usual).
   const [finalizationState, setFinalizationState] = useState<"waiting" | "confirmed" | "delayed">("waiting");
+  const [confirmation, setConfirmation] = useState<{ displayId?: string; sentAt?: string; ok?: boolean } | null>(null);
   useEffect(() => {
     const sessionId = searchParams.get("session_id");
     if (!sessionId) { setFinalizationState("confirmed"); return; }
 
-    // Fire-and-forget admin notification. The function is idempotent per
-    // session and verifies payment with Stripe, so duplicate calls (refresh,
-    // multiple tabs) never re-send and it can't be spoofed.
+    // Fire-and-forget admin + client confirmation. Idempotent per session.
     supabase.functions.invoke("notify-admin-of-purchase", { body: { sessionId } })
+      .then(({ data, error }) => {
+        if (error) { console.error("admin notify failed", error); return; }
+        const d = data as { ok?: boolean; displayId?: string; confirmationSentAt?: string } | null;
+        if (d) setConfirmation({ ok: d.ok, displayId: d.displayId, sentAt: d.confirmationSentAt });
+      })
       .catch((e) => console.error("admin notify failed", e));
 
     let resolved = false;
     const markConfirmed = () => { if (!resolved) { resolved = true; setFinalizationState("confirmed"); } };
 
-    // 1. Catch-up check: row may already exist before we subscribed
-    supabase.from("purchases").select("id").eq("stripe_session_id", sessionId).maybeSingle()
-      .then(({ data }) => { if (data) markConfirmed(); });
+    supabase.from("purchases").select("id, display_id").eq("stripe_session_id", sessionId).maybeSingle()
+      .then(({ data }) => {
+        if (data) {
+          markConfirmed();
+          const row = data as { display_id?: string };
+          if (row.display_id) setConfirmation((c) => ({ ...(c || {}), displayId: row.display_id }));
+        }
+      });
 
-    // 2. Live stream of INSERT events
     const channel = supabase
       .channel(`purchase-finalize-${sessionId}`)
       .on("postgres_changes",
         { event: "INSERT", schema: "public", table: "purchases", filter: `stripe_session_id=eq.${sessionId}` },
-        () => markConfirmed()
+        (payload) => {
+          markConfirmed();
+          const row = (payload.new as { display_id?: string } | null);
+          if (row?.display_id) setConfirmation((c) => ({ ...(c || {}), displayId: row.display_id }));
+        }
       )
       .subscribe();
 
-    // 3. Soft timeout: move to "delayed" state but keep listening
     const delayTimer = setTimeout(() => {
       if (!resolved) setFinalizationState("delayed");
     }, 20_000);
