@@ -291,11 +291,17 @@ const AdminDashboard = () => {
           </div>
           <div className="mb-6 grid md:grid-cols-2 gap-4 items-start">
             <StripeModeBadge />
+            <StripeWebhookStatus />
             <ReprocessLatestWebhookButton />
+            <WebhookReplayByIdForm />
             <StripePortalHealthCheck />
             <StripePaymentMethodsCheck autoRun />
             <PlanSwitchSmokeTestButton />
             <WebhookReprocessAuditLog />
+          </div>
+
+          <div className="mb-8">
+            <PurchaseAuditLogPanel />
           </div>
 
           <div className="mb-8">
