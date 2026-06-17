@@ -150,10 +150,13 @@ serve(async (req) => {
 
     if (oneTime.length > 0) {
       const oneTimeKey = await makeIdemKey("ot", { baseKey, items: oneTime });
+      const feeLine = await buildProcessingFeeLine(stripe, oneTime);
+      const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = oneTime.map((i) => ({ price: i.priceId, quantity: i.quantity! }));
+      if (feeLine) lineItems.push(feeLine);
       const session = await stripe.checkout.sessions.create({
         customer: customerId,
         customer_email: customerId ? undefined : email,
-        line_items: oneTime.map((i) => ({ price: i.priceId, quantity: i.quantity! })),
+        line_items: lineItems,
         mode: "payment",
         phone_number_collection: { enabled: true },
         payment_intent_data: email ? { receipt_email: email } : undefined,
