@@ -165,10 +165,11 @@ serve(async (req) => {
       // In-app + email alert so the operator is notified about the failure.
       try {
         await admin.from("email_failure_alerts").insert({
+          message_id: `confirm-fail-${sessionId}`,
           template_name: "purchase-receipt",
           recipient_email: customerEmail || "startupidea2026@gmail.com",
+          status: "failed",
           error_message: `admin ok=${adminResp.ok} status=${adminResp.status}; client ok=${clientResp?.ok ?? "n/a"} status=${clientResp?.status ?? "n/a"}`,
-          context: { sessionId, displayId, adminBody: adminResp.body, clientBody: clientResp?.body },
         });
       } catch (e) { log("alert insert failed", { e: String(e) }); }
 
