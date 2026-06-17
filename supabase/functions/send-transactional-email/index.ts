@@ -29,11 +29,12 @@ function generateToken(): string {
 // The anon JWT is public, so accepting it would allow anyone to send Valorform-branded
 // emails to arbitrary recipients (template phishing). We parse the JWT and reject
 // anything that isn't role=service_role.
-function isServiceRole(req: Request): boolean {
+function isServiceRole(req: Request, serviceKey?: string | null): boolean {
   try {
     const auth = req.headers.get('Authorization') || ''
     const token = auth.replace(/^Bearer\s+/i, '')
     if (!token) return false
+    if (serviceKey && token === serviceKey) return true
     const payload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')))
     return payload?.role === 'service_role'
   } catch {
@@ -47,15 +48,15 @@ Deno.serve(async (req) => {
     return new Response(null, { headers: corsHeaders })
   }
 
-  if (!isServiceRole(req)) {
+  const supabaseUrl = Deno.env.get('SUPABASE_URL')
+  const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
+
+  if (!isServiceRole(req, supabaseServiceKey)) {
     return new Response(
       JSON.stringify({ error: 'Forbidden: service_role required' }),
       { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     )
   }
-
-  const supabaseUrl = Deno.env.get('SUPABASE_URL')
-  const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
 
   if (!supabaseUrl || !supabaseServiceKey) {
     console.error('Missing required environment variables')
@@ -78,8 +79,9 @@ Deno.serve(async (req) => {
     const body = await req.json()
     templateName = body.templateName || body.template_name
     recipientEmail = body.recipientEmail || body.recipient_email
-    messageId = crypto.randomUUID()
     idempotencyKey = body.idempotencyKey || body.idempotency_key || messageId
+    messageId = body.messageId || body.message_id || idempotencyKey || crypto.randomUUID()
+    idempotencyKey = idempotencyKey || messageId
     if (body.templateData && typeof body.templateData === 'object') {
       templateData = body.templateData
     }
