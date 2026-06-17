@@ -212,24 +212,50 @@ async function generateInvoiceLink(
   }
 }
 
-// Generate the branded "thank you / receipt" PDF and return a 7-day signed URL.
+// Generate the branded "thank you / receipt" PDF with retry. Updates
+// purchases.receipt_pdf_attempts / receipt_pdf_last_error so a missing receipt
+// is observable. Returns a signed URL or null on permanent failure.
 async function generateReceiptLink(
   supabase: ReturnType<typeof createClient>,
   purchaseId: string,
 ): Promise<string | null> {
-  try {
-    const { data, error } = await supabase.functions.invoke("generate-receipt-pdf", {
-      body: { purchase_id: purchaseId },
-    });
-    if (error) {
-      log("Receipt generation error", { err: error.message });
-      return null;
+  const maxAttempts = 3;
+  let lastErr: string | null = null;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const { data, error } = await supabase.functions.invoke("generate-receipt-pdf", {
+        body: { purchase_id: purchaseId },
+      });
+      if (error) {
+        lastErr = error.message || String(error);
+      } else {
+        const url = (data as { url?: string } | null)?.url || null;
+        if (url) {
+          await supabase
+            .from("purchases")
+            .update({ receipt_pdf_attempts: attempt, receipt_pdf_last_error: null })
+            .eq("id", purchaseId);
+          return url;
+        }
+        lastErr = "no_url_in_response";
+      }
+    } catch (e) {
+      lastErr = String(e);
     }
-    return (data as { url?: string } | null)?.url || null;
-  } catch (e) {
-    log("Receipt generation invoke failed", { err: String(e) });
-    return null;
+    log("Receipt generation attempt failed", { attempt, purchaseId, err: lastErr });
+    // exponential backoff: 400ms, 1.2s
+    if (attempt < maxAttempts) await new Promise(r => setTimeout(r, 400 * attempt * attempt));
   }
+  await supabase
+    .from("purchases")
+    .update({ receipt_pdf_attempts: maxAttempts, receipt_pdf_last_error: (lastErr || "unknown").slice(0, 500) })
+    .eq("id", purchaseId);
+  await recordWebhookFailure(supabase, {
+    stage: "receipt_pdf",
+    message: `Receipt PDF generation failed after ${maxAttempts} attempts: ${lastErr}`,
+    context: { purchase_id: purchaseId },
+  });
+  return null;
 }
 
 // Branded receipt emails — routed through Lovable Emails (send-transactional-email).
