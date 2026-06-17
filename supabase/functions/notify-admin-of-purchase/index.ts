@@ -92,40 +92,69 @@ serve(async (req) => {
       displayId = (pr as { display_id?: string } | null)?.display_id;
     } catch { /* ignore */ }
 
-    const payload = {
+    const customerEmail = cd?.email || md.customer_email || "";
+    const customerName = cd?.name || md.customer_name || "";
+    const customerPhone = cd?.phone || md.customer_phone || "";
+    const orderDate = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+    const billingMode = session.mode === "subscription" ? "subscription" : "payment";
+    const currency = (session.currency ?? "eur").toUpperCase();
+
+    const sendEmail = async (payload: Record<string, unknown>) => {
+      const r = await fetch(`${supaUrl}/functions/v1/send-transactional-email`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${supaService}`,
+          "apikey": supaService,
+        },
+        body: JSON.stringify(payload),
+      });
+      const t = await r.text();
+      return { ok: r.ok, status: r.status, body: t.slice(0, 500) };
+    };
+
+    const adminPayload = {
       templateName: "purchase-receipt-admin",
       recipientEmail: "startupidea2026@gmail.com",
       idempotencyKey: `admin-notify-${sessionId}`,
       templateData: {
-        customerEmail: cd?.email || md.customer_email || "(unknown)",
-        customerName: cd?.name || md.customer_name || "",
-        customerPhone: cd?.phone || md.customer_phone || "",
-        items,
-        total,
-        currency: (session.currency ?? "eur").toUpperCase(),
-        billingMode: session.mode === "subscription" ? "subscription" : "payment",
+        customerEmail: customerEmail || "(unknown)",
+        customerName, customerPhone,
+        items, total, currency, billingMode,
         stripeSessionId: sessionId,
         serviceLocation: md.service_location || null,
-        displayId,
-        orderDate: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }),
+        displayId, orderDate,
       },
     };
 
-    const resp = await fetch(`${supaUrl}/functions/v1/send-transactional-email`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${supaService}`,
-        "apikey": supaService,
-      },
-      body: JSON.stringify(payload),
-    });
-    const text = await resp.text();
-    log("admin email dispatched", { ok: resp.ok, status: resp.status });
+    const adminResp = await sendEmail(adminPayload);
+    log("admin email dispatched", adminResp);
 
-    return new Response(JSON.stringify({ ok: resp.ok, status: resp.status, response: text.slice(0, 500) }), {
-      status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
+    // Also send the client receipt (idempotent per session via send fn dedupe).
+    let clientResp: { ok: boolean; status: number; body: string } | null = null;
+    if (customerEmail) {
+      clientResp = await sendEmail({
+        templateName: "purchase-receipt-client",
+        recipientEmail: customerEmail,
+        idempotencyKey: `client-receipt-${sessionId}`,
+        templateData: {
+          customerName, items, total, currency, billingMode,
+          serviceLocation: md.service_location || null,
+          displayId, orderDate,
+        },
+      });
+      log("client email dispatched", clientResp);
+    }
+
+    const confirmationSentAt = new Date().toISOString();
+    return new Response(JSON.stringify({
+      ok: adminResp.ok,
+      admin: adminResp,
+      client: clientResp,
+      displayId,
+      confirmationSentAt,
+      sessionId,
+    }), { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } });
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     log("ERROR", { msg });
