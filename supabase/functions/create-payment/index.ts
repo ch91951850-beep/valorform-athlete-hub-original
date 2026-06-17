@@ -79,6 +79,9 @@ async function buildProcessingFeeLine(
     currency = price.currency || currency;
   }
   if (subtotal <= 0) return null;
+  // Skip the fee pass-through for small orders (< 5 EUR equivalent).
+  // Seller absorbs Stripe's fee on these.
+  if (subtotal < FEE_MIN_SUBTOTAL_CENTS) return null;
   const total = (subtotal + FEE_FIXED_CENTS) / (1 - FEE_PCT);
   const fee = Math.max(1, Math.ceil(total - subtotal));
   return {
