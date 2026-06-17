@@ -6,6 +6,7 @@ import { StripeModeBadge } from "@/components/StripeModeBadge";
 import { ReprocessLatestWebhookButton } from "@/components/ReprocessLatestWebhookButton";
 import { AdminTestReceiptButton } from "@/components/AdminTestReceiptButton";
 import { AdminSelfTestCheckoutButton } from "@/components/AdminSelfTestCheckoutButton";
+import { AdminSelfTestOutcomePanel } from "@/components/AdminSelfTestOutcomePanel";
 import { WebhookReprocessAuditLog } from "@/components/WebhookReprocessAuditLog";
 import { StripeWebhookStatus } from "@/components/StripeWebhookStatus";
 import { WebhookReplayByIdForm } from "@/components/WebhookReplayByIdForm";
@@ -293,6 +294,9 @@ const AdminDashboard = () => {
               <Button variant="outline" size="sm" asChild>
                 <a href="/admin/orders">Orders Log</a>
               </Button>
+              <Button variant="outline" size="sm" asChild>
+                <a href="/admin/self-test">Self-Test Log</a>
+              </Button>
             </div>
           </div>
           <EmailFailureAlertsBanner />
@@ -307,6 +311,10 @@ const AdminDashboard = () => {
             <WebhookReprocessAuditLog />
             <AdminTestReceiptButton />
             <AdminSelfTestCheckoutButton />
+          </div>
+
+          <div className="mb-8">
+            <AdminSelfTestOutcomePanel compact />
           </div>
 
           <div className="mb-8">
