@@ -306,6 +306,16 @@ const Checkout = () => {
                       )}
                     </span>
                   </div>
+                  {!isLoadingRates && calculateTotal() < 5 && (
+                    <p className="mt-3 text-xs text-green-600 dark:text-green-400">
+                      ✓ Small-order fee waiver applied — no Stripe processing fee on this order.
+                    </p>
+                  )}
+                  {!isLoadingRates && calculateTotal() >= 5 && (
+                    <p className="mt-3 text-xs text-muted-foreground">
+                      A small payment processing fee (2.9% + 0.30) is added at checkout.
+                    </p>
+                  )}
                 </CardContent>
               </Card>
             </div>

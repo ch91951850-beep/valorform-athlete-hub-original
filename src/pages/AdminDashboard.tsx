@@ -288,6 +288,9 @@ const AdminDashboard = () => {
               <Button variant="outline" size="sm" asChild>
                 <a href="/admin/catalog-health">Catalog Health</a>
               </Button>
+              <Button variant="outline" size="sm" asChild>
+                <a href="/admin/orders">Orders Log</a>
+              </Button>
             </div>
           </div>
           <div className="mb-6 grid md:grid-cols-2 gap-4 items-start">
