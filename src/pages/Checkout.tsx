@@ -321,11 +321,20 @@ const Checkout = () => {
                       type="text"
                       placeholder="Jane Doe"
                       value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
-                      className="bg-background"
+                      onChange={(e) => {
+                        setFullName(e.target.value);
+                        if (touched.fullName) setErrors((er) => ({ ...er, fullName: validateField("fullName", e.target.value) }));
+                      }}
+                      onBlur={() => handleBlur("fullName", fullName)}
+                      className={fieldClass("fullName")}
                       maxLength={120}
                       autoComplete="name"
+                      aria-invalid={!!errors.fullName}
+                      disabled={isLoading}
                     />
+                    {touched.fullName && errors.fullName && (
+                      <p className="text-xs text-destructive">{errors.fullName}</p>
+                    )}
                   </div>
 
                   <div className="space-y-2">
@@ -335,13 +344,21 @@ const Checkout = () => {
                       type="email"
                       placeholder={t("checkout.emailPlaceholder")}
                       value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="bg-background"
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        if (touched.email) setErrors((er) => ({ ...er, email: validateField("email", e.target.value) }));
+                      }}
+                      onBlur={() => handleBlur("email", email)}
+                      className={fieldClass("email")}
                       maxLength={254}
+                      aria-invalid={!!errors.email}
+                      disabled={isLoading}
                     />
-                    <p className="text-xs text-muted-foreground">
-                      {t("checkout.emailHelp")}
-                    </p>
+                    {touched.email && errors.email ? (
+                      <p className="text-xs text-destructive">{errors.email}</p>
+                    ) : (
+                      <p className="text-xs text-muted-foreground">{t("checkout.emailHelp")}</p>
+                    )}
                   </div>
 
                   <div className="space-y-2">
@@ -351,13 +368,23 @@ const Checkout = () => {
                       type="tel"
                       placeholder="+49 170 1234567"
                       value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      className="bg-background"
+                      onChange={(e) => {
+                        setPhone(e.target.value);
+                        if (touched.phone) setErrors((er) => ({ ...er, phone: validateField("phone", e.target.value) }));
+                      }}
+                      onBlur={() => handleBlur("phone", phone)}
+                      className={fieldClass("phone")}
                       maxLength={32}
                       autoComplete="tel"
+                      aria-invalid={!!errors.phone}
+                      disabled={isLoading}
                     />
-                    <p className="text-xs text-muted-foreground">
-                      So we can reach you for booking and session updates. Also collected by Stripe at payment.
+                    {touched.phone && errors.phone ? (
+                      <p className="text-xs text-destructive">{errors.phone}</p>
+                    ) : (
+                      <p className="text-xs text-muted-foreground">
+                        So we can reach you for booking and session updates. Also collected by Stripe at payment.
+
                     </p>
                   </div>
 
