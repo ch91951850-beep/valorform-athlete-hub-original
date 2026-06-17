@@ -299,6 +299,7 @@ const AdminDashboard = () => {
             <StripePaymentMethodsCheck autoRun />
             <PlanSwitchSmokeTestButton />
             <WebhookReprocessAuditLog />
+            <AdminTestReceiptButton />
           </div>
 
           <div className="mb-8">
