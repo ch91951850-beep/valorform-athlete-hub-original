@@ -364,6 +364,9 @@ export type Database = {
           period_start: string | null
           plan_name: string | null
           price_id: string
+          receipt_email_sent_at: string | null
+          receipt_pdf_attempts: number
+          receipt_pdf_last_error: string | null
           receipt_pdf_path: string | null
           refund_amount_cents: number | null
           refunded_at: string | null
@@ -399,6 +402,9 @@ export type Database = {
           period_start?: string | null
           plan_name?: string | null
           price_id: string
+          receipt_email_sent_at?: string | null
+          receipt_pdf_attempts?: number
+          receipt_pdf_last_error?: string | null
           receipt_pdf_path?: string | null
           refund_amount_cents?: number | null
           refunded_at?: string | null
@@ -434,6 +440,9 @@ export type Database = {
           period_start?: string | null
           plan_name?: string | null
           price_id?: string
+          receipt_email_sent_at?: string | null
+          receipt_pdf_attempts?: number
+          receipt_pdf_last_error?: string | null
           receipt_pdf_path?: string | null
           refund_amount_cents?: number | null
           refunded_at?: string | null
@@ -559,6 +568,42 @@ export type Database = {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
           user_id?: string
+        }
+        Relationships: []
+      }
+      webhook_failures: {
+        Row: {
+          alert_sent: boolean
+          context: Json | null
+          created_at: string
+          error_message: string
+          event_id: string | null
+          event_type: string | null
+          id: string
+          source: string
+          stage: string
+        }
+        Insert: {
+          alert_sent?: boolean
+          context?: Json | null
+          created_at?: string
+          error_message: string
+          event_id?: string | null
+          event_type?: string | null
+          id?: string
+          source: string
+          stage: string
+        }
+        Update: {
+          alert_sent?: boolean
+          context?: Json | null
+          created_at?: string
+          error_message?: string
+          event_id?: string | null
+          event_type?: string | null
+          id?: string
+          source?: string
+          stage?: string
         }
         Relationships: []
       }
