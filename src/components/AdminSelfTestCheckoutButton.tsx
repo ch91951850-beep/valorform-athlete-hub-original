@@ -3,15 +3,23 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { CreditCard, Loader2, ExternalLink } from "lucide-react";
+import { CreditCard, Loader2, ExternalLink, RotateCcw } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
-export const AdminSelfTestCheckoutButton = () => {
+type Props = {
+  retryRunId?: string;
+  defaultName?: string;
+  defaultEmail?: string;
+  defaultPhone?: string;
+  onCreated?: (result: { selfTestRunId?: string; sessionId?: string; url?: string }) => void;
+};
+
+export const AdminSelfTestCheckoutButton = ({ retryRunId, defaultName, defaultEmail, defaultPhone, onCreated }: Props) => {
   const [busy, setBusy] = useState(false);
-  const [name, setName] = useState("Admin Self-Test");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("+49 170 0000000");
+  const [name, setName] = useState(defaultName || "Admin Self-Test");
+  const [email, setEmail] = useState(defaultEmail || "");
+  const [phone, setPhone] = useState(defaultPhone || "+49 170 0000000");
   const [url, setUrl] = useState<string | null>(null);
 
   const run = async () => {
@@ -19,11 +27,12 @@ export const AdminSelfTestCheckoutButton = () => {
     setUrl(null);
     try {
       const { data, error } = await supabase.functions.invoke("admin-create-test-checkout", {
-        body: { customerEmail: email || undefined, customerName: name, customerPhone: phone },
+        body: { customerEmail: email || undefined, customerName: name, customerPhone: phone, retryRunId },
       });
       if (error) throw error;
       if (!data?.url) throw new Error("No checkout URL returned");
       setUrl(data.url);
+      onCreated?.({ selfTestRunId: data.selfTestRunId, sessionId: data.sessionId, url: data.url });
       toast.success("€1 test checkout created — opening Stripe…");
       window.open(data.url, "_blank", "noopener,noreferrer");
     } catch (e) {
@@ -53,8 +62,8 @@ export const AdminSelfTestCheckoutButton = () => {
           <div><Label>Phone</Label><Input value={phone} onChange={(e) => setPhone(e.target.value)} /></div>
         </div>
         <Button onClick={run} disabled={busy}>
-          {busy ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <CreditCard className="mr-2 h-4 w-4" />}
-          Create €1 self-test checkout
+          {busy ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : retryRunId ? <RotateCcw className="mr-2 h-4 w-4" /> : <CreditCard className="mr-2 h-4 w-4" />}
+          {retryRunId ? "Retry self-test checkout" : "Create €1 self-test checkout"}
         </Button>
         {url && (
           <div className="text-xs p-3 rounded border border-green-500/40 bg-green-500/5 break-all">
