@@ -310,6 +310,28 @@ const PaymentSuccess = () => {
             </Card>
           )}
 
+          {(confirmation?.displayId || confirmation?.sentAt) && (
+            <Card className="bg-green-500/10 border-green-500/30 mb-4">
+              <CardContent className="p-4 text-sm text-left space-y-1">
+                <p className="font-semibold flex items-center gap-2">
+                  <CheckCircle className="w-4 h-4 text-green-600" />
+                  Order confirmation {confirmation?.ok === false ? "pending" : "sent"}
+                </p>
+                {confirmation.displayId && (
+                  <p className="text-muted-foreground">
+                    Order ID: <span className="font-mono text-foreground">{confirmation.displayId}</span>
+                  </p>
+                )}
+                {confirmation.sentAt && (
+                  <p className="text-muted-foreground">
+                    Confirmation sent: {new Date(confirmation.sentAt).toLocaleString()}
+                  </p>
+                )}
+              </CardContent>
+            </Card>
+          )}
+
+
           <p className="text-muted-foreground mb-8">
             {t("paymentSuccess.teamContact")}
           </p>
