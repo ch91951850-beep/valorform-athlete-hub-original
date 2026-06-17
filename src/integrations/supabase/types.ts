@@ -345,8 +345,10 @@ export type Database = {
           context: Json | null
           created_at: string
           id: string
+          idempotency_key: string | null
           message: string | null
           purchase_id: string | null
+          self_test_run_id: string | null
           stage: string
           status: string
           stripe_event_id: string | null
@@ -356,8 +358,10 @@ export type Database = {
           context?: Json | null
           created_at?: string
           id?: string
+          idempotency_key?: string | null
           message?: string | null
           purchase_id?: string | null
+          self_test_run_id?: string | null
           stage: string
           status: string
           stripe_event_id?: string | null
@@ -367,8 +371,10 @@ export type Database = {
           context?: Json | null
           created_at?: string
           id?: string
+          idempotency_key?: string | null
           message?: string | null
           purchase_id?: string | null
+          self_test_run_id?: string | null
           stage?: string
           status?: string
           stripe_event_id?: string | null
