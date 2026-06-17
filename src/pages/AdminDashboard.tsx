@@ -4,6 +4,7 @@ import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { StripeModeBadge } from "@/components/StripeModeBadge";
 import { ReprocessLatestWebhookButton } from "@/components/ReprocessLatestWebhookButton";
+import { AdminTestReceiptButton } from "@/components/AdminTestReceiptButton";
 import { WebhookReprocessAuditLog } from "@/components/WebhookReprocessAuditLog";
 import { StripeWebhookStatus } from "@/components/StripeWebhookStatus";
 import { WebhookReplayByIdForm } from "@/components/WebhookReplayByIdForm";
