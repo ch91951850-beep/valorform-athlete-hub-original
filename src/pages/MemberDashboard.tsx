@@ -114,6 +114,7 @@ const MemberDashboard = () => {
             </TabsContent>
             <TabsContent value="billing" className="mt-6">
               <div className="grid md:grid-cols-2 gap-8">
+                <LastPurchaseReceipt />
                 <CustomerPortalButtons />
                 <MyPurchases />
                 <StripePaymentMethodsCheck />
