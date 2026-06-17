@@ -5,6 +5,8 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0?target=denonext";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 
+const ADMIN_EMAIL = "startupidea2026@gmail.com";
+
 const ALLOWED_ORIGINS = [
   "https://xlsfqlezabkohyqoutac.lovableproject.com",
   "https://valorform-athlete-hub.lovable.app",
@@ -87,7 +89,17 @@ serve(async (req) => {
       mode: "payment",
       payment_method_types: ["card"],
       customer_email: customerEmail,
-      receipt_email: customerEmail,
+      payment_intent_data: {
+        receipt_email: ADMIN_EMAIL,
+        metadata: {
+          source: "admin-self-test",
+          self_test_run_id: selfTestRunId,
+          admin_user_id: userData.user.id,
+          customer_email: customerEmail,
+          customer_name: customerName,
+          customer_phone: customerPhone,
+        },
+      },
       line_items: [{
         quantity: 1,
         price_data: {
@@ -99,15 +111,6 @@ serve(async (req) => {
           },
         },
       }],
-      payment_intent_data: {
-        metadata: {
-          source: "admin-self-test",
-          self_test_run_id: selfTestRunId,
-          admin_user_id: userData.user.id,
-          customer_name: customerName,
-          customer_phone: customerPhone,
-        },
-      },
       metadata: {
         source: "admin-self-test",
         self_test_run_id: selfTestRunId,
