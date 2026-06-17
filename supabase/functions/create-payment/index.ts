@@ -60,6 +60,9 @@ async function makeIdemKey(prefix: string, parts: unknown): Promise<string> {
 // customer sees it broken out at checkout.
 const FEE_PCT = 0.029;
 const FEE_FIXED_CENTS = 30;
+// Orders with a subtotal below this threshold do NOT get the processing fee
+// passed to the customer — the seller absorbs the Stripe fee on small orders.
+const FEE_MIN_SUBTOTAL_CENTS = 500; // 5.00 EUR
 
 async function buildProcessingFeeLine(
   stripe: Stripe,
@@ -76,6 +79,9 @@ async function buildProcessingFeeLine(
     currency = price.currency || currency;
   }
   if (subtotal <= 0) return null;
+  // Skip the fee pass-through for small orders (< 5 EUR equivalent).
+  // Seller absorbs Stripe's fee on these.
+  if (subtotal < FEE_MIN_SUBTOTAL_CENTS) return null;
   const total = (subtotal + FEE_FIXED_CENTS) / (1 - FEE_PCT);
   const fee = Math.max(1, Math.ceil(total - subtotal));
   return {
