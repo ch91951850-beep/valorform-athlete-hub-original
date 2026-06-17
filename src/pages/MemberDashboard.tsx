@@ -14,6 +14,7 @@ import { MyPurchases } from "@/components/MyPurchases";
 import { MyPaymentFailures } from "@/components/MyPaymentFailures";
 import { CustomerPortalButtons } from "@/components/CustomerPortalButtons";
 import { StripePaymentMethodsCheck } from "@/components/StripePaymentMethodsCheck";
+import { LastPurchaseReceipt } from "@/components/LastPurchaseReceipt";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const MemberDashboard = () => {
