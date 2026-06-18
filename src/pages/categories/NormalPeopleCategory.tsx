@@ -135,6 +135,10 @@ const NormalPeopleCategory = () => {
             </CardContent>
           </Card>
 
+          <div className="mb-12">
+            <EvaluationAddOnCard />
+          </div>
+
           <Card id="pricing" className="bg-card border-primary border-2 mb-12">
             <CardContent className="p-8 text-center">
               <h2 className="text-3xl font-bold mb-4 text-primary">{t("categories.fitnessEnthusiasts.periodizedPlans")}</h2>
