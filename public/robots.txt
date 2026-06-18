@@ -20,4 +20,4 @@ Disallow: /payment-success
 Disallow: /verify-email
 Disallow: /reset-password
 
-Sitemap: https://valorform-athlete-hub.lovable.app/sitemap.xml
+Sitemap: https://valorform.com/sitemap.xml
