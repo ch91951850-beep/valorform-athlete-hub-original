@@ -37,7 +37,7 @@ vi.mock("@/integrations/supabase/client", () => ({
   },
 }));
 
-const SITE = "https://valorform-athlete-hub.lovable.app";
+const SITE = "https://valorform.com";
 
 interface Case {
   label: string;

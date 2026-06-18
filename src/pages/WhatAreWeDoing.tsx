@@ -54,7 +54,7 @@ const WhatAreWeDoing = () => {
     "@type": "Service",
     name: s.title ?? t(s.titleKey!),
     description: s.description ?? t(s.descKey!),
-    url: `https://valorform-athlete-hub.lovable.app${s.path}`,
+    url: `https://valorform.com${s.path}`,
     provider: { "@type": "Organization", name: "Valorform" },
   }));
 
