@@ -10,6 +10,7 @@ import athleticImage from "@/assets/services/athletic-training.jpg";
 import { useEffect } from "react";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 import { SEO } from "@/components/SEO";
+import { EvaluationAddOnCard } from "@/components/EvaluationAddOnCard";
 
 const AthleticTrainingCategory = () => {
   const { toast } = useToast();
