@@ -68,7 +68,7 @@ export const SERVICE_PRICES: Record<string, string> = {
   "performance-diagnostic":  "price_1Tj0FXC9xg1C8LDYUxfCmqI7", // €35
   "lactate-vo2max-combo":    "price_1Tj0FYC9xg1C8LDY78UyGzxI", // €229
   "psychology-session":      "price_1Tj0FYC9xg1C8LDYhUYB98j8", // €45
-  "evaluation":              "price_1Tj0FYC9xg1C8LDYI3zEwkbJ", // €1 booking fee
+  "evaluation":              "price_1TjasLC9xg1C8LDYPJx21cPP", // €69
 };
 
 // Football single-session prices (EUR, one-time, LIVE mode)
