@@ -4,7 +4,7 @@ import { MemoryRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { SEO } from "@/components/SEO";
 
-const SITE = "https://valorform-athlete-hub.lovable.app";
+const SITE = "https://valorform.com";
 
 interface Case {
   path: string;

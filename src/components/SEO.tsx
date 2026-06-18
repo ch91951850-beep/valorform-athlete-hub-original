@@ -9,7 +9,7 @@ interface SEOProps {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const SITE = "https://valorform-athlete-hub.lovable.app";
+const SITE = "https://valorform.com";
 
 export const SEO = ({ title, description, path, ogType = "website", image, jsonLd }: SEOProps) => {
   const url = `${SITE}${path}`;
