@@ -46,6 +46,7 @@ import AdminCatalogHealth from "./pages/AdminCatalogHealth";
 import AdminEmailLog from "./pages/AdminEmailLog";
 import AdminOrdersLog from "./pages/AdminOrdersLog";
 import AdminSelfTest from "./pages/AdminSelfTest";
+import AdminPriceAudit from "./pages/AdminPriceAudit";
 import AdminEmailHealth from "./pages/AdminEmailHealth";
 import Unsubscribe from "./pages/Unsubscribe";
 import { CookieConsent } from "./components/CookieConsent";
