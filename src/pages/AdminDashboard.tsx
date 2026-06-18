@@ -297,6 +297,9 @@ const AdminDashboard = () => {
               <Button variant="outline" size="sm" asChild>
                 <a href="/admin/self-test">Self-Test Log</a>
               </Button>
+              <Button variant="outline" size="sm" asChild>
+                <a href="/admin/price-audit">Price Audit</a>
+              </Button>
             </div>
           </div>
           <EmailFailureAlertsBanner />

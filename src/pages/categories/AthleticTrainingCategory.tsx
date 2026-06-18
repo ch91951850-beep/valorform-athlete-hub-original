@@ -10,6 +10,7 @@ import athleticImage from "@/assets/services/athletic-training.jpg";
 import { useEffect } from "react";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 import { SEO } from "@/components/SEO";
+import { EvaluationAddOnCard } from "@/components/EvaluationAddOnCard";
 
 const AthleticTrainingCategory = () => {
   const { toast } = useToast();
@@ -132,6 +133,9 @@ const AthleticTrainingCategory = () => {
             </CardContent>
           </Card>
 
+          <div className="mb-8">
+            <EvaluationAddOnCard />
+          </div>
           <h2 id="pricing" className="text-3xl font-bold mb-8 text-center text-foreground">Pricing</h2>
 
           <Card className="bg-card border-border mb-8">

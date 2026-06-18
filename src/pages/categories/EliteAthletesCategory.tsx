@@ -14,6 +14,7 @@ import { getElitePriceId, getPremiumElitePriceId } from "@/lib/stripePrices";
 import { useTranslation } from "react-i18next";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 import { SEO } from "@/components/SEO";
+import { EvaluationAddOnCard } from "@/components/EvaluationAddOnCard";
 
 interface PlanConfig {
   name: string;
@@ -234,6 +235,10 @@ const EliteAthletesCategory = () => {
               <p className="text-muted-foreground leading-relaxed">{t("categories.eliteAthletes.yourBenefitsText")}</p>
             </CardContent>
           </Card>
+
+          <div className="mb-12">
+            <EvaluationAddOnCard />
+          </div>
 
           <Card id="pricing" className="bg-card border-primary border-2 mb-12">
             <CardContent className="p-8 text-center">

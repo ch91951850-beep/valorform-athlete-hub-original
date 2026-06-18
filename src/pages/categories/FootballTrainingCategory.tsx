@@ -12,6 +12,7 @@ import { DurationSelectionDialog } from "@/components/DurationSelectionDialog";
 import { useTranslation } from "react-i18next";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 import { SEO } from "@/components/SEO";
+import { EvaluationAddOnCard } from "@/components/EvaluationAddOnCard";
 
 interface PlanConfig {
   name: string;
@@ -201,6 +202,9 @@ const FootballTrainingCategory = () => {
             </CardContent>
           </Card>
 
+          <div className="mb-8">
+            <EvaluationAddOnCard />
+          </div>
           <h2 id="pricing" className="text-3xl font-bold mb-8 text-center text-foreground">{t("categories.footballTraining.pricingTitle")}</h2>
 
           <Card className="bg-card border-border mb-8">

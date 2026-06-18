@@ -12,6 +12,7 @@ import { DurationSelectionDialog } from "@/components/DurationSelectionDialog";
 import { useTranslation } from "react-i18next";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 import { SEO } from "@/components/SEO";
+import { EvaluationAddOnCard } from "@/components/EvaluationAddOnCard";
 
 interface PlanConfig {
   name: string;
@@ -133,6 +134,10 @@ const NormalPeopleCategory = () => {
               </p>
             </CardContent>
           </Card>
+
+          <div className="mb-12">
+            <EvaluationAddOnCard />
+          </div>
 
           <Card id="pricing" className="bg-card border-primary border-2 mb-12">
             <CardContent className="p-8 text-center">

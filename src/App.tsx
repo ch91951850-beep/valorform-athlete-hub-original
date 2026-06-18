@@ -46,6 +46,7 @@ import AdminCatalogHealth from "./pages/AdminCatalogHealth";
 import AdminEmailLog from "./pages/AdminEmailLog";
 import AdminOrdersLog from "./pages/AdminOrdersLog";
 import AdminSelfTest from "./pages/AdminSelfTest";
+import AdminPriceAudit from "./pages/AdminPriceAudit";
 import AdminEmailHealth from "./pages/AdminEmailHealth";
 import Unsubscribe from "./pages/Unsubscribe";
 import { CookieConsent } from "./components/CookieConsent";
@@ -123,6 +124,7 @@ const App = () => (
               <Route path="/admin/email-health" element={<ProtectedRoute><AdminEmailHealth /></ProtectedRoute>} />
               <Route path="/admin/orders" element={<ProtectedRoute><AdminOrdersLog /></ProtectedRoute>} />
               <Route path="/admin/self-test" element={<ProtectedRoute><AdminSelfTest /></ProtectedRoute>} />
+              <Route path="/admin/price-audit" element={<ProtectedRoute><AdminPriceAudit /></ProtectedRoute>} />
               <Route path="/unsubscribe" element={<Unsubscribe />} />
               <Route path="/qa-translations" element={<QATranslationsReport />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
