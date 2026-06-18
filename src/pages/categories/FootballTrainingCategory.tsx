@@ -202,6 +202,9 @@ const FootballTrainingCategory = () => {
             </CardContent>
           </Card>
 
+          <div className="mb-8">
+            <EvaluationAddOnCard />
+          </div>
           <h2 id="pricing" className="text-3xl font-bold mb-8 text-center text-foreground">{t("categories.footballTraining.pricingTitle")}</h2>
 
           <Card className="bg-card border-border mb-8">
