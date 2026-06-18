@@ -14,6 +14,7 @@ import { getElitePriceId, getPremiumElitePriceId } from "@/lib/stripePrices";
 import { useTranslation } from "react-i18next";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 import { SEO } from "@/components/SEO";
+import { EvaluationAddOnCard } from "@/components/EvaluationAddOnCard";
 
 interface PlanConfig {
   name: string;
