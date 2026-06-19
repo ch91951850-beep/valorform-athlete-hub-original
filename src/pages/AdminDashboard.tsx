@@ -12,6 +12,7 @@ import { StripeWebhookStatus } from "@/components/StripeWebhookStatus";
 import { WebhookReplayByIdForm } from "@/components/WebhookReplayByIdForm";
 import { PurchaseAuditLogPanel } from "@/components/PurchaseAuditLogPanel";
 import { EmailFailureAlertsBanner } from "@/components/EmailFailureAlertsBanner";
+import { PriceAuditAlertsBanner } from "@/components/PriceAuditAlertsBanner";
 import { StripePortalHealthCheck } from "@/components/StripePortalHealthCheck";
 import { StripePaymentMethodsCheck } from "@/components/StripePaymentMethodsCheck";
 import { PlanSwitchSmokeTestButton } from "@/components/PlanSwitchSmokeTestButton";
@@ -303,6 +304,7 @@ const AdminDashboard = () => {
             </div>
           </div>
           <EmailFailureAlertsBanner />
+          <PriceAuditAlertsBanner />
           <div className="mb-6 grid md:grid-cols-2 gap-4 items-start">
             <StripeModeBadge />
             <StripeWebhookStatus />

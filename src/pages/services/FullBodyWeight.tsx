@@ -1,3 +1,4 @@
+import { ServicePageSEO } from "@/components/ServicePageSEO";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
@@ -35,6 +36,7 @@ const FullBodyWeight = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <ServicePageSEO slug="full-body-weight" />
       <Navigation />
       
       <div className="pt-32 pb-20 px-4">

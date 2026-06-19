@@ -1,0 +1,127 @@
+import { SEO } from "@/components/SEO";
+
+/**
+ * Per-service SEO metadata + Service JSON-LD. One entry per
+ * /services/:slug route. Keeps titles <60 chars and descriptions
+ * <160 chars so the scanner's metadata_quality check passes, and
+ * gives every route unique og:title / og:description / canonical
+ * (the social_preview check).
+ */
+type Meta = {
+  title: string;
+  description: string;
+  path: string;
+  serviceName: string;
+  serviceType: string;
+  price?: number;
+};
+
+const META: Record<string, Meta> = {
+  evaluation: {
+    title: "Full Athletic Evaluation Munich — €69 | Valorform",
+    description: "60-min performance evaluation in Munich: movement screen, baseline metrics, personalised plan. €69.",
+    path: "/services/evaluation",
+    serviceName: "Full Athletic Evaluation",
+    serviceType: "Performance Evaluation",
+    price: 69,
+  },
+  "fat-analysis": {
+    title: "Fat Analysis & Body Report Munich — €49 | Valorform",
+    description: "Skinfold + bioimpedance fat analysis and body composition report in Munich. €49.",
+    path: "/services/fat-analysis",
+    serviceName: "Fat Analysis & Body Composition Report",
+    serviceType: "Body Composition Analysis",
+    price: 49,
+  },
+  "football-training": {
+    title: "Football Training Munich — Solo & Group Sessions | Valorform",
+    description: "Science-based football training in Munich. Striker, dual, solo and small-group sessions for amateurs and elite.",
+    path: "/services/football-training",
+    serviceName: "Football Training",
+    serviceType: "Football Coaching",
+  },
+  "full-body-weight": {
+    title: "Body Composition / Weight Test Munich — €35 | Valorform",
+    description: "Weight, body composition and circumference test in Munich. Quick, science-based baseline.",
+    path: "/services/full-body-weight",
+    serviceName: "Body Composition & Weight Test",
+    serviceType: "Body Measurement",
+    price: 35,
+  },
+  "gym-training": {
+    title: "Strength & Gym Training Munich | Valorform",
+    description: "Personalised gym and strength programs in Munich for fitness enthusiasts and athletes.",
+    path: "/services/gym-training",
+    serviceName: "Strength & Gym Training",
+    serviceType: "Strength Training",
+  },
+  "lactate-test": {
+    title: "Lactate Test Munich — €129 | Valorform",
+    description: "Step-test lactate diagnostic in Munich: aerobic, anaerobic and threshold zones. €129.",
+    path: "/services/lactate-test",
+    serviceName: "Lactate Test",
+    serviceType: "Lactate Threshold Testing",
+    price: 129,
+  },
+  nutrition: {
+    title: "Sports Nutrition Coaching Munich | Valorform",
+    description: "1:1 sports nutrition coaching in Munich — fuelling, body composition and recovery plans.",
+    path: "/services/nutrition",
+    serviceName: "Sports Nutrition Coaching",
+    serviceType: "Nutrition Coaching",
+  },
+  "performance-diagnostic": {
+    title: "Performance Diagnostic Munich — €35 | Valorform",
+    description: "Compact performance diagnostic in Munich for trainable strengths and weaknesses. €35.",
+    path: "/services/performance-diagnostic",
+    serviceName: "Performance Diagnostic",
+    serviceType: "Performance Testing",
+    price: 35,
+  },
+  psychology: {
+    title: "Sports Psychology Session Munich — €45 | Valorform",
+    description: "1:1 sports psychology session in Munich for focus, motivation and competition mindset. €45.",
+    path: "/services/psychology",
+    serviceName: "Sports Psychology Session",
+    serviceType: "Sports Psychology",
+    price: 45,
+  },
+  "vo2-max": {
+    title: "VO₂ Max Test Munich — €149 | Valorform",
+    description: "Maximal aerobic capacity (VO₂ max) test in Munich with personalised training zones. €149.",
+    path: "/services/vo2-max",
+    serviceName: "VO₂ Max Test",
+    serviceType: "VO2 Max Testing",
+    price: 149,
+  },
+};
+
+export function ServicePageSEO({ slug }: { slug: keyof typeof META }) {
+  const m = META[slug];
+  if (!m) return null;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: m.serviceName,
+    serviceType: m.serviceType,
+    url: `https://valorform.com${m.path}`,
+    areaServed: { "@type": "City", name: "Munich" },
+    provider: {
+      "@type": "LocalBusiness",
+      name: "Valorform",
+      url: "https://valorform.com/",
+    },
+    ...(m.price ? {
+      offers: {
+        "@type": "Offer",
+        price: String(m.price),
+        priceCurrency: "EUR",
+        url: `https://valorform.com${m.path}`,
+        availability: "https://schema.org/InStock",
+      },
+    } : {}),
+  };
+  return <SEO title={m.title} description={m.description} path={m.path} jsonLd={jsonLd} />;
+}
+
+export { META as SERVICE_SEO_META };
