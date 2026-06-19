@@ -1,3 +1,4 @@
+import { ServicePageSEO } from "@/components/ServicePageSEO";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
@@ -36,6 +37,7 @@ const LactateTest = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <ServicePageSEO slug="lactate-test" />
       <Navigation />
       
       <div className="pt-32 pb-20 px-4">

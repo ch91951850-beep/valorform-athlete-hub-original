@@ -1,3 +1,4 @@
+import { ServicePageSEO } from "@/components/ServicePageSEO";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
@@ -67,6 +68,7 @@ const FootballTraining = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <ServicePageSEO slug="football-training" />
       <Navigation />
       <Questionnaire open={questionnaireOpen} onOpenChange={setQuestionnaireOpen} />
       
