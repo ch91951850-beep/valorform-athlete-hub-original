@@ -12,6 +12,7 @@ import { StripeWebhookStatus } from "@/components/StripeWebhookStatus";
 import { WebhookReplayByIdForm } from "@/components/WebhookReplayByIdForm";
 import { PurchaseAuditLogPanel } from "@/components/PurchaseAuditLogPanel";
 import { EmailFailureAlertsBanner } from "@/components/EmailFailureAlertsBanner";
+import { PriceAuditAlertsBanner } from "@/components/PriceAuditAlertsBanner";
 import { StripePortalHealthCheck } from "@/components/StripePortalHealthCheck";
 import { StripePaymentMethodsCheck } from "@/components/StripePaymentMethodsCheck";
 import { PlanSwitchSmokeTestButton } from "@/components/PlanSwitchSmokeTestButton";
