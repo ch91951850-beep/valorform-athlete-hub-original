@@ -289,6 +289,48 @@ export type Database = {
         }
         Relationships: []
       }
+      price_audit_alerts: {
+        Row: {
+          acknowledged: boolean
+          acknowledged_at: string | null
+          created_at: string
+          detected_at: string
+          error_message: string | null
+          id: string
+          intended_cents: number
+          label: string
+          live_cents: number | null
+          live_currency: string | null
+          price_id: string
+        }
+        Insert: {
+          acknowledged?: boolean
+          acknowledged_at?: string | null
+          created_at?: string
+          detected_at?: string
+          error_message?: string | null
+          id?: string
+          intended_cents: number
+          label: string
+          live_cents?: number | null
+          live_currency?: string | null
+          price_id: string
+        }
+        Update: {
+          acknowledged?: boolean
+          acknowledged_at?: string | null
+          created_at?: string
+          detected_at?: string
+          error_message?: string | null
+          id?: string
+          intended_cents?: number
+          label?: string
+          live_cents?: number | null
+          live_currency?: string | null
+          price_id?: string
+        }
+        Relationships: []
+      }
       processed_webhooks: {
         Row: {
           event_id: string
