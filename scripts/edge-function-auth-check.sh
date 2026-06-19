@@ -8,7 +8,6 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 PUBLIC_WEBHOOKS=(
-  "send-newsletter-confirmation"  # public subscribe endpoint, rate-limited
   "create-payment"                # public checkout entry — input validated, no PII in logs
   "send-order-confirmation"       # called from payment-success page
   "process-email-queue"           # cron-invoked; uses custom parseJwtClaims() + service-role check

@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import { createClient } from "npm:@supabase/supabase-js@2";
 import { newsletter, normalizeLang } from "../_shared/email-i18n.ts";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
@@ -40,6 +41,25 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
+    // Require authenticated user to prevent abuse / spam relay
+    const authHeader = req.headers.get("Authorization") || "";
+    if (!authHeader.toLowerCase().startsWith("bearer ")) {
+      return new Response(JSON.stringify({ error: "Unauthorized" }), {
+        status: 401, headers: { "Content-Type": "application/json", ...corsHeaders },
+      });
+    }
+    const sb = createClient(
+      Deno.env.get("SUPABASE_URL")!,
+      Deno.env.get("SUPABASE_ANON_KEY")!,
+    );
+    const token = authHeader.replace(/^Bearer\s+/i, "");
+    const { data: claimsData, error: claimsError } = await sb.auth.getClaims(token);
+    if (claimsError || !claimsData?.claims?.sub) {
+      return new Response(JSON.stringify({ error: "Unauthorized" }), {
+        status: 401, headers: { "Content-Type": "application/json", ...corsHeaders },
+      });
+    }
+
     const { email, language }: ConfirmationRequest = await req.json();
 
     if (!email || typeof email !== "string" || email.length > 254 || !emailRegex.test(email)) {

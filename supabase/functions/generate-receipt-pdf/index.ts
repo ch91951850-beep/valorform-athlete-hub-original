@@ -26,12 +26,9 @@ const corsFor = (origin: string | null) => ({
 const SIGNED_URL_TTL = 7 * 24 * 3600
 
 function isServiceRole(req: Request): boolean {
-  try {
-    const token = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '')
-    if (!token) return false
-    const payload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')))
-    return payload?.role === 'service_role'
-  } catch { return false }
+  const token = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '')
+  const expected = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || ''
+  return !!token && !!expected && token === expected
 }
 
 function fmtMoney(cents: number, currency: string): string {
