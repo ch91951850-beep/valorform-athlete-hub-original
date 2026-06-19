@@ -180,7 +180,7 @@ export const Navigation = () => {
             {user ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="icon" className="rounded-full">
+                  <Button variant="ghost" size="icon" className="rounded-full" aria-label={t("nav.userAccount") || "User account"}>
                     <Avatar className="h-8 w-8">
                       <AvatarImage src={profile?.avatar_url || undefined} alt={profile?.full_name || "User"} />
                       <AvatarFallback className="bg-primary/20 text-primary text-sm">
@@ -215,8 +215,8 @@ export const Navigation = () => {
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
-              <Link to="/login">
-                <Button variant="ghost" size="icon" className="text-primary hover:text-primary/80">
+              <Link to="/login" aria-label={t("auth.login") || "Login"}>
+                <Button variant="ghost" size="icon" className="text-primary hover:text-primary/80" aria-label={t("auth.login") || "Login"}>
                   <User className="h-5 w-5" />
                 </Button>
               </Link>
@@ -227,6 +227,8 @@ export const Navigation = () => {
               variant="ghost"
               size="icon"
               className="md:hidden"
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
