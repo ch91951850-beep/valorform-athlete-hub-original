@@ -27,8 +27,8 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Valorform — Personal Training Munich | Science-Based Performance Coaching"
-        description="Personal training & performance coaching in Munich. Lactate & VO2 max testing, body composition analysis, football, athletic and strength training. Science-based programs for fitness enthusiasts and elite athletes."
+        title="Valorform — Personal Training Munich | Performance Coaching"
+        description="Science-based personal training & athletic testing in Munich. VO2 max, lactate, body composition, football & strength programs."
         path="/"
         jsonLd={[
           {
@@ -37,7 +37,7 @@ const Index = () => {
             "name": "Valorform",
             "alternateName": ["Valorform Munich", "Valorform Performance Training"],
             "url": "https://valorform.com/",
-            "description": "Science-based personal training, performance coaching and athletic testing in Munich. VO2 max, lactate testing, football training, nutrition and strength programs for fitness enthusiasts and elite athletes.",
+            "description": "Science-based personal training, performance coaching and athletic testing in Munich.",
             "image": "https://valorform.com/favicon.png",
             "logo": "https://valorform.com/favicon.png",
             "priceRange": "€35–€1599",
@@ -52,7 +52,10 @@ const Index = () => {
               "addressRegion": "Bavaria",
               "addressCountry": "DE"
             },
-            "sameAs": [],
+            "hasMap": "https://share.google/oCF1On11JGW3eh0e8",
+            "sameAs": [
+              "https://share.google/oCF1On11JGW3eh0e8"
+            ],
             "keywords": "personal training Munich, performance coaching Munich, VO2 max test Munich, lactate test Munich, football training Munich, athletic training, fitness coach Munich, body composition analysis, sports nutrition, science-based training",
             "makesOffer": [
               { "@type": "Offer", "name": "Evaluation", "price": "69", "priceCurrency": "EUR", "url": "https://valorform.com/services/evaluation" },
