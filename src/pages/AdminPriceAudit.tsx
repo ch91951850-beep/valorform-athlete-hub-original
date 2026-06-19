@@ -56,13 +56,75 @@ const AdminPriceAudit = () => {
         body: { priceIds: intendedIds },
       });
       if (error) throw error;
-      setRows(data?.results ?? []);
-      toast.success("Price audit complete");
+      const results: AuditRow[] = data?.results ?? [];
+      setRows(results);
+
+      // Build mismatch payload and notify admin (banner + email)
+      const mismatches = intendedIds.flatMap((id) => {
+        const intended = INTENDED_PRICE_AMOUNTS_EUR[id];
+        const live = results.find((r) => r.priceId === id);
+        if (!live) return [];
+        const ok = !live.error && live.amount === intended.amount && live.currency === "eur";
+        if (ok) return [];
+        return [{
+          priceId: id,
+          label: intended.label,
+          intendedCents: intended.amount,
+          liveCents: live.amount,
+          liveCurrency: live.currency,
+          error: live.error,
+        }];
+      });
+      if (mismatches.length > 0) {
+        const { error: alertErr } = await supabase.functions.invoke("price-audit-alert", {
+          body: { mismatches },
+        });
+        if (alertErr) console.error("price-audit-alert failed", alertErr);
+        toast.warning(`${mismatches.length} mismatch${mismatches.length > 1 ? "es" : ""} — admin notified`);
+      } else {
+        toast.success("Price audit complete — all prices match");
+      }
     } catch (e) {
       toast.error(`Audit failed: ${e instanceof Error ? e.message : String(e)}`);
     } finally {
       setRunning(false);
     }
+  };
+
+  const exportData = (format: "csv" | "json") => {
+    const mismatches = enriched
+      .filter((r) => r.live && (!r.match || r.live.error))
+      .map((r) => ({
+        label: r.intended.label,
+        priceId: r.id,
+        intended_eur: (r.intended.amount / 100).toFixed(2),
+        live_amount: r.live?.amount != null ? (r.live.amount / 100).toFixed(2) : "",
+        live_currency: r.live?.currency ?? "",
+        active: r.live?.active ?? "",
+        error: r.live?.error ?? "",
+      }));
+    let blob: Blob;
+    let filename: string;
+    if (format === "json") {
+      blob = new Blob([JSON.stringify(mismatches, null, 2)], { type: "application/json" });
+      filename = `price-audit-mismatches-${new Date().toISOString().slice(0, 10)}.json`;
+    } else {
+      const headers = ["label", "priceId", "intended_eur", "live_amount", "live_currency", "active", "error"];
+      const csv = [
+        headers.join(","),
+        ...mismatches.map((m) =>
+          headers.map((h) => `"${String((m as Record<string, unknown>)[h] ?? "").replace(/"/g, '""')}"`).join(","),
+        ),
+      ].join("\n");
+      blob = new Blob([csv], { type: "text/csv" });
+      filename = `price-audit-mismatches-${new Date().toISOString().slice(0, 10)}.csv`;
+    }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
   useEffect(() => {
