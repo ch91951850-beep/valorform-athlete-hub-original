@@ -12,7 +12,7 @@ import { useUserProfile } from "@/hooks/useUserProfile";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { INTENDED_PRICE_AMOUNTS_EUR } from "@/lib/intendedPrices";
-import { Loader2, CheckCircle2, XCircle, AlertTriangle, RefreshCw } from "lucide-react";
+import { Loader2, CheckCircle2, XCircle, AlertTriangle, RefreshCw, Download } from "lucide-react";
 import { toast } from "sonner";
 
 interface AuditRow {
