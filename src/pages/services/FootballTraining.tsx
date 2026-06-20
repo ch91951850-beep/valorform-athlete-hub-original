@@ -1,4 +1,5 @@
 import { ServicePageSEO } from "@/components/ServicePageSEO";
+import { ServiceIncludes } from "@/components/ServiceIncludes";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
