@@ -25,8 +25,4 @@
   <url><loc>https://valorform.com/terms</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://valorform.com/cookies</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://valorform.com/login</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
-  <url><loc>https://valorform.com/reset-password</loc><changefreq>yearly</changefreq><priority>0.1</priority></url>
-  <url><loc>https://valorform.com/checkout</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
-  <url><loc>https://valorform.com/payment-success</loc><changefreq>yearly</changefreq><priority>0.1</priority></url>
-  <url><loc>https://valorform.com/payment-failed</loc><changefreq>yearly</changefreq><priority>0.1</priority></url>
 </urlset>
