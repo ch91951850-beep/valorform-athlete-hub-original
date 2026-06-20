@@ -1,12 +1,39 @@
-import { describe, it, expect, beforeEach } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { describe, it, expect, beforeEach, vi } from "vitest";
+
+// Mock heavy hooks BEFORE importing the page, so Navigation, currency
+// formatting, etc. don't hit Supabase/network in the test environment.
+vi.mock("@/hooks/useUserProfile", () => ({
+  useUserProfile: () => ({ user: null, profile: null, loading: false, refreshProfile: async () => {} }),
+  UserProfileProvider: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+}));
+vi.mock("@/hooks/useCurrencyFormat", () => ({
+  useCurrencyFormat: () => ({
+    formatPrice: (n: number) => `€${n}`,
+    isLoading: false,
+    getCurrencySymbol: () => "€",
+    getCurrencyCode: () => "EUR",
+    getExchangeRate: () => 1,
+  }),
+}));
+vi.mock("@/integrations/supabase/client", () => ({
+  supabase: {
+    auth: {
+      getSession: async () => ({ data: { session: null } }),
+      onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => {} } } }),
+    },
+    from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null, error: null }) }) }) }),
+    channel: () => ({ on: () => ({ subscribe: () => ({ unsubscribe: () => {} }) }) }),
+    removeChannel: () => {},
+  },
+}));
+
+import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { I18nextProvider } from "react-i18next";
 import i18n from "@/i18n/config";
 import ViewPlans from "@/pages/ViewPlans";
 import { CartProvider, useCart } from "@/contexts/CartContext";
-import { UserProfileProvider } from "@/hooks/useUserProfile";
 import { COMING_SOON_IDS, isComingSoonId } from "@/lib/comingSoon";
 
 function renderViewPlans() {
@@ -14,11 +41,9 @@ function renderViewPlans() {
     <HelmetProvider>
       <I18nextProvider i18n={i18n}>
         <MemoryRouter initialEntries={["/view-plans"]}>
-          <UserProfileProvider>
-            <CartProvider>
-              <ViewPlans />
-            </CartProvider>
-          </UserProfileProvider>
+          <CartProvider>
+            <ViewPlans />
+          </CartProvider>
         </MemoryRouter>
       </I18nextProvider>
     </HelmetProvider>,
