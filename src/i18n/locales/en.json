@@ -2,7 +2,7 @@
   "nav": {
     "home": "Home",
     "whoAreWe": "Who are we",
-    "whatAreWeDoing": "What are we doing",
+    "whatAreWeDoing": "Areas of Expertise",
     "caseStudy": "Case Study",
     "viewPlans": "View Plans",
     "viewAllPlans": "View All Plans",
@@ -26,7 +26,7 @@
     "performanceDiagnostic": "Performance Diagnostic",
     "psychology": "Psychology",
     "vo2Max": "VO2 Max",
-    "evaluation": "Evaluation"
+    "evaluation": "Performance Assessment"
   },
   "hero": {
     "title": "Built on Science.",
@@ -85,7 +85,7 @@
     }
   },
   "whatWeDo": {
-    "title": "What Are We Doing",
+    "title": "Areas of Expertise",
     "description": "Comprehensive training solutions combining cutting-edge sports science with personalized coaching",
     "fatAnalysis": {
       "title": "Fat Analysis",
@@ -124,8 +124,8 @@
       "description": "Maximum oxygen utilization testing"
     },
     "evaluation": {
-      "title": "Evaluation",
-      "description": "Comprehensive initial assessment of your fitness and performance level"
+      "title": "Performance Assessment",
+      "description": "Training and performance assessment, movement screening, goals/needs analysis and individual recommendations"
     }
   },
   "faq": {

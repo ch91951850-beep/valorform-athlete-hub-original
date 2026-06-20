@@ -105,8 +105,11 @@ const ViewPlans = () => {
           <h1 className="text-5xl md:text-6xl font-bold text-center mb-4 text-foreground">
             {t("viewPlans.title")}
           </h1>
-          <p className="text-center text-muted-foreground text-lg mb-16">
+          <p className="text-center text-muted-foreground text-lg mb-4">
             {t("viewPlans.subtitle")}
+          </p>
+          <p className="text-center text-foreground/90 text-base md:text-lg mb-16 max-w-3xl mx-auto">
+            Choose the coaching option that best aligns with your goals and desired level of support. Football and Athletic Training take place in Munich, with in-person and online options for fitness enthusiasts and elite athletes.
           </p>
 
           {/* Fitness Enthusiast / Elite / Premium Elite — periodized plans hidden per request.
@@ -138,7 +141,7 @@ const ViewPlans = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
               {[
                 { name: "Body Composition Analysis", price: 35, id: "assess-body-comp" },
-                { name: "Evaluation", price: 69, id: "assess-evaluation" },
+                { name: "Performance Assessment", price: 69, id: "assess-evaluation" },
                 { name: "Fat Analysis + Report", price: 49, id: "assess-fat-analysis" },
                 { name: "Full Athletic Evaluation (60 min)", price: 69, id: "assess-full-eval" },
                 { name: "Lactate + VO₂ Max Test", price: 229, id: "assess-lactate-vo2", popular: true },
