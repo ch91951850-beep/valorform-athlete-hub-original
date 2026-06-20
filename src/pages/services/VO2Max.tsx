@@ -1,4 +1,5 @@
 import { ServicePageSEO } from "@/components/ServicePageSEO";
+import { ServiceIncludes } from "@/components/ServiceIncludes";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
@@ -91,6 +92,8 @@ const VO2Max = () => {
               </div>
             </CardContent>
           </Card>
+
+          <ServiceIncludes slug="vo2-max" />
 
           <Card className="bg-card border-primary/50 border-2 mb-6">
             <CardContent className="p-8">

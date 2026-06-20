@@ -1,4 +1,5 @@
 import { ServicePageSEO } from "@/components/ServicePageSEO";
+import { ServiceIncludes } from "@/components/ServiceIncludes";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
@@ -124,6 +125,8 @@ const FootballTraining = () => {
               </div>
             </CardContent>
           </Card>
+
+          <ServiceIncludes slug="football-training" />
 
           {/* Football Training Programs - Session Packs */}
           <Card className="bg-card border-primary/50 border-2 mb-6">
