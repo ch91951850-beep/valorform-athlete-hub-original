@@ -1,4 +1,6 @@
 import { SEO } from "@/components/SEO";
+import { AvailabilityBadges } from "@/components/AvailabilityBadges";
+
 
 /**
  * Per-service SEO metadata + Service JSON-LD. One entry per
@@ -142,4 +144,28 @@ export function ServicePageSEO({ slug }: { slug: keyof typeof META }) {
   return <SEO title={m.title} description={m.description} path={m.path} jsonLd={jsonLd} />;
 }
 
+/**
+ * Availability badges (Munich / Online) for a service page, sourced
+ * from the same metadata that drives SEO. Matches the UI used on
+ * /view-plans so users see consistent availability cues everywhere.
+ */
+export function ServiceAvailabilityBadges({
+  slug,
+  className,
+}: {
+  slug: keyof typeof META;
+  className?: string;
+}) {
+  const m = META[slug];
+  if (!m) return null;
+  return (
+    <AvailabilityBadges
+      inPerson={m.inPerson ?? true}
+      online={m.online ?? false}
+      className={className}
+    />
+  );
+}
+
 export { META as SERVICE_SEO_META };
+
