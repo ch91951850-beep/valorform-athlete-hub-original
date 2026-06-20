@@ -57,11 +57,9 @@ describe("ViewPlans — Coming Soon, audience & availability", () => {
 
   it("shows Munich + Online availability badges on the page", () => {
     renderViewPlans();
-    const badgeRows = screen.getAllByTestId("availability-badges");
-    expect(badgeRows.length).toBeGreaterThan(0);
-    const allText = badgeRows.map((n) => n.textContent).join(" | ");
-    expect(allText).toMatch(/Munich/);
-    expect(allText).toMatch(/Online/);
+    // ViewPlans renders multiple AvailabilityBadges; both labels must appear at least once.
+    expect(screen.getAllByText(/Munich · In-person/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Online available/i).length).toBeGreaterThan(0);
   });
 
   it("renders 'Coming Soon' for lactate, lactate+vo2 and performance diagnostic", () => {
