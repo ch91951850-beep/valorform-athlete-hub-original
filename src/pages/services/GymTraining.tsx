@@ -1,4 +1,4 @@
-import { ServicePageSEO } from "@/components/ServicePageSEO";
+import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
@@ -72,6 +72,7 @@ const GymTraining = () => {
               {t("services.gymTraining")}
             </h1>
           </div>
+          <ServiceAvailabilityBadges slug="gym-training" className="mb-6" />
           
           <img 
             src={gymTrainingImage} 

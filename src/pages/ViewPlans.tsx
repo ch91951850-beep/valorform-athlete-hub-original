@@ -4,7 +4,7 @@ import { ScrollToTop } from "@/components/ScrollToTop";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { MapPin, Wifi } from "lucide-react";
+import { AvailabilityBadges as SharedAvailabilityBadges } from "@/components/AvailabilityBadges";
 import { TeamTrainingRequestForm } from "@/components/TeamTrainingRequestForm";
 import { useState } from "react";
 import { PlanDetailsDialog, getPlanFeatures } from "@/components/PlanDetailsDialog";
@@ -24,20 +24,9 @@ interface PlanDetails {
   features: string[];
 }
 
-/** Small "Munich in-person" / "Online available" badge row. */
+/** Local wrapper kept so existing call-sites compile unchanged. */
 const AvailabilityBadges = ({ inPerson = true, online = false }: { inPerson?: boolean; online?: boolean }) => (
-  <div className="flex flex-wrap justify-center gap-2 mb-4">
-    {inPerson && (
-      <Badge variant="secondary" className="gap-1">
-        <MapPin className="h-3 w-3" /> Munich · In-person
-      </Badge>
-    )}
-    {online && (
-      <Badge variant="outline" className="gap-1">
-        <Wifi className="h-3 w-3" /> Online available
-      </Badge>
-    )}
-  </div>
+  <SharedAvailabilityBadges inPerson={inPerson} online={online} align="center" className="mb-4" />
 );
 
 const ViewPlans = () => {

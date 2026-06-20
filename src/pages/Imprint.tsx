@@ -26,13 +26,13 @@ const Imprint = () => {
                     <strong className="text-foreground">{t("imprint.companyInfo.name")}:</strong> Valorform
                   </p>
                   <p className="text-muted-foreground mb-2">
-                    <strong className="text-foreground">{t("imprint.companyInfo.address")}:</strong> [Your Company Address]
+                    <strong className="text-foreground">{t("imprint.companyInfo.address")}:</strong> Munich, Bavaria, Germany
                   </p>
                   <p className="text-muted-foreground mb-2">
-                    <strong className="text-foreground">{t("imprint.companyInfo.registration")}:</strong> [Registration Number]
+                    <strong className="text-foreground">{t("imprint.companyInfo.registration")}:</strong> Sole proprietorship (Einzelunternehmen) — Munich, Germany
                   </p>
                   <p className="text-muted-foreground mb-2">
-                    <strong className="text-foreground">{t("imprint.companyInfo.vat")}:</strong> [VAT Number]
+                    <strong className="text-foreground">{t("imprint.companyInfo.vat")}:</strong> Small business (Kleinunternehmer) per §19 UStG — no VAT shown
                   </p>
                 </div>
 
@@ -42,7 +42,7 @@ const Imprint = () => {
                     <strong className="text-foreground">{t("imprint.contact.email")}:</strong> contact@valorform.com
                   </p>
                   <p className="text-muted-foreground mb-2">
-                    <strong className="text-foreground">{t("imprint.contact.phone")}:</strong> [Phone Number]
+                    <strong className="text-foreground">{t("imprint.contact.phone")}:</strong> Available on request
                   </p>
                   <p className="text-muted-foreground mb-2">
                     <strong className="text-foreground">{t("imprint.contact.website")}:</strong> www.valorform.com
@@ -52,12 +52,13 @@ const Imprint = () => {
                 <div>
                   <h2 className="text-2xl font-bold mb-3 text-primary">{t("imprint.responsible.title")}</h2>
                   <p className="text-muted-foreground">
-                    <strong className="text-foreground">{t("imprint.responsible.name")}:</strong> [Responsible Person Name]
+                    <strong className="text-foreground">{t("imprint.responsible.name")}:</strong> Valorform — Performance Coaching
                   </p>
                   <p className="text-muted-foreground">
-                    <strong className="text-foreground">{t("imprint.responsible.position")}:</strong> [Position/Title]
+                    <strong className="text-foreground">{t("imprint.responsible.position")}:</strong> Owner & Head Coach
                   </p>
                 </div>
+
 
                 <div>
                   <h2 className="text-2xl font-bold mb-3 text-primary">{t("imprint.dispute.title")}</h2>

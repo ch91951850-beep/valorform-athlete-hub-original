@@ -1,4 +1,6 @@
 import { SEO } from "@/components/SEO";
+import { AvailabilityBadges } from "@/components/AvailabilityBadges";
+
 
 /**
  * Per-service SEO metadata + Service JSON-LD. One entry per
@@ -14,16 +16,21 @@ type Meta = {
   serviceName: string;
   serviceType: string;
   price?: number;
+  /** Munich in-person availability */
+  inPerson?: boolean;
+  /** Online (remote) availability */
+  online?: boolean;
 };
 
 const META: Record<string, Meta> = {
   evaluation: {
-    title: "Full Athletic Evaluation Munich — €69 | Valorform",
-    description: "60-min performance evaluation in Munich: movement screen, baseline metrics, personalised plan. €69.",
+    title: "Performance Assessment Munich — €69 | Valorform",
+    description: "60-min Performance Assessment in Munich: movement screen, baseline metrics, personalised plan. €69.",
     path: "/services/evaluation",
-    serviceName: "Full Athletic Evaluation",
-    serviceType: "Performance Evaluation",
+    serviceName: "Performance Assessment",
+    serviceType: "Performance Assessment",
     price: 69,
+    inPerson: true,
   },
   "fat-analysis": {
     title: "Fat Analysis & Body Report Munich — €49 | Valorform",
@@ -32,13 +39,15 @@ const META: Record<string, Meta> = {
     serviceName: "Fat Analysis & Body Composition Report",
     serviceType: "Body Composition Analysis",
     price: 49,
+    inPerson: true,
   },
   "football-training": {
-    title: "Football Training Munich — Solo & Group Sessions | Valorform",
-    description: "Science-based football training in Munich. Striker, dual, solo and small-group sessions for amateurs and elite.",
+    title: "Football Individual Coaching Munich — Solo & Group | Valorform",
+    description: "Science-based football individual coaching in Munich. Striker, dual, solo and small-group sessions for amateurs and elite.",
     path: "/services/football-training",
-    serviceName: "Football Training",
+    serviceName: "Football Individual Coaching",
     serviceType: "Football Coaching",
+    inPerson: true,
   },
   "full-body-weight": {
     title: "Body Composition / Weight Test Munich — €35 | Valorform",
@@ -47,13 +56,16 @@ const META: Record<string, Meta> = {
     serviceName: "Body Composition & Weight Test",
     serviceType: "Body Measurement",
     price: 35,
+    inPerson: true,
   },
   "gym-training": {
     title: "Strength & Gym Training Munich | Valorform",
-    description: "Personalised gym and strength programs in Munich for fitness enthusiasts and athletes.",
+    description: "Personalised gym and strength programmes in Munich or online for fitness enthusiasts and athletes.",
     path: "/services/gym-training",
     serviceName: "Strength & Gym Training",
     serviceType: "Strength Training",
+    inPerson: true,
+    online: true,
   },
   "lactate-test": {
     title: "Lactate Test Munich — €129 | Valorform",
@@ -62,29 +74,35 @@ const META: Record<string, Meta> = {
     serviceName: "Lactate Test",
     serviceType: "Lactate Threshold Testing",
     price: 129,
+    inPerson: true,
   },
   nutrition: {
     title: "Sports Nutrition Coaching Munich | Valorform",
-    description: "1:1 sports nutrition coaching in Munich — fuelling, body composition and recovery plans.",
+    description: "1:1 sports nutrition coaching in Munich or online — fuelling, body composition and recovery plans.",
     path: "/services/nutrition",
     serviceName: "Sports Nutrition Coaching",
     serviceType: "Nutrition Coaching",
+    inPerson: true,
+    online: true,
   },
   "performance-diagnostic": {
-    title: "Performance Diagnostic Munich — €35 | Valorform",
-    description: "Compact performance diagnostic in Munich for trainable strengths and weaknesses. €35.",
+    title: "Performance Diagnostic Munich — €49 | Valorform",
+    description: "Compact performance diagnostic in Munich for trainable strengths and weaknesses. €49.",
     path: "/services/performance-diagnostic",
     serviceName: "Performance Diagnostic",
     serviceType: "Performance Testing",
-    price: 35,
+    price: 49,
+    inPerson: true,
   },
   psychology: {
     title: "Sports Psychology Session Munich — €45 | Valorform",
-    description: "1:1 sports psychology session in Munich for focus, motivation and competition mindset. €45.",
+    description: "1:1 sports psychology session in Munich or online for focus, motivation and competition mindset. €45.",
     path: "/services/psychology",
     serviceName: "Sports Psychology Session",
     serviceType: "Sports Psychology",
     price: 45,
+    inPerson: true,
+    online: true,
   },
   "vo2-max": {
     title: "VO₂ Max Test Munich — €149 | Valorform",
@@ -93,8 +111,10 @@ const META: Record<string, Meta> = {
     serviceName: "VO₂ Max Test",
     serviceType: "VO2 Max Testing",
     price: 149,
+    inPerson: true,
   },
 };
+
 
 export function ServicePageSEO({ slug }: { slug: keyof typeof META }) {
   const m = META[slug];
@@ -124,4 +144,28 @@ export function ServicePageSEO({ slug }: { slug: keyof typeof META }) {
   return <SEO title={m.title} description={m.description} path={m.path} jsonLd={jsonLd} />;
 }
 
+/**
+ * Availability badges (Munich / Online) for a service page, sourced
+ * from the same metadata that drives SEO. Matches the UI used on
+ * /view-plans so users see consistent availability cues everywhere.
+ */
+export function ServiceAvailabilityBadges({
+  slug,
+  className,
+}: {
+  slug: keyof typeof META;
+  className?: string;
+}) {
+  const m = META[slug];
+  if (!m) return null;
+  return (
+    <AvailabilityBadges
+      inPerson={m.inPerson ?? true}
+      online={m.online ?? false}
+      className={className}
+    />
+  );
+}
+
 export { META as SERVICE_SEO_META };
+

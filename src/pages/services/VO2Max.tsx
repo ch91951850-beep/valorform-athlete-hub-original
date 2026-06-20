@@ -1,4 +1,4 @@
-import { ServicePageSEO } from "@/components/ServicePageSEO";
+import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
 import { ServiceIncludes } from "@/components/ServiceIncludes";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
@@ -48,6 +48,7 @@ const VO2Max = () => {
               {t("services.vo2Max")}
             </h1>
           </div>
+          <ServiceAvailabilityBadges slug="vo2-max" className="mb-6" />
           
           <img 
             src={vo2MaxImage} 

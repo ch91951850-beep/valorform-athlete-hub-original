@@ -1,4 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { isComingSoonId } from '@/lib/comingSoon';
+
 
 export interface CartItem {
   id: string;
@@ -50,6 +52,16 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   }, [items]);
 
   const addItem = (item: CartItem) => {
+    // Centralized guard: refuse to add Coming Soon items from anywhere.
+    if (isComingSoonId(item.id)) {
+      if (typeof window !== "undefined") {
+        // Lightweight dynamic import to avoid pulling sonner into SSR/tests
+        import("sonner").then(({ toast }) =>
+          toast.error("This service isn't available yet — it's marked Coming Soon."),
+        ).catch(() => {});
+      }
+      return;
+    }
     setItems(prev => {
       const existingIndex = prev.findIndex(i => i.id === item.id);
       if (existingIndex !== -1) {
@@ -63,6 +75,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
       return [...prev, item];
     });
   };
+
 
   const removeItem = (id: string) => {
     setItems(prev => prev.filter(item => item.id !== id));

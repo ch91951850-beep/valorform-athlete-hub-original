@@ -1,4 +1,4 @@
-import { ServicePageSEO } from "@/components/ServicePageSEO";
+import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
 import { ServiceIncludes } from "@/components/ServiceIncludes";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
@@ -49,6 +49,7 @@ const PerformanceDiagnostic = () => {
               {t("services.performanceDiagnostic")}
             </h1>
           </div>
+          <ServiceAvailabilityBadges slug="performance-diagnostic" className="mb-6" />
           
           <img 
             src={performanceDiagnosticImage} 

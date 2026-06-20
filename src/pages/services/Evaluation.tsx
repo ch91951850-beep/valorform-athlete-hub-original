@@ -1,4 +1,4 @@
-import { ServicePageSEO } from "@/components/ServicePageSEO";
+import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
 import { ServiceIncludes } from "@/components/ServiceIncludes";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
@@ -45,6 +45,7 @@ const Evaluation = () => {
               {t("services.evaluation")}
             </h1>
           </div>
+          <ServiceAvailabilityBadges slug="evaluation" className="mb-6" />
           
           <img 
             src={evaluationImage} 
