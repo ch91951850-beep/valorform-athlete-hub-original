@@ -116,17 +116,49 @@ export const PlanDetailsDialog = ({ open, onOpenChange, plan }: PlanDetailsDialo
     </>
   );
 };
+// Per-service bullet lists (mirrors ServiceIncludes) shown in the dialog for category='service'.
+const SERVICE_BULLETS: Record<string, string[]> = {
+  "assess-body-comp": [
+    "Accurate body composition assessment",
+    "Fat mass and lean mass evaluation",
+    "Progress tracking baseline",
+    "Professional measurement report",
+  ],
+  "assess-evaluation": [
+    "Training and performance assessment",
+    "Movement screening",
+    "Goal and needs analysis",
+    "Individual recommendations",
+  ],
+  "assess-fat-analysis": [
+    "Detailed body fat assessment",
+    "Comprehensive results report",
+    "Key improvement areas identified",
+    "Actionable recommendations",
+  ],
+  "assess-full-eval": [
+    "Speed, agility, and power assessment",
+    "Mobility and movement analysis",
+    "Strength and conditioning evaluation",
+    "Individual performance report",
+  ],
+};
+
 // Plan features data - now accepts a translation function
-export const getPlanFeatures = (category: string, packType: string, t?: (key: string) => string): string[] => {
+export const getPlanFeatures = (category: string, packType: string, t?: (key: string) => string, id?: string): string[] => {
   const tr = t || ((key: string) => key);
-  
+
+  if (category === 'service' && id && SERVICE_BULLETS[id]) {
+    return SERVICE_BULLETS[id];
+  }
+
   if (category === 'fitness') {
     const baseFeatures = [
       tr("planFeatures.fitness.weeklyCheckups"),
       tr("planFeatures.fitness.progressNotes"),
       tr("planFeatures.fitness.loadDietMods"),
     ];
-    
+
     if (packType.includes('1 Pack') || packType.includes('1-Pack')) {
       return [...baseFeatures, tr("planFeatures.fitness.personalizedProgram")];
     } else if (packType.includes('2 Pack') || packType.includes('2-Pack')) {
@@ -135,7 +167,7 @@ export const getPlanFeatures = (category: string, packType: string, t?: (key: st
       return [...baseFeatures, tr("planFeatures.fitness.trainingNutritionPsych"), tr("planFeatures.fitness.completeHolistic")];
     }
   }
-  
+
   if (category === 'elite') {
     const baseFeatures = [
       tr("planFeatures.elite.weeklyCheckups"),
@@ -143,14 +175,14 @@ export const getPlanFeatures = (category: string, packType: string, t?: (key: st
       tr("planFeatures.elite.loadDietMods"),
       tr("planFeatures.elite.eliteFeedback"),
     ];
-    
+
     if (packType.includes('1 session') || packType.includes('1 In-Person')) {
       return [...baseFeatures, tr("planFeatures.elite.oneInPerson")];
     } else {
       return [...baseFeatures, tr("planFeatures.elite.twoInPerson"), tr("planFeatures.elite.premiumSupport")];
     }
   }
-  
+
   if (category === 'football') {
     if (packType.includes('Striker Mastery')) {
       return [
@@ -207,6 +239,6 @@ export const getPlanFeatures = (category: string, packType: string, t?: (key: st
       ];
     }
   }
-  
+
   return [tr("planFeatures.default.personalizedProgram"), tr("planFeatures.default.expertGuidance"), tr("planFeatures.default.progressTracking")];
 };
