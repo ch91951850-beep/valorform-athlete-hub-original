@@ -48,7 +48,7 @@ const ViewPlans = () => {
   const { formatPrice, isLoading } = useCurrencyFormat();
 
   const openPlanDetails = (plan: Omit<PlanDetails, 'features'>) => {
-    const features = getPlanFeatures(plan.category, plan.packType, t);
+    const features = getPlanFeatures(plan.category, plan.packType, t, plan.id);
     setSelectedPlan({ ...plan, features });
     setDialogOpen(true);
   };
