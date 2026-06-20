@@ -45,6 +45,7 @@ const Evaluation = () => {
               {t("services.evaluation")}
             </h1>
           </div>
+          <ServiceAvailabilityBadges slug="evaluation" className="mb-6" />
           
           <img 
             src={evaluationImage} 

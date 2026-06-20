@@ -48,6 +48,7 @@ const VO2Max = () => {
               {t("services.vo2Max")}
             </h1>
           </div>
+          <ServiceAvailabilityBadges slug="vo2-max" className="mb-6" />
           
           <img 
             src={vo2MaxImage} 

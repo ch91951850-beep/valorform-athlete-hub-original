@@ -49,6 +49,7 @@ const PerformanceDiagnostic = () => {
               {t("services.performanceDiagnostic")}
             </h1>
           </div>
+          <ServiceAvailabilityBadges slug="performance-diagnostic" className="mb-6" />
           
           <img 
             src={performanceDiagnosticImage} 

@@ -72,6 +72,7 @@ const Nutrition = () => {
               {t("services.nutrition")}
             </h1>
           </div>
+          <ServiceAvailabilityBadges slug="nutrition" className="mb-6" />
           
           <img 
             src={nutritionImage} 

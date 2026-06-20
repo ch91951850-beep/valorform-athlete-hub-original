@@ -72,6 +72,7 @@ const GymTraining = () => {
               {t("services.gymTraining")}
             </h1>
           </div>
+          <ServiceAvailabilityBadges slug="gym-training" className="mb-6" />
           
           <img 
             src={gymTrainingImage} 

@@ -48,6 +48,7 @@ const FullBodyWeight = () => {
               {t("services.fullBodyWeight")}
             </h1>
           </div>
+          <ServiceAvailabilityBadges slug="full-body-weight" className="mb-6" />
           
           <img 
             src={bodyWeightImage} 

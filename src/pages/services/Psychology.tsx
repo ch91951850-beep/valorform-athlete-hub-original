@@ -46,6 +46,7 @@ const Psychology = () => {
               {t("services.psychology")}
             </h1>
           </div>
+          <ServiceAvailabilityBadges slug="psychology" className="mb-6" />
           
           <img 
             src={psychologyImage} 

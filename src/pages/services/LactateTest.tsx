@@ -49,6 +49,7 @@ const LactateTest = () => {
               {t("services.lactateTest")}
             </h1>
           </div>
+          <ServiceAvailabilityBadges slug="lactate-test" className="mb-6" />
           
           <img 
             src={lactateTestImage} 

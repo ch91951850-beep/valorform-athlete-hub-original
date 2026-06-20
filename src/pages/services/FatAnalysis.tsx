@@ -44,6 +44,7 @@ const FatAnalysis = () => {
               {t("services.fatAnalysis")}
             </h1>
           </div>
+          <ServiceAvailabilityBadges slug="fat-analysis" className="mb-6" />
           
           <img 
             src={fatAnalysisImage} 
