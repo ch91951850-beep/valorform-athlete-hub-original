@@ -59,7 +59,7 @@ export const Navigation = () => {
     { titleKey: "nav.fitnessEnthusiasts", path: "/categories/normal-people" },
     { titleKey: "nav.eliteAthletes", path: "/categories/elite-athletes" },
     { titleKey: "nav.footballTraining", path: "/categories/football-training" },
-    { title: "Athletic Training", path: "/categories/athletic-training" } as { titleKey?: string; title?: string; path: string },
+    { title: "Athletic Individual Coaching", path: "/categories/athletic-training" } as { titleKey?: string; title?: string; path: string },
   ].sort((a: any, b: any) => {
     const an = (a.title ?? t(a.titleKey)) as string;
     const bn = (b.title ?? t(b.titleKey)) as string;
