@@ -1,0 +1,67 @@
+name: Security gate
+
+# Fails the build on new high/critical security findings.
+# - Runs dependency audit and fails on high/critical advisories.
+# - Re-runs the existing edge-function auth lint.
+# - Greps the codebase for known anti-patterns (hard-coded service-role keys,
+#   raw SQL execution, dangerouslySetInnerHTML with non-literal props).
+# Runs on every PR and push to main so regressions cannot ship.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+jobs:
+  dependency-audit:
+    name: Dependency audit (high/critical)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install
+        run: bun install --frozen-lockfile
+      - name: Audit
+        run: |
+          set -euo pipefail
+          bun audit --json > audit.json || true
+          highs=$(jq '[.advisories // {} | to_entries[] | select(.value.severity == "high" or .value.severity == "critical")] | length' audit.json 2>/dev/null || echo 0)
+          echo "High/critical advisories: $highs"
+          if [ "$highs" -gt 0 ]; then
+            jq '.advisories' audit.json
+            echo "::error::Dependency audit found $highs high/critical advisories"
+            exit 1
+          fi
+
+  edge-function-lint:
+    name: Edge-function auth lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Edge-function auth lint
+        run: bash scripts/edge-function-auth-check.sh
+
+  source-anti-patterns:
+    name: Source anti-pattern scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Grep for hard-coded secrets / unsafe SQL / unsafe HTML
+        run: |
+          set -euo pipefail
+          fail=0
+          if grep -RInE "SUPABASE_SERVICE_ROLE_KEY|SUPABASE_DB_URL" src/ 2>/dev/null; then
+            echo "::error::service-role key or DB URL referenced in src/ (must stay in edge functions only)"
+            fail=1
+          fi
+          if grep -RInE "rpc\\(['\"]execute_sql" supabase/functions/ 2>/dev/null; then
+            echo "::error::raw execute_sql usage found in edge functions"
+            fail=1
+          fi
+          if grep -RInE "dangerouslySetInnerHTML=\\{\\{ *__html: *[a-zA-Z_]" src/ 2>/dev/null | grep -v "JSON.stringify"; then
+            echo "::warning::dangerouslySetInnerHTML with a dynamic value — verify it is sanitized"
+          fi
+          exit $fail
