@@ -124,7 +124,7 @@
       "description": "Test der maximalen Sauerstoffverwertung"
     },
     "evaluation": {
-      "title": "Evaluation",
+      "title": "Leistungsbewertung",
       "description": "Umfassende Erstbewertung deines Fitness- und Leistungsniveaus"
     }
   },
@@ -206,7 +206,7 @@
     "selectLocation": "Standort wählen"
   },
   "reviews": {
-    "title": "Beurteilungen",
+    "title": "Fallstudien",
     "subtitle": "Echte Transformationen. Echte Athleten. Echte Ergebnisse.",
     "programDuration": "Programmdauer",
     "athletesTransformed": "Athleten transformiert",
@@ -773,19 +773,19 @@
     "title": "Newsletter",
     "subscribe": "Abonnieren",
     "subscribing": "Abonnieren...",
-    "thankYou": "Vielen Dank für Ihre Anmeldung!",
-    "dailyTips": "Sie erhalten tägliche Tipps zu Psychologie, Ernährung, Fitness und Fußballtraining.",
+    "thankYou": "Vielen Dank für deine Anmeldung!",
+    "dailyTips": "Du erhältst tägliche Tipps zu Psychologie, Ernährung, Fitness und Fußballtraining.",
     "enterEmail": "E-Mail eingeben",
     "getTips": "Tägliche Tipps zu Psychologie, Ernährung, Fitness & Fußballtraining.",
     "alreadySubscribed": "Bereits abonniert",
     "alreadySubscribedDesc": "Diese E-Mail ist bereits für unseren Newsletter angemeldet.",
     "invalidEmail": "Ungültige E-Mail",
     "invalidEmailFormat": "Ungültiges E-Mail-Format",
-    "pleaseValidEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+    "pleaseValidEmail": "Bitte gib eine gültige E-Mail-Adresse ein.",
     "subscriptionFailed": "Anmeldung fehlgeschlagen",
-    "somethingWrong": "Etwas ist schief gelaufen. Bitte versuchen Sie es erneut.",
+    "somethingWrong": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
     "successSubscribed": "Erfolgreich abonniert!",
-    "checkInbox": "Überprüfen Sie Ihren Posteingang auf eine Bestätigungs-E-Mail."
+    "checkInbox": "Überprüfe deinen Posteingang auf eine Bestätigungs-E-Mail."
   },
   "contactForm": {
     "name": "Name",
@@ -807,17 +807,17 @@
     "desiredFrequency": "Gewünschte Trainingshäufigkeit",
     "timesWeek": "Mal/Woche",
     "perWeek": "/Woche",
-    "whatImprove": "Was möchten Sie verbessern?",
-    "whatImprovePlaceholder": "Beschreiben Sie die Bereiche, auf die Sie sich konzentrieren möchten...",
-    "whyImprove": "Warum möchten Sie sich verbessern?",
-    "whyImprovePlaceholder": "Teilen Sie Ihre Motivation und Ziele...",
+    "whatImprove": "Was möchtest du verbessern?",
+    "whatImprovePlaceholder": "Beschreibe die Bereiche, auf die du dich konzentrieren möchtest...",
+    "whyImprove": "Warum möchtest du dich verbessern?",
+    "whyImprovePlaceholder": "Teile deine Motivation und Ziele...",
     "subject": "Kontaktgrund (E-Mail-Betreff)",
     "subjectPlaceholder": "Dies wird der E-Mail-Betreff sein",
     "message": "Nachricht",
     "messagePlaceholder": "Weitere Informationen...",
     "submit": "Absenden",
     "formSubmitted": "Formular abgesendet!",
-    "emailClientOpen": "Ihr E-Mail-Client sollte in Kürze geöffnet werden.",
+    "emailClientOpen": "Dein E-Mail-Client sollte in Kürze geöffnet werden.",
     "error": "Fehler",
     "noLinksAllowed": "Links sind im Kontaktformular nicht erlaubt."
   },

@@ -35,7 +35,7 @@
   },
   "whoWeAre": {
     "title": "Wie Wij Zijn",
-    "description": "Valorform is een prestatiegerichte trainingsbedrijf dat zich toelegt op het helpen van individuen en atleten om hun volledige potentieel te bereiken door wetenschappelijk onderbouwde methoden en gepersonaliseerde programma's.",
+    "description": "Valorform is een prestatiegericht trainingsbedrijf dat zich toelegt op het helpen van individuen en atleten om hun volledige potentieel te bereiken door wetenschappelijk onderbouwde methoden en gepersonaliseerde programma's.",
     "mission": {
       "title": "Onze Missie",
       "text": "Elk individu de tools en kennis geven om hun fysieke prestaties te transformeren. Wij bestaan om door de ruis heen te snijden en resultaten te leveren die echt blijven."
@@ -677,7 +677,7 @@
     "findPerfectPlan": "Vind jouw perfecte plan",
     "commitmentLevel": "Wat is jouw toewijdingsniveau?",
     "fullyCommitted": "Volledig toegewijd - training is mijn prioriteit",
-    "balanced": "Bereid om te veranderen maar balans in het leven nodig",
+    "balanced": "Bereid om te veranderen, maar balans in het leven nodig",
     "mainGoals": "Wat zijn je belangrijkste doelen?",
     "elitePerformance": "Alle sporten (behalve voetbal)",
     "eliteFitness": "Elite fitness",
@@ -712,7 +712,7 @@
     "3months": "3 Maanden",
     "6months": "6 Maanden",
     "12months": "12 Maanden",
-    "components": "Te includeren componenten",
+    "components": "Op te nemen componenten",
     "componentsPlaceholder": "bijv. Voetbaltraining, Krachttraining, Voeding, Psychologie",
     "goals": "Trainingsdoelen",
     "goalsPlaceholder": "Wat hoop je te bereiken met het geperiodiseerde trainingsplan?",
@@ -726,7 +726,7 @@
     "thankYou": "Bedankt voor je aankoop. Je trainingsplan is bevestigd",
     "emailSent": "en een bevestigingsmail is verzonden.",
     "teamContact": "Ons team neemt binnen 24 uur contact met je op om je eerste sessie te plannen en je trainingsdoelen te bespreken.",
-    "returnHome": "Terug naar home",
+    "returnHome": "Terug naar de startpagina",
     "viewMorePlans": "Bekijk meer plannen",
     "confirmationSent": "Bevestigingsmail verzonden!",
     "downloadReceipt": "Bon downloaden",
@@ -1048,7 +1048,7 @@
       "saveVsSolo": "Bespaar t.o.v. solo training",
       "threeAthletes": "Training voor 3 atleten",
       "maxSavings": "Maximale besparing",
-      "strikerFocused": "Spitsgericht training",
+      "strikerFocused": "Spitsgerichte training",
       "finishingDrills": "Afwerkingsoefeningen",
       "movementPatterns": "Bewegingspatronen",
       "goalScoringTech": "Doelpunttechnieken"
