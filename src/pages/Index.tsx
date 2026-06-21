@@ -19,6 +19,7 @@ import { WelcomePopup } from "@/components/WelcomePopup";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { SEO } from "@/components/SEO";
+import { AvailabilityBadges } from "@/components/AvailabilityBadges";
 
 const Index = () => {
   const [questionnaireOpen, setQuestionnaireOpen] = useState(false);
@@ -328,6 +329,9 @@ const Index = () => {
                 <h3 className="text-3xl font-bold text-center mb-4 text-foreground">
                   {t('choosePath.footballTraining.title')}
                 </h3>
+                <div className="flex justify-center mb-3">
+                  <AvailabilityBadges inPerson />
+                </div>
                 <p className="text-center text-muted-foreground mb-8">
                   {t('choosePath.footballTraining.description')}
                 </p>
@@ -365,6 +369,9 @@ const Index = () => {
                   <span className="text-4xl">🏃</span>
                 </div>
                 <h3 className="text-3xl font-bold text-center mb-4 text-foreground">Athletic Training</h3>
+                <div className="flex justify-center mb-3">
+                  <AvailabilityBadges inPerson />
+                </div>
                 <p className="text-center text-muted-foreground mb-8">
                   Sport-agnostic speed, power, agility and conditioning.
                 </p>
