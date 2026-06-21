@@ -144,12 +144,43 @@ const SERVICE_BULLETS: Record<string, string[]> = {
   ],
 };
 
+// Updated bullet lists for Football and Athletic Individual Coaching (per latest spec).
+// Shown in /view-plans details dialog regardless of pack tier (Solo/Dual/Trio/Striker).
+const FOOTBALL_BULLETS: string[] = [
+  "Technical skill development",
+  "Passing, shooting, and ball control",
+  "Position-specific training",
+  "Decision-making under pressure",
+  "Match-relevant drills",
+  "Individual performance feedback",
+  "Sessions in Munich & surrounding areas (in-person)",
+];
+
+const ATHLETIC_BULLETS: string[] = [
+  "Sport-specific athletic development",
+  "Speed, acceleration, and agility training",
+  "Power and explosive performance development",
+  "Strength and conditioning",
+  "Injury risk reduction strategies",
+  "Individualized coaching and programming",
+  "Sessions in Munich & surrounding areas (in-person)",
+];
+
 // Plan features data - now accepts a translation function
 export const getPlanFeatures = (category: string, packType: string, t?: (key: string) => string, id?: string): string[] => {
   const tr = t || ((key: string) => key);
 
   if (category === 'service' && id && SERVICE_BULLETS[id]) {
     return SERVICE_BULLETS[id];
+  }
+
+  // /view-plans Athletic Individual Coaching cards (id starts with "athletic-")
+  if (id && id.startsWith('athletic-')) {
+    return ATHLETIC_BULLETS;
+  }
+  // /view-plans Football Individual Coaching cards (id starts with "football-")
+  if (id && id.startsWith('football-')) {
+    return FOOTBALL_BULLETS;
   }
 
   if (category === 'fitness') {

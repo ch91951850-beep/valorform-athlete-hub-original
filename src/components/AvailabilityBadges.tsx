@@ -23,7 +23,7 @@ export const AvailabilityBadges = ({
   >
     {inPerson && (
       <Badge variant="secondary" className="gap-1">
-        <MapPin className="h-3 w-3" /> Munich · In-person
+        <MapPin className="h-3 w-3" /> Munich &amp; surrounding areas · In-person
       </Badge>
     )}
     {online && (
