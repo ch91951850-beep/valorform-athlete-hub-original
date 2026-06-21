@@ -36,18 +36,30 @@ const severityVariant: Record<Severity, "default" | "secondary" | "destructive" 
 };
 
 const AdminSecurityEvents = () => {
-  const { isAdmin, loading: profileLoading } = useUserProfile();
+  const { user, loading: profileLoading } = useUserProfile();
+  const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
   const [rows, setRows] = useState<SecurityEventRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [severity, setSeverity] = useState<string>("all");
   const [search, setSearch] = useState("");
 
+  // Admin gate — same pattern as AdminDashboard.
   useEffect(() => {
     if (profileLoading) return;
-    if (!isAdmin) {
-      setLoading(false);
-      return;
-    }
+    if (!user) { setIsAdmin(false); return; }
+    (async () => {
+      const { data } = await supabase
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", user.id)
+        .eq("role", "admin")
+        .maybeSingle();
+      setIsAdmin(!!data);
+    })();
+  }, [user, profileLoading]);
+
+  useEffect(() => {
+    if (!isAdmin) { setLoading(false); return; }
     const load = async () => {
       setLoading(true);
       let q = supabase
@@ -66,7 +78,7 @@ const AdminSecurityEvents = () => {
       setLoading(false);
     };
     load();
-  }, [isAdmin, profileLoading, severity]);
+  }, [isAdmin, severity]);
 
   const filtered = rows.filter((r) => {
     if (!search.trim()) return true;
@@ -78,7 +90,7 @@ const AdminSecurityEvents = () => {
     );
   });
 
-  if (profileLoading) {
+  if (profileLoading || isAdmin === null) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
