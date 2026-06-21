@@ -1001,8 +1001,8 @@
     "actions": "Akcje"
   },
   "currency": {
-    "symbol": "€",
-    "code": "EUR"
+    "symbol": "zł",
+    "code": "PLN"
   },
   "planFeatures": {
     "fitness": {

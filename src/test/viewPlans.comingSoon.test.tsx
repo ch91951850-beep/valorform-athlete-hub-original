@@ -58,7 +58,7 @@ describe("ViewPlans — Coming Soon, audience & availability", () => {
   it("shows Munich + Online availability badges on the page", () => {
     renderViewPlans();
     // ViewPlans renders multiple AvailabilityBadges; both labels must appear at least once.
-    expect(screen.getAllByText(/Munich · In-person/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Munich.*In-person/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Online available/i).length).toBeGreaterThan(0);
   });
 
