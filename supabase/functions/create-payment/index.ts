@@ -4,6 +4,8 @@
 // - Subscriptions auto-cancel after `monthsCount` months via subscription_data.cancel_at.
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0?target=denonext";
+import { findComingSoonItems } from "../_shared/coming-soon.ts";
+import { logSecurityEvent } from "../_shared/security-log.ts";
 
 const ALLOWED_ORIGINS = [
   "https://xlsfqlezabkohyqoutac.lovableproject.com",
@@ -117,6 +119,23 @@ serve(async (req) => {
       inPersonLocation?: string;
     };
     if (!items?.length || items.length > 50) throw new Error("Invalid items");
+
+    // Defense-in-depth: reject Coming Soon items even if a client bypassed
+    // the CartContext / Checkout client-side guards.
+    const blocked = findComingSoonItems(items);
+    if (blocked.length > 0) {
+      await logSecurityEvent({
+        event_type: "checkout_coming_soon_blocked",
+        severity: "warn",
+        source: "create-payment",
+        request: req,
+        details: { blocked: blocked.map((b) => ({ name: b.name, priceId: b.priceId })) },
+      });
+      return new Response(
+        JSON.stringify({ error: "One or more items are not yet available for purchase (Coming Soon)." }),
+        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      );
+    }
 
     let email: string | undefined;
     if (customerEmail) {
