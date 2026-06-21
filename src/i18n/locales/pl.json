@@ -54,7 +54,7 @@
     },
     "psychology": {
       "title": "Psychologia",
-      "text": "Coaching mentalny budujący pewność siebie, skupienia i zwycięskiej mentalności. Budujemy nawyki, które przetrwają w prawdziwym życiu i uczynią cię zdyscyplinowanym."
+      "text": "Coaching mentalny budujący pewność siebie, skupienie i zwycięską mentalność. Budujemy nawyki, które przetrwają w prawdziwym życiu i uczynią cię zdyscyplinowanym."
     }
   },
   "choosePath": {
@@ -461,7 +461,7 @@
     "fatBenefits": "Identyfikuje nadmiar tłuszczu, który może spowalniać prędkość, zmniejszać wytrzymałość i wpływać na zwinność. Zrozumienie składu ciała pomaga dokładniej śledzić postępy.",
     "fatImpact": "Optymalizacja składu ciała poprawia przyspieszenie, zwinność, wytrzymałość i ogólną efektywność energetyczną.",
     "psychologyBenefits": "Poprawia koncentrację, redukuje stres i wzmacnia odporność pod presją.",
-    "psychologyImpact": "Lepsza podejmowanie decyzji, zwiększona pewność siebie i konsekwencja w treningach i meczach.",
+    "psychologyImpact": "Lepsze podejmowanie decyzji, zwiększona pewność siebie i konsekwencja w treningach i meczach.",
     "performanceBenefits": "Rozwija zdolności fizyczne potrzebne do konkurencyjnej wydajności we wszystkich aspektach twojego sportu.",
     "performanceImpactDesc": "Zwiększa przyspieszenie, prędkość maksymalną, wytrzymałość i ogólną wydajność sportową.",
     "vo2Benefits": "Twój VO2 Max jest jednym z najsilniejszych predyktorów wydajności wytrzymałościowej i ogólnego zdrowia układu krążenia.",
@@ -556,7 +556,7 @@
     "loggingIn": "Logowanie...",
     "creatingAccount": "Tworzenie konta...",
     "sending": "Wysyłanie...",
-    "passwordMinLength": "Min. długość",
+    "passwordMinLength": "Minimum 6 znaków",
     "loginSuccess": "Logowanie pomyślne!",
     "welcomeBackMsg": "Witaj ponownie!",
     "accountCreated": "Konto utworzone!",
@@ -573,7 +573,7 @@
     "rememberMe": "Zapamiętaj mnie",
     "showPassword": "Pokaż hasło",
     "hidePassword": "Ukryj hasło",
-    "orContinueWith": "Kontynuuj z",
+    "orContinueWith": "lub kontynuuj z",
     "continueWithGoogle": "Kontynuuj z Google",
     "verifyingEmail": "Weryfikacja e-maila...",
     "emailVerified": "E-mail zweryfikowany!",
