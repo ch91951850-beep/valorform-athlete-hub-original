@@ -12,6 +12,7 @@ import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Loader2, CreditCard, Trash2 } from "lucide-react";
 import { getStripePriceId, normalizeDuration, normalizePackType, resolvePlan, SERVICE_PRICES } from "@/lib/stripePrices";
+import { isComingSoonId } from "@/lib/comingSoon";
 import { z } from "zod";
 import { useTranslation } from "react-i18next";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
@@ -91,6 +92,16 @@ const Checkout = () => {
     const phoneResult = phoneSchema.safeParse(phone);
     if (!emailResult.success || !nameResult.success || !phoneResult.success) return;
 
+    // Defense-in-depth: refuse to start checkout if any Coming Soon item slipped through.
+    const comingSoon = items.filter((i) => isComingSoonId(i.id));
+    if (comingSoon.length > 0) {
+      toast({
+        title: "Some items are not yet available",
+        description: `Please remove: ${comingSoon.map((i) => i.name).join(", ")}`,
+        variant: "destructive",
+      });
+      return;
+    }
 
     const validatedEmail = emailResult.data;
 
