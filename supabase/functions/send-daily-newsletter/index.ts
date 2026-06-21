@@ -158,16 +158,18 @@ serve(async (req) => {
       const r = await sendOne(s.email, topic, tip);
       if (r.ok) {
         sent++;
-        await sb.from("newsletter_subscribers")
+        // Fetch current count, then increment + store last topic.
+        const { data: row } = await sb
+          .from("newsletter_subscribers")
+          .select("topics_sent_count")
+          .eq("id", s.id)
+          .single();
+        await sb
+          .from("newsletter_subscribers")
           .update({
             last_topic_sent: topic,
-            topics_sent_count: (await sb.from("newsletter_subscribers")
-              .select("topics_sent_count").eq("id", s.id).single()).data?.topics_sent_count ?? 0,
+            topics_sent_count: (row?.topics_sent_count ?? 0) + 1,
           })
-          .eq("id", s.id);
-        await sb.rpc; // no-op to keep style
-        await sb.from("newsletter_subscribers")
-          .update({ last_topic_sent: topic })
           .eq("id", s.id);
       } else {
         failed++;
