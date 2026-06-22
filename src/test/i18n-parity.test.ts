@@ -45,4 +45,19 @@ describe("i18n key parity (DE / EN / NL)", () => {
   it("NL navigation translates 'Case Study'", () => {
     expect(flatNl["nav.caseStudy"]).toBe("Praktijkvoorbeeld");
   });
+
+  it("DE uses 'Individualtraining' (not 'Einzelcoaching') everywhere", () => {
+    const offenders = Object.entries(flatDe).filter(([, v]) => /Einzelcoaching/i.test(v));
+    expect(offenders, `DE strings still using 'Einzelcoaching':\n${offenders.map(([k]) => k).join("\n")}`).toEqual([]);
+  });
+
+  it("DE football coaching label is 'Fußball Individualtraining'", () => {
+    expect(flatDe["viewPlans.footballTraining"]).toBe("Fußball Individualtraining");
+    expect(flatDe["services.footballTraining"]).toBe("Fußball Individualtraining");
+  });
+
+  it("DE athletic training label is 'Athletiktraining'", () => {
+    expect(flatDe["services.athleticTraining"]).toBe("Athletiktraining");
+    expect(flatDe["viewPlans.athleticIndividualCoaching"]).toBe("Athletiktraining");
+  });
 });
