@@ -120,7 +120,7 @@ const ViewPlans = () => {
             {t("viewPlans.subtitle")}
           </p>
           <p className="text-center text-foreground/90 text-base md:text-lg mb-6 max-w-3xl mx-auto">
-            Choose the coaching option that best fits your goals. Football and Athletic Individual Coaching take place in Munich (in-person). Fitness Enthusiast and Elite Athlete programmes are available in-person in Munich or fully online worldwide.
+            {t("viewPlans.coachingIntro")}
           </p>
           <div className="flex justify-center mb-16">
             <AvailabilityBadges inPerson online />
