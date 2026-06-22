@@ -207,7 +207,7 @@ const ViewPlans = () => {
           {/* Football Individual Coaching */}
           <div className="mb-20">
             <div className="text-center mb-4">
-              <h2 className="text-4xl font-bold text-primary mb-2">Football Individual Coaching</h2>
+              <h2 className="text-4xl font-bold text-primary mb-2">{t("viewPlans.footballTraining")}</h2>
               <p className="text-muted-foreground">{t("viewPlans.footballSubtitle")}</p>
             </div>
             <AvailabilityBadges inPerson />
