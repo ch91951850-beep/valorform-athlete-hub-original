@@ -135,7 +135,7 @@ const ViewPlans = () => {
                 </h2>
                 <AvailabilityBadges inPerson online />
                 <p className="text-sm text-muted-foreground mb-3">
-                  Who it's for: fitness enthusiasts building sustainable habits and elite athletes targeting peak performance — flexible 1:1 coaching, online or in Munich.
+                  {t("viewPlans.fitnessEliteWho")}
                 </p>
                 <p className="text-muted-foreground mb-6">
                   {t("viewPlans.uponRequest", "Available upon request")}
