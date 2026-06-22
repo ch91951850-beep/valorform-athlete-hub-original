@@ -9,16 +9,16 @@
     "newsletter": "Newsletter",
     "fitnessEnthusiasts": "Fitness-Enthusiasten",
     "eliteAthletes": "Elite-Athleten",
-    "footballTraining": "Fußball Einzelcoaching",
+    "footballTraining": "Fußball Individualtraining",
     "user": "Benutzer",
     "dashboard": "Dashboard",
     "settings": "Einstellungen",
     "myAccount": "Mein Konto"
   },
   "services": {
-    "athleticTraining": "Athletik Einzelcoaching",
+    "athleticTraining": "Athletiktraining",
     "fatAnalysis": "Fettanalyse",
-    "footballTraining": "Fußball Einzelcoaching",
+    "footballTraining": "Fußball Individualtraining",
     "fullBodyWeight": "Gesamtkörpergewicht",
     "gymTraining": "Fitnesstraining",
     "lactateTest": "Laktattest",
@@ -222,7 +222,7 @@
     "eliteSubtitle": "Maximale Leistungsoptimierung",
     "eliteTraining": "Elite-Trainingsplan (1 Präsenzsitzung/Komponente/Woche)",
     "premiumElite": "Premium-Elite-Pläne",
-    "footballTraining": "Fußball Einzelcoaching",
+    "footballTraining": "Fußball Individualtraining",
     "footballSubtitle": "Sportspezifische 45-Min-Einheiten — München vor Ort",
     "soloAthlete": "Solo-Athlet-Paket",
     "dualAthlete": "Dual-Athlet-Paket",
@@ -287,7 +287,17 @@
       "everythingIn2": "Alles aus 2 Paketen",
       "psychologySupport": "Psychologische Unterstützung",
       "completeTracking": "Vollständiges Tracking"
-    }
+    },
+    "assessmentsTesting": "Assessments & Tests",
+    "assessmentsTestingSubtitle": "Individuelle Beurteilungen und labortaugliche Leistungstests.",
+    "athleticIndividualCoaching": "Athletiktraining",
+    "athleticIndividualCoachingSubtitle": "Sportartübergreifende athletische Leistung — Schnelligkeit, Kraft, Agilität, Kondition.",
+    "coachingIntro": "Wähle die Coaching-Option, die am besten zu deinen Zielen passt. Fußball- und Athletik-Individualtraining finden in München (vor Ort) statt. Programme für Fitness-Enthusiasten und Elite-Athleten sind vor Ort in München oder vollständig online weltweit verfügbar.",
+    "athleticSolo": "Solo-Athlet",
+    "athleticDual": "Dual Force (2 Athleten)",
+    "athleticTrio": "Elite Trio (3 Athleten)",
+    "fitnessEliteWho": "Für wen: Fitness-Enthusiasten, die nachhaltige Gewohnheiten aufbauen, und Elite-Athleten, die Höchstleistung anstreben — flexibles 1:1-Coaching, online oder in München.",
+    "teamWho": "Für wen: Vereine, Akademien und Organisationen, die maßgeschneiderte Team-Performance-Programme benötigen."
   },
   "categories": {
     "fitnessEnthusiasts": {
@@ -1025,7 +1035,7 @@
       "tacticalIdentity": "Taktischer Identitätsaufbau",
       "45minSessions": "45-Minuten-Einheiten",
       "onePerWeek": "1 Einheit pro Woche",
-      "individualCoaching": "Einzelcoaching",
+      "individualCoaching": "Individualtraining",
       "personalizedDrills": "Personalisierte Übungen",
       "trainerSuggestions": "Trainervorschläge inklusive",
       "twoAthletes": "Training für 2 Athleten",

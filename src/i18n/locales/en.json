@@ -287,7 +287,17 @@
       "everythingIn2": "Everything in 2 Packs",
       "psychologySupport": "Psychology Support",
       "completeTracking": "Complete Tracking"
-    }
+    },
+    "assessmentsTesting": "Assessments & Testing",
+    "assessmentsTestingSubtitle": "Individual assessments and lab-grade performance tests.",
+    "athleticIndividualCoaching": "Athletic Individual Coaching",
+    "athleticIndividualCoachingSubtitle": "Sport-agnostic athletic performance — speed, power, agility, conditioning.",
+    "coachingIntro": "Choose the coaching option that best fits your goals. Football and Athletic Individual Coaching take place in Munich (in-person). Fitness Enthusiast and Elite Athlete programmes are available in-person in Munich or fully online worldwide.",
+    "athleticSolo": "Solo Athlete",
+    "athleticDual": "Dual Force (2 athletes)",
+    "athleticTrio": "Elite Trio (3 athletes)",
+    "fitnessEliteWho": "Who it's for: fitness enthusiasts building sustainable habits and elite athletes targeting peak performance — flexible 1:1 coaching, online or in Munich.",
+    "teamWho": "Who it's for: clubs, academies, and organisations needing custom team performance programmes."
   },
   "categories": {
     "fitnessEnthusiasts": {

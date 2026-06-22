@@ -16,7 +16,7 @@
     "myAccount": "Mijn account"
   },
   "services": {
-    "athleticTraining": "Atletische Training",
+    "athleticTraining": "Atletiektraining",
     "fatAnalysis": "Vetanalyse",
     "footballTraining": "Voetbaltraining",
     "fullBodyWeight": "Lichaamsgewicht",
@@ -287,7 +287,17 @@
       "everythingIn2": "Alles uit 2 Pakketten",
       "psychologySupport": "Psychologische ondersteuning",
       "completeTracking": "Volledige tracking"
-    }
+    },
+    "assessmentsTesting": "Assessments & Testen",
+    "assessmentsTestingSubtitle": "Individuele beoordelingen en prestatietests van laboratoriumkwaliteit.",
+    "athleticIndividualCoaching": "Atletiek Individuele Coaching",
+    "athleticIndividualCoachingSubtitle": "Sport-agnostische atletische prestaties — snelheid, kracht, behendigheid, conditie.",
+    "coachingIntro": "Kies de coachingoptie die het beste bij jouw doelen past. Voetbal- en Atletiek Individuele Coaching vinden plaats in München (persoonlijk). Programma's voor Fitness Enthousiastelingen en Elite Sporters zijn beschikbaar in München of volledig online wereldwijd.",
+    "athleticSolo": "Solo Sporter",
+    "athleticDual": "Dual Force (2 sporters)",
+    "athleticTrio": "Elite Trio (3 sporters)",
+    "fitnessEliteWho": "Voor wie: fitness enthousiastelingen die duurzame gewoonten opbouwen en elite sporters die topprestaties nastreven — flexibele 1:1-coaching, online of in München.",
+    "teamWho": "Voor wie: clubs, academies en organisaties die maatwerk team-prestatieprogramma's nodig hebben."
   },
   "categories": {
     "fitnessEnthusiasts": {

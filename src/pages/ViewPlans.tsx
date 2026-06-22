@@ -120,7 +120,7 @@ const ViewPlans = () => {
             {t("viewPlans.subtitle")}
           </p>
           <p className="text-center text-foreground/90 text-base md:text-lg mb-6 max-w-3xl mx-auto">
-            Choose the coaching option that best fits your goals. Football and Athletic Individual Coaching take place in Munich (in-person). Fitness Enthusiast and Elite Athlete programmes are available in-person in Munich or fully online worldwide.
+            {t("viewPlans.coachingIntro")}
           </p>
           <div className="flex justify-center mb-16">
             <AvailabilityBadges inPerson online />
@@ -135,7 +135,7 @@ const ViewPlans = () => {
                 </h2>
                 <AvailabilityBadges inPerson online />
                 <p className="text-sm text-muted-foreground mb-3">
-                  Who it's for: fitness enthusiasts building sustainable habits and elite athletes targeting peak performance — flexible 1:1 coaching, online or in Munich.
+                  {t("viewPlans.fitnessEliteWho")}
                 </p>
                 <p className="text-muted-foreground mb-6">
                   {t("viewPlans.uponRequest", "Available upon request")}
@@ -152,8 +152,8 @@ const ViewPlans = () => {
           {/* Assessments & Testing */}
           <div className="mb-20">
             <div className="text-center mb-4">
-              <h2 className="text-4xl font-bold text-primary mb-2">Assessments & Testing</h2>
-              <p className="text-muted-foreground">Individual assessments and lab-grade performance tests.</p>
+              <h2 className="text-4xl font-bold text-primary mb-2">{t("viewPlans.assessmentsTesting")}</h2>
+              <p className="text-muted-foreground">{t("viewPlans.assessmentsTestingSubtitle")}</p>
             </div>
             <AvailabilityBadges inPerson />
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
@@ -207,7 +207,7 @@ const ViewPlans = () => {
           {/* Football Individual Coaching */}
           <div className="mb-20">
             <div className="text-center mb-4">
-              <h2 className="text-4xl font-bold text-primary mb-2">Football Individual Coaching</h2>
+              <h2 className="text-4xl font-bold text-primary mb-2">{t("viewPlans.footballTraining")}</h2>
               <p className="text-muted-foreground">{t("viewPlans.footballSubtitle")}</p>
             </div>
             <AvailabilityBadges inPerson />
@@ -262,15 +262,15 @@ const ViewPlans = () => {
           {/* Athletic Individual Coaching */}
           <div className="mb-20">
             <div className="text-center mb-4">
-              <h2 className="text-4xl font-bold text-primary mb-2">Athletic Individual Coaching</h2>
-              <p className="text-muted-foreground">Sport-agnostic athletic performance — speed, power, agility, conditioning.</p>
+              <h2 className="text-4xl font-bold text-primary mb-2">{t("viewPlans.athleticIndividualCoaching")}</h2>
+              <p className="text-muted-foreground">{t("viewPlans.athleticIndividualCoachingSubtitle")}</p>
             </div>
             <AvailabilityBadges inPerson />
 
             {([
-              { key: "Solo", title: "Solo Athlete", packs: athleticSoloPacks, packType: "Solo Athlete Pack", prefix: "athletic-solo" },
-              { key: "Dual", title: "Dual Force (2 athletes)", packs: athleticDualPacks, packType: "Dual Force Pack (2 athletes)", prefix: "athletic-dual" },
-              { key: "Trio", title: "Elite Trio (3 athletes)", packs: athleticTrioPacks, packType: "Elite Trio Pack (3 athletes)", prefix: "athletic-trio" },
+              { key: "Solo", title: t("viewPlans.athleticSolo"), packs: athleticSoloPacks, packType: "Solo Athlete Pack", prefix: "athletic-solo" },
+              { key: "Dual", title: t("viewPlans.athleticDual"), packs: athleticDualPacks, packType: "Dual Force Pack (2 athletes)", prefix: "athletic-dual" },
+              { key: "Trio", title: t("viewPlans.athleticTrio"), packs: athleticTrioPacks, packType: "Elite Trio Pack (3 athletes)", prefix: "athletic-trio" },
             ] as const).map((tier) => (
               <div key={tier.prefix} className="mb-8">
                 <h3 className="text-xl font-bold text-center mb-1 text-foreground">{tier.title}</h3>
@@ -326,7 +326,7 @@ const ViewPlans = () => {
                 <CardContent className="p-8 text-center">
                   <h3 className="text-3xl font-bold text-primary mb-2">{t("viewPlans.uponRequest")}</h3>
                   <p className="text-sm text-muted-foreground mb-4">
-                    Who it's for: clubs, academies, and organisations needing custom team performance programmes.
+                    {t("viewPlans.teamWho")}
                   </p>
                   <p className="text-muted-foreground mb-6">
                     {t("viewPlans.customPackages")}
