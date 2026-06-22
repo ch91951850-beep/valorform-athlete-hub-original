@@ -287,7 +287,17 @@
       "everythingIn2": "Wszystko z 2 Pakietów",
       "psychologySupport": "Wsparcie psychologiczne",
       "completeTracking": "Pełne śledzenie"
-    }
+    },
+    "assessmentsTesting": "Oceny i testy",
+    "assessmentsTestingSubtitle": "Indywidualne oceny i testy wydolnościowe na poziomie laboratoryjnym.",
+    "athleticIndividualCoaching": "Indywidualny trening atletyczny",
+    "athleticIndividualCoachingSubtitle": "Atletyczna wydolność niezależna od dyscypliny — szybkość, moc, zwinność, kondycja.",
+    "coachingIntro": "Wybierz opcję coachingu najlepiej dopasowaną do Twoich celów. Indywidualny trening piłkarski i atletyczny odbywają się w Monachium (stacjonarnie). Programy dla Entuzjastów Fitness i Elitarnych Sportowców są dostępne stacjonarnie w Monachium lub w pełni online na całym świecie.",
+    "athleticSolo": "Solo Sportowiec",
+    "athleticDual": "Dual Force (2 sportowców)",
+    "athleticTrio": "Elite Trio (3 sportowców)",
+    "fitnessEliteWho": "Dla kogo: entuzjastów fitness budujących trwałe nawyki i elitarnych sportowców dążących do szczytowej formy — elastyczny coaching 1:1, online lub w Monachium.",
+    "teamWho": "Dla kogo: klubów, akademii i organizacji potrzebujących indywidualnych programów wydolnościowych dla zespołów."
   },
   "categories": {
     "fitnessEnthusiasts": {
