@@ -152,8 +152,8 @@ const ViewPlans = () => {
           {/* Assessments & Testing */}
           <div className="mb-20">
             <div className="text-center mb-4">
-              <h2 className="text-4xl font-bold text-primary mb-2">Assessments & Testing</h2>
-              <p className="text-muted-foreground">Individual assessments and lab-grade performance tests.</p>
+              <h2 className="text-4xl font-bold text-primary mb-2">{t("viewPlans.assessmentsTesting")}</h2>
+              <p className="text-muted-foreground">{t("viewPlans.assessmentsTestingSubtitle")}</p>
             </div>
             <AvailabilityBadges inPerson />
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
