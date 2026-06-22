@@ -326,7 +326,7 @@ const ViewPlans = () => {
                 <CardContent className="p-8 text-center">
                   <h3 className="text-3xl font-bold text-primary mb-2">{t("viewPlans.uponRequest")}</h3>
                   <p className="text-sm text-muted-foreground mb-4">
-                    Who it's for: clubs, academies, and organisations needing custom team performance programmes.
+                    {t("viewPlans.teamWho")}
                   </p>
                   <p className="text-muted-foreground mb-6">
                     {t("viewPlans.customPackages")}
