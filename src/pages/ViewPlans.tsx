@@ -262,15 +262,15 @@ const ViewPlans = () => {
           {/* Athletic Individual Coaching */}
           <div className="mb-20">
             <div className="text-center mb-4">
-              <h2 className="text-4xl font-bold text-primary mb-2">Athletic Individual Coaching</h2>
-              <p className="text-muted-foreground">Sport-agnostic athletic performance — speed, power, agility, conditioning.</p>
+              <h2 className="text-4xl font-bold text-primary mb-2">{t("viewPlans.athleticIndividualCoaching")}</h2>
+              <p className="text-muted-foreground">{t("viewPlans.athleticIndividualCoachingSubtitle")}</p>
             </div>
             <AvailabilityBadges inPerson />
 
             {([
-              { key: "Solo", title: "Solo Athlete", packs: athleticSoloPacks, packType: "Solo Athlete Pack", prefix: "athletic-solo" },
-              { key: "Dual", title: "Dual Force (2 athletes)", packs: athleticDualPacks, packType: "Dual Force Pack (2 athletes)", prefix: "athletic-dual" },
-              { key: "Trio", title: "Elite Trio (3 athletes)", packs: athleticTrioPacks, packType: "Elite Trio Pack (3 athletes)", prefix: "athletic-trio" },
+              { key: "Solo", title: t("viewPlans.athleticSolo"), packs: athleticSoloPacks, packType: "Solo Athlete Pack", prefix: "athletic-solo" },
+              { key: "Dual", title: t("viewPlans.athleticDual"), packs: athleticDualPacks, packType: "Dual Force Pack (2 athletes)", prefix: "athletic-dual" },
+              { key: "Trio", title: t("viewPlans.athleticTrio"), packs: athleticTrioPacks, packType: "Elite Trio Pack (3 athletes)", prefix: "athletic-trio" },
             ] as const).map((tier) => (
               <div key={tier.prefix} className="mb-8">
                 <h3 className="text-xl font-bold text-center mb-1 text-foreground">{tier.title}</h3>
