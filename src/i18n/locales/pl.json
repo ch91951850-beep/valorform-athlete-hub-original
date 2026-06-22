@@ -1076,5 +1076,15 @@
     "categories": "Kategorie",
     "services": "Usługi",
     "account": "Konto"
+  },
+  "categoryPricing": {
+    "pricing": "Cennik",
+    "addToCart": "Dodaj do koszyka",
+    "saveVsSolo": "Oszczędź {{amount}} vs Solo",
+    "perSession": "za sesję",
+    "twoPerSession": "2 sportowców na sesję",
+    "threePerSession": "3 sportowców na sesję",
+    "haveQuestions": "Masz pytania?",
+    "notSureWhichPack": "Nie wiesz, który pakiet wybrać? Napisz do nas, doradzimy."
   }
 }
