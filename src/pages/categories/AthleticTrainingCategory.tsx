@@ -11,11 +11,13 @@ import { useEffect } from "react";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 import { SEO } from "@/components/SEO";
 import { EvaluationAddOnCard } from "@/components/EvaluationAddOnCard";
+import { useTranslation } from "react-i18next";
 
 const AthleticTrainingCategory = () => {
   const { toast } = useToast();
   const { addItem } = useCart();
   const { formatPrice } = useCurrencyFormat();
+  const { t } = useTranslation();
 
   useEffect(() => {
     if (window.location.hash === "#pricing") {
@@ -25,7 +27,6 @@ const AthleticTrainingCategory = () => {
     }
   }, []);
 
-  // EUR base prices
   const soloPricing = [
     { name: "1 Session", gbp: 95 },
     { name: "5 Pack", gbp: 449, savingsGbp: 26 },
@@ -67,12 +68,14 @@ const AthleticTrainingCategory = () => {
           <h4 className="font-semibold text-foreground mb-2">{item.name}</h4>
           <p className="text-3xl font-bold text-primary mb-1">{formatPrice(item.gbp)}</p>
           {item.savingsGbp ? (
-            <p className="text-sm text-green-500 font-semibold mb-3">Save {formatPrice(item.savingsGbp)} vs Solo</p>
+            <p className="text-sm text-green-500 font-semibold mb-3">
+              {t("categoryPricing.saveVsSolo", { amount: formatPrice(item.savingsGbp) })}
+            </p>
           ) : (
-            <p className="mb-3">{item.name === "1 Session" ? <span className="text-xs text-muted-foreground">per session</span> : null}</p>
+            <p className="mb-3">{item.name === "1 Session" ? <span className="text-xs text-muted-foreground">{t("categoryPricing.perSession")}</span> : null}</p>
           )}
           <Button size="sm" className="w-full" onClick={() => handleAddToCart(`${prefix} ${item.name}`, item.name, `£${item.gbp}`)}>
-            Add to cart
+            {t("categoryPricing.addToCart")}
           </Button>
         </div>
       ))}
@@ -100,11 +103,11 @@ const AthleticTrainingCategory = () => {
 
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-4xl">
-          <h1 className="text-5xl md:text-6xl font-bold mb-6 text-foreground">Athletic Training</h1>
+          <h1 className="text-5xl md:text-6xl font-bold mb-6 text-foreground">{t("services.athleticTraining")}</h1>
 
           <img
             src={athleticImage}
-            alt="Athletic Training"
+            alt={t("services.athleticTraining")}
             width={1024}
             height={576}
             loading="lazy"
@@ -136,11 +139,11 @@ const AthleticTrainingCategory = () => {
           <div className="mb-8">
             <EvaluationAddOnCard />
           </div>
-          <h2 id="pricing" className="text-3xl font-bold mb-8 text-center text-foreground">Pricing</h2>
+          <h2 id="pricing" className="text-3xl font-bold mb-8 text-center text-foreground">{t("categoryPricing.pricing")}</h2>
 
           <Card className="bg-card border-border mb-8">
             <CardContent className="p-8">
-              <h3 className="text-2xl font-bold mb-4 text-foreground">Solo Athlete</h3>
+              <h3 className="text-2xl font-bold mb-4 text-foreground">{t("viewPlans.athleticSolo")}</h3>
               <p className="text-muted-foreground mb-6">1-on-1 athletic performance coaching.</p>
               {renderGrid(soloPricing, "Athletic Solo")}
             </CardContent>
@@ -149,7 +152,7 @@ const AthleticTrainingCategory = () => {
           <Card className="bg-card border-border mb-8">
             <CardContent className="p-8">
               <h3 className="text-2xl font-bold mb-2 text-foreground">Dual Force</h3>
-              <p className="text-sm text-primary font-semibold mb-4">2 athletes per session</p>
+              <p className="text-sm text-primary font-semibold mb-4">{t("categoryPricing.twoPerSession")}</p>
               <p className="text-muted-foreground mb-6">Train with a partner — split the price-per-person, keep the focus.</p>
               {renderGrid(dualForcePricing, "Athletic Dual")}
             </CardContent>
@@ -158,21 +161,17 @@ const AthleticTrainingCategory = () => {
           <Card className="bg-card border-border mb-8">
             <CardContent className="p-8">
               <h3 className="text-2xl font-bold mb-2 text-foreground">Elite Trio</h3>
-              <p className="text-sm text-primary font-semibold mb-4">3 athletes per session</p>
+              <p className="text-sm text-primary font-semibold mb-4">{t("categoryPricing.threePerSession")}</p>
               <p className="text-muted-foreground mb-6">Small-group athletic training with maximum coach attention.</p>
               {renderGrid(eliteTrioPricing, "Athletic Trio")}
             </CardContent>
           </Card>
 
-          <h2 className="text-3xl font-bold mb-4 text-center text-foreground">Have questions?</h2>
+          <h2 className="text-3xl font-bold mb-4 text-center text-foreground">{t("categoryPricing.haveQuestions")}</h2>
           <p className="text-center text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Not sure which pack fits? Drop us a message and we'll guide you.
+            {t("categoryPricing.notSureWhichPack")}
           </p>
-          <Card className="bg-card border-border">
-            <CardContent className="p-8">
-              <ContactForm showCategorySelection={true} />
-            </CardContent>
-          </Card>
+          <ContactForm />
         </div>
       </div>
 

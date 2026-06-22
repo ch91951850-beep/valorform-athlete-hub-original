@@ -1076,5 +1076,15 @@
     "categories": "Categorieën",
     "services": "Diensten",
     "account": "Account"
+  },
+  "categoryPricing": {
+    "pricing": "Prijzen",
+    "addToCart": "In winkelwagen",
+    "saveVsSolo": "Bespaar {{amount}} t.o.v. Solo",
+    "perSession": "per sessie",
+    "twoPerSession": "2 sporters per sessie",
+    "threePerSession": "3 sporters per sessie",
+    "haveQuestions": "Vragen?",
+    "notSureWhichPack": "Weet je niet welk pakket past? Stuur ons een bericht en we helpen je verder."
   }
 }

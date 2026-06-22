@@ -1076,5 +1076,15 @@
     "client": "Kunde",
     "status": "Status",
     "actions": "Aktionen"
+  },
+  "categoryPricing": {
+    "pricing": "Preise",
+    "addToCart": "In den Warenkorb",
+    "saveVsSolo": "Spare {{amount}} ggü. Solo",
+    "perSession": "pro Einheit",
+    "twoPerSession": "2 Athleten pro Einheit",
+    "threePerSession": "3 Athleten pro Einheit",
+    "haveQuestions": "Hast du Fragen?",
+    "notSureWhichPack": "Nicht sicher, welches Paket passt? Schreib uns – wir beraten dich."
   }
 }

@@ -1076,5 +1076,15 @@
     "categories": "Categories",
     "services": "Services",
     "account": "Account"
+  },
+  "categoryPricing": {
+    "pricing": "Pricing",
+    "addToCart": "Add to cart",
+    "saveVsSolo": "Save {{amount}} vs Solo",
+    "perSession": "per session",
+    "twoPerSession": "2 athletes per session",
+    "threePerSession": "3 athletes per session",
+    "haveQuestions": "Have questions?",
+    "notSureWhichPack": "Not sure which pack fits? Drop us a message and we'll guide you."
   }
 }
