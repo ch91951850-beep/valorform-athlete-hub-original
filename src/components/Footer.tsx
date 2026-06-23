@@ -51,7 +51,7 @@ export const Footer = () => {
             <h3 className="text-lg font-bold text-foreground mb-4">{t('footer.followUs')}</h3>
             <div className="flex gap-4">
               <a
-                href="https://youtube.com"
+                href="https://www.youtube.com/@Valorform"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-colors"
@@ -60,7 +60,7 @@ export const Footer = () => {
                 <Youtube className="h-5 w-5" />
               </a>
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/valorform_performance/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-colors"
