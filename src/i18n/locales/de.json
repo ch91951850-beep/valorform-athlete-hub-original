@@ -297,7 +297,49 @@
     "athleticDual": "Dual Force (2 Athleten)",
     "athleticTrio": "Elite Trio (3 Athleten)",
     "fitnessEliteWho": "Für wen: Fitness-Enthusiasten, die nachhaltige Gewohnheiten aufbauen, und Elite-Athleten, die Höchstleistung anstreben — flexibles 1:1-Coaching, online oder in München.",
-    "teamWho": "Für wen: Vereine, Akademien und Organisationen, die maßgeschneiderte Team-Performance-Programme benötigen."
+    "teamWho": "Für wen: Vereine, Akademien und Organisationen, die maßgeschneiderte Team-Performance-Programme benötigen.",
+    "singleSession": "Einzelsitzung",
+    "footballAudience": {
+      "solo": "Für 1 Spieler – vollständig individuelles Coaching und schnellster Fortschritt.",
+      "dual": "Für 2 Spieler ähnlichen Alters und Niveaus – trainiere mit einem Partner und spare.",
+      "trio": "Für 3 Spieler – Kleingruppen-Intensität mit maximaler Ersparnis.",
+      "striker": "Für Stürmer – Fokus auf Abschluss, Bewegung und Torgefahr."
+    },
+    "athleticAudience": {
+      "solo": "Für einen Athleten – 1:1 sportartübergreifende athletische Entwicklung.",
+      "dual": "Für 2 Athleten, die gemeinsam trainieren – gleiches Alter und ähnliches Niveau.",
+      "trio": "Für Kleingruppen von 3 – gemeinsame Intensität, individuelles Feedback."
+    },
+    "assessments": {
+      "bodyComp": {
+        "name": "Körperzusammensetzungs-Analyse",
+        "audience": "Für alle, die eine präzise Ausgangsbasis ihrer Körperzusammensetzung möchten."
+      },
+      "evaluation": {
+        "name": "Leistungsdiagnostik",
+        "audience": "Erstkunden – legt Trainingsrichtung und Ziele fest."
+      },
+      "fatAnalysis": {
+        "name": "Fettanalyse + Bericht",
+        "audience": "Kunden, die Veränderungen des Körperfetts mit schriftlichem Bericht verfolgen."
+      },
+      "fullEval": {
+        "name": "Vollständige athletische Evaluation (60 Min.)",
+        "audience": "Athleten, die ein komplettes Bewegungs- und Leistungs-Screening möchten."
+      },
+      "lactateVo2": {
+        "name": "Laktat- + VO₂-Max-Test",
+        "audience": "Ausdauerathleten, die Trainingszonen in Laborqualität suchen."
+      },
+      "lactate": {
+        "name": "Laktattest",
+        "audience": "Läufer/Radfahrer, die ein Laktatschwellen-Profil möchten."
+      },
+      "perfDiag": {
+        "name": "Leistungsdiagnostik",
+        "audience": "Athleten, die limitierende Faktoren und nächste Schritte identifizieren."
+      }
+    }
   },
   "categories": {
     "fitnessEnthusiasts": {
@@ -1086,5 +1128,135 @@
     "threePerSession": "3 Athleten pro Einheit",
     "haveQuestions": "Hast du Fragen?",
     "notSureWhichPack": "Nicht sicher, welches Paket passt? Schreib uns – wir beraten dich."
+  },
+  "availability": {
+    "inPersonMunich": "München & Umgebung · vor Ort",
+    "online": "Online verfügbar"
+  },
+  "serviceIncludes": {
+    "title": "Was enthalten ist",
+    "body-composition": {
+      "heading": "Körperzusammensetzungs-Analyse",
+      "bullets": [
+        "Präzise Bestimmung der Körperzusammensetzung",
+        "Bewertung von Fett- und Magermasse",
+        "Ausgangsbasis für Fortschrittskontrolle",
+        "Professioneller Messbericht"
+      ]
+    },
+    "evaluation": {
+      "heading": "Leistungsdiagnostik",
+      "bullets": [
+        "Trainings- und Leistungsanalyse",
+        "Bewegungs-Screening",
+        "Ziel- und Bedarfsanalyse",
+        "Individuelle Empfehlungen"
+      ]
+    },
+    "fat-analysis": {
+      "heading": "Fettanalyse + Bericht",
+      "bullets": [
+        "Detaillierte Körperfettanalyse",
+        "Umfassender Ergebnisbericht",
+        "Wichtigste Verbesserungsbereiche identifiziert",
+        "Umsetzbare Empfehlungen"
+      ]
+    },
+    "full-body-weight": {
+      "heading": "Ganzkörper-Gewichtsanalyse",
+      "bullets": [
+        "Körpergewicht",
+        "Körperfettanteil",
+        "Muskelmasse",
+        "Magere Körpermasse",
+        "Körperwasseranteil",
+        "Knochenmasse",
+        "Grundumsatz (BMR)",
+        "Viszeraler Fettanteil",
+        "Body-Mass-Index (BMI)"
+      ]
+    },
+    "lactate-vo2": {
+      "heading": "Laktat- + VO₂-Max-Test",
+      "bullets": [
+        "Ausdauertests auf Laborniveau",
+        "Bestimmung der Laktatschwelle",
+        "VO₂-Max-Messung",
+        "Personalisierte Trainingszonen-Empfehlungen"
+      ]
+    },
+    "lactate-test": {
+      "heading": "Laktattest",
+      "bullets": [
+        "Analyse der Laktatschwelle",
+        "Individuelle Trainingszonen",
+        "Einblicke in die Ausdauerleistung",
+        "Datenbasierte Trainingsempfehlungen"
+      ]
+    },
+    "vo2-max": {
+      "heading": "VO₂-Max-Test",
+      "bullets": [
+        "Messung der maximalen Sauerstoffaufnahme",
+        "Benchmarking der aeroben Kapazität",
+        "Zuordnung der Trainingsintensitätszonen",
+        "Personalisierte Ausdauerempfehlungen"
+      ]
+    },
+    "performance-diagnostic": {
+      "heading": "Leistungsdiagnostik",
+      "bullets": [
+        "Athletisches Leistungsscreening",
+        "Identifikation limitierender Faktoren",
+        "Individuelle Entwicklungs-Roadmap",
+        "Sofort umsetzbare Coaching-Empfehlungen"
+      ]
+    },
+    "football-training": {
+      "heading": "Fußballtraining",
+      "bullets": [
+        "Entwicklung technischer Fähigkeiten",
+        "Passspiel, Torschuss und Ballkontrolle",
+        "Positionsspezifisches Training",
+        "Entscheidungsfindung unter Druck",
+        "Spielnahe Übungen",
+        "Individuelles Leistungsfeedback"
+      ]
+    },
+    "athletic-training": {
+      "heading": "Athletiktraining",
+      "bullets": [
+        "Sportartspezifische athletische Entwicklung",
+        "Schnelligkeits-, Beschleunigungs- und Agilitätstraining",
+        "Entwicklung von Kraft und Explosivität",
+        "Kraft und Kondition",
+        "Strategien zur Verletzungsprävention",
+        "Individuelles Coaching und Programmierung"
+      ]
+    },
+    "team-training": {
+      "heading": "Mannschaftstraining",
+      "bullets": [
+        "Maßgeschneiderte Teamleistungs-Programme",
+        "Schnelligkeit, Agilität und Kondition",
+        "Positionsspezifische athletische Vorbereitung",
+        "Vorbereitungs- und Saisontraining",
+        "Leistungstests und Monitoring",
+        "Flexible Lösungen für Vereine und Organisationen"
+      ]
+    }
+  },
+  "athleticCategory": {
+    "whatItIs": "Was es ist",
+    "whatItIsText": "Sportartübergreifendes athletisches Leistungstraining mit Fokus auf Schnelligkeit, Kraft, Agilität und Kondition. Die Einheiten verbinden Krafttraining im Studio mit Sprintmechanik auf der Bahn und Übungen zur Bewegungsqualität. Athletiktraining umfasst zudem die Analyse von Bewegungsmustern und Lauftechnik, um Ineffizienzen aufzudecken und sauberere, schnellere und belastbarere Leistung freizusetzen.",
+    "whyItMatters": "Warum es wichtig ist",
+    "whyItMattersText": "Egal in welcher Sportart du antrittst oder ob du dich einfach besser bewegen und schneller laufen willst – Athletiktraining schafft die physische Grundlage, damit Technik und Taktik wirklich greifen.",
+    "whoItsFor": "Für wen es ist",
+    "whoItsForText": "Athleten jeder Disziplin – Läufer, Basketballer, Tennisspieler, Kampfsportler – die strukturierte Kraft- und Konditionsarbeit suchen, sowie motivierte Amateure, die wie Profis trainieren wollen.",
+    "soloDesc": "1:1 Athletik-Coaching.",
+    "dualForceTitle": "Dual Force",
+    "dualForceDesc": "Trainiere mit einem Partner – teilt den Preis pro Person, behaltet den Fokus.",
+    "eliteTrioTitle": "Elite Trio",
+    "eliteTrioDesc": "Kleingruppen-Athletiktraining mit maximaler Coach-Aufmerksamkeit."
   }
 }

@@ -297,7 +297,49 @@
     "athleticDual": "Dual Force (2 athletes)",
     "athleticTrio": "Elite Trio (3 athletes)",
     "fitnessEliteWho": "Who it's for: fitness enthusiasts building sustainable habits and elite athletes targeting peak performance — flexible 1:1 coaching, online or in Munich.",
-    "teamWho": "Who it's for: clubs, academies, and organisations needing custom team performance programmes."
+    "teamWho": "Who it's for: clubs, academies, and organisations needing custom team performance programmes.",
+    "singleSession": "Single Session",
+    "footballAudience": {
+      "solo": "For 1 player — fully personalised coaching and fastest progress.",
+      "dual": "For 2 players of similar age and skill — train with a partner and save.",
+      "trio": "For 3 players — small-group intensity with maximum savings.",
+      "striker": "For strikers/forwards — finishing, movement, and goal-scoring focus."
+    },
+    "athleticAudience": {
+      "solo": "For one athlete — 1:1 sport-agnostic athletic development.",
+      "dual": "For 2 athletes training together — same age and similar level.",
+      "trio": "For small groups of 3 — shared intensity, individual feedback."
+    },
+    "assessments": {
+      "bodyComp": {
+        "name": "Body Composition Analysis",
+        "audience": "Anyone wanting an accurate baseline of body composition."
+      },
+      "evaluation": {
+        "name": "Performance Assessment",
+        "audience": "First-time clients — sets training direction and goals."
+      },
+      "fatAnalysis": {
+        "name": "Fat Analysis + Report",
+        "audience": "Clients tracking body-fat changes with a written report."
+      },
+      "fullEval": {
+        "name": "Full Athletic Evaluation (60 min)",
+        "audience": "Athletes wanting a complete movement + performance screen."
+      },
+      "lactateVo2": {
+        "name": "Lactate + VO₂ Max Test",
+        "audience": "Endurance athletes seeking lab-grade training zones."
+      },
+      "lactate": {
+        "name": "Lactate Test",
+        "audience": "Runners/cyclists who want a lactate-threshold profile."
+      },
+      "perfDiag": {
+        "name": "Performance Diagnostic",
+        "audience": "Athletes identifying limiting factors and next steps."
+      }
+    }
   },
   "categories": {
     "fitnessEnthusiasts": {
@@ -1086,5 +1128,135 @@
     "threePerSession": "3 athletes per session",
     "haveQuestions": "Have questions?",
     "notSureWhichPack": "Not sure which pack fits? Drop us a message and we'll guide you."
+  },
+  "availability": {
+    "inPersonMunich": "Munich & surrounding areas · In-person",
+    "online": "Online available"
+  },
+  "serviceIncludes": {
+    "title": "What's included",
+    "body-composition": {
+      "heading": "Body Composition Analysis",
+      "bullets": [
+        "Accurate body composition assessment",
+        "Fat mass and lean mass evaluation",
+        "Progress tracking baseline",
+        "Professional measurement report"
+      ]
+    },
+    "evaluation": {
+      "heading": "Performance Assessment",
+      "bullets": [
+        "Training and performance assessment",
+        "Movement screening",
+        "Goal and needs analysis",
+        "Individual recommendations"
+      ]
+    },
+    "fat-analysis": {
+      "heading": "Fat Analysis + Report",
+      "bullets": [
+        "Detailed body fat assessment",
+        "Comprehensive results report",
+        "Key improvement areas identified",
+        "Actionable recommendations"
+      ]
+    },
+    "full-body-weight": {
+      "heading": "Full Body Weight Analysis",
+      "bullets": [
+        "Body Weight",
+        "Body Fat Percentage",
+        "Muscle Mass",
+        "Lean Body Mass",
+        "Body Water Percentage",
+        "Bone Mass",
+        "Basal Metabolic Rate (BMR)",
+        "Visceral Fat Level",
+        "Body Mass Index (BMI)"
+      ]
+    },
+    "lactate-vo2": {
+      "heading": "Lactate + VO₂ Max Test",
+      "bullets": [
+        "Laboratory-grade endurance testing",
+        "Lactate threshold determination",
+        "VO₂ max assessment",
+        "Personalized training zone recommendations"
+      ]
+    },
+    "lactate-test": {
+      "heading": "Lactate Test",
+      "bullets": [
+        "Lactate threshold analysis",
+        "Individual training zones",
+        "Endurance performance insights",
+        "Data-driven training recommendations"
+      ]
+    },
+    "vo2-max": {
+      "heading": "VO₂ Max Test",
+      "bullets": [
+        "Maximal oxygen uptake measurement",
+        "Aerobic capacity benchmarking",
+        "Training intensity zone mapping",
+        "Personalized endurance recommendations"
+      ]
+    },
+    "performance-diagnostic": {
+      "heading": "Performance Diagnostic",
+      "bullets": [
+        "Athletic performance screening",
+        "Identification of limiting factors",
+        "Individual development roadmap",
+        "Immediate coaching recommendations"
+      ]
+    },
+    "football-training": {
+      "heading": "Football / Soccer Training",
+      "bullets": [
+        "Technical skill development",
+        "Passing, shooting, and ball control",
+        "Position-specific training",
+        "Decision-making under pressure",
+        "Match-relevant drills",
+        "Individual performance feedback"
+      ]
+    },
+    "athletic-training": {
+      "heading": "Athletic Training",
+      "bullets": [
+        "Sport-specific athletic development",
+        "Speed, acceleration, and agility training",
+        "Power and explosive performance development",
+        "Strength and conditioning",
+        "Injury risk reduction strategies",
+        "Individualized coaching and programming"
+      ]
+    },
+    "team-training": {
+      "heading": "Team Training",
+      "bullets": [
+        "Customized team performance programs",
+        "Speed, agility, and conditioning development",
+        "Position-specific athletic preparation",
+        "Pre-season and in-season training",
+        "Performance testing and monitoring",
+        "Flexible solutions for clubs and organizations"
+      ]
+    }
+  },
+  "athleticCategory": {
+    "whatItIs": "What it is",
+    "whatItIsText": "Sport-agnostic athletic performance training built around speed, power, agility and conditioning. Sessions blend gym-based strength work with on-track sprint mechanics and movement quality drills. Athletic training also involves assessing the athlete's movement patterns and running technique to identify inefficiencies and unlock cleaner, faster, more durable performance.",
+    "whyItMatters": "Why it matters",
+    "whyItMattersText": "Whether you compete in any sport or want to move better and run faster, athletic training builds the physical foundation that lets technique and tactics actually transfer.",
+    "whoItsFor": "Who it's for",
+    "whoItsForText": "Athletes from any discipline — runners, basketballers, tennis players, combat athletes — looking for structured S&C work, plus motivated amateurs who want to train like one.",
+    "soloDesc": "1-on-1 athletic performance coaching.",
+    "dualForceTitle": "Dual Force",
+    "dualForceDesc": "Train with a partner — split the price-per-person, keep the focus.",
+    "eliteTrioTitle": "Elite Trio",
+    "eliteTrioDesc": "Small-group athletic training with maximum coach attention."
   }
 }

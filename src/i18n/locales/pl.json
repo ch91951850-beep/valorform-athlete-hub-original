@@ -297,7 +297,49 @@
     "athleticDual": "Dual Force (2 sportowców)",
     "athleticTrio": "Elite Trio (3 sportowców)",
     "fitnessEliteWho": "Dla kogo: entuzjastów fitness budujących trwałe nawyki i elitarnych sportowców dążących do szczytowej formy — elastyczny coaching 1:1, online lub w Monachium.",
-    "teamWho": "Dla kogo: klubów, akademii i organizacji potrzebujących indywidualnych programów wydolnościowych dla zespołów."
+    "teamWho": "Dla kogo: klubów, akademii i organizacji potrzebujących indywidualnych programów wydolnościowych dla zespołów.",
+    "singleSession": "Pojedyncza sesja",
+    "footballAudience": {
+      "solo": "Dla 1 zawodnika — w pełni spersonalizowany coaching i najszybsze postępy.",
+      "dual": "Dla 2 zawodników w podobnym wieku i na podobnym poziomie — trenuj z partnerem i oszczędzaj.",
+      "trio": "Dla 3 zawodników — intensywność małej grupy z maksymalnymi oszczędnościami.",
+      "striker": "Dla napastników — wykończenie akcji, ruch i skuteczność strzelecka."
+    },
+    "athleticAudience": {
+      "solo": "Dla jednego sportowca — indywidualny rozwój sprawnościowy niezależnie od dyscypliny.",
+      "dual": "Dla 2 sportowców trenujących razem — podobny wiek i poziom.",
+      "trio": "Dla małych grup po 3 osoby — wspólna intensywność, indywidualna informacja zwrotna."
+    },
+    "assessments": {
+      "bodyComp": {
+        "name": "Analiza składu ciała",
+        "audience": "Dla każdego, kto chce poznać dokładny punkt wyjścia składu ciała."
+      },
+      "evaluation": {
+        "name": "Ocena wydolności",
+        "audience": "Dla nowych klientów — wyznacza kierunek treningu i cele."
+      },
+      "fatAnalysis": {
+        "name": "Analiza tkanki tłuszczowej + raport",
+        "audience": "Dla klientów monitorujących zmiany tkanki tłuszczowej z pisemnym raportem."
+      },
+      "fullEval": {
+        "name": "Pełna ocena sprawnościowa (60 min)",
+        "audience": "Dla sportowców chcących pełny skryning ruchu i wydolności."
+      },
+      "lactateVo2": {
+        "name": "Test mleczanowy + VO₂ Max",
+        "audience": "Dla sportowców wytrzymałościowych szukających stref treningowych na poziomie laboratoryjnym."
+      },
+      "lactate": {
+        "name": "Test mleczanowy",
+        "audience": "Dla biegaczy/kolarzy chcących profil progu mleczanowego."
+      },
+      "perfDiag": {
+        "name": "Diagnostyka wydolności",
+        "audience": "Dla sportowców identyfikujących czynniki limitujące i kolejne kroki."
+      }
+    }
   },
   "categories": {
     "fitnessEnthusiasts": {
@@ -1086,5 +1128,135 @@
     "threePerSession": "3 sportowców na sesję",
     "haveQuestions": "Masz pytania?",
     "notSureWhichPack": "Nie wiesz, który pakiet wybrać? Napisz do nas, doradzimy."
+  },
+  "availability": {
+    "inPersonMunich": "Monachium i okolice · Stacjonarnie",
+    "online": "Dostępne online"
+  },
+  "serviceIncludes": {
+    "title": "Co jest w cenie",
+    "body-composition": {
+      "heading": "Analiza składu ciała",
+      "bullets": [
+        "Dokładna ocena składu ciała",
+        "Ocena masy tłuszczowej i beztłuszczowej",
+        "Punkt odniesienia do monitorowania postępów",
+        "Profesjonalny raport pomiarowy"
+      ]
+    },
+    "evaluation": {
+      "heading": "Ocena wydolności",
+      "bullets": [
+        "Ocena treningu i wydolności",
+        "Skryning ruchowy",
+        "Analiza celów i potrzeb",
+        "Indywidualne rekomendacje"
+      ]
+    },
+    "fat-analysis": {
+      "heading": "Analiza tkanki tłuszczowej + raport",
+      "bullets": [
+        "Szczegółowa ocena tkanki tłuszczowej",
+        "Pełny raport wyników",
+        "Wskazanie kluczowych obszarów do poprawy",
+        "Konkretne rekomendacje"
+      ]
+    },
+    "full-body-weight": {
+      "heading": "Pełna analiza masy ciała",
+      "bullets": [
+        "Masa ciała",
+        "Procent tkanki tłuszczowej",
+        "Masa mięśniowa",
+        "Beztłuszczowa masa ciała",
+        "Procent wody w organizmie",
+        "Masa kostna",
+        "Podstawowa przemiana materii (BMR)",
+        "Poziom tłuszczu trzewnego",
+        "Wskaźnik masy ciała (BMI)"
+      ]
+    },
+    "lactate-vo2": {
+      "heading": "Test mleczanowy + VO₂ Max",
+      "bullets": [
+        "Testy wytrzymałościowe na poziomie laboratoryjnym",
+        "Wyznaczenie progu mleczanowego",
+        "Pomiar VO₂ max",
+        "Spersonalizowane strefy treningowe"
+      ]
+    },
+    "lactate-test": {
+      "heading": "Test mleczanowy",
+      "bullets": [
+        "Analiza progu mleczanowego",
+        "Indywidualne strefy treningowe",
+        "Wgląd w wytrzymałość",
+        "Rekomendacje oparte na danych"
+      ]
+    },
+    "vo2-max": {
+      "heading": "Test VO₂ Max",
+      "bullets": [
+        "Pomiar maksymalnego poboru tlenu",
+        "Benchmark wydolności tlenowej",
+        "Mapowanie stref intensywności treningu",
+        "Spersonalizowane rekomendacje wytrzymałościowe"
+      ]
+    },
+    "performance-diagnostic": {
+      "heading": "Diagnostyka wydolności",
+      "bullets": [
+        "Skryning wydolności sportowej",
+        "Identyfikacja czynników limitujących",
+        "Indywidualna mapa rozwoju",
+        "Natychmiastowe rekomendacje treningowe"
+      ]
+    },
+    "football-training": {
+      "heading": "Trening piłkarski",
+      "bullets": [
+        "Rozwój umiejętności technicznych",
+        "Podania, strzały i kontrola piłki",
+        "Trening pozycyjny",
+        "Podejmowanie decyzji pod presją",
+        "Ćwiczenia meczowe",
+        "Indywidualna informacja zwrotna"
+      ]
+    },
+    "athletic-training": {
+      "heading": "Trening sprawnościowy",
+      "bullets": [
+        "Rozwój sprawności specyficznej dla sportu",
+        "Trening szybkości, przyspieszenia i zwinności",
+        "Rozwój mocy i eksplozywności",
+        "Siła i kondycja",
+        "Strategie redukcji ryzyka kontuzji",
+        "Indywidualny coaching i program"
+      ]
+    },
+    "team-training": {
+      "heading": "Trening zespołowy",
+      "bullets": [
+        "Programy dopasowane do zespołu",
+        "Szybkość, zwinność i kondycja",
+        "Przygotowanie atletyczne dla pozycji",
+        "Trening przed- i sezonowy",
+        "Testy wydolności i monitoring",
+        "Elastyczne rozwiązania dla klubów i organizacji"
+      ]
+    }
+  },
+  "athleticCategory": {
+    "whatItIs": "Co to jest",
+    "whatItIsText": "Trening sprawności sportowej niezależny od dyscypliny, oparty na szybkości, mocy, zwinności i kondycji. Sesje łączą pracę siłową na siłowni z mechaniką sprintu na bieżni i ćwiczeniami jakości ruchu. Trening sprawnościowy obejmuje również ocenę wzorców ruchowych i techniki biegu, aby zidentyfikować nieefektywności i odblokować czystsze, szybsze i bardziej trwałe osiągi.",
+    "whyItMatters": "Dlaczego ma znaczenie",
+    "whyItMattersText": "Niezależnie od tego, czy uprawiasz dowolny sport, czy chcesz lepiej się poruszać i szybciej biegać — trening sprawnościowy buduje fizyczne podstawy, dzięki którym technika i taktyka naprawdę działają.",
+    "whoItsFor": "Dla kogo jest",
+    "whoItsForText": "Sportowcy z każdej dyscypliny — biegacze, koszykarze, tenisiści, zawodnicy sportów walki — szukający uporządkowanej pracy siłowo-kondycyjnej, a także zmotywowani amatorzy chcący trenować jak profesjonaliści.",
+    "soloDesc": "Indywidualny coaching sprawnościowy 1-na-1.",
+    "dualForceTitle": "Dual Force",
+    "dualForceDesc": "Trenuj z partnerem — podzielcie cenę za osobę i utrzymajcie skupienie.",
+    "eliteTrioTitle": "Elite Trio",
+    "eliteTrioDesc": "Trening sprawnościowy w małej grupie z maksymalną uwagą trenera."
   }
 }
