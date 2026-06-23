@@ -116,22 +116,17 @@ const AthleticTrainingCategory = () => {
 
           <Card className="bg-card border-border mb-12">
             <CardContent className="p-8">
-              <h2 className="text-2xl font-bold mb-4 text-primary">What it is</h2>
+              <h2 className="text-2xl font-bold mb-4 text-primary">{t("athleticCategory.whatItIs")}</h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                Sport-agnostic athletic performance training built around speed, power, agility and conditioning.
-                Sessions blend gym-based strength work with on-track sprint mechanics and movement quality drills.
-                Athletic training also involves assessing the athlete's movement patterns and running technique to
-                identify inefficiencies and unlock cleaner, faster, more durable performance.
+                {t("athleticCategory.whatItIsText")}
               </p>
-              <h2 className="text-2xl font-bold mb-4 text-primary">Why it matters</h2>
+              <h2 className="text-2xl font-bold mb-4 text-primary">{t("athleticCategory.whyItMatters")}</h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                Whether you compete in any sport or want to move better and run faster, athletic training builds the
-                physical foundation that lets technique and tactics actually transfer.
+                {t("athleticCategory.whyItMattersText")}
               </p>
-              <h2 className="text-2xl font-bold mb-4 text-primary">Who it's for</h2>
+              <h2 className="text-2xl font-bold mb-4 text-primary">{t("athleticCategory.whoItsFor")}</h2>
               <p className="text-muted-foreground leading-relaxed">
-                Athletes from any discipline — runners, basketballers, tennis players, combat athletes — looking for
-                structured S&C work, plus motivated amateurs who want to train like one.
+                {t("athleticCategory.whoItsForText")}
               </p>
             </CardContent>
           </Card>
@@ -144,28 +139,29 @@ const AthleticTrainingCategory = () => {
           <Card className="bg-card border-border mb-8">
             <CardContent className="p-8">
               <h3 className="text-2xl font-bold mb-4 text-foreground">{t("viewPlans.athleticSolo")}</h3>
-              <p className="text-muted-foreground mb-6">1-on-1 athletic performance coaching.</p>
+              <p className="text-muted-foreground mb-6">{t("athleticCategory.soloDesc")}</p>
               {renderGrid(soloPricing, "Athletic Solo")}
             </CardContent>
           </Card>
 
           <Card className="bg-card border-border mb-8">
             <CardContent className="p-8">
-              <h3 className="text-2xl font-bold mb-2 text-foreground">Dual Force</h3>
+              <h3 className="text-2xl font-bold mb-2 text-foreground">{t("athleticCategory.dualForceTitle")}</h3>
               <p className="text-sm text-primary font-semibold mb-4">{t("categoryPricing.twoPerSession")}</p>
-              <p className="text-muted-foreground mb-6">Train with a partner — split the price-per-person, keep the focus.</p>
+              <p className="text-muted-foreground mb-6">{t("athleticCategory.dualForceDesc")}</p>
               {renderGrid(dualForcePricing, "Athletic Dual")}
             </CardContent>
           </Card>
 
           <Card className="bg-card border-border mb-8">
             <CardContent className="p-8">
-              <h3 className="text-2xl font-bold mb-2 text-foreground">Elite Trio</h3>
+              <h3 className="text-2xl font-bold mb-2 text-foreground">{t("athleticCategory.eliteTrioTitle")}</h3>
               <p className="text-sm text-primary font-semibold mb-4">{t("categoryPricing.threePerSession")}</p>
-              <p className="text-muted-foreground mb-6">Small-group athletic training with maximum coach attention.</p>
+              <p className="text-muted-foreground mb-6">{t("athleticCategory.eliteTrioDesc")}</p>
               {renderGrid(eliteTrioPricing, "Athletic Trio")}
             </CardContent>
           </Card>
+
 
           <h2 className="text-3xl font-bold mb-4 text-center text-foreground">{t("categoryPricing.haveQuestions")}</h2>
           <p className="text-center text-muted-foreground mb-8 max-w-2xl mx-auto">
