@@ -90,16 +90,17 @@ const ViewPlans = () => {
 
   // Football "Who it's for" captions per tier
   const footballAudience: Record<string, string> = {
-    Solo: "For 1 player — fully personalised coaching and fastest progress.",
-    Dual: "For 2 players of similar age and skill — train with a partner and save.",
-    Trio: "For 3 players — small-group intensity with maximum savings.",
-    Striker: "For strikers/forwards — finishing, movement, and goal-scoring focus.",
+    Solo: t("viewPlans.footballAudience.solo"),
+    Dual: t("viewPlans.footballAudience.dual"),
+    Trio: t("viewPlans.footballAudience.trio"),
+    Striker: t("viewPlans.footballAudience.striker"),
   };
   const athleticAudience: Record<string, string> = {
-    Solo: "For one athlete — 1:1 sport-agnostic athletic development.",
-    Dual: "For 2 athletes training together — same age and similar level.",
-    Trio: "For small groups of 3 — shared intensity, individual feedback.",
+    Solo: t("viewPlans.athleticAudience.solo"),
+    Dual: t("viewPlans.athleticAudience.dual"),
+    Trio: t("viewPlans.athleticAudience.trio"),
   };
+
 
   return (
     <div className="min-h-screen bg-background">
@@ -158,14 +159,15 @@ const ViewPlans = () => {
             <AvailabilityBadges inPerson />
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
               {[
-                { name: "Body Composition Analysis", price: 35, id: "assess-body-comp", audience: "Anyone wanting an accurate baseline of body composition." },
-                { name: "Performance Assessment", price: 69, id: "assess-evaluation", audience: "First-time clients — sets training direction and goals." },
-                { name: "Fat Analysis + Report", price: 49, id: "assess-fat-analysis", audience: "Clients tracking body-fat changes with a written report." },
-                { name: "Full Athletic Evaluation (60 min)", price: 69, id: "assess-full-eval", audience: "Athletes wanting a complete movement + performance screen." },
-                { name: "Lactate + VO₂ Max Test", price: 229, id: "assess-lactate-vo2", popular: true, comingSoon: true, audience: "Endurance athletes seeking lab-grade training zones." },
-                { name: "Lactate Test", price: 129, id: "assess-lactate", comingSoon: true, audience: "Runners/cyclists who want a lactate-threshold profile." },
-                { name: "Performance Diagnostic", price: 49, id: "assess-perf-diag", comingSoon: true, audience: "Athletes identifying limiting factors and next steps." },
+                { name: t("viewPlans.assessments.bodyComp.name"), price: 35, id: "assess-body-comp", audience: t("viewPlans.assessments.bodyComp.audience") },
+                { name: t("viewPlans.assessments.evaluation.name"), price: 69, id: "assess-evaluation", audience: t("viewPlans.assessments.evaluation.audience") },
+                { name: t("viewPlans.assessments.fatAnalysis.name"), price: 49, id: "assess-fat-analysis", audience: t("viewPlans.assessments.fatAnalysis.audience") },
+                { name: t("viewPlans.assessments.fullEval.name"), price: 69, id: "assess-full-eval", audience: t("viewPlans.assessments.fullEval.audience") },
+                { name: t("viewPlans.assessments.lactateVo2.name"), price: 229, id: "assess-lactate-vo2", popular: true, comingSoon: true, audience: t("viewPlans.assessments.lactateVo2.audience") },
+                { name: t("viewPlans.assessments.lactate.name"), price: 129, id: "assess-lactate", comingSoon: true, audience: t("viewPlans.assessments.lactate.audience") },
+                { name: t("viewPlans.assessments.perfDiag.name"), price: 49, id: "assess-perf-diag", comingSoon: true, audience: t("viewPlans.assessments.perfDiag.audience") },
               ].sort((a, b) => a.name.localeCompare(b.name)).map((item) => (
+
                 <Card key={item.id} className={`bg-card border-border ${item.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>
                   {item.popular && !item.comingSoon && (
                     <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground">
