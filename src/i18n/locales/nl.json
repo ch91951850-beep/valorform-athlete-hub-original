@@ -297,7 +297,49 @@
     "athleticDual": "Dual Force (2 sporters)",
     "athleticTrio": "Elite Trio (3 sporters)",
     "fitnessEliteWho": "Voor wie: fitness enthousiastelingen die duurzame gewoonten opbouwen en elite sporters die topprestaties nastreven — flexibele 1:1-coaching, online of in München.",
-    "teamWho": "Voor wie: clubs, academies en organisaties die maatwerk team-prestatieprogramma's nodig hebben."
+    "teamWho": "Voor wie: clubs, academies en organisaties die maatwerk team-prestatieprogramma's nodig hebben.",
+    "singleSession": "Eenmalige sessie",
+    "footballAudience": {
+      "solo": "Voor 1 speler — volledig persoonlijke coaching en de snelste vooruitgang.",
+      "dual": "Voor 2 spelers van vergelijkbare leeftijd en niveau — train samen en bespaar.",
+      "trio": "Voor 3 spelers — kleine groep, maximale intensiteit en besparing.",
+      "striker": "Voor spitsen — focus op afronding, beweging en doelpunten maken."
+    },
+    "athleticAudience": {
+      "solo": "Voor één sporter — 1-op-1 sport-agnostische atletische ontwikkeling.",
+      "dual": "Voor 2 sporters die samen trainen — vergelijkbare leeftijd en niveau.",
+      "trio": "Voor kleine groepen van 3 — gedeelde intensiteit, individuele feedback."
+    },
+    "assessments": {
+      "bodyComp": {
+        "name": "Lichaamssamenstellingsanalyse",
+        "audience": "Voor iedereen die een nauwkeurige nulmeting van de lichaamssamenstelling wil."
+      },
+      "evaluation": {
+        "name": "Prestatie-evaluatie",
+        "audience": "Nieuwe klanten — bepaalt trainingsrichting en doelen."
+      },
+      "fatAnalysis": {
+        "name": "Vetanalyse + Rapport",
+        "audience": "Klanten die veranderingen in lichaamsvet volgen met een schriftelijk rapport."
+      },
+      "fullEval": {
+        "name": "Volledige Atletische Evaluatie (60 min)",
+        "audience": "Sporters die een complete bewegings- en prestatiescreening willen."
+      },
+      "lactateVo2": {
+        "name": "Lactaat- + VO₂-max-test",
+        "audience": "Duursporters die trainingszones op laboratoriumniveau zoeken."
+      },
+      "lactate": {
+        "name": "Lactaattest",
+        "audience": "Lopers/wielrenners die een lactaatdrempelprofiel willen."
+      },
+      "perfDiag": {
+        "name": "Prestatiediagnostiek",
+        "audience": "Sporters die beperkende factoren en vervolgstappen identificeren."
+      }
+    }
   },
   "categories": {
     "fitnessEnthusiasts": {
@@ -1086,5 +1128,135 @@
     "threePerSession": "3 sporters per sessie",
     "haveQuestions": "Vragen?",
     "notSureWhichPack": "Weet je niet welk pakket past? Stuur ons een bericht en we helpen je verder."
+  },
+  "availability": {
+    "inPersonMunich": "München & omgeving · Op locatie",
+    "online": "Online beschikbaar"
+  },
+  "serviceIncludes": {
+    "title": "Wat is inbegrepen",
+    "body-composition": {
+      "heading": "Lichaamssamenstellingsanalyse",
+      "bullets": [
+        "Nauwkeurige beoordeling van lichaamssamenstelling",
+        "Evaluatie van vet- en spiermassa",
+        "Nulmeting voor voortgangsregistratie",
+        "Professioneel meetrapport"
+      ]
+    },
+    "evaluation": {
+      "heading": "Prestatie-evaluatie",
+      "bullets": [
+        "Trainings- en prestatiebeoordeling",
+        "Bewegingsscreening",
+        "Doel- en behoefteanalyse",
+        "Individuele aanbevelingen"
+      ]
+    },
+    "fat-analysis": {
+      "heading": "Vetanalyse + Rapport",
+      "bullets": [
+        "Gedetailleerde vetmassabeoordeling",
+        "Uitgebreid resultatenrapport",
+        "Belangrijkste verbeterpunten geïdentificeerd",
+        "Concrete aanbevelingen"
+      ]
+    },
+    "full-body-weight": {
+      "heading": "Volledige Lichaamsgewichtanalyse",
+      "bullets": [
+        "Lichaamsgewicht",
+        "Lichaamsvetpercentage",
+        "Spiermassa",
+        "Vetvrije massa",
+        "Lichaamswaterpercentage",
+        "Botmassa",
+        "Basaal metabolisme (BMR)",
+        "Visceraal vetniveau",
+        "Body Mass Index (BMI)"
+      ]
+    },
+    "lactate-vo2": {
+      "heading": "Lactaat- + VO₂-max-test",
+      "bullets": [
+        "Uithoudingstesten op laboratoriumniveau",
+        "Bepaling van de lactaatdrempel",
+        "VO₂-max-meting",
+        "Persoonlijke trainingszone-aanbevelingen"
+      ]
+    },
+    "lactate-test": {
+      "heading": "Lactaattest",
+      "bullets": [
+        "Lactaatdrempel-analyse",
+        "Individuele trainingszones",
+        "Inzichten in uithoudingsvermogen",
+        "Datagedreven trainingsadvies"
+      ]
+    },
+    "vo2-max": {
+      "heading": "VO₂-max-test",
+      "bullets": [
+        "Meting van de maximale zuurstofopname",
+        "Benchmark van aerobe capaciteit",
+        "Bepaling van trainingsintensiteitszones",
+        "Persoonlijk uithoudingsadvies"
+      ]
+    },
+    "performance-diagnostic": {
+      "heading": "Prestatiediagnostiek",
+      "bullets": [
+        "Athletische prestatie-screening",
+        "Identificatie van beperkende factoren",
+        "Individuele ontwikkelingsroute",
+        "Direct toepasbare coaching-aanbevelingen"
+      ]
+    },
+    "football-training": {
+      "heading": "Voetbaltraining",
+      "bullets": [
+        "Ontwikkeling van technische vaardigheden",
+        "Passen, schieten en balcontrole",
+        "Positie-specifieke training",
+        "Beslissingen nemen onder druk",
+        "Wedstrijdgerichte oefeningen",
+        "Individuele prestatiefeedback"
+      ]
+    },
+    "athletic-training": {
+      "heading": "Atletiektraining",
+      "bullets": [
+        "Sport-specifieke atletische ontwikkeling",
+        "Snelheid-, versnellings- en wendbaarheidstraining",
+        "Kracht- en explosiviteitsontwikkeling",
+        "Kracht en conditie",
+        "Strategieën voor blessurepreventie",
+        "Persoonlijke coaching en programmering"
+      ]
+    },
+    "team-training": {
+      "heading": "Teamtraining",
+      "bullets": [
+        "Op maat gemaakte teamprestatieprogramma's",
+        "Snelheid, wendbaarheid en conditie",
+        "Positie-specifieke atletische voorbereiding",
+        "Voor- en in-seizoenstraining",
+        "Prestatietests en monitoring",
+        "Flexibele oplossingen voor clubs en organisaties"
+      ]
+    }
+  },
+  "athleticCategory": {
+    "whatItIs": "Wat het is",
+    "whatItIsText": "Sport-agnostische atletische prestatietraining gericht op snelheid, kracht, wendbaarheid en conditie. Sessies combineren krachtwerk in de sportschool met sprintmechanica op de baan en bewegingskwaliteitsoefeningen. Atletiektraining beoordeelt ook bewegingspatronen en looptechniek om inefficiënties te identificeren en zuiverdere, snellere en duurzamere prestaties te ontsluiten.",
+    "whyItMatters": "Waarom het belangrijk is",
+    "whyItMattersText": "Of je nu een sport beoefent of gewoon beter wilt bewegen en sneller wilt lopen — atletiektraining bouwt de fysieke basis waardoor techniek en tactiek echt tot hun recht komen.",
+    "whoItsFor": "Voor wie het is",
+    "whoItsForText": "Sporters uit elke discipline — lopers, basketballers, tennissers, vechtsporters — die gestructureerd kracht- en conditiewerk zoeken, en gemotiveerde amateurs die als een sporter willen trainen.",
+    "soloDesc": "1-op-1 atletische prestatiecoaching.",
+    "dualForceTitle": "Dual Force",
+    "dualForceDesc": "Train met een partner — verdeel de prijs per persoon, behoud de focus.",
+    "eliteTrioTitle": "Elite Trio",
+    "eliteTrioDesc": "Atletiektraining in kleine groep met maximale aandacht van de coach."
   }
 }
