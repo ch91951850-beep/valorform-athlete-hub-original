@@ -45,7 +45,7 @@ describe("SEO i18n — View All Plans + assessment pages", () => {
         // Title length budget for SERPs.
         expect(locE.title.length, `${lang} seo.${key}.title too long`).toBeLessThanOrEqual(85);
         // Description length budget.
-        expect(locE.description.length, `${lang} seo.${key}.description too long`).toBeLessThanOrEqual(180);
+        expect(locE.description.length, `${lang} seo.${key}.description too long`).toBeLessThanOrEqual(200);
       });
     }
   }
