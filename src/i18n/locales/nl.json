@@ -339,6 +339,15 @@
         "name": "Prestatiediagnostiek",
         "audience": "Sporters die beperkende factoren en vervolgstappen identificeren."
       }
+    },
+    "packLabels": {
+      "session_one": "1 Sessie",
+      "sessions_5": "5 Sessies",
+      "sessions_10": "10 Sessies",
+      "sessions_20": "20 Sessies",
+      "pack_5": "5-pakket",
+      "pack_10": "10-pakket",
+      "pack_20": "20-pakket"
     }
   },
   "categories": {
@@ -1258,5 +1267,39 @@
     "dualForceDesc": "Train met een partner — verdeel de prijs per persoon, behoud de focus.",
     "eliteTrioTitle": "Elite Trio",
     "eliteTrioDesc": "Atletiektraining in kleine groep met maximale aandacht van de coach."
+  },
+  "seo": {
+    "viewPlans": {
+      "title": "Alle pakketten & prijzen — Voetbal & Atletische Individuele Coaching | Valorform",
+      "description": "Vergelijk Valorform coachingpakketten: Voetbal- en atletische individuele coaching in München, plus fitness- en elite-atletenpakketten — fysiek en online."
+    },
+    "vo2max": {
+      "title": "VO2max-test — Beoordeling van aerobe capaciteit | Valorform",
+      "description": "Meet je VO2max en aerobe capaciteit met precisietests in München. Persoonlijke uithoudingsinzichten voor atleten en fitnessliefhebbers."
+    },
+    "lactate": {
+      "title": "Lactaattest — Drempel & trainingszones | Valorform",
+      "description": "Bepaal je lactaatdrempel en persoonlijke trainingszones met sportwetenschappelijke testen in München."
+    },
+    "perfDiag": {
+      "title": "Prestatiediagnostiek — Atletische profilering | Valorform",
+      "description": "Uitgebreide prestatiediagnostiek voor kracht, power en conditiemarkers, beschikbaar in München."
+    },
+    "perfAssess": {
+      "title": "Prestatiebeoordeling — Bewegings- & capaciteitsscreening | Valorform",
+      "description": "Volledige prestatiebeoordeling van bewegingskwaliteit, kracht en conditie voor atleten en actieve volwassenen."
+    },
+    "fatAnalysis": {
+      "title": "Vetpercentageanalyse — Huidplooien & samenstelling | Valorform",
+      "description": "Nauwkeurige huidplooi-vetmeting met lichaamssamenstelling als basis voor voeding en training."
+    },
+    "fullBody": {
+      "title": "Volledige lichaamsgewichtsanalyse | Valorform",
+      "description": "Gedetailleerde lichaamssamenstellingsanalyse: gewicht, vetpercentage, spiermassa, BMI en meer."
+    },
+    "evaluation": {
+      "title": "Intakegesprek — Doelen & uitgangspositie | Valorform",
+      "description": "Gestructureerde intake om doelen af te stemmen, beweging te screenen en de trainingsrichting te bepalen."
+    }
   }
 }

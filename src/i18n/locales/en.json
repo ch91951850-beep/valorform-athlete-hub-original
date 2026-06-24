@@ -339,6 +339,15 @@
         "name": "Performance Diagnostic",
         "audience": "Athletes identifying limiting factors and next steps."
       }
+    },
+    "packLabels": {
+      "session_one": "1 Session",
+      "sessions_5": "5 Sessions",
+      "sessions_10": "10 Sessions",
+      "sessions_20": "20 Sessions",
+      "pack_5": "5 Pack",
+      "pack_10": "10 Pack",
+      "pack_20": "20 Pack"
     }
   },
   "categories": {
@@ -1258,5 +1267,39 @@
     "dualForceDesc": "Train with a partner — split the price-per-person, keep the focus.",
     "eliteTrioTitle": "Elite Trio",
     "eliteTrioDesc": "Small-group athletic training with maximum coach attention."
+  },
+  "seo": {
+    "viewPlans": {
+      "title": "All Plans & Pricing — Football & Athletic Individual Coaching | Valorform",
+      "description": "Compare Valorform coaching plans: Football & Athletic Individual Coaching in Munich, plus Fitness Enthusiast and Elite Athlete packs with in-person and online options."
+    },
+    "vo2max": {
+      "title": "VO2 Max Test — Aerobic Capacity Assessment | Valorform",
+      "description": "Measure your VO2 max and aerobic capacity with precision testing in Munich. Personalised endurance insights for athletes and fitness enthusiasts."
+    },
+    "lactate": {
+      "title": "Lactate Test — Threshold & Training Zones | Valorform",
+      "description": "Identify your lactate threshold and personalised training zones with sports-science testing in Munich."
+    },
+    "perfDiag": {
+      "title": "Performance Diagnostic — Athletic Profiling | Valorform",
+      "description": "Comprehensive athletic performance diagnostic covering strength, power and conditioning markers, available in Munich."
+    },
+    "perfAssess": {
+      "title": "Performance Assessment — Movement & Capacity Screening | Valorform",
+      "description": "Full performance assessment covering movement quality, strength and conditioning baselines for athletes and active adults."
+    },
+    "fatAnalysis": {
+      "title": "Body Fat Analysis — Skinfold & Composition | Valorform",
+      "description": "Accurate skinfold body fat analysis with composition breakdown to guide nutrition and training."
+    },
+    "fullBody": {
+      "title": "Full Body Weight Analysis | Valorform",
+      "description": "Detailed body composition analysis covering weight, body fat, muscle mass, BMI and more."
+    },
+    "evaluation": {
+      "title": "Initial Evaluation — Goals & Baseline | Valorform",
+      "description": "Structured initial evaluation to align goals, screen movement and define training direction."
+    }
   }
 }
