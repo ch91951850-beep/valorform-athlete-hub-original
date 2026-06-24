@@ -339,6 +339,15 @@
         "name": "Diagnostyka wydolności",
         "audience": "Dla sportowców identyfikujących czynniki limitujące i kolejne kroki."
       }
+    },
+    "packLabels": {
+      "session_one": "1 Sesja",
+      "sessions_5": "5 Sesji",
+      "sessions_10": "10 Sesji",
+      "sessions_20": "20 Sesji",
+      "pack_5": "Pakiet 5",
+      "pack_10": "Pakiet 10",
+      "pack_20": "Pakiet 20"
     }
   },
   "categories": {
@@ -1258,5 +1267,39 @@
     "dualForceDesc": "Trenuj z partnerem — podzielcie cenę za osobę i utrzymajcie skupienie.",
     "eliteTrioTitle": "Elite Trio",
     "eliteTrioDesc": "Trening sprawnościowy w małej grupie z maksymalną uwagą trenera."
+  },
+  "seo": {
+    "viewPlans": {
+      "title": "Wszystkie plany i ceny — Indywidualny coaching piłkarski i atletyczny | Valorform",
+      "description": "Porównaj plany coachingowe Valorform: indywidualny coaching piłkarski i atletyczny w Monachium oraz pakiety dla entuzjastów fitnessu i elitarnych sportowców — stacjonarnie i online."
+    },
+    "vo2max": {
+      "title": "Test VO2max — Ocena wydolności tlenowej | Valorform",
+      "description": "Zmierz swoje VO2max i wydolność tlenową z precyzyjnymi testami w Monachium. Spersonalizowana analiza wytrzymałości dla sportowców i pasjonatów fitnessu."
+    },
+    "lactate": {
+      "title": "Test mleczanowy — Próg i strefy treningowe | Valorform",
+      "description": "Określ swój próg mleczanowy i spersonalizowane strefy treningowe dzięki testom opartym na nauce o sporcie w Monachium."
+    },
+    "perfDiag": {
+      "title": "Diagnostyka wydolnościowa — Profilowanie sportowca | Valorform",
+      "description": "Kompleksowa diagnostyka wydolnościowa: siła, moc i parametry kondycyjne, dostępna w Monachium."
+    },
+    "perfAssess": {
+      "title": "Ocena wydolności — Skrining ruchu i pojemności | Valorform",
+      "description": "Pełna ocena wydolności obejmująca jakość ruchu, siłę i bazę kondycyjną dla sportowców i aktywnych dorosłych."
+    },
+    "fatAnalysis": {
+      "title": "Analiza tkanki tłuszczowej — Fałdy skórne i skład ciała | Valorform",
+      "description": "Dokładny pomiar tkanki tłuszczowej z analizą składu ciała jako podstawa żywienia i treningu."
+    },
+    "fullBody": {
+      "title": "Pełna analiza masy ciała | Valorform",
+      "description": "Szczegółowa analiza składu ciała: masa, tkanka tłuszczowa, mięśnie, BMI i więcej."
+    },
+    "evaluation": {
+      "title": "Konsultacja wstępna — Cele i punkt wyjścia | Valorform",
+      "description": "Ustrukturyzowana konsultacja wstępna do określenia celów, skriningu ruchu i kierunku treningu."
+    }
   }
 }

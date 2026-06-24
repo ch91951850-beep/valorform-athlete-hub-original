@@ -101,12 +101,25 @@ const ViewPlans = () => {
     Trio: t("viewPlans.athleticAudience.trio"),
   };
 
+  const packLabel = (s: string) => {
+    const map: Record<string, string> = {
+      "1 Session": t("viewPlans.packLabels.session_one"),
+      "5 Sessions": t("viewPlans.packLabels.sessions_5"),
+      "10 Sessions": t("viewPlans.packLabels.sessions_10"),
+      "20 Sessions": t("viewPlans.packLabels.sessions_20"),
+      "5 Pack": t("viewPlans.packLabels.pack_5"),
+      "10 Pack": t("viewPlans.packLabels.pack_10"),
+      "20 Pack": t("viewPlans.packLabels.pack_20"),
+    };
+    return map[s] ?? s;
+  };
+
 
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="All Plans & Pricing — Football & Athletic Individual Coaching | Valorform"
-        description="Compare Valorform coaching plans: Football & Athletic Individual Coaching in Munich, plus Fitness Enthusiast and Elite Athlete packs with in-person and online options."
+        title={t("seo.viewPlans.title")}
+        description={t("seo.viewPlans.description")}
         path="/view-plans"
         ogType="product"
       />
@@ -232,7 +245,7 @@ const ViewPlans = () => {
                         </Badge>
                       )}
                       <CardContent className="p-6">
-                        <p className="text-sm text-muted-foreground mb-2 text-center">{pack.sessions}</p>
+                        <p className="text-sm text-muted-foreground mb-2 text-center">{packLabel(pack.sessions)}</p>
                         <p className="text-3xl font-bold text-primary text-center mb-2">
                           {isLoading ? <Skeleton className="h-9 w-20 mx-auto" /> : formatPrice(pack.price)}
                         </p>
@@ -286,7 +299,7 @@ const ViewPlans = () => {
                         </Badge>
                       )}
                       <CardContent className="p-6">
-                        <p className="text-sm text-muted-foreground mb-2 text-center">{pack.sessions}</p>
+                        <p className="text-sm text-muted-foreground mb-2 text-center">{packLabel(pack.sessions)}</p>
                         <p className="text-3xl font-bold text-primary text-center mb-2">
                           {isLoading ? <Skeleton className="h-9 w-20 mx-auto" /> : formatPrice(pack.price)}
                         </p>

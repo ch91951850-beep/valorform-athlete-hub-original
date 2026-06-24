@@ -339,6 +339,15 @@
         "name": "Leistungsdiagnostik",
         "audience": "Athleten, die limitierende Faktoren und nächste Schritte identifizieren."
       }
+    },
+    "packLabels": {
+      "session_one": "1 Einheit",
+      "sessions_5": "5 Einheiten",
+      "sessions_10": "10 Einheiten",
+      "sessions_20": "20 Einheiten",
+      "pack_5": "5er Paket",
+      "pack_10": "10er Paket",
+      "pack_20": "20er Paket"
     }
   },
   "categories": {
@@ -1258,5 +1267,39 @@
     "dualForceDesc": "Trainiere mit einem Partner – teilt den Preis pro Person, behaltet den Fokus.",
     "eliteTrioTitle": "Elite Trio",
     "eliteTrioDesc": "Kleingruppen-Athletiktraining mit maximaler Coach-Aufmerksamkeit."
+  },
+  "seo": {
+    "viewPlans": {
+      "title": "Alle Pläne & Preise — Fußball- & Athletik-Individualtraining | Valorform",
+      "description": "Vergleiche Valorform-Coachingpläne: Fußball- und Athletik-Individualtraining in München sowie Fitness- und Elite-Athleten-Pakete – vor Ort und online."
+    },
+    "vo2max": {
+      "title": "VO2max-Test — Bewertung der aeroben Kapazität | Valorform",
+      "description": "Miss deine VO2max und aerobe Kapazität mit präziser Diagnostik in München. Personalisierte Ausdauer-Insights für Athlet:innen und Sportbegeisterte."
+    },
+    "lactate": {
+      "title": "Laktattest — Schwelle & Trainingszonen | Valorform",
+      "description": "Bestimme deine Laktatschwelle und persönlichen Trainingszonen mit sportwissenschaftlicher Diagnostik in München."
+    },
+    "perfDiag": {
+      "title": "Leistungsdiagnostik — Sportliches Profiling | Valorform",
+      "description": "Umfassende Leistungsdiagnostik zu Kraft, Power und Konditionsmarkern, verfügbar in München."
+    },
+    "perfAssess": {
+      "title": "Performance Assessment — Bewegungs- & Leistungsscreening | Valorform",
+      "description": "Vollständiges Performance Assessment zu Bewegungsqualität, Kraft- und Konditionsbasis für Athlet:innen und aktive Erwachsene."
+    },
+    "fatAnalysis": {
+      "title": "Körperfettanalyse — Hautfalten & Komposition | Valorform",
+      "description": "Genaue Hautfalten-Körperfettanalyse mit Komposition zur Steuerung von Ernährung und Training."
+    },
+    "fullBody": {
+      "title": "Ganzkörper-Gewichtsanalyse | Valorform",
+      "description": "Detaillierte Körperkompositionsanalyse: Gewicht, Körperfett, Muskelmasse, BMI und mehr."
+    },
+    "evaluation": {
+      "title": "Erstgespräch — Ziele & Ausgangslage | Valorform",
+      "description": "Strukturierte Erstanalyse zur Zielklärung, Bewegungsscreening und Trainingsausrichtung."
+    }
   }
 }
