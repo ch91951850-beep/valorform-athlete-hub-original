@@ -117,9 +117,28 @@ const META: Record<string, Meta> = {
 };
 
 
+/** Map service slug → i18n key under `seo.*` for localized title/description. */
+const SEO_I18N_KEY: Record<string, string> = {
+  evaluation: "perfAssess",
+  "fat-analysis": "fatAnalysis",
+  "full-body-weight": "fullBody",
+  "lactate-test": "lactate",
+  "performance-diagnostic": "perfDiag",
+  "vo2-max": "vo2max",
+};
+
 export function ServicePageSEO({ slug }: { slug: keyof typeof META }) {
+  const { t, i18n } = useTranslation();
   const m = META[slug];
   if (!m) return null;
+  // Prefer localized title/description when an i18n key exists; fall back to EN META.
+  const i18nKey = SEO_I18N_KEY[slug];
+  const localizedTitle = i18nKey ? t(`seo.${i18nKey}.title`, { defaultValue: m.title }) : m.title;
+  const localizedDesc = i18nKey ? t(`seo.${i18nKey}.description`, { defaultValue: m.description }) : m.description;
+  const title = localizedTitle || m.title;
+  const description = localizedDesc || m.description;
+  // Touch i18n.language so Helmet re-renders when language switches.
+  void i18n.language;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -142,7 +161,7 @@ export function ServicePageSEO({ slug }: { slug: keyof typeof META }) {
       },
     } : {}),
   };
-  return <SEO title={m.title} description={m.description} path={m.path} jsonLd={jsonLd} />;
+  return <SEO title={title} description={description} path={m.path} jsonLd={jsonLd} />;
 }
 
 /**
