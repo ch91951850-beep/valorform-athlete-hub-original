@@ -1,5 +1,6 @@
 import { SEO } from "@/components/SEO";
 import { AvailabilityBadges } from "@/components/AvailabilityBadges";
+import { useTranslation } from "react-i18next";
 
 
 /**
