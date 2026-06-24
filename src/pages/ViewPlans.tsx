@@ -245,7 +245,7 @@ const ViewPlans = () => {
                         </Badge>
                       )}
                       <CardContent className="p-6">
-                        <p className="text-sm text-muted-foreground mb-2 text-center">{pack.sessions}</p>
+                        <p className="text-sm text-muted-foreground mb-2 text-center">{packLabel(pack.sessions)}</p>
                         <p className="text-3xl font-bold text-primary text-center mb-2">
                           {isLoading ? <Skeleton className="h-9 w-20 mx-auto" /> : formatPrice(pack.price)}
                         </p>
@@ -299,7 +299,7 @@ const ViewPlans = () => {
                         </Badge>
                       )}
                       <CardContent className="p-6">
-                        <p className="text-sm text-muted-foreground mb-2 text-center">{pack.sessions}</p>
+                        <p className="text-sm text-muted-foreground mb-2 text-center">{packLabel(pack.sessions)}</p>
                         <p className="text-3xl font-bold text-primary text-center mb-2">
                           {isLoading ? <Skeleton className="h-9 w-20 mx-auto" /> : formatPrice(pack.price)}
                         </p>
