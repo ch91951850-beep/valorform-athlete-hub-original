@@ -17,6 +17,13 @@ const cors = {
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: cors })
 
+  const expected = Deno.env.get('CRON_SECRET')
+  const provided = req.headers.get('x-cron-secret')
+  if (!expected || provided !== expected) {
+    return new Response(JSON.stringify({ error: 'unauthorized' }),
+      { status: 401, headers: { ...cors, 'Content-Type': 'application/json' } })
+  }
+
   const supabaseUrl = Deno.env.get('SUPABASE_URL')!
   const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
   const admin = createClient(supabaseUrl, serviceKey)

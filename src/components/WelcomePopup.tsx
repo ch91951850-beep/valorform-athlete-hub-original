@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import * as VisuallyHidden from "@radix-ui/react-visually-hidden";
 import { Button } from "@/components/ui/button";
 import { X } from "lucide-react";
 
@@ -31,6 +32,10 @@ export const WelcomePopup = () => {
   return (
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && handleClose()}>
       <DialogContent className="max-w-md p-0 overflow-hidden border-2 border-primary">
+        <VisuallyHidden.Root>
+          <DialogTitle>Welcome to Valorform</DialogTitle>
+          <DialogDescription>Ready to transform your performance?</DialogDescription>
+        </VisuallyHidden.Root>
         {/* Close Button */}
         <Button
           variant="ghost"
