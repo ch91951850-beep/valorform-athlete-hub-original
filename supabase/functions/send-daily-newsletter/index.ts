@@ -113,6 +113,14 @@ async function sendOne(to: string, topic: Topic, tip: Tip): Promise<{ ok: boolea
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok");
   try {
+    // Require shared cron secret — blocks unauthenticated email-relay abuse.
+    const expected = Deno.env.get("CRON_SECRET");
+    const provided = req.headers.get("x-cron-secret");
+    if (!expected || provided !== expected) {
+      return new Response(JSON.stringify({ error: "unauthorized" }), {
+        status: 401, headers: { "Content-Type": "application/json" },
+      });
+    }
     if (!RESEND_API_KEY) {
       return new Response(JSON.stringify({ error: "RESEND_API_KEY missing" }), { status: 500 });
     }
