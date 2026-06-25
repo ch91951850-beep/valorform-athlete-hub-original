@@ -56,6 +56,7 @@ export const CartDrawer = () => {
                         variant="ghost"
                         size="icon"
                         onClick={() => removeItem(item.id)}
+                        aria-label={t("cart.removeItem", { name: item.name, defaultValue: `Remove ${item.name}` })}
                         className="text-muted-foreground hover:text-foreground"
                       >
                         <X className="h-4 w-4" />

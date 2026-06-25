@@ -10,6 +10,16 @@ import nl from './locales/nl.json';
 // Supported languages
 const supportedLanguages = ['en', 'de', 'pl', 'nl'];
 
+// Lock locale from ?lng= query param BEFORE init so bookmarkable URLs work.
+if (typeof window !== 'undefined') {
+  try {
+    const qp = new URLSearchParams(window.location.search).get('lng');
+    if (qp && supportedLanguages.includes(qp)) {
+      window.localStorage.setItem('i18nextLng', qp);
+    }
+  } catch { /* ignore */ }
+}
+
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
@@ -26,7 +36,9 @@ i18n
       escapeValue: false,
     },
     detection: {
-      order: ['localStorage', 'navigator', 'htmlTag'],
+      // querystring first so ?lng=de|nl|pl locks the locale on load
+      order: ['querystring', 'localStorage', 'navigator', 'htmlTag'],
+      lookupQuerystring: 'lng',
       caches: ['localStorage'],
       lookupLocalStorage: 'i18nextLng',
     },
