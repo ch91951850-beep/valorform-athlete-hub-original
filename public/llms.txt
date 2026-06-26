@@ -5,7 +5,7 @@
 ## Pages
 
 - [Home](/): Brand intro, featured services, FAQ.
-- [What we do](/what-are-we-doing): Overview of all 10 services.
+- [What we do](/areas-of-expertise): Overview of all 10 services.
 - [View plans](/view-plans): Pricing for Fitness Enthusiast, Elite Athlete and Football Training packs.
 - [Case studies](/reviews): Amateur athlete success stories.
 - [Fitness Enthusiast plans](/categories/normal-people): Periodized 1/2/3-pack monthly plans.

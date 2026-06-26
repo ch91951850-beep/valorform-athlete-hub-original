@@ -3,11 +3,12 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { CartProvider } from "@/contexts/CartContext";
 import { UserProfileProvider } from "@/hooks/useUserProfile";
 import { SupportChat } from "@/components/SupportChat";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
+import { AdminRoute } from "@/components/AdminRoute";
 import Index from "./pages/Index";
 import ViewPlans from "./pages/ViewPlans";
 import EliteAthletes from "./pages/EliteAthletes";
@@ -111,22 +112,29 @@ const App = () => (
               <Route path="/categories/elite-athletes" element={<EliteAthletesCategory />} />
               <Route path="/categories/football-training" element={<FootballTrainingCategory />} />
               <Route path="/categories/athletic-training" element={<AthleticTrainingCategory />} />
-              <Route path="/what-are-we-doing" element={<WhatAreWeDoing />} />
+              <Route path="/areas-of-expertise" element={<WhatAreWeDoing />} />
+              {/* Legacy URL: 301-style client-side redirect → /areas-of-expertise */}
+              <Route path="/what-are-we-doing" element={<Navigate to="/areas-of-expertise" replace />} />
+              {/* SEO alias service URLs — redirect to canonical service pages */}
+              <Route path="/services/personal-training" element={<Navigate to="/services/gym-training" replace />} />
+              <Route path="/services/sports-nutrition" element={<Navigate to="/services/nutrition" replace />} />
+              <Route path="/services/athletic-performance" element={<Navigate to="/categories/athletic-training" replace />} />
+              <Route path="/services/lactate-vo2-testing" element={<Navigate to="/services/vo2-max" replace />} />
               <Route path="/checkout" element={<Checkout />} />
               <Route path="/payment-success" element={<PaymentSuccess />} />
               <Route path="/payment-failed" element={<PaymentFailed />} />
               <Route path="/verify-email" element={<VerifyEmail />} />
               <Route path="/dashboard" element={<ProtectedRoute><MemberDashboard /></ProtectedRoute>} />
               <Route path="/settings" element={<ProtectedRoute><ProfileSettings /></ProtectedRoute>} />
-              <Route path="/admin" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
-              <Route path="/admin/payments" element={<ProtectedRoute><AdminPayments /></ProtectedRoute>} />
-              <Route path="/admin/catalog-health" element={<ProtectedRoute><AdminCatalogHealth /></ProtectedRoute>} />
-              <Route path="/admin/email-log" element={<ProtectedRoute><AdminEmailLog /></ProtectedRoute>} />
-              <Route path="/admin/email-health" element={<ProtectedRoute><AdminEmailHealth /></ProtectedRoute>} />
-              <Route path="/admin/orders" element={<ProtectedRoute><AdminOrdersLog /></ProtectedRoute>} />
-              <Route path="/admin/self-test" element={<ProtectedRoute><AdminSelfTest /></ProtectedRoute>} />
-              <Route path="/admin/price-audit" element={<ProtectedRoute><AdminPriceAudit /></ProtectedRoute>} />
-              <Route path="/admin/security-events" element={<ProtectedRoute><AdminSecurityEvents /></ProtectedRoute>} />
+              <Route path="/admin" element={<AdminRoute><AdminDashboard /></AdminRoute>} />
+              <Route path="/admin/payments" element={<AdminRoute><AdminPayments /></AdminRoute>} />
+              <Route path="/admin/catalog-health" element={<AdminRoute><AdminCatalogHealth /></AdminRoute>} />
+              <Route path="/admin/email-log" element={<AdminRoute><AdminEmailLog /></AdminRoute>} />
+              <Route path="/admin/email-health" element={<AdminRoute><AdminEmailHealth /></AdminRoute>} />
+              <Route path="/admin/orders" element={<AdminRoute><AdminOrdersLog /></AdminRoute>} />
+              <Route path="/admin/self-test" element={<AdminRoute><AdminSelfTest /></AdminRoute>} />
+              <Route path="/admin/price-audit" element={<AdminRoute><AdminPriceAudit /></AdminRoute>} />
+              <Route path="/admin/security-events" element={<AdminRoute><AdminSecurityEvents /></AdminRoute>} />
               <Route path="/unsubscribe" element={<Unsubscribe />} />
               <Route path="/qa-translations" element={<QATranslationsReport />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

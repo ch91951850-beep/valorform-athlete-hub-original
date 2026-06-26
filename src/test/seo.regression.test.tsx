@@ -16,7 +16,7 @@ const cases: Case[] = [
   { path: "/", title: "Home — Valorform", description: "Home page description for Valorform." },
   { path: "/reviews", title: "Reviews — Valorform", description: "Client case studies." },
   { path: "/view-plans", title: "Plans — Valorform", description: "Plans page description." },
-  { path: "/what-are-we-doing", title: "What We Do — Valorform", description: "Services overview." },
+  { path: "/areas-of-expertise", title: "Areas of Expertise — Valorform", description: "Services overview." },
   { path: "/categories/athletic-training", title: "Athletic Training — Valorform", description: "Athletic training." },
   { path: "/categories/football-training", title: "Football Training — Valorform", description: "Football training." },
   { path: "/categories/elite-athletes", title: "Elite — Valorform", description: "Elite programmes." },

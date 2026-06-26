@@ -5,6 +5,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0?target=denonext";
 import { findComingSoonItems } from "../_shared/coming-soon.ts";
+import { findDisallowedPriceIds } from "../_shared/price-allowlist.ts";
 import { logSecurityEvent } from "../_shared/security-log.ts";
 
 const ALLOWED_ORIGINS = [
@@ -137,6 +138,23 @@ serve(async (req) => {
       );
     }
 
+    // Price-ID allowlist: reject any priceId not in the known production catalog
+    // (prevents checkout with arbitrary / promotional / test price IDs).
+    const disallowed = findDisallowedPriceIds(items);
+    if (disallowed.length > 0) {
+      await logSecurityEvent({
+        event_type: "checkout_disallowed_price_id",
+        severity: "warn",
+        source: "create-payment",
+        request: req,
+        details: { disallowed },
+      });
+      return new Response(
+        JSON.stringify({ error: "Invalid price ID." }),
+        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      );
+    }
+
     let email: string | undefined;
     if (customerEmail) {
       if (typeof customerEmail !== "string" || customerEmail.length > 254 || !emailRegex.test(customerEmail)) {
@@ -170,7 +188,15 @@ serve(async (req) => {
       if (customers.data.length > 0) customerId = customers.data[0].id;
     }
 
-    const origin = req.headers.get("origin") || ALLOWED_ORIGINS[0];
+    // Validate origin against allowlist before injecting it into success/cancel URLs
+    // (prevents open-redirect via spoofed Origin header).
+    const rawOrigin = req.headers.get("origin");
+    const isAllowedOrigin = !!rawOrigin && (
+      ALLOWED_ORIGINS.includes(rawOrigin) ||
+      rawOrigin.endsWith(".lovableproject.com") ||
+      rawOrigin.endsWith(".lovable.app")
+    );
+    const origin = isAllowedOrigin ? rawOrigin! : "https://valorform.com";
     const urls: { url: string; mode: "payment" | "subscription" }[] = [];
     const baseKey = clientIdempotencyKey || (await makeIdemKey("checkout", { items, email, t: Math.floor(Date.now() / 60000) }));
 

@@ -9,11 +9,11 @@ export const Footer = () => {
   return (
     <footer className="bg-card border-t border-border">
       <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-          {/* Left - Brand Section */}
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
+          {/* Brand */}
           <div className="flex flex-col items-center md:items-start">
             <div className="flex items-center gap-3 mb-4">
-              <img src={logo} alt="Valorform Logo" className="h-10 w-auto rounded-lg mix-blend-lighten" />
+              <img src={logo} alt="Valorform logo — science-based personal training in Munich" className="h-10 w-auto rounded-lg mix-blend-lighten" />
               <span className="text-xl font-bold text-foreground">VALORFORM</span>
             </div>
             <p className="text-sm text-muted-foreground mb-2 text-center md:text-left">
@@ -24,66 +24,53 @@ export const Footer = () => {
             </p>
           </div>
 
-          {/* Center - Quick Links */}
-          <div className="flex flex-col items-center">
+          {/* Quick Links */}
+          <div className="flex flex-col items-center md:items-start">
             <h3 className="text-lg font-bold text-foreground mb-4">{t('footer.quickLinks')}</h3>
-            <div className="flex flex-col gap-2 text-sm">
-              <Link to="/" className="text-muted-foreground hover:text-primary transition-colors">
-                {t('footer.home')}
-              </Link>
-              <Link to="/categories/normal-people" className="text-muted-foreground hover:text-primary transition-colors">
-                {t('footer.fitnessEnthusiastPlans')}
-              </Link>
-              <Link to="/categories/elite-athletes" className="text-muted-foreground hover:text-primary transition-colors">
-                {t('footer.eliteAthletePlans')}
-              </Link>
-              <Link to="/categories/athletic-training" className="text-muted-foreground hover:text-primary transition-colors">
-                {t('footer.athleticTraining')}
-              </Link>
-              <Link to="/reviews" className="text-muted-foreground hover:text-primary transition-colors">
-                {t('footer.caseStudy')}
-              </Link>
-            </div>
+            <nav aria-label={t('footer.quickLinks')} className="flex flex-col gap-2 text-sm">
+              <Link to="/" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.home')}</Link>
+              <Link to="/areas-of-expertise" className="text-muted-foreground hover:text-primary transition-colors">{t('nav.whatAreWeDoing')}</Link>
+              <Link to="/categories/normal-people" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.fitnessEnthusiastPlans')}</Link>
+              <Link to="/categories/elite-athletes" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.eliteAthletePlans')}</Link>
+              <Link to="/reviews" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.caseStudy')}</Link>
+            </nav>
           </div>
 
-          {/* Right - Follow Us */}
+          {/* Services (SEO internal-link block) */}
+          <div className="flex flex-col items-center md:items-start">
+            <h3 className="text-lg font-bold text-foreground mb-4">Services</h3>
+            <nav aria-label="Services" className="flex flex-col gap-2 text-sm">
+              <Link to="/services/gym-training" className="text-muted-foreground hover:text-primary transition-colors">Personal Training</Link>
+              <Link to="/services/nutrition" className="text-muted-foreground hover:text-primary transition-colors">Sports Nutrition</Link>
+              <Link to="/categories/athletic-training" className="text-muted-foreground hover:text-primary transition-colors">Athletic Performance</Link>
+              <Link to="/services/football-training" className="text-muted-foreground hover:text-primary transition-colors">Football Training</Link>
+              <Link to="/services/vo2-max" className="text-muted-foreground hover:text-primary transition-colors">Lactate &amp; VO₂ Max Testing</Link>
+              <Link to="/services/fat-analysis" className="text-muted-foreground hover:text-primary transition-colors">Body Composition Analysis</Link>
+            </nav>
+          </div>
+
+          {/* Follow */}
           <div className="flex flex-col items-center md:items-end">
             <h3 className="text-lg font-bold text-foreground mb-4">{t('footer.followUs')}</h3>
             <div className="flex gap-4">
-              <a
-                href="https://www.youtube.com/@Valorform"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-colors"
-                aria-label="YouTube"
-              >
+              <a href="https://www.youtube.com/@Valorform" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-colors" aria-label="YouTube">
                 <Youtube className="h-5 w-5" />
               </a>
-              <a
-                href="https://www.instagram.com/valorform_performance/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-colors"
-                aria-label="Instagram"
-              >
+              <a href="https://www.instagram.com/valorform_performance/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-colors" aria-label="Instagram">
                 <Instagram className="h-5 w-5" />
               </a>
-              <a
-                href="https://www.tiktok.com/@valorform_performance"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-colors"
-                aria-label="TikTok"
-              >
-                <svg className="h-5 w-5 fill-current" viewBox="0 0 24 24">
+              <a href="https://www.tiktok.com/@valorform_performance" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-colors" aria-label="TikTok">
+                <svg className="h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
                 </svg>
               </a>
             </div>
+            <p className="text-xs text-muted-foreground mt-4 text-center md:text-right">
+              Ingeborg-Bachmann-Str.<br />81829 Munich, Germany
+            </p>
           </div>
         </div>
 
-        {/* Copyright */}
         <div className="mt-12 pt-8 border-t border-border text-center text-sm text-muted-foreground">
           {t('footer.copyright', { year: new Date().getFullYear() })}
         </div>

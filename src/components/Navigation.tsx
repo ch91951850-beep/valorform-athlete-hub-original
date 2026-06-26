@@ -118,7 +118,7 @@ export const Navigation = () => {
                 
                 <NavigationMenuItem>
                   <NavigationMenuTrigger className="text-primary hover:text-primary/80 font-semibold">
-                    <Link to="/what-are-we-doing">{t('nav.whatAreWeDoing')}</Link>
+                    <Link to="/areas-of-expertise">{t('nav.whatAreWeDoing')}</Link>
                   </NavigationMenuTrigger>
                   <NavigationMenuContent>
                     <div className="grid w-[400px] gap-2 p-4">
@@ -244,7 +244,7 @@ export const Navigation = () => {
                 {t('nav.home')}
               </Link>
               <div className="px-4 py-2">
-                <Link to="/what-are-we-doing">
+                <Link to="/areas-of-expertise">
                   <p className="text-sm font-semibold text-muted-foreground mb-2 hover:text-primary transition-colors">{t('nav.whatAreWeDoing')}</p>
                 </Link>
                 <div className="flex flex-col gap-1 pl-4">

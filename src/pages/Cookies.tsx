@@ -5,6 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { useTranslation } from "react-i18next";
+import { SEO } from "@/components/SEO";
 
 const Cookies = () => {
   const { toast } = useToast();
@@ -19,6 +20,11 @@ const Cookies = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Cookie Policy — Valorform"
+        description="How Valorform uses cookies and similar technologies, and how to manage your cookie preferences."
+        path="/cookies"
+      />
       <Navigation />
       
       <div className="pt-32 pb-20 px-4">
