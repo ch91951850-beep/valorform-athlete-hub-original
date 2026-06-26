@@ -1,94 +1,74 @@
-# Purchase Confirmation Reliability + Invoicing
+Your request bundles ~12 distinct workstreams. Before I touch anything I need confirmation on several conflicts with what's already shipped, plus a few hard blockers, because building it literally would regress current functionality.
 
-Builds on the existing Stripe webhook → `send-transactional-email` pipeline, `email_send_log`, `purchases`, and `expiration_reminders` tables already in place.
+## Conflicts with the current site
 
-## 1. PDF invoice generation
+1. **"science-backed personal training and performance coaching" as the only H1**
+   The homepage H1 is already localized through i18n (DE/NL/PL). Forcing one English string hard-codes English on every locale and breaks the i18n parity tests we just stabilised. Proposal: keep i18n, set the **English** value to your exact string, mirror it in DE/NL/PL.
 
-New edge function **`generate-invoice-pdf`** (Deno + `npm:pdf-lib`):
-- Input: `purchase_id` (or session id) + auth check (owner OR admin).
-- Renders branded A4 invoice: Valorform header, invoice number (`INV-<yyyymm>-<short-id>`), date, customer name/email, billing address (from Stripe session), itemized lines, subtotal, total, currency, billing mode, renewal date if subscription, payment method footer.
-- Returns `{ pdfBase64, fileName }` so callers can attach to email or download.
+2. **New routes /services/personal-training, /services/athletic-performance, /services/football-training, /services/sports-nutrition, /services/lactate-vo2-testing**
+   We already have: `/services/gym-training`, `/services/nutrition`, `/services/football-training`, `/services/lactate-test`, `/services/vo2-max`, plus category pages `/categories/athletic-training` etc. Creating parallel routes would duplicate content (an SEO negative, not positive) and split internal link equity.
+   Proposal: instead of duplicating, **add canonical alias redirects** (`/services/personal-training` → `/services/gym-training`, `/services/athletic-performance` → `/categories/athletic-training`, `/services/sports-nutrition` → `/services/nutrition`, `/services/lactate-vo2-testing` → a new combined hub) and upgrade the existing pages' H1/meta to your target keywords.
 
-New storage bucket **`invoices`** (private). After generation the PDF is also uploaded to `invoices/<purchase_id>.pdf` and the signed URL is cached on `purchases.invoice_pdf_path`.
+3. **Rename `/what-are-we-doing` → `/areas-of-expertise` with 301**
+   Lovable hosting is a static SPA — there is no server-side 301 redirect. Best we can do is a **client-side `<Navigate replace>`** from the old path to the new one (search engines treat this as a soft redirect). I'll do that and update every internal link + sitemap. Want to proceed knowing the redirect is client-side, not a true 301?
 
-## 2. Auto-attach + on-demand
+4. **LocalBusiness with placeholders `[Insert Your Phone]`, `[Insert Street Address]`**
+   I will not ship literal `[Insert ...]` placeholders — Google flags them as invalid structured data. I need the real values, or I'll keep the existing LocalBusiness block (Munich, Bavaria, DE, no phone) which already validates.
+   **Please paste:** street address, postal code, city (Munich?), phone (+49 ...), and confirm `SportsClub` vs `ExerciseGym`.
 
-- **Auto-attach (server):** Extend `send-transactional-email` to accept an optional `attachments: [{filename, contentBase64}]` field and forward to Resend's `attachments` API. In `stripe-webhook` after `sendBrandedReceipt`, generate the PDF once and attach it to BOTH the client and admin receipt invokes.
-- **On-demand button:**
-  - `PaymentSuccess.tsx`: "Resend confirmation email" + "Download invoice PDF".
-  - `MemberDashboard.tsx` Orders/Purchases list: one "Resend receipt" + "Download invoice" per row.
-  - Both call a new edge function **`resend-purchase-confirmation`** which re-invokes the receipt emails (with PDF attached) for a purchase the caller owns (or any, for admins). Rate-limited per purchase/hour.
+5. **Cache-Control `max-age=31536000, immutable`**
+   Lovable hosting sets cache headers — there are no `_headers` / `netlify.toml` / `vercel.json` files you can edit. Vite already fingerprints JS/CSS so they're cached aggressively by default. I'll skip this item unless you tell me you've moved to a host that accepts header config.
 
-## 3. Renewal vs first purchase templates
+6. **404 page with "noindex, follow"**
+   We already have `src/pages/NotFound.tsx`. I'll redesign it with branded links to Homepage + key services and add the noindex meta. Confirmed.
 
-Two new templates in `_shared/transactional-email-templates/`:
-- `subscription-renewal-client.tsx` — subject "Your Valorform subscription renewed — {total}". Different copy: thanks for staying, next renewal date, cancel link.
-- `subscription-renewal-admin.tsx` — subject "Renewal: {customer} — {total}".
+7. **"Fix all SEO issues" + "Fix all security issues"**
+   I'll run the security scanner and SEO scanner and address whatever they surface — separate from the content work above.
 
-Registered in `registry.ts`. Used from `handleInvoiceSucceeded` when the invoice is a renewal (`billing_reason === 'subscription_cycle'`). First purchase keeps using `purchase-receipt-*`.
+## What I'll build (assuming you say "go")
 
-## 4. Expiry reminder (T-7 days, both parties)
+**SEO metadata**
+- `index.html`: title, description, robots=index,follow, canonical https://valorform.com/, FAQPage JSON-LD on homepage, LocalBusiness JSON-LD updated (pending your address/phone).
+- `SEO.tsx`: already forces `https://valorform.com` base — verify and lock.
+- Homepage H1 updated (i18n-aware), H2/H3 sub-sections re-tagged with keywords (lactate & VO2 max testing, sports nutrition, body composition).
 
-`expiration_reminders` already populated by the webhook. New scheduled edge function **`send-expiration-reminders`** (pg_cron every 30 min):
-- Selects rows where `send_at <= now()` and `sent_at IS NULL`.
-- For each: sends new template `expiry-reminder-client` to customer AND `expiry-reminder-admin` to startupidea2026@gmail.com (includes customer email + plan + expiry date so you can follow up).
-- Marks `sent_at`.
+**Routes & sitemap**
+- New combined `/services/lactate-vo2-testing` hub page.
+- Alias redirects: `/services/personal-training` → gym-training, `/services/athletic-performance` → categories/athletic-training, `/services/sports-nutrition` → nutrition.
+- New `/areas-of-expertise` route + client-side redirect from `/what-are-we-doing`. Update Nav, Footer, internal links, sitemap.
+- Regenerate `public/sitemap.xml` with the new paths, weekly/1.0 home, monthly/0.8 inner. Keep hreflang alternates.
 
-## 5. Email-health dashboard + failure alert
+**FAQ JSON-LD**
+- Add FAQPage schema to homepage (top FAQs) and `/areas-of-expertise`.
 
-New admin page **`/admin/email-health`** (protected by `has_role admin`):
-- Time range filter (24h / 7d / 30d / custom), template filter, status filter (sent / failed / dlq / suppressed / bounced / complained).
-- Stat cards: total, sent, failed, suppressed (deduped by `message_id`, latest status per email).
-- Paginated table: template, recipient, status badge, timestamp, error message, retry-resend button for failed admin receipts.
+**Footer cross-linking**
+- Add Services nav block with the 4 canonical service links (or alias paths).
+- Add one cross-link sentence inside each service page body.
 
-**Automatic alert:** New edge function **`alert-email-failures`** (pg_cron every 5 min):
-- Queries `email_send_log` for rows in the last 10 min where status ∈ (`dlq`,`bounced`,`complained`) AND `template_name` in receipt templates AND not yet alerted (tracked by new `email_failure_alerts` table on `message_id`).
-- Sends plain alert to startupidea2026@gmail.com via new template `email-delivery-alert` with recipient, template, error, link to /admin/email-health.
+**Images**
+- Audit every `<img>`: add descriptive alt text, `loading="lazy"` except hero/LCP images.
 
-## 6. Database changes (one migration)
+**i18n leftover-English audit**
+- Sweep DE/NL/PL meta titles, descriptions, headings on remaining pages; fix any English strings.
 
-```sql
-ALTER TABLE public.purchases
-  ADD COLUMN invoice_number text,
-  ADD COLUMN invoice_pdf_path text,
-  ADD COLUMN last_receipt_resent_at timestamptz;
+**Core Web Vitals**
+- Route code-splitting via `React.lazy` for non-critical routes.
+- Add `font-display: swap` to Roboto link (already swap — verify).
+- Defer non-critical third-party scripts.
+- Confirm CLS via Playwright run.
 
-CREATE TABLE public.email_failure_alerts (
-  id uuid primary key default gen_random_uuid(),
-  message_id text unique not null,
-  alerted_at timestamptz not null default now()
-);
--- + GRANTs to service_role, RLS admin-read
+**404 page**
+- Redesign NotFound.tsx with brand styling, links to Home / Personal Training / Football Training, `<meta name="robots" content="noindex, follow">` via Helmet.
 
--- Private storage bucket 'invoices' (insert via storage policies)
-```
+**Scanners**
+- Run security scan, address findings. Run SEO scan, mark fixes.
 
-Plus pg_cron jobs for `send-expiration-reminders` (every 30 min) and `alert-email-failures` (every 5 min), and the migration to backfill `invoice_number` for existing rows.
+## Before I start, I need from you
 
-## Files touched (technical)
+1. **Confirm the redirect approach** for `/what-are-we-doing` → `/areas-of-expertise` is client-side (not a true 301).
+2. **Confirm the alias approach** for the 5 new service routes (redirects to existing pages, not duplicates).
+3. **LocalBusiness real values**: street, postal code, city, phone, SportsClub vs ExerciseGym.
+4. **Confirm I can override the English H1** to "science-backed personal training and performance coaching" (DE/NL/PL get translated equivalents).
+5. **Confirm skipping** the host-level Cache-Control item (no edit surface on Lovable hosting).
 
-New:
-- `supabase/functions/generate-invoice-pdf/index.ts`
-- `supabase/functions/resend-purchase-confirmation/index.ts`
-- `supabase/functions/send-expiration-reminders/index.ts`
-- `supabase/functions/alert-email-failures/index.ts`
-- `supabase/functions/_shared/transactional-email-templates/subscription-renewal-{client,admin}.tsx`
-- `supabase/functions/_shared/transactional-email-templates/expiry-reminder-{client,admin}.tsx`
-- `supabase/functions/_shared/transactional-email-templates/email-delivery-alert.tsx`
-- `src/pages/AdminEmailHealth.tsx` + route in `App.tsx`
-- `src/components/ResendReceiptButton.tsx`
-
-Edited:
-- `supabase/functions/send-transactional-email/index.ts` (attachments passthrough)
-- `supabase/functions/stripe-webhook/index.ts` (PDF attach on first purchase + renewal-template branching in `handleInvoiceSucceeded`)
-- `supabase/functions/_shared/transactional-email-templates/registry.ts`
-- `src/pages/PaymentSuccess.tsx`, `src/pages/MemberDashboard.tsx`
-- `src/pages/AdminDashboard.tsx` (link to email health)
-
-## Out of scope (ask if you want them)
-
-- Stripe-hosted invoice (we render our own branded PDF instead).
-- SMS alerts.
-- Per-language renewal copy beyond the 4 already supported via `email-i18n.ts`.
-
-Reply "go" and I'll build it.
+Reply "go" with answers to 3 and 4, plus any tweaks on 1/2/5, and I'll execute end-to-end.
