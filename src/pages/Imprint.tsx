@@ -3,13 +3,20 @@ import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { Card, CardContent } from "@/components/ui/card";
 import { useTranslation } from "react-i18next";
+import { SEO } from "@/components/SEO";
 
 const Imprint = () => {
   const { t } = useTranslation();
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Imprint — Valorform"
+        description="Legal imprint and company information for Valorform — science-based performance coaching in Munich, Germany."
+        path="/imprint"
+      />
       <Navigation />
+      
       
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-4xl">

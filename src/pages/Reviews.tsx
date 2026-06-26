@@ -100,7 +100,7 @@ const Reviews = () => {
                       "{currentStudy.quote}"
                     </p>
                     <div className="pt-4 border-t border-border/50">
-                      <h3 className="text-2xl font-bold text-foreground">{currentStudy.name}</h3>
+                      <h2 className="text-2xl font-bold text-foreground">{currentStudy.name}</h2>
                       <p className="text-primary font-medium">{currentStudy.role}</p>
                       <p className="text-muted-foreground text-sm mt-1">{t("reviews.programDuration")}: {currentStudy.duration}</p>
                     </div>
@@ -163,7 +163,7 @@ const Reviews = () => {
                 <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
                   <Users className="h-8 w-8 text-primary" />
                 </div>
-                <h3 className="text-5xl font-bold text-primary mb-2">500+</h3>
+                <h2 className="text-5xl font-bold text-primary mb-2">500+</h2>
                 <p className="text-muted-foreground">{t("reviews.athletesTransformed")}</p>
               </CardContent>
             </Card>
@@ -172,7 +172,7 @@ const Reviews = () => {
                 <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
                   <TrendingUp className="h-8 w-8 text-primary" />
                 </div>
-                <h3 className="text-5xl font-bold text-primary mb-2">95%</h3>
+                <h2 className="text-5xl font-bold text-primary mb-2">95%</h2>
                 <p className="text-muted-foreground">{t("reviews.goalAchievementRate")}</p>
               </CardContent>
             </Card>
@@ -181,7 +181,7 @@ const Reviews = () => {
                 <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
                   <Target className="h-8 w-8 text-primary" />
                 </div>
-                <h3 className="text-5xl font-bold text-primary mb-2">3x</h3>
+                <h2 className="text-5xl font-bold text-primary mb-2">3x</h2>
                 <p className="text-muted-foreground">{t("reviews.fasterProgress")}</p>
               </CardContent>
             </Card>
