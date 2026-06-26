@@ -3,7 +3,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { CartProvider } from "@/contexts/CartContext";
 import { UserProfileProvider } from "@/hooks/useUserProfile";
 import { SupportChat } from "@/components/SupportChat";
@@ -111,7 +111,14 @@ const App = () => (
               <Route path="/categories/elite-athletes" element={<EliteAthletesCategory />} />
               <Route path="/categories/football-training" element={<FootballTrainingCategory />} />
               <Route path="/categories/athletic-training" element={<AthleticTrainingCategory />} />
-              <Route path="/what-are-we-doing" element={<WhatAreWeDoing />} />
+              <Route path="/areas-of-expertise" element={<WhatAreWeDoing />} />
+              {/* Legacy URL: 301-style client-side redirect → /areas-of-expertise */}
+              <Route path="/what-are-we-doing" element={<Navigate to="/areas-of-expertise" replace />} />
+              {/* SEO alias service URLs — redirect to canonical service pages */}
+              <Route path="/services/personal-training" element={<Navigate to="/services/gym-training" replace />} />
+              <Route path="/services/sports-nutrition" element={<Navigate to="/services/nutrition" replace />} />
+              <Route path="/services/athletic-performance" element={<Navigate to="/categories/athletic-training" replace />} />
+              <Route path="/services/lactate-vo2-testing" element={<Navigate to="/services/vo2-max" replace />} />
               <Route path="/checkout" element={<Checkout />} />
               <Route path="/payment-success" element={<PaymentSuccess />} />
               <Route path="/payment-failed" element={<PaymentFailed />} />
