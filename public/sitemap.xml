@@ -1,33 +1,1203 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://valorform.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://valorform.com/view-plans</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://valorform.com/what-are-we-doing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://valorform.com/reviews</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://valorform.com/case-study</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://valorform.com/elite-athletes</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://valorform.com/normal-people</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://valorform.com/categories/elite-athletes</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://valorform.com/categories/normal-people</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://valorform.com/categories/football-training</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://valorform.com/categories/athletic-training</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://valorform.com/services/evaluation</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://valorform.com/services/fat-analysis</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://valorform.com/services/football-training</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://valorform.com/services/full-body-weight</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://valorform.com/services/gym-training</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://valorform.com/services/lactate-test</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://valorform.com/services/nutrition</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://valorform.com/services/performance-diagnostic</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://valorform.com/services/psychology</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://valorform.com/services/vo2-max</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://valorform.com/imprint</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://valorform.com/terms</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://valorform.com/cookies</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://valorform.com/login</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
-  <url><loc>https://valorform.com/reset-password</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
-  <url><loc>https://valorform.com/verify-email</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
-  <url><loc>https://valorform.com/checkout</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
-  <url><loc>https://valorform.com/payment-success</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
-  <url><loc>https://valorform.com/payment-failed</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://valorform.com/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/" />
+  </url>
+  <url>
+    <loc>https://valorform.com/?lng=de</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/" />
+  </url>
+  <url>
+    <loc>https://valorform.com/?lng=nl</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/" />
+  </url>
+  <url>
+    <loc>https://valorform.com/?lng=pl</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/" />
+  </url>
+  <url>
+    <loc>https://valorform.com/view-plans</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/view-plans" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/view-plans?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/view-plans?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/view-plans?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/view-plans" />
+  </url>
+  <url>
+    <loc>https://valorform.com/view-plans?lng=de</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/view-plans" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/view-plans?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/view-plans?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/view-plans?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/view-plans" />
+  </url>
+  <url>
+    <loc>https://valorform.com/view-plans?lng=nl</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/view-plans" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/view-plans?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/view-plans?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/view-plans?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/view-plans" />
+  </url>
+  <url>
+    <loc>https://valorform.com/view-plans?lng=pl</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/view-plans" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/view-plans?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/view-plans?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/view-plans?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/view-plans" />
+  </url>
+  <url>
+    <loc>https://valorform.com/what-are-we-doing</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/what-are-we-doing" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/what-are-we-doing?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/what-are-we-doing?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/what-are-we-doing?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/what-are-we-doing" />
+  </url>
+  <url>
+    <loc>https://valorform.com/what-are-we-doing?lng=de</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/what-are-we-doing" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/what-are-we-doing?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/what-are-we-doing?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/what-are-we-doing?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/what-are-we-doing" />
+  </url>
+  <url>
+    <loc>https://valorform.com/what-are-we-doing?lng=nl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/what-are-we-doing" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/what-are-we-doing?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/what-are-we-doing?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/what-are-we-doing?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/what-are-we-doing" />
+  </url>
+  <url>
+    <loc>https://valorform.com/what-are-we-doing?lng=pl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/what-are-we-doing" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/what-are-we-doing?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/what-are-we-doing?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/what-are-we-doing?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/what-are-we-doing" />
+  </url>
+  <url>
+    <loc>https://valorform.com/reviews</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/reviews" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/reviews?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/reviews?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/reviews?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/reviews" />
+  </url>
+  <url>
+    <loc>https://valorform.com/reviews?lng=de</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/reviews" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/reviews?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/reviews?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/reviews?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/reviews" />
+  </url>
+  <url>
+    <loc>https://valorform.com/reviews?lng=nl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/reviews" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/reviews?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/reviews?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/reviews?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/reviews" />
+  </url>
+  <url>
+    <loc>https://valorform.com/reviews?lng=pl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/reviews" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/reviews?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/reviews?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/reviews?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/reviews" />
+  </url>
+  <url>
+    <loc>https://valorform.com/case-study</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/case-study" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/case-study?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/case-study?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/case-study?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/case-study" />
+  </url>
+  <url>
+    <loc>https://valorform.com/case-study?lng=de</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/case-study" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/case-study?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/case-study?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/case-study?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/case-study" />
+  </url>
+  <url>
+    <loc>https://valorform.com/case-study?lng=nl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/case-study" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/case-study?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/case-study?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/case-study?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/case-study" />
+  </url>
+  <url>
+    <loc>https://valorform.com/case-study?lng=pl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/case-study" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/case-study?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/case-study?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/case-study?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/case-study" />
+  </url>
+  <url>
+    <loc>https://valorform.com/elite-athletes</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/elite-athletes" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/elite-athletes?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/elite-athletes?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/elite-athletes?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/elite-athletes" />
+  </url>
+  <url>
+    <loc>https://valorform.com/elite-athletes?lng=de</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/elite-athletes" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/elite-athletes?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/elite-athletes?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/elite-athletes?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/elite-athletes" />
+  </url>
+  <url>
+    <loc>https://valorform.com/elite-athletes?lng=nl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/elite-athletes" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/elite-athletes?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/elite-athletes?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/elite-athletes?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/elite-athletes" />
+  </url>
+  <url>
+    <loc>https://valorform.com/elite-athletes?lng=pl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/elite-athletes" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/elite-athletes?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/elite-athletes?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/elite-athletes?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/elite-athletes" />
+  </url>
+  <url>
+    <loc>https://valorform.com/normal-people</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/normal-people" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/normal-people?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/normal-people?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/normal-people?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/normal-people" />
+  </url>
+  <url>
+    <loc>https://valorform.com/normal-people?lng=de</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/normal-people" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/normal-people?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/normal-people?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/normal-people?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/normal-people" />
+  </url>
+  <url>
+    <loc>https://valorform.com/normal-people?lng=nl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/normal-people" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/normal-people?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/normal-people?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/normal-people?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/normal-people" />
+  </url>
+  <url>
+    <loc>https://valorform.com/normal-people?lng=pl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/normal-people" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/normal-people?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/normal-people?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/normal-people?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/normal-people" />
+  </url>
+  <url>
+    <loc>https://valorform.com/categories/elite-athletes</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/categories/elite-athletes" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/categories/elite-athletes?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/categories/elite-athletes?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/categories/elite-athletes?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/categories/elite-athletes" />
+  </url>
+  <url>
+    <loc>https://valorform.com/categories/elite-athletes?lng=de</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/categories/elite-athletes" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/categories/elite-athletes?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/categories/elite-athletes?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/categories/elite-athletes?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/categories/elite-athletes" />
+  </url>
+  <url>
+    <loc>https://valorform.com/categories/elite-athletes?lng=nl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/categories/elite-athletes" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/categories/elite-athletes?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/categories/elite-athletes?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/categories/elite-athletes?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/categories/elite-athletes" />
+  </url>
+  <url>
+    <loc>https://valorform.com/categories/elite-athletes?lng=pl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/categories/elite-athletes" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/categories/elite-athletes?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/categories/elite-athletes?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/categories/elite-athletes?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/categories/elite-athletes" />
+  </url>
+  <url>
+    <loc>https://valorform.com/categories/normal-people</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/categories/normal-people" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/categories/normal-people?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/categories/normal-people?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/categories/normal-people?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/categories/normal-people" />
+  </url>
+  <url>
+    <loc>https://valorform.com/categories/normal-people?lng=de</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/categories/normal-people" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/categories/normal-people?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/categories/normal-people?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/categories/normal-people?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/categories/normal-people" />
+  </url>
+  <url>
+    <loc>https://valorform.com/categories/normal-people?lng=nl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/categories/normal-people" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/categories/normal-people?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/categories/normal-people?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/categories/normal-people?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/categories/normal-people" />
+  </url>
+  <url>
+    <loc>https://valorform.com/categories/normal-people?lng=pl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/categories/normal-people" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/categories/normal-people?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/categories/normal-people?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/categories/normal-people?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/categories/normal-people" />
+  </url>
+  <url>
+    <loc>https://valorform.com/categories/football-training</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/categories/football-training" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/categories/football-training?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/categories/football-training?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/categories/football-training?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/categories/football-training" />
+  </url>
+  <url>
+    <loc>https://valorform.com/categories/football-training?lng=de</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/categories/football-training" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/categories/football-training?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/categories/football-training?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/categories/football-training?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/categories/football-training" />
+  </url>
+  <url>
+    <loc>https://valorform.com/categories/football-training?lng=nl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/categories/football-training" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/categories/football-training?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/categories/football-training?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/categories/football-training?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/categories/football-training" />
+  </url>
+  <url>
+    <loc>https://valorform.com/categories/football-training?lng=pl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/categories/football-training" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/categories/football-training?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/categories/football-training?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/categories/football-training?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/categories/football-training" />
+  </url>
+  <url>
+    <loc>https://valorform.com/categories/athletic-training</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/categories/athletic-training" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/categories/athletic-training?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/categories/athletic-training?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/categories/athletic-training?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/categories/athletic-training" />
+  </url>
+  <url>
+    <loc>https://valorform.com/categories/athletic-training?lng=de</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/categories/athletic-training" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/categories/athletic-training?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/categories/athletic-training?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/categories/athletic-training?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/categories/athletic-training" />
+  </url>
+  <url>
+    <loc>https://valorform.com/categories/athletic-training?lng=nl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/categories/athletic-training" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/categories/athletic-training?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/categories/athletic-training?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/categories/athletic-training?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/categories/athletic-training" />
+  </url>
+  <url>
+    <loc>https://valorform.com/categories/athletic-training?lng=pl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/categories/athletic-training" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/categories/athletic-training?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/categories/athletic-training?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/categories/athletic-training?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/categories/athletic-training" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/evaluation</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/evaluation" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/evaluation?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/evaluation?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/evaluation?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/evaluation" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/evaluation?lng=de</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/evaluation" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/evaluation?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/evaluation?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/evaluation?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/evaluation" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/evaluation?lng=nl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/evaluation" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/evaluation?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/evaluation?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/evaluation?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/evaluation" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/evaluation?lng=pl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/evaluation" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/evaluation?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/evaluation?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/evaluation?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/evaluation" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/fat-analysis</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/fat-analysis" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/fat-analysis?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/fat-analysis?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/fat-analysis?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/fat-analysis" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/fat-analysis?lng=de</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/fat-analysis" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/fat-analysis?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/fat-analysis?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/fat-analysis?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/fat-analysis" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/fat-analysis?lng=nl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/fat-analysis" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/fat-analysis?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/fat-analysis?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/fat-analysis?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/fat-analysis" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/fat-analysis?lng=pl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/fat-analysis" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/fat-analysis?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/fat-analysis?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/fat-analysis?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/fat-analysis" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/football-training</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/football-training" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/football-training?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/football-training?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/football-training?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/football-training" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/football-training?lng=de</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/football-training" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/football-training?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/football-training?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/football-training?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/football-training" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/football-training?lng=nl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/football-training" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/football-training?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/football-training?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/football-training?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/football-training" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/football-training?lng=pl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/football-training" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/football-training?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/football-training?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/football-training?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/football-training" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/full-body-weight</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/full-body-weight" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/full-body-weight?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/full-body-weight?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/full-body-weight?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/full-body-weight" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/full-body-weight?lng=de</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/full-body-weight" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/full-body-weight?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/full-body-weight?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/full-body-weight?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/full-body-weight" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/full-body-weight?lng=nl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/full-body-weight" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/full-body-weight?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/full-body-weight?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/full-body-weight?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/full-body-weight" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/full-body-weight?lng=pl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/full-body-weight" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/full-body-weight?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/full-body-weight?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/full-body-weight?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/full-body-weight" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/gym-training</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/gym-training" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/gym-training?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/gym-training?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/gym-training?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/gym-training" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/gym-training?lng=de</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/gym-training" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/gym-training?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/gym-training?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/gym-training?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/gym-training" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/gym-training?lng=nl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/gym-training" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/gym-training?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/gym-training?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/gym-training?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/gym-training" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/gym-training?lng=pl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/gym-training" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/gym-training?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/gym-training?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/gym-training?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/gym-training" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/lactate-test</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/lactate-test" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/lactate-test?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/lactate-test?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/lactate-test?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/lactate-test" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/lactate-test?lng=de</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/lactate-test" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/lactate-test?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/lactate-test?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/lactate-test?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/lactate-test" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/lactate-test?lng=nl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/lactate-test" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/lactate-test?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/lactate-test?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/lactate-test?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/lactate-test" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/lactate-test?lng=pl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/lactate-test" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/lactate-test?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/lactate-test?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/lactate-test?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/lactate-test" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/nutrition</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/nutrition" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/nutrition?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/nutrition?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/nutrition?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/nutrition" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/nutrition?lng=de</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/nutrition" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/nutrition?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/nutrition?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/nutrition?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/nutrition" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/nutrition?lng=nl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/nutrition" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/nutrition?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/nutrition?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/nutrition?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/nutrition" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/nutrition?lng=pl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/nutrition" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/nutrition?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/nutrition?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/nutrition?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/nutrition" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/performance-diagnostic</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/performance-diagnostic" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/performance-diagnostic?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/performance-diagnostic?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/performance-diagnostic?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/performance-diagnostic" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/performance-diagnostic?lng=de</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/performance-diagnostic" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/performance-diagnostic?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/performance-diagnostic?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/performance-diagnostic?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/performance-diagnostic" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/performance-diagnostic?lng=nl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/performance-diagnostic" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/performance-diagnostic?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/performance-diagnostic?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/performance-diagnostic?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/performance-diagnostic" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/performance-diagnostic?lng=pl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/performance-diagnostic" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/performance-diagnostic?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/performance-diagnostic?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/performance-diagnostic?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/performance-diagnostic" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/psychology</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/psychology" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/psychology?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/psychology?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/psychology?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/psychology" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/psychology?lng=de</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/psychology" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/psychology?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/psychology?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/psychology?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/psychology" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/psychology?lng=nl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/psychology" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/psychology?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/psychology?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/psychology?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/psychology" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/psychology?lng=pl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/psychology" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/psychology?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/psychology?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/psychology?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/psychology" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/vo2-max</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/vo2-max" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/vo2-max?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/vo2-max?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/vo2-max?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/vo2-max" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/vo2-max?lng=de</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/vo2-max" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/vo2-max?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/vo2-max?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/vo2-max?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/vo2-max" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/vo2-max?lng=nl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/vo2-max" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/vo2-max?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/vo2-max?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/vo2-max?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/vo2-max" />
+  </url>
+  <url>
+    <loc>https://valorform.com/services/vo2-max?lng=pl</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/services/vo2-max" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/services/vo2-max?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/services/vo2-max?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/services/vo2-max?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/services/vo2-max" />
+  </url>
+  <url>
+    <loc>https://valorform.com/imprint</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/imprint" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/imprint?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/imprint?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/imprint?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/imprint" />
+  </url>
+  <url>
+    <loc>https://valorform.com/imprint?lng=de</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/imprint" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/imprint?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/imprint?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/imprint?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/imprint" />
+  </url>
+  <url>
+    <loc>https://valorform.com/imprint?lng=nl</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/imprint" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/imprint?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/imprint?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/imprint?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/imprint" />
+  </url>
+  <url>
+    <loc>https://valorform.com/imprint?lng=pl</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/imprint" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/imprint?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/imprint?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/imprint?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/imprint" />
+  </url>
+  <url>
+    <loc>https://valorform.com/terms</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/terms" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/terms?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/terms?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/terms?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/terms" />
+  </url>
+  <url>
+    <loc>https://valorform.com/terms?lng=de</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/terms" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/terms?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/terms?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/terms?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/terms" />
+  </url>
+  <url>
+    <loc>https://valorform.com/terms?lng=nl</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/terms" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/terms?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/terms?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/terms?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/terms" />
+  </url>
+  <url>
+    <loc>https://valorform.com/terms?lng=pl</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/terms" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/terms?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/terms?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/terms?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/terms" />
+  </url>
+  <url>
+    <loc>https://valorform.com/cookies</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/cookies" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/cookies?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/cookies?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/cookies?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/cookies" />
+  </url>
+  <url>
+    <loc>https://valorform.com/cookies?lng=de</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/cookies" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/cookies?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/cookies?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/cookies?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/cookies" />
+  </url>
+  <url>
+    <loc>https://valorform.com/cookies?lng=nl</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/cookies" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/cookies?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/cookies?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/cookies?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/cookies" />
+  </url>
+  <url>
+    <loc>https://valorform.com/cookies?lng=pl</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/cookies" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/cookies?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/cookies?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/cookies?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/cookies" />
+  </url>
+  <url>
+    <loc>https://valorform.com/login</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/login" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/login?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/login?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/login?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/login" />
+  </url>
+  <url>
+    <loc>https://valorform.com/login?lng=de</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/login" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/login?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/login?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/login?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/login" />
+  </url>
+  <url>
+    <loc>https://valorform.com/login?lng=nl</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/login" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/login?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/login?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/login?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/login" />
+  </url>
+  <url>
+    <loc>https://valorform.com/login?lng=pl</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/login" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/login?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/login?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/login?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/login" />
+  </url>
+  <url>
+    <loc>https://valorform.com/reset-password</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/reset-password" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/reset-password?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/reset-password?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/reset-password?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/reset-password" />
+  </url>
+  <url>
+    <loc>https://valorform.com/reset-password?lng=de</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/reset-password" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/reset-password?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/reset-password?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/reset-password?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/reset-password" />
+  </url>
+  <url>
+    <loc>https://valorform.com/reset-password?lng=nl</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/reset-password" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/reset-password?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/reset-password?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/reset-password?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/reset-password" />
+  </url>
+  <url>
+    <loc>https://valorform.com/reset-password?lng=pl</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/reset-password" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/reset-password?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/reset-password?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/reset-password?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/reset-password" />
+  </url>
+  <url>
+    <loc>https://valorform.com/verify-email</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/verify-email" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/verify-email?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/verify-email?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/verify-email?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/verify-email" />
+  </url>
+  <url>
+    <loc>https://valorform.com/verify-email?lng=de</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/verify-email" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/verify-email?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/verify-email?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/verify-email?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/verify-email" />
+  </url>
+  <url>
+    <loc>https://valorform.com/verify-email?lng=nl</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/verify-email" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/verify-email?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/verify-email?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/verify-email?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/verify-email" />
+  </url>
+  <url>
+    <loc>https://valorform.com/verify-email?lng=pl</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/verify-email" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/verify-email?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/verify-email?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/verify-email?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/verify-email" />
+  </url>
+  <url>
+    <loc>https://valorform.com/checkout</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/checkout" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/checkout?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/checkout?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/checkout?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/checkout" />
+  </url>
+  <url>
+    <loc>https://valorform.com/checkout?lng=de</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/checkout" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/checkout?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/checkout?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/checkout?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/checkout" />
+  </url>
+  <url>
+    <loc>https://valorform.com/checkout?lng=nl</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/checkout" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/checkout?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/checkout?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/checkout?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/checkout" />
+  </url>
+  <url>
+    <loc>https://valorform.com/checkout?lng=pl</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/checkout" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/checkout?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/checkout?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/checkout?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/checkout" />
+  </url>
+  <url>
+    <loc>https://valorform.com/payment-success</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/payment-success" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/payment-success?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/payment-success?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/payment-success?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/payment-success" />
+  </url>
+  <url>
+    <loc>https://valorform.com/payment-success?lng=de</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/payment-success" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/payment-success?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/payment-success?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/payment-success?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/payment-success" />
+  </url>
+  <url>
+    <loc>https://valorform.com/payment-success?lng=nl</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/payment-success" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/payment-success?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/payment-success?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/payment-success?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/payment-success" />
+  </url>
+  <url>
+    <loc>https://valorform.com/payment-success?lng=pl</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/payment-success" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/payment-success?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/payment-success?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/payment-success?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/payment-success" />
+  </url>
+  <url>
+    <loc>https://valorform.com/payment-failed</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/payment-failed" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/payment-failed?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/payment-failed?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/payment-failed?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/payment-failed" />
+  </url>
+  <url>
+    <loc>https://valorform.com/payment-failed?lng=de</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/payment-failed" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/payment-failed?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/payment-failed?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/payment-failed?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/payment-failed" />
+  </url>
+  <url>
+    <loc>https://valorform.com/payment-failed?lng=nl</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/payment-failed" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/payment-failed?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/payment-failed?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/payment-failed?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/payment-failed" />
+  </url>
+  <url>
+    <loc>https://valorform.com/payment-failed?lng=pl</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/payment-failed" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/payment-failed?lng=de" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/payment-failed?lng=nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/payment-failed?lng=pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/payment-failed" />
+  </url>
 </urlset>
