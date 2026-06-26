@@ -123,7 +123,7 @@ const Index = () => {
           />
           <h1 className="text-6xl md:text-8xl font-bold text-foreground mb-6 animate-in fade-in duration-1000">
             {t('hero.title')}<br />{t('hero.subtitle')}
-            <span className="sr-only"> — Personal Training and Performance Coaching in Munich</span>
+            <span className="sr-only"> — Science-Backed Personal Training and Performance Coaching in Munich (Personal Trainer München, Leistungsdiagnostik, Laktattest, VO2 max)</span>
           </h1>
 
           <Button 
