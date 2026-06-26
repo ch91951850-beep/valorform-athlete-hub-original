@@ -63,7 +63,7 @@ const WhatAreWeDoing = () => {
       <SEO
         title="What We Do — Sports Performance Services | Valorform"
         description="Athletic & football training, lactate and VO2 max testing, body composition, nutrition and sport psychology. Explore all 11 Valorform services."
-        path="/what-are-we-doing"
+        path="/areas-of-expertise"
         jsonLd={[faqJsonLd, ...servicesJsonLd]}
       />
       <Navigation />

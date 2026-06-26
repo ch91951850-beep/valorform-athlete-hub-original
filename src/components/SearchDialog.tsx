@@ -34,7 +34,7 @@ export const SearchDialog = () => {
     { group: t("search.pages"), label: t("nav.home"), path: "/" },
     { group: t("search.pages"), label: t("nav.viewPlans"), path: "/view-plans" },
     { group: t("search.pages"), label: t("nav.caseStudy"), path: "/reviews" },
-    { group: t("search.pages"), label: t("nav.whatAreWeDoing"), path: "/what-are-we-doing" },
+    { group: t("search.pages"), label: t("nav.whatAreWeDoing"), path: "/areas-of-expertise" },
     // Categories
     { group: t("search.categories"), label: t("nav.fitnessEnthusiasts"), path: "/categories/normal-people" },
     { group: t("search.categories"), label: t("nav.eliteAthletes"), path: "/categories/elite-athletes" },

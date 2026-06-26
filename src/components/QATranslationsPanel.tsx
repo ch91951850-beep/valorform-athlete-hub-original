@@ -17,7 +17,7 @@ import { toast } from "sonner";
 
 const QA_ROUTES = [
   { path: "/", label: "Home" },
-  { path: "/what-are-we-doing", label: "What we do" },
+  { path: "/areas-of-expertise", label: "Areas of Expertise" },
   { path: "/view-plans", label: "View Plans" },
   { path: "/categories/normal-people", label: "Fitness Enthusiasts" },
   { path: "/categories/elite-athletes", label: "Elite Athletes" },
