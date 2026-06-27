@@ -154,11 +154,11 @@ export const Navigation = () => {
                 </NavigationMenuItem>
 
                 <NavigationMenuItem>
-                  <Link to="/reviews">
-                    <NavigationMenuLink className="px-4 py-2 text-primary hover:text-primary/80 transition-colors font-semibold">
+                  <NavigationMenuLink asChild>
+                    <Link to="/reviews" className="px-4 py-2 text-primary hover:text-primary/80 transition-colors font-semibold">
                       {t('nav.caseStudy')}
-                    </NavigationMenuLink>
-                  </Link>
+                    </Link>
+                  </NavigationMenuLink>
                 </NavigationMenuItem>
 
                 <NavigationMenuItem>
@@ -168,17 +168,17 @@ export const Navigation = () => {
                   <NavigationMenuContent>
                     <div className="grid w-[300px] gap-2 p-4">
                       {viewPlanOptions.map((option: any) => (
-                        <Link key={option.path} to={option.path}>
-                          <NavigationMenuLink className="block px-4 py-2 rounded-md hover:bg-muted transition-colors text-foreground">
+                        <NavigationMenuLink key={option.path} asChild>
+                          <Link to={option.path} className="block px-4 py-2 rounded-md hover:bg-muted transition-colors text-foreground">
                             {option.title ?? t(option.titleKey)}
-                          </NavigationMenuLink>
-                        </Link>
-                      ))}
-                      <Link to="/view-plans">
-                        <NavigationMenuLink className="block px-4 py-2 rounded-md hover:bg-muted transition-colors text-muted-foreground border-t border-border mt-2 pt-4">
-                          {t('nav.viewAllPlans')}
+                          </Link>
                         </NavigationMenuLink>
-                      </Link>
+                      ))}
+                      <NavigationMenuLink asChild>
+                        <Link to="/view-plans" className="block px-4 py-2 rounded-md hover:bg-muted transition-colors text-muted-foreground border-t border-border mt-2 pt-4">
+                          {t('nav.viewAllPlans')}
+                        </Link>
+                      </NavigationMenuLink>
                     </div>
                   </NavigationMenuContent>
                 </NavigationMenuItem>
