@@ -49,7 +49,7 @@ const Imprint = () => {
                     <strong className="text-foreground">{t("imprint.contact.email")}:</strong> contact@valorform.com
                   </p>
                   <p className="text-muted-foreground mb-2">
-                    <strong className="text-foreground">{t("imprint.contact.phone")}:</strong> Available on request
+                    <strong className="text-foreground">{t("imprint.contact.phone")}:</strong> <a href="tel:+491781705249" className="hover:text-primary transition-colors">+49 178 1705249</a>
                   </p>
                   <p className="text-muted-foreground mb-2">
                     <strong className="text-foreground">{t("imprint.contact.website")}:</strong> www.valorform.com

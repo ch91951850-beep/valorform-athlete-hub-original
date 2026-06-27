@@ -41,6 +41,15 @@ export const Navigation = () => {
   const { user, profile } = useUserProfile();
   const navigate = useNavigate();
 
+  // SEO-prioritized primary services dropdown — keyword-conscious labels first
+  const primaryServices = [
+    { title: "Personal Training", path: "/services/personal-training" },
+    { title: "Sports Nutrition", path: "/services/sports-nutrition" },
+    { title: "Athletic Training", path: "/services/athletic-performance" },
+    { title: "Football Training", path: "/services/football-training" },
+    { title: "Areas of Expertise", path: "/areas-of-expertise" },
+  ];
+
   const services = [
     { titleKey: "services.athleticTraining", path: "/categories/athletic-training" },
     { titleKey: "services.evaluation", path: "/services/evaluation" },
@@ -100,11 +109,11 @@ export const Navigation = () => {
             <NavigationMenu>
               <NavigationMenuList>
                 <NavigationMenuItem>
-                  <Link to="/">
-                    <NavigationMenuLink className="px-4 py-2 text-primary hover:text-primary/80 transition-colors font-semibold">
+                  <NavigationMenuLink asChild>
+                    <Link to="/" className="px-4 py-2 text-primary hover:text-primary/80 transition-colors font-semibold">
                       {t('nav.home')}
-                    </NavigationMenuLink>
-                  </Link>
+                    </Link>
+                  </NavigationMenuLink>
                 </NavigationMenuItem>
 
                 <NavigationMenuItem>
@@ -118,27 +127,38 @@ export const Navigation = () => {
                 
                 <NavigationMenuItem>
                   <NavigationMenuTrigger className="text-primary hover:text-primary/80 font-semibold">
-                    <Link to="/areas-of-expertise">{t('nav.whatAreWeDoing')}</Link>
+                    {t('nav.whatAreWeDoing')}
                   </NavigationMenuTrigger>
                   <NavigationMenuContent>
-                    <div className="grid w-[400px] gap-2 p-4">
-                      {services.map((service) => (
-                        <Link key={service.titleKey} to={service.path}>
-                          <NavigationMenuLink className="block px-4 py-2 rounded-md hover:bg-muted transition-colors text-foreground">
-                            {t(service.titleKey)}
-                          </NavigationMenuLink>
-                        </Link>
+                    <div className="grid w-[420px] gap-1 p-4">
+                      <p className="px-2 pb-2 text-xs uppercase tracking-wider text-muted-foreground">Primary services</p>
+                      {primaryServices.map((s) => (
+                        <NavigationMenuLink key={s.path} asChild>
+                          <Link to={s.path} className="block px-4 py-2 rounded-md hover:bg-muted transition-colors text-foreground font-medium">
+                            {s.title}
+                          </Link>
+                        </NavigationMenuLink>
                       ))}
+                      <div className="border-t border-border mt-2 pt-2">
+                        <p className="px-2 pb-2 text-xs uppercase tracking-wider text-muted-foreground">All services</p>
+                        {services.map((service) => (
+                          <NavigationMenuLink key={service.titleKey} asChild>
+                            <Link to={service.path} className="block px-4 py-2 rounded-md hover:bg-muted transition-colors text-foreground text-sm">
+                              {t(service.titleKey)}
+                            </Link>
+                          </NavigationMenuLink>
+                        ))}
+                      </div>
                     </div>
                   </NavigationMenuContent>
                 </NavigationMenuItem>
 
                 <NavigationMenuItem>
-                  <Link to="/reviews">
-                    <NavigationMenuLink className="px-4 py-2 text-primary hover:text-primary/80 transition-colors font-semibold">
+                  <NavigationMenuLink asChild>
+                    <Link to="/reviews" className="px-4 py-2 text-primary hover:text-primary/80 transition-colors font-semibold">
                       {t('nav.caseStudy')}
-                    </NavigationMenuLink>
-                  </Link>
+                    </Link>
+                  </NavigationMenuLink>
                 </NavigationMenuItem>
 
                 <NavigationMenuItem>
@@ -148,17 +168,17 @@ export const Navigation = () => {
                   <NavigationMenuContent>
                     <div className="grid w-[300px] gap-2 p-4">
                       {viewPlanOptions.map((option: any) => (
-                        <Link key={option.path} to={option.path}>
-                          <NavigationMenuLink className="block px-4 py-2 rounded-md hover:bg-muted transition-colors text-foreground">
+                        <NavigationMenuLink key={option.path} asChild>
+                          <Link to={option.path} className="block px-4 py-2 rounded-md hover:bg-muted transition-colors text-foreground">
                             {option.title ?? t(option.titleKey)}
-                          </NavigationMenuLink>
-                        </Link>
-                      ))}
-                      <Link to="/view-plans">
-                        <NavigationMenuLink className="block px-4 py-2 rounded-md hover:bg-muted transition-colors text-muted-foreground border-t border-border mt-2 pt-4">
-                          {t('nav.viewAllPlans')}
+                          </Link>
                         </NavigationMenuLink>
-                      </Link>
+                      ))}
+                      <NavigationMenuLink asChild>
+                        <Link to="/view-plans" className="block px-4 py-2 rounded-md hover:bg-muted transition-colors text-muted-foreground border-t border-border mt-2 pt-4">
+                          {t('nav.viewAllPlans')}
+                        </Link>
+                      </NavigationMenuLink>
                     </div>
                   </NavigationMenuContent>
                 </NavigationMenuItem>
