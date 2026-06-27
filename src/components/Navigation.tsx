@@ -127,17 +127,28 @@ export const Navigation = () => {
                 
                 <NavigationMenuItem>
                   <NavigationMenuTrigger className="text-primary hover:text-primary/80 font-semibold">
-                    <Link to="/areas-of-expertise">{t('nav.whatAreWeDoing')}</Link>
+                    {t('nav.whatAreWeDoing')}
                   </NavigationMenuTrigger>
                   <NavigationMenuContent>
-                    <div className="grid w-[400px] gap-2 p-4">
-                      {services.map((service) => (
-                        <Link key={service.titleKey} to={service.path}>
-                          <NavigationMenuLink className="block px-4 py-2 rounded-md hover:bg-muted transition-colors text-foreground">
-                            {t(service.titleKey)}
-                          </NavigationMenuLink>
-                        </Link>
+                    <div className="grid w-[420px] gap-1 p-4">
+                      <p className="px-2 pb-2 text-xs uppercase tracking-wider text-muted-foreground">Primary services</p>
+                      {primaryServices.map((s) => (
+                        <NavigationMenuLink key={s.path} asChild>
+                          <Link to={s.path} className="block px-4 py-2 rounded-md hover:bg-muted transition-colors text-foreground font-medium">
+                            {s.title}
+                          </Link>
+                        </NavigationMenuLink>
                       ))}
+                      <div className="border-t border-border mt-2 pt-2">
+                        <p className="px-2 pb-2 text-xs uppercase tracking-wider text-muted-foreground">All services</p>
+                        {services.map((service) => (
+                          <NavigationMenuLink key={service.titleKey} asChild>
+                            <Link to={service.path} className="block px-4 py-2 rounded-md hover:bg-muted transition-colors text-foreground text-sm">
+                              {t(service.titleKey)}
+                            </Link>
+                          </NavigationMenuLink>
+                        ))}
+                      </div>
                     </div>
                   </NavigationMenuContent>
                 </NavigationMenuItem>
