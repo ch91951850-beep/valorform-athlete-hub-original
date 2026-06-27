@@ -41,6 +41,15 @@ export const Navigation = () => {
   const { user, profile } = useUserProfile();
   const navigate = useNavigate();
 
+  // SEO-prioritized primary services dropdown — keyword-conscious labels first
+  const primaryServices = [
+    { title: "Personal Training", path: "/services/personal-training" },
+    { title: "Sports Nutrition", path: "/services/sports-nutrition" },
+    { title: "Athletic Training", path: "/services/athletic-performance" },
+    { title: "Football Training", path: "/services/football-training" },
+    { title: "Areas of Expertise", path: "/areas-of-expertise" },
+  ];
+
   const services = [
     { titleKey: "services.athleticTraining", path: "/categories/athletic-training" },
     { titleKey: "services.evaluation", path: "/services/evaluation" },
