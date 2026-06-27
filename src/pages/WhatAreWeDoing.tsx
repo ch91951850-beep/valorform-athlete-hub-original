@@ -61,8 +61,8 @@ const WhatAreWeDoing = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="What We Do — Sports Performance Services | Valorform"
-        description="Athletic & football training, lactate and VO2 max testing, body composition, nutrition and sport psychology. Explore all 11 Valorform services."
+        title="Areas of Expertise | Performance Training & Sports Science"
+        description="Explore our core areas of expertise, including science-backed personal training, athletic performance coaching, elite football training, and precision sports nutrition."
         path="/areas-of-expertise"
         jsonLd={[faqJsonLd, ...servicesJsonLd]}
       />
@@ -71,13 +71,50 @@ const WhatAreWeDoing = () => {
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-6xl">
           <h1 className="text-5xl md:text-6xl font-bold mb-6 text-center text-foreground">
-            {t("whatWeDo.title")}
+            Our Areas of Expertise
           </h1>
           
           <p className="text-xl text-center text-muted-foreground mb-12 max-w-3xl mx-auto">
             {t("whatWeDo.description")}
           </p>
 
+          {/* SEO pillar sections — semantic H2s with primary target keywords */}
+          <section aria-label="Core pillars" className="grid md:grid-cols-2 gap-6 mb-12">
+            <Link to="/services/gym-training" className="block">
+              <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 h-full">
+                <CardContent className="p-6">
+                  <h2 className="text-2xl font-bold mb-3 text-primary">Personal Training &amp; Physiology</h2>
+                  <p className="text-sm text-muted-foreground">One-on-one personal training in Munich grounded in physiology, biomechanics and progressive overload.</p>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link to="/categories/athletic-training" className="block">
+              <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 h-full">
+                <CardContent className="p-6">
+                  <h2 className="text-2xl font-bold mb-3 text-primary">Athletic Performance &amp; Testing</h2>
+                  <p className="text-sm text-muted-foreground">Lactate threshold, VO₂ max and body composition testing turned into measurable performance gains.</p>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link to="/services/football-training" className="block">
+              <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 h-full">
+                <CardContent className="p-6">
+                  <h2 className="text-2xl font-bold mb-3 text-primary">Elite Football Training</h2>
+                  <p className="text-sm text-muted-foreground">Football-specific conditioning, speed, agility and position-based coaching for serious players.</p>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link to="/services/nutrition" className="block">
+              <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 h-full">
+                <CardContent className="p-6">
+                  <h2 className="text-2xl font-bold mb-3 text-primary">Sports Nutrition Advice</h2>
+                  <p className="text-sm text-muted-foreground">Precision sports nutrition aligned with your training load, body composition and performance goals.</p>
+                </CardContent>
+              </Card>
+            </Link>
+          </section>
+
+          <h2 className="sr-only">All services</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {services.map((service) => (
               <Link key={service.path} to={service.path} onClick={() => window.scrollTo(0, 0)}>
@@ -97,6 +134,7 @@ const WhatAreWeDoing = () => {
           </div>
         </div>
       </div>
+
 
       <ScrollToTop />
       <Footer />
