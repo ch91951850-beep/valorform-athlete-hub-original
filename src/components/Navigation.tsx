@@ -109,11 +109,11 @@ export const Navigation = () => {
             <NavigationMenu>
               <NavigationMenuList>
                 <NavigationMenuItem>
-                  <Link to="/">
-                    <NavigationMenuLink className="px-4 py-2 text-primary hover:text-primary/80 transition-colors font-semibold">
+                  <NavigationMenuLink asChild>
+                    <Link to="/" className="px-4 py-2 text-primary hover:text-primary/80 transition-colors font-semibold">
                       {t('nav.home')}
-                    </NavigationMenuLink>
-                  </Link>
+                    </Link>
+                  </NavigationMenuLink>
                 </NavigationMenuItem>
 
                 <NavigationMenuItem>
