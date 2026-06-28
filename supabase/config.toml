@@ -30,7 +30,7 @@ project_id = "xlsfqlezabkohyqoutac"
   [functions.stripe-webhook-replay]
     verify_jwt = true
   [functions.support-chat]
-    verify_jwt = false
+    verify_jwt = true
   [functions.customer-portal]
     verify_jwt = true
   [functions.list-my-payment-failures]
