@@ -12,6 +12,8 @@ import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 import { SEO } from "@/components/SEO";
 import { EvaluationAddOnCard } from "@/components/EvaluationAddOnCard";
 import { useTranslation } from "react-i18next";
+import { TestingDayTimeline } from "@/components/TestingDayTimeline";
+import { Testimonials } from "@/components/Testimonials";
 
 const AthleticTrainingCategory = () => {
   const { toast } = useToast();
@@ -134,6 +136,14 @@ const AthleticTrainingCategory = () => {
           <div className="mb-8">
             <EvaluationAddOnCard />
           </div>
+        </div>
+      </div>
+
+      {/* Lactate threshold testing for runners and cyclists — step-by-step day flow */}
+      <TestingDayTimeline />
+
+      <div className="pb-20 px-4">
+        <div className="container mx-auto max-w-4xl">
           <h2 id="pricing" className="text-3xl font-bold mb-8 text-center text-foreground">{t("categoryPricing.pricing")}</h2>
 
           <Card className="bg-card border-border mb-8">
@@ -170,6 +180,8 @@ const AthleticTrainingCategory = () => {
           <ContactForm />
         </div>
       </div>
+
+      <Testimonials />
 
       <ScrollToTop />
       <Footer />

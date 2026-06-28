@@ -1,7 +1,7 @@
 import { Youtube, Instagram } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo.webp";
 
 export const Footer = () => {
   const { t } = useTranslation();
@@ -13,7 +13,7 @@ export const Footer = () => {
           {/* Brand */}
           <div className="flex flex-col items-center md:items-start">
             <div className="flex items-center gap-3 mb-4">
-              <img src={logo} alt="Valorform logo — science-based personal training in Munich" className="h-10 w-auto rounded-lg mix-blend-lighten" />
+              <img src={logo} alt="Valorform logo — science-based personal training in Munich" width={40} height={40} className="h-10 w-10 rounded-lg mix-blend-lighten" loading="lazy" decoding="async" />
               <span className="text-xl font-bold text-foreground">VALORFORM</span>
             </div>
             <p className="text-sm text-muted-foreground mb-2 text-center md:text-left">

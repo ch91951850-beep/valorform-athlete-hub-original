@@ -43,7 +43,7 @@ const META: Record<string, Meta> = {
     inPerson: true,
   },
   "football-training": {
-    title: "Football Individual Coaching Munich — Solo & Group | Valorform",
+    title: "Football Coaching Munich — Solo & Group | Valorform",
     description: "Science-based football individual coaching in Munich. Striker, dual, solo and small-group sessions for amateurs and elite.",
     path: "/services/football-training",
     serviceName: "Football Individual Coaching",

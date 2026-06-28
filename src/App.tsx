@@ -9,6 +9,7 @@ import { UserProfileProvider } from "@/hooks/useUserProfile";
 import { SupportChat } from "@/components/SupportChat";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { AdminRoute } from "@/components/AdminRoute";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 import Index from "./pages/Index";
 import ViewPlans from "./pages/ViewPlans";
 import EliteAthletes from "./pages/EliteAthletes";
@@ -86,6 +87,7 @@ const App = () => (
           <PurchaseNotificationBridge />
           <BrowserRouter>
             <ScrollToTopOnRouteChange />
+            <ErrorBoundary>
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/view-plans" element={<ViewPlans />} />
@@ -140,6 +142,7 @@ const App = () => (
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>
+            </ErrorBoundary>
             <CookieConsent />
             <QATranslationsPanel />
           </BrowserRouter>

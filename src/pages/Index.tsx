@@ -10,7 +10,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Link } from "react-router-dom";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo.webp";
 import heroBg from "@/assets/hero-bg.jpg";
 import heroVideo from "@/assets/hero-bg.mp4.asset.json";
 import { Questionnaire } from "@/components/Questionnaire";
@@ -20,6 +20,8 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { SEO } from "@/components/SEO";
 import { AvailabilityBadges } from "@/components/AvailabilityBadges";
+import { GoalSelector } from "@/components/GoalSelector";
+import { Testimonials } from "@/components/Testimonials";
 
 const Index = () => {
   const [questionnaireOpen, setQuestionnaireOpen] = useState(false);
@@ -135,6 +137,9 @@ const Index = () => {
           </Button>
         </div>
       </section>
+
+      {/* Primary performance goal selector — keyword-rich routes for personal training near me, youth football coaching in Munich, lactate threshold testing for runners */}
+      <GoalSelector />
 
       {/* Who We Are Section */}
       <section id="who-are-we" className="relative py-20 px-4 scroll-mt-20 overflow-hidden">
@@ -436,6 +441,9 @@ const Index = () => {
           </div>
         </div>
       </section>
+
+      {/* Testimonials — placeholder cards; replace via i18n once final copy lands */}
+      <Testimonials />
 
       {/* FAQs Section */}
       <section className="py-20 px-4 bg-[hsl(0,0%,8%)]">

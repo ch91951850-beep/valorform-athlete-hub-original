@@ -33,7 +33,7 @@ import { useUserProfile } from "@/hooks/useUserProfile";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo.webp";
 
 export const Navigation = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -98,7 +98,7 @@ export const Navigation = () => {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3 group">
-            <img src={logo} alt="Valorform Logo" className="h-12 w-auto rounded-lg mix-blend-lighten" />
+            <img src={logo} alt="Valorform Logo" width={48} height={48} fetchPriority="high" decoding="async" className="h-12 w-12 rounded-lg mix-blend-lighten" />
             <span className="text-2xl font-bold text-primary transition-colors">
               Valorform
             </span>

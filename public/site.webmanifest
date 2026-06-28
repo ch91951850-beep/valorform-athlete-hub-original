@@ -1,0 +1,13 @@
+{
+  "name": "Valorform",
+  "short_name": "Valorform",
+  "description": "Science-based personal training, performance coaching and athletic testing in Munich.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#f97316",
+  "icons": [
+    { "src": "/favicon.png", "sizes": "96x96", "type": "image/png" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

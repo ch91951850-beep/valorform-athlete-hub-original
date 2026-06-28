@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import flagEn from "@/assets/flags/flag-en.png";
-import flagDe from "@/assets/flags/flag-de.png";
-import flagPl from "@/assets/flags/flag-pl.png";
-import flagNl from "@/assets/flags/flag-nl.png";
+import flagEn from "@/assets/flags/flag-en.webp";
+import flagDe from "@/assets/flags/flag-de.webp";
+import flagPl from "@/assets/flags/flag-pl.webp";
+import flagNl from "@/assets/flags/flag-nl.webp";
 import {
   Popover,
   PopoverContent,

@@ -128,28 +128,32 @@ const Reviews = () => {
                 variant="outline"
                 size="icon"
                 onClick={goToPrevious}
+                aria-label="Previous case study"
                 className="pointer-events-auto rounded-full bg-background/80 backdrop-blur-sm border-border hover:bg-primary hover:text-primary-foreground transition-all"
               >
-                <ChevronLeft className="h-5 w-5" />
+                <ChevronLeft className="h-5 w-5" aria-hidden="true" />
               </Button>
               <Button
                 variant="outline"
                 size="icon"
                 onClick={goToNext}
+                aria-label="Next case study"
                 className="pointer-events-auto rounded-full bg-background/80 backdrop-blur-sm border-border hover:bg-primary hover:text-primary-foreground transition-all"
               >
-                <ChevronRight className="h-5 w-5" />
+                <ChevronRight className="h-5 w-5" aria-hidden="true" />
               </Button>
             </div>
 
-            <div className="flex justify-center gap-2 mt-6">
+            <div className="flex justify-center gap-2 mt-6" role="tablist" aria-label="Case study pagination">
               {caseStudies.map((_, idx) => (
                 <button
                   key={idx}
                   onClick={() => setCurrentIndex(idx)}
+                  aria-label={`Go to case study ${idx + 1}`}
+                  aria-current={idx === currentIndex ? "true" : undefined}
                   className={`h-2 rounded-full transition-all duration-300 ${
-                    idx === currentIndex 
-                      ? "w-8 bg-primary" 
+                    idx === currentIndex
+                      ? "w-8 bg-primary"
                       : "w-2 bg-muted-foreground/30 hover:bg-muted-foreground/50"
                   }`}
                 />
