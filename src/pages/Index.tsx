@@ -442,6 +442,9 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Testimonials — placeholder cards; replace via i18n once final copy lands */}
+      <Testimonials />
+
       {/* FAQs Section */}
       <section className="py-20 px-4 bg-[hsl(0,0%,8%)]">
         <div className="container mx-auto max-w-4xl">
