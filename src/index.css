@@ -154,3 +154,6 @@ All colors MUST be HSL.
   }
 }
 
+
+/* Hidden GTM noscript iframe (replaces inline style for CSP compliance). */
+.gtm-noscript-frame { display: none; visibility: hidden; }
