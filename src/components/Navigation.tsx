@@ -117,11 +117,20 @@ export const Navigation = () => {
                 </NavigationMenuItem>
 
                 <NavigationMenuItem>
-                  <NavigationMenuLink className="px-4 py-2 text-primary hover:text-primary/80 transition-colors font-semibold cursor-pointer" onClick={() => {
-                    const element = document.getElementById('who-are-we');
-                    element?.scrollIntoView({ behavior: 'smooth' });
-                  }}>
-                    {t('nav.whoAreWe')}
+                  <NavigationMenuLink asChild>
+                    <a
+                      href="/#who-are-we"
+                      className="px-4 py-2 text-primary hover:text-primary/80 transition-colors font-semibold cursor-pointer"
+                      onClick={(e) => {
+                        const element = document.getElementById('who-are-we');
+                        if (element) {
+                          e.preventDefault();
+                          element.scrollIntoView({ behavior: 'smooth' });
+                        }
+                      }}
+                    >
+                      {t('nav.whoAreWe')}
+                    </a>
                   </NavigationMenuLink>
                 </NavigationMenuItem>
                 
