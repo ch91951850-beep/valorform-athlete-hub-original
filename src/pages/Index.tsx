@@ -103,18 +103,17 @@ const Index = () => {
       
       {/* Hero Section */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden mt-20">
-        <video
-          src={heroVideo.url}
-          poster={heroBg}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="none"
+        <img
+          src={heroBg}
+          alt=""
           aria-hidden="true"
+          fetchPriority="high"
+          decoding="async"
+          width={1920}
+          height={1080}
           className="absolute inset-0 w-full h-full object-cover z-0"
-          style={{ backgroundImage: `url(${heroBg})`, backgroundSize: 'cover', backgroundPosition: 'center' }}
         />
+
 
         <div className="relative z-10 text-center px-4">
           <img 
