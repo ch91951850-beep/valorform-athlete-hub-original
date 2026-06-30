@@ -12,7 +12,7 @@ import {
 import { Link } from "react-router-dom";
 import logo from "@/assets/logo.webp";
 import heroBg from "@/assets/hero-bg.jpg";
-import heroVideo from "@/assets/hero-bg.mp4.asset.json";
+
 import { Questionnaire } from "@/components/Questionnaire";
 import { ContactForm } from "@/components/ContactForm";
 import { WelcomePopup } from "@/components/WelcomePopup";
