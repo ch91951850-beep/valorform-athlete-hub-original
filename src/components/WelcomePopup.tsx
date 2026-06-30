@@ -33,7 +33,7 @@ export const WelcomePopup = () => {
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && handleClose()}>
       <DialogContent className="max-w-md p-0 overflow-hidden border-2 border-primary">
         <VisuallyHidden.Root>
-          <DialogTitle>Welcome to Valorform</DialogTitle>
+          <DialogTitle>Valorform welcome dialog</DialogTitle>
           <DialogDescription>Ready to transform your performance?</DialogDescription>
         </VisuallyHidden.Root>
         {/* Close Button */}
@@ -41,11 +41,12 @@ export const WelcomePopup = () => {
           variant="ghost"
           size="icon"
           onClick={handleClose}
+          aria-label="Close welcome dialog"
           className={`absolute top-3 right-3 z-10 rounded-full bg-background/80 hover:bg-background transition-all duration-300 ${
             showContent && !isClosing ? "opacity-100 scale-100" : "opacity-0 scale-75"
           }`}
         >
-          <X className="h-4 w-4" />
+          <X className="h-4 w-4" aria-hidden="true" />
         </Button>
 
         <div className={`relative bg-gradient-to-br from-primary/20 to-background p-12 text-center transition-all duration-300 ${

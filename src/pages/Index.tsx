@@ -12,6 +12,7 @@ import {
 import { Link } from "react-router-dom";
 import logo from "@/assets/logo.webp";
 import heroBg from "@/assets/hero-bg.jpg";
+import { LazyHeroVideo } from "@/components/LazyHeroVideo";
 
 import { Questionnaire } from "@/components/Questionnaire";
 import { ContactForm } from "@/components/ContactForm";
@@ -103,16 +104,7 @@ const Index = () => {
       
       {/* Hero Section */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden mt-20">
-        <img
-          src={heroBg}
-          alt=""
-          aria-hidden="true"
-          fetchPriority="high"
-          decoding="async"
-          width={1920}
-          height={1080}
-          className="absolute inset-0 w-full h-full object-cover z-0"
-        />
+        <LazyHeroVideo poster={heroBg} />
 
 
         <div className="relative z-10 text-center px-4">
