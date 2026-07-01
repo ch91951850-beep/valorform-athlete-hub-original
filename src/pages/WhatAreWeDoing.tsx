@@ -61,8 +61,13 @@ const WhatAreWeDoing = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Areas of Expertise | Performance Training & Sports Science"
-        description="Explore our core areas of expertise, including science-backed personal training, athletic performance coaching, elite football training, and precision sports nutrition."
+        title={t("seo.areasOfExpertise.title", {
+          defaultValue: "Areas of Expertise | Performance Training & Sports Science",
+        })}
+        description={t("seo.areasOfExpertise.description", {
+          defaultValue:
+            "Explore our core areas of expertise, including science-backed personal training, athletic performance coaching, elite football training, and precision sports nutrition.",
+        })}
         path="/areas-of-expertise"
         jsonLd={[faqJsonLd, ...servicesJsonLd]}
       />
@@ -71,7 +76,7 @@ const WhatAreWeDoing = () => {
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-6xl">
           <h1 className="text-5xl md:text-6xl font-bold mb-6 text-center text-foreground">
-            Our Areas of Expertise
+            {t("whatWeDo.h1", { defaultValue: "Our Areas of Expertise" })}
           </h1>
           
           <p className="text-xl text-center text-muted-foreground mb-12 max-w-3xl mx-auto">
