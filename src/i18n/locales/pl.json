@@ -1300,6 +1300,10 @@
     "evaluation": {
       "title": "Konsultacja wstępna — Cele i punkt wyjścia | Valorform",
       "description": "Ustrukturyzowana konsultacja wstępna do określenia celów, skriningu ruchu i kierunku treningu."
+    },
+    "areasOfExpertise": {
+      "title": "Obszary specjalizacji | Trening wydolnościowy i nauki o sporcie",
+      "description": "Nasze kluczowe obszary: trening personalny oparty na nauce, coaching wydolności atletycznej, elitarny trening piłkarski i precyzyjne żywienie sportowe."
     }
   }
 }
