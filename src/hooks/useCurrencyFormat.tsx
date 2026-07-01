@@ -77,7 +77,24 @@ export const useCurrencyFormat = () => {
       }
     };
 
-    fetchRates();
+    // Defer the network request out of the critical path — fallback rates
+    // render immediately, and live rates hydrate once the browser is idle.
+    // This removes exchangerate-api.com from the LCP dependency tree.
+    const w = window as unknown as {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    let idleId: number | undefined;
+    let timeoutId: number | undefined;
+    if (w.requestIdleCallback) {
+      idleId = w.requestIdleCallback(() => { void fetchRates(); }, { timeout: 3000 });
+    } else {
+      timeoutId = window.setTimeout(() => { void fetchRates(); }, 1500);
+    }
+    return () => {
+      if (idleId !== undefined && w.cancelIdleCallback) w.cancelIdleCallback(idleId);
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+    };
   }, []);
 
   const getCurrencyCode = useCallback((): string => {
