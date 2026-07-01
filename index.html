@@ -3,12 +3,35 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-MX2R52WX');</script>
+    <!-- Google Tag Manager (deferred: only injected after window load + idle to protect LCP) -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      (function(){
+        var loaded = false;
+        function loadGTM(){
+          if (loaded) return; loaded = true;
+          window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+          var f = document.getElementsByTagName('script')[0];
+          var j = document.createElement('script');
+          j.async = true;
+          j.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MX2R52WX';
+          f.parentNode.insertBefore(j, f);
+        }
+        function schedule(){
+          if ('requestIdleCallback' in window) {
+            window.requestIdleCallback(loadGTM, { timeout: 4000 });
+          } else {
+            setTimeout(loadGTM, 2500);
+          }
+        }
+        if (document.readyState === 'complete') schedule();
+        else window.addEventListener('load', schedule, { once: true });
+        // Also load on first user interaction so tracking never lags a real click.
+        ['pointerdown','keydown','touchstart'].forEach(function(ev){
+          window.addEventListener(ev, loadGTM, { once: true, passive: true });
+        });
+      })();
+    </script>
     <!-- End Google Tag Manager -->
     <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
