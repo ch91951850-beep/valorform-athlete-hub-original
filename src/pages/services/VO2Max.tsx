@@ -134,6 +134,16 @@ const VO2Max = () => {
             </CardContent>
           </Card>
         </div>
+
+        <div className="max-w-4xl mx-auto mt-10 text-center">
+          <p className="text-muted-foreground">
+            New to VO₂ max?{" "}
+            <a href="/guides/vo2-max" className="text-primary font-semibold underline">
+              Read our full VO2 max guide — Cooper test, calculation &amp; how to improve max VO2 levels
+            </a>
+            .
+          </p>
+        </div>
       </div>
 
       <ScrollToTop />
