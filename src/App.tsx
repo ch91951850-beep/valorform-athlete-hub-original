@@ -111,6 +111,7 @@ const App = () => (
               <Route path="/services/full-body-weight" element={<FullBodyWeight />} />
               <Route path="/services/vo2-max" element={<VO2Max />} />
               <Route path="/services/evaluation" element={<Evaluation />} />
+              <Route path="/guides/vo2-max" element={<VO2MaxGuide />} />
               <Route path="/categories/normal-people" element={<NormalPeopleCategory />} />
               <Route path="/categories/elite-athletes" element={<EliteAthletesCategory />} />
               <Route path="/categories/football-training" element={<FootballTrainingCategory />} />
