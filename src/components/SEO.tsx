@@ -7,11 +7,12 @@ interface SEOProps {
   ogType?: "website" | "article" | "product";
   image?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
 }
 
 const SITE = "https://valorform.com";
 
-export const SEO = ({ title, description, path, ogType = "website", image, jsonLd }: SEOProps) => {
+export const SEO = ({ title, description, path, ogType = "website", image, jsonLd, noindex }: SEOProps) => {
   const url = `${SITE}${path}`;
   const blocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   return (
@@ -19,6 +20,7 @@ export const SEO = ({ title, description, path, ogType = "website", image, jsonL
       <title>{title}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={url} />
+      {noindex ? <meta name="robots" content="noindex, nofollow" /> : null}
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />
