@@ -140,6 +140,7 @@ const WhatAreWeDoing = () => {
         </div>
       </div>
 
+      <SeoLongform ns="expertise" />
 
       <ScrollToTop />
       <Footer />
