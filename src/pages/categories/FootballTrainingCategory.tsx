@@ -13,6 +13,7 @@ import { useTranslation } from "react-i18next";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 import { SEO } from "@/components/SEO";
 import { EvaluationAddOnCard } from "@/components/EvaluationAddOnCard";
+import { SeoLongform } from "@/components/SeoLongform";
 
 interface PlanConfig {
   name: string;
