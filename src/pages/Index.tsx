@@ -23,6 +23,7 @@ import { SEO } from "@/components/SEO";
 import { AvailabilityBadges } from "@/components/AvailabilityBadges";
 import { GoalSelector } from "@/components/GoalSelector";
 import { Testimonials } from "@/components/Testimonials";
+import { SeoLongform } from "@/components/SeoLongform";
 
 const Index = () => {
   const [questionnaireOpen, setQuestionnaireOpen] = useState(false);
