@@ -1,74 +1,78 @@
-Your request bundles ~12 distinct workstreams. Before I touch anything I need confirmation on several conflicts with what's already shipped, plus a few hard blockers, because building it literally would regress current functionality.
+# SEO + performance hardening plan
 
-## Conflicts with the current site
+The ask is broad — here's a realistic scope split into what I **can** ship in the codebase vs. what is **platform-controlled** and not fixable from app code.
 
-1. **"science-backed personal training and performance coaching" as the only H1**
-   The homepage H1 is already localized through i18n (DE/NL/PL). Forcing one English string hard-codes English on every locale and breaks the i18n parity tests we just stabilised. Proposal: keep i18n, set the **English** value to your exact string, mirror it in DE/NL/PL.
+---
 
-2. **New routes /services/personal-training, /services/athletic-performance, /services/football-training, /services/sports-nutrition, /services/lactate-vo2-testing**
-   We already have: `/services/gym-training`, `/services/nutrition`, `/services/football-training`, `/services/lactate-test`, `/services/vo2-max`, plus category pages `/categories/athletic-training` etc. Creating parallel routes would duplicate content (an SEO negative, not positive) and split internal link equity.
-   Proposal: instead of duplicating, **add canonical alias redirects** (`/services/personal-training` → `/services/gym-training`, `/services/athletic-performance` → `/categories/athletic-training`, `/services/sports-nutrition` → `/services/nutrition`, `/services/lactate-vo2-testing` → a new combined hub) and upgrade the existing pages' H1/meta to your target keywords.
+## What I'll ship (codebase changes)
 
-3. **Rename `/what-are-we-doing` → `/areas-of-expertise` with 301**
-   Lovable hosting is a static SPA — there is no server-side 301 redirect. Best we can do is a **client-side `<Navigate replace>`** from the old path to the new one (search engines treat this as a soft redirect). I'll do that and update every internal link + sitemap. Want to proceed knowing the redirect is client-side, not a true 301?
+### 1. Per-route head audit (all pages, all locales)
+Audit every route in `src/App.tsx` and confirm each renders:
+- one `<H1>` (no duplicates, no missing)
+- `<title>` 50–60 chars
+- `<meta description>` 140–160 chars
+- self-referencing `<link rel="canonical">`
+- localized via `i18n` for EN / DE / NL / PL
 
-4. **LocalBusiness with placeholders `[Insert Your Phone]`, `[Insert Street Address]`**
-   I will not ship literal `[Insert ...]` placeholders — Google flags them as invalid structured data. I need the real values, or I'll keep the existing LocalBusiness block (Munich, Bavaria, DE, no phone) which already validates.
-   **Please paste:** street address, postal code, city (Munich?), phone (+49 ...), and confirm `SportsClub` vs `ExerciseGym`.
+Routes to cover: `/`, `/areas-of-expertise`, `/view-plans`, `/categories/*`, `/services/*` (10), `/guides/vo2-max`, `/reviews`, `/terms`, `/cookies`, `/imprint`, `/login`, `/verify-email`, `/reset-password`, `/unsubscribe`, `/404`.
 
-5. **Cache-Control `max-age=31536000, immutable`**
-   Lovable hosting sets cache headers — there are no `_headers` / `netlify.toml` / `vercel.json` files you can edit. Vite already fingerprints JS/CSS so they're cached aggressively by default. I'll skip this item unless you tell me you've moved to a host that accepts header config.
+Any page missing a `<SEO>` component or with a hardcoded English title/description gets fixed. Character-length regression test added to `src/test/seo.perLocale.test.tsx`.
 
-6. **404 page with "noindex, follow"**
-   We already have `src/pages/NotFound.tsx`. I'll redesign it with branded links to Homepage + key services and add the noindex meta. Confirmed.
+### 2. Content expansion (homepage + top landing pages to ~800 words)
+Expand copy on the 4 highest-value pages, keeping the existing design intact:
+- `/` (Index)
+- `/areas-of-expertise`
+- `/services/gym-training` (top backlink target)
+- `/categories/football-training`
 
-7. **"Fix all SEO issues" + "Fix all security issues"**
-   I'll run the security scanner and SEO scanner and address whatever they surface — separate from the content work above.
+Each expansion: adds 2–3 semantic `<H2>`/`<H3>` sections with substantive body copy (~200–300 extra words), all wired through the i18n JSON so DE/NL/PL get the same length.
 
-## What I'll build (assuming you say "go")
+### 3. Sitemap + robots verification
+- Confirm `public/sitemap.xml` lists every public route (currently a static file).
+- Confirm `public/robots.txt` allows crawlers and points to sitemap. Both already exist — I'll diff them against the current router and patch gaps.
+- Add `hreflang` alternates to sitemap entries for the 4 locales.
 
-**SEO metadata**
-- `index.html`: title, description, robots=index,follow, canonical https://valorform.com/, FAQPage JSON-LD on homepage, LocalBusiness JSON-LD updated (pending your address/phone).
-- `SEO.tsx`: already forces `https://valorform.com` base — verify and lock.
-- Homepage H1 updated (i18n-aware), H2/H3 sub-sections re-tagged with keywords (lactate & VO2 max testing, sports nutrition, body composition).
+### 4. Structured data pass
+- Every service page gets `Service` JSON-LD (some already do).
+- Homepage: `LocalBusiness` + `WebSite` + `Organization` (already present, will verify).
+- Guide page: `Article` + `FAQPage` (already present).
+- Add `BreadcrumbList` to service + category pages for richer SERP display.
 
-**Routes & sitemap**
-- New combined `/services/lactate-vo2-testing` hub page.
-- Alias redirects: `/services/personal-training` → gym-training, `/services/athletic-performance` → categories/athletic-training, `/services/sports-nutrition` → nutrition.
-- New `/areas-of-expertise` route + client-side redirect from `/what-are-we-doing`. Update Nav, Footer, internal links, sitemap.
-- Regenerate `public/sitemap.xml` with the new paths, weekly/1.0 home, monthly/0.8 inner. Keep hreflang alternates.
+### 5. Lighthouse mobile follow-ups
+- Fix logo intrinsic size (512 → 384) — small perf win.
+- Add `<meta http-equiv="Content-Security-Policy">` with a report-only-style policy in the HTML (this is the only CSP surface app code controls; see caveat below).
+- Drop the unused Roboto 300 weight from font import (already done last turn — verify).
 
-**FAQ JSON-LD**
-- Add FAQPage schema to homepage (top FAQs) and `/areas-of-expertise`.
+### 6. Google Business / Maps
+Add `LocalBusiness` schema improvements: `geo` coordinates, `openingHours`, service catalog. This helps Google Maps + local pack surfaces. (Actual Google Business Profile listing is a manual step outside code — I'll list what you need to do.)
 
-**Footer cross-linking**
-- Add Services nav block with the 4 canonical service links (or alias paths).
-- Add one cross-link sentence inside each service page body.
+---
 
-**Images**
-- Audit every `<img>`: add descriptive alt text, `loading="lazy"` except hero/LCP images.
+## What I cannot fix from app code (platform-controlled)
 
-**i18n leftover-English audit**
-- Sweep DE/NL/PL meta titles, descriptions, headings on remaining pages; fix any English strings.
+Be honest: these Lighthouse "Best Practices" items require HTTP response headers, which Lovable hosting sets — not app code:
 
-**Core Web Vitals**
-- Route code-splitting via `React.lazy` for non-critical routes.
-- Add `font-display: swap` to Roboto link (already swap — verify).
-- Defer non-critical third-party scripts.
-- Confirm CLS via Playwright run.
+- **HSTS `Strict-Transport-Security`** header
+- **COOP `Cross-Origin-Opener-Policy`** header
+- **X-Frame-Options / CSP `frame-ancestors`** (clickjacking)
+- **CSP in enforcement mode** (only report-only via `<meta>` from app code)
+- **HTTPS redirect enforcement** — already handled by Lovable hosting (valorform.com serves HTTPS)
 
-**404 page**
-- Redesign NotFound.tsx with brand styling, links to Home / Personal Training / Football Training, `<meta name="robots" content="noindex, follow">` via Helmet.
+I'll document these as "hosting-layer items" so you can raise them with Lovable support if you need the Lighthouse Best Practices score to hit 100.
 
-**Scanners**
-- Run security scan, address findings. Run SEO scan, mark fixes.
+### The Semrush "23/100" scan
+That scan reports "no title, no favicon, no HTTPS, no doctype, no lang, no canonical, 0 words" — all of which the site clearly has (verified in `index.html`). It almost certainly hit a JS-blocked crawl of the preview URL or an error page, not the live site. I'll re-run Semrush **domain analysis** on `valorform.com` from the built-in tools to give you a real, current baseline instead of trusting that 23 score. You'll need to re-trigger the Semrush Site Audit yourself once changes are live.
 
-## Before I start, I need from you
+---
 
-1. **Confirm the redirect approach** for `/what-are-we-doing` → `/areas-of-expertise` is client-side (not a true 301).
-2. **Confirm the alias approach** for the 5 new service routes (redirects to existing pages, not duplicates).
-3. **LocalBusiness real values**: street, postal code, city, phone, SportsClub vs ExerciseGym.
-4. **Confirm I can override the English H1** to "science-backed personal training and performance coaching" (DE/NL/PL get translated equivalents).
-5. **Confirm skipping** the host-level Cache-Control item (no edit surface on Lovable hosting).
+## Order of work
 
-Reply "go" with answers to 3 and 4, plus any tweaks on 1/2/5, and I'll execute end-to-end.
+1. Route-by-route head audit + fixes (biggest SEO win)
+2. Sitemap/robots/hreflang verification
+3. Content expansion on the 4 landing pages (i18n included)
+4. Structured data pass (BreadcrumbList on services/categories)
+5. Meta-CSP + logo sizing + font weight cleanup
+6. Run Semrush `domain_analysis` + `top_pages` on `valorform.com` for a real baseline
+7. Document the platform-controlled items you'd need Lovable support for
+
+This will take one turn per numbered block to keep changes reviewable — approve and I'll start with block 1.
