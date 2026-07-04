@@ -1305,5 +1305,95 @@
       "title": "Areas of Expertise | Performance Training & Sports Science",
       "description": "Explore our core areas of expertise: science-backed personal training, athletic performance coaching, elite football training, and precision sports nutrition."
     }
+  },
+  "seoLongform": {
+    "home": {
+      "title": "Science-based performance training in Munich",
+      "intro": "Valorform combines sports science, laboratory-grade testing and one-to-one coaching to help athletes, fitness enthusiasts and football players in Munich train smarter, recover better and reach measurable results.",
+      "sections": [
+        {
+          "h": "Personalized coaching, backed by data",
+          "p": "Every Valorform programme starts with a full evaluation of your training history, recovery capacity and current physical baseline. From there we combine lactate threshold testing, VO2 max measurement and body composition analysis to build a plan that fits your goals, your schedule and the sport you love. Whether you want to run your first half marathon, come back from an injury or hit a new personal best in the gym, the training decisions are made with real data — not guesses. Weekly check-ins keep the plan aligned with how your body is actually responding, so you always know why you are doing what you are doing."
+        },
+        {
+          "h": "Munich-based, internationally minded",
+          "p": "We work with clients across Munich and the wider Bavaria region, and remotely with athletes in Germany, the Netherlands, Poland and beyond. On-site sessions take place in professional gyms and outdoor performance environments in Munich; remote coaching is delivered through the Valorform member dashboard, with video review, structured plans and direct chat access to your coach. Our multilingual team supports English, German, Dutch and Polish, so you can train in the language you think in."
+        },
+        {
+          "h": "Health, performance and longevity",
+          "p": "Sports performance and long-term health are two sides of the same coin. Valorform integrates strength work, endurance, mobility, sleep and nutrition into a single system rather than treating them as separate services. The goal is not just a faster 5K or a heavier squat — it is a body that stays strong, mobile and metabolically healthy for decades. That is why every plan includes recurring reassessments: to make sure progress is real, sustainable, and protecting your joints, tendons and cardiovascular system."
+        },
+        {
+          "h": "How to get started",
+          "p": "The fastest way to see what Valorform can do for you is to book an evaluation session or a lactate/VO2 max test. From there we discuss what you want to achieve, review the data, and design the next 4 to 12 weeks of training. Prefer to explore first? Read our Areas of Expertise page, browse the individual services, or send us a message from the contact section — we usually respond within one working day."
+        }
+      ]
+    },
+    "expertise": {
+      "title": "What Valorform actually does",
+      "intro": "Ten focused services, one unified system. Every area of expertise below can be booked as a stand-alone session or bundled into a periodized monthly plan.",
+      "sections": [
+        {
+          "h": "Testing and diagnostics",
+          "p": "Lactate threshold testing, VO2 max testing, body composition analysis, fat analysis and full-body weight evaluation give you the objective picture of where your body stands today. These are not one-off marketing gimmicks — they are the foundation for every training decision that follows. Re-testing at set intervals shows exactly how your training is working and where the next adjustment needs to happen."
+        },
+        {
+          "h": "Coaching and training",
+          "p": "Gym training, football training, athletic performance coaching and sports psychology sessions turn the data into weekly action. Programmes are periodized in monthly blocks with progressive overload, deload weeks, and clear performance targets. Football training is delivered in solo, dual, trio and small-group formats, always 45 minutes, once a week, with strict punctuality rules so every session delivers full value."
+        },
+        {
+          "h": "Nutrition and recovery",
+          "p": "Sports nutrition plans are designed around your training load, body composition goals and daily life — not around trends. We work with real food, honest macronutrient targets, and clear hydration and supplementation guidance. Recovery is planned as deliberately as training: sleep, mobility work and stress management are all tracked so improvements do not stall from under-recovery."
+        },
+        {
+          "h": "Built for every level",
+          "p": "Valorform serves two clearly defined client groups: Fitness Enthusiasts, who want structured general fitness, weight management and long-term health, and Elite Athletes, who compete and need peak performance. Every plan, price and service is transparent, and every session is bookable directly through the member dashboard."
+        }
+      ]
+    },
+    "gymTraining": {
+      "title": "Gym training in Munich, personalized",
+      "intro": "Valorform's gym training is one-to-one strength and conditioning built around your evaluation results — not a generic template.",
+      "sections": [
+        {
+          "h": "Programmes that progress with you",
+          "p": "Each block is periodized around your goals: hypertrophy, maximal strength, athletic power, fat loss or return-to-training after injury. Sessions typically run 45 to 60 minutes and cover warm-up, main lifts, accessory work and mobility. Loads, sets and rest intervals are logged every session so progress is measurable, not felt."
+        },
+        {
+          "h": "Technique first, always",
+          "p": "Squat, hinge, press and pull are coached carefully before load is added. Video feedback and cue-based coaching make sure your technique is safe, transferable and efficient. This is especially important for clients returning from injury or coming back to structured training after a long break."
+        },
+        {
+          "h": "Integrated with testing and nutrition",
+          "p": "Gym training does not sit in isolation. Lactate and VO2 max data inform how much conditioning we add. Body composition results inform how nutrition supports your programme. This integrated approach is what separates a Valorform plan from a generic personal-training session at a commercial gym."
+        },
+        {
+          "h": "Monthly plans and packs",
+          "p": "Choose a 1-pack, 2-pack or 3-pack monthly plan depending on how often you want to train, or book individual sessions. Every plan is transparent, cancellable, and includes at least one monthly performance check-in so we know the programme is still doing its job."
+        }
+      ]
+    },
+    "footballCategory": {
+      "title": "Football training built on sports science",
+      "intro": "Whether you play amateur league football in Munich or want to push toward semi-pro level, Valorform's football training combines technical work, athletic conditioning and performance testing in one system.",
+      "sections": [
+        {
+          "h": "Solo, dual, trio and small-group formats",
+          "p": "Sessions are 45 minutes, once per week, and offered as solo, dual, trio, or Striker Pro / Premium formats. Small numbers mean every player gets real coaching time on ball work, positional play and physical output. Clients arriving more than 10 minutes late forfeit the session — the policy is what keeps every session at full quality."
+        },
+        {
+          "h": "Conditioning that transfers to the pitch",
+          "p": "Football-specific conditioning uses lactate and VO2 max data to build repeatable sprint capacity, aerobic base and recovery between efforts. Strength work targets the muscles and joints that keep players fast, explosive and injury-resilient — hips, hamstrings, calves and core."
+        },
+        {
+          "h": "Technical detail with real feedback",
+          "p": "First touch, passing under pressure, finishing patterns and 1-vs-1 defending are worked in structured drills with immediate coaching feedback. Progress is tracked so players see week-over-week improvement in specific skills, not just vague 'training hard'."
+        },
+        {
+          "h": "Fair, transparent pricing",
+          "p": "Football training is priced clearly for solo, dual, trio, Striker Pro and Premium monthly tiers. Team training is available on request via a custom quote — see the contact form to describe your team's needs and receive a tailored proposal."
+        }
+      ]
+    }
   }
 }
