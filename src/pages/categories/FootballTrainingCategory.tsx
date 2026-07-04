@@ -267,6 +267,8 @@ const FootballTrainingCategory = () => {
         onSelect={handleSelectPlan}
       />
 
+      <SeoLongform ns="footballCategory" />
+
       <ScrollToTop />
       <Footer />
     </div>
