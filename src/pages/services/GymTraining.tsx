@@ -220,6 +220,8 @@ const GymTraining = () => {
         </div>
       </div>
 
+      <SeoLongform ns="gymTraining" />
+
       <ScrollToTop />
       <Footer />
     </div>
