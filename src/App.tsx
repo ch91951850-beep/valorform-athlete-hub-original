@@ -10,6 +10,7 @@ import { SupportChat } from "@/components/SupportChat";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { AdminRoute } from "@/components/AdminRoute";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { RouteNoindex } from "@/components/RouteNoindex";
 import Index from "./pages/Index";
 import ViewPlans from "./pages/ViewPlans";
 import EliteAthletes from "./pages/EliteAthletes";
