@@ -5,6 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { SEO } from "@/components/SEO";
+import { SeoLongform } from "@/components/SeoLongform";
 
 const WhatAreWeDoing = () => {
   const { t } = useTranslation();
@@ -140,6 +141,7 @@ const WhatAreWeDoing = () => {
         </div>
       </div>
 
+      <SeoLongform ns="expertise" />
 
       <ScrollToTop />
       <Footer />
