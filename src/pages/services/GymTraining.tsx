@@ -12,6 +12,7 @@ import { toast } from "sonner";
 import { STRIPE_PRICES } from "@/lib/stripePrices";
 import { useTranslation } from "react-i18next";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
+import { SeoLongform } from "@/components/SeoLongform";
 
 const GymTraining = () => {
   const { t } = useTranslation();
