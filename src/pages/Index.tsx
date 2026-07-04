@@ -502,6 +502,8 @@ const Index = () => {
         </div>
       </section>
 
+      <SeoLongform ns="home" />
+
       <Questionnaire open={questionnaireOpen} onOpenChange={setQuestionnaireOpen} />
       <ScrollToTop />
       <Footer />
