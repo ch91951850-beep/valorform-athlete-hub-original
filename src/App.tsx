@@ -88,6 +88,7 @@ const App = () => (
           <PurchaseNotificationBridge />
           <BrowserRouter>
             <ScrollToTopOnRouteChange />
+            <RouteNoindex />
             <ErrorBoundary>
             <Routes>
               <Route path="/" element={<Index />} />
