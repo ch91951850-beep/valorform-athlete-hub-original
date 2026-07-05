@@ -44,9 +44,9 @@
     <!-- Preload hero LCP image (responsive: mobile vs desktop WebP) -->
     <link rel="preload" as="image" href="/hero-bg-mobile.webp" type="image/webp" media="(max-width: 767px)" fetchpriority="high">
     <link rel="preload" as="image" href="/hero-bg.webp" type="image/webp" media="(min-width: 768px)" fetchpriority="high">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+    <link rel="preconnect" href="https://api.exchangerate-api.com" crossorigin>
+    <!-- Fonts: non-blocking. System font renders instantly; Roboto swaps in when ready. -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"></noscript>
 
@@ -157,6 +157,15 @@
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MX2R52WX"
     height="0" width="0" class="gtm-noscript-frame" aria-hidden="true"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
+
+    <!-- Instant LCP paint: shows hero image immediately, before React bundle parses.
+         React later renders its own identical <img> (same URL = cache hit, no re-download). -->
+    <picture id="lcp-hero" style="position:fixed;inset:0;z-index:-1;display:block;">
+      <source media="(max-width: 767px)" srcset="/hero-bg-mobile.webp" type="image/webp" />
+      <source srcset="/hero-bg.webp" type="image/webp" />
+      <img src="/hero-bg-mobile.webp" alt="" aria-hidden="true" fetchpriority="high" decoding="async"
+           style="position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:#1a1a1a;" />
+    </picture>
 
     <div id="root"></div>
 
