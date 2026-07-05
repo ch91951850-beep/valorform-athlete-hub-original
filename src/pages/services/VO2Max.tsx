@@ -165,14 +165,40 @@ const VO2Max = () => {
           </Card>
         </div>
 
-        <div className="max-w-4xl mx-auto mt-10 text-center">
-          <p className="text-muted-foreground">
+        <div className="max-w-4xl mx-auto mt-10">
+          <h2 className="text-3xl font-bold mb-4 text-foreground">
+            VO2 Max FAQ — Calculating &amp; Determining Max VO2 Levels
+          </h2>
+          <Accordion type="single" collapsible className="w-full mb-8">
+            {vo2Faqs.map((f, i) => (
+              <AccordionItem key={i} value={`vo2-${i}`}>
+                <AccordionTrigger className="text-left">{f.q}</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground">{f.a}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+
+          <p className="text-muted-foreground text-center">
             New to VO₂ max?{" "}
             <a href="/guides/vo2-max" className="text-primary font-semibold underline">
               Read our full VO2 max guide — Cooper test, calculation &amp; how to improve max VO2 levels
             </a>
             .
           </p>
+
+          <Helmet>
+            <script type="application/ld+json">
+              {JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                mainEntity: vo2Faqs.map((f) => ({
+                  "@type": "Question",
+                  name: f.q,
+                  acceptedAnswer: { "@type": "Answer", text: f.a },
+                })),
+              })}
+            </script>
+          </Helmet>
         </div>
       </div>
 
