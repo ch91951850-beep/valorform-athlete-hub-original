@@ -158,6 +158,15 @@
     height="0" width="0" class="gtm-noscript-frame" aria-hidden="true"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
 
+    <!-- Instant LCP paint: shows hero image immediately, before React bundle parses.
+         React later renders its own identical <img> (same URL = cache hit, no re-download). -->
+    <picture id="lcp-hero" style="position:fixed;inset:0;z-index:-1;display:block;">
+      <source media="(max-width: 767px)" srcset="/hero-bg-mobile.webp" type="image/webp" />
+      <source srcset="/hero-bg.webp" type="image/webp" />
+      <img src="/hero-bg-mobile.webp" alt="" aria-hidden="true" fetchpriority="high" decoding="async"
+           style="position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:#1a1a1a;" />
+    </picture>
+
     <div id="root"></div>
 
     <noscript>
