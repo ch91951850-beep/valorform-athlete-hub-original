@@ -3,11 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Google Tag Manager (deferred: only injected after window load + idle to protect LCP) -->
+    <!-- Google Tag Manager — mobile: interaction-only; desktop: idle + interaction. Protects mobile LCP/TBT. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       (function(){
         var loaded = false;
+        var isMobile = (window.matchMedia && window.matchMedia('(max-width: 767px)').matches) || window.innerWidth < 768;
         function loadGTM(){
           if (loaded) return; loaded = true;
           window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
@@ -17,17 +18,20 @@
           j.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MX2R52WX';
           f.parentNode.insertBefore(j, f);
         }
-        function schedule(){
+        function scheduleIdle(){
           if ('requestIdleCallback' in window) {
-            window.requestIdleCallback(loadGTM, { timeout: 4000 });
+            window.requestIdleCallback(loadGTM, { timeout: 6000 });
           } else {
-            setTimeout(loadGTM, 2500);
+            setTimeout(loadGTM, 4000);
           }
         }
-        if (document.readyState === 'complete') schedule();
-        else window.addEventListener('load', schedule, { once: true });
-        // Also load on first user interaction so tracking never lags a real click.
-        ['pointerdown','keydown','touchstart'].forEach(function(ev){
+        // Desktop: schedule idle load so tracking fires without waiting on a click.
+        // Mobile: NEVER schedule — GTM only loads on the first real interaction.
+        if (!isMobile) {
+          if (document.readyState === 'complete') scheduleIdle();
+          else window.addEventListener('load', scheduleIdle, { once: true });
+        }
+        ['pointerdown','keydown','touchstart','scroll'].forEach(function(ev){
           window.addEventListener(ev, loadGTM, { once: true, passive: true });
         });
       })();
