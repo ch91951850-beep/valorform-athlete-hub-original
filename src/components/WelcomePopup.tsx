@@ -10,7 +10,11 @@ export const WelcomePopup = () => {
   const [isClosing, setIsClosing] = useState(false);
 
   useEffect(() => {
-    setTimeout(() => setOpen(true), 500);
+    // Delay past LCP window; longer on mobile to protect performance metrics.
+    const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
+    const delay = isMobile ? 6000 : 1500;
+    const id = window.setTimeout(() => setOpen(true), delay);
+    return () => window.clearTimeout(id);
   }, []);
 
   useEffect(() => {
