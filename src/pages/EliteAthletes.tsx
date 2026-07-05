@@ -12,7 +12,7 @@ const EliteAthletes = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Elite Athletes Program Munich — Peak Performance Coaching | Valorform"
+        title="Elite Athlete Coaching Munich | Valorform"
         description="Periodized 1:1 coaching for competitive athletes in Munich and online. Built around your competition calendar with science-based testing and recovery."
         path="/elite-athletes"
         ogType="product"
