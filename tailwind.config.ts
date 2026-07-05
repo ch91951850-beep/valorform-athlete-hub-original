@@ -14,7 +14,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        'roboto': ['Roboto', 'sans-serif'],
+        'roboto': ['Roboto', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'system-ui', 'sans-serif'],
       },
       fontSize: {
         'base': ['16px', { lineHeight: '1.5' }],
