@@ -12,7 +12,7 @@ const NormalPeople = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Fitness Enthusiasts Program Munich — Sustainable Coaching | Valorform"
+        title="Fitness Program Munich — Sustainable Coaching | Valorform"
         description="Build sustainable fitness habits with 1:1 coaching in Munich or online. Personalised programmes for beginners and busy professionals."
         path="/normal-people"
         ogType="product"
