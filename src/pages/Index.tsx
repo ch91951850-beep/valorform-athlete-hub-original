@@ -105,7 +105,7 @@ const Index = () => {
       
       {/* Hero Section */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden mt-20">
-        <LazyHeroVideo poster={heroBg} />
+        <LazyHeroVideo />
 
 
         <div className="relative z-10 text-center px-4">
