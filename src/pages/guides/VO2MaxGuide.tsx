@@ -75,7 +75,7 @@ export default function VO2MaxGuide() {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="VO2 Max Guide: Cooper Test, Calculation & Max VO2 Levels | Valorform"
+        title="VO2 Max Guide: Cooper Test & Calculation | Valorform"
         description="Complete VO2 max guide — how to calculate VO2 max from the Cooper test, typical max VO2 levels by age, and training that reliably improves your VO2 max score."
         path="/guides/vo2-max"
         ogType="article"
