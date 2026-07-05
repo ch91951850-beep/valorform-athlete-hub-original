@@ -2,19 +2,12 @@ import { useEffect, useRef, useState } from "react";
 const heroVideo = "/__l5e/assets-v1/f5d9ec42-fd40-463d-8d47-892266db4415/hero-bg.mp4";
 
 /**
- * Hero background video that loads only after the page is idle
- * AND the visitor can afford it. Until then a static poster image
- * is shown — preserving the LCP win from the image-only hero while
- * still bringing the video back for visitors who can afford it.
- *
- * Skipped entirely on:
- *  - mobile / narrow viewports (< 1024px) — protects mobile LCP/TBT
- *  - reduced-motion users
- *  - Save-Data / 2G / slow connections
- *  - devices with < 4 CPU cores or < 4GB device memory (heuristic)
- * Also fails silent on network errors (no console noise).
+ * Hero background: renders a responsive <picture> poster (mobile/desktop WebP)
+ * as the LCP element, then lazily upgrades to a background video on capable
+ * desktops only. Poster URLs are stable /public assets so they can be
+ * preloaded from index.html and served without waiting on JS.
  */
-export function LazyHeroVideo({ poster }: { poster: string }) {
+export function LazyHeroVideo() {
   const ref = useRef<HTMLVideoElement>(null);
   const [show, setShow] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -46,21 +39,25 @@ export function LazyHeroVideo({ poster }: { poster: string }) {
 
   return (
     <>
-      <img
-        src={poster}
-        alt=""
-        aria-hidden="true"
-        fetchPriority="high"
-        decoding="async"
-        width={1920}
-        height={1080}
-        className="absolute inset-0 w-full h-full object-cover z-0"
-      />
+      <picture>
+        <source media="(max-width: 767px)" srcSet="/hero-bg-mobile.webp" type="image/webp" />
+        <source srcSet="/hero-bg.webp" type="image/webp" />
+        <img
+          src="/hero-bg-opt.jpg"
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+          decoding="async"
+          width={1600}
+          height={900}
+          className="absolute inset-0 w-full h-full object-cover z-0"
+        />
+      </picture>
       {show && !failed && (
         <video
           ref={ref}
           src={heroVideo}
-          poster={poster}
+          poster="/hero-bg.webp"
           autoPlay
           muted
           loop
