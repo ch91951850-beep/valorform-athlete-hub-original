@@ -1215,4 +1215,29 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/personal-trainer-munich" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/personal-trainer-munich" />
   </url>
+  <url>
+    <loc>https://valorform.com/personal-training-muenchen</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://valorform.com/what-are-we-doing</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://valorform.com/services/personal-training</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://valorform.com/services/sports-nutrition</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://valorform.com/services/athletic-performance</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
 </urlset>
