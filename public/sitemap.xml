@@ -1207,4 +1207,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/guides/vo2-max" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/guides/vo2-max" />
   </url>
+  <url>
+    <loc>https://valorform.com/personal-trainer-munich</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/personal-trainer-munich" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/personal-trainer-munich" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/personal-trainer-munich" />
+  </url>
 </urlset>
