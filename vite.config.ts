@@ -26,19 +26,7 @@ export default defineConfig(({ mode }) => ({
     react(),
     mcpPlugin(),
     mode === "development" && componentTagger(),
-    // Convert render-blocking main CSS <link rel="stylesheet"> into
-    // an async preload+swap so first paint isn't blocked on the bundle.
-    {
-      name: "async-css",
-      apply: "build",
-      transformIndexHtml(html: string) {
-        return html.replace(
-          /<link rel="stylesheet"([^>]*?)href="([^"]+\.css)"([^>]*)>/g,
-          (_m, pre, href, post) =>
-            `<link rel="preload" as="style"${pre}href="${href}"${post} onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet"${pre}href="${href}"${post}></noscript>`
-        );
-      },
-    },
+    asyncCssPlugin,
   ].filter(Boolean),
   resolve: {
     alias: {
