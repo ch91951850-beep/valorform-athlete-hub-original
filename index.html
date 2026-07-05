@@ -44,9 +44,11 @@
     <!-- Preload hero LCP image (responsive: mobile vs desktop WebP) -->
     <link rel="preload" as="image" href="/hero-bg-mobile.webp" type="image/webp" media="(max-width: 767px)" fetchpriority="high">
     <link rel="preload" as="image" href="/hero-bg.webp" type="image/webp" media="(min-width: 768px)" fetchpriority="high">
-    <!-- Fonts: fully deferred. System font stack renders instantly (see tailwind config); Roboto is injected after load/first interaction, so it never blocks LCP/FCP. -->
+    <!-- Fonts: mobile uses SYSTEM FONTS ONLY (no Google Fonts request ever). Desktop lazily injects Roboto on idle or first interaction so it's fully out of the LCP/FCP critical path. -->
     <script>
       (function () {
+        var isMobile = (window.matchMedia && window.matchMedia('(max-width: 767px)').matches) || window.innerWidth < 768;
+        if (isMobile) return; // mobile: never load Roboto — kill the render-blocking font request entirely
         var injected = false;
         function injectRoboto() {
           if (injected) return; injected = true;
@@ -56,17 +58,13 @@
           l.href = 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap';
           document.head.appendChild(l);
         }
-        var isMobile = (window.matchMedia && window.matchMedia('(max-width: 767px)').matches) || window.innerWidth < 768;
-        if (!isMobile) {
-          if ('requestIdleCallback' in window) window.requestIdleCallback(injectRoboto, { timeout: 4000 });
-          else setTimeout(injectRoboto, 2500);
-        }
+        if ('requestIdleCallback' in window) window.requestIdleCallback(injectRoboto, { timeout: 4000 });
+        else setTimeout(injectRoboto, 2500);
         ['pointerdown','keydown','touchstart','scroll'].forEach(function (ev) {
           window.addEventListener(ev, injectRoboto, { once: true, passive: true });
         });
       })();
     </script>
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"></noscript>
 
 
     <title>valorform | science-based performance training & coaching</title>
