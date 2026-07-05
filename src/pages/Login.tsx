@@ -93,7 +93,7 @@ const Login = () => {
     if (!passwordResult.success) {
       toast({
         title: t("auth.invalidPassword"),
-        description: passwordResult.error.errors[0]?.message,
+        description: passwordResult.error.issues[0]?.message,
         variant: "destructive",
       });
       return;
@@ -171,7 +171,7 @@ const Login = () => {
     if (!nameResult.success) {
       toast({
         title: t("auth.invalidName"),
-        description: nameResult.error.errors[0]?.message,
+        description: nameResult.error.issues[0]?.message,
         variant: "destructive",
       });
       return;
@@ -181,7 +181,7 @@ const Login = () => {
     if (!usernameResult.success) {
       toast({
         title: t("auth.invalidUsername"),
-        description: usernameResult.error.errors[0]?.message,
+        description: usernameResult.error.issues[0]?.message,
         variant: "destructive",
       });
       return;
@@ -191,7 +191,7 @@ const Login = () => {
     if (!emailResult.success) {
       toast({
         title: t("auth.invalidEmail"),
-        description: emailResult.error.errors[0]?.message,
+        description: emailResult.error.issues[0]?.message,
         variant: "destructive",
       });
       return;
@@ -201,7 +201,7 @@ const Login = () => {
     if (!passwordResult.success) {
       toast({
         title: t("auth.invalidPassword"),
-        description: passwordResult.error.errors[0]?.message,
+        description: passwordResult.error.issues[0]?.message,
         variant: "destructive",
       });
       return;
@@ -284,7 +284,7 @@ const Login = () => {
     if (!emailResult.success) {
       toast({
         title: t("auth.invalidEmail"),
-        description: emailResult.error.errors[0]?.message,
+        description: emailResult.error.issues[0]?.message,
         variant: "destructive",
       });
       return;

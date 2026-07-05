@@ -59,7 +59,7 @@ const ResetPassword = () => {
     if (!passwordResult.success) {
       toast({
         title: t("auth.invalidPassword"),
-        description: passwordResult.error.errors[0]?.message,
+        description: passwordResult.error.issues[0]?.message,
         variant: "destructive",
       });
       return;

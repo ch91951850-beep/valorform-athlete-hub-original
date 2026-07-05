@@ -52,14 +52,14 @@ const Checkout = () => {
   const validateField = (field: keyof FieldErrors, value: string): string | undefined => {
     if (field === "email") {
       const r = emailSchema.safeParse(value);
-      return r.success ? undefined : r.error.errors[0]?.message;
+      return r.success ? undefined : r.error.issues[0]?.message;
     }
     if (field === "fullName") {
       const r = nameSchema.safeParse(value);
-      return r.success ? undefined : r.error.errors[0]?.message;
+      return r.success ? undefined : r.error.issues[0]?.message;
     }
     const r = phoneSchema.safeParse(value);
-    return r.success ? undefined : r.error.errors[0]?.message;
+    return r.success ? undefined : r.error.issues[0]?.message;
   };
 
   const handleBlur = (field: keyof FieldErrors, value: string) => {
