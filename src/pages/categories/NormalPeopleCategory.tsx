@@ -95,7 +95,7 @@ const NormalPeopleCategory = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Fitness Enthusiasts — Smart Training for Everyday Athletes | Valorform"
+        title="Fitness Coaching Munich — Everyday Athletes | Valorform"
         description="Sustainable, science-based training for fitness enthusiasts. 1/2/3-pack programmes with check-ins, nutrition and progressive load."
         path="/categories/normal-people"
         ogType="product"
