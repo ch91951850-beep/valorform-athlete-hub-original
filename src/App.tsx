@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -11,69 +11,66 @@ import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { AdminRoute } from "@/components/AdminRoute";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { RouteNoindex } from "@/components/RouteNoindex";
+// Index stays eager — it's the LCP route and must render immediately.
 import Index from "./pages/Index";
-import ViewPlans from "./pages/ViewPlans";
-import EliteAthletes from "./pages/EliteAthletes";
-import NormalPeople from "./pages/NormalPeople";
-import Reviews from "./pages/Reviews";
-import Login from "./pages/Login";
-import ResetPassword from "./pages/ResetPassword";
-import NotFound from "./pages/NotFound";
-import Imprint from "./pages/Imprint";
-import Terms from "./pages/Terms";
-import Cookies from "./pages/Cookies";
-import PerformanceDiagnostic from "./pages/services/PerformanceDiagnostic";
-import GymTraining from "./pages/services/GymTraining";
-import FootballTraining from "./pages/services/FootballTraining";
-import Nutrition from "./pages/services/Nutrition";
-import Psychology from "./pages/services/Psychology";
-import LactateTest from "./pages/services/LactateTest";
-import FatAnalysis from "./pages/services/FatAnalysis";
-import FullBodyWeight from "./pages/services/FullBodyWeight";
-import VO2Max from "./pages/services/VO2Max";
-import Evaluation from "./pages/services/Evaluation";
-import VO2MaxGuide from "./pages/guides/VO2MaxGuide";
-import PersonalTrainerMunich from "./pages/PersonalTrainerMunich";
-import NormalPeopleCategory from "./pages/categories/NormalPeopleCategory";
-import EliteAthletesCategory from "./pages/categories/EliteAthletesCategory";
-import FootballTrainingCategory from "./pages/categories/FootballTrainingCategory";
-import AthleticTrainingCategory from "./pages/categories/AthleticTrainingCategory";
-import WhatAreWeDoing from "./pages/WhatAreWeDoing";
-import Checkout from "./pages/Checkout";
-import MemberDashboard from "./pages/MemberDashboard";
-import PaymentSuccess from "./pages/PaymentSuccess";
-import PaymentFailed from "./pages/PaymentFailed";
-import VerifyEmail from "./pages/VerifyEmail";
-import ProfileSettings from "./pages/ProfileSettings";
-import AdminDashboard from "./pages/AdminDashboard";
-import AdminPayments from "./pages/AdminPayments";
-import AdminCatalogHealth from "./pages/AdminCatalogHealth";
-import AdminEmailLog from "./pages/AdminEmailLog";
-import AdminOrdersLog from "./pages/AdminOrdersLog";
-import AdminSelfTest from "./pages/AdminSelfTest";
-import AdminPriceAudit from "./pages/AdminPriceAudit";
-import AdminEmailHealth from "./pages/AdminEmailHealth";
-import AdminSecurityEvents from "./pages/AdminSecurityEvents";
-import Unsubscribe from "./pages/Unsubscribe";
 import { CookieConsent } from "./components/CookieConsent";
 import { QATranslationsPanel } from "./components/QATranslationsPanel";
-import QATranslationsReport from "./pages/QATranslationsReport";
 import { usePurchaseNotifications } from "@/hooks/usePurchaseNotifications";
+
+// Route-based code splitting — every non-Index page becomes its own chunk.
+const ViewPlans = lazy(() => import("./pages/ViewPlans"));
+const EliteAthletes = lazy(() => import("./pages/EliteAthletes"));
+const NormalPeople = lazy(() => import("./pages/NormalPeople"));
+const Reviews = lazy(() => import("./pages/Reviews"));
+const Login = lazy(() => import("./pages/Login"));
+const ResetPassword = lazy(() => import("./pages/ResetPassword"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const Imprint = lazy(() => import("./pages/Imprint"));
+const Terms = lazy(() => import("./pages/Terms"));
+const Cookies = lazy(() => import("./pages/Cookies"));
+const PerformanceDiagnostic = lazy(() => import("./pages/services/PerformanceDiagnostic"));
+const GymTraining = lazy(() => import("./pages/services/GymTraining"));
+const FootballTraining = lazy(() => import("./pages/services/FootballTraining"));
+const Nutrition = lazy(() => import("./pages/services/Nutrition"));
+const Psychology = lazy(() => import("./pages/services/Psychology"));
+const LactateTest = lazy(() => import("./pages/services/LactateTest"));
+const FatAnalysis = lazy(() => import("./pages/services/FatAnalysis"));
+const FullBodyWeight = lazy(() => import("./pages/services/FullBodyWeight"));
+const VO2Max = lazy(() => import("./pages/services/VO2Max"));
+const Evaluation = lazy(() => import("./pages/services/Evaluation"));
+const VO2MaxGuide = lazy(() => import("./pages/guides/VO2MaxGuide"));
+const PersonalTrainerMunich = lazy(() => import("./pages/PersonalTrainerMunich"));
+const NormalPeopleCategory = lazy(() => import("./pages/categories/NormalPeopleCategory"));
+const EliteAthletesCategory = lazy(() => import("./pages/categories/EliteAthletesCategory"));
+const FootballTrainingCategory = lazy(() => import("./pages/categories/FootballTrainingCategory"));
+const AthleticTrainingCategory = lazy(() => import("./pages/categories/AthleticTrainingCategory"));
+const WhatAreWeDoing = lazy(() => import("./pages/WhatAreWeDoing"));
+const Checkout = lazy(() => import("./pages/Checkout"));
+const MemberDashboard = lazy(() => import("./pages/MemberDashboard"));
+const PaymentSuccess = lazy(() => import("./pages/PaymentSuccess"));
+const PaymentFailed = lazy(() => import("./pages/PaymentFailed"));
+const VerifyEmail = lazy(() => import("./pages/VerifyEmail"));
+const ProfileSettings = lazy(() => import("./pages/ProfileSettings"));
+const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
+const AdminPayments = lazy(() => import("./pages/AdminPayments"));
+const AdminCatalogHealth = lazy(() => import("./pages/AdminCatalogHealth"));
+const AdminEmailLog = lazy(() => import("./pages/AdminEmailLog"));
+const AdminOrdersLog = lazy(() => import("./pages/AdminOrdersLog"));
+const AdminSelfTest = lazy(() => import("./pages/AdminSelfTest"));
+const AdminPriceAudit = lazy(() => import("./pages/AdminPriceAudit"));
+const AdminEmailHealth = lazy(() => import("./pages/AdminEmailHealth"));
+const AdminSecurityEvents = lazy(() => import("./pages/AdminSecurityEvents"));
+const Unsubscribe = lazy(() => import("./pages/Unsubscribe"));
+const QATranslationsReport = lazy(() => import("./pages/QATranslationsReport"));
 
 const queryClient = new QueryClient();
 
-// Global scroll to top on route change
 const ScrollToTopOnRouteChange = () => {
   const { pathname } = useLocation();
-  
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-  
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
   return null;
 };
 
-// Live refund / cancellation / past-due notifier (runs inside UserProfileProvider)
 const PurchaseNotificationBridge = () => {
   usePurchaseNotifications();
   return null;
@@ -92,6 +89,7 @@ const App = () => (
             <ScrollToTopOnRouteChange />
             <RouteNoindex />
             <ErrorBoundary>
+            <Suspense fallback={null}>
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/view-plans" element={<ViewPlans />} />
@@ -122,9 +120,7 @@ const App = () => (
               <Route path="/categories/football-training" element={<FootballTrainingCategory />} />
               <Route path="/categories/athletic-training" element={<AthleticTrainingCategory />} />
               <Route path="/areas-of-expertise" element={<WhatAreWeDoing />} />
-              {/* Legacy URL: 301-style client-side redirect → /areas-of-expertise */}
               <Route path="/what-are-we-doing" element={<Navigate to="/areas-of-expertise" replace />} />
-              {/* SEO alias service URLs — redirect to canonical service pages */}
               <Route path="/services/personal-training" element={<Navigate to="/services/gym-training" replace />} />
               <Route path="/services/sports-nutrition" element={<Navigate to="/services/nutrition" replace />} />
               <Route path="/services/athletic-performance" element={<Navigate to="/categories/athletic-training" replace />} />
@@ -146,9 +142,9 @@ const App = () => (
               <Route path="/admin/security-events" element={<AdminRoute><AdminSecurityEvents /></AdminRoute>} />
               <Route path="/unsubscribe" element={<Unsubscribe />} />
               <Route path="/qa-translations" element={<QATranslationsReport />} />
-              {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>
+            </Suspense>
             </ErrorBoundary>
             <CookieConsent />
             <QATranslationsPanel />
