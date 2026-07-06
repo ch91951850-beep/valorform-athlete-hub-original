@@ -16,6 +16,9 @@ if (typeof window !== 'undefined') {
     const qp = new URLSearchParams(window.location.search).get('lng');
     if (qp && supportedLanguages.includes(qp)) {
       window.localStorage.setItem('i18nextLng', qp);
+      const url = new URL(window.location.href);
+      url.searchParams.delete('lng');
+      window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
     }
   } catch { /* ignore */ }
 }

@@ -77,7 +77,7 @@ const Reviews = () => {
       <SEO
         title="Client Case Studies & Real Results | Valorform"
         description="Real results from Valorform clients — amateur athletes who improved performance with science-based coaching, lactate testing and structured training."
-        path="/case-study"
+        path="/reviews"
       />
       <Navigation />
       
