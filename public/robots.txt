@@ -17,7 +17,11 @@ Disallow: /dashboard
 Disallow: /settings
 Disallow: /checkout
 Disallow: /payment-success
+Disallow: /payment-failed
 Disallow: /verify-email
 Disallow: /reset-password
+Disallow: /login
+Disallow: /unsubscribe
+Disallow: /qa-translations
 
 Sitemap: https://valorform.com/sitemap.xml

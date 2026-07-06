@@ -31,6 +31,14 @@ interface Route {
 
 const ROUTES: Route[] = [
   {
+    path: "/",
+    title: "Valorform — Personal Training Munich | Performance Coaching",
+    description:
+      "Science-based personal training & athletic testing in Munich. VO2 max, lactate, body composition, football & strength programs.",
+    h1: "Personal Training Munich — Science-Based Performance Coaching",
+    body: "Valorform delivers science-based personal training in Munich, performance diagnostics, VO2 max testing, lactate threshold testing, body composition analysis, football coaching, sports nutrition and online coaching for fitness enthusiasts and competitive amateur athletes.",
+  },
+  {
     path: "/view-plans",
     title: "Coaching Plans & Pricing Munich | Valorform",
     description:
