@@ -1,78 +1,69 @@
-# SEO + performance hardening plan
+# Plan: SSR migration, domain authority roadmap, recrawl walkthrough
 
-The ask is broad — here's a realistic scope split into what I **can** ship in the codebase vs. what is **platform-controlled** and not fixable from app code.
-
----
-
-## What I'll ship (codebase changes)
-
-### 1. Per-route head audit (all pages, all locales)
-Audit every route in `src/App.tsx` and confirm each renders:
-- one `<H1>` (no duplicates, no missing)
-- `<title>` 50–60 chars
-- `<meta description>` 140–160 chars
-- self-referencing `<link rel="canonical">`
-- localized via `i18n` for EN / DE / NL / PL
-
-Routes to cover: `/`, `/areas-of-expertise`, `/view-plans`, `/categories/*`, `/services/*` (10), `/guides/vo2-max`, `/reviews`, `/terms`, `/cookies`, `/imprint`, `/login`, `/verify-email`, `/reset-password`, `/unsubscribe`, `/404`.
-
-Any page missing a `<SEO>` component or with a hardcoded English title/description gets fixed. Character-length regression test added to `src/test/seo.perLocale.test.tsx`.
-
-### 2. Content expansion (homepage + top landing pages to ~800 words)
-Expand copy on the 4 highest-value pages, keeping the existing design intact:
-- `/` (Index)
-- `/areas-of-expertise`
-- `/services/gym-training` (top backlink target)
-- `/categories/football-training`
-
-Each expansion: adds 2–3 semantic `<H2>`/`<H3>` sections with substantive body copy (~200–300 extra words), all wired through the i18n JSON so DE/NL/PL get the same length.
-
-### 3. Sitemap + robots verification
-- Confirm `public/sitemap.xml` lists every public route (currently a static file).
-- Confirm `public/robots.txt` allows crawlers and points to sitemap. Both already exist — I'll diff them against the current router and patch gaps.
-- Add `hreflang` alternates to sitemap entries for the 4 locales.
-
-### 4. Structured data pass
-- Every service page gets `Service` JSON-LD (some already do).
-- Homepage: `LocalBusiness` + `WebSite` + `Organization` (already present, will verify).
-- Guide page: `Article` + `FAQPage` (already present).
-- Add `BreadcrumbList` to service + category pages for richer SERP display.
-
-### 5. Lighthouse mobile follow-ups
-- Fix logo intrinsic size (512 → 384) — small perf win.
-- Add `<meta http-equiv="Content-Security-Policy">` with a report-only-style policy in the HTML (this is the only CSP surface app code controls; see caveat below).
-- Drop the unused Roboto 300 weight from font import (already done last turn — verify).
-
-### 6. Google Business / Maps
-Add `LocalBusiness` schema improvements: `geo` coordinates, `openingHours`, service catalog. This helps Google Maps + local pack surfaces. (Actual Google Business Profile listing is a manual step outside code — I'll list what you need to do.)
+Three items, wildly different scopes. Doing them in one turn is not realistic — the SSR piece alone is a multi-day rewrite. Below is how I'd sequence them.
 
 ---
 
-## What I cannot fix from app code (platform-controlled)
+## 1. SSR migration (biggest item — needs your go-ahead on approach)
 
-Be honest: these Lighthouse "Best Practices" items require HTTP response headers, which Lovable hosting sets — not app code:
+**Current state:** Vite + React SPA, ~80 routes, `BrowserRouter`, react-helmet-async, Supabase auth/cart/i18n, dozens of admin dashboards, edge-function flows, custom Vite plugins (async CSS, MCP, lovable-tagger).
 
-- **HSTS `Strict-Transport-Security`** header
-- **COOP `Cross-Origin-Opener-Policy`** header
-- **X-Frame-Options / CSP `frame-ancestors`** (clickjacking)
-- **CSP in enforcement mode** (only report-only via `<meta>` from app code)
-- **HTTPS redirect enforcement** — already handled by Lovable hosting (valorform.com serves HTTPS)
+**Honest tradeoff:** Googlebot already renders and indexes this site (last inspection: PASS, "Submitted and indexed"). SSR's real wins here are (a) accurate per-page social previews for LinkedIn/Slack/Facebook, and (b) faster FCP on slow devices. It will **not** meaningfully move Google rankings on top of what you already have.
 
-I'll document these as "hosting-layer items" so you can raise them with Lovable support if you need the Lighthouse Best Practices score to hit 100.
+**Recommended approach — Vike (formerly vite-plugin-ssr), not TanStack Start:**
+- Vike layers onto the existing Vite config. TanStack Start requires switching router + build entirely, which would break MCP plugin, async-CSS plugin, and the 80-route `<Routes>` tree.
+- Keep `react-router-dom` on the client; Vike handles the server render + hydration.
+- Deploy target: a Node runtime. Lovable Cloud (Supabase) does not host a Node SSR server — you'd need Vercel/Netlify/Render/Fly. **Publishing via Lovable would no longer serve the SSR build.** This is the blocker most users don't realize until deploy day.
 
-### The Semrush "23/100" scan
-That scan reports "no title, no favicon, no HTTPS, no doctype, no lang, no canonical, 0 words" — all of which the site clearly has (verified in `index.html`). It almost certainly hit a JS-blocked crawl of the preview URL or an error page, not the live site. I'll re-run Semrush **domain analysis** on `valorform.com` from the built-in tools to give you a real, current baseline instead of trusting that 23 score. You'll need to re-trigger the Semrush Site Audit yourself once changes are live.
+**Scope (rough):**
+1. Add Vike + `@vitejs/plugin-react` SSR entry (`renderer/_default.page.server.tsx`, `_default.page.client.tsx`).
+2. Replace `main.tsx` bootstrap with Vike's client entry; move HelmetProvider into the renderer.
+3. Wrap every data fetch that runs during render (Supabase session, i18n init, currency) in SSR-safe guards — `window`/`localStorage` access breaks SSR immediately, and this codebase has a lot of it.
+4. Fix ~40+ `useEffect`/`window`-dependent components (cart hydration, cookie consent, welcome popup, language detector, etc.) so they render a stable shell on the server.
+5. Route-by-route: swap `<Helmet>` head tags to Vike's `<head>` hook so they land in the initial HTML.
+6. Update deploy pipeline (new host, env vars, build command).
+7. Re-run the full test suite (SEO regression, i18n parity, security gate) — many tests assume jsdom SPA.
+
+**Estimated effort:** 2–4 full agent days of iteration, with likely regressions in cart/auth/i18n during migration. I'd recommend doing this on a branch, not on `main`.
+
+**Decision I need from you before starting:**
+- (a) Proceed with Vike + external host (you accept losing Lovable's publish button for this project), or
+- (b) Static prerender only (SSG) of the public marketing routes — much smaller change, keeps Lovable hosting, gives bots real HTML on the routes that matter, leaves auth/admin as SPA. This is what I'd recommend for your goals.
+- (c) Skip SSR entirely — Googlebot indexes you fine today.
 
 ---
 
-## Order of work
+## 2. Domain authority roadmap
 
-1. Route-by-route head audit + fixes (biggest SEO win)
-2. Sitemap/robots/hreflang verification
-3. Content expansion on the 4 landing pages (i18n included)
-4. Structured data pass (BreadcrumbList on services/categories)
-5. Meta-CSP + logo sizing + font weight cleanup
-6. Run Semrush `domain_analysis` + `top_pages` on `valorform.com` for a real baseline
-7. Document the platform-controlled items you'd need Lovable support for
+I'll create `docs/DOMAIN_AUTHORITY_PLAN.md` containing:
+- Baseline metrics to capture (Semrush AS, referring domains, DR).
+- Backlink target list (Munich fitness directories, sports-science publications, athlete guest posts, podcast appearances).
+- Content-led link magnets (VO2 max guide already exists — expand into a pillar; add lactate testing explainer, periodization guide).
+- Digital PR angles (case studies, local Munich press, HARO/Qwoted queries to answer).
+- Monthly cadence + KPIs (referring domains/mo, DR delta).
+- What to avoid (PBNs, paid link farms — will get you penalized).
 
-This will take one turn per numbered block to keep changes reviewable — approve and I'll start with block 1.
+This is a doc, not code. Execution happens off-platform.
+
+---
+
+## 3. Homepage recrawl — step-by-step
+
+Google's public API does not expose "Request Indexing" for regular sites. You do it manually:
+
+1. Open https://search.google.com/search-console
+2. Select property `valorform.com`
+3. Top search bar → paste `https://valorform.com/` → Enter
+4. Wait for URL Inspection to load → click **"Request Indexing"**
+5. Repeat for any other priority URL (max ~10/day per property)
+
+Sitemap resubmit (already done via API earlier) is the automated equivalent.
+
+---
+
+## What I'll do next turn if you approve
+
+Tell me **(a) / (b) / (c)** for the SSR item. I'll then:
+- Execute whichever SSR path you pick (or skip).
+- Write `docs/DOMAIN_AUTHORITY_PLAN.md`.
+- The recrawl steps above are for you to click through — nothing for me to code.
