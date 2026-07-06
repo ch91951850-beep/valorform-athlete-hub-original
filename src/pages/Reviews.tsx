@@ -75,7 +75,7 @@ const Reviews = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Client Case Studies & Real Results | Valorform"
+        title="Reviews & Client Case Studies | Valorform"
         description="Real results from Valorform clients — amateur athletes who improved performance with science-based coaching, lactate testing and structured training."
         path="/reviews"
       />
