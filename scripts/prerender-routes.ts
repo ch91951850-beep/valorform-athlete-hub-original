@@ -1,0 +1,291 @@
+/**
+ * Postbuild SSG prerender for Valorform.
+ *
+ * Reads dist/index.html and, for each public marketing route in ROUTES,
+ * writes dist/<path>/index.html with:
+ *   - route-specific <title>, <meta name="description">
+ *   - self-referencing <link rel="canonical"> and og:url/og:title/og:description
+ *   - a visually-hidden but crawlable <div id="seo-fallback"> containing an
+ *     H1 + a rich copy paragraph specific to the route
+ *
+ * The React SPA still hydrates on top (#root is untouched). Result:
+ * Googlebot, Bingbot, LinkedIn, Slack, Facebook and every non-JS crawler
+ * see real per-page HTML on first byte — without an SSR runtime.
+ */
+
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { resolve, dirname, join } from "node:path";
+
+const DIST = resolve(process.cwd(), "dist");
+const SOURCE = join(DIST, "index.html");
+const SITE = "https://valorform.com";
+
+interface Route {
+  path: string;
+  title: string;
+  description: string;
+  h1: string;
+  body: string;
+  ogType?: "website" | "product" | "article";
+}
+
+const ROUTES: Route[] = [
+  {
+    path: "/view-plans",
+    title: "Coaching Plans & Pricing Munich | Valorform",
+    description:
+      "Compare Valorform coaching plans — periodized personal training, athletic performance and football packages in Munich and online.",
+    h1: "Coaching Plans & Pricing — Munich & Online",
+    body: "Browse every Valorform coaching plan: fitness enthusiast periodized programmes, elite athlete two-tier packages, football training packs and standalone diagnostics. Transparent pricing in GBP with live conversion to EUR, PLN and USD, in-person in Munich or fully online worldwide, and multilingual coaching in English, German, Polish and Dutch.",
+    ogType: "product",
+  },
+  {
+    path: "/elite-athletes",
+    title: "Elite Athlete Coaching Munich | Valorform",
+    description:
+      "Two-tier elite athlete programme built on VO2 max, lactate and body composition data. In-person in Munich or fully online.",
+    h1: "Elite Athlete Programme — Data-Driven Peak Performance",
+    body: "Valorform's elite athlete pathway pairs laboratory-grade performance diagnostics with a periodized coaching block. Every mesocycle is rebuilt from your latest VO2 max, lactate threshold and body composition retest, so you train on evidence rather than guesswork. Two-tier packages with progressive upfront discounts, delivered in Munich or fully online worldwide.",
+    ogType: "product",
+  },
+  {
+    path: "/normal-people",
+    title: "Fitness Program Munich — Sustainable Coaching | Valorform",
+    description:
+      "Build sustainable fitness habits with 1:1 coaching in Munich or online. Personalised programmes for beginners and busy professionals.",
+    h1: "Fitness Enthusiasts Programme — Munich",
+    body: "Sustainable 1:1 personal training for anyone starting or restarting their fitness journey. Periodized monthly plans, in-person sessions across Munich or fully online worldwide, monthly check-ins and bi-monthly reviews built around real body composition and cardiorespiratory data.",
+    ogType: "product",
+  },
+  {
+    path: "/reviews",
+    title: "Client Case Studies & Reviews | Valorform Munich",
+    description:
+      "Real transformations from amateur athletes and fitness enthusiasts coached by Valorform in Munich and online.",
+    h1: "Client Case Studies — Real, Amateur, Relatable",
+    body: "Every case study features relatable amateur athletes and fitness enthusiasts — never paid pros or marathon runners. Before / after data on VO2 max, lactate thresholds, body composition and race-day performance, with a full breakdown of the coaching intervention that produced it.",
+  },
+  {
+    path: "/areas-of-expertise",
+    title: "Services & Areas of Expertise | Valorform Munich",
+    description:
+      "The full Valorform service catalogue: VO2 max, lactate testing, body composition, personal training, nutrition, football, psychology.",
+    h1: "Services & Areas of Expertise",
+    body: "Ten services in alphabetical order: Evaluation, Fat Analysis, Football Training, Full Body Weight Analysis, Gym Training, Lactate Test, Nutrition, Performance Diagnostic, Psychology and VO2 Max Test. Every service is available in-person in Munich or fully online worldwide, in English, German, Polish and Dutch.",
+  },
+  {
+    path: "/personal-trainer-munich",
+    title: "Personal Trainer München | Valorform Munich",
+    description:
+      "Personal Trainer in München — Leistungsdiagnostik, periodisierte Trainingspläne und 1:1 Personal Training im Studio, outdoor oder online.",
+    h1: "Personal Trainer München — Science-Based Personal Training",
+    body: "Als Personal Trainer in München verbindet Valorform Leistungsdiagnostik (VO2 max, Laktattest, Körperzusammensetzung) mit periodisiertem 1:1 Personal Training. Sessions im Studio, outdoor oder komplett online — auf Deutsch, Englisch, Polnisch oder Niederländisch.",
+  },
+  {
+    path: "/categories/normal-people",
+    title: "Fitness Enthusiast Plans Munich | Valorform",
+    description:
+      "Periodized fitness enthusiast plans in Munich and online — 1, 2 or 3-pack monthly programmes with progress check-ins.",
+    h1: "Fitness Enthusiast — Periodized Monthly Plans",
+    body: "Sustainable periodized coaching for everyday fitness enthusiasts. Pack 1, 2 and 3 tiers with monthly check-ins, bi-monthly reviews and full body composition tracking. Available in Munich or fully online.",
+    ogType: "product",
+  },
+  {
+    path: "/categories/elite-athletes",
+    title: "Elite Athletes — Periodized Plans | Valorform Munich",
+    description:
+      "Elite athlete periodized plans: two-tier system with 10/15/20% upfront discounts, in-person in Munich or fully online.",
+    h1: "Elite Athletes — Periodized Performance Plans",
+    body: "Two-tier elite athlete plans with progressive 10%, 15% and 20% upfront discounts. Every block rebuilt on retested VO2 max, lactate threshold and body composition data. Delivered in Munich or fully online.",
+    ogType: "product",
+  },
+  {
+    path: "/categories/football-training",
+    title: "Football Training Munich — Individual Coaching | Valorform",
+    description:
+      "Individual football coaching in Munich: Solo, Dual, Trio, Striker Pro and Premium monthly tiers. 45 minute technical sessions.",
+    h1: "Football Training — Individual & Small-Group Coaching",
+    body: "Valorform's individual football coaching in Munich: Solo, Dual, Trio and Striker Pro packages plus a Premium monthly tier. Every session is exactly 45 minutes, technical and tactical, with periodized progression.",
+    ogType: "product",
+  },
+  {
+    path: "/categories/athletic-training",
+    title: "Athletic Training Munich | Valorform",
+    description:
+      "Athletic performance training in Munich and online — strength, conditioning and sport-specific coaching for competitive amateurs.",
+    h1: "Athletic Training — Strength, Conditioning, Performance",
+    body: "Sport-specific athletic training for competitive amateurs preparing for races, matches and events. Data-led periodization from performance diagnostics, delivered in-person in Munich or fully online worldwide.",
+    ogType: "product",
+  },
+  {
+    path: "/services/performance-diagnostic",
+    title: "Performance Diagnostic Munich — Full Testing | Valorform",
+    description:
+      "Full performance diagnostic in Munich: VO2 max, lactate threshold, body composition and cardiorespiratory analysis in one session.",
+    h1: "Performance Diagnostic — Full Athletic Assessment",
+    body: "One session, complete picture: VO2 max, lactate threshold, resting metabolic rate, body composition and full cardiorespiratory analysis. Delivered at Valorform Munich with a written report and coaching interpretation.",
+    ogType: "product",
+  },
+  {
+    path: "/services/gym-training",
+    title: "Personal Training Munich — Gym Coaching | Valorform",
+    description:
+      "1:1 gym-based personal training in Munich. Periodized programming, technique coaching and monthly progress reviews.",
+    h1: "Gym Training — 1:1 Personal Training in Munich",
+    body: "Gym-based personal training in Munich with periodized programming, technique coaching and monthly progress reviews. Sessions in English, German, Polish or Dutch.",
+    ogType: "product",
+  },
+  {
+    path: "/services/football-training",
+    title: "Football Training Munich — 45 min Sessions | Valorform",
+    description:
+      "Individual football coaching in Munich — 45 minute technical and tactical sessions, 1x per week. Solo to Striker Pro tiers.",
+    h1: "Football Training — 45 Minute Individual Sessions",
+    body: "Technical, tactical and conditioning football coaching in Munich. Exactly 45 minutes per session, 1x per week, from Solo up to Striker Pro and Premium monthly tiers.",
+    ogType: "product",
+  },
+  {
+    path: "/services/nutrition",
+    title: "Sports Nutrition Coaching Munich | Valorform",
+    description:
+      "Personalised sports nutrition coaching in Munich and online. Fuelling plans built on your body composition and training load.",
+    h1: "Sports Nutrition Coaching",
+    body: "Personalised sports nutrition built on your body composition, training load and performance goals. Monthly plans with check-ins, delivered in Munich or fully online.",
+    ogType: "product",
+  },
+  {
+    path: "/services/psychology",
+    title: "Sports Psychology Coaching Munich | Valorform",
+    description:
+      "Sports psychology sessions in Munich and online — mental performance, confidence, focus and pre-competition preparation.",
+    h1: "Sports Psychology — Mental Performance Coaching",
+    body: "Mental performance coaching for athletes and fitness enthusiasts: confidence, focus, pre-competition preparation and long-term consistency. Delivered in Munich or fully online.",
+    ogType: "product",
+  },
+  {
+    path: "/services/lactate-test",
+    title: "Lactate Threshold Test Munich | Valorform",
+    description:
+      "Lactate threshold test in Munich — precise training zones from a step protocol with a written report and coaching interpretation.",
+    h1: "Lactate Threshold Test — Precise Training Zones",
+    body: "Laboratory-grade lactate threshold testing at Valorform Munich. Step protocol, capillary blood analysis, LT1 and LT2 identification and a written report with training zones you can immediately use.",
+    ogType: "product",
+  },
+  {
+    path: "/services/fat-analysis",
+    title: "Body Fat Analysis Munich | Valorform",
+    description:
+      "Precise body fat analysis in Munich — skinfold, bioimpedance and full body composition reporting.",
+    h1: "Body Fat Analysis — Precise Composition Reporting",
+    body: "Body fat and lean-mass analysis using skinfold and bioimpedance methodology, with a written report you can retest against monthly. Delivered at Valorform Munich.",
+    ogType: "product",
+  },
+  {
+    path: "/services/full-body-weight",
+    title: "Full Body Composition Munich | Valorform",
+    description:
+      "Full body composition assessment in Munich — fat, lean mass, water and segmental breakdown with a written report.",
+    h1: "Full Body Weight & Composition Analysis",
+    body: "Complete body composition assessment at Valorform Munich: fat, lean mass, water and segmental breakdown, with a written report and coaching interpretation.",
+    ogType: "product",
+  },
+  {
+    path: "/services/vo2-max",
+    title: "VO2 Max Test Munich | Valorform",
+    description:
+      "VO2 max test in Munich — direct laboratory measurement of aerobic capacity with a written report and training zones.",
+    h1: "VO2 Max Test Munich — Direct Aerobic Capacity Measurement",
+    body: "Direct laboratory VO2 max measurement at Valorform Munich using a ramp protocol. Written report with VO2 max score, age-graded percentile, ventilatory thresholds and derived training zones.",
+    ogType: "product",
+  },
+  {
+    path: "/services/evaluation",
+    title: "Performance Evaluation Munich | Valorform",
+    description:
+      "Initial performance evaluation in Munich — full athletic assessment, testing recommendations and coaching plan.",
+    h1: "Performance Evaluation — First Assessment",
+    body: "Your entry point to Valorform: a full initial evaluation covering training history, movement screening, testing recommendations and a coaching plan tailored to your goals.",
+    ogType: "product",
+  },
+  {
+    path: "/guides/vo2-max",
+    title: "VO2 Max Guide — Cooper Test & Calculation | Valorform",
+    description:
+      "Complete VO2 max guide: what it is, how it's measured, Cooper test formula, age-graded percentiles and how to improve it.",
+    h1: "VO2 Max — The Complete Guide",
+    body: "Everything you need to understand VO2 max: definition, direct laboratory measurement vs field estimation (Cooper test, 1.5-mile run), age-graded percentile tables and evidence-based training strategies to improve it.",
+    ogType: "article",
+  },
+];
+
+function ensureDir(filePath: string) {
+  const dir = dirname(filePath);
+  if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
+}
+
+function escapeAttr(v: string) {
+  return v.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function escapeHtml(v: string) {
+  return v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function rewriteHead(html: string, route: Route): string {
+  const url = `${SITE}${route.path}`;
+  let out = html;
+
+  // <title>
+  out = out.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(route.title)}</title>`);
+
+  // meta description (may have data-rh attr)
+  out = out.replace(
+    /<meta[^>]*name="description"[^>]*>/i,
+    `<meta name="description" content="${escapeAttr(route.description)}" />`,
+  );
+
+  // Inject/replace canonical + og:* + twitter:* just before </head>.
+  // The base index.html intentionally omits canonical/og:url/og:title/og:description
+  // (Helmet emits them per-route at runtime), so we add them here for the static HTML.
+  const injected =
+    `\n    <link rel="canonical" href="${url}" />\n` +
+    `    <meta property="og:url" content="${url}" />\n` +
+    `    <meta property="og:title" content="${escapeAttr(route.title)}" />\n` +
+    `    <meta property="og:description" content="${escapeAttr(route.description)}" />\n` +
+    `    <meta property="og:type" content="${route.ogType ?? "website"}" />\n` +
+    `    <meta name="twitter:title" content="${escapeAttr(route.title)}" />\n` +
+    `    <meta name="twitter:description" content="${escapeAttr(route.description)}" />\n` +
+    `  `;
+  out = out.replace(/<\/head>/i, `${injected}</head>`);
+
+  return out;
+}
+
+function rewriteSeoFallback(html: string, route: Route): string {
+  const block =
+    `<div id="seo-fallback" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">\n` +
+    `      <h1>${escapeHtml(route.h1)}</h1>\n` +
+    `      <p>${escapeHtml(route.body)}</p>\n` +
+    `    </div>`;
+  return html.replace(/<div id="seo-fallback"[\s\S]*?<\/div>/i, block);
+}
+
+function main() {
+  if (!existsSync(SOURCE)) {
+    console.error(`[prerender] dist/index.html not found — run 'vite build' first.`);
+    process.exit(1);
+  }
+  const template = readFileSync(SOURCE, "utf8");
+
+  let written = 0;
+  for (const route of ROUTES) {
+    const html = rewriteSeoFallback(rewriteHead(template, route), route);
+    const outPath = join(DIST, route.path.replace(/^\//, ""), "index.html");
+    ensureDir(outPath);
+    writeFileSync(outPath, html, "utf8");
+    written++;
+  }
+  console.log(`[prerender] wrote ${written} route HTML files.`);
+}
+
+main();
