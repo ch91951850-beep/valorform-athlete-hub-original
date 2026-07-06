@@ -1,0 +1,35 @@
+/*
+  X-Robots-Tag: index, follow
+
+/checkout
+  X-Robots-Tag: noindex, nofollow
+
+/payment-success
+  X-Robots-Tag: noindex, nofollow
+
+/payment-failed
+  X-Robots-Tag: noindex, nofollow
+
+/verify-email
+  X-Robots-Tag: noindex, nofollow
+
+/reset-password
+  X-Robots-Tag: noindex, nofollow
+
+/login
+  X-Robots-Tag: noindex, nofollow
+
+/dashboard
+  X-Robots-Tag: noindex, nofollow
+
+/settings
+  X-Robots-Tag: noindex, nofollow
+
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+
+/*.js
+  X-Robots-Tag: noindex
+
+/*.css
+  X-Robots-Tag: noindex
