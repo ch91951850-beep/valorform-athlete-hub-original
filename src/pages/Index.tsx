@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/accordion";
 import { Link } from "react-router-dom";
 import logo from "@/assets/logo.webp";
-import heroBg from "@/assets/hero-bg.jpg";
+const heroBg = "/hero-bg.webp";
 import { LazyHeroVideo } from "@/components/LazyHeroVideo";
 
 import { Questionnaire } from "@/components/Questionnaire";
