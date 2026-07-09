@@ -43,8 +43,8 @@ export function LazyHeroVideo() {
         <source media="(max-width: 767px)" srcSet="/hero-bg-mobile.webp" type="image/webp" />
         <source srcSet="/hero-bg.webp" type="image/webp" />
         <img
-          src="/hero-bg-opt.jpg"
-          alt="Athlete training at Valorform performance studio in Munich"
+          src="/hero-bg.webp"
+          alt="Athlete training at Valorform performance studio in Munich — science-based coaching, VO2 max and lactate testing"
           fetchPriority="high"
           decoding="async"
           width={1600}
