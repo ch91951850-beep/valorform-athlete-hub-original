@@ -22,10 +22,41 @@ const cors = {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
 
-  // Require shared cron secret — blocks unauthenticated abuse of Stripe reads + DB writes.
+  // Auth: allow either (a) the shared cron secret (used by pg_cron), or
+  // (b) an authenticated admin user (used by the "Run now" button in the admin UI).
   const expected = Deno.env.get("CRON_SECRET");
   const provided = req.headers.get("x-cron-secret");
-  if (!expected || provided !== expected) {
+  const hasCronSecret = !!expected && provided === expected;
+
+  let isAdmin = false;
+  const authHeader = req.headers.get("Authorization");
+  if (!hasCronSecret && authHeader?.startsWith("Bearer ")) {
+    try {
+      const supaUrl = Deno.env.get("SUPABASE_URL")!;
+      const anonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
+      const authClient = createClient(supaUrl, anonKey, {
+        global: { headers: { Authorization: authHeader } },
+      });
+      const token = authHeader.replace("Bearer ", "");
+      const { data: claimsData } = await authClient.auth.getClaims(token);
+      const uid = claimsData?.claims?.sub;
+      if (uid) {
+        const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+        const admin = createClient(supaUrl, serviceKey);
+        const { data: roleRow } = await admin
+          .from("user_roles")
+          .select("role")
+          .eq("user_id", uid)
+          .eq("role", "admin")
+          .maybeSingle();
+        isAdmin = !!roleRow;
+      }
+    } catch (_e) {
+      // fall through — will 401 below
+    }
+  }
+
+  if (!hasCronSecret && !isAdmin) {
     return new Response(JSON.stringify({ error: "unauthorized" }), {
       status: 401, headers: { ...cors, "Content-Type": "application/json" },
     });
