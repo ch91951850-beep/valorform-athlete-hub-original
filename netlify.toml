@@ -55,3 +55,9 @@
     X-Frame-Options = "SAMEORIGIN"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(self)"
+
+[[redirects]]
+  from = "https://valorform.com*"
+  to = "https://valorform.com"
+  status = 301
+  force = true
