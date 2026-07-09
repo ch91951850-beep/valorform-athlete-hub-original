@@ -151,7 +151,8 @@ serve(async (req) => {
     const sb = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
     const { data: subs, error } = await sb
       .from("newsletter_subscribers")
-      .select("id,email");
+      .select("id,email")
+      .eq("is_confirmed", true);
     if (error) throw error;
 
     if (dryRun) {
