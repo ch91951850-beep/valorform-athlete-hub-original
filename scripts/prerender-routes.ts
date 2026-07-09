@@ -311,7 +311,7 @@ function rewriteSeoFallback(html: string, route: Route): string {
     .map(([href, label]) => `<li><a href="${escapeAttr(href)}">${escapeHtml(label)}</a></li>`)
     .join("\n        ");
   const block =
-    `<div id="seo-fallback" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">\n` +
+    `<div id="seo-fallback" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;">\n` +
     `      <h1>${escapeHtml(route.h1)}</h1>\n` +
     `      <p>${escapeHtml(route.body)}</p>\n` +
     `      <img src="/logo.webp" alt="Valorform logo — science-based personal training and performance coaching in Munich" width="120" height="120" />\n` +
