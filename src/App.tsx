@@ -98,6 +98,7 @@ const App = () => (
               <Route path="/normal-people" element={<NormalPeople />} />
               <Route path="/reviews" element={<Reviews />} />
               <Route path="/case-study" element={<Navigate to="/reviews" replace />} />
+              <Route path="/review" element={<ReviewRedirect />} />
               <Route path="/login" element={<Login />} />
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/imprint" element={<Imprint />} />
