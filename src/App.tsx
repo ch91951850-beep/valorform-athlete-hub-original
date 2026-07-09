@@ -22,6 +22,7 @@ const ViewPlans = lazy(() => import("./pages/ViewPlans"));
 const EliteAthletes = lazy(() => import("./pages/EliteAthletes"));
 const NormalPeople = lazy(() => import("./pages/NormalPeople"));
 const Reviews = lazy(() => import("./pages/Reviews"));
+const ReviewRedirect = lazy(() => import("./pages/ReviewRedirect"));
 const Login = lazy(() => import("./pages/Login"));
 const ResetPassword = lazy(() => import("./pages/ResetPassword"));
 const NotFound = lazy(() => import("./pages/NotFound"));
