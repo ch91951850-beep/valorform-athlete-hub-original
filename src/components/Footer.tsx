@@ -84,6 +84,45 @@ export const Footer = () => {
         <div className="mt-12 pt-8 border-t border-border text-center text-sm text-muted-foreground">
           {t('footer.copyright', { year: new Date().getFullYear() })}
         </div>
+
+        {/* Crawlable sitemap: mirrors the static #seo-fallback nav so the JS-rendered DOM matches raw HTML (SEO parity). Visually hidden. */}
+        <nav aria-label="Sitemap" className="sr-only">
+          <ul>
+            <li><Link to="/">Home</Link></li>
+            <li><Link to="/areas-of-expertise">Services &amp; Areas of Expertise</Link></li>
+            <li><Link to="/view-plans">Coaching Plans &amp; Pricing</Link></li>
+            <li><Link to="/reviews">Client Case Studies &amp; Reviews</Link></li>
+            <li><Link to="/elite-athletes">Elite Athletes</Link></li>
+            <li><Link to="/normal-people">Fitness Enthusiasts</Link></li>
+            <li><Link to="/personal-trainer-munich">Personal Trainer Munich</Link></li>
+            <li><Link to="/categories/normal-people">Fitness Enthusiast Plans</Link></li>
+            <li><Link to="/categories/elite-athletes">Elite Athlete Plans</Link></li>
+            <li><Link to="/categories/football-training">Football Training Plans</Link></li>
+            <li><Link to="/categories/athletic-training">Athletic Training Plans</Link></li>
+            <li><Link to="/categories/normal-people#pricing">Fitness Enthusiast Pricing</Link></li>
+            <li><Link to="/categories/elite-athletes#pricing">Elite Athlete Pricing</Link></li>
+            <li><Link to="/categories/football-training#pricing">Football Training Pricing</Link></li>
+            <li><Link to="/categories/athletic-training#pricing">Athletic Training Pricing</Link></li>
+            <li><Link to="/services/evaluation">Evaluation</Link></li>
+            <li><Link to="/services/fat-analysis">Fat Analysis</Link></li>
+            <li><Link to="/services/football-training">Football Training</Link></li>
+            <li><Link to="/services/full-body-weight">Full Body Weight Analysis</Link></li>
+            <li><Link to="/services/gym-training">Gym Training</Link></li>
+            <li><Link to="/services/lactate-test">Lactate Test</Link></li>
+            <li><Link to="/services/nutrition">Nutrition</Link></li>
+            <li><Link to="/services/performance-diagnostic">Performance Diagnostic</Link></li>
+            <li><Link to="/services/psychology">Psychology</Link></li>
+            <li><Link to="/services/vo2-max">VO2 Max Test</Link></li>
+            <li><Link to="/guides/vo2-max">VO2 Max Guide</Link></li>
+            <li><Link to="/cookies">Cookies</Link></li>
+            <li><Link to="/imprint">Imprint</Link></li>
+            <li><Link to="/terms">Terms and Conditions</Link></li>
+            <li><Link to="/login">Login</Link></li>
+            <li><a href="https://www.youtube.com/@Valorform" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            <li><a href="https://www.instagram.com/valorform_performance/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="https://www.tiktok.com/@valorform_performance" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+          </ul>
+        </nav>
       </div>
     </footer>
   );
