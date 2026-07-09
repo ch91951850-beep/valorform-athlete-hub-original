@@ -81,7 +81,13 @@ export const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-border text-center text-sm text-muted-foreground">
+        <div className="mt-8 text-center text-sm">
+          <Link to="/review" className="text-muted-foreground hover:text-primary underline underline-offset-4 transition-colors">
+            Are you an athlete training with us? Leave a data-driven review here.
+          </Link>
+        </div>
+
+        <div className="mt-8 pt-8 border-t border-border text-center text-sm text-muted-foreground">
           {t('footer.copyright', { year: new Date().getFullYear() })}
         </div>
 
