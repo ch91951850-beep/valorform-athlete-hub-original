@@ -85,8 +85,8 @@ export const Footer = () => {
           {t('footer.copyright', { year: new Date().getFullYear() })}
         </div>
 
-        {/* Crawlable sitemap: mirrors the static #seo-fallback nav so the JS-rendered DOM matches raw HTML (SEO parity). Visually hidden. */}
-        <nav aria-label="Sitemap" className="sr-only">
+        {/* Crawlable sitemap: mirrors the static #seo-fallback nav so the JS-rendered DOM matches raw HTML (SEO parity). Off-screen (not clip/display:none) so link scanners keep it in the DOM. */}
+        <nav aria-label="Sitemap" style={{ position: "absolute", left: "-10000px", top: "auto", width: "1px", height: "1px", overflow: "hidden" }}>
           <ul>
             <li><Link to="/">Home</Link></li>
             <li><Link to="/areas-of-expertise">Services &amp; Areas of Expertise</Link></li>
