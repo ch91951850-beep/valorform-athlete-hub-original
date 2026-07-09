@@ -138,10 +138,17 @@ const Index = () => {
 
       {/* Who We Are Section */}
       <section id="who-are-we" className="relative py-20 px-4 scroll-mt-20 overflow-hidden">
-        <div 
-          className="absolute inset-0 z-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${heroBg})` }}
-        >
+        <div className="absolute inset-0 z-0">
+          <picture>
+            <source srcSet="/hero-bg.webp" type="image/webp" />
+            <img
+              src={heroBg}
+              alt="Valorform coaching team working with athletes in Munich"
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover"
+            />
+          </picture>
           <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/60 to-background"></div>
         </div>
         <div className="container mx-auto max-w-7xl relative z-10">

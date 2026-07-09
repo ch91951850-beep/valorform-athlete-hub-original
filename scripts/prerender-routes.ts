@@ -270,10 +270,51 @@ function rewriteHead(html: string, route: Route): string {
 }
 
 function rewriteSeoFallback(html: string, route: Route): string {
+  const navLinks: Array<[string, string]> = [
+    ["/", "Home"],
+    ["/areas-of-expertise", "Services & Areas of Expertise"],
+    ["/view-plans", "Coaching Plans & Pricing"],
+    ["/reviews", "Client Case Studies & Reviews"],
+    ["/elite-athletes", "Elite Athletes"],
+    ["/normal-people", "Fitness Enthusiasts"],
+    ["/personal-trainer-munich", "Personal Trainer Munich"],
+    ["/categories/normal-people", "Fitness Enthusiast Plans"],
+    ["/categories/elite-athletes", "Elite Athlete Plans"],
+    ["/categories/football-training", "Football Training Plans"],
+    ["/categories/athletic-training", "Athletic Training Plans"],
+    ["/categories/normal-people#pricing", "Fitness Enthusiast Pricing"],
+    ["/categories/elite-athletes#pricing", "Elite Athlete Pricing"],
+    ["/categories/football-training#pricing", "Football Training Pricing"],
+    ["/categories/athletic-training#pricing", "Athletic Training Pricing"],
+    ["/services/evaluation", "Evaluation"],
+    ["/services/fat-analysis", "Fat Analysis"],
+    ["/services/football-training", "Football Training"],
+    ["/services/full-body-weight", "Full Body Weight Analysis"],
+    ["/services/gym-training", "Gym Training"],
+    ["/services/lactate-test", "Lactate Test"],
+    ["/services/nutrition", "Nutrition"],
+    ["/services/performance-diagnostic", "Performance Diagnostic"],
+    ["/services/psychology", "Psychology"],
+    ["/services/vo2-max", "VO2 Max Test"],
+    ["/guides/vo2-max", "VO2 Max Guide"],
+    ["/cookies", "Cookies"],
+    ["/imprint", "Imprint"],
+    ["/terms", "Terms and Conditions"],
+    ["/login", "Login"],
+  ];
+  const socialLinks: Array<[string, string]> = [
+    ["https://www.youtube.com/@Valorform", "YouTube"],
+    ["https://www.instagram.com/valorform_performance/", "Instagram"],
+    ["https://www.tiktok.com/@valorform_performance", "TikTok"],
+  ];
+  const linkItems = [...navLinks, ...socialLinks]
+    .map(([href, label]) => `<li><a href="${escapeAttr(href)}">${escapeHtml(label)}</a></li>`)
+    .join("\n        ");
   const block =
     `<div id="seo-fallback" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">\n` +
     `      <h1>${escapeHtml(route.h1)}</h1>\n` +
     `      <p>${escapeHtml(route.body)}</p>\n` +
+    `      <nav aria-label="Site links"><ul>\n        ${linkItems}\n      </ul></nav>\n` +
     `    </div>`;
   return html.replace(/<div id="seo-fallback"[\s\S]*?<\/div>/i, block);
 }
