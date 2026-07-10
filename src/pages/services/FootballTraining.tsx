@@ -15,6 +15,22 @@ import { toast } from "sonner";
 import { FOOTBALL_SESSION_PRICES, STRIPE_PRICES } from "@/lib/stripePrices";
 import { useTranslation } from "react-i18next";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
+import { ServiceFaq } from "@/components/ServiceFaq";
+
+const footballFaqs = [
+  {
+    q: "Who is Valorform's football training in Munich designed for?",
+    a: "We coach amateur and semi-professional footballers of every age — from youth players building fundamentals to adult amateurs preparing for the Kreisliga season. Sessions run 1:1 (Solo), 1:2 (Dual), 1:3 (Trio) or as Striker-Pro packages depending on your focus.",
+  },
+  {
+    q: "What does a typical football individual coaching session include?",
+    a: "Each 45-minute session combines technical work (ball control, passing, finishing), tactical drills, plus speed, agility and repeat-sprint conditioning. Every block is periodised around your match schedule and rebuilt against retested physical benchmarks.",
+  },
+  {
+    q: "Do you combine football coaching with performance testing?",
+    a: "Yes. Many players pair coaching with a VO2 max and lactate test so we can build their aerobic base for 90-minute matches, and with body-composition tracking to manage weight and power-to-mass ratio during the season.",
+  },
+];
 
 const FootballTraining = () => {
   const { t } = useTranslation();
@@ -196,6 +212,8 @@ const FootballTraining = () => {
           </Card>
         </div>
       </div>
+
+      <ServiceFaq items={footballFaqs} idPrefix="football" />
 
       <ScrollToTop />
       <Footer />
