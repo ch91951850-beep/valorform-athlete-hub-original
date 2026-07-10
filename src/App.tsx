@@ -70,6 +70,7 @@ const queryClient = new QueryClient();
 
 const ScrollToTopOnRouteChange = () => {
   const { pathname } = useLocation();
+  useAnalytics();
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
   return null;
 };
