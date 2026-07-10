@@ -19,6 +19,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { TestingDayTimeline } from "@/components/TestingDayTimeline";
 
 const vo2Faqs = [
   {
@@ -125,6 +126,11 @@ const VO2Max = () => {
           </Card>
 
           <ServiceIncludes slug="vo2-max" />
+
+          <div className="my-8 -mx-4">
+            <TestingDayTimeline />
+          </div>
+
 
           <Card className="bg-card border-primary/50 border-2 mb-6">
             <CardContent className="p-8">
