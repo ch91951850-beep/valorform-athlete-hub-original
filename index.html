@@ -37,6 +37,49 @@
       })();
     </script>
     <!-- End Google Tag Manager -->
+
+    <!-- Google Analytics 4 (GA4) — delayed-load on idle (desktop) or first interaction (mobile). SPA page_view tracking is handled in src/hooks/useAnalytics.ts. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ window.dataLayer.push(arguments); }
+      window.gtag = gtag;
+      (function(){
+        var GA_ID = 'G-6C5H7XZV44';
+        window.__GA_ID__ = GA_ID;
+        var loaded = false;
+        var isMobile = (window.matchMedia && window.matchMedia('(max-width: 767px)').matches) || window.innerWidth < 768;
+        function loadGA(){
+          if (loaded) return; loaded = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+          document.head.appendChild(s);
+          gtag('js', new Date());
+          // send_page_view:false — SPA route changes call gtag('config', ...) with page_path via useAnalytics.
+          gtag('config', GA_ID, { send_page_view: false, anonymize_ip: true });
+          // Fire the initial page_view for the landing route now that GA is ready.
+          gtag('event', 'page_view', {
+            page_path: location.pathname + location.search,
+            page_location: location.href,
+            page_title: document.title
+          });
+          window.dispatchEvent(new Event('ga:ready'));
+        }
+        window.__loadGA__ = loadGA;
+        if (!isMobile) {
+          var schedule = function(){
+            if ('requestIdleCallback' in window) window.requestIdleCallback(loadGA, { timeout: 6000 });
+            else setTimeout(loadGA, 4000);
+          };
+          if (document.readyState === 'complete') schedule();
+          else window.addEventListener('load', schedule, { once: true });
+        }
+        ['pointerdown','keydown','touchstart','scroll'].forEach(function(ev){
+          window.addEventListener(ev, loadGA, { once: true, passive: true });
+        });
+      })();
+    </script>
+    <!-- End GA4 -->
     <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
     <link rel="manifest" href="/site.webmanifest">
