@@ -16,6 +16,7 @@ import Index from "./pages/Index";
 import { CookieConsent } from "./components/CookieConsent";
 import { QATranslationsPanel } from "./components/QATranslationsPanel";
 import { usePurchaseNotifications } from "@/hooks/usePurchaseNotifications";
+import { useAnalytics } from "@/hooks/useAnalytics";
 
 // Route-based code splitting — every non-Index page becomes its own chunk.
 const ViewPlans = lazy(() => import("./pages/ViewPlans"));
