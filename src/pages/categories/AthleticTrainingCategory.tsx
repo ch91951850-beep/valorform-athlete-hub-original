@@ -139,8 +139,6 @@ const AthleticTrainingCategory = () => {
         </div>
       </div>
 
-      {/* Lactate threshold testing for runners and cyclists — step-by-step day flow */}
-      <TestingDayTimeline />
 
       <div className="pb-20 px-4">
         <div className="container mx-auto max-w-4xl">
