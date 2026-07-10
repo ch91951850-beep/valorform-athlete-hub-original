@@ -164,9 +164,6 @@ const LactateTest = () => {
         </div>
       </div>
 
-        </div>
-      </div>
-
       <ServiceFaq items={lactateFaqs} idPrefix="lactate" />
 
       <ScrollToTop />
