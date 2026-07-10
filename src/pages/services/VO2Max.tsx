@@ -127,6 +127,11 @@ const VO2Max = () => {
 
           <ServiceIncludes slug="vo2-max" />
 
+          <div className="my-8 -mx-4">
+            <TestingDayTimeline />
+          </div>
+
+
           <Card className="bg-card border-primary/50 border-2 mb-6">
             <CardContent className="p-8">
               <h2 className="text-2xl font-bold mb-6 text-foreground">{t("servicePages.pricing")}</h2>
