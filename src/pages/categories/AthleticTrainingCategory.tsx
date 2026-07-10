@@ -140,6 +140,8 @@ const AthleticTrainingCategory = () => {
         </div>
       </div>
 
+      <AthleticTrainingPillars />
+
 
       <div className="pb-20 px-4">
         <div className="container mx-auto max-w-4xl">
