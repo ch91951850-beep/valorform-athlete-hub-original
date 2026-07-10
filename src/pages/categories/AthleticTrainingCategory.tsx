@@ -14,6 +14,7 @@ import { EvaluationAddOnCard } from "@/components/EvaluationAddOnCard";
 import { useTranslation } from "react-i18next";
 
 import { Testimonials } from "@/components/Testimonials";
+import { AthleticTrainingPillars } from "@/components/AthleticTrainingPillars";
 
 const AthleticTrainingCategory = () => {
   const { toast } = useToast();
@@ -138,6 +139,8 @@ const AthleticTrainingCategory = () => {
           </div>
         </div>
       </div>
+
+      <AthleticTrainingPillars />
 
 
       <div className="pb-20 px-4">
