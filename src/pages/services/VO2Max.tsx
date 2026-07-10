@@ -19,6 +19,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { TestingDayTimeline } from "@/components/TestingDayTimeline";
 
 const vo2Faqs = [
   {
