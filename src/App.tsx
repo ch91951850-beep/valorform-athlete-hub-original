@@ -63,6 +63,7 @@ const AdminEmailHealth = lazy(() => import("./pages/AdminEmailHealth"));
 const AdminSecurityEvents = lazy(() => import("./pages/AdminSecurityEvents"));
 const Unsubscribe = lazy(() => import("./pages/Unsubscribe"));
 const QATranslationsReport = lazy(() => import("./pages/QATranslationsReport"));
+const LocalLanding = lazy(() => import("./pages/LocalLanding"));
 
 const queryClient = new QueryClient();
 
@@ -144,6 +145,9 @@ const App = () => (
               <Route path="/admin/security-events" element={<AdminRoute><AdminSecurityEvents /></AdminRoute>} />
               <Route path="/unsubscribe" element={<Unsubscribe />} />
               <Route path="/qa-translations" element={<QATranslationsReport />} />
+              <Route path="/leistungsdiagnostik-trudering" element={<LocalLanding slug="leistungsdiagnostik-trudering" />} />
+              <Route path="/vo2max-test-riem" element={<LocalLanding slug="vo2max-test-riem" />} />
+              <Route path="/personal-trainer-muenchen-ost" element={<LocalLanding slug="personal-trainer-muenchen-ost" />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             </Suspense>

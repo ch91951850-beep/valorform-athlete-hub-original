@@ -81,6 +81,16 @@ export const Footer = () => {
           </div>
         </div>
 
+        <div className="mt-10 pt-8 border-t border-border">
+          <h3 className="text-lg font-bold text-foreground mb-3 text-center md:text-left">Lokale Angebote — München Ost</h3>
+          <nav aria-label="Lokale Angebote" className="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2 text-sm">
+            <Link to="/leistungsdiagnostik-trudering" className="text-muted-foreground hover:text-primary transition-colors">Leistungsdiagnostik Trudering</Link>
+            <Link to="/vo2max-test-riem" className="text-muted-foreground hover:text-primary transition-colors">VO2max Test Riem</Link>
+            <Link to="/personal-trainer-muenchen-ost" className="text-muted-foreground hover:text-primary transition-colors">Personal Trainer München Ost</Link>
+            <Link to="/personal-trainer-munich" className="text-muted-foreground hover:text-primary transition-colors">Personal Trainer Munich</Link>
+          </nav>
+        </div>
+
         <div className="mt-8 text-center text-sm">
           <Link to="/review" className="text-muted-foreground hover:text-primary underline underline-offset-4 transition-colors">
             Are you an athlete training with us? Leave a data-driven review here.

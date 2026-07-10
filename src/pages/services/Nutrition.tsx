@@ -12,6 +12,22 @@ import { toast } from "sonner";
 import { STRIPE_PRICES } from "@/lib/stripePrices";
 import { useTranslation } from "react-i18next";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
+import { ServiceFaq } from "@/components/ServiceFaq";
+
+const nutritionFaqs = [
+  {
+    q: "How does sports nutrition coaching at Valorform Munich work?",
+    a: "We start with a full intake — training load, body composition, food preferences, medical history — then build a periodised nutrition plan aligned with your training blocks. Coaching is 1:1 in Munich or online, with weekly check-ins and monthly recalibration.",
+  },
+  {
+    q: "Can nutrition coaching help me lose fat without losing performance?",
+    a: "Yes. We combine mild caloric deficits with adequate protein (typically 1.8–2.2 g/kg) and periodised carbohydrate intake around training sessions, so you preserve muscle mass and aerobic performance while dropping body fat.",
+  },
+  {
+    q: "Do you combine nutrition coaching with body composition and VO2 max testing?",
+    a: "Absolutely. Nutrition works best with objective feedback — we recommend combining ongoing coaching with quarterly body composition retests and, for endurance athletes, a VO2 max or lactate retest to confirm your fuelling supports the training.",
+  },
+];
 
 const Nutrition = () => {
   const { t } = useTranslation();
@@ -222,6 +238,8 @@ const Nutrition = () => {
           </Card>
         </div>
       </div>
+
+      <ServiceFaq items={nutritionFaqs} idPrefix="nutrition" />
 
       <ScrollToTop />
       <Footer />
