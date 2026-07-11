@@ -14,6 +14,7 @@ import { useTranslation } from "react-i18next";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 import { ComingSoonButton } from "@/components/ComingSoonButton";
 import { ServiceFaq } from "@/components/ServiceFaq";
+import { LactateTestPillars } from "@/components/LactateTestPillars";
 
 const lactateFaqs = [
   {
@@ -112,6 +113,10 @@ const LactateTest = () => {
           </Card>
 
           <ServiceIncludes slug="lactate-test" />
+
+          <div className="my-8 -mx-4">
+            <LactateTestPillars />
+          </div>
 
           <Card className="bg-card border-primary/50 border-2 mb-6">
             <CardContent className="p-8">

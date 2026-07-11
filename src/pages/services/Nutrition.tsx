@@ -13,6 +13,7 @@ import { STRIPE_PRICES } from "@/lib/stripePrices";
 import { useTranslation } from "react-i18next";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 import { ServiceFaq } from "@/components/ServiceFaq";
+import { NutritionPillars } from "@/components/NutritionPillars";
 
 const nutritionFaqs = [
   {
@@ -133,6 +134,10 @@ const Nutrition = () => {
               </div>
             </CardContent>
           </Card>
+
+          <div className="my-8 -mx-4">
+            <NutritionPillars />
+          </div>
 
           {/* Periodized Monthly Plans */}
           <div className="mb-6">
