@@ -169,6 +169,34 @@ const FullBodyWeight = () => {
             </CardContent>
           </Card>
         </div>
+
+        <div className="max-w-4xl mx-auto mt-10 px-4">
+          <h2 className="text-3xl font-bold mb-4 text-foreground">
+            Full Body Weight FAQ — Assessment, Accuracy &amp; Healthy Ranges
+          </h2>
+          <Accordion type="single" collapsible className="w-full mb-8">
+            {fullBodyWeightFaqs.map((f, i) => (
+              <AccordionItem key={i} value={`fbw-${i}`}>
+                <AccordionTrigger className="text-left">{f.q}</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground">{f.a}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+
+          <Helmet>
+            <script type="application/ld+json">
+              {JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                mainEntity: fullBodyWeightFaqs.map((f) => ({
+                  "@type": "Question",
+                  name: f.q,
+                  acceptedAnswer: { "@type": "Answer", text: f.a },
+                })),
+              })}
+            </script>
+          </Helmet>
+        </div>
       </div>
 
       <ScrollToTop />
