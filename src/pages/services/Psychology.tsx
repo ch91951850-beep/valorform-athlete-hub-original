@@ -168,6 +168,8 @@ const Psychology = () => {
         </div>
       </div>
 
+      <ServiceFaq items={psychologyFaqs} idPrefix="psychology" />
+
       <ScrollToTop />
       <Footer />
     </div>
