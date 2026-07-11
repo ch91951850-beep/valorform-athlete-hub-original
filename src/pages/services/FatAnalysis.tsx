@@ -1,5 +1,6 @@
 import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
 import { ServiceIncludes } from "@/components/ServiceIncludes";
+import { FatAnalysisPillars } from "@/components/FatAnalysisPillars";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
