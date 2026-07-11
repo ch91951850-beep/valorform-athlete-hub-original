@@ -16,19 +16,28 @@ import { FOOTBALL_SESSION_PRICES, STRIPE_PRICES } from "@/lib/stripePrices";
 import { useTranslation } from "react-i18next";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 import { ServiceFaq } from "@/components/ServiceFaq";
+import { FootballTrainingPillars } from "@/components/FootballTrainingPillars";
 
 const footballFaqs = [
   {
-    q: "Who is Valorform's football training in Munich designed for?",
-    a: "We coach amateur and semi-professional footballers of every age — from youth players building fundamentals to adult amateurs preparing for the Kreisliga season. Sessions run 1:1 (Solo), 1:2 (Dual), 1:3 (Trio) or as Striker-Pro packages depending on your focus.",
+    q: "Who is Valorform's football individual coaching in Munich designed for?",
+    a: "We coach amateur and semi-professional footballers of every age — from youth players building fundamentals to adult amateurs preparing for the Kreisliga or Bezirksliga season. Sessions run 1:1 (Solo), 1:2 (Dual), 1:3 (Trio) or as Striker-Pro packages depending on your focus and budget.",
   },
   {
     q: "What does a typical football individual coaching session include?",
-    a: "Each 45-minute session combines technical work (ball control, passing, finishing), tactical drills, plus speed, agility and repeat-sprint conditioning. Every block is periodised around your match schedule and rebuilt against retested physical benchmarks.",
+    a: "Each 45-minute session combines technical work (ball control, passing, finishing), position-specific tactical drills, plus speed, agility and repeat-sprint conditioning. Every training block is periodised around your match schedule and rebuilt against retested physical benchmarks so progress is measurable, not guessed.",
+  },
+  {
+    q: "How often should I train to actually improve as a footballer?",
+    a: "For visible technical and athletic gains we recommend 1–2 individual sessions per week on top of your team training. That volume is enough to fix habits, build sport-specific speed and raise match fitness without overloading your legs before weekend games.",
+  },
+  {
+    q: "Can football coaching help me get scouted or move up a league?",
+    a: "Yes — many of our amateur players use targeted 1:1 blocks to sharpen a specific weakness (finishing, first touch, sprint speed) before trials. We film sessions, benchmark your metrics against league averages and build a highlight-ready skill profile you can show scouts.",
   },
   {
     q: "Do you combine football coaching with performance testing?",
-    a: "Yes. Many players pair coaching with a VO2 max and lactate test so we can build their aerobic base for 90-minute matches, and with body-composition tracking to manage weight and power-to-mass ratio during the season.",
+    a: "Absolutely. Most players pair coaching with a VO2 max and lactate test so we can build their aerobic base for 90-minute matches, plus fat analysis to manage weight and power-to-mass ratio across the season. It turns training from generic to fully data-driven.",
   },
 ];
 
