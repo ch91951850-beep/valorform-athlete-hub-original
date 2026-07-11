@@ -154,6 +154,10 @@ const FootballTraining = () => {
 
           <ServiceIncludes slug="football-training" />
 
+          <div className="my-8 -mx-4">
+            <FootballTrainingPillars />
+          </div>
+
           {/* Football Training Programs - Session Packs */}
           <Card className="bg-card border-primary/50 border-2 mb-6">
             <CardContent className="p-8">
