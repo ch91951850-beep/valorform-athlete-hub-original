@@ -115,6 +115,12 @@ const FatAnalysis = () => {
 
           <ServiceIncludes slug="fat-analysis" />
 
+          <div className="my-8 -mx-4">
+            <FatAnalysisPillars />
+          </div>
+
+
+
           <Card className="bg-card border-primary/50 border-2 mb-6">
             <CardContent className="p-8">
               <h2 className="text-2xl font-bold mb-6 text-foreground">{t("servicePages.pricing")}</h2>
