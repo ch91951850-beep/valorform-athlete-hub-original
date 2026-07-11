@@ -11,6 +11,28 @@ import { Link } from "react-router-dom";
 import { useCart } from "@/contexts/CartContext";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
+import { Helmet } from "react-helmet-async";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+
+const fatFaqs = [
+  {
+    q: "How is body fat percentage measured accurately?",
+    a: "The most accurate field methods combine multi-site skinfold calipers with bioelectrical impedance analysis (BIA) and circumference measurements. In our Munich body fat analysis we cross-reference all three, then apply population-specific equations (Jackson-Pollock 7-site for athletes) to deliver a result within ±2% of DEXA gold-standard readings.",
+  },
+  {
+    q: "What is a healthy body fat percentage for men and women?",
+    a: "For men, essential fat sits at 2–5%, athletes 6–13%, fitness range 14–17%, and average 18–24%. For women, essential fat is 10–13%, athletes 14–20%, fitness 21–24%, and average 25–31%. Endurance and physique athletes often target the lower end of the athlete range during competition phases.",
+  },
+  {
+    q: "How often should I retest my body composition?",
+    a: "For active clients pursuing fat loss or lean-mass gain, retest every 4–6 weeks. This interval is long enough to show measurable change but short enough to course-correct nutrition and training before plateaus set in. Always measure at the same time of day, in the same hydration state, for reliable trend data.",
+  },
+];
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 
 const FatAnalysis = () => {
@@ -131,7 +153,36 @@ const FatAnalysis = () => {
             </CardContent>
           </Card>
         </div>
+
+        <div className="max-w-4xl mx-auto mt-10 px-4">
+          <h2 className="text-3xl font-bold mb-4 text-foreground">
+            Body Fat Analysis FAQ — Measurement, Ranges &amp; Tracking
+          </h2>
+          <Accordion type="single" collapsible className="w-full mb-8">
+            {fatFaqs.map((f, i) => (
+              <AccordionItem key={i} value={`fat-${i}`}>
+                <AccordionTrigger className="text-left">{f.q}</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground">{f.a}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+
+          <Helmet>
+            <script type="application/ld+json">
+              {JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                mainEntity: fatFaqs.map((f) => ({
+                  "@type": "Question",
+                  name: f.q,
+                  acceptedAnswer: { "@type": "Answer", text: f.a },
+                })),
+              })}
+            </script>
+          </Helmet>
+        </div>
       </div>
+
 
       <ScrollToTop />
       <Footer />
