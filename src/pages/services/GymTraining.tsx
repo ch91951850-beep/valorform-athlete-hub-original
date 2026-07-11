@@ -14,6 +14,7 @@ import { useTranslation } from "react-i18next";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 import { SeoLongform } from "@/components/SeoLongform";
 import { ServiceFaq } from "@/components/ServiceFaq";
+import { GymTrainingPillars } from "@/components/GymTrainingPillars";
 
 const gymFaqs = [
   {
@@ -134,6 +135,10 @@ const GymTraining = () => {
               </div>
             </CardContent>
           </Card>
+
+          <div className="my-8 -mx-4">
+            <GymTrainingPillars />
+          </div>
 
           {/* Periodized Monthly Plans */}
           <Card className="bg-card border-primary/50 border-2 mb-6">
