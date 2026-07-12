@@ -1,5 +1,4 @@
 import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
-import { ServiceIncludes } from "@/components/ServiceIncludes";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
@@ -115,7 +114,6 @@ const Evaluation = () => {
             </CardContent>
           </Card>
 
-          <ServiceIncludes slug="evaluation" />
 
           <div className="my-8 -mx-4">
             <EvaluationPillars />

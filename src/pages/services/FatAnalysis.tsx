@@ -1,5 +1,4 @@
 import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
-import { ServiceIncludes } from "@/components/ServiceIncludes";
 import { FatAnalysisPillars } from "@/components/FatAnalysisPillars";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
@@ -113,7 +112,6 @@ const FatAnalysis = () => {
             </CardContent>
           </Card>
 
-          <ServiceIncludes slug="fat-analysis" />
 
           <div className="my-8 -mx-4">
             <FatAnalysisPillars />
