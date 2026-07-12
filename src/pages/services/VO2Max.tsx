@@ -1,5 +1,4 @@
 import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
-import { ServiceIncludes } from "@/components/ServiceIncludes";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
@@ -125,7 +124,6 @@ const VO2Max = () => {
             </CardContent>
           </Card>
 
-          <ServiceIncludes slug="vo2-max" />
 
           <div className="my-8 -mx-4">
             <TestingDayTimeline />

@@ -178,7 +178,7 @@ const ViewPlans = () => {
                 { name: t("viewPlans.assessments.fullEval.name"), price: 69, id: "assess-full-eval", audience: t("viewPlans.assessments.fullEval.audience") },
                 { name: t("viewPlans.assessments.lactateVo2.name"), price: 229, id: "assess-lactate-vo2", popular: true, comingSoon: true, audience: t("viewPlans.assessments.lactateVo2.audience") },
                 { name: t("viewPlans.assessments.lactate.name"), price: 129, id: "assess-lactate", comingSoon: true, audience: t("viewPlans.assessments.lactate.audience") },
-                { name: t("viewPlans.assessments.perfDiag.name"), price: 49, id: "assess-perf-diag", comingSoon: true, audience: t("viewPlans.assessments.perfDiag.audience") },
+                { name: t("viewPlans.assessments.perfDiag.name"), price: 349, id: "assess-perf-diag", comingSoon: true, audience: t("viewPlans.assessments.perfDiag.audience") },
               ].sort((a, b) => a.name.localeCompare(b.name)).map((item) => (
 
                 <Card key={item.id} className={`bg-card border-border ${item.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>

@@ -1,5 +1,4 @@
 import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
-import { ServiceIncludes } from "@/components/ServiceIncludes";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
@@ -116,7 +115,6 @@ const PerformanceDiagnostic = () => {
             </CardContent>
           </Card>
 
-          <ServiceIncludes slug="performance-diagnostic" />
 
           <div className="my-8 -mx-4">
             <PerformanceDiagnosticPillars />
@@ -133,7 +131,7 @@ const PerformanceDiagnostic = () => {
                     <p className="text-muted-foreground">{t("whatWeDo.performanceDiagnostic.description")}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-4xl font-bold text-primary">{formatPrice(49)}</p>
+                    <p className="text-4xl font-bold text-primary">{formatPrice(349)}</p>
                     <p className="text-sm text-muted-foreground">{t("servicePages.perSession")}</p>
                   </div>
                 </div>

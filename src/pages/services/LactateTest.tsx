@@ -1,5 +1,4 @@
 import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
-import { ServiceIncludes } from "@/components/ServiceIncludes";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
@@ -112,7 +111,6 @@ const LactateTest = () => {
             </CardContent>
           </Card>
 
-          <ServiceIncludes slug="lactate-test" />
 
           <div className="my-8 -mx-4">
             <LactateTestPillars />
