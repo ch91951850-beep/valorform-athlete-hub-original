@@ -1,30 +1,30 @@
 import { Card } from "@/components/ui/card";
-import { ClipboardList, Gauge, Zap, LineChart } from "lucide-react";
+import { FlaskConical, LineChart, MessageSquare, Compass } from "lucide-react";
 
 const STEPS = [
   {
-    icon: ClipboardList,
+    icon: FlaskConical,
     label: "Step 1",
-    title: "Goal & Sport Profiling",
-    body: "We define the physical qualities your sport actually rewards — endurance, power, speed, repeat-sprint ability — so the diagnostic targets the metrics that move the needle.",
-  },
-  {
-    icon: Gauge,
-    label: "Step 2",
-    title: "Aerobic & Metabolic Testing",
-    body: "VO2 max, lactate thresholds and heart-rate response are measured under lab conditions to map your engine and identify the exact zones you need to train in.",
-  },
-  {
-    icon: Zap,
-    label: "Step 3",
-    title: "Strength, Power & Speed Metrics",
-    body: "Jump tests, sprint splits and strength benchmarks quantify explosive output and neuromuscular readiness — the qualities that separate good from elite.",
+    title: "Laboratory Performance Testing",
+    body: "VO₂max and lactate diagnostics measure your physiological performance capacity under controlled conditions.",
   },
   {
     icon: LineChart,
+    label: "Step 2",
+    title: "Scientific Data Analysis",
+    body: "Your results are evaluated to determine endurance capacity and individualized training zones.",
+  },
+  {
+    icon: MessageSquare,
+    label: "Step 3",
+    title: "Results Consultation",
+    body: "Every diagnostic session includes a detailed explanation of your results and what they mean for your training.",
+  },
+  {
+    icon: Compass,
     label: "Step 4",
-    title: "Data-Driven Training Plan",
-    body: "All numbers converge into one report with training zones, priorities and a periodized plan — plus a retest date so progress stays objective, not guessed.",
+    title: "Individual Training Recommendations",
+    body: "The diagnostic findings are translated into practical recommendations to maximize training efficiency and long-term performance.",
   },
 ] as const;
 
@@ -36,11 +36,11 @@ export function PerformanceDiagnosticPillars() {
           id="performance-diagnostic-steps-heading"
           className="text-4xl md:text-5xl font-bold text-center mb-4 text-foreground"
         >
-          The 4 Pillars of a Full Performance Diagnostic
+          Performance Diagnostics — Our Process
         </h2>
         <p className="text-center text-lg text-muted-foreground mb-14 max-w-3xl mx-auto">
-          A complete sports performance diagnostic in Munich — aerobic, metabolic, strength and
-          speed testing combined into one actionable training blueprint.
+          Laboratory-grade performance diagnostics in Munich — VO₂max and lactate testing
+          translated into an actionable endurance training plan.
         </p>
         <ol className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {STEPS.map(({ icon: Icon, label, title, body }, i) => (
@@ -56,6 +56,12 @@ export function PerformanceDiagnosticPillars() {
             </li>
           ))}
         </ol>
+        <p className="sr-only">
+          Our performance diagnostics in Munich include laboratory-grade VO₂max testing and
+          lactate testing to determine endurance capacity and individualized training zones.
+          Every performance diagnostic concludes with a detailed consultation explaining your
+          results and how to apply them to future endurance training and athletic development.
+        </p>
       </div>
     </section>
   );
