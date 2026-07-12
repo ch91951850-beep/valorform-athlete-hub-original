@@ -1,24 +1,30 @@
 import { Card } from "@/components/ui/card";
-import { ClipboardList, Ruler, LineChart } from "lucide-react";
+import { Ruler, BookOpen, ClipboardList, LineChart } from "lucide-react";
 
 const STEPS = [
   {
-    icon: ClipboardList,
+    icon: Ruler,
     label: "Step 1",
-    title: "Intake & Baseline Metrics",
-    body: "Health screening, hydration check and baseline measurements (weight, height, girths) so every follow-up sits on a reliable, repeatable foundation.",
+    title: "Comprehensive Measurement",
+    body: "We analyze body weight, body fat percentage, muscle mass, skeletal muscle, body water, visceral fat, subcutaneous fat, bone mass, protein percentage, BMI, metabolic age and physique rating.",
   },
   {
-    icon: Ruler,
+    icon: BookOpen,
     label: "Step 2",
-    title: "Multi-Method Body Fat Measurement",
-    body: "7-site skinfold calipers cross-referenced with bioelectrical impedance and circumference data — accuracy within ±2% of DEXA gold standard.",
+    title: "Data Interpretation",
+    body: "Every measurement is explained so you understand what the numbers actually mean for your athletic performance.",
+  },
+  {
+    icon: ClipboardList,
+    label: "Step 3",
+    title: "Individual Recommendations",
+    body: "Based on your results, we provide practical recommendations regarding nutrition, training and body composition goals.",
   },
   {
     icon: LineChart,
-    label: "Step 3",
-    title: "Results & Nutrition Roadmap",
-    body: "Personal report with fat mass, lean mass and visceral trends, plus a clear nutrition and training roadmap to hit your next composition target.",
+    label: "Step 4",
+    title: "Progress Monitoring",
+    body: "Regular reassessments allow objective tracking of physical development over time.",
   },
 ] as const;
 
@@ -30,13 +36,13 @@ export function FatAnalysisPillars() {
           id="fat-analysis-steps-heading"
           className="text-4xl md:text-5xl font-bold text-center mb-4 text-foreground"
         >
-          Your Body Fat Analysis: What To Expect
+          Body Composition Analysis — Our Process
         </h2>
         <p className="text-center text-lg text-muted-foreground mb-14 max-w-3xl mx-auto">
-          Precise body composition testing in Munich — skinfold calipers, bioimpedance and
-          circumference metrics combined into one accurate, actionable report.
+          Precise body composition analysis in Munich — from full-metric measurement to
+          long-term progress monitoring.
         </p>
-        <ol className="grid md:grid-cols-3 gap-6">
+        <ol className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {STEPS.map(({ icon: Icon, label, title, body }, i) => (
             <li key={i}>
               <Card className="p-6 h-full text-center bg-gradient-to-br from-card to-primary/5 border-border/40 hover:border-primary/50 transition-all">
@@ -52,6 +58,12 @@ export function FatAnalysisPillars() {
             </li>
           ))}
         </ol>
+        <p className="sr-only">
+          Our body composition analysis in Munich measures body fat percentage, muscle mass,
+          skeletal muscle, visceral fat, body water, bone mass, BMI, metabolic age, protein
+          percentage and physique rating. These objective measurements help athletes optimize
+          nutrition, monitor development and improve long-term athletic performance.
+        </p>
       </div>
     </section>
   );

@@ -1,30 +1,30 @@
 import { Card } from "@/components/ui/card";
-import { ClipboardList, Dumbbell, Repeat, LineChart } from "lucide-react";
+import { Activity, Dumbbell, Zap, TrendingUp } from "lucide-react";
 
 const STEPS = [
   {
-    icon: ClipboardList,
+    icon: Activity,
     label: "Step 1",
-    title: "Assessment & Goal Setting",
-    body: "Movement screen, body composition and training history feed a strength & conditioning plan built around your real starting point — no cookie-cutter templates.",
+    title: "Movement Evaluation",
+    body: "We identify movement limitations, weaknesses and performance priorities before training begins.",
   },
   {
     icon: Dumbbell,
     label: "Step 2",
-    title: "Periodized Strength Blocks",
-    body: "Progressive 4–6 week blocks target hypertrophy, maximum strength and power in the right order, with load and volume dialled to your recovery capacity.",
+    title: "Individual Strength Program",
+    body: "Every gym program is tailored to your sport, age, experience and performance goals.",
   },
   {
-    icon: Repeat,
+    icon: Zap,
     label: "Step 3",
-    title: "Weekly Coaching & Form Checks",
-    body: "1:1 sessions in Munich or online video reviews keep technique clean, prevent injuries and make every rep count toward your goal.",
+    title: "Performance-Focused Training",
+    body: "Training emphasizes strength, power, mobility, injury resilience and movement efficiency.",
   },
   {
-    icon: LineChart,
+    icon: TrendingUp,
     label: "Step 4",
-    title: "Retest & Recalibrate",
-    body: "Every 8–12 weeks we retest strength, body composition and conditioning so progress is measurable and the next block is written on data, not guesswork.",
+    title: "Progressive Overload",
+    body: "Programs are continuously adjusted to ensure long-term improvement and consistent athletic development.",
   },
 ] as const;
 
@@ -36,11 +36,11 @@ export function GymTrainingPillars() {
           id="gym-training-steps-heading"
           className="text-4xl md:text-5xl font-bold text-center mb-4 text-foreground"
         >
-          The 4 Pillars of Science-Based Personal Training
+          Athletic Strength &amp; Gym Training — Our Process
         </h2>
         <p className="text-center text-lg text-muted-foreground mb-14 max-w-3xl mx-auto">
-          Personal training in Munich built on assessment, periodization, coaching and retesting —
-          the same framework we use for competitive athletes, scaled to your goals.
+          Individualized athletic gym training in Munich — built around movement quality,
+          strength and long-term athletic development.
         </p>
         <ol className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {STEPS.map(({ icon: Icon, label, title, body }, i) => (
@@ -49,13 +49,21 @@ export function GymTrainingPillars() {
                 <div className="w-16 h-16 mx-auto mb-5 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-lg shadow-primary/30">
                   <Icon className="h-7 w-7" aria-hidden="true" />
                 </div>
-                <p className="text-xs uppercase tracking-wider text-primary font-bold mb-2">{label}</p>
+                <p className="text-xs uppercase tracking-wider text-primary font-bold mb-2">
+                  {label}
+                </p>
                 <h3 className="text-lg font-bold text-foreground mb-3">{title}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{body}</p>
               </Card>
             </li>
           ))}
         </ol>
+        <p className="sr-only">
+          Our athletic gym training in Munich focuses on strength and conditioning, explosive
+          power, injury prevention, mobility and athletic development. Individualized gym
+          programs help football players and athletes improve sprint performance, acceleration,
+          jumping ability, change of direction and overall sports performance.
+        </p>
       </div>
     </section>
   );
