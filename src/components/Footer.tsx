@@ -136,6 +136,10 @@ export const Footer = () => {
             <li><Link to="/elite-athletes">Elite Athletes</Link></li>
             <li><Link to="/normal-people">Fitness Enthusiasts</Link></li>
             <li><Link to="/personal-trainer-munich">Personal Trainer Munich</Link></li>
+            <li><Link to="/personal-training-muenchen">Personal Training München</Link></li>
+            <li><Link to="/sports-nutrition-muenchen">Sports Nutrition München</Link></li>
+            <li><Link to="/athletic-training-muenchen">Athletic Training München</Link></li>
+            <li><Link to="/football-training-muenchen">Football Training München</Link></li>
             <li><Link to="/categories/normal-people">Fitness Enthusiast Plans</Link></li>
             <li><Link to="/categories/elite-athletes">Elite Athlete Plans</Link></li>
             <li><Link to="/categories/football-training">Football Training Plans</Link></li>
