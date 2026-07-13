@@ -84,20 +84,15 @@ export const Footer = () => {
         <div className="mt-10 pt-8 border-t border-border">
           <h3 className="text-lg font-bold text-foreground mb-3 text-center md:text-left">Lokale Angebote — München Ost</h3>
 
-          <p className="text-sm font-semibold text-foreground/90 mb-2 text-center md:text-left">Primary Services</p>
-          <nav aria-label="Primary Services" className="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2 text-sm mb-5">
-            <Link to="/services/evaluation" className="text-muted-foreground hover:text-primary transition-colors">Personal Training Munich</Link>
-            <Link to="/services/nutrition" className="text-muted-foreground hover:text-primary transition-colors">Sports Nutrition Munich</Link>
-            <Link to="/categories/athletic-training" className="text-muted-foreground hover:text-primary transition-colors">Athletic Training Munich</Link>
-            <Link to="/services/football-training" className="text-muted-foreground hover:text-primary transition-colors">Football Training Munich</Link>
-          </nav>
-
-          <p className="text-sm font-semibold text-foreground/90 mb-2 text-center md:text-left">Local Landing Pages</p>
           <nav aria-label="Lokale Angebote" className="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2 text-sm">
             <Link to="/leistungsdiagnostik-trudering" className="text-muted-foreground hover:text-primary transition-colors">Leistungsdiagnostik Trudering</Link>
             <Link to="/vo2max-test-riem" className="text-muted-foreground hover:text-primary transition-colors">VO2max Test Riem</Link>
             <Link to="/personal-trainer-muenchen-ost" className="text-muted-foreground hover:text-primary transition-colors">Personal Trainer München Ost</Link>
             <Link to="/personal-trainer-munich" className="text-muted-foreground hover:text-primary transition-colors">Personal Trainer Munich</Link>
+            <Link to="/personal-training-muenchen" className="text-muted-foreground hover:text-primary transition-colors">Personal Training München</Link>
+            <Link to="/sports-nutrition-muenchen" className="text-muted-foreground hover:text-primary transition-colors">Sports Nutrition München</Link>
+            <Link to="/athletic-training-muenchen" className="text-muted-foreground hover:text-primary transition-colors">Athletic Training München</Link>
+            <Link to="/football-training-muenchen" className="text-muted-foreground hover:text-primary transition-colors">Football Training München</Link>
           </nav>
 
           {/* Hidden local SEO text — crawlable by Google, Google Maps and other search engines */}
@@ -141,6 +136,10 @@ export const Footer = () => {
             <li><Link to="/elite-athletes">Elite Athletes</Link></li>
             <li><Link to="/normal-people">Fitness Enthusiasts</Link></li>
             <li><Link to="/personal-trainer-munich">Personal Trainer Munich</Link></li>
+            <li><Link to="/personal-training-muenchen">Personal Training München</Link></li>
+            <li><Link to="/sports-nutrition-muenchen">Sports Nutrition München</Link></li>
+            <li><Link to="/athletic-training-muenchen">Athletic Training München</Link></li>
+            <li><Link to="/football-training-muenchen">Football Training München</Link></li>
             <li><Link to="/categories/normal-people">Fitness Enthusiast Plans</Link></li>
             <li><Link to="/categories/elite-athletes">Elite Athlete Plans</Link></li>
             <li><Link to="/categories/football-training">Football Training Plans</Link></li>
