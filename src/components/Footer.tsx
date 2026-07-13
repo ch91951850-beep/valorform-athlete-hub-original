@@ -83,12 +83,42 @@ export const Footer = () => {
 
         <div className="mt-10 pt-8 border-t border-border">
           <h3 className="text-lg font-bold text-foreground mb-3 text-center md:text-left">Lokale Angebote — München Ost</h3>
+
+          <p className="text-sm font-semibold text-foreground/90 mb-2 text-center md:text-left">Primary Services</p>
+          <nav aria-label="Primary Services" className="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2 text-sm mb-5">
+            <Link to="/services/evaluation" className="text-muted-foreground hover:text-primary transition-colors">Personal Training Munich</Link>
+            <Link to="/services/nutrition" className="text-muted-foreground hover:text-primary transition-colors">Sports Nutrition Munich</Link>
+            <Link to="/categories/athletic-training" className="text-muted-foreground hover:text-primary transition-colors">Athletic Training Munich</Link>
+            <Link to="/services/football-training" className="text-muted-foreground hover:text-primary transition-colors">Football Training Munich</Link>
+          </nav>
+
+          <p className="text-sm font-semibold text-foreground/90 mb-2 text-center md:text-left">Local Landing Pages</p>
           <nav aria-label="Lokale Angebote" className="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2 text-sm">
             <Link to="/leistungsdiagnostik-trudering" className="text-muted-foreground hover:text-primary transition-colors">Leistungsdiagnostik Trudering</Link>
             <Link to="/vo2max-test-riem" className="text-muted-foreground hover:text-primary transition-colors">VO2max Test Riem</Link>
             <Link to="/personal-trainer-muenchen-ost" className="text-muted-foreground hover:text-primary transition-colors">Personal Trainer München Ost</Link>
             <Link to="/personal-trainer-munich" className="text-muted-foreground hover:text-primary transition-colors">Personal Trainer Munich</Link>
           </nav>
+
+          {/* Hidden local SEO text — crawlable by Google, Google Maps and other search engines */}
+          <p className="sr-only">
+            Valorform is a sports science and personal training studio in Munich East (München Ost),
+            serving Trudering, Riem, Haidhausen, Bogenhausen, Berg am Laim, Messestadt Riem,
+            Neuperlach, Ramersdorf, Waldperlach, Zamdorf and the wider Munich metropolitan area.
+            Our primary services include Personal Training in Munich, Sports Nutrition coaching in
+            Munich, Athletic Performance Training in Munich and Football Individual Coaching in
+            Munich. We also offer laboratory-grade Performance Diagnostics, VO2max testing, Lactate
+            Threshold testing, Body Composition Analysis (fat analysis, InBody / skinfold
+            measurement), Performance Assessment and Evaluation, Athletic Strength & Gym Training,
+            Full Body Weight training, Periodized Endurance Training and Sport Psychology coaching.
+            Athletes, runners, cyclists, triathletes, footballers and fitness enthusiasts searching
+            for a Personal Trainer Munich, Personal Trainer München Ost, Leistungsdiagnostik
+            München, VO2max Test München, Laktattest München, Ernährungsberatung Sport München,
+            Krafttraining München, Fußballtraining München or Sportpsychologie München will find
+            individualized, science-based coaching at Valorform. Sessions are available in English
+            and German, with online coaching for clients outside the Munich area. Find us on Google,
+            Google Maps, Apple Maps and Bing under Valorform Munich.
+          </p>
         </div>
 
         <div className="mt-8 text-center text-sm">
