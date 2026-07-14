@@ -1395,5 +1395,268 @@
         }
       ]
     }
+  },
+  "servicePillars": {
+    "athletic": {
+      "heading": "Athletic Performance Training — Our Process",
+      "sub": "Individualized athletic performance training in Munich — from initial consultation to continuous monitoring, built around your sport and goals.",
+      "srOnly": "Our athletic performance training in Munich helps football players and athletes improve speed, strength, endurance, agility, explosive power and running technique through individualized coaching. Every training program combines strength and conditioning, endurance conditioning, sprint training, agility development and movement coaching to maximize athletic performance while reducing injury risk.",
+      "items": [
+        {
+          "label": "Step 1",
+          "title": "Initial Performance Consultation",
+          "body": "We discuss your sport, goals, training history and current challenges to understand exactly where you want to improve."
+        },
+        {
+          "label": "Step 2",
+          "title": "Individual Training Design",
+          "body": "Your training program is built specifically around your needs, combining strength, speed, endurance, power, agility and running mechanics in the right proportions."
+        },
+        {
+          "label": "Step 3",
+          "title": "Progressive Coaching",
+          "body": "Training progresses as your performance improves, ensuring every session continues to challenge you while reducing injury risk."
+        },
+        {
+          "label": "Step 4",
+          "title": "Continuous Performance Monitoring",
+          "body": "Your development is regularly monitored so training can be adjusted whenever necessary to maximize long-term progress."
+        }
+      ]
+    },
+    "football": {
+      "heading": "The 4 Pillars of Football Individual Coaching",
+      "sub": "Football individual coaching in Munich built around technique, speed, tactics and game intelligence — the four pillars amateur and semi-pro players need to dominate their league and level up every season.",
+      "items": [
+        {
+          "label": "Pillar 1",
+          "title": "Technique & Ball Mastery",
+          "body": "First touch, passing, dribbling and finishing drills refined with video feedback so every touch on the pitch is cleaner, faster and more decisive."
+        },
+        {
+          "label": "Pillar 2",
+          "title": "Speed, Agility & Repeat Sprints",
+          "body": "Acceleration mechanics, change-of-direction and repeat-sprint conditioning built on sport-science protocols to win the duels that decide matches."
+        },
+        {
+          "label": "Pillar 3",
+          "title": "Position-Specific Tactics",
+          "body": "Striker, midfielder or defender — every session drills the movements, decisions and finishing patterns your position demands in a real 11-v-11 game."
+        },
+        {
+          "label": "Pillar 4",
+          "title": "Game Intelligence & Mindset",
+          "body": "Scanning, decision-making and pressure-management work that turns technical ability into confident, composed match performances week after week."
+        }
+      ]
+    },
+    "evaluation": {
+      "heading": "Performance Assessment — Our Process",
+      "sub": "Objective athletic performance assessment in Munich — testing, analysis and individualized recommendations in a single session.",
+      "srOnly": "Our athletic performance assessment in Munich evaluates speed, strength, agility, endurance, power and movement quality through objective performance testing. Every assessment includes a detailed results consultation and individualized recommendations to help athletes improve performance efficiently.",
+      "items": [
+        {
+          "label": "Step 1",
+          "title": "Performance Testing",
+          "body": "We assess speed, agility, strength, power, endurance and movement quality using objective testing methods."
+        },
+        {
+          "label": "Step 2",
+          "title": "Performance Analysis",
+          "body": "All results are analyzed to identify strengths, weaknesses and performance-limiting factors."
+        },
+        {
+          "label": "Step 3",
+          "title": "Results Consultation",
+          "body": "Every assessment concludes with a detailed discussion explaining your results and answering your questions."
+        },
+        {
+          "label": "Step 4",
+          "title": "Individual Recommendations",
+          "body": "You receive practical recommendations to guide future training and athletic development."
+        }
+      ]
+    },
+    "fatAnalysis": {
+      "heading": "Body Composition Analysis — Our Process",
+      "sub": "Precise body composition analysis in Munich — from full-metric measurement to long-term progress monitoring.",
+      "srOnly": "Our body composition analysis in Munich measures body fat percentage, muscle mass, skeletal muscle, visceral fat, body water, bone mass, BMI, metabolic age, protein percentage and physique rating. These objective measurements help athletes optimize nutrition, monitor development and improve long-term athletic performance.",
+      "items": [
+        {
+          "label": "Step 1",
+          "title": "Comprehensive Measurement",
+          "body": "We analyze body weight, body fat percentage, muscle mass, skeletal muscle, body water, visceral fat, subcutaneous fat, bone mass, protein percentage, BMI, metabolic age and physique rating."
+        },
+        {
+          "label": "Step 2",
+          "title": "Data Interpretation",
+          "body": "Every measurement is explained so you understand what the numbers actually mean for your athletic performance."
+        },
+        {
+          "label": "Step 3",
+          "title": "Individual Recommendations",
+          "body": "Based on your results, we provide practical recommendations regarding nutrition, training and body composition goals."
+        },
+        {
+          "label": "Step 4",
+          "title": "Progress Monitoring",
+          "body": "Regular reassessments allow objective tracking of physical development over time."
+        }
+      ]
+    },
+    "fullBodyWeight": {
+      "heading": "Your Full Body Weight Assessment: What To Expect",
+      "sub": "Full body weight testing in Munich goes far beyond the bathroom scale — we measure body composition, track trends and turn every number into a clear fitness plan.",
+      "items": [
+        {
+          "label": "Step 1",
+          "title": "Intake & Goal Setting",
+          "body": "We review your health history, training load and body-composition goals so the session is focused on the numbers that matter most to you."
+        },
+        {
+          "label": "Step 2",
+          "title": "Precision Weigh-In & Body Composition",
+          "body": "Medical-grade scales and bioelectrical impedance capture total body weight, fat mass, lean mass, hydration status and metabolic baseline in one quick scan."
+        },
+        {
+          "label": "Step 3",
+          "title": "Report & Action Plan",
+          "body": "You leave with a clear breakdown of your full body weight profile, trend targets and a nutrition or training plan to move each metric in the right direction."
+        }
+      ]
+    },
+    "gymTraining": {
+      "heading": "Athletic Strength & Gym Training — Our Process",
+      "sub": "Individualized athletic gym training in Munich — built around movement quality, strength and long-term athletic development.",
+      "srOnly": "Our athletic gym training in Munich focuses on strength and conditioning, explosive power, injury prevention, mobility and athletic development. Individualized gym programs help football players and athletes improve sprint performance, acceleration, jumping ability, change of direction and overall sports performance.",
+      "items": [
+        {
+          "label": "Step 1",
+          "title": "Movement Evaluation",
+          "body": "We identify movement limitations, weaknesses and performance priorities before training begins."
+        },
+        {
+          "label": "Step 2",
+          "title": "Individual Strength Program",
+          "body": "Every gym program is tailored to your sport, age, experience and performance goals."
+        },
+        {
+          "label": "Step 3",
+          "title": "Performance-Focused Training",
+          "body": "Training emphasizes strength, power, mobility, injury resilience and movement efficiency."
+        },
+        {
+          "label": "Step 4",
+          "title": "Progressive Overload",
+          "body": "Programs are continuously adjusted to ensure long-term improvement and consistent athletic development."
+        }
+      ]
+    },
+    "lactateTest": {
+      "heading": "Your Lactate Threshold Test: What To Expect",
+      "sub": "Lactate testing in Munich turns training zones from guesswork into science — with protocol-specific data for runners, cyclists, footballers and triathletes.",
+      "items": [
+        {
+          "label": "Step 1",
+          "title": "Intake & Protocol Selection",
+          "body": "We review your sport, training history and goals, then choose the right graded protocol on treadmill or cycle ergometer to match your event demands."
+        },
+        {
+          "label": "Step 2",
+          "title": "Graded Step Test",
+          "body": "Workload increases every 3–4 minutes while we monitor heart rate, RPE and pace or power output under standardized lab conditions."
+        },
+        {
+          "label": "Step 3",
+          "title": "Fingertip Blood Sampling",
+          "body": "Tiny capillary blood samples at the end of each stage give us the full lactate curve so we can pinpoint LT1 (aerobic) and LT2 (anaerobic) thresholds."
+        },
+        {
+          "label": "Step 4",
+          "title": "Personalized Training Zones",
+          "body": "You leave with heart-rate, pace and power zones based on your real physiology — plus a clear plan to raise both thresholds in the next training block."
+        }
+      ]
+    },
+    "nutrition": {
+      "heading": "Performance Nutrition — Our Process",
+      "sub": "Individualized sports nutrition coaching in Munich — practical strategies that fit your training, recovery and competition schedule.",
+      "srOnly": "Our sports nutrition coaching in Munich helps athletes improve recovery, performance and long-term development through individualized nutrition strategies. We focus on energy availability, hydration, protein intake, carbohydrate fueling, recovery nutrition and healthy body composition to maximize athletic performance.",
+      "items": [
+        {
+          "label": "Step 1",
+          "title": "Nutrition Assessment",
+          "body": "We evaluate your eating habits, training demands and performance goals."
+        },
+        {
+          "label": "Step 2",
+          "title": "Individual Nutrition Strategy",
+          "body": "Recommendations are tailored to your energy needs, recovery requirements and competition schedule."
+        },
+        {
+          "label": "Step 3",
+          "title": "Practical Implementation",
+          "body": "Simple, realistic nutrition strategies make healthy eating sustainable without unnecessary restrictions."
+        },
+        {
+          "label": "Step 4",
+          "title": "Ongoing Support",
+          "body": "Nutrition plans evolve alongside your training and athletic development."
+        }
+      ]
+    },
+    "performanceDiagnostic": {
+      "heading": "Performance Diagnostics — Our Process",
+      "sub": "Laboratory-grade performance diagnostics in Munich — VO₂max and lactate testing translated into an actionable endurance training plan.",
+      "srOnly": "Our performance diagnostics in Munich include laboratory-grade VO₂max testing and lactate testing to determine endurance capacity and individualized training zones. Every performance diagnostic concludes with a detailed consultation explaining your results and how to apply them to future endurance training and athletic development.",
+      "items": [
+        {
+          "label": "Step 1",
+          "title": "Laboratory Performance Testing",
+          "body": "VO₂max and lactate diagnostics measure your physiological performance capacity under controlled conditions."
+        },
+        {
+          "label": "Step 2",
+          "title": "Scientific Data Analysis",
+          "body": "Your results are evaluated to determine endurance capacity and individualized training zones."
+        },
+        {
+          "label": "Step 3",
+          "title": "Results Consultation",
+          "body": "Every diagnostic session includes a detailed explanation of your results and what they mean for your training."
+        },
+        {
+          "label": "Step 4",
+          "title": "Individual Training Recommendations",
+          "body": "The diagnostic findings are translated into practical recommendations to maximize training efficiency and long-term performance."
+        }
+      ]
+    },
+    "psychology": {
+      "heading": "The 4 Pillars of Sport Psychology Coaching",
+      "sub": "Sport psychology in Munich built on assessment, mental skills, competition routines and reflection — the mental side of performance, coached like the physical side.",
+      "items": [
+        {
+          "label": "Step 1",
+          "title": "Mindset Intake & Profiling",
+          "body": "We map your sport, pressures, past setbacks and current mental patterns so coaching targets the specific blockers holding your performance back."
+        },
+        {
+          "label": "Step 2",
+          "title": "Mental Skills Training",
+          "body": "Focus, visualization, arousal control and self-talk are trained like physical skills — with practical drills you use in training and on match day."
+        },
+        {
+          "label": "Step 3",
+          "title": "Pre-Competition Routines",
+          "body": "We build repeatable routines for warm-up, focus cues and pressure moments so you show up composed and consistent when it counts most."
+        },
+        {
+          "label": "Step 4",
+          "title": "Reflection & Progress Tracking",
+          "body": "Session logs and monthly reviews turn subjective mindset work into measurable change — confidence, consistency and mental recovery you can see."
+        }
+      ]
+    }
   }
 }
