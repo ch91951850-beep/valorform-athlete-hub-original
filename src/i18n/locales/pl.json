@@ -1395,5 +1395,268 @@
         }
       ]
     }
+  },
+  "servicePillars": {
+    "athletic": {
+      "heading": "Trening sprawności sportowej — Nasz proces",
+      "sub": "Zindywidualizowany trening sprawności sportowej w Monachium — od pierwszej konsultacji po ciągły monitoring, zbudowany wokół twojej dyscypliny i celów.",
+      "srOnly": "Nasz trening sprawności sportowej w Monachium pomaga piłkarzom i sportowcom poprawić szybkość, siłę, wytrzymałość, zwinność, moc eksplozywną i technikę biegu poprzez indywidualny coaching. Każdy program treningowy łączy trening siły i kondycji, wytrzymałości, sprintu, zwinności oraz koordynacji ruchowej, aby zmaksymalizować wyniki i zmniejszyć ryzyko kontuzji.",
+      "items": [
+        {
+          "label": "Krok 1",
+          "title": "Pierwsza konsultacja wydajnościowa",
+          "body": "Omawiamy twoją dyscyplinę, cele, historię treningową i obecne wyzwania, aby dokładnie zrozumieć, w czym chcesz się poprawić."
+        },
+        {
+          "label": "Krok 2",
+          "title": "Indywidualne projektowanie treningu",
+          "body": "Twój program treningowy jest zbudowany dokładnie pod twoje potrzeby, łącząc siłę, szybkość, wytrzymałość, moc, zwinność i mechanikę biegu w odpowiednich proporcjach."
+        },
+        {
+          "label": "Krok 3",
+          "title": "Progresywny coaching",
+          "body": "Trening rozwija się wraz z twoimi postępami, tak aby każda sesja nadal cię wyzywała, jednocześnie zmniejszając ryzyko kontuzji."
+        },
+        {
+          "label": "Krok 4",
+          "title": "Ciągły monitoring wyników",
+          "body": "Twój rozwój jest regularnie monitorowany, aby trening można było dostosować, kiedy tylko jest to potrzebne, dla długoterminowego postępu."
+        }
+      ]
+    },
+    "football": {
+      "heading": "4 filary indywidualnego coachingu piłkarskiego",
+      "sub": "Indywidualny coaching piłkarski w Monachium oparty na technice, szybkości, taktyce i inteligencji gry — cztery filary, których amatorzy i półprofesjonaliści potrzebują, aby dominować w lidze i rozwijać się co sezon.",
+      "items": [
+        {
+          "label": "Filar 1",
+          "title": "Technika i panowanie nad piłką",
+          "body": "Pierwsze przyjęcie, podania, drybling i wykończenie ćwiczone z analizą wideo, aby każdy kontakt z piłką na boisku był czystszy, szybszy i bardziej zdecydowany."
+        },
+        {
+          "label": "Filar 2",
+          "title": "Szybkość, zwinność i powtarzalne sprinty",
+          "body": "Mechanika przyspieszenia, zmiany kierunku i powtarzane sprinty w oparciu o protokoły sportowe, aby wygrywać pojedynki decydujące o meczu."
+        },
+        {
+          "label": "Filar 3",
+          "title": "Taktyka pozycyjna",
+          "body": "Napastnik, pomocnik czy obrońca — każda sesja ćwiczy ruchy, decyzje i schematy wykończenia, których wymaga twoja pozycja w prawdziwym meczu 11 na 11."
+        },
+        {
+          "label": "Filar 4",
+          "title": "Inteligencja gry i mentalność",
+          "body": "Skanowanie boiska, podejmowanie decyzji i radzenie sobie z presją — praca, która zamienia technikę w pewne, opanowane występy tydzień po tygodniu."
+        }
+      ]
+    },
+    "evaluation": {
+      "heading": "Ocena wydolności — Nasz proces",
+      "sub": "Obiektywna ocena wydolności sportowej w Monachium — testy, analiza i indywidualne rekomendacje w jednej sesji.",
+      "srOnly": "Nasza ocena wydolności sportowej w Monachium mierzy szybkość, siłę, zwinność, wytrzymałość, moc i jakość ruchu poprzez obiektywne testy wydolnościowe. Każda ocena zawiera szczegółową konsultację wyników i indywidualne rekomendacje, aby sportowcy efektywnie poprawiali swoje wyniki.",
+      "items": [
+        {
+          "label": "Krok 1",
+          "title": "Testy wydolnościowe",
+          "body": "Oceniamy szybkość, zwinność, siłę, moc, wytrzymałość i jakość ruchu za pomocą obiektywnych metod testowych."
+        },
+        {
+          "label": "Krok 2",
+          "title": "Analiza wydolności",
+          "body": "Wszystkie wyniki są analizowane, aby zidentyfikować mocne strony, słabości i czynniki ograniczające wydolność."
+        },
+        {
+          "label": "Krok 3",
+          "title": "Konsultacja wyników",
+          "body": "Każda ocena kończy się szczegółową rozmową wyjaśniającą wyniki i odpowiadającą na twoje pytania."
+        },
+        {
+          "label": "Krok 4",
+          "title": "Indywidualne rekomendacje",
+          "body": "Otrzymujesz praktyczne rekomendacje kierujące przyszłym treningiem i rozwojem sportowym."
+        }
+      ]
+    },
+    "fatAnalysis": {
+      "heading": "Analiza składu ciała — Nasz proces",
+      "sub": "Precyzyjna analiza składu ciała w Monachium — od pełnej pomiaru po długoterminowe monitorowanie postępów.",
+      "srOnly": "Nasza analiza składu ciała w Monachium mierzy procent tkanki tłuszczowej, masę mięśniową, mięśnie szkieletowe, tłuszcz trzewny, wodę organizmu, masę kostną, BMI, wiek metaboliczny, procent białka i physique rating. Te obiektywne pomiary pomagają sportowcom optymalizować odżywianie, monitorować rozwój i poprawiać długoterminową wydolność.",
+      "items": [
+        {
+          "label": "Krok 1",
+          "title": "Kompleksowy pomiar",
+          "body": "Analizujemy masę ciała, procent tkanki tłuszczowej, masę mięśniową, mięśnie szkieletowe, wodę organizmu, tłuszcz trzewny, tłuszcz podskórny, masę kostną, procent białka, BMI, wiek metaboliczny i physique rating."
+        },
+        {
+          "label": "Krok 2",
+          "title": "Interpretacja danych",
+          "body": "Każdy pomiar jest wyjaśniony, abyś rozumiał, co liczby faktycznie oznaczają dla twojej wydolności sportowej."
+        },
+        {
+          "label": "Krok 3",
+          "title": "Indywidualne rekomendacje",
+          "body": "Na podstawie wyników udzielamy praktycznych rekomendacji dotyczących odżywiania, treningu i celów dotyczących składu ciała."
+        },
+        {
+          "label": "Krok 4",
+          "title": "Monitorowanie postępów",
+          "body": "Regularne pomiary pozwalają obiektywnie śledzić rozwój fizyczny w czasie."
+        }
+      ]
+    },
+    "fullBodyWeight": {
+      "heading": "Twoja pełna analiza masy ciała: Czego się spodziewać",
+      "sub": "Badanie pełnej masy ciała w Monachium wykracza daleko poza domową wagę — mierzymy skład ciała, śledzimy trendy i zamieniamy każdą liczbę w konkretny plan treningowy.",
+      "items": [
+        {
+          "label": "Krok 1",
+          "title": "Wywiad i cele",
+          "body": "Omawiamy twoją historię zdrowia, obciążenie treningowe i cele dotyczące składu ciała, aby sesja skupiła się na wartościach najważniejszych dla ciebie."
+        },
+        {
+          "label": "Krok 2",
+          "title": "Precyzyjne ważenie i skład ciała",
+          "body": "Wagi medyczne i bioimpedancja rejestrują całkowitą masę ciała, masę tłuszczu, masę beztłuszczową, poziom nawodnienia i podstawową przemianę materii w jednym szybkim skanie."
+        },
+        {
+          "label": "Krok 3",
+          "title": "Raport i plan działania",
+          "body": "Wychodzisz z jasnym rozbiciem profilu masy ciała, celami trendu oraz planem żywieniowym lub treningowym, aby każda wartość poszła w dobrym kierunku."
+        }
+      ]
+    },
+    "gymTraining": {
+      "heading": "Trening siły i siłowni sportowej — Nasz proces",
+      "sub": "Zindywidualizowany trening siłowy w Monachium — zbudowany wokół jakości ruchu, siły i długoterminowego rozwoju sportowego.",
+      "srOnly": "Nasz trening siłowy w Monachium koncentruje się na sile i kondycji, mocy eksplozywnej, prewencji urazów, mobilności i rozwoju sportowym. Indywidualne programy siłowe pomagają piłkarzom i sportowcom poprawić sprint, przyspieszenie, wyskok, zmianę kierunku i ogólną wydolność sportową.",
+      "items": [
+        {
+          "label": "Krok 1",
+          "title": "Ocena ruchu",
+          "body": "Identyfikujemy ograniczenia ruchowe, słabości i priorytety wydolnościowe przed rozpoczęciem treningu."
+        },
+        {
+          "label": "Krok 2",
+          "title": "Indywidualny program siłowy",
+          "body": "Każdy program siłowy jest dopasowany do twojej dyscypliny, wieku, doświadczenia i celów wydolnościowych."
+        },
+        {
+          "label": "Krok 3",
+          "title": "Trening ukierunkowany na wyniki",
+          "body": "Trening kładzie nacisk na siłę, moc, mobilność, odporność na urazy i efektywność ruchu."
+        },
+        {
+          "label": "Krok 4",
+          "title": "Progresywne przeciążenie",
+          "body": "Programy są ciągle dostosowywane, aby zapewnić długoterminową poprawę i konsekwentny rozwój sportowy."
+        }
+      ]
+    },
+    "lactateTest": {
+      "heading": "Twój test progu mleczanowego: Czego się spodziewać",
+      "sub": "Test mleczanowy w Monachium zamienia strefy treningowe z domysłów w naukę — z danymi specyficznymi dla protokołów dla biegaczy, kolarzy, piłkarzy i triatlonistów.",
+      "items": [
+        {
+          "label": "Krok 1",
+          "title": "Wywiad i wybór protokołu",
+          "body": "Omawiamy twoją dyscyplinę, historię treningową i cele, następnie wybieramy odpowiedni protokół stopniowany na bieżni lub ergometrze pasujący do wymagań twojego wydarzenia."
+        },
+        {
+          "label": "Krok 2",
+          "title": "Test stopniowany",
+          "body": "Obciążenie rośnie co 3–4 minuty, podczas gdy monitorujemy tętno, RPE oraz tempo lub moc w standaryzowanych warunkach laboratoryjnych."
+        },
+        {
+          "label": "Krok 3",
+          "title": "Pobranie krwi z opuszki palca",
+          "body": "Małe próbki kapilarnej krwi pod koniec każdego etapu dają pełną krzywą mleczanu, aby precyzyjnie określić progi LT1 (tlenowy) i LT2 (beztlenowy)."
+        },
+        {
+          "label": "Krok 4",
+          "title": "Spersonalizowane strefy treningowe",
+          "body": "Wychodzisz ze strefami tętna, tempa i mocy opartymi na twojej rzeczywistej fizjologii — plus klarowny plan podniesienia obu progów w kolejnym bloku treningowym."
+        }
+      ]
+    },
+    "nutrition": {
+      "heading": "Żywienie sportowe — Nasz proces",
+      "sub": "Zindywidualizowany coaching żywieniowy w Monachium — praktyczne strategie pasujące do twojego treningu, regeneracji i harmonogramu startów.",
+      "srOnly": "Nasz coaching żywieniowy w Monachium pomaga sportowcom poprawić regenerację, wydolność i długoterminowy rozwój poprzez indywidualne strategie żywieniowe. Skupiamy się na dostępności energii, nawodnieniu, spożyciu białka, tankowaniu węglowodanów, żywieniu regeneracyjnym i zdrowym składzie ciała, aby zmaksymalizować wydolność.",
+      "items": [
+        {
+          "label": "Krok 1",
+          "title": "Ocena żywienia",
+          "body": "Oceniamy twoje nawyki żywieniowe, wymagania treningowe i cele wydolnościowe."
+        },
+        {
+          "label": "Krok 2",
+          "title": "Indywidualna strategia żywieniowa",
+          "body": "Rekomendacje są dopasowane do twoich potrzeb energetycznych, wymagań regeneracyjnych i harmonogramu startów."
+        },
+        {
+          "label": "Krok 3",
+          "title": "Praktyczne wdrożenie",
+          "body": "Proste, realistyczne strategie żywieniowe sprawiają, że zdrowe odżywianie jest zrównoważone bez zbędnych ograniczeń."
+        },
+        {
+          "label": "Krok 4",
+          "title": "Stałe wsparcie",
+          "body": "Plany żywieniowe ewoluują wraz z twoim treningiem i rozwojem sportowym."
+        }
+      ]
+    },
+    "performanceDiagnostic": {
+      "heading": "Diagnostyka wydolnościowa — Nasz proces",
+      "sub": "Diagnostyka wydolnościowa na poziomie laboratoryjnym w Monachium — testy VO₂max i mleczanowe przełożone na praktyczny plan treningu wytrzymałościowego.",
+      "srOnly": "Nasza diagnostyka wydolnościowa w Monachium obejmuje testy VO₂max i mleczanowe na poziomie laboratoryjnym, aby określić wydolność wytrzymałościową i indywidualne strefy treningowe. Każda diagnostyka kończy się szczegółową konsultacją wyjaśniającą wyniki i sposób ich zastosowania w przyszłym treningu wytrzymałościowym.",
+      "items": [
+        {
+          "label": "Krok 1",
+          "title": "Laboratoryjne testy wydolnościowe",
+          "body": "Diagnostyka VO₂max i mleczanowa mierzy twoją fizjologiczną wydolność w kontrolowanych warunkach."
+        },
+        {
+          "label": "Krok 2",
+          "title": "Naukowa analiza danych",
+          "body": "Twoje wyniki są oceniane, aby określić wydolność wytrzymałościową i indywidualne strefy treningowe."
+        },
+        {
+          "label": "Krok 3",
+          "title": "Konsultacja wyników",
+          "body": "Każda sesja diagnostyczna zawiera szczegółowe wyjaśnienie wyników i tego, co oznaczają dla twojego treningu."
+        },
+        {
+          "label": "Krok 4",
+          "title": "Indywidualne rekomendacje treningowe",
+          "body": "Wyniki diagnostyki są przekładane na praktyczne rekomendacje, aby zmaksymalizować efektywność treningu i długoterminową wydolność."
+        }
+      ]
+    },
+    "psychology": {
+      "heading": "4 filary coachingu psychologii sportu",
+      "sub": "Psychologia sportu w Monachium oparta na ocenie, umiejętnościach mentalnych, rutynach startowych i refleksji — mentalna strona wydolności trenowana jak fizyczna.",
+      "items": [
+        {
+          "label": "Krok 1",
+          "title": "Wywiad mentalny i profilowanie",
+          "body": "Mapujemy twoją dyscyplinę, presje, wcześniejsze niepowodzenia i obecne wzorce mentalne, aby coaching celował w konkretne blokady hamujące twoje wyniki."
+        },
+        {
+          "label": "Krok 2",
+          "title": "Trening umiejętności mentalnych",
+          "body": "Skupienie, wizualizacja, kontrola pobudzenia i mowa wewnętrzna są trenowane jak umiejętności fizyczne — z praktycznymi ćwiczeniami stosowanymi na treningu i w dniu meczu."
+        },
+        {
+          "label": "Krok 3",
+          "title": "Rutyny przedstartowe",
+          "body": "Budujemy powtarzalne rutyny rozgrzewki, cue'ów skupienia i momentów presji, abyś w kluczowych chwilach był opanowany i konsekwentny."
+        },
+        {
+          "label": "Krok 4",
+          "title": "Refleksja i śledzenie postępów",
+          "body": "Notatki z sesji i miesięczne przeglądy zamieniają subiektywną pracę mentalną w mierzalną zmianę — pewność siebie, konsekwencję i regenerację mentalną, które widać."
+        }
+      ]
+    }
   }
 }

@@ -1395,5 +1395,268 @@
         }
       ]
     }
+  },
+  "servicePillars": {
+    "athletic": {
+      "heading": "Atletische Prestatietraining — Ons proces",
+      "sub": "Individuele atletische prestatietraining in München — van eerste consult tot continue monitoring, gebouwd rond jouw sport en doelen.",
+      "srOnly": "Onze atletische prestatietraining in München helpt voetballers en atleten om snelheid, kracht, uithoudingsvermogen, wendbaarheid, explosieve kracht en looptechniek te verbeteren via individuele coaching. Elk trainingsprogramma combineert kracht- en conditietraining, uithoudingstraining, sprinttraining, wendbaarheid en bewegingscoaching om atletische prestaties te maximaliseren en blessurerisico te verlagen.",
+      "items": [
+        {
+          "label": "Stap 1",
+          "title": "Eerste prestatieconsult",
+          "body": "We bespreken je sport, doelen, trainingsverleden en huidige uitdagingen om precies te begrijpen waar je wilt verbeteren."
+        },
+        {
+          "label": "Stap 2",
+          "title": "Individueel trainingsontwerp",
+          "body": "Je trainingsprogramma is specifiek gebouwd rond jouw behoeften en combineert kracht, snelheid, uithoudingsvermogen, power, wendbaarheid en loopmechanica in de juiste verhoudingen."
+        },
+        {
+          "label": "Stap 3",
+          "title": "Progressieve coaching",
+          "body": "De training ontwikkelt zich mee met jouw prestaties, zodat elke sessie je blijft uitdagen terwijl het blessurerisico afneemt."
+        },
+        {
+          "label": "Stap 4",
+          "title": "Continue prestatiemonitoring",
+          "body": "Je ontwikkeling wordt regelmatig gemonitord zodat de training kan worden aangepast wanneer nodig voor maximale lange-termijn vooruitgang."
+        }
+      ]
+    },
+    "football": {
+      "heading": "De 4 pijlers van individuele voetbalcoaching",
+      "sub": "Individuele voetbalcoaching in München opgebouwd rond techniek, snelheid, tactiek en spelinzicht — de vier pijlers die amateur- en semi-profspelers nodig hebben om hun competitie te domineren en elk seizoen een niveau hoger te komen.",
+      "items": [
+        {
+          "label": "Pijler 1",
+          "title": "Techniek & Balbeheersing",
+          "body": "Aannemen, passen, dribbelen en afronden verfijnd met video-analyse zodat elke balcontact op het veld schoner, sneller en beslissender is."
+        },
+        {
+          "label": "Pijler 2",
+          "title": "Snelheid, wendbaarheid & herhaalde sprints",
+          "body": "Versnellingsmechaniek, richtingveranderingen en herhaalde sprintconditie op basis van sportwetenschappelijke protocollen om de duels te winnen die wedstrijden bepalen."
+        },
+        {
+          "label": "Pijler 3",
+          "title": "Positiespecifieke tactiek",
+          "body": "Spits, middenvelder of verdediger — elke sessie oefent de loopacties, beslissingen en afrondpatronen die jouw positie vraagt in een echte 11 tegen 11 wedstrijd."
+        },
+        {
+          "label": "Pijler 4",
+          "title": "Spelinzicht & Mentaliteit",
+          "body": "Scannen, beslissen en omgaan met druk — werk dat technische kwaliteit omzet in zelfverzekerde, kalme wedstrijdprestaties week na week."
+        }
+      ]
+    },
+    "evaluation": {
+      "heading": "Prestatieanalyse — Ons proces",
+      "sub": "Objectieve atletische prestatieanalyse in München — testen, analyse en individuele aanbevelingen in één sessie.",
+      "srOnly": "Onze atletische prestatieanalyse in München beoordeelt snelheid, kracht, wendbaarheid, uithoudingsvermogen, power en bewegingskwaliteit via objectieve prestatietesten. Elke analyse bevat een gedetailleerd resultatengesprek en individuele aanbevelingen om atleten efficiënt te helpen verbeteren.",
+      "items": [
+        {
+          "label": "Stap 1",
+          "title": "Prestatietesten",
+          "body": "We meten snelheid, wendbaarheid, kracht, power, uithoudingsvermogen en bewegingskwaliteit met objectieve testmethoden."
+        },
+        {
+          "label": "Stap 2",
+          "title": "Prestatieanalyse",
+          "body": "Alle resultaten worden geanalyseerd om sterke punten, zwaktes en prestatiebeperkende factoren te identificeren."
+        },
+        {
+          "label": "Stap 3",
+          "title": "Resultatenconsult",
+          "body": "Elke analyse eindigt met een uitgebreid gesprek dat je resultaten uitlegt en al je vragen beantwoordt."
+        },
+        {
+          "label": "Stap 4",
+          "title": "Individuele aanbevelingen",
+          "body": "Je krijgt praktische aanbevelingen die toekomstige training en atletische ontwikkeling sturen."
+        }
+      ]
+    },
+    "fatAnalysis": {
+      "heading": "Lichaamssamenstellingsanalyse — Ons proces",
+      "sub": "Precieze lichaamssamenstellingsanalyse in München — van volledige meting tot lange-termijn voortgangsmonitoring.",
+      "srOnly": "Onze lichaamssamenstellingsanalyse in München meet vetpercentage, spiermassa, skeletspieren, visceraal vet, lichaamswater, botmassa, BMI, metabole leeftijd, eiwitpercentage en physique rating. Deze objectieve metingen helpen atleten voeding te optimaliseren, ontwikkeling te monitoren en lange-termijn prestaties te verbeteren.",
+      "items": [
+        {
+          "label": "Stap 1",
+          "title": "Uitgebreide meting",
+          "body": "We analyseren lichaamsgewicht, vetpercentage, spiermassa, skeletspieren, lichaamswater, visceraal vet, onderhuids vet, botmassa, eiwitpercentage, BMI, metabole leeftijd en physique rating."
+        },
+        {
+          "label": "Stap 2",
+          "title": "Data-interpretatie",
+          "body": "Elke meting wordt uitgelegd zodat je begrijpt wat de getallen echt betekenen voor je atletische prestaties."
+        },
+        {
+          "label": "Stap 3",
+          "title": "Individuele aanbevelingen",
+          "body": "Op basis van je resultaten geven we praktische aanbevelingen over voeding, training en lichaamssamenstellingsdoelen."
+        },
+        {
+          "label": "Stap 4",
+          "title": "Voortgangsmonitoring",
+          "body": "Regelmatige hermetingen maken objectieve tracking van fysieke ontwikkeling over tijd mogelijk."
+        }
+      ]
+    },
+    "fullBodyWeight": {
+      "heading": "Jouw volledige lichaamsgewicht-analyse: Wat te verwachten",
+      "sub": "Volledige lichaamsgewicht-analyse in München gaat veel verder dan de badkamerweegschaal — we meten lichaamssamenstelling, volgen trends en zetten elk getal om in een helder fitnessplan.",
+      "items": [
+        {
+          "label": "Stap 1",
+          "title": "Intake & Doelen",
+          "body": "We bespreken je gezondheidsverleden, trainingsbelasting en lichaamssamenstellingsdoelen zodat de sessie zich richt op de getallen die er voor jou het meest toe doen."
+        },
+        {
+          "label": "Stap 2",
+          "title": "Precisieweging & Lichaamssamenstelling",
+          "body": "Medische weegschalen en bio-elektrische impedantie meten totaalgewicht, vetmassa, vetvrije massa, hydratatiestatus en metabole basis in één snelle scan."
+        },
+        {
+          "label": "Stap 3",
+          "title": "Rapport & Actieplan",
+          "body": "Je vertrekt met een helder overzicht van je volledige lichaamsgewicht-profiel, trenddoelen en een voedings- of trainingsplan om elke waarde in de juiste richting te bewegen."
+        }
+      ]
+    },
+    "gymTraining": {
+      "heading": "Atletische kracht- & gymtraining — Ons proces",
+      "sub": "Individuele atletische gymtraining in München — gebouwd rond bewegingskwaliteit, kracht en lange-termijn atletische ontwikkeling.",
+      "srOnly": "Onze atletische gymtraining in München richt zich op kracht en conditie, explosieve power, blessurepreventie, mobiliteit en atletische ontwikkeling. Individuele gymprogramma's helpen voetballers en atleten om sprintprestaties, versnelling, sprongkracht, richtingveranderingen en algehele sportprestaties te verbeteren.",
+      "items": [
+        {
+          "label": "Stap 1",
+          "title": "Bewegingsevaluatie",
+          "body": "We identificeren bewegingsbeperkingen, zwaktes en prestatieprioriteiten voordat de training begint."
+        },
+        {
+          "label": "Stap 2",
+          "title": "Individueel krachtprogramma",
+          "body": "Elk gymprogramma is afgestemd op je sport, leeftijd, ervaring en prestatiedoelen."
+        },
+        {
+          "label": "Stap 3",
+          "title": "Prestatiegerichte training",
+          "body": "De training benadrukt kracht, power, mobiliteit, blessurebestendigheid en bewegingsefficiëntie."
+        },
+        {
+          "label": "Stap 4",
+          "title": "Progressieve overload",
+          "body": "Programma's worden continu aangepast om lange-termijn verbetering en consistente atletische ontwikkeling te garanderen."
+        }
+      ]
+    },
+    "lactateTest": {
+      "heading": "Jouw lactaatdrempeltest: Wat te verwachten",
+      "sub": "Lactaattesten in München veranderen trainingszones van giswerk naar wetenschap — met protocolspecifieke data voor lopers, wielrenners, voetballers en triatleten.",
+      "items": [
+        {
+          "label": "Stap 1",
+          "title": "Intake & Protocolkeuze",
+          "body": "We bespreken je sport, trainingsverleden en doelen en kiezen dan het juiste getrapte protocol op loopband of fietsergometer dat past bij de eisen van je wedstrijd."
+        },
+        {
+          "label": "Stap 2",
+          "title": "Getrapte staptest",
+          "body": "De belasting stijgt elke 3–4 minuten terwijl we hartslag, RPE en tempo of vermogen monitoren onder gestandaardiseerde labcondities."
+        },
+        {
+          "label": "Stap 3",
+          "title": "Vingertop bloedafname",
+          "body": "Kleine capillaire bloedmonsters aan het einde van elke fase geven de volledige lactaatcurve zodat we LT1 (aeroob) en LT2 (anaeroob) drempels precies bepalen."
+        },
+        {
+          "label": "Stap 4",
+          "title": "Gepersonaliseerde trainingszones",
+          "body": "Je vertrekt met hartslag-, tempo- en vermogenszones gebaseerd op jouw echte fysiologie — plus een helder plan om beide drempels in het volgende trainingsblok te verhogen."
+        }
+      ]
+    },
+    "nutrition": {
+      "heading": "Sportvoeding — Ons proces",
+      "sub": "Individuele sportvoedingscoaching in München — praktische strategieën die passen bij je training, herstel en wedstrijdplanning.",
+      "srOnly": "Onze sportvoedingscoaching in München helpt atleten om herstel, prestaties en lange-termijn ontwikkeling te verbeteren via individuele voedingsstrategieën. We richten ons op energiebeschikbaarheid, hydratatie, eiwitinname, koolhydraten, hersteldvoeding en gezonde lichaamssamenstelling om prestaties te maximaliseren.",
+      "items": [
+        {
+          "label": "Stap 1",
+          "title": "Voedingsanalyse",
+          "body": "We beoordelen je eetgewoonten, trainingsbelasting en prestatiedoelen."
+        },
+        {
+          "label": "Stap 2",
+          "title": "Individuele voedingsstrategie",
+          "body": "Aanbevelingen worden afgestemd op je energiebehoefte, herstelbehoefte en wedstrijdplanning."
+        },
+        {
+          "label": "Stap 3",
+          "title": "Praktische uitvoering",
+          "body": "Eenvoudige, realistische voedingsstrategieën maken gezond eten duurzaam zonder onnodige beperkingen."
+        },
+        {
+          "label": "Stap 4",
+          "title": "Doorlopende begeleiding",
+          "body": "Voedingsplannen evolueren samen met je training en atletische ontwikkeling."
+        }
+      ]
+    },
+    "performanceDiagnostic": {
+      "heading": "Prestatiediagnostiek — Ons proces",
+      "sub": "Prestatiediagnostiek op labniveau in München — VO₂max- en lactaattesten vertaald naar een uitvoerbaar duurtrainingsplan.",
+      "srOnly": "Onze prestatiediagnostiek in München omvat VO₂max- en lactaattesten op labniveau om uithoudingscapaciteit en individuele trainingszones te bepalen. Elke diagnostiek eindigt met een uitgebreid consult dat je resultaten uitlegt en hoe je ze toepast in toekomstige duurtraining en atletische ontwikkeling.",
+      "items": [
+        {
+          "label": "Stap 1",
+          "title": "Laboratorium-prestatietesten",
+          "body": "VO₂max- en lactaatdiagnostiek meten je fysiologische prestatiecapaciteit onder gecontroleerde omstandigheden."
+        },
+        {
+          "label": "Stap 2",
+          "title": "Wetenschappelijke data-analyse",
+          "body": "Je resultaten worden geëvalueerd om uithoudingscapaciteit en individuele trainingszones te bepalen."
+        },
+        {
+          "label": "Stap 3",
+          "title": "Resultatenconsult",
+          "body": "Elke diagnostieksessie bevat een gedetailleerde uitleg van je resultaten en wat ze voor je training betekenen."
+        },
+        {
+          "label": "Stap 4",
+          "title": "Individuele trainingsaanbevelingen",
+          "body": "De diagnostiek-bevindingen worden vertaald naar praktische aanbevelingen om trainingsefficiëntie en lange-termijn prestaties te maximaliseren."
+        }
+      ]
+    },
+    "psychology": {
+      "heading": "De 4 pijlers van sportpsychologie-coaching",
+      "sub": "Sportpsychologie in München gebouwd op assessment, mentale vaardigheden, wedstrijdroutines en reflectie — de mentale kant van prestatie, gecoacht als de fysieke.",
+      "items": [
+        {
+          "label": "Stap 1",
+          "title": "Mindset-intake & Profiling",
+          "body": "We brengen je sport, druk, eerdere tegenslagen en huidige mentale patronen in kaart zodat coaching zich richt op de specifieke blokkades die je prestaties tegenhouden."
+        },
+        {
+          "label": "Stap 2",
+          "title": "Mentale vaardighedentraining",
+          "body": "Focus, visualisatie, arousal-controle en zelfspraak worden getraind als fysieke vaardigheden — met praktische oefeningen die je op training en wedstrijddag gebruikt."
+        },
+        {
+          "label": "Stap 3",
+          "title": "Wedstrijdroutines",
+          "body": "We bouwen herhaalbare routines voor warming-up, focus-cues en drukmomenten zodat je op kritieke momenten kalm en consistent presteert."
+        },
+        {
+          "label": "Stap 4",
+          "title": "Reflectie & Voortgang volgen",
+          "body": "Sessieverslagen en maandelijkse reviews maken van subjectief mentaal werk meetbare verandering — vertrouwen, consistentie en mentaal herstel dat je kunt zien."
+        }
+      ]
+    }
   }
 }

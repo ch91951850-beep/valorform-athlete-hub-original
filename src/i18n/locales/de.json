@@ -1395,5 +1395,268 @@
         }
       ]
     }
+  },
+  "servicePillars": {
+    "athletic": {
+      "heading": "Athletiktraining — Unser Prozess",
+      "sub": "Individuelles Athletiktraining in München — vom Erstgespräch bis zur laufenden Fortschrittskontrolle, aufgebaut auf deiner Sportart und deinen Zielen.",
+      "srOnly": "Unser Athletiktraining in München hilft Fußballspielern und Athleten, Schnelligkeit, Kraft, Ausdauer, Agilität, Explosivkraft und Lauftechnik durch individuelles Coaching zu verbessern. Jedes Trainingsprogramm kombiniert Kraft- und Konditionstraining, Ausdauertraining, Sprinttraining, Agilitätsentwicklung und Bewegungsschulung, um die athletische Leistung zu maximieren und das Verletzungsrisiko zu reduzieren.",
+      "items": [
+        {
+          "label": "Schritt 1",
+          "title": "Erstgespräch zur Leistung",
+          "body": "Wir sprechen über deine Sportart, Ziele, Trainingsgeschichte und aktuelle Herausforderungen, um genau zu verstehen, wo du dich verbessern möchtest."
+        },
+        {
+          "label": "Schritt 2",
+          "title": "Individuelle Trainingsplanung",
+          "body": "Dein Trainingsprogramm wird gezielt auf deine Bedürfnisse zugeschnitten und kombiniert Kraft, Schnelligkeit, Ausdauer, Power, Agilität und Laufmechanik im richtigen Verhältnis."
+        },
+        {
+          "label": "Schritt 3",
+          "title": "Progressives Coaching",
+          "body": "Das Training entwickelt sich mit deiner Leistung weiter, sodass jede Einheit dich weiter fordert und gleichzeitig das Verletzungsrisiko senkt."
+        },
+        {
+          "label": "Schritt 4",
+          "title": "Kontinuierliche Leistungskontrolle",
+          "body": "Deine Entwicklung wird regelmäßig überprüft, damit das Training bei Bedarf angepasst werden kann, um langfristigen Fortschritt zu sichern."
+        }
+      ]
+    },
+    "football": {
+      "heading": "Die 4 Säulen des Fußball-Individualtrainings",
+      "sub": "Fußball-Individualtraining in München mit Technik, Schnelligkeit, Taktik und Spielintelligenz — die vier Säulen, die Amateur- und Halbprofispieler brauchen, um in ihrer Liga zu dominieren und Saison für Saison ein Level aufzusteigen.",
+      "items": [
+        {
+          "label": "Säule 1",
+          "title": "Technik & Ballbeherrschung",
+          "body": "Erste Ballannahme, Passspiel, Dribbling und Torabschluss werden mit Videoanalyse verfeinert, damit jede Ballaktion auf dem Platz sauberer, schneller und entscheidender wird."
+        },
+        {
+          "label": "Säule 2",
+          "title": "Schnelligkeit, Agilität & Wiederholte Sprints",
+          "body": "Beschleunigungstechnik, Richtungswechsel und Sprintwiederholungen auf Basis sportwissenschaftlicher Protokolle, um die entscheidenden Zweikämpfe zu gewinnen."
+        },
+        {
+          "label": "Säule 3",
+          "title": "Positionsspezifische Taktik",
+          "body": "Ob Stürmer, Mittelfeldspieler oder Verteidiger — jede Einheit trainiert die Laufwege, Entscheidungen und Abschlussmuster, die deine Position im echten 11-gegen-11-Spiel braucht."
+        },
+        {
+          "label": "Säule 4",
+          "title": "Spielintelligenz & Mentalität",
+          "body": "Spielübersicht, Entscheidungsfindung und Umgang mit Druck — Arbeit, die technisches Können in selbstbewusste, ruhige Spielleistungen Woche für Woche verwandelt."
+        }
+      ]
+    },
+    "evaluation": {
+      "heading": "Leistungsdiagnostik — Unser Prozess",
+      "sub": "Objektive athletische Leistungsdiagnostik in München — Testung, Analyse und individuelle Empfehlungen in einer einzigen Sitzung.",
+      "srOnly": "Unsere athletische Leistungsdiagnostik in München bewertet Schnelligkeit, Kraft, Agilität, Ausdauer, Power und Bewegungsqualität durch objektive Leistungstests. Jede Diagnostik beinhaltet eine ausführliche Ergebnisbesprechung und individuelle Empfehlungen, damit Athleten ihre Leistung effizient verbessern können.",
+      "items": [
+        {
+          "label": "Schritt 1",
+          "title": "Leistungstests",
+          "body": "Wir bewerten Schnelligkeit, Agilität, Kraft, Power, Ausdauer und Bewegungsqualität mit objektiven Testmethoden."
+        },
+        {
+          "label": "Schritt 2",
+          "title": "Leistungsanalyse",
+          "body": "Alle Ergebnisse werden analysiert, um Stärken, Schwächen und leistungsbegrenzende Faktoren zu identifizieren."
+        },
+        {
+          "label": "Schritt 3",
+          "title": "Ergebnisbesprechung",
+          "body": "Jede Diagnostik endet mit einer ausführlichen Besprechung deiner Ergebnisse und der Beantwortung deiner Fragen."
+        },
+        {
+          "label": "Schritt 4",
+          "title": "Individuelle Empfehlungen",
+          "body": "Du erhältst praxisnahe Empfehlungen für dein zukünftiges Training und deine athletische Entwicklung."
+        }
+      ]
+    },
+    "fatAnalysis": {
+      "heading": "Körperzusammensetzungs-Analyse — Unser Prozess",
+      "sub": "Präzise Körperzusammensetzungs-Analyse in München — von der vollständigen Messung bis zur langfristigen Fortschrittskontrolle.",
+      "srOnly": "Unsere Körperzusammensetzungs-Analyse in München misst Körperfettanteil, Muskelmasse, Skelettmuskulatur, viszerales Fett, Körperwasser, Knochenmasse, BMI, metabolisches Alter, Proteinanteil und Physique-Rating. Diese objektiven Messungen helfen Athleten, Ernährung zu optimieren, die Entwicklung zu überwachen und die langfristige athletische Leistung zu verbessern.",
+      "items": [
+        {
+          "label": "Schritt 1",
+          "title": "Umfassende Messung",
+          "body": "Wir analysieren Körpergewicht, Körperfettanteil, Muskelmasse, Skelettmuskulatur, Körperwasser, viszerales Fett, subkutanes Fett, Knochenmasse, Proteinanteil, BMI, metabolisches Alter und Physique-Rating."
+        },
+        {
+          "label": "Schritt 2",
+          "title": "Dateninterpretation",
+          "body": "Jeder Messwert wird so erklärt, dass du verstehst, was die Zahlen wirklich für deine athletische Leistung bedeuten."
+        },
+        {
+          "label": "Schritt 3",
+          "title": "Individuelle Empfehlungen",
+          "body": "Auf Basis deiner Ergebnisse geben wir praxisnahe Empfehlungen zu Ernährung, Training und Körperzusammensetzungs-Zielen."
+        },
+        {
+          "label": "Schritt 4",
+          "title": "Fortschrittskontrolle",
+          "body": "Regelmäßige Nachmessungen ermöglichen eine objektive Verlaufskontrolle der körperlichen Entwicklung."
+        }
+      ]
+    },
+    "fullBodyWeight": {
+      "heading": "Deine Ganzkörper-Gewichtsanalyse: Was dich erwartet",
+      "sub": "Ganzkörper-Gewichtsanalyse in München geht weit über die Personenwaage hinaus — wir messen die Körperzusammensetzung, verfolgen Trends und machen aus jeder Zahl einen klaren Fitnessplan.",
+      "items": [
+        {
+          "label": "Schritt 1",
+          "title": "Anamnese & Zielsetzung",
+          "body": "Wir besprechen deine Gesundheitsgeschichte, Trainingsbelastung und Körperzusammensetzungs-Ziele, damit die Sitzung auf die Werte fokussiert ist, die für dich am wichtigsten sind."
+        },
+        {
+          "label": "Schritt 2",
+          "title": "Präzisions-Wiegung & Körperzusammensetzung",
+          "body": "Medizinische Waagen und bioelektrische Impedanz erfassen Gesamtkörpergewicht, Fettmasse, Magermasse, Hydrationsstatus und metabolische Basislinie in einem schnellen Scan."
+        },
+        {
+          "label": "Schritt 3",
+          "title": "Report & Aktionsplan",
+          "body": "Du gehst mit einer klaren Aufschlüsselung deines Körpergewichts-Profils, Trendzielen und einem Ernährungs- oder Trainingsplan nach Hause, um jeden Wert in die richtige Richtung zu bewegen."
+        }
+      ]
+    },
+    "gymTraining": {
+      "heading": "Athletisches Kraft- & Gymtraining — Unser Prozess",
+      "sub": "Individuelles athletisches Gymtraining in München — aufgebaut auf Bewegungsqualität, Kraft und langfristiger athletischer Entwicklung.",
+      "srOnly": "Unser athletisches Gymtraining in München konzentriert sich auf Kraft und Kondition, Explosivkraft, Verletzungsprävention, Mobilität und athletische Entwicklung. Individuelle Gymprogramme helfen Fußballspielern und Athleten, Sprintleistung, Beschleunigung, Sprungkraft, Richtungswechsel und die gesamte sportliche Leistung zu verbessern.",
+      "items": [
+        {
+          "label": "Schritt 1",
+          "title": "Bewegungsevaluierung",
+          "body": "Wir identifizieren Bewegungseinschränkungen, Schwächen und Leistungsprioritäten, bevor das Training beginnt."
+        },
+        {
+          "label": "Schritt 2",
+          "title": "Individuelles Kraftprogramm",
+          "body": "Jedes Gymprogramm wird an deine Sportart, dein Alter, deine Erfahrung und deine Leistungsziele angepasst."
+        },
+        {
+          "label": "Schritt 3",
+          "title": "Leistungsorientiertes Training",
+          "body": "Das Training betont Kraft, Power, Mobilität, Verletzungsresilienz und Bewegungseffizienz."
+        },
+        {
+          "label": "Schritt 4",
+          "title": "Progressive Überlastung",
+          "body": "Die Programme werden kontinuierlich angepasst, um langfristige Verbesserung und konstante athletische Entwicklung zu gewährleisten."
+        }
+      ]
+    },
+    "lactateTest": {
+      "heading": "Dein Laktattest: Was dich erwartet",
+      "sub": "Laktattests in München machen aus Trainingszonen Wissenschaft statt Bauchgefühl — mit protokollspezifischen Daten für Läufer, Radfahrer, Fußballer und Triathleten.",
+      "items": [
+        {
+          "label": "Schritt 1",
+          "title": "Anamnese & Protokollauswahl",
+          "body": "Wir besprechen deine Sportart, Trainingsgeschichte und Ziele und wählen dann das passende Stufenprotokoll auf Laufband oder Ergometer, das zu deinen Wettkampfanforderungen passt."
+        },
+        {
+          "label": "Schritt 2",
+          "title": "Stufentest",
+          "body": "Die Belastung steigt alle 3–4 Minuten, während wir Herzfrequenz, RPE und Tempo bzw. Leistung unter standardisierten Laborbedingungen überwachen."
+        },
+        {
+          "label": "Schritt 3",
+          "title": "Kapillare Blutabnahme",
+          "body": "Kleine Blutproben aus der Fingerkuppe am Ende jeder Stufe liefern die vollständige Laktatkurve, um LT1 (aerob) und LT2 (anaerob) genau zu bestimmen."
+        },
+        {
+          "label": "Schritt 4",
+          "title": "Personalisierte Trainingszonen",
+          "body": "Du gehst mit Herzfrequenz-, Tempo- und Leistungszonen basierend auf deiner echten Physiologie — plus einem klaren Plan, beide Schwellen im nächsten Trainingsblock anzuheben."
+        }
+      ]
+    },
+    "nutrition": {
+      "heading": "Sporternährung — Unser Prozess",
+      "sub": "Individuelles Sporternährungs-Coaching in München — praxisnahe Strategien, die zu deinem Training, deiner Regeneration und deinem Wettkampfplan passen.",
+      "srOnly": "Unser Sporternährungs-Coaching in München hilft Athleten, Regeneration, Leistung und langfristige Entwicklung durch individuelle Ernährungsstrategien zu verbessern. Wir konzentrieren uns auf Energieverfügbarkeit, Hydration, Proteinzufuhr, Kohlenhydrat-Fueling, Regenerationsernährung und gesunde Körperzusammensetzung, um die athletische Leistung zu maximieren.",
+      "items": [
+        {
+          "label": "Schritt 1",
+          "title": "Ernährungsanalyse",
+          "body": "Wir bewerten deine Essgewohnheiten, Trainingsanforderungen und Leistungsziele."
+        },
+        {
+          "label": "Schritt 2",
+          "title": "Individuelle Ernährungsstrategie",
+          "body": "Empfehlungen werden auf deinen Energiebedarf, deine Regenerationsanforderungen und deinen Wettkampfplan zugeschnitten."
+        },
+        {
+          "label": "Schritt 3",
+          "title": "Praktische Umsetzung",
+          "body": "Einfache, realistische Ernährungsstrategien machen gesunde Ernährung nachhaltig, ohne unnötige Einschränkungen."
+        },
+        {
+          "label": "Schritt 4",
+          "title": "Laufende Betreuung",
+          "body": "Ernährungspläne entwickeln sich mit deinem Training und deiner athletischen Entwicklung weiter."
+        }
+      ]
+    },
+    "performanceDiagnostic": {
+      "heading": "Leistungsdiagnostik — Unser Prozess",
+      "sub": "Leistungsdiagnostik auf Laborniveau in München — VO₂max- und Laktattests werden in einen umsetzbaren Ausdauertrainingsplan übersetzt.",
+      "srOnly": "Unsere Leistungsdiagnostik in München umfasst VO₂max-Tests und Laktattests auf Laborniveau, um die Ausdauerkapazität und individuelle Trainingszonen zu bestimmen. Jede Leistungsdiagnostik endet mit einer detaillierten Besprechung der Ergebnisse und deren Anwendung auf zukünftiges Ausdauertraining und athletische Entwicklung.",
+      "items": [
+        {
+          "label": "Schritt 1",
+          "title": "Laborleistungstests",
+          "body": "VO₂max- und Laktatdiagnostik messen deine physiologische Leistungsfähigkeit unter kontrollierten Bedingungen."
+        },
+        {
+          "label": "Schritt 2",
+          "title": "Wissenschaftliche Datenanalyse",
+          "body": "Deine Ergebnisse werden ausgewertet, um Ausdauerkapazität und individuelle Trainingszonen zu bestimmen."
+        },
+        {
+          "label": "Schritt 3",
+          "title": "Ergebnisbesprechung",
+          "body": "Jede Diagnostik-Sitzung enthält eine detaillierte Erklärung deiner Ergebnisse und was sie für dein Training bedeuten."
+        },
+        {
+          "label": "Schritt 4",
+          "title": "Individuelle Trainingsempfehlungen",
+          "body": "Die Diagnostik-Ergebnisse werden in praxisnahe Empfehlungen übersetzt, um Trainingseffizienz und langfristige Leistung zu maximieren."
+        }
+      ]
+    },
+    "psychology": {
+      "heading": "Die 4 Säulen des Sportpsychologie-Coachings",
+      "sub": "Sportpsychologie in München auf Basis von Bestandsaufnahme, mentalen Fähigkeiten, Wettkampfroutinen und Reflexion — die mentale Seite der Leistung, trainiert wie die körperliche.",
+      "items": [
+        {
+          "label": "Schritt 1",
+          "title": "Mindset-Analyse & Profiling",
+          "body": "Wir erfassen deine Sportart, Belastungen, vergangene Rückschläge und aktuellen mentalen Muster, damit das Coaching gezielt die Blockaden angeht, die deine Leistung bremsen."
+        },
+        {
+          "label": "Schritt 2",
+          "title": "Mentales Skill-Training",
+          "body": "Fokus, Visualisierung, Erregungskontrolle und Selbstgespräch werden wie körperliche Fähigkeiten trainiert — mit praktischen Übungen für Training und Wettkampftag."
+        },
+        {
+          "label": "Schritt 3",
+          "title": "Wettkampfroutinen",
+          "body": "Wir bauen wiederholbare Routinen für Aufwärmen, Fokus-Cues und Drucksituationen, damit du in entscheidenden Momenten ruhig und konstant auftrittst."
+        },
+        {
+          "label": "Schritt 4",
+          "title": "Reflexion & Fortschrittskontrolle",
+          "body": "Sitzungsprotokolle und monatliche Reviews machen aus subjektiver Mindset-Arbeit messbare Veränderung — Selbstvertrauen, Konstanz und mentale Regeneration, die du sehen kannst."
+        }
+      ]
+    }
   }
 }
