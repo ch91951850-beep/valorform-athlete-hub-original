@@ -1938,5 +1938,64 @@
   },
   "viewPlansPage": {
     "oneTime": "One-time"
+  },
+  "reviewsAndFaq": {
+    "reviews": {
+      "seoTitle": "Reviews & Client Case Studies | Valorform",
+      "seoDescription": "Real results from Valorform clients — amateur athletes who improved performance with science-based coaching, lactate testing and structured training.",
+      "previousCaseStudy": "Previous case study",
+      "nextCaseStudy": "Next case study",
+      "pagination": "Case study pagination",
+      "goToCaseStudy": "Go to case study {{n}}",
+      "improvements": {
+        "elena": "Semi-Pro",
+        "david": "1st",
+        "anna": "#1",
+        "tom": "2yrs",
+        "sophie": "100%"
+      }
+    },
+    "reviewRedirect": {
+      "seoTitle": "Leave a Review | Valorform",
+      "seoDescription": "Share your data-driven training experience with Valorform on Google Reviews.",
+      "heading": "Opening Google Reviews…",
+      "redirectText": "If you are not redirected automatically,",
+      "linkText": "click here to leave your Valorform review"
+    },
+    "serviceFaq": {
+      "defaultTitle": "Frequently Asked Questions"
+    },
+    "serviceIncludes": {},
+    "testimonials": {
+      "title": "Real breakthroughs from real athletes",
+      "subtitle": "Personal training in Munich, lactate threshold testing for runners, youth football coaching in Munich — here's what our clients say.",
+      "starsAriaLabel": "5 out of 5 stars",
+      "items": [
+        {
+          "name": "Lukas M.",
+          "sport": "High School Football Player",
+          "headline": "Cut my 40-yard dash by 0.4 seconds",
+          "quote": "Data-backed football training in Munich changed how I read the game. Speed, agility and lactate testing gave me a real plan."
+        },
+        {
+          "name": "Anna K.",
+          "sport": "Marathon Runner",
+          "headline": "Hit a sub-3:30 marathon with science-based pacing",
+          "quote": "Lactate threshold testing for runners is a game changer — every training zone finally makes sense."
+        },
+        {
+          "name": "Marco S.",
+          "sport": "Fitness Enthusiast",
+          "headline": "Lost 9 kg and gained measurable strength",
+          "quote": "Personal training near me that actually tracks body composition and adjusts the plan monthly."
+        },
+        {
+          "name": "Sofia R.",
+          "sport": "Triathlete",
+          "headline": "VO₂ max up 11% in one season",
+          "quote": "Lactate and VO2 max testing for runners and cyclists, plus nutrition coaching — finally a coach who proves what works."
+        }
+      ]
+    }
   }
 }

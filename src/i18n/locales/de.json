@@ -1938,5 +1938,64 @@
   },
   "viewPlansPage": {
     "oneTime": "Einmalig"
+  },
+  "reviewsAndFaq": {
+    "reviews": {
+      "seoTitle": "Bewertungen & Kunden-Erfolgsgeschichten | Valorform",
+      "seoDescription": "Echte Ergebnisse von Valorform-Kunden — Amateursportler, die ihre Leistung mit wissenschaftlich fundiertem Coaching, Laktattests und strukturiertem Training verbessert haben.",
+      "previousCaseStudy": "Vorherige Fallstudie",
+      "nextCaseStudy": "Nächste Fallstudie",
+      "pagination": "Fallstudien-Navigation",
+      "goToCaseStudy": "Zu Fallstudie {{n}} springen",
+      "improvements": {
+        "elena": "Halbprofi",
+        "david": "1. Platz",
+        "anna": "#1",
+        "tom": "2 Jahre",
+        "sophie": "100%"
+      }
+    },
+    "reviewRedirect": {
+      "seoTitle": "Bewertung abgeben | Valorform",
+      "seoDescription": "Teile deine datengestützte Trainingserfahrung mit Valorform auf Google Rezensionen.",
+      "heading": "Google Rezensionen wird geöffnet…",
+      "redirectText": "Falls du nicht automatisch weitergeleitet wirst,",
+      "linkText": "hier klicken, um deine Valorform-Bewertung abzugeben"
+    },
+    "serviceFaq": {
+      "defaultTitle": "Häufig gestellte Fragen"
+    },
+    "serviceIncludes": {},
+    "testimonials": {
+      "title": "Echte Durchbrüche echter Athleten",
+      "subtitle": "Personal Training in München, Laktatschwellen-Tests für Läufer, Jugend-Fußballtraining in München — das sagen unsere Kunden.",
+      "starsAriaLabel": "5 von 5 Sternen",
+      "items": [
+        {
+          "name": "Lukas M.",
+          "sport": "Football-Spieler (Highschool)",
+          "headline": "40-Yard-Sprint um 0,4 Sekunden verbessert",
+          "quote": "Datenbasiertes Football-Training in München hat verändert, wie ich das Spiel lese. Speed, Agility und Laktattests gaben mir einen echten Plan."
+        },
+        {
+          "name": "Anna K.",
+          "sport": "Marathonläuferin",
+          "headline": "Marathon unter 3:30 dank wissenschaftlichem Pacing",
+          "quote": "Laktatschwellen-Tests für Läufer sind ein Gamechanger — endlich ergeben alle Trainingszonen Sinn."
+        },
+        {
+          "name": "Marco S.",
+          "sport": "Fitness-Enthusiast",
+          "headline": "9 kg abgenommen und messbar an Kraft gewonnen",
+          "quote": "Personal Training in meiner Nähe, das wirklich die Körperzusammensetzung erfasst und den Plan monatlich anpasst."
+        },
+        {
+          "name": "Sofia R.",
+          "sport": "Triathletin",
+          "headline": "VO₂max in einer Saison um 11% gesteigert",
+          "quote": "Laktat- und VO2max-Tests für Läufer und Radfahrer plus Ernährungscoaching — endlich ein Coach, der beweist, was funktioniert."
+        }
+      ]
+    }
   }
 }

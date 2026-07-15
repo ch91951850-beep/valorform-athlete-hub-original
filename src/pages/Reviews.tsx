@@ -19,7 +19,7 @@ const Reviews = () => {
       achievement: t("caseStudy.elenaAchievement"),
       duration: t("caseStudy.elenaDuration"),
       quote: t("caseStudy.elenaQuote"),
-      stats: { improvement: "Semi-Pro", metric: t("caseStudy.elenaMetric") },
+      stats: { improvement: t("reviewsAndFaq.reviews.improvements.elena"), metric: t("caseStudy.elenaMetric") },
     },
     {
       name: t("caseStudy.davidName"),
@@ -27,7 +27,7 @@ const Reviews = () => {
       achievement: t("caseStudy.davidAchievement"),
       duration: t("caseStudy.davidDuration"),
       quote: t("caseStudy.davidQuote"),
-      stats: { improvement: "1st", metric: t("caseStudy.davidMetric") },
+      stats: { improvement: t("reviewsAndFaq.reviews.improvements.david"), metric: t("caseStudy.davidMetric") },
     },
     {
       name: t("caseStudy.annaName"),
@@ -35,7 +35,7 @@ const Reviews = () => {
       achievement: t("caseStudy.annaAchievement"),
       duration: t("caseStudy.annaDuration"),
       quote: t("caseStudy.annaQuote"),
-      stats: { improvement: "#1", metric: t("caseStudy.annaMetric") },
+      stats: { improvement: t("reviewsAndFaq.reviews.improvements.anna"), metric: t("caseStudy.annaMetric") },
     },
     {
       name: t("caseStudy.tomName"),
@@ -43,7 +43,7 @@ const Reviews = () => {
       achievement: t("caseStudy.tomAchievement"),
       duration: t("caseStudy.tomDuration"),
       quote: t("caseStudy.tomQuote"),
-      stats: { improvement: "2yrs", metric: t("caseStudy.tomMetric") },
+      stats: { improvement: t("reviewsAndFaq.reviews.improvements.tom"), metric: t("caseStudy.tomMetric") },
     },
     {
       name: t("caseStudy.sophieName"),
@@ -51,7 +51,7 @@ const Reviews = () => {
       achievement: t("caseStudy.sophieAchievement"),
       duration: t("caseStudy.sophieDuration"),
       quote: t("caseStudy.sophieQuote"),
-      stats: { improvement: "100%", metric: t("caseStudy.sophieMetric") },
+      stats: { improvement: t("reviewsAndFaq.reviews.improvements.sophie"), metric: t("caseStudy.sophieMetric") },
     },
   ];
 
@@ -75,8 +75,8 @@ const Reviews = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Reviews & Client Case Studies | Valorform"
-        description="Real results from Valorform clients — amateur athletes who improved performance with science-based coaching, lactate testing and structured training."
+        title={t("reviewsAndFaq.reviews.seoTitle")}
+        description={t("reviewsAndFaq.reviews.seoDescription")}
         path="/reviews"
       />
       <Navigation />
@@ -128,7 +128,7 @@ const Reviews = () => {
                 variant="outline"
                 size="icon"
                 onClick={goToPrevious}
-                aria-label="Previous case study"
+                aria-label={t("reviewsAndFaq.reviews.previousCaseStudy")}
                 className="pointer-events-auto rounded-full bg-background/80 backdrop-blur-sm border-border hover:bg-primary hover:text-primary-foreground transition-all"
               >
                 <ChevronLeft className="h-5 w-5" aria-hidden="true" />
@@ -137,19 +137,19 @@ const Reviews = () => {
                 variant="outline"
                 size="icon"
                 onClick={goToNext}
-                aria-label="Next case study"
+                aria-label={t("reviewsAndFaq.reviews.nextCaseStudy")}
                 className="pointer-events-auto rounded-full bg-background/80 backdrop-blur-sm border-border hover:bg-primary hover:text-primary-foreground transition-all"
               >
                 <ChevronRight className="h-5 w-5" aria-hidden="true" />
               </Button>
             </div>
 
-            <div className="flex justify-center gap-2 mt-6" role="tablist" aria-label="Case study pagination">
+            <div className="flex justify-center gap-2 mt-6" role="tablist" aria-label={t("reviewsAndFaq.reviews.pagination")}>
               {caseStudies.map((_, idx) => (
                 <button
                   key={idx}
                   onClick={() => setCurrentIndex(idx)}
-                  aria-label={`Go to case study ${idx + 1}`}
+                  aria-label={t("reviewsAndFaq.reviews.goToCaseStudy", { n: idx + 1 })}
                   aria-current={idx === currentIndex ? "true" : undefined}
                   className={`h-2 rounded-full transition-all duration-300 ${
                     idx === currentIndex

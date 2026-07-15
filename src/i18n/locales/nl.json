@@ -1938,5 +1938,64 @@
   },
   "viewPlansPage": {
     "oneTime": "Eenmalig"
+  },
+  "reviewsAndFaq": {
+    "reviews": {
+      "seoTitle": "Reviews & Klantcasestudy's | Valorform",
+      "seoDescription": "Echte resultaten van Valorform-klanten — amateursporters die hun prestaties verbeterden met wetenschappelijk onderbouwde coaching, lactaattests en gestructureerde training.",
+      "previousCaseStudy": "Vorige casestudy",
+      "nextCaseStudy": "Volgende casestudy",
+      "pagination": "Casestudy-navigatie",
+      "goToCaseStudy": "Ga naar casestudy {{n}}",
+      "improvements": {
+        "elena": "Semi-prof",
+        "david": "1e",
+        "anna": "#1",
+        "tom": "2 jaar",
+        "sophie": "100%"
+      }
+    },
+    "reviewRedirect": {
+      "seoTitle": "Laat een review achter | Valorform",
+      "seoDescription": "Deel je datagedreven trainingservaring met Valorform op Google Reviews.",
+      "heading": "Google Reviews wordt geopend…",
+      "redirectText": "Als je niet automatisch wordt doorgestuurd,",
+      "linkText": "klik hier om je Valorform-review achter te laten"
+    },
+    "serviceFaq": {
+      "defaultTitle": "Veelgestelde vragen"
+    },
+    "serviceIncludes": {},
+    "testimonials": {
+      "title": "Echte doorbraken van echte sporters",
+      "subtitle": "Personal training in München, lactaatdrempeltests voor hardlopers, jeugdvoetbaltraining in München — dit zeggen onze klanten.",
+      "starsAriaLabel": "5 van de 5 sterren",
+      "items": [
+        {
+          "name": "Lukas M.",
+          "sport": "American football-speler (middelbare school)",
+          "headline": "40-yard sprint 0,4 seconden sneller",
+          "quote": "Datagedreven American football-training in München veranderde hoe ik het spel lees. Snelheid, behendigheid en lactaattests gaven me een echt plan."
+        },
+        {
+          "name": "Anna K.",
+          "sport": "Marathonloper",
+          "headline": "Marathon onder de 3:30 dankzij wetenschappelijk onderbouwd tempo",
+          "quote": "Lactaatdrempeltests voor hardlopers zijn een gamechanger — elke trainingszone is eindelijk logisch."
+        },
+        {
+          "name": "Marco S.",
+          "sport": "Fitnessliefhebber",
+          "headline": "9 kg afgevallen en meetbaar sterker geworden",
+          "quote": "Personal training in de buurt die daadwerkelijk lichaamssamenstelling volgt en het plan maandelijks aanpast."
+        },
+        {
+          "name": "Sofia R.",
+          "sport": "Triatlete",
+          "headline": "VO₂max in één seizoen met 11% gestegen",
+          "quote": "Lactaat- en VO2max-tests voor hardlopers en wielrenners, plus voedingscoaching — eindelijk een coach die bewijst wat werkt."
+        }
+      ]
+    }
   }
 }

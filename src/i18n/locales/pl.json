@@ -1938,5 +1938,64 @@
   },
   "viewPlansPage": {
     "oneTime": "Jednorazowo"
+  },
+  "reviewsAndFaq": {
+    "reviews": {
+      "seoTitle": "Opinie i historie sukcesu klientów | Valorform",
+      "seoDescription": "Prawdziwe wyniki klientów Valorform — sportowcy amatorzy, którzy poprawili swoje wyniki dzięki coachingowi opartemu na nauce, testom mleczanowym i ustrukturyzowanemu treningowi.",
+      "previousCaseStudy": "Poprzednia historia sukcesu",
+      "nextCaseStudy": "Następna historia sukcesu",
+      "pagination": "Nawigacja po historiach sukcesu",
+      "goToCaseStudy": "Przejdź do historii sukcesu {{n}}",
+      "improvements": {
+        "elena": "Półzawodowo",
+        "david": "1. miejsce",
+        "anna": "#1",
+        "tom": "2 lata",
+        "sophie": "100%"
+      }
+    },
+    "reviewRedirect": {
+      "seoTitle": "Zostaw opinię | Valorform",
+      "seoDescription": "Podziel się swoim doświadczeniem z treningiem opartym na danych z Valorform w Opiniach Google.",
+      "heading": "Otwieranie Opinii Google…",
+      "redirectText": "Jeśli nie zostaniesz przekierowany automatycznie,",
+      "linkText": "kliknij tutaj, aby zostawić opinię o Valorform"
+    },
+    "serviceFaq": {
+      "defaultTitle": "Najczęściej zadawane pytania"
+    },
+    "serviceIncludes": {},
+    "testimonials": {
+      "title": "Prawdziwe przełomy prawdziwych sportowców",
+      "subtitle": "Trening personalny w Monachium, testy progu mleczanowego dla biegaczy, treningi piłkarskie dla młodzieży w Monachium — oto, co mówią nasi klienci.",
+      "starsAriaLabel": "5 na 5 gwiazdek",
+      "items": [
+        {
+          "name": "Lukas M.",
+          "sport": "Zawodnik futbolu amerykańskiego (liceum)",
+          "headline": "Skróciłem bieg na 40 jardów o 0,4 sekundy",
+          "quote": "Trening futbolu amerykańskiego w Monachium oparty na danych zmienił sposób, w jaki czytam grę. Szybkość, zwinność i testy mleczanowe dały mi realny plan."
+        },
+        {
+          "name": "Anna K.",
+          "sport": "Maratonka",
+          "headline": "Maraton poniżej 3:30 dzięki naukowemu tempu",
+          "quote": "Testy progu mleczanowego dla biegaczy to przełom — wreszcie każda strefa treningowa ma sens."
+        },
+        {
+          "name": "Marco S.",
+          "sport": "Entuzjasta fitnessu",
+          "headline": "Schudłem 9 kg i zyskałem wymierną siłę",
+          "quote": "Trening personalny w pobliżu, który faktycznie śledzi skład ciała i co miesiąc dostosowuje plan."
+        },
+        {
+          "name": "Sofia R.",
+          "sport": "Triathlonistka",
+          "headline": "VO₂max wzrosło o 11% w jeden sezon",
+          "quote": "Testy mleczanowe i VO2max dla biegaczy i kolarzy oraz coaching żywieniowy — wreszcie trener, który udowadnia, co działa."
+        }
+      ]
+    }
   }
 }
