@@ -503,7 +503,24 @@
     "seriousAboutPerformance": "Serieus over prestaties?",
     "includeInPlan": "Opnemen in je maandplan voor uitgebreide ontwikkeling",
     "getBestValue": "Krijg de beste waarde met onze uitgebreide maandprogramma's",
-    "gymTraining": "Sportschooltraining",
+    "gymTraining": {
+      "faqTitle": "Veelgestelde vragen over krachttraining",
+      "faqs": [
+        {
+          "q": "Wat maakt de personal training van Valorform in München wetenschappelijk onderbouwd?",
+          "a": "Elk plan begint met objectieve data — bewegingsscreening, lichaamssamenstelling en optioneel een VO2 max- of lactaattest. Vervolgens bouwen we periodiseerde kracht- en conditieblokken rond je echte cijfers en testen we elke 8–12 weken opnieuw, zodat vooruitgang meetbaar is, niet aangenomen."
+        },
+        {
+          "q": "Hoeveel sessies per week heb ik nodig voor resultaten?",
+          "a": "De meeste fitnessliefhebbers zien duidelijke vooruitgang met 2 sessies per week gecombineerd met 1–2 zelfstandige trainingen. Wedstrijdatleten trainen doorgaans 3–5 keer per week, met een mix van kracht, conditie en sportspecifiek werk. We stemmen het volume af op je herstelvermogen en doelen."
+        },
+        {
+          "q": "Kan ik online personal training bij Valorform doen?",
+          "a": "Ja. We bieden 1:1-coaching persoonlijk in onze studio in München en volledig online wereldwijd, met live videosessies, techniekcontroles en periodiseerde programma's rechtstreeks op je telefoon."
+        }
+      ],
+      "priceNotFound": "Prijs niet gevonden"
+    },
     "gymPlusOne": "Gym + één extra",
     "completePackage": "Compleet Pakket",
     "inPersonBenefits": "Persoonlijke training op aanvraag",
@@ -529,7 +546,214 @@
     "vo2Impact": "Met VO2 Max testen stellen we gepersonaliseerde trainingszones vast die ervoor zorgen dat je met de juiste intensiteit traint voor je doelen.",
     "evaluationDescription": "Een grondige initiële beoordeling die je huidige fitnessniveau, bewegingskwaliteit, fysieke sterke en zwakke punten en algehele trainingsgereedheid evalueert. Deze evaluatie vormt de basis voor het creëren van een gepersonaliseerd programma afgestemd op jouw doelen.",
     "evaluationBenefits": "Identificeert spieronevenwichtigheden, mobiliteitsbeperkingen en zwakke punten voordat ze tot blessures leiden. Stelt een duidelijke basislijn vast zodat vooruitgang objectief gemeten kan worden. Helpt bij het matchen van de juiste trainingsintensiteit en programmastructuur.",
-    "evaluationImpact": "Een goede evaluatie zorgt ervoor dat je trainingsplan is gebaseerd op nauwkeurige gegevens in plaats van giswerk. Dit leidt tot snellere vooruitgang, minder blessures en een programma dat meegroeit met je ontwikkeling."
+    "evaluationImpact": "Een goede evaluatie zorgt ervoor dat je trainingsplan is gebaseerd op nauwkeurige gegevens in plaats van giswerk. Dit leidt tot snellere vooruitgang, minder blessures en een programma dat meegroeit met je ontwikkeling.",
+    "evaluation": {
+      "faqTitle": "Veelgestelde vragen over prestatie-evaluatie",
+      "faqs": [
+        {
+          "q": "Wat is een sportieve prestatie-evaluatie?",
+          "a": "Het is een gestructureerde nulmeting — gezondheidsintake, bewegingsscreening, lichaamssamenstelling en belangrijke kracht- of conditie-benchmarks — waarmee een trainingsplan wordt opgebouwd op basis van echte data in plaats van giswerk."
+        },
+        {
+          "q": "Voor wie is de prestatie-evaluatie bedoeld?",
+          "a": "Voor iedereen die aan een nieuw trainingsblok begint: fitnessliefhebbers die een duidelijk startpunt willen, voetballers die zich op een seizoen voorbereiden, of wedstrijdatleten die objectieve uitgangswaarden nodig hebben vóór periodisering."
+        },
+        {
+          "q": "Hoe lang duurt de evaluatie en wat krijg ik?",
+          "a": "De sessie duurt ongeveer 60 minuten in onze studio in München. Je krijgt een schriftelijk rapport met bewegingskwaliteit, lichaamssamenstelling, basiswaarden en een geprioriteerd stappenplan afgestemd op je doelen."
+        },
+        {
+          "q": "Hoe vaak moet ik de evaluatie herhalen?",
+          "a": "Elke 3–4 maanden, of aan het begin van een nieuwe trainingsfase. Alleen door dezelfde waarden opnieuw te testen, bewijs je of je trainingsblok werkte en kalibreer je het volgende."
+        }
+      ]
+    },
+    "fatAnalysis": {
+      "faqTitle": "Vetpercentage-analyse FAQ — meting, richtwaarden & opvolging",
+      "faqs": [
+        {
+          "q": "Hoe wordt het lichaamsvetpercentage nauwkeurig gemeten?",
+          "a": "De nauwkeurigste veldmethoden combineren huidplooimetingen op meerdere plaatsen met bio-elektrische impedantieanalyse (BIA) en omtrekmetingen. Bij onze vetpercentage-analyse in München vergelijken we alle drie de methoden en passen we populatiespecifieke formules toe (Jackson-Pollock 7-punts voor atleten) om een resultaat binnen ±2% van de DEXA-gouden standaard te leveren."
+        },
+        {
+          "q": "Wat is een gezond vetpercentage voor mannen en vrouwen?",
+          "a": "Bij mannen ligt essentieel vet op 2–5%, atleten 6–13%, fitnessrange 14–17% en gemiddeld 18–24%. Bij vrouwen ligt essentieel vet op 10–13%, atletes 14–20%, fitnessrange 21–24% en gemiddeld 25–31%. Duur- en physique-atleten mikken tijdens wedstrijdfases vaak op de onderkant van de atletenrange."
+        },
+        {
+          "q": "Hoe vaak moet ik mijn lichaamssamenstelling opnieuw testen?",
+          "a": "Voor actieve klanten die vet willen verliezen of spiermassa willen opbouwen, raden we elke 4–6 weken een hertest aan. Dit interval is lang genoeg om meetbare verandering te tonen, maar kort genoeg om voeding en training bij te sturen voordat een plateau optreedt. Meet altijd op hetzelfde tijdstip en in dezelfde hydratatietoestand voor betrouwbare trenddata."
+        }
+      ]
+    },
+    "footballTraining": {
+      "faqTitle": "Veelgestelde vragen over voetbaltraining",
+      "faqs": [
+        {
+          "q": "Voor wie is de individuele voetbalcoaching van Valorform in München bedoeld?",
+          "a": "Wij trainen amateur- en semi-professionele voetballers van alle leeftijden — van jeugdspelers die basisvaardigheden opbouwen tot volwassen amateurs die zich voorbereiden op het seizoen in de Kreisliga of Bezirksliga. Sessies lopen 1:1 (Solo), 1:2 (Dual), 1:3 (Trio) of als Striker-Pro-pakketten, afhankelijk van je focus en budget."
+        },
+        {
+          "q": "Wat omvat een typische individuele voetbaltrainingssessie?",
+          "a": "Elke sessie van 45 minuten combineert technisch werk (balcontrole, passen, afwerking), positiespecifieke tactische oefeningen, plus snelheid, wendbaarheid en herhaalde sprintconditie. Elk trainingsblok wordt gepland rond je wedstrijdschema en herzien op basis van opnieuw geteste fysieke benchmarks, zodat vooruitgang meetbaar is, niet gegokt."
+        },
+        {
+          "q": "Hoe vaak moet ik trainen om echt beter te worden als voetballer?",
+          "a": "Voor zichtbare technische en atletische vooruitgang raden we 1–2 individuele sessies per week aan naast je teamtraining. Dat volume is genoeg om gewoontes bij te schaven, sportspecifieke snelheid op te bouwen en de wedstrijdfitheid te verhogen zonder de benen te overbelasten voor weekendwedstrijden."
+        },
+        {
+          "q": "Kan voetbalcoaching me helpen gescout te worden of naar een hogere liga te stijgen?",
+          "a": "Ja — veel van onze amateurspelers gebruiken gerichte 1:1-blokken om een specifieke zwakte (afwerking, eerste aanname, sprintsnelheid) te verbeteren vóór proeftrainingen. We filmen sessies, vergelijken je waarden met ligagemiddelden en bouwen een presentabel vaardighedenprofiel dat je aan scouts kunt tonen."
+        },
+        {
+          "q": "Combineren jullie voetbalcoaching met prestatietesten?",
+          "a": "Absoluut. De meeste spelers combineren coaching met een VO2 max- en lactaattest om hun aerobe basis op te bouwen voor wedstrijden van 90 minuten, plus een vetanalyse om gewicht en de kracht-gewichtverhouding tijdens het seizoen te beheren. Zo wordt training van generiek naar volledig datagedreven."
+        }
+      ],
+      "priceNotFound": "Prijs niet gevonden",
+      "addedToCart": "Voetbal {{name}} toegevoegd aan winkelwagen!",
+      "sessionsHeading": "Voetbaltrainingssessies",
+      "sessionsDescription": "Persoonlijke 1-op-1 voetbalcoaching afgestemd op jouw doelen. De training richt zich op wat jij wilt verbeteren, gecombineerd met onze professionele adviezen om je ontwikkeling te maximaliseren. Beschikbaar als individuele sessies of train met een partner/groep voor meer waarde.",
+      "perSession": "/sessie",
+      "addToCart": "Toevoegen aan winkelwagen",
+      "viewAllPricing": "Bekijk alle prijzen & pakketten",
+      "needTeamPlans": "Trainingsplannen voor teams nodig?",
+      "viewTeamOptions": "Bekijk teamopties",
+      "notSureWhich": "Niet zeker welk programma bij jou past?",
+      "takeQuestionnaire": "Doe onze vragenlijst",
+      "soloAthlete": "Solo-atleet",
+      "dualForce": "Dual Force (2)",
+      "eliteTrio": "Elite Trio (3)",
+      "strikerSpecial": "Striker Special"
+    },
+    "fullBodyWeight": {
+      "faqTitle": "Lichaamsgewicht FAQ — meting, nauwkeurigheid & gezonde bereiken",
+      "faqs": [
+        {
+          "q": "Wat is een volledige lichaamsgewichtmeting?",
+          "a": "Een volledige lichaamsgewichtmeting meet het totale lichaamsgewicht plus lichaamssamenstelling — vetmassa, vetvrije massa, hydratatie en metabole basiswaarden — zodat je precies weet wat het getal op de weegschaal echt betekent."
+        },
+        {
+          "q": "Hoe nauwkeurig is jullie lichaamsgewichttest?",
+          "a": "We gebruiken medisch gekalibreerde weegschalen en bio-elektrische impedantie, gecontroleerd met omtrekgegevens. Resultaten zijn herhaalbaar binnen ±0,1 kg voor gewicht en binnen ±2% voor vetpercentageschattingen vergeleken met DEXA."
+        },
+        {
+          "q": "Wat is een gezond lichaamsgewichtbereik?",
+          "a": "Gezonde bereiken hangen af van lengte, leeftijd, geslacht, spiermassa en sport. Voor volwassenen geldt een BMI van 18,5–24,9 als algemene richtlijn, maar atleten zitten vaak hoger door extra vetvrije massa. We interpreteren je waarden in context, niet geïsoleerd."
+        },
+        {
+          "q": "Hoe vaak moet ik mijn lichaamsgewicht opnieuw testen?",
+          "a": "Voor algemene opvolging is elke 4–6 weken ideaal. Tijdens een gerichte vetverlies- of spieropbouwfase geeft elke 2–4 weken zinvolle trenddata zonder overmatig te reageren op normale dagelijkse schommelingen."
+        },
+        {
+          "q": "Moet ik me voorbereiden op een lichaamsgewichttest?",
+          "a": "Ja. Vermijd 12–24 uur van tevoren zware maaltijden, alcohol en intensieve inspanning, ga naar het toilet en test elke keer op hetzelfde tijdstip. Consistente voorbereiding maakt trendvergelijkingen betrouwbaar."
+        }
+      ]
+    },
+    "lactateTest": {
+      "faqTitle": "Veelgestelde vragen over de lactaattest",
+      "faqs": [
+        {
+          "q": "Wat vertelt een lactaatdrempeltest mij?",
+          "a": "Het onthult twee cruciale trainingszones: je aerobe drempel (LT1, het tempo dat je uren kunt volhouden) en je anaerobe drempel (LT2, het tempo waarboven lactaat snel ophoopt). Beide zijn essentieel om uithoudingsvermogen op te bouwen zonder overtraining — vooral voor lopers, wielrenners en voetballers in München."
+        },
+        {
+          "q": "Hoe wordt de lactaattest bij Valorform München uitgevoerd?",
+          "a": "Je doorloopt een stapsgewijs protocol op een loopband of ergometer. Elke 3–4 minuten nemen we een kleine vingertopbloedmonster om lactaat te meten. We tekenen de curve, bepalen LT1 en LT2, en geven je gepersonaliseerde hartslag- en tempozones op basis van echte fysiologie, niet formules."
+        },
+        {
+          "q": "Hoe vaak moet ik mijn lactaatdrempel opnieuw testen?",
+          "a": "Elke 8–12 weken. Drempels verschuiven naarmate je traint, dus door opnieuw te testen blijven je zones nauwkeurig en kun je objectief meten of je trainingsblok heeft gewerkt. Combineer met een nieuwe VO2 max-test voor een volledig aeroob beeld."
+        }
+      ]
+    },
+    "nutrition": {
+      "faqTitle": "Veelgestelde vragen over voedingscoaching",
+      "faqs": [
+        {
+          "q": "Hoe werkt sportvoedingscoaching bij Valorform München?",
+          "a": "We beginnen met een volledige intake — trainingsbelasting, lichaamssamenstelling, voedingsvoorkeuren, medische voorgeschiedenis — en bouwen vervolgens een periodiseerd voedingsplan afgestemd op je trainingsblokken. Coaching is 1:1 in München of online, met wekelijkse check-ins en maandelijkse bijstelling."
+        },
+        {
+          "q": "Kan voedingscoaching me helpen vet te verliezen zonder prestatieverlies?",
+          "a": "Ja. We combineren een mild calorietekort met voldoende eiwit (doorgaans 1,8–2,2 g/kg) en periodiseerde koolhydraatinname rond trainingssessies, zodat je spiermassa en aerobe prestaties behoudt terwijl je lichaamsvet vermindert."
+        },
+        {
+          "q": "Combineren jullie voedingscoaching met tests voor lichaamssamenstelling en VO2 max?",
+          "a": "Absoluut. Voeding werkt het best met objectieve feedback — we raden aan om doorlopende coaching te combineren met driemaandelijkse hertests van lichaamssamenstelling en, voor duursporters, een nieuwe VO2 max- of lactaattest om te bevestigen dat je voeding de training ondersteunt."
+        }
+      ],
+      "priceNotFound": "Prijs niet gevonden"
+    },
+    "performanceDiagnostic": {
+      "faqTitle": "Veelgestelde vragen over prestatiediagnostiek",
+      "faqs": [
+        {
+          "q": "Wat is een volledige prestatiediagnostiek?",
+          "a": "Een complete sportieve prestatietest — VO2 max, lactaatdrempels, kracht-, vermogens- en snelheidsbenchmarks — gecombineerd in één rapport met trainingszones en een periodiseerd plan afgestemd op jouw sport."
+        },
+        {
+          "q": "Wie heeft baat bij een prestatiediagnostiek in München?",
+          "a": "Duursporters, voetballers, triatleten en serieuze fitnessliefhebbers die objectieve data hun training willen laten sturen in plaats van generieke sjablonen of horlogeschattingen."
+        },
+        {
+          "q": "Wat is het verschil tussen een diagnostiek en een enkele test zoals VO2 max of lactaat?",
+          "a": "Een enkele test beantwoordt één vraag. Een volledige diagnostiek combineert aerobe, metabole en neuromusculaire testen zodat we kunnen zien hoe je motor, kracht en snelheid samenwerken — en zones kunnen voorschrijven die met alle drie rekening houden."
+        },
+        {
+          "q": "Hoe vaak moet ik opnieuw testen?",
+          "a": "Elke 8–12 weken tussen trainingsblokken. Door hetzelfde protocol opnieuw te testen, bevestig je of het plan werkte en krijgen we data om het volgende blok te kalibreren op basis van feiten, niet gevoelens."
+        }
+      ]
+    },
+    "psychology": {
+      "faqTitle": "Veelgestelde vragen over sportpsychologie",
+      "faqs": [
+        {
+          "q": "Wat is sportpsychologie-coaching?",
+          "a": "Gestructureerde 1:1-coaching die mentale vaardigheden traint — focus, zelfvertrouwen, spanningsregulatie, zelfspraak en routines vóór wedstrijden — op dezelfde manier als fysieke kwaliteiten worden getraind: beoordeeld, geoefend en geëvalueerd."
+        },
+        {
+          "q": "Wie heeft baat bij sportpsychologie?",
+          "a": "Iedereen wiens prestaties beperkt worden door zenuwen, inconsistentie of motivatiedips: wedstrijdatleten op speeldag, fitnessliefhebbers die vastzitten op een plateau, of voetballers die zich voorbereiden op proeftrainingen en wedstrijden onder hoge druk."
+        },
+        {
+          "q": "Hoe wordt sportpsychologie bij Valorform aangeboden?",
+          "a": "Sessies vinden 1:1 plaats in onze studio in München of wereldwijd via beveiligde video. Elk blok omvat een intake, een plan voor mentale vaardigheden, wekelijkse oefentaken en maandelijkse evaluaties om meetbare verandering te volgen."
+        },
+        {
+          "q": "Hoeveel sessies heb ik nodig om resultaten te zien?",
+          "a": "De meeste klanten merken binnen 4–6 wekelijkse sessies een scherpere focus en rustigere routines vóór de wedstrijd. Dieper werk aan zelfvertrouwen, identiteit of herstel van tegenslagen duurt doorgaans 8–12 weken."
+        }
+      ]
+    },
+    "vo2Max": {
+      "faqTitle": "VO2 Max FAQ — berekenen en bepalen van maximale VO2-waarden",
+      "faqs": [
+        {
+          "q": "Hoe bepaal je VO2 max?",
+          "a": "De gouden standaard om VO2 max te bepalen is een stapsgewijze inspanningstest op een loopband of fiets met een metabole kar die ademhaling-voor-ademhaling zuurstofverbruik meet totdat VO2 een plateau bereikt. Precies dat meet onze VO2 max-test in München."
+        },
+        {
+          "q": "Hoe bereken je VO2 max op basis van de Coopertest?",
+          "a": "De 12-minuten Cooperloop schat VO2 max met de formule: VO2 max (ml/kg/min) = (afstand in meters − 504,9) / 44,73. Voorbeeld: 2.800 m in 12 minuten geeft ≈ 51,3 ml/kg/min."
+        },
+        {
+          "q": "Wat is een goede VO2 max-score per leeftijd?",
+          "a": "Ongetrainde volwassenen scoren doorgaans 30–40 ml/kg/min (mannen) en 25–35 (vrouwen). Getrainde recreatieve atleten bereiken 45–55. Elite duursporters overschrijden 70 ml/kg/min."
+        },
+        {
+          "q": "Hoe lang duurt een VO2 max-test?",
+          "a": "Reken op 45–60 minuten: 10 min uitleg en warming-up, 8–15 min stapsgewijze test, daarna een terugkoppeling met je persoonlijke trainingszones."
+        },
+        {
+          "q": "Kan ik mijn VO2 max verbeteren?",
+          "a": "Ja. Een mix van lange zone-2-sessies en korte intervallen van 3–5 minuten op 90–95% HFmax verhoogt VO2 max doorgaans met 10–20% in 8–12 weken bij ongetrainde personen, en met 3–8% bij getrainde atleten."
+        }
+      ],
+      "newToVo2": "Nieuw met VO₂ max?",
+      "readGuide": "Lees onze volledige VO2 max-gids — Coopertest, berekening & hoe je je maximale VO2-waarde verbetert"
+    }
   },
   "common": {
     "month": "Maand",

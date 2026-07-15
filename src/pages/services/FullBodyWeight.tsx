@@ -20,34 +20,12 @@ import {
 } from "@/components/ui/accordion";
 import { FullBodyWeightPillars } from "@/components/FullBodyWeightPillars";
 
-const fullBodyWeightFaqs = [
-  {
-    q: "What is a full body weight assessment?",
-    a: "A full body weight assessment measures total body weight plus body composition — fat mass, lean mass, hydration and metabolic baseline — so you know exactly what the number on the scale really means.",
-  },
-  {
-    q: "How accurate is your body weight test?",
-    a: "We use medical-grade calibrated scales and bioelectrical impedance cross-checked with circumference data. Results are repeatable within ±0.1 kg for weight and within ±2% for body-fat estimates compared with DEXA.",
-  },
-  {
-    q: "What is a healthy body weight range?",
-    a: "Healthy ranges depend on height, age, sex, muscle mass and sport. For adults, BMI 18.5–24.9 is a general guide, but athletes often sit higher because of extra lean mass. We interpret your numbers in context, not in isolation.",
-  },
-  {
-    q: "How often should I retest my body weight?",
-    a: "For general tracking, every 4–6 weeks is ideal. During a targeted fat-loss or muscle-gain phase, every 2–4 weeks gives meaningful trend data without over-reacting to normal daily fluctuations.",
-  },
-  {
-    q: "Should I prepare before a body weight test?",
-    a: "Yes. Avoid heavy meals, alcohol and intense exercise for 12–24 hours beforehand, use the bathroom, and test at the same time of day each visit. Consistent preparation makes trend comparisons reliable.",
-  },
-];
-
 const FullBodyWeight = () => {
   const { t } = useTranslation();
   const { addItem } = useCart();
   const { toast } = useToast();
   const { formatPrice } = useCurrencyFormat();
+  const fullBodyWeightFaqs = t("servicePages.fullBodyWeight.faqs", { returnObjects: true }) as { q: string; a: string }[];
 
   const handleAddToCart = () => {
     addItem({
@@ -170,7 +148,7 @@ const FullBodyWeight = () => {
 
         <div className="max-w-4xl mx-auto mt-10 px-4">
           <h2 className="text-3xl font-bold mb-4 text-foreground">
-            Full Body Weight FAQ — Assessment, Accuracy &amp; Healthy Ranges
+            {t("servicePages.fullBodyWeight.faqTitle")}
           </h2>
           <Accordion type="single" collapsible className="w-full mb-8">
             {fullBodyWeightFaqs.map((f, i) => (

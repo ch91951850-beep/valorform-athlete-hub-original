@@ -20,34 +20,12 @@ import {
 } from "@/components/ui/accordion";
 import { TestingDayTimeline } from "@/components/TestingDayTimeline";
 
-const vo2Faqs = [
-  {
-    q: "How do you determine VO2 max?",
-    a: "The gold-standard way to determine VO2 max is a graded exercise test on a treadmill or bike with a metabolic cart that samples breath-by-breath oxygen consumption until VO2 plateaus. That is exactly what our Munich VO2 max test measures.",
-  },
-  {
-    q: "How do you calculate VO2 max from the Cooper test?",
-    a: "The Cooper 12-minute run estimates VO2 max with the formula: VO2 max (ml/kg/min) = (distance in metres − 504.9) / 44.73. Example: 2 800 m in 12 minutes gives ≈ 51.3 ml/kg/min.",
-  },
-  {
-    q: "What is a good VO2 max score by age?",
-    a: "Untrained adults typically score 30–40 ml/kg/min (men) and 25–35 (women). Trained recreational athletes reach 45–55. Elite endurance athletes exceed 70 ml/kg/min.",
-  },
-  {
-    q: "How long does a VO2 max test take?",
-    a: "Plan for 45–60 minutes: 10 min briefing and warm-up, 8–15 min graded test, then debrief with your personalised training zones.",
-  },
-  {
-    q: "Can I improve my VO2 max?",
-    a: "Yes. A mix of long zone-2 sessions and short 3–5 min intervals at 90–95% HRmax typically raises VO2 max by 10–20% in 8–12 weeks for untrained individuals, and 3–8% for trained athletes.",
-  },
-];
-
 const VO2Max = () => {
   const { t } = useTranslation();
   const { addItem } = useCart();
   const { toast } = useToast();
   const { formatPrice } = useCurrencyFormat();
+  const vo2Faqs = t("servicePages.vo2Max.faqs", { returnObjects: true }) as { q: string; a: string }[];
 
   const handleAddToCart = () => {
     addItem({
@@ -171,7 +149,7 @@ const VO2Max = () => {
 
         <div className="max-w-4xl mx-auto mt-10">
           <h2 className="text-3xl font-bold mb-4 text-foreground">
-            VO2 Max FAQ — Calculating &amp; Determining Max VO2 Levels
+            {t("servicePages.vo2Max.faqTitle")}
           </h2>
           <Accordion type="single" collapsible className="w-full mb-8">
             {vo2Faqs.map((f, i) => (
@@ -183,9 +161,9 @@ const VO2Max = () => {
           </Accordion>
 
           <p className="text-muted-foreground text-center">
-            New to VO₂ max?{" "}
+            {t("servicePages.vo2Max.newToVo2")}{" "}
             <a href="/guides/vo2-max" className="text-primary font-semibold underline">
-              Read our full VO2 max guide — Cooper test, calculation &amp; how to improve max VO2 levels
+              {t("servicePages.vo2Max.readGuide")}
             </a>
             .
           </p>

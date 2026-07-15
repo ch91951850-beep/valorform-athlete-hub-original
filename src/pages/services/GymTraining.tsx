@@ -16,30 +16,16 @@ import { SeoLongform } from "@/components/SeoLongform";
 import { ServiceFaq } from "@/components/ServiceFaq";
 import { GymTrainingPillars } from "@/components/GymTrainingPillars";
 
-const gymFaqs = [
-  {
-    q: "What makes Valorform's personal training in Munich science-based?",
-    a: "Every plan starts with objective data — movement screen, body composition and optionally VO2 max or lactate testing. We then build periodised strength and conditioning blocks around your real numbers, and retest every 8–12 weeks so progress is measurable, not assumed.",
-  },
-  {
-    q: "How many sessions per week do I need to see results?",
-    a: "Most fitness enthusiasts see clear progress with 2 sessions per week combined with 1–2 self-guided workouts. Competitive athletes typically train 3–5 times per week, mixing strength, conditioning and sport-specific work. We tailor volume to your recovery capacity and goals.",
-  },
-  {
-    q: "Can I do personal training with Valorform online?",
-    a: "Yes. We deliver 1:1 coaching in-person at our Munich studio and fully online worldwide, with live video sessions, form checks and periodised programmes delivered through your phone.",
-  },
-];
-
 const GymTraining = () => {
   const { t } = useTranslation();
   const { addItem } = useCart();
   const { formatPrice } = useCurrencyFormat();
+  const gymFaqs = t("servicePages.gymTraining.faqs", { returnObjects: true }) as { q: string; a: string }[];
 
   const handleAddToCart = (packType: string, duration: string, price: string) => {
     const priceId = STRIPE_PRICES.fitness[packType]?.[duration];
     if (!priceId) {
-      toast.error("Price not found");
+      toast.error(t("servicePages.gymTraining.priceNotFound"));
       return;
     }
     
@@ -244,7 +230,7 @@ const GymTraining = () => {
 
       <SeoLongform ns="gymTraining" />
 
-      <ServiceFaq items={gymFaqs} idPrefix="gym" />
+      <ServiceFaq title={t("servicePages.gymTraining.faqTitle")} items={gymFaqs} idPrefix="gym" />
 
       <ScrollToTop />
       <Footer />

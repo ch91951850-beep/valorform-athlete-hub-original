@@ -15,29 +15,11 @@ import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 import { EvaluationPillars } from "@/components/EvaluationPillars";
 import { ServiceFaq } from "@/components/ServiceFaq";
 
-const evaluationFaqs = [
-  {
-    q: "What is a sports performance evaluation?",
-    a: "It's a structured baseline assessment — health intake, movement screen, body composition and key strength or conditioning benchmarks — used to build a training plan on real data instead of guesswork.",
-  },
-  {
-    q: "Who is the performance evaluation for?",
-    a: "Anyone starting a new training block: fitness enthusiasts wanting a clear starting point, footballers preparing for a season, or competitive athletes needing objective baselines before periodized coaching.",
-  },
-  {
-    q: "How long does the evaluation take and what do I get?",
-    a: "The session lasts roughly 60 minutes in our Munich studio. You leave with a written report covering movement quality, body composition, baseline metrics and a prioritized next-step plan matched to your goals.",
-  },
-  {
-    q: "How often should I redo the evaluation?",
-    a: "Every 3–4 months, or at the start of a new training phase. Retesting the same metrics is the only way to prove your training block worked and to recalibrate the next one.",
-  },
-];
-
 const Evaluation = () => {
   const { t } = useTranslation();
   const { addItem } = useCart();
   const { formatPrice } = useCurrencyFormat();
+  const evaluationFaqs = t("servicePages.evaluation.faqs", { returnObjects: true }) as { q: string; a: string }[];
 
   const handleAddToCart = () => {
     addItem({
@@ -160,7 +142,7 @@ const Evaluation = () => {
         </div>
       </div>
 
-      <ServiceFaq items={evaluationFaqs} idPrefix="evaluation" />
+      <ServiceFaq title={t("servicePages.evaluation.faqTitle")} items={evaluationFaqs} idPrefix="evaluation" />
 
       <ScrollToTop />
       <Footer />

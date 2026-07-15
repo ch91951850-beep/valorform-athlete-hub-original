@@ -15,29 +15,11 @@ import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 import { PsychologyPillars } from "@/components/PsychologyPillars";
 import { ServiceFaq } from "@/components/ServiceFaq";
 
-const psychologyFaqs = [
-  {
-    q: "What is sport psychology coaching?",
-    a: "Structured 1:1 coaching that trains mental skills — focus, confidence, arousal control, self-talk and pre-competition routines — the same way physical qualities are trained: assessed, practiced and reviewed.",
-  },
-  {
-    q: "Who benefits from sport psychology?",
-    a: "Anyone whose performance is capped by nerves, inconsistency or motivation dips: competitive athletes on match day, fitness enthusiasts stuck in a plateau, or footballers preparing for high-pressure trials and games.",
-  },
-  {
-    q: "How is sport psychology delivered at Valorform?",
-    a: "Sessions run 1:1 in our Munich studio or via secure video worldwide. Each block includes an intake, a mental-skills plan, weekly practice tasks and monthly reviews to track measurable change.",
-  },
-  {
-    q: "How many sessions do I need to see results?",
-    a: "Most clients notice sharper focus and calmer pre-performance routines within 4–6 weekly sessions. Deeper work on confidence, identity or recovery from setbacks typically runs 8–12 weeks.",
-  },
-];
-
 const Psychology = () => {
   const { t } = useTranslation();
   const { addItem } = useCart();
   const { formatPrice } = useCurrencyFormat();
+  const psychologyFaqs = t("servicePages.psychology.faqs", { returnObjects: true }) as { q: string; a: string }[];
 
   const handleAddToCart = () => {
     const priceId = SERVICE_PRICES["psychology-session"];
@@ -168,7 +150,7 @@ const Psychology = () => {
         </div>
       </div>
 
-      <ServiceFaq items={psychologyFaqs} idPrefix="psychology" />
+      <ServiceFaq title={t("servicePages.psychology.faqTitle")} items={psychologyFaqs} idPrefix="psychology" />
 
       <ScrollToTop />
       <Footer />

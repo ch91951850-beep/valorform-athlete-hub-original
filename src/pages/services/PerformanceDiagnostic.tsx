@@ -15,30 +15,12 @@ import { ComingSoonButton } from "@/components/ComingSoonButton";
 import { PerformanceDiagnosticPillars } from "@/components/PerformanceDiagnosticPillars";
 import { ServiceFaq } from "@/components/ServiceFaq";
 
-const performanceDiagnosticFaqs = [
-  {
-    q: "What is a full performance diagnostic?",
-    a: "A complete sports performance workup — VO2 max, lactate thresholds, strength, power and speed benchmarks — combined into one report with training zones and a periodized plan tailored to your sport.",
-  },
-  {
-    q: "Who benefits from a performance diagnostic in Munich?",
-    a: "Endurance athletes, footballers, triathletes and serious fitness enthusiasts who want objective data driving their training instead of generic templates or watch-based estimates.",
-  },
-  {
-    q: "How is a diagnostic different from a single test like VO2 max or lactate?",
-    a: "A single test answers one question. A full diagnostic combines aerobic, metabolic and neuromuscular testing so we can see how your engine, strength and speed interact — and prescribe zones that respect all three.",
-  },
-  {
-    q: "How often should I retest?",
-    a: "Every 8–12 weeks between training blocks. Retesting the same protocol confirms whether the plan worked and gives us the data to recalibrate the next block on facts, not feelings.",
-  },
-];
-
 const PerformanceDiagnostic = () => {
   const { t } = useTranslation();
   const { addItem } = useCart();
   const { toast } = useToast();
   const { formatPrice } = useCurrencyFormat();
+  const performanceDiagnosticFaqs = t("servicePages.performanceDiagnostic.faqs", { returnObjects: true }) as { q: string; a: string }[];
 
   const handleAddToCart = () => {
     addItem({
@@ -168,7 +150,7 @@ const PerformanceDiagnostic = () => {
         </div>
       </div>
 
-      <ServiceFaq items={performanceDiagnosticFaqs} idPrefix="performance-diagnostic" />
+      <ServiceFaq title={t("servicePages.performanceDiagnostic.faqTitle")} items={performanceDiagnosticFaqs} idPrefix="performance-diagnostic" />
 
       <ScrollToTop />
       <Footer />
