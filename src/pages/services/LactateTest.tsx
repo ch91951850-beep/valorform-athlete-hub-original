@@ -15,26 +15,12 @@ import { ComingSoonButton } from "@/components/ComingSoonButton";
 import { ServiceFaq } from "@/components/ServiceFaq";
 import { LactateTestPillars } from "@/components/LactateTestPillars";
 
-const lactateFaqs = [
-  {
-    q: "What does a lactate threshold test tell me?",
-    a: "It reveals two critical training zones: your aerobic threshold (LT1, the pace you can hold for hours) and your anaerobic threshold (LT2, the pace beyond which lactate accumulates fast). Both are essential to build endurance without overtraining — especially for runners, cyclists and footballers in Munich.",
-  },
-  {
-    q: "How is the lactate test performed at Valorform Munich?",
-    a: "You perform a graded step protocol on a treadmill or ergometer. Every 3–4 minutes we take a tiny fingertip blood sample to measure lactate. We plot the curve, identify LT1 and LT2, and give you personalised heart-rate and pace zones based on real physiology, not formulas.",
-  },
-  {
-    q: "How often should I retest my lactate threshold?",
-    a: "Every 8–12 weeks. Thresholds shift as you train, so retesting keeps your zones accurate and lets you objectively measure whether your training block worked. Combine with a VO2 max retest for a full aerobic snapshot.",
-  },
-];
-
 const LactateTest = () => {
   const { t } = useTranslation();
   const { addItem } = useCart();
   const { toast } = useToast();
   const { formatPrice } = useCurrencyFormat();
+  const lactateFaqs = t("servicePages.lactateTest.faqs", { returnObjects: true }) as { q: string; a: string }[];
 
   const handleAddToCart = () => {
     addItem({
@@ -167,7 +153,7 @@ const LactateTest = () => {
         </div>
       </div>
 
-      <ServiceFaq items={lactateFaqs} idPrefix="lactate" />
+      <ServiceFaq title={t("servicePages.lactateTest.faqTitle")} items={lactateFaqs} idPrefix="lactate" />
 
       <ScrollToTop />
       <Footer />

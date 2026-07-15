@@ -503,7 +503,24 @@
     "seriousAboutPerformance": "Poważnie podchodzisz do wydajności?",
     "includeInPlan": "Dołącz do planu miesięcznego dla kompleksowego rozwoju",
     "getBestValue": "Uzyskaj najlepszą wartość z naszych kompleksowych programów miesięcznych",
-    "gymTraining": "Trening Siłowy",
+    "gymTraining": {
+      "faqTitle": "FAQ treningu siłowego",
+      "faqs": [
+        {
+          "q": "Co sprawia, że trening personalny Valorform w Monachium jest oparty na nauce?",
+          "a": "Każdy plan zaczyna się od obiektywnych danych — badania ruchu, składu ciała oraz opcjonalnie testu VO2 max lub testu mleczanowego. Następnie budujemy periodyzowane bloki siłowe i kondycyjne w oparciu o Twoje realne wartości i ponownie testujemy co 8–12 tygodni, aby postęp był mierzalny, a nie zakładany."
+        },
+        {
+          "q": "Ile sesji tygodniowo potrzebuję, aby zobaczyć rezultaty?",
+          "a": "Większość entuzjastów fitnessu widzi wyraźny postęp przy 2 sesjach tygodniowo w połączeniu z 1–2 samodzielnymi treningami. Sportowcy wyczynowi trenują zazwyczaj 3–5 razy w tygodniu, łącząc siłę, kondycję i pracę specyficzną dla sportu. Dostosowujemy objętość do Twoich możliwości regeneracji i celów."
+        },
+        {
+          "q": "Czy mogę odbywać trening personalny z Valorform online?",
+          "a": "Tak. Prowadzimy coaching 1:1 osobiście w naszym studio w Monachium oraz w pełni online na całym świecie, z sesjami wideo na żywo, korektą techniki i periodyzowanymi programami dostarczanymi na telefon."
+        }
+      ],
+      "priceNotFound": "Nie znaleziono ceny"
+    },
     "gymPlusOne": "Siłownia + Jeden",
     "completePackage": "Kompletny Pakiet",
     "inPersonBenefits": "Trening osobisty na życzenie",
@@ -529,7 +546,214 @@
     "vo2Impact": "Dzięki testom VO2 Max ustalamy spersonalizowane strefy treningowe, które zapewniają, że trenujesz z odpowiednią intensywnością dla twoich celów.",
     "evaluationDescription": "Dokładna wstępna ocena, która analizuje twój aktualny poziom sprawności, jakość ruchu, fizyczne mocne i słabe strony oraz ogólną gotowość do treningu. Ta ocena stanowi podstawę do stworzenia spersonalizowanego programu dostosowanego do twoich celów.",
     "evaluationBenefits": "Identyfikuje nierównowagę mięśniową, ograniczenia ruchomości i obszary słabości, zanim doprowadzą do kontuzji. Ustala jasną linię bazową, aby postępy mogły być mierzone obiektywnie. Pomaga dobrać odpowiednią intensywność treningu i strukturę programu.",
-    "evaluationImpact": "Prawidłowa ocena zapewnia, że plan treningowy jest oparty na dokładnych danych, a nie na domysłach. Prowadzi to do szybszego postępu, mniejszej liczby kontuzji i programu, który ewoluuje wraz z twoim rozwojem."
+    "evaluationImpact": "Prawidłowa ocena zapewnia, że plan treningowy jest oparty na dokładnych danych, a nie na domysłach. Prowadzi to do szybszego postępu, mniejszej liczby kontuzji i programu, który ewoluuje wraz z twoim rozwojem.",
+    "evaluation": {
+      "faqTitle": "FAQ dotyczące oceny wydolności",
+      "faqs": [
+        {
+          "q": "Czym jest ocena wydolności sportowej?",
+          "a": "To ustrukturyzowana ocena wyjściowa — wywiad zdrowotny, badanie ruchu, skład ciała oraz kluczowe testy siły i wytrzymałości — wykorzystywana do budowy planu treningowego opartego na realnych danych, a nie domysłach."
+        },
+        {
+          "q": "Dla kogo przeznaczona jest ocena wydolności?",
+          "a": "Dla każdego, kto rozpoczyna nowy blok treningowy: entuzjastów fitnessu chcących jasnego punktu wyjścia, piłkarzy przygotowujących się do sezonu lub sportowców wyczynowych potrzebujących obiektywnych wartości bazowych przed periodyzowanym treningiem."
+        },
+        {
+          "q": "Ile trwa ocena i co otrzymuję?",
+          "a": "Sesja trwa około 60 minut w naszym studio w Monachium. Otrzymujesz pisemny raport obejmujący jakość ruchu, skład ciała, wartości bazowe oraz plan kolejnych kroków dopasowany do Twoich celów."
+        },
+        {
+          "q": "Jak często powinienem powtarzać ocenę?",
+          "a": "Co 3–4 miesiące lub na początku nowej fazy treningowej. Ponowne testowanie tych samych parametrów to jedyny sposób, by udowodnić skuteczność bloku treningowego i skalibrować kolejny."
+        }
+      ]
+    },
+    "fatAnalysis": {
+      "faqTitle": "FAQ analizy tkanki tłuszczowej — pomiar, zakresy i śledzenie postępów",
+      "faqs": [
+        {
+          "q": "Jak dokładnie mierzy się procent tkanki tłuszczowej?",
+          "a": "Najdokładniejsze metody terenowe łączą pomiary fałdu skórnego w wielu punktach z analizą bioimpedancji elektrycznej (BIA) oraz pomiarami obwodów. W naszej analizie tkanki tłuszczowej w Monachium porównujemy wszystkie trzy metody, a następnie stosujemy równania specyficzne dla populacji (Jackson-Pollock 7-punktowy dla sportowców), aby uzyskać wynik z dokładnością ±2% w porównaniu ze złotym standardem DEXA."
+        },
+        {
+          "q": "Jaki jest zdrowy procent tkanki tłuszczowej dla mężczyzn i kobiet?",
+          "a": "U mężczyzn tłuszcz niezbędny wynosi 2–5%, u sportowców 6–13%, w zakresie fitness 14–17%, a średnio 18–24%. U kobiet tłuszcz niezbędny wynosi 10–13%, u sportsmenek 14–20%, w zakresie fitness 21–24%, a średnio 25–31%. Sportowcy wytrzymałościowi i sylwetkowi często celują w dolną granicę zakresu sportowego podczas faz startowych."
+        },
+        {
+          "q": "Jak często powinienem ponownie testować skład ciała?",
+          "a": "Aktywnym klientom dążącym do redukcji tłuszczu lub przyrostu masy mięśniowej zalecamy ponowny test co 4–6 tygodni. Ten odstęp jest wystarczająco długi, by pokazać wymierną zmianę, ale wystarczająco krótki, by skorygować dietę i trening przed wystąpieniem stagnacji. Zawsze mierz o tej samej porze dnia, w tym samym stanie nawodnienia, aby uzyskać wiarygodne dane trendu."
+        }
+      ]
+    },
+    "footballTraining": {
+      "faqTitle": "FAQ treningu piłkarskiego",
+      "faqs": [
+        {
+          "q": "Dla kogo przeznaczony jest indywidualny trening piłkarski Valorform w Monachium?",
+          "a": "Trenujemy piłkarzy amatorskich i półprofesjonalnych w każdym wieku — od młodych zawodników budujących podstawy po dorosłych amatorów przygotowujących się do sezonu Kreisliga lub Bezirksliga. Sesje odbywają się 1:1 (Solo), 1:2 (Dual), 1:3 (Trio) lub jako pakiety Striker-Pro, w zależności od celu i budżetu."
+        },
+        {
+          "q": "Co obejmuje typowa indywidualna sesja treningu piłkarskiego?",
+          "a": "Każda 45-minutowa sesja łączy pracę techniczną (kontrola piłki, podania, wykończenie), ćwiczenia taktyczne specyficzne dla pozycji oraz trening szybkości, zwinności i powtarzanych sprintów. Każdy blok treningowy jest periodyzowany wokół terminarza meczów i przebudowywany na podstawie ponownie testowanych wskaźników fizycznych, dzięki czemu postęp jest mierzalny, a nie zgadywany."
+        },
+        {
+          "q": "Jak często powinienem trenować, aby realnie poprawić swoje umiejętności piłkarskie?",
+          "a": "Aby uzyskać widoczne postępy techniczne i fizyczne, zalecamy 1–2 sesje indywidualne tygodniowo oprócz treningu zespołowego. Taka objętość wystarcza, by poprawić nawyki, zbudować szybkość specyficzną dla sportu i podnieść formę meczową bez przeciążania nóg przed weekendowymi meczami."
+        },
+        {
+          "q": "Czy trening piłkarski może pomóc mi zostać dostrzeżonym przez skautów lub awansować do wyższej ligi?",
+          "a": "Tak — wielu naszych zawodników amatorskich wykorzystuje ukierunkowane bloki 1:1, aby wyostrzyć konkretną słabość (wykończenie, pierwsze przyjęcie, szybkość sprintu) przed testami. Filmujemy sesje, porównujemy Twoje wskaźniki ze średnimi ligowymi i tworzymy profil umiejętności gotowy do pokazania skautom."
+        },
+        {
+          "q": "Czy łączycie trening piłkarski z testami wydolnościowymi?",
+          "a": "Oczywiście. Większość zawodników łączy trening z testem VO2 max i testem mleczanowym, aby zbudować bazę tlenową na 90-minutowe mecze, a także z analizą składu ciała, aby zarządzać wagą i stosunkiem siły do masy przez cały sezon. To zamienia trening z ogólnego na w pełni oparty na danych."
+        }
+      ],
+      "priceNotFound": "Nie znaleziono ceny",
+      "addedToCart": "Piłka nożna {{name}} dodana do koszyka!",
+      "sessionsHeading": "Sesje treningu piłkarskiego",
+      "sessionsDescription": "Spersonalizowany indywidualny trening piłkarski dopasowany do Twoich celów. Trening skupia się na tym, co chcesz poprawić, w połączeniu z naszymi profesjonalnymi sugestiami, aby zmaksymalizować Twój rozwój. Dostępny jako sesje indywidualne lub trening z partnerem/grupą dla lepszej wartości.",
+      "perSession": "/sesja",
+      "addToCart": "Dodaj do koszyka",
+      "viewAllPricing": "Zobacz wszystkie ceny i pakiety",
+      "needTeamPlans": "Potrzebujesz planów treningowych dla zespołu?",
+      "viewTeamOptions": "Zobacz opcje zespołowe",
+      "notSureWhich": "Nie jesteś pewien, który program jest dla Ciebie odpowiedni?",
+      "takeQuestionnaire": "Wypełnij naszą ankietę",
+      "soloAthlete": "Solo Athlete",
+      "dualForce": "Dual Force (2)",
+      "eliteTrio": "Elite Trio (3)",
+      "strikerSpecial": "Striker Special"
+    },
+    "fullBodyWeight": {
+      "faqTitle": "FAQ pomiaru masy ciała — ocena, dokładność i zdrowe zakresy",
+      "faqs": [
+        {
+          "q": "Czym jest pełna ocena masy ciała?",
+          "a": "Pełna ocena masy ciała mierzy całkowitą masę ciała oraz skład ciała — masę tłuszczową, beztłuszczową, nawodnienie i wartości metaboliczne — dzięki czemu wiesz dokładnie, co naprawdę oznacza liczba na wadze."
+        },
+        {
+          "q": "Jak dokładny jest test masy ciała?",
+          "a": "Używamy skalibrowanych wag medycznych oraz bioelektrycznej impedancji sprawdzonej z danymi obwodowymi. Wyniki są powtarzalne z dokładnością do ±0,1 kg dla wagi i ±2% dla szacunków tkanki tłuszczowej w porównaniu z DEXA."
+        },
+        {
+          "q": "Jaki jest zdrowy zakres masy ciała?",
+          "a": "Zdrowe zakresy zależą od wzrostu, wieku, płci, masy mięśniowej i sportu. Dla dorosłych BMI 18,5–24,9 jest ogólną wytyczną, ale sportowcy często mają wyższe wartości ze względu na dodatkową masę beztłuszczową. Interpretujemy Twoje wyniki w kontekście, a nie w izolacji."
+        },
+        {
+          "q": "Jak często powinienem ponownie testować masę ciała?",
+          "a": "Do ogólnego monitorowania idealne jest co 4–6 tygodni. Podczas ukierunkowanej fazy redukcji tłuszczu lub przyrostu mięśni co 2–4 tygodnie daje wiarygodne dane trendu bez nadmiernej reakcji na normalne dzienne wahania."
+        },
+        {
+          "q": "Czy powinienem się przygotować przed testem masy ciała?",
+          "a": "Tak. Unikaj ciężkich posiłków, alkoholu i intensywnych ćwiczeń przez 12–24 godziny wcześniej, skorzystaj z toalety i testuj o tej samej porze dnia za każdym razem. Spójne przygotowanie sprawia, że porównania trendów są wiarygodne."
+        }
+      ]
+    },
+    "lactateTest": {
+      "faqTitle": "FAQ testu mleczanowego",
+      "faqs": [
+        {
+          "q": "Co mówi mi test progu mleczanowego?",
+          "a": "Ujawnia dwie kluczowe strefy treningowe: próg tlenowy (LT1, tempo, które możesz utrzymać godzinami) oraz próg beztlenowy (LT2, tempo, powyżej którego mleczan gromadzi się szybko). Obie są niezbędne do budowania wytrzymałości bez przetrenowania — szczególnie dla biegaczy, kolarzy i piłkarzy w Monachium."
+        },
+        {
+          "q": "Jak przeprowadzany jest test mleczanowy w Valorform Monachium?",
+          "a": "Wykonujesz protokół stopniowany na bieżni lub ergometrze. Co 3–4 minuty pobieramy niewielką próbkę krwi z opuszka palca, aby zmierzyć poziom mleczanu. Nanosimy krzywą, wyznaczamy LT1 i LT2 oraz podajemy spersonalizowane strefy tętna i tempa oparte na rzeczywistej fizjologii, a nie wzorach."
+        },
+        {
+          "q": "Jak często powinienem ponownie testować próg mleczanowy?",
+          "a": "Co 8–12 tygodni. Progi zmieniają się wraz z treningiem, więc ponowne testowanie utrzymuje dokładność stref i pozwala obiektywnie ocenić, czy blok treningowy zadziałał. Połącz z ponownym testem VO2 max dla pełnego obrazu wydolności tlenowej."
+        }
+      ]
+    },
+    "nutrition": {
+      "faqTitle": "FAQ dietetyki sportowej",
+      "faqs": [
+        {
+          "q": "Jak działa coaching żywieniowy sportowców w Valorform Monachium?",
+          "a": "Zaczynamy od pełnego wywiadu — obciążenia treningowego, składu ciała, preferencji żywieniowych, historii medycznej — a następnie budujemy periodyzowany plan żywieniowy dopasowany do Twoich bloków treningowych. Coaching odbywa się 1:1 w Monachium lub online, z cotygodniowymi kontrolami i comiesięczną rekalibracją."
+        },
+        {
+          "q": "Czy coaching żywieniowy może pomóc mi stracić tłuszcz bez utraty wydajności?",
+          "a": "Tak. Łączymy łagodny deficyt kaloryczny z odpowiednią ilością białka (zazwyczaj 1,8–2,2 g/kg) i periodyzowanym spożyciem węglowodanów wokół sesji treningowych, dzięki czemu zachowujesz masę mięśniową i wydolność tlenową podczas redukcji tkanki tłuszczowej."
+        },
+        {
+          "q": "Czy łączycie coaching żywieniowy z testami składu ciała i VO2 max?",
+          "a": "Oczywiście. Żywienie działa najlepiej z obiektywną informacją zwrotną — zalecamy łączenie bieżącego coachingu z kwartalnymi ponownymi testami składu ciała oraz, dla sportowców wytrzymałościowych, ponownym testem VO2 max lub mleczanowym, aby potwierdzić, że odżywianie wspiera trening."
+        }
+      ],
+      "priceNotFound": "Nie znaleziono ceny"
+    },
+    "performanceDiagnostic": {
+      "faqTitle": "FAQ diagnostyki wydolnościowej",
+      "faqs": [
+        {
+          "q": "Czym jest pełna diagnostyka wydolnościowa?",
+          "a": "Kompletne badanie wydolności sportowej — VO2 max, progi mleczanowe, siła, moc i szybkość — połączone w jeden raport ze strefami treningowymi i periodyzowanym planem dopasowanym do Twojego sportu."
+        },
+        {
+          "q": "Kto korzysta z diagnostyki wydolnościowej w Monachium?",
+          "a": "Sportowcy wytrzymałościowi, piłkarze, triatloniści oraz zaawansowani entuzjaści fitnessu, którzy chcą, by ich trening opierał się na obiektywnych danych, a nie ogólnych szablonach lub szacunkach zegarka."
+        },
+        {
+          "q": "Czym diagnostyka różni się od pojedynczego testu, np. VO2 max lub mleczanowego?",
+          "a": "Pojedynczy test odpowiada na jedno pytanie. Pełna diagnostyka łączy testy tlenowe, metaboliczne i nerwowo-mięśniowe, dzięki czemu widzimy, jak Twój silnik, siła i szybkość współdziałają — i możemy wyznaczyć strefy uwzględniające wszystkie trzy elementy."
+        },
+        {
+          "q": "Jak często powinienem powtarzać test?",
+          "a": "Co 8–12 tygodni między blokami treningowymi. Ponowne testowanie tego samego protokołu potwierdza, czy plan zadziałał, i dostarcza danych do rekalibracji kolejnego bloku na podstawie faktów, a nie odczuć."
+        }
+      ]
+    },
+    "psychology": {
+      "faqTitle": "FAQ psychologii sportu",
+      "faqs": [
+        {
+          "q": "Czym jest coaching psychologii sportu?",
+          "a": "Ustrukturyzowany coaching 1:1, który trenuje umiejętności mentalne — koncentrację, pewność siebie, kontrolę pobudzenia, autosugestię i rutyny przedstartowe — dokładnie tak, jak trenowane są cechy fizyczne: ocenia się je, ćwiczy i weryfikuje."
+        },
+        {
+          "q": "Kto korzysta z psychologii sportu?",
+          "a": "Każdy, kogo wydajność ogranicza nerwowość, brak konsekwencji lub spadki motywacji: sportowcy wyczynowi w dniu meczu, entuzjaści fitnessu utknięci w stagnacji lub piłkarze przygotowujący się do wymagających testów i meczów pod presją."
+        },
+        {
+          "q": "Jak wygląda psychologia sportu w Valorform?",
+          "a": "Sesje odbywają się 1:1 w naszym studio w Monachium lub przez bezpieczne wideo na całym świecie. Każdy blok obejmuje wywiad, plan umiejętności mentalnych, cotygodniowe zadania praktyczne i comiesięczne przeglądy w celu śledzenia mierzalnych zmian."
+        },
+        {
+          "q": "Ile sesji potrzebuję, aby zobaczyć rezultaty?",
+          "a": "Większość klientów zauważa wyraźniejszą koncentrację i spokojniejsze rutyny przedstartowe już po 4–6 cotygodniowych sesjach. Głębsza praca nad pewnością siebie, tożsamością lub radzeniem sobie z porażkami trwa zazwyczaj 8–12 tygodni."
+        }
+      ]
+    },
+    "vo2Max": {
+      "faqTitle": "FAQ VO2 Max — obliczanie i wyznaczanie maksymalnego poziomu VO2",
+      "faqs": [
+        {
+          "q": "Jak wyznacza się VO2 max?",
+          "a": "Złotym standardem wyznaczania VO2 max jest test stopniowany na bieżni lub rowerze z analizatorem metabolicznym, który mierzy zużycie tlenu oddech po oddechu, aż VO2 osiągnie plateau. Dokładnie to mierzy nasz test VO2 max w Monachium."
+        },
+        {
+          "q": "Jak obliczyć VO2 max na podstawie testu Coopera?",
+          "a": "12-minutowy test Coopera szacuje VO2 max wg wzoru: VO2 max (ml/kg/min) = (dystans w metrach − 504,9) / 44,73. Przykład: 2800 m w 12 minut daje ≈ 51,3 ml/kg/min."
+        },
+        {
+          "q": "Jaki jest dobry wynik VO2 max według wieku?",
+          "a": "Nietrenujący dorośli zazwyczaj osiągają 30–40 ml/kg/min (mężczyźni) i 25–35 (kobiety). Wytrenowani sportowcy rekreacyjni osiągają 45–55. Elitarni sportowcy wytrzymałościowi przekraczają 70 ml/kg/min."
+        },
+        {
+          "q": "Jak długo trwa test VO2 max?",
+          "a": "Zaplanuj 45–60 minut: 10 min instruktażu i rozgrzewki, 8–15 min testu stopniowanego, a następnie omówienie wyników wraz z Twoimi spersonalizowanymi strefami treningowymi."
+        },
+        {
+          "q": "Czy mogę poprawić swoje VO2 max?",
+          "a": "Tak. Połączenie długich sesji w strefie 2 i krótkich 3–5-minutowych interwałów przy 90–95% HRmax zazwyczaj podnosi VO2 max o 10–20% w ciągu 8–12 tygodni u osób nietrenujących i o 3–8% u sportowców wytrenowanych."
+        }
+      ],
+      "newToVo2": "Nowy w temacie VO₂ max?",
+      "readGuide": "Przeczytaj nasz pełny przewodnik po VO2 max — test Coopera, obliczenia i sposoby poprawy maksymalnego poziomu VO2"
+    }
   },
   "common": {
     "month": "Miesiąc",
@@ -1655,6 +1879,121 @@
           "label": "Krok 4",
           "title": "Refleksja i śledzenie postępów",
           "body": "Notatki z sesji i miesięczne przeglądy zamieniają subiektywną pracę mentalną w mierzalną zmianę — pewność siebie, konsekwencję i regenerację mentalną, które widać."
+        }
+      ]
+    }
+  },
+  "categoryPages": {
+    "athleticTraining": {
+      "seoTitle": "Trening Atletyczny — Szybkość, Siła i Kondycja | Valorform",
+      "seoDescription": "Uniwersalny trening przygotowania fizycznego: szybkość, siła, zwinność i kondycja. Pakiety Solo, Dual lub Trio od 1 do 20 sesji.",
+      "toastAddedTitle": "Dodano do koszyka!",
+      "toastAddedDescription": "{{name}} ({{duration}}) zostało dodane do Twojego koszyka."
+    },
+    "eliteAthletes": {
+      "seoTitle": "Elitarni Sportowcy — Coaching Szczytowej Wydajności | Valorform",
+      "seoDescription": "Coaching na poziomie elitarnym dla sportowców wyczynowych. Mleczan, VO2max, programowanie periodyzowane i pełne wsparcie diagnostyczne.",
+      "imageAlt1": "Trening elitarnego sportowca",
+      "imageAlt2": "Wydajność elitarna",
+      "toastAddedTitle": "Dodano do koszyka!",
+      "toastAddedDescription": "{{name}} ({{duration}}) zostało dodane do Twojego koszyka.",
+      "toastErrorTitle": "Błąd",
+      "toastErrorDescription": "Nie znaleziono ceny. Spróbuj ponownie."
+    },
+    "footballTraining": {
+      "seoTitle": "Trening Piłkarski — Solo, Dual, Trio i Striker Pro | Valorform",
+      "seoDescription": "Trening specyficzny dla piłki nożnej: technika, taktyka, kondycja i wykańczanie akcji. Pakiety Solo, Dual Force, Elite Trio i Striker Pro od 1 do 20 sesji.",
+      "imageAlt": "Trening piłkarski",
+      "toastAddedTitle": "Dodano do koszyka!",
+      "toastAddedDescription": "{{name}} ({{duration}}) zostało dodane do Twojego koszyka."
+    },
+    "normalPeople": {
+      "seoTitle": "Coaching Fitness w Monachium — Dla Codziennych Sportowców | Valorform",
+      "seoDescription": "Zrównoważony, oparty na nauce trening dla entuzjastów fitnessu. Pakiety 1/2/3 z konsultacjami, dietą i progresywnym obciążeniem.",
+      "imageAlt": "Sesja treningu fitness"
+    }
+  },
+  "authPages": {
+    "login": {
+      "validation": {
+        "emailInvalid": "Wprowadź poprawny adres e-mail",
+        "emailMaxLength": "Adres e-mail musi mieć mniej niż 254 znaki",
+        "passwordMinLength": "Hasło musi mieć co najmniej 6 znaków",
+        "passwordMaxLength": "Hasło musi mieć mniej niż 72 znaki",
+        "nameRequired": "Imię jest wymagane",
+        "nameMaxLength": "Imię musi mieć mniej niż 100 znaków",
+        "usernameMinLength": "Nazwa użytkownika musi mieć co najmniej 3 znaki",
+        "usernameMaxLength": "Nazwa użytkownika musi mieć mniej niż 30 znaków",
+        "usernameInvalidChars": "Nazwa użytkownika może zawierać tylko litery, cyfry, kropki, myślniki i podkreślenia"
+      },
+      "genericErrorTitle": "Błąd"
+    },
+    "resetPassword": {
+      "validation": {
+        "passwordMinLength": "Hasło musi mieć co najmniej 6 znaków",
+        "passwordMaxLength": "Hasło musi mieć mniej niż 72 znaki"
+      }
+    },
+    "verifyEmail": {}
+  },
+  "viewPlansPage": {
+    "oneTime": "Jednorazowo"
+  },
+  "reviewsAndFaq": {
+    "reviews": {
+      "seoTitle": "Opinie i historie sukcesu klientów | Valorform",
+      "seoDescription": "Prawdziwe wyniki klientów Valorform — sportowcy amatorzy, którzy poprawili swoje wyniki dzięki coachingowi opartemu na nauce, testom mleczanowym i ustrukturyzowanemu treningowi.",
+      "previousCaseStudy": "Poprzednia historia sukcesu",
+      "nextCaseStudy": "Następna historia sukcesu",
+      "pagination": "Nawigacja po historiach sukcesu",
+      "goToCaseStudy": "Przejdź do historii sukcesu {{n}}",
+      "improvements": {
+        "elena": "Półzawodowo",
+        "david": "1. miejsce",
+        "anna": "#1",
+        "tom": "2 lata",
+        "sophie": "100%"
+      }
+    },
+    "reviewRedirect": {
+      "seoTitle": "Zostaw opinię | Valorform",
+      "seoDescription": "Podziel się swoim doświadczeniem z treningiem opartym na danych z Valorform w Opiniach Google.",
+      "heading": "Otwieranie Opinii Google…",
+      "redirectText": "Jeśli nie zostaniesz przekierowany automatycznie,",
+      "linkText": "kliknij tutaj, aby zostawić opinię o Valorform"
+    },
+    "serviceFaq": {
+      "defaultTitle": "Najczęściej zadawane pytania"
+    },
+    "serviceIncludes": {},
+    "testimonials": {
+      "title": "Prawdziwe przełomy prawdziwych sportowców",
+      "subtitle": "Trening personalny w Monachium, testy progu mleczanowego dla biegaczy, treningi piłkarskie dla młodzieży w Monachium — oto, co mówią nasi klienci.",
+      "starsAriaLabel": "5 na 5 gwiazdek",
+      "items": [
+        {
+          "name": "Lukas M.",
+          "sport": "Zawodnik futbolu amerykańskiego (liceum)",
+          "headline": "Skróciłem bieg na 40 jardów o 0,4 sekundy",
+          "quote": "Trening futbolu amerykańskiego w Monachium oparty na danych zmienił sposób, w jaki czytam grę. Szybkość, zwinność i testy mleczanowe dały mi realny plan."
+        },
+        {
+          "name": "Anna K.",
+          "sport": "Maratonka",
+          "headline": "Maraton poniżej 3:30 dzięki naukowemu tempu",
+          "quote": "Testy progu mleczanowego dla biegaczy to przełom — wreszcie każda strefa treningowa ma sens."
+        },
+        {
+          "name": "Marco S.",
+          "sport": "Entuzjasta fitnessu",
+          "headline": "Schudłem 9 kg i zyskałem wymierną siłę",
+          "quote": "Trening personalny w pobliżu, który faktycznie śledzi skład ciała i co miesiąc dostosowuje plan."
+        },
+        {
+          "name": "Sofia R.",
+          "sport": "Triathlonistka",
+          "headline": "VO₂max wzrosło o 11% w jeden sezon",
+          "quote": "Testy mleczanowe i VO2max dla biegaczy i kolarzy oraz coaching żywieniowy — wreszcie trener, który udowadnia, co działa."
         }
       ]
     }

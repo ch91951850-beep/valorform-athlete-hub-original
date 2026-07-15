@@ -9,41 +9,12 @@ interface Testimonial {
   quote: string;
 }
 
-const DEFAULT: Testimonial[] = [
-  {
-    name: "Lukas M.",
-    sport: "High School Football Player",
-    headline: "Cut my 40-yard dash by 0.4 seconds",
-    quote:
-      "Data-backed football training in Munich changed how I read the game. Speed, agility and lactate testing gave me a real plan.",
-  },
-  {
-    name: "Anna K.",
-    sport: "Marathon Runner",
-    headline: "Hit a sub-3:30 marathon with science-based pacing",
-    quote:
-      "Lactate threshold testing for runners is a game changer — every training zone finally makes sense.",
-  },
-  {
-    name: "Marco S.",
-    sport: "Fitness Enthusiast",
-    headline: "Lost 9 kg and gained measurable strength",
-    quote:
-      "Personal training near me that actually tracks body composition and adjusts the plan monthly.",
-  },
-  {
-    name: "Sofia R.",
-    sport: "Triathlete",
-    headline: "VO₂ max up 11% in one season",
-    quote:
-      "Lactate and VO2 max testing for runners and cyclists, plus nutrition coaching — finally a coach who proves what works.",
-  },
-];
+const DEFAULT_FALLBACK: Testimonial[] = [];
 
 export function Testimonials({
   title,
   subtitle,
-  items = DEFAULT,
+  items,
   className = "",
 }: {
   title?: string;
@@ -52,9 +23,10 @@ export function Testimonials({
   className?: string;
 }) {
   const { t } = useTranslation();
-  const resolvedTitle = title ?? t("testimonials.title", { defaultValue: "Real breakthroughs from real athletes" });
-  const resolvedSubtitle =
-    subtitle ?? t("testimonials.subtitle", { defaultValue: "Personal training in Munich, lactate threshold testing for runners, youth football coaching in Munich — here's what our clients say." });
+  const resolvedTitle = title ?? t("reviewsAndFaq.testimonials.title");
+  const resolvedSubtitle = subtitle ?? t("reviewsAndFaq.testimonials.subtitle");
+  const defaultItems = t("reviewsAndFaq.testimonials.items", { returnObjects: true }) as Testimonial[];
+  const resolvedItems = items ?? (Array.isArray(defaultItems) ? defaultItems : DEFAULT_FALLBACK);
   return (
     <section aria-labelledby="testimonials-heading" className={`py-20 px-4 ${className}`}>
       <div className="container mx-auto max-w-6xl">
@@ -63,13 +35,13 @@ export function Testimonials({
         </h2>
         <p className="text-center text-lg text-muted-foreground mb-12 max-w-3xl mx-auto">{resolvedSubtitle}</p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {items.map((it, i) => (
+          {resolvedItems.map((it, i) => (
             <Card
               key={i}
               className="bg-gradient-to-br from-card to-primary/5 border-border/40 hover:border-primary/50 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10"
             >
               <CardContent className="p-6 flex flex-col h-full">
-                <div className="flex gap-1 mb-4" aria-label="5 out of 5 stars" role="img">
+                <div className="flex gap-1 mb-4" aria-label={t("reviewsAndFaq.testimonials.starsAriaLabel")} role="img">
                   {Array.from({ length: 5 }).map((_, s) => (
                     <Star key={s} className="h-5 w-5 fill-primary text-primary" aria-hidden="true" />
                   ))}

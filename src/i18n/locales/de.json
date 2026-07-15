@@ -503,7 +503,24 @@
     "seriousAboutPerformance": "Ernst mit der Leistung?",
     "includeInPlan": "In deinen Monatsplan für umfassende Entwicklung einbeziehen",
     "getBestValue": "Erhalte den besten Wert mit unseren umfassenden Monatsprogrammen",
-    "gymTraining": "Fitnesstraining",
+    "gymTraining": {
+      "faqTitle": "Krafttraining FAQ",
+      "faqs": [
+        {
+          "q": "Was macht das Personal Training von Valorform in München wissenschaftlich fundiert?",
+          "a": "Jeder Plan beginnt mit objektiven Daten — Bewegungsscreening, Körperzusammensetzung und optional VO2-Max- oder Laktattest. Darauf aufbauend erstellen wir periodisierte Kraft- und Konditionsblöcke basierend auf Ihren echten Werten und testen alle 8–12 Wochen erneut, damit Fortschritt messbar statt angenommen ist."
+        },
+        {
+          "q": "Wie viele Einheiten pro Woche brauche ich für sichtbare Ergebnisse?",
+          "a": "Die meisten Fitnessbegeisterten sehen deutliche Fortschritte mit 2 Einheiten pro Woche kombiniert mit 1–2 selbstständigen Trainings. Wettkampfathleten trainieren typischerweise 3–5 Mal pro Woche mit einer Mischung aus Kraft, Kondition und sportspezifischer Arbeit. Wir passen das Volumen an Ihre Erholungsfähigkeit und Ziele an."
+        },
+        {
+          "q": "Kann ich Personal Training bei Valorform online machen?",
+          "a": "Ja. Wir bieten 1:1-Coaching persönlich in unserem Münchner Studio sowie vollständig online weltweit an, mit Live-Videositzungen, Technikchecks und periodisierten Programmen direkt auf Ihrem Smartphone."
+        }
+      ],
+      "priceNotFound": "Preis nicht gefunden"
+    },
     "gymPlusOne": "Fitness + Eins",
     "completePackage": "Komplettpaket",
     "inPersonBenefits": "Präsenztraining auf Anfrage",
@@ -529,7 +546,214 @@
     "vo2Impact": "Mit VO2 Max-Tests legen wir personalisierte Trainingszonen fest, die sicherstellen, dass du mit der richtigen Intensität für deine Ziele trainierst.",
     "evaluationDescription": "Eine gründliche Erstbewertung, die dein aktuelles Fitnessniveau, Bewegungsqualität, körperliche Stärken und Schwächen sowie die allgemeine Trainingsbereitschaft beurteilt. Diese Bewertung bildet die Grundlage für ein personalisiertes Programm, das auf deine Ziele zugeschnitten ist.",
     "evaluationBenefits": "Identifiziert Muskelungleichgewichte, Bewegungseinschränkungen und Schwachstellen, bevor sie zu Verletzungen führen. Legt eine klare Basislinie fest, damit Fortschritte objektiv gemessen werden können. Hilft dabei, die richtige Trainingsintensität und Programmstruktur zu finden.",
-    "evaluationImpact": "Eine ordentliche Bewertung stellt sicher, dass dein Trainingsplan auf genauen Daten basiert und nicht auf Vermutungen. Dies führt zu schnellerem Fortschritt, weniger Verletzungen und einem Programm, das sich mit deiner Entwicklung weiterentwickelt."
+    "evaluationImpact": "Eine ordentliche Bewertung stellt sicher, dass dein Trainingsplan auf genauen Daten basiert und nicht auf Vermutungen. Dies führt zu schnellerem Fortschritt, weniger Verletzungen und einem Programm, das sich mit deiner Entwicklung weiterentwickelt.",
+    "evaluation": {
+      "faqTitle": "FAQ zur Leistungsevaluation",
+      "faqs": [
+        {
+          "q": "Was ist eine sportliche Leistungsevaluation?",
+          "a": "Es handelt sich um eine strukturierte Basisuntersuchung — Gesundheitsanamnese, Bewegungsscreening, Körperzusammensetzung und wichtige Kraft- oder Ausdauer-Benchmarks —, mit der ein Trainingsplan auf Basis echter Daten statt Vermutungen erstellt wird."
+        },
+        {
+          "q": "Für wen ist die Leistungsevaluation geeignet?",
+          "a": "Für alle, die einen neuen Trainingsblock beginnen: Fitnessbegeisterte, die einen klaren Ausgangspunkt wollen, Fußballer in der Saisonvorbereitung oder Wettkampfathleten, die objektive Basiswerte vor einer periodisierten Betreuung benötigen."
+        },
+        {
+          "q": "Wie lange dauert die Evaluation und was bekomme ich?",
+          "a": "Die Sitzung dauert etwa 60 Minuten in unserem Münchner Studio. Sie erhalten einen schriftlichen Bericht zu Bewegungsqualität, Körperzusammensetzung, Basiswerten und einem priorisierten nächsten Schritt, der auf Ihre Ziele abgestimmt ist."
+        },
+        {
+          "q": "Wie oft sollte ich die Evaluation wiederholen?",
+          "a": "Alle 3–4 Monate oder zu Beginn einer neuen Trainingsphase. Nur das erneute Testen derselben Werte zeigt, ob Ihr Trainingsblock funktioniert hat, und ermöglicht die Neukalibrierung des nächsten."
+        }
+      ]
+    },
+    "fatAnalysis": {
+      "faqTitle": "Körperfettanalyse FAQ — Messung, Referenzwerte & Verlauf",
+      "faqs": [
+        {
+          "q": "Wie wird der Körperfettanteil genau gemessen?",
+          "a": "Die genauesten Feldmethoden kombinieren Hautfaltenmessungen an mehreren Stellen mit bioelektrischer Impedanzanalyse (BIA) und Umfangsmessungen. Bei unserer Münchner Körperfettanalyse gleichen wir alle drei Methoden ab und wenden populationsspezifische Formeln (Jackson-Pollock 7-Punkt für Athleten) an, um ein Ergebnis mit ±2 % Abweichung zum DEXA-Goldstandard zu liefern."
+        },
+        {
+          "q": "Was ist ein gesunder Körperfettanteil für Männer und Frauen?",
+          "a": "Bei Männern liegt der essentielle Fettanteil bei 2–5 %, bei Athleten 6–13 %, im Fitnessbereich 14–17 % und im Durchschnitt 18–24 %. Bei Frauen liegt der essentielle Fettanteil bei 10–13 %, bei Athletinnen 14–20 %, im Fitnessbereich 21–24 % und im Durchschnitt 25–31 %. Ausdauer- und Physique-Athleten zielen in Wettkampfphasen oft auf den unteren Bereich der Athletenwerte."
+        },
+        {
+          "q": "Wie oft sollte ich meine Körperzusammensetzung neu testen?",
+          "a": "Aktive Klienten, die Fett abbauen oder Muskelmasse aufbauen möchten, sollten alle 4–6 Wochen neu testen. Dieses Intervall ist lang genug, um messbare Veränderungen zu zeigen, aber kurz genug, um Ernährung und Training rechtzeitig anzupassen. Messen Sie stets zur gleichen Tageszeit und im gleichen Hydrationszustand für verlässliche Trenddaten."
+        }
+      ]
+    },
+    "footballTraining": {
+      "faqTitle": "Fußballtraining FAQ",
+      "faqs": [
+        {
+          "q": "Für wen ist das individuelle Fußballcoaching von Valorform in München gedacht?",
+          "a": "Wir trainieren Amateur- und Halbprofi-Fußballer jeden Alters — von Jugendspielern, die Grundlagen aufbauen, bis zu Erwachsenen, die sich auf die Kreisliga oder Bezirksliga vorbereiten. Sitzungen finden 1:1 (Solo), 1:2 (Dual), 1:3 (Trio) oder als Striker-Pro-Pakete statt, je nach Fokus und Budget."
+        },
+        {
+          "q": "Was beinhaltet eine typische individuelle Fußballtrainingseinheit?",
+          "a": "Jede 45-minütige Einheit kombiniert technisches Training (Ballkontrolle, Passspiel, Abschluss), positionsspezifische taktische Übungen sowie Schnelligkeits-, Agilitäts- und Sprint-Konditionstraining. Jeder Trainingsblock wird um Ihren Spielplan herum periodisiert und anhand erneut getesteter physischer Benchmarks angepasst, sodass Fortschritt messbar statt geschätzt ist."
+        },
+        {
+          "q": "Wie oft sollte ich trainieren, um mich als Fußballer wirklich zu verbessern?",
+          "a": "Für sichtbare technische und athletische Fortschritte empfehlen wir 1–2 individuelle Einheiten pro Woche zusätzlich zum Mannschaftstraining. Dieses Volumen reicht aus, um Gewohnheiten zu korrigieren, sportspezifische Schnelligkeit aufzubauen und die Spielfitness zu steigern, ohne die Beine vor Wochenendspielen zu überlasten."
+        },
+        {
+          "q": "Kann Fußballcoaching mir helfen, gescoutet zu werden oder eine Liga aufzusteigen?",
+          "a": "Ja — viele unserer Amateurspieler nutzen gezielte 1:1-Blöcke, um eine bestimmte Schwäche (Abschluss, erste Ballannahme, Sprintgeschwindigkeit) vor Probetrainings zu verbessern. Wir filmen Einheiten, vergleichen Ihre Werte mit Liga-Durchschnitten und erstellen ein präsentationsreifes Fähigkeitenprofil für Scouts."
+        },
+        {
+          "q": "Kombinieren Sie Fußballcoaching mit Leistungsdiagnostik?",
+          "a": "Auf jeden Fall. Die meisten Spieler kombinieren Coaching mit einem VO2-Max- und Laktattest, um die aerobe Basis für 90-minütige Spiele aufzubauen, sowie mit einer Körperfettanalyse, um Gewicht und Kraft-Gewichts-Verhältnis über die Saison zu steuern. So wird das Training vom generischen zum vollständig datenbasierten Prozess."
+        }
+      ],
+      "priceNotFound": "Preis nicht gefunden",
+      "addedToCart": "Fußball {{name}} wurde dem Warenkorb hinzugefügt!",
+      "sessionsHeading": "Fußballtrainingseinheiten",
+      "sessionsDescription": "Personalisiertes 1:1-Fußballcoaching, abgestimmt auf Ihre Ziele. Das Training konzentriert sich auf das, was Sie verbessern möchten, kombiniert mit unseren professionellen Empfehlungen zur Maximierung Ihrer Entwicklung. Verfügbar als Einzelsitzung oder im Training mit Partner/Gruppe für besseren Wert.",
+      "perSession": "/Einheit",
+      "addToCart": "In den Warenkorb",
+      "viewAllPricing": "Alle Preise & Pakete ansehen",
+      "needTeamPlans": "Benötigen Sie Trainingspläne für Teams?",
+      "viewTeamOptions": "Team-Optionen ansehen",
+      "notSureWhich": "Nicht sicher, welches Programm zu Ihnen passt?",
+      "takeQuestionnaire": "Machen Sie unseren Fragebogen",
+      "soloAthlete": "Solo-Athlet",
+      "dualForce": "Dual Force (2)",
+      "eliteTrio": "Elite Trio (3)",
+      "strikerSpecial": "Striker Special"
+    },
+    "fullBodyWeight": {
+      "faqTitle": "Ganzkörpergewicht FAQ — Messung, Genauigkeit & gesunde Bereiche",
+      "faqs": [
+        {
+          "q": "Was ist eine Ganzkörpergewichtsmessung?",
+          "a": "Eine Ganzkörpergewichtsmessung erfasst das Gesamtgewicht sowie die Körperzusammensetzung — Fettmasse, fettfreie Masse, Hydration und Stoffwechsel-Basiswerte —, damit Sie genau wissen, was die Zahl auf der Waage wirklich bedeutet."
+        },
+        {
+          "q": "Wie genau ist Ihr Körpergewichtstest?",
+          "a": "Wir verwenden medizinisch kalibrierte Waagen und bioelektrische Impedanzmessung, abgeglichen mit Umfangsdaten. Ergebnisse sind bis auf ±0,1 kg beim Gewicht und ±2 % bei Körperfettschätzungen im Vergleich zu DEXA reproduzierbar."
+        },
+        {
+          "q": "Was ist ein gesunder Körpergewichtsbereich?",
+          "a": "Gesunde Bereiche hängen von Größe, Alter, Geschlecht, Muskelmasse und Sportart ab. Für Erwachsene gilt ein BMI von 18,5–24,9 als allgemeine Richtlinie, doch Athleten liegen oft höher aufgrund zusätzlicher fettfreier Masse. Wir interpretieren Ihre Werte im Kontext, nicht isoliert."
+        },
+        {
+          "q": "Wie oft sollte ich mein Körpergewicht neu testen?",
+          "a": "Für die allgemeine Verlaufskontrolle sind alle 4–6 Wochen ideal. In einer gezielten Fettabbau- oder Muskelaufbauphase liefern 2–4 Wochen aussagekräftige Trenddaten, ohne auf normale tägliche Schwankungen überzureagieren."
+        },
+        {
+          "q": "Sollte ich mich vor einem Körpergewichtstest vorbereiten?",
+          "a": "Ja. Vermeiden Sie 12–24 Stunden vorher schwere Mahlzeiten, Alkohol und intensives Training, gehen Sie zur Toilette und testen Sie jedes Mal zur gleichen Tageszeit. Konsistente Vorbereitung macht Trendvergleiche zuverlässig."
+        }
+      ]
+    },
+    "lactateTest": {
+      "faqTitle": "Laktattest FAQ",
+      "faqs": [
+        {
+          "q": "Was sagt mir ein Laktatschwellentest?",
+          "a": "Er zeigt zwei entscheidende Trainingszonen: Ihre aerobe Schwelle (LT1, das Tempo, das Sie stundenlang halten können) und Ihre anaerobe Schwelle (LT2, das Tempo, ab dem sich Laktat schnell anhäuft). Beide sind essenziell, um Ausdauer aufzubauen, ohne zu übertrainieren — besonders für Läufer, Radfahrer und Fußballer in München."
+        },
+        {
+          "q": "Wie wird der Laktattest bei Valorform München durchgeführt?",
+          "a": "Sie absolvieren ein Stufenprotokoll auf einem Laufband oder Ergometer. Alle 3–4 Minuten nehmen wir eine winzige Blutprobe aus der Fingerspitze, um Laktat zu messen. Wir zeichnen die Kurve auf, ermitteln LT1 und LT2 und geben Ihnen personalisierte Herzfrequenz- und Tempozonen basierend auf echter Physiologie statt Formeln."
+        },
+        {
+          "q": "Wie oft sollte ich meine Laktatschwelle neu testen?",
+          "a": "Alle 8–12 Wochen. Schwellenwerte verschieben sich mit dem Training, daher hält ein erneuter Test Ihre Zonen genau und ermöglicht die objektive Bewertung, ob Ihr Trainingsblock funktioniert hat. Kombinieren Sie dies mit einem erneuten VO2-Max-Test für eine vollständige aerobe Momentaufnahme."
+        }
+      ]
+    },
+    "nutrition": {
+      "faqTitle": "Ernährungscoaching FAQ",
+      "faqs": [
+        {
+          "q": "Wie funktioniert Sporternährungscoaching bei Valorform München?",
+          "a": "Wir beginnen mit einer umfassenden Aufnahme — Trainingsbelastung, Körperzusammensetzung, Essvorlieben, Krankengeschichte — und erstellen dann einen periodisierten Ernährungsplan, abgestimmt auf Ihre Trainingsblöcke. Das Coaching erfolgt 1:1 in München oder online, mit wöchentlichen Check-ins und monatlicher Neuausrichtung."
+        },
+        {
+          "q": "Kann Ernährungscoaching mir helfen, Fett zu verlieren, ohne Leistung einzubüßen?",
+          "a": "Ja. Wir kombinieren moderate Kaloriendefizite mit ausreichend Protein (typischerweise 1,8–2,2 g/kg) und periodisierter Kohlenhydrataufnahme rund um die Trainingseinheiten, sodass Sie Muskelmasse und aerobe Leistung erhalten, während Sie Körperfett reduzieren."
+        },
+        {
+          "q": "Kombinieren Sie Ernährungscoaching mit Körperzusammensetzungs- und VO2-Max-Tests?",
+          "a": "Auf jeden Fall. Ernährung funktioniert am besten mit objektivem Feedback — wir empfehlen, laufendes Coaching mit vierteljährlichen Körperzusammensetzungstests zu kombinieren und, für Ausdauerathleten, mit einem erneuten VO2-Max- oder Laktattest, um zu bestätigen, dass Ihre Ernährung das Training unterstützt."
+        }
+      ],
+      "priceNotFound": "Preis nicht gefunden"
+    },
+    "performanceDiagnostic": {
+      "faqTitle": "Leistungsdiagnostik FAQ",
+      "faqs": [
+        {
+          "q": "Was ist eine vollständige Leistungsdiagnostik?",
+          "a": "Eine umfassende sportliche Leistungsuntersuchung — VO2 Max, Laktatschwellen, Kraft-, Leistungs- und Schnelligkeits-Benchmarks — zusammengefasst in einem Bericht mit Trainingszonen und einem periodisierten, auf Ihre Sportart abgestimmten Plan."
+        },
+        {
+          "q": "Wer profitiert von einer Leistungsdiagnostik in München?",
+          "a": "Ausdauersportler, Fußballer, Triathleten und ambitionierte Fitnessbegeisterte, die objektive Daten statt generischer Vorlagen oder Uhrenschätzungen für ihr Training nutzen möchten."
+        },
+        {
+          "q": "Was unterscheidet eine Diagnostik von einem Einzeltest wie VO2 Max oder Laktat?",
+          "a": "Ein Einzeltest beantwortet eine Frage. Eine vollständige Diagnostik kombiniert aerobe, metabolische und neuromuskuläre Tests, sodass wir sehen können, wie Ihr Motor, Ihre Kraft und Ihre Schnelligkeit zusammenspielen — und Zonen festlegen können, die alle drei berücksichtigen."
+        },
+        {
+          "q": "Wie oft sollte ich erneut testen?",
+          "a": "Alle 8–12 Wochen zwischen Trainingsblöcken. Das erneute Testen desselben Protokolls bestätigt, ob der Plan funktioniert hat, und liefert die Daten, um den nächsten Block auf Fakten statt Gefühlen basierend neu zu kalibrieren."
+        }
+      ]
+    },
+    "psychology": {
+      "faqTitle": "Sportpsychologie FAQ",
+      "faqs": [
+        {
+          "q": "Was ist Sportpsychologie-Coaching?",
+          "a": "Strukturiertes 1:1-Coaching, das mentale Fähigkeiten trainiert — Fokus, Selbstvertrauen, Erregungskontrolle, Selbstgespräche und Wettkampfroutinen — genauso wie körperliche Fähigkeiten trainiert werden: bewertet, geübt und überprüft."
+        },
+        {
+          "q": "Wer profitiert von Sportpsychologie?",
+          "a": "Jeder, dessen Leistung durch Nervosität, Inkonsistenz oder Motivationstiefs begrenzt wird: Wettkampfathleten am Spieltag, Fitnessbegeisterte in einem Plateau oder Fußballer, die sich auf Probetrainings und wichtige Spiele unter Druck vorbereiten."
+        },
+        {
+          "q": "Wie wird Sportpsychologie bei Valorform durchgeführt?",
+          "a": "Sitzungen finden 1:1 in unserem Münchner Studio oder weltweit per sicherem Video statt. Jeder Block umfasst eine Aufnahme, einen Plan für mentale Fähigkeiten, wöchentliche Übungsaufgaben und monatliche Reviews, um messbare Veränderungen zu verfolgen."
+        },
+        {
+          "q": "Wie viele Sitzungen brauche ich, um Ergebnisse zu sehen?",
+          "a": "Die meisten Klienten bemerken innerhalb von 4–6 wöchentlichen Sitzungen einen schärferen Fokus und ruhigere Wettkampfroutinen. Tiefere Arbeit an Selbstvertrauen, Identität oder der Bewältigung von Rückschlägen dauert typischerweise 8–12 Wochen."
+        }
+      ]
+    },
+    "vo2Max": {
+      "faqTitle": "VO2-Max FAQ — Berechnung & Bestimmung des maximalen VO2-Werts",
+      "faqs": [
+        {
+          "q": "Wie bestimmt man die VO2 Max?",
+          "a": "Der Goldstandard zur Bestimmung der VO2 Max ist ein Stufentest auf Laufband oder Fahrrad mit einem metabolischen Wagen, der die Sauerstoffaufnahme Atemzug für Atemzug misst, bis VO2 ein Plateau erreicht. Genau das misst unser Münchner VO2-Max-Test."
+        },
+        {
+          "q": "Wie berechnet man die VO2 Max aus dem Cooper-Test?",
+          "a": "Der 12-Minuten-Cooper-Lauf schätzt die VO2 Max mit der Formel: VO2 Max (ml/kg/min) = (Distanz in Metern − 504,9) / 44,73. Beispiel: 2.800 m in 12 Minuten ergeben ≈ 51,3 ml/kg/min."
+        },
+        {
+          "q": "Was ist ein guter VO2-Max-Wert nach Alter?",
+          "a": "Untrainierte Erwachsene erreichen typischerweise 30–40 ml/kg/min (Männer) und 25–35 (Frauen). Trainierte Freizeitsportler erreichen 45–55. Elite-Ausdauersportler übertreffen 70 ml/kg/min."
+        },
+        {
+          "q": "Wie lange dauert ein VO2-Max-Test?",
+          "a": "Rechnen Sie mit 45–60 Minuten: 10 Min. Einweisung und Aufwärmen, 8–15 Min. Stufentest, danach Auswertung mit Ihren persönlichen Trainingszonen."
+        },
+        {
+          "q": "Kann ich meine VO2 Max verbessern?",
+          "a": "Ja. Eine Mischung aus langen Zone-2-Einheiten und kurzen 3–5-minütigen Intervallen bei 90–95 % HFmax erhöht die VO2 Max bei untrainierten Personen typischerweise um 10–20 % in 8–12 Wochen und bei trainierten Athleten um 3–8 %."
+        }
+      ],
+      "newToVo2": "Neu bei VO₂ max?",
+      "readGuide": "Lesen Sie unseren vollständigen VO2-Max-Leitfaden — Cooper-Test, Berechnung & wie man den maximalen VO2-Wert verbessert"
+    }
   },
   "common": {
     "month": "Monat",
@@ -1655,6 +1879,121 @@
           "label": "Schritt 4",
           "title": "Reflexion & Fortschrittskontrolle",
           "body": "Sitzungsprotokolle und monatliche Reviews machen aus subjektiver Mindset-Arbeit messbare Veränderung — Selbstvertrauen, Konstanz und mentale Regeneration, die du sehen kannst."
+        }
+      ]
+    }
+  },
+  "categoryPages": {
+    "athleticTraining": {
+      "seoTitle": "Athletiktraining — Schnelligkeit, Kraft & Kondition | Valorform",
+      "seoDescription": "Sportartübergreifendes Athletiktraining: Schnelligkeit, Kraft, Agilität und Kondition. Solo-, Duo- oder Trio-Pakete von 1 bis 20 Einheiten.",
+      "toastAddedTitle": "Zum Warenkorb hinzugefügt!",
+      "toastAddedDescription": "{{name}} ({{duration}}) wurde deinem Warenkorb hinzugefügt."
+    },
+    "eliteAthletes": {
+      "seoTitle": "Elite-Athleten — Coaching für Höchstleistungen | Valorform",
+      "seoDescription": "Coaching auf Elite-Niveau für Wettkampfathleten. Laktat, VO2max, periodisierte Programmierung und vollständige Diagnostik.",
+      "imageAlt1": "Elite-Athletentraining",
+      "imageAlt2": "Elite-Leistung",
+      "toastAddedTitle": "Zum Warenkorb hinzugefügt!",
+      "toastAddedDescription": "{{name}} ({{duration}}) wurde deinem Warenkorb hinzugefügt.",
+      "toastErrorTitle": "Fehler",
+      "toastErrorDescription": "Preis nicht gefunden. Bitte versuche es erneut."
+    },
+    "footballTraining": {
+      "seoTitle": "Fußballtraining — Solo, Duo, Trio & Striker Pro | Valorform",
+      "seoDescription": "Fußballspezifisches Training: Technik, Taktik, Kondition und Torabschluss. Solo-, Dual-Force-, Elite-Trio- und Striker-Pro-Pakete von 1 bis 20 Einheiten.",
+      "imageAlt": "Fußballtraining",
+      "toastAddedTitle": "Zum Warenkorb hinzugefügt!",
+      "toastAddedDescription": "{{name}} ({{duration}}) wurde deinem Warenkorb hinzugefügt."
+    },
+    "normalPeople": {
+      "seoTitle": "Fitness-Coaching München — Für jeden Alltagssportler | Valorform",
+      "seoDescription": "Nachhaltiges, wissenschaftlich fundiertes Training für Fitnessbegeisterte. 1er-/2er-/3er-Pakete mit Check-ins, Ernährung und progressiver Belastung.",
+      "imageAlt": "Fitness-Trainingseinheit"
+    }
+  },
+  "authPages": {
+    "login": {
+      "validation": {
+        "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
+        "emailMaxLength": "Die E-Mail darf höchstens 254 Zeichen lang sein",
+        "passwordMinLength": "Das Passwort muss mindestens 6 Zeichen lang sein",
+        "passwordMaxLength": "Das Passwort darf höchstens 72 Zeichen lang sein",
+        "nameRequired": "Name ist erforderlich",
+        "nameMaxLength": "Der Name darf höchstens 100 Zeichen lang sein",
+        "usernameMinLength": "Der Benutzername muss mindestens 3 Zeichen lang sein",
+        "usernameMaxLength": "Der Benutzername darf höchstens 30 Zeichen lang sein",
+        "usernameInvalidChars": "Der Benutzername darf nur Buchstaben, Zahlen, Punkte, Bindestriche und Unterstriche enthalten"
+      },
+      "genericErrorTitle": "Fehler"
+    },
+    "resetPassword": {
+      "validation": {
+        "passwordMinLength": "Das Passwort muss mindestens 6 Zeichen lang sein",
+        "passwordMaxLength": "Das Passwort darf höchstens 72 Zeichen lang sein"
+      }
+    },
+    "verifyEmail": {}
+  },
+  "viewPlansPage": {
+    "oneTime": "Einmalig"
+  },
+  "reviewsAndFaq": {
+    "reviews": {
+      "seoTitle": "Bewertungen & Kunden-Erfolgsgeschichten | Valorform",
+      "seoDescription": "Echte Ergebnisse von Valorform-Kunden — Amateursportler, die ihre Leistung mit wissenschaftlich fundiertem Coaching, Laktattests und strukturiertem Training verbessert haben.",
+      "previousCaseStudy": "Vorherige Fallstudie",
+      "nextCaseStudy": "Nächste Fallstudie",
+      "pagination": "Fallstudien-Navigation",
+      "goToCaseStudy": "Zu Fallstudie {{n}} springen",
+      "improvements": {
+        "elena": "Halbprofi",
+        "david": "1. Platz",
+        "anna": "#1",
+        "tom": "2 Jahre",
+        "sophie": "100%"
+      }
+    },
+    "reviewRedirect": {
+      "seoTitle": "Bewertung abgeben | Valorform",
+      "seoDescription": "Teile deine datengestützte Trainingserfahrung mit Valorform auf Google Rezensionen.",
+      "heading": "Google Rezensionen wird geöffnet…",
+      "redirectText": "Falls du nicht automatisch weitergeleitet wirst,",
+      "linkText": "hier klicken, um deine Valorform-Bewertung abzugeben"
+    },
+    "serviceFaq": {
+      "defaultTitle": "Häufig gestellte Fragen"
+    },
+    "serviceIncludes": {},
+    "testimonials": {
+      "title": "Echte Durchbrüche echter Athleten",
+      "subtitle": "Personal Training in München, Laktatschwellen-Tests für Läufer, Jugend-Fußballtraining in München — das sagen unsere Kunden.",
+      "starsAriaLabel": "5 von 5 Sternen",
+      "items": [
+        {
+          "name": "Lukas M.",
+          "sport": "Football-Spieler (Highschool)",
+          "headline": "40-Yard-Sprint um 0,4 Sekunden verbessert",
+          "quote": "Datenbasiertes Football-Training in München hat verändert, wie ich das Spiel lese. Speed, Agility und Laktattests gaben mir einen echten Plan."
+        },
+        {
+          "name": "Anna K.",
+          "sport": "Marathonläuferin",
+          "headline": "Marathon unter 3:30 dank wissenschaftlichem Pacing",
+          "quote": "Laktatschwellen-Tests für Läufer sind ein Gamechanger — endlich ergeben alle Trainingszonen Sinn."
+        },
+        {
+          "name": "Marco S.",
+          "sport": "Fitness-Enthusiast",
+          "headline": "9 kg abgenommen und messbar an Kraft gewonnen",
+          "quote": "Personal Training in meiner Nähe, das wirklich die Körperzusammensetzung erfasst und den Plan monatlich anpasst."
+        },
+        {
+          "name": "Sofia R.",
+          "sport": "Triathletin",
+          "headline": "VO₂max in einer Saison um 11% gesteigert",
+          "quote": "Laktat- und VO2max-Tests für Läufer und Radfahrer plus Ernährungscoaching — endlich ein Coach, der beweist, was funktioniert."
         }
       ]
     }

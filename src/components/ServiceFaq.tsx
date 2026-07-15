@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { useTranslation } from "react-i18next";
 import {
   Accordion,
   AccordionContent,
@@ -18,13 +19,15 @@ interface ServiceFaqProps {
  * Reusable service-page FAQ block with FAQPage JSON-LD schema so Google can
  * pull answers into rich search snippets. Accepts a fixed list of Q&A items.
  */
-export function ServiceFaq({ title = "Frequently Asked Questions", items, idPrefix }: ServiceFaqProps) {
+export function ServiceFaq({ title, items, idPrefix }: ServiceFaqProps) {
+  const { t } = useTranslation();
+  const resolvedTitle = title ?? t("reviewsAndFaq.serviceFaq.defaultTitle");
   return (
     <section
       className="max-w-4xl mx-auto mt-12 px-4"
       style={{ contentVisibility: "auto", containIntrinsicSize: "1000px" } as React.CSSProperties}
     >
-      <h2 className="text-3xl font-bold mb-6 text-foreground">{title}</h2>
+      <h2 className="text-3xl font-bold mb-6 text-foreground">{resolvedTitle}</h2>
       <Accordion type="single" collapsible className="w-full space-y-3">
         {items.map((f, i) => (
           <AccordionItem

@@ -14,29 +14,29 @@ import { useTranslation } from "react-i18next";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 
-// Validation schemas
-const emailSchema = z.string()
-  .trim()
-  .email({ message: "Please enter a valid email address" })
-  .max(254, { message: "Email must be less than 254 characters" });
-
-const passwordSchema = z.string()
-  .min(6, { message: "Password must be at least 6 characters" })
-  .max(72, { message: "Password must be less than 72 characters" });
-
-const nameSchema = z.string()
-  .trim()
-  .min(1, { message: "Name is required" })
-  .max(100, { message: "Name must be less than 100 characters" });
-
-const usernameSchema = z.string()
-  .trim()
-  .min(3, { message: "Username must be at least 3 characters" })
-  .max(30, { message: "Username must be less than 30 characters" })
-  .regex(/^[a-zA-Z0-9_.-]+$/, { message: "Username can only contain letters, numbers, dots, hyphens and underscores" });
-
 const Login = () => {
   const { t } = useTranslation();
+
+  // Validation schemas (messages localized)
+  const emailSchema = z.string()
+    .trim()
+    .email({ message: t("authPages.login.validation.emailInvalid") })
+    .max(254, { message: t("authPages.login.validation.emailMaxLength") });
+
+  const passwordSchema = z.string()
+    .min(6, { message: t("authPages.login.validation.passwordMinLength") })
+    .max(72, { message: t("authPages.login.validation.passwordMaxLength") });
+
+  const nameSchema = z.string()
+    .trim()
+    .min(1, { message: t("authPages.login.validation.nameRequired") })
+    .max(100, { message: t("authPages.login.validation.nameMaxLength") });
+
+  const usernameSchema = z.string()
+    .trim()
+    .min(3, { message: t("authPages.login.validation.usernameMinLength") })
+    .max(30, { message: t("authPages.login.validation.usernameMaxLength") })
+    .regex(/^[a-zA-Z0-9_.-]+$/, { message: t("authPages.login.validation.usernameInvalidChars") });
   const { toast } = useToast();
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
@@ -298,7 +298,7 @@ const Login = () => {
 
     if (error) {
       toast({
-        title: "Error",
+        title: t("authPages.login.genericErrorTitle"),
         description: error.message,
         variant: "destructive",
       });

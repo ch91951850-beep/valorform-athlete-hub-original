@@ -17,78 +17,56 @@ import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 import { ServiceFaq } from "@/components/ServiceFaq";
 import { FootballTrainingPillars } from "@/components/FootballTrainingPillars";
 
-const footballFaqs = [
-  {
-    q: "Who is Valorform's football individual coaching in Munich designed for?",
-    a: "We coach amateur and semi-professional footballers of every age — from youth players building fundamentals to adult amateurs preparing for the Kreisliga or Bezirksliga season. Sessions run 1:1 (Solo), 1:2 (Dual), 1:3 (Trio) or as Striker-Pro packages depending on your focus and budget.",
-  },
-  {
-    q: "What does a typical football individual coaching session include?",
-    a: "Each 45-minute session combines technical work (ball control, passing, finishing), position-specific tactical drills, plus speed, agility and repeat-sprint conditioning. Every training block is periodised around your match schedule and rebuilt against retested physical benchmarks so progress is measurable, not guessed.",
-  },
-  {
-    q: "How often should I train to actually improve as a footballer?",
-    a: "For visible technical and athletic gains we recommend 1–2 individual sessions per week on top of your team training. That volume is enough to fix habits, build sport-specific speed and raise match fitness without overloading your legs before weekend games.",
-  },
-  {
-    q: "Can football coaching help me get scouted or move up a league?",
-    a: "Yes — many of our amateur players use targeted 1:1 blocks to sharpen a specific weakness (finishing, first touch, sprint speed) before trials. We film sessions, benchmark your metrics against league averages and build a highlight-ready skill profile you can show scouts.",
-  },
-  {
-    q: "Do you combine football coaching with performance testing?",
-    a: "Absolutely. Most players pair coaching with a VO2 max and lactate test so we can build their aerobic base for 90-minute matches, plus fat analysis to manage weight and power-to-mass ratio across the season. It turns training from generic to fully data-driven.",
-  },
-];
-
 const FootballTraining = () => {
   const { t } = useTranslation();
   const [questionnaireOpen, setQuestionnaireOpen] = useState(false);
   const { addItem } = useCart();
   const { formatPrice } = useCurrencyFormat();
+  const footballFaqs = t("servicePages.footballTraining.faqs", { returnObjects: true }) as { q: string; a: string }[];
 
   const handleAddSessionToCart = (sessionType: string, price: string, priceKey: string) => {
     const priceId = FOOTBALL_SESSION_PRICES[priceKey];
     if (!priceId) {
-      toast.error("Price not found");
+      toast.error(t("servicePages.footballTraining.priceNotFound"));
       return;
     }
     
     addItem({
       id: `football-session-${priceKey}`,
-      name: `Football ${sessionType}`,
+      name: `${t("services.footballTraining")} ${sessionType}`,
       price,
       duration: "Single Session",
       category: "football",
       quantity: 1,
       priceId,
     });
-    toast.success(`Football ${sessionType} added to cart!`);
+    toast.success(t("servicePages.footballTraining.addedToCart", { name: sessionType }));
   };
 
   const handleAddPlanToCart = (packType: string, duration: string, price: string) => {
     const priceId = STRIPE_PRICES.football[packType]?.[duration];
     if (!priceId) {
-      toast.error("Price not found");
+      toast.error(t("servicePages.footballTraining.priceNotFound"));
       return;
     }
     
     addItem({
       id: `football-${packType.toLowerCase()}-${duration.toLowerCase().replace(" ", "-")}`,
-      name: `Football ${packType}`,
+      name: `${t("services.footballTraining")} ${packType}`,
       price,
       duration,
       category: "football",
       quantity: 1,
       priceId,
     });
-    toast.success(`Football ${packType} (${duration}) added to cart!`);
+    toast.success(t("servicePages.footballTraining.addedToCart", { name: `${packType} (${duration})` }));
   };
 
   const sessionTypes = [
-    { name: "Solo Athlete", gbp: 65, key: "solo-session" },
-    { name: "Dual Force (2)", gbp: 95, key: "dual-force-session" },
-    { name: "Elite Trio (3)", gbp: 120, key: "elite-trio-session" },
-    { name: "Striker Special", gbp: 85, key: "striker-session" },
+    { name: t("servicePages.footballTraining.soloAthlete"), gbp: 65, key: "solo-session" },
+    { name: t("servicePages.footballTraining.dualForce"), gbp: 95, key: "dual-force-session" },
+    { name: t("servicePages.footballTraining.eliteTrio"), gbp: 120, key: "elite-trio-session" },
+    { name: t("servicePages.footballTraining.strikerSpecial"), gbp: 85, key: "striker-session" },
   ];
 
   return (
@@ -109,7 +87,7 @@ const FootballTraining = () => {
           
           <img 
             src={footballTrainingImage} 
-            alt="Football Training - Sport-specific sessions" 
+            alt={t("services.footballTraining")} 
             className="w-full h-64 object-cover rounded-lg mb-8 shadow-lg"
           />
           
@@ -159,23 +137,23 @@ const FootballTraining = () => {
           {/* Football Training Programs - Session Packs */}
           <Card className="bg-card border-primary/50 border-2 mb-6">
             <CardContent className="p-8">
-              <h2 className="text-2xl font-bold mb-4 text-foreground">Football Training Sessions</h2>
+              <h2 className="text-2xl font-bold mb-4 text-foreground">{t("servicePages.footballTraining.sessionsHeading")}</h2>
               <p className="text-muted-foreground mb-6">
-                Personalized 1-on-1 football coaching tailored to your goals. Training focuses on what you want to improve, combined with my professional suggestions to maximize your development. Available as solo sessions or train with a partner/group for better value.
+                {t("servicePages.footballTraining.sessionsDescription")}
               </p>
               
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
                 {sessionTypes.map((session) => (
                   <div key={session.key} className="bg-background/50 rounded-lg p-4 text-center border border-border">
                     <h4 className="font-semibold text-foreground mb-1">{session.name}</h4>
-                    <p className="text-xl font-bold text-primary mb-3">{formatPrice(session.gbp)}/session</p>
+                    <p className="text-xl font-bold text-primary mb-3">{formatPrice(session.gbp)}{t("servicePages.footballTraining.perSession")}</p>
                     <Button 
                       size="sm" 
                       onClick={() => handleAddSessionToCart(`${session.name} Session`, `£${session.gbp}`, session.key)}
                       className="w-full"
                     >
                       <ShoppingCart className="h-4 w-4 mr-2" />
-                      Add to Cart
+                      {t("servicePages.footballTraining.addToCart")}
                     </Button>
                   </div>
                 ))}
@@ -187,7 +165,7 @@ const FootballTraining = () => {
                 size="lg"
               >
                 <Link to="/categories/football-training">
-                  View All Pricing & Packs
+                  {t("servicePages.footballTraining.viewAllPricing")}
                 </Link>
               </Button>
             </CardContent>
@@ -199,9 +177,9 @@ const FootballTraining = () => {
           <Card className="bg-card/50 border-border">
             <CardContent className="p-6 text-center">
               <p className="text-muted-foreground">
-                Need Team Training Plans?{" "}
+                {t("servicePages.footballTraining.needTeamPlans")}{" "}
                 <Link to="/view-plans" className="text-primary hover:underline font-semibold">
-                  View team options
+                  {t("servicePages.footballTraining.viewTeamOptions")}
                 </Link>
               </p>
             </CardContent>
@@ -211,12 +189,12 @@ const FootballTraining = () => {
           <Card className="bg-card/50 border-border mt-6">
             <CardContent className="p-6 text-center">
               <p className="text-muted-foreground">
-                Not sure which program is right for you?{" "}
+                {t("servicePages.footballTraining.notSureWhich")}{" "}
                 <button 
                   onClick={() => setQuestionnaireOpen(true)}
                   className="text-primary hover:underline font-semibold cursor-pointer bg-transparent border-none p-0"
                 >
-                  Take our questionnaire
+                  {t("servicePages.footballTraining.takeQuestionnaire")}
                 </button>
               </p>
             </CardContent>
@@ -224,7 +202,7 @@ const FootballTraining = () => {
         </div>
       </div>
 
-      <ServiceFaq items={footballFaqs} idPrefix="football" />
+      <ServiceFaq title={t("servicePages.footballTraining.faqTitle")} items={footballFaqs} idPrefix="football" />
 
       <ScrollToTop />
       <Footer />
