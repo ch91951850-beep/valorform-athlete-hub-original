@@ -1658,5 +1658,61 @@
         }
       ]
     }
+  },
+  "categoryPages": {
+    "athleticTraining": {
+      "seoTitle": "Athletiktraining — Schnelligkeit, Kraft & Kondition | Valorform",
+      "seoDescription": "Sportartübergreifendes Athletiktraining: Schnelligkeit, Kraft, Agilität und Kondition. Solo-, Duo- oder Trio-Pakete von 1 bis 20 Einheiten.",
+      "toastAddedTitle": "Zum Warenkorb hinzugefügt!",
+      "toastAddedDescription": "{{name}} ({{duration}}) wurde deinem Warenkorb hinzugefügt."
+    },
+    "eliteAthletes": {
+      "seoTitle": "Elite-Athleten — Coaching für Höchstleistungen | Valorform",
+      "seoDescription": "Coaching auf Elite-Niveau für Wettkampfathleten. Laktat, VO2max, periodisierte Programmierung und vollständige Diagnostik.",
+      "imageAlt1": "Elite-Athletentraining",
+      "imageAlt2": "Elite-Leistung",
+      "toastAddedTitle": "Zum Warenkorb hinzugefügt!",
+      "toastAddedDescription": "{{name}} ({{duration}}) wurde deinem Warenkorb hinzugefügt.",
+      "toastErrorTitle": "Fehler",
+      "toastErrorDescription": "Preis nicht gefunden. Bitte versuche es erneut."
+    },
+    "footballTraining": {
+      "seoTitle": "Fußballtraining — Solo, Duo, Trio & Striker Pro | Valorform",
+      "seoDescription": "Fußballspezifisches Training: Technik, Taktik, Kondition und Torabschluss. Solo-, Dual-Force-, Elite-Trio- und Striker-Pro-Pakete von 1 bis 20 Einheiten.",
+      "imageAlt": "Fußballtraining",
+      "toastAddedTitle": "Zum Warenkorb hinzugefügt!",
+      "toastAddedDescription": "{{name}} ({{duration}}) wurde deinem Warenkorb hinzugefügt."
+    },
+    "normalPeople": {
+      "seoTitle": "Fitness-Coaching München — Für jeden Alltagssportler | Valorform",
+      "seoDescription": "Nachhaltiges, wissenschaftlich fundiertes Training für Fitnessbegeisterte. 1er-/2er-/3er-Pakete mit Check-ins, Ernährung und progressiver Belastung.",
+      "imageAlt": "Fitness-Trainingseinheit"
+    }
+  },
+  "authPages": {
+    "login": {
+      "validation": {
+        "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
+        "emailMaxLength": "Die E-Mail darf höchstens 254 Zeichen lang sein",
+        "passwordMinLength": "Das Passwort muss mindestens 6 Zeichen lang sein",
+        "passwordMaxLength": "Das Passwort darf höchstens 72 Zeichen lang sein",
+        "nameRequired": "Name ist erforderlich",
+        "nameMaxLength": "Der Name darf höchstens 100 Zeichen lang sein",
+        "usernameMinLength": "Der Benutzername muss mindestens 3 Zeichen lang sein",
+        "usernameMaxLength": "Der Benutzername darf höchstens 30 Zeichen lang sein",
+        "usernameInvalidChars": "Der Benutzername darf nur Buchstaben, Zahlen, Punkte, Bindestriche und Unterstriche enthalten"
+      },
+      "genericErrorTitle": "Fehler"
+    },
+    "resetPassword": {
+      "validation": {
+        "passwordMinLength": "Das Passwort muss mindestens 6 Zeichen lang sein",
+        "passwordMaxLength": "Das Passwort darf höchstens 72 Zeichen lang sein"
+      }
+    },
+    "verifyEmail": {}
+  },
+  "viewPlansPage": {
+    "oneTime": "Einmalig"
   }
 }

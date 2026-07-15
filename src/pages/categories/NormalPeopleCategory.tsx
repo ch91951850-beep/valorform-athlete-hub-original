@@ -95,8 +95,8 @@ const NormalPeopleCategory = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Fitness Coaching Munich — Everyday Athletes | Valorform"
-        description="Sustainable, science-based training for fitness enthusiasts. 1/2/3-pack programmes with check-ins, nutrition and progressive load."
+        title={t("categoryPages.normalPeople.seoTitle")}
+        description={t("categoryPages.normalPeople.seoDescription")}
         path="/categories/normal-people"
         ogType="product"
       />
@@ -111,7 +111,7 @@ const NormalPeopleCategory = () => {
           <div className="mb-12 rounded-xl overflow-hidden">
             <img 
               src={normalTraining1} 
-              alt="Fitness training session" 
+              alt={t("categoryPages.normalPeople.imageAlt")} 
               className="w-full h-64 md:h-96 object-cover"
             />
           </div>

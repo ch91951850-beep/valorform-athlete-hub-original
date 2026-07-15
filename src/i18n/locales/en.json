@@ -1658,5 +1658,61 @@
         }
       ]
     }
+  },
+  "categoryPages": {
+    "athleticTraining": {
+      "seoTitle": "Athletic Training — Speed, Power & Conditioning | Valorform",
+      "seoDescription": "Sport-agnostic athletic performance training: speed, power, agility and conditioning. Solo, Dual or Trio packs from 1 to 20 sessions.",
+      "toastAddedTitle": "Added to cart!",
+      "toastAddedDescription": "{{name}} ({{duration}}) has been added to your cart."
+    },
+    "eliteAthletes": {
+      "seoTitle": "Elite Athletes — Peak Performance Coaching | Valorform",
+      "seoDescription": "Elite-level performance coaching for competitive athletes. Lactate, VO2 max, periodized programming and full diagnostic support.",
+      "imageAlt1": "Elite Athlete Training",
+      "imageAlt2": "Elite Performance",
+      "toastAddedTitle": "Added to cart!",
+      "toastAddedDescription": "{{name}} ({{duration}}) has been added to your cart.",
+      "toastErrorTitle": "Error",
+      "toastErrorDescription": "Price not found. Please try again."
+    },
+    "footballTraining": {
+      "seoTitle": "Football Training — Solo, Dual, Trio & Striker Pro | Valorform",
+      "seoDescription": "Football-specific training: technique, tactics, conditioning and finishing. Solo, Dual Force, Elite Trio and Striker Pro packs from 1 to 20 sessions.",
+      "imageAlt": "Football Training",
+      "toastAddedTitle": "Added to cart!",
+      "toastAddedDescription": "{{name}} ({{duration}}) has been added to your cart."
+    },
+    "normalPeople": {
+      "seoTitle": "Fitness Coaching Munich — Everyday Athletes | Valorform",
+      "seoDescription": "Sustainable, science-based training for fitness enthusiasts. 1/2/3-pack programmes with check-ins, nutrition and progressive load.",
+      "imageAlt": "Fitness training session"
+    }
+  },
+  "authPages": {
+    "login": {
+      "validation": {
+        "emailInvalid": "Please enter a valid email address",
+        "emailMaxLength": "Email must be less than 254 characters",
+        "passwordMinLength": "Password must be at least 6 characters",
+        "passwordMaxLength": "Password must be less than 72 characters",
+        "nameRequired": "Name is required",
+        "nameMaxLength": "Name must be less than 100 characters",
+        "usernameMinLength": "Username must be at least 3 characters",
+        "usernameMaxLength": "Username must be less than 30 characters",
+        "usernameInvalidChars": "Username can only contain letters, numbers, dots, hyphens and underscores"
+      },
+      "genericErrorTitle": "Error"
+    },
+    "resetPassword": {
+      "validation": {
+        "passwordMinLength": "Password must be at least 6 characters",
+        "passwordMaxLength": "Password must be less than 72 characters"
+      }
+    },
+    "verifyEmail": {}
+  },
+  "viewPlansPage": {
+    "oneTime": "One-time"
   }
 }

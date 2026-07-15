@@ -205,7 +205,7 @@ const ViewPlans = () => {
                           id: item.id,
                           name: item.name,
                           price: formatPrice(item.price),
-                          duration: "One-time",
+                          duration: t("viewPlansPage.oneTime"),
                           category: 'service',
                           packType: item.name,
                         })}

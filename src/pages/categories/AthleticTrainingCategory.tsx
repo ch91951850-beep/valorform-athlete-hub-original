@@ -58,7 +58,7 @@ const AthleticTrainingCategory = () => {
       category: "football",
       quantity: 1,
     });
-    toast({ title: "Added to cart!", description: `${name} (${duration}) has been added to your cart.` });
+    toast({ title: t("categoryPages.athleticTraining.toastAddedTitle"), description: t("categoryPages.athleticTraining.toastAddedDescription", { name, duration }) });
   };
 
   const renderGrid = (
@@ -88,8 +88,8 @@ const AthleticTrainingCategory = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Athletic Training — Speed, Power & Conditioning | Valorform"
-        description="Sport-agnostic athletic performance training: speed, power, agility and conditioning. Solo, Dual or Trio packs from 1 to 20 sessions."
+        title={t("categoryPages.athleticTraining.seoTitle")}
+        description={t("categoryPages.athleticTraining.seoDescription")}
         path="/categories/athletic-training"
         ogType="product"
         jsonLd={{

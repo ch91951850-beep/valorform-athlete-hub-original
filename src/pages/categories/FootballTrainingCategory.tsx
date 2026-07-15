@@ -115,7 +115,7 @@ const FootballTrainingCategory = () => {
       category: "football",
       quantity: 1,
     });
-    toast({ title: "Added to cart!", description: `${name} (${duration}) has been added to your cart.` });
+    toast({ title: t("categoryPages.footballTraining.toastAddedTitle"), description: t("categoryPages.footballTraining.toastAddedDescription", { name, duration }) });
   };
 
   const renderSessionGrid = (items: { name: string; gbp: number; savingsGbp?: number }[], prefix: string) => (
@@ -171,8 +171,8 @@ const FootballTrainingCategory = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Football Training — Solo, Dual, Trio & Striker Pro | Valorform"
-        description="Football-specific training: technique, tactics, conditioning and finishing. Solo, Dual Force, Elite Trio and Striker Pro packs from 1 to 20 sessions."
+        title={t("categoryPages.footballTraining.seoTitle")}
+        description={t("categoryPages.footballTraining.seoDescription")}
         path="/categories/football-training"
         ogType="product"
         jsonLd={{
@@ -190,7 +190,7 @@ const FootballTrainingCategory = () => {
         <div className="container mx-auto max-w-4xl">
           <h1 className="text-5xl md:text-6xl font-bold mb-6 text-foreground">{t("categories.footballTraining.title")}</h1>
           
-          <img src={footballImage} alt="Football Training" className="w-full h-64 object-cover rounded-lg mb-8 shadow-lg" />
+          <img src={footballImage} alt={t("categoryPages.footballTraining.imageAlt")} className="w-full h-64 object-cover rounded-lg mb-8 shadow-lg" />
           
           <Card className="bg-card border-border mb-12">
             <CardContent className="p-8">

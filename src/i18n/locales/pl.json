@@ -1658,5 +1658,61 @@
         }
       ]
     }
+  },
+  "categoryPages": {
+    "athleticTraining": {
+      "seoTitle": "Trening Atletyczny — Szybkość, Siła i Kondycja | Valorform",
+      "seoDescription": "Uniwersalny trening przygotowania fizycznego: szybkość, siła, zwinność i kondycja. Pakiety Solo, Dual lub Trio od 1 do 20 sesji.",
+      "toastAddedTitle": "Dodano do koszyka!",
+      "toastAddedDescription": "{{name}} ({{duration}}) zostało dodane do Twojego koszyka."
+    },
+    "eliteAthletes": {
+      "seoTitle": "Elitarni Sportowcy — Coaching Szczytowej Wydajności | Valorform",
+      "seoDescription": "Coaching na poziomie elitarnym dla sportowców wyczynowych. Mleczan, VO2max, programowanie periodyzowane i pełne wsparcie diagnostyczne.",
+      "imageAlt1": "Trening elitarnego sportowca",
+      "imageAlt2": "Wydajność elitarna",
+      "toastAddedTitle": "Dodano do koszyka!",
+      "toastAddedDescription": "{{name}} ({{duration}}) zostało dodane do Twojego koszyka.",
+      "toastErrorTitle": "Błąd",
+      "toastErrorDescription": "Nie znaleziono ceny. Spróbuj ponownie."
+    },
+    "footballTraining": {
+      "seoTitle": "Trening Piłkarski — Solo, Dual, Trio i Striker Pro | Valorform",
+      "seoDescription": "Trening specyficzny dla piłki nożnej: technika, taktyka, kondycja i wykańczanie akcji. Pakiety Solo, Dual Force, Elite Trio i Striker Pro od 1 do 20 sesji.",
+      "imageAlt": "Trening piłkarski",
+      "toastAddedTitle": "Dodano do koszyka!",
+      "toastAddedDescription": "{{name}} ({{duration}}) zostało dodane do Twojego koszyka."
+    },
+    "normalPeople": {
+      "seoTitle": "Coaching Fitness w Monachium — Dla Codziennych Sportowców | Valorform",
+      "seoDescription": "Zrównoważony, oparty na nauce trening dla entuzjastów fitnessu. Pakiety 1/2/3 z konsultacjami, dietą i progresywnym obciążeniem.",
+      "imageAlt": "Sesja treningu fitness"
+    }
+  },
+  "authPages": {
+    "login": {
+      "validation": {
+        "emailInvalid": "Wprowadź poprawny adres e-mail",
+        "emailMaxLength": "Adres e-mail musi mieć mniej niż 254 znaki",
+        "passwordMinLength": "Hasło musi mieć co najmniej 6 znaków",
+        "passwordMaxLength": "Hasło musi mieć mniej niż 72 znaki",
+        "nameRequired": "Imię jest wymagane",
+        "nameMaxLength": "Imię musi mieć mniej niż 100 znaków",
+        "usernameMinLength": "Nazwa użytkownika musi mieć co najmniej 3 znaki",
+        "usernameMaxLength": "Nazwa użytkownika musi mieć mniej niż 30 znaków",
+        "usernameInvalidChars": "Nazwa użytkownika może zawierać tylko litery, cyfry, kropki, myślniki i podkreślenia"
+      },
+      "genericErrorTitle": "Błąd"
+    },
+    "resetPassword": {
+      "validation": {
+        "passwordMinLength": "Hasło musi mieć co najmniej 6 znaków",
+        "passwordMaxLength": "Hasło musi mieć mniej niż 72 znaki"
+      }
+    },
+    "verifyEmail": {}
+  },
+  "viewPlansPage": {
+    "oneTime": "Jednorazowo"
   }
 }

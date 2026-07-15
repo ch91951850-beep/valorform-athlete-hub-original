@@ -117,7 +117,7 @@ const EliteAthletesCategory = () => {
       ? getPremiumElitePriceId(selectedPlan.packType, duration)
       : getElitePriceId(selectedPlan.packType, duration);
     if (!priceId) {
-      toast({ title: "Error", description: "Price not found. Please try again.", variant: "destructive" });
+      toast({ title: t("categoryPages.eliteAthletes.toastErrorTitle"), description: t("categoryPages.eliteAthletes.toastErrorDescription"), variant: "destructive" });
       return;
     }
     addItem({
@@ -130,7 +130,7 @@ const EliteAthletesCategory = () => {
       quantity: 1,
       priceId,
     });
-    toast({ title: "Added to cart!", description: `${selectedPlan.name} (${duration}) has been added to your cart.` });
+    toast({ title: t("categoryPages.eliteAthletes.toastAddedTitle"), description: t("categoryPages.eliteAthletes.toastAddedDescription", { name: selectedPlan.name, duration }) });
   };
 
   // Elite pricing data (GBP base) — 1-month tier hidden per request
@@ -209,8 +209,8 @@ const EliteAthletesCategory = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Elite Athletes — Peak Performance Coaching | Valorform"
-        description="Elite-level performance coaching for competitive athletes. Lactate, VO2 max, periodized programming and full diagnostic support."
+        title={t("categoryPages.eliteAthletes.seoTitle")}
+        description={t("categoryPages.eliteAthletes.seoDescription")}
         path="/categories/elite-athletes"
         ogType="product"
       />
@@ -221,8 +221,8 @@ const EliteAthletesCategory = () => {
           <h1 className="text-5xl md:text-6xl font-bold mb-6 text-foreground">{t("categories.eliteAthletes.title")}</h1>
           
           <div className="grid md:grid-cols-2 gap-6 mb-8">
-            <img src={eliteImage1} alt="Elite Athlete Training" className="w-full h-64 object-cover rounded-lg shadow-lg" />
-            <img src={eliteImage2} alt="Elite Performance" className="w-full h-64 object-cover rounded-lg shadow-lg" />
+            <img src={eliteImage1} alt={t("categoryPages.eliteAthletes.imageAlt1")} className="w-full h-64 object-cover rounded-lg shadow-lg" />
+            <img src={eliteImage2} alt={t("categoryPages.eliteAthletes.imageAlt2")} className="w-full h-64 object-cover rounded-lg shadow-lg" />
           </div>
           
           <Card className="bg-card border-border mb-12">

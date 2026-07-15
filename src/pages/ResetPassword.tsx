@@ -11,12 +11,12 @@ import { useTranslation } from "react-i18next";
 import { Eye, EyeOff, Loader2, Lock, CheckCircle } from "lucide-react";
 import { z } from "zod";
 
-const passwordSchema = z.string()
-  .min(6, { message: "Password must be at least 6 characters" })
-  .max(72, { message: "Password must be less than 72 characters" });
-
 const ResetPassword = () => {
   const { t } = useTranslation();
+
+  const passwordSchema = z.string()
+    .min(6, { message: t("authPages.resetPassword.validation.passwordMinLength") })
+    .max(72, { message: t("authPages.resetPassword.validation.passwordMaxLength") });
   const { toast } = useToast();
   const navigate = useNavigate();
 
