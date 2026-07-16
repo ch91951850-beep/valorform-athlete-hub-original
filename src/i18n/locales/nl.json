@@ -55,7 +55,18 @@
     "psychology": {
       "title": "Psychologie",
       "text": "Mentale prestatiecoaching om vertrouwen, focus en een winnende mindset op te bouwen. Wij bouwen gewoontes die het echte leven overleven en je gedisciplineerd maken."
-    }
+    },
+    "aboutHeading": "Over Valorform — München, Duitsland",
+    "aboutBody": "Valorform is een op sportwetenschap gebaseerde kliniek voor atletische prestatietraining en testing, gevestigd in München, Duitsland. We bieden premium prestatiediagnostiek, VO2 Max-tests, lactaatdrempelanalyse, lichaamssamenstellingsmetingen en op maat gemaakte sportvoedingscoaching voor recreatieve atleten en competitieve spelers. Onze studio in München combineert laboratoriumtestprotocollen met persoonlijke 1-op-1-coaching, zodat elke trainingsblok meetbaar, geperiodiseerd en aangepast wordt op basis van hertestde biomarkers in plaats van giswerk. Of je nu een amateur bent die terugkeert naar de sport, een voetballer die zich voorbereidt op het seizoen, een hardloper die een persoonlijk record najaagt of een drukke professional die echte resultaten wil zonder verloren uren in de sportschool — onze coaches bouwen een wetenschappelijk onderbouwd pad van je eerste evaluatie tot topprestatie. Sessies vinden persoonlijk plaats in München en volledig online wereldwijd, in het Nederlands, Engels, Duits en Pools. Elk plan combineert fysiologische data — aerobe capaciteit, lactaatdrempels, ruststofwisseling, lichaamssamenstelling — met kracht- en conditietraining, sportspecifieke techniek, voedingsprogrammering en sportpsychologische ondersteuning. Boek vandaag een Valorform-assessment en train op basis van bewijs, niet op aannames, met een team dat je voortgang behandelt als het prestatieproject dat het verdient te zijn."
+  },
+  "goalSelector": {
+    "heading": "Wat is jouw belangrijkste prestatiedoel?",
+    "subheading": "Kies een pad — wij verwijzen je naar het juiste programma in München.",
+    "cta": "Ontdek",
+    "goal1": "Ik wil sneller en wendbaarder worden op het voetbalveld",
+    "goal2": "Ik wil mijn uithoudingsdrempels en metabole data ontgrendelen",
+    "goal3": "Ik heb data-gestuurde lichaamsanalyse en persoonlijke coaching nodig",
+    "goal4": "Ik wil mijn atletische voeding en dieetstrategie optimaliseren"
   },
   "choosePath": {
     "title": "Kies Jouw Pad",

@@ -55,7 +55,18 @@
     "psychology": {
       "title": "Psychologie",
       "text": "Mentales Leistungscoaching zum Aufbau von Selbstvertrauen, Fokus und einer Siegermentalität. Wir bauen Gewohnheiten auf, die im echten Leben bestehen und dich diszipliniert machen."
-    }
+    },
+    "aboutHeading": "Über Valorform — München, Deutschland",
+    "aboutBody": "Valorform ist eine sportwissenschaftliche Trainings- und Testklinik für athletische Leistungsfähigkeit mit Sitz in München. Wir bieten hochwertige Leistungsdiagnostik, VO2max-Tests, Laktatschwellenanalysen, Körperzusammensetzungsmessungen und individuelle Sporternährungsberatung für Freizeitsportler und Wettkampfathleten. Unser Münchner Studio verbindet laborgestützte Testprotokolle mit persönlichem 1:1-Coaching, sodass jede Trainingsphase messbar, periodisiert und anhand erneut getesteter Biomarker angepasst wird – statt auf Vermutungen zu basieren. Ob du als Amateur in den Sport zurückkehrst, dich als Fußballspieler auf die Saison vorbereitest, als Läufer eine Bestzeit anpeilst oder als vielbeschäftigter Profi echte Ergebnisse ohne verlorene Stunden im Gym willst – unsere Coaches bauen einen wissenschaftlich fundierten Weg von der ersten Analyse bis zur Höchstleistung. Sessions finden in München vor Ort und weltweit online statt, auf Deutsch, Englisch, Polnisch und Niederländisch. Jeder Plan verbindet physiologische Daten – aerobe Kapazität, Laktatschwellen, Ruheumsatz, Körperzusammensetzung – mit Kraft- und Konditionstraining, sportartspezifischer Technikarbeit, Ernährungsplanung und sportpsychologischer Unterstützung. Buche jetzt deine Valorform-Analyse und trainiere auf Basis von Evidenz statt Annahmen, mit einem Team, das deine Fortschritte wie das Leistungsprojekt behandelt, das sie verdienen."
+  },
+  "goalSelector": {
+    "heading": "Was ist dein primäres Leistungsziel?",
+    "subheading": "Wähle einen Weg – wir leiten dich zum passenden Programm in München.",
+    "cta": "Entdecken",
+    "goal1": "Ich möchte schneller und agiler auf dem Fußballplatz werden",
+    "goal2": "Ich möchte meine Ausdauerschwellen und Stoffwechseldaten erschließen",
+    "goal3": "Ich brauche datenbasierte Körperanalyse und persönliches Coaching",
+    "goal4": "Ich möchte meine sportliche Ernährung und Strategie optimieren"
   },
   "choosePath": {
     "title": "Wähle Deinen Weg",

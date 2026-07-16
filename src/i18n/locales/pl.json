@@ -55,7 +55,18 @@
     "psychology": {
       "title": "Psychologia",
       "text": "Coaching mentalny budujący pewność siebie, skupienie i zwycięską mentalność. Budujemy nawyki, które przetrwają w prawdziwym życiu i uczynią cię zdyscyplinowanym."
-    }
+    },
+    "aboutHeading": "O Valorform — Monachium, Niemcy",
+    "aboutBody": "Valorform to oparta na naukach o sporcie klinika treningu i testów wydolnościowych z siedzibą w Monachium. Oferujemy zaawansowaną diagnostykę wydolnościową, testy VO2 Max, analizę progu mleczanowego, pomiary składu ciała oraz indywidualne poradnictwo żywieniowe dla amatorów i zawodników. Nasze monachijskie studio łączy laboratoryjne protokoły testowe z osobistym coachingiem 1:1, dzięki czemu każdy blok treningowy jest mierzalny, periodyzowany i modyfikowany na podstawie powtórzonych biomarkerów, a nie domysłów. Niezależnie od tego, czy jesteś amatorem wracającym do sportu, piłkarzem przygotowującym się do sezonu, biegaczem walczącym o rekord życiowy, czy zapracowanym profesjonalistą, który chce realnych efektów bez straconych godzin na siłowni — nasi trenerzy budują naukową ścieżkę od pierwszej oceny po szczyt formy. Sesje odbywają się osobiście w Monachium oraz w pełni online na całym świecie, w języku polskim, angielskim, niemieckim i niderlandzkim. Każdy plan łączy dane fizjologiczne — wydolność tlenową, progi mleczanowe, spoczynkową przemianę materii, skład ciała — z treningiem siłowym i kondycyjnym, techniką specyficzną dla dyscypliny, programowaniem żywienia i wsparciem psychologicznym. Umów się na diagnostykę Valorform i trenuj na podstawie dowodów, nie założeń, z zespołem, który traktuje twój postęp jak projekt wydolnościowy, na jaki zasługuje."
+  },
+  "goalSelector": {
+    "heading": "Jaki jest twój główny cel wydolnościowy?",
+    "subheading": "Wybierz ścieżkę — pokierujemy cię do odpowiedniego programu w Monachium.",
+    "cta": "Zobacz",
+    "goal1": "Chcę być szybszy i bardziej zwinny na boisku piłkarskim",
+    "goal2": "Chcę poznać swoje progi wytrzymałościowe i dane metaboliczne",
+    "goal3": "Potrzebuję analizy ciała opartej na danych i osobistego coachingu",
+    "goal4": "Chcę zoptymalizować odżywianie i strategie dietetyczne sportowca"
   },
   "choosePath": {
     "title": "Wybierz Swoją Drogę",

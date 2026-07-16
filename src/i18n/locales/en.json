@@ -55,7 +55,18 @@
     "psychology": {
       "title": "Psychology",
       "text": "Mental performance coaching to build confidence, focus, and a winning mindset. We build habits that survive real life and make you disciplined."
-    }
+    },
+    "aboutHeading": "About Valorform — Munich, Germany",
+    "aboutBody": "Valorform is a sports-science athletic performance training and testing clinic based in Munich, Germany. We provide premium performance diagnostics, VO2 Max testing, lactate threshold analysis, body composition tracking, and custom sports nutrition coaching for everyday athletes and competitive players. Our Munich studio combines laboratory-grade assessment protocols with personalised 1:1 coaching so every training block is measurable, periodised, and rebuilt against retested biomarkers rather than guesswork. Whether you are an amateur returning to sport, a competitive footballer preparing for the season, a runner chasing a personal best, or a busy professional who wants real results without wasted hours in the gym, our coaches build a science-first pathway from your first evaluation through peak performance. Sessions run in-person across Munich and fully online worldwide, delivered in English, German, Polish, and Dutch. Every plan integrates physiological data — aerobic capacity, lactate thresholds, resting metabolic rate, body composition — with strength and conditioning, sport-specific technical work, nutrition programming, and sports psychology support. Book a Valorform assessment today and train on evidence, not assumptions, with a team that treats your progress like the performance project it deserves to be."
+  },
+  "goalSelector": {
+    "heading": "What is your primary performance goal?",
+    "subheading": "Pick a path — we route you to the right Munich-based program.",
+    "cta": "Explore",
+    "goal1": "I want to get faster & more agile on the football field",
+    "goal2": "I want to unlock my endurance thresholds & metabolic data",
+    "goal3": "I need data-driven body analysis & personal coaching",
+    "goal4": "I want to optimize my athletic fueling & dietary strategies"
   },
   "choosePath": {
     "title": "Choose Your Path",
