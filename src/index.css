@@ -67,6 +67,23 @@ All colors MUST be HSL.
     @apply bg-background text-foreground font-roboto;
     font-size: 16px;
     line-height: 1.5;
+    /* Prevent long German/Dutch compound words from overflowing on mobile. */
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+
+  /* Safety net: headings and paragraphs should never blow out the viewport
+     on narrow screens because of long localized words. */
+  h1, h2, h3, h4, h5, h6, p, li, a, span {
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  #root, main, section, article {
+    max-width: 100%;
+    overflow-x: clip;
   }
 }
 
