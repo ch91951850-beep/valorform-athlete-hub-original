@@ -235,10 +235,10 @@ const Index = () => {
               </CardContent>
             </Card>
           </div>
-          <div className="mt-16 max-w-4xl mx-auto text-center">
-            <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-4">About Valorform — Munich, Germany</h3>
-            <p className="text-muted-foreground leading-relaxed text-base md:text-lg">
-              Valorform is a sports-science athletic performance training and testing clinic based in Munich, Germany. We provide premium performance diagnostics, VO2 Max testing, lactate threshold analysis, body composition tracking, and custom sports nutrition coaching for everyday athletes and competitive players. Our Munich studio combines laboratory-grade assessment protocols with personalised 1:1 coaching so every training block is measurable, periodised, and rebuilt against retested biomarkers rather than guesswork. Whether you are an amateur returning to sport, a competitive footballer preparing for the season, a runner chasing a personal best, or a busy professional who wants real results without wasted hours in the gym, our coaches build a science-first pathway from your first evaluation through peak performance. Sessions run in-person across Munich and fully online worldwide, delivered in English, German, Polish, and Dutch. Every plan integrates physiological data — aerobic capacity, lactate thresholds, resting metabolic rate, body composition — with strength and conditioning, sport-specific technical work, nutrition programming, and sports psychology support. Book a Valorform assessment today and train on evidence, not assumptions, with a team that treats your progress like the performance project it deserves to be.
+          <div className="mt-16 max-w-4xl mx-auto text-center px-2">
+            <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-4 break-words hyphens-auto">{t('whoWeAre.aboutHeading')}</h3>
+            <p className="text-muted-foreground leading-relaxed text-sm md:text-lg break-words hyphens-auto text-left md:text-center">
+              {t('whoWeAre.aboutBody')}
             </p>
           </div>
         </div>

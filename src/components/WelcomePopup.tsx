@@ -4,14 +4,24 @@ import * as VisuallyHidden from "@radix-ui/react-visually-hidden";
 import { Button } from "@/components/ui/button";
 import { X } from "lucide-react";
 
+const WELCOME_POPUP_KEY = "valorform_welcome_dismissed";
+
 export const WelcomePopup = () => {
   const [open, setOpen] = useState(false);
   const [showContent, setShowContent] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+    // Only show once per browser — persist dismissal so scrolling or route
+    // changes never re-trigger the popup on mobile.
+    try {
+      if (window.localStorage.getItem(WELCOME_POPUP_KEY)) return;
+    } catch {
+      /* localStorage unavailable — fall through and still show once per session */
+    }
     // Delay past LCP window; longer on mobile to protect performance metrics.
-    const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
+    const isMobile = window.innerWidth < 768;
     const delay = isMobile ? 6000 : 1500;
     const id = window.setTimeout(() => setOpen(true), delay);
     return () => window.clearTimeout(id);
@@ -27,6 +37,11 @@ export const WelcomePopup = () => {
 
   const handleClose = () => {
     setIsClosing(true);
+    try {
+      window.localStorage.setItem(WELCOME_POPUP_KEY, "1");
+    } catch {
+      /* ignore storage errors */
+    }
     setTimeout(() => {
       setOpen(false);
       setIsClosing(false);
