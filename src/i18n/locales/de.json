@@ -188,7 +188,9 @@
     "caseStudy": "Fallstudien",
     "athleticTraining": "Athletiktraining",
     "followUs": "Folge Uns",
-    "copyright": "© {{year}} Valorform. Alle Rechte vorbehalten."
+    "copyright": "© {{year}} Valorform. Alle Rechte vorbehalten.",
+    "localOffersTitle": "Lokale Angebote — München Ost",
+    "localOffersAria": "Lokale Angebote"
   },
   "checkout": {
     "title": "Kasse",

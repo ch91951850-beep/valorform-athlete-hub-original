@@ -31,14 +31,14 @@ const GymTraining = () => {
     
     addItem({
       id: `gym-${packType.toLowerCase()}-${duration.toLowerCase().replace(" ", "-")}`,
-      name: `${t("servicePages.gymTraining")} ${packType}`,
+      name: `${t("services.gymTraining")} ${packType}`,
       price,
       duration,
       category: "fitness",
       quantity: 1,
       priceId,
     });
-    toast.success(`${t("servicePages.gymTraining")} ${packType} (${duration}) ${t("common.hasBeenAdded")}`);
+    toast.success(`${t("services.gymTraining")} ${packType} (${duration}) ${t("common.hasBeenAdded")}`);
   };
 
   // EUR base prices — Monthly Fitness/Gym Training Plan tiers
@@ -138,7 +138,7 @@ const GymTraining = () => {
                 {/* 1-Pack - Gym Only */}
                 <Card className="bg-background/50 border-border">
                   <CardContent className="p-6">
-                    <h3 className="text-xl font-bold mb-2 text-foreground">{t("servicePages.gymTraining")}</h3>
+                    <h3 className="text-xl font-bold mb-2 text-foreground">{t("services.gymTraining")}</h3>
                     <div className="inline-block bg-primary/20 text-primary px-3 py-1 rounded-full text-sm font-semibold mb-3">
                       1-Pack
                     </div>

@@ -104,17 +104,17 @@ const Psychology = () => {
               <h2 className="text-2xl font-bold mb-6 text-foreground">{t("servicePages.pricing")}</h2>
               
               <div className="bg-background/50 rounded-lg p-6 mb-6">
-                <div className="flex justify-between items-center">
-                  <div>
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+                  <div className="min-w-0">
                     <h3 className="text-xl font-semibold text-foreground mb-1">{t("services.psychology")}</h3>
                     <p className="text-muted-foreground">{t("whatWeDo.psychology.description")}</p>
                   </div>
-                  <div className="text-right flex items-center gap-4">
+                  <div className="flex items-center gap-4 sm:text-right shrink-0">
                     <div>
-                      <p className="text-4xl font-bold text-primary">{formatPrice(40)}</p>
-                      <p className="text-sm text-muted-foreground">{t("servicePages.perSession")}</p>
+                      <p className="text-4xl font-bold text-primary whitespace-nowrap">{formatPrice(40)}</p>
+                      <p className="text-sm text-muted-foreground whitespace-nowrap">{t("servicePages.perSession")}</p>
                     </div>
-                    <Button onClick={handleAddToCart} size="lg">
+                    <Button onClick={handleAddToCart} size="lg" className="shrink-0">
                       <ShoppingCart className="h-5 w-5 mr-2" />
                       {t("servicePages.addToCart")}
                     </Button>

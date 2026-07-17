@@ -49,7 +49,7 @@ const FatAnalysis = () => {
         <div className="container mx-auto max-w-4xl">
           <div className="flex items-center gap-4 mb-6">
             <Scale className="h-12 w-12 text-primary" />
-            <h1 className="text-5xl md:text-6xl font-bold text-foreground">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-foreground break-words">
               {t("services.fatAnalysis")}
             </h1>
           </div>
@@ -117,7 +117,7 @@ const FatAnalysis = () => {
                     <p className="text-muted-foreground">{t("whatWeDo.fatAnalysis.description")}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-4xl font-bold text-primary">{formatPrice(49)}</p>
+                    <p className="text-4xl font-bold text-primary whitespace-nowrap">{formatPrice(49)}</p>
                     <p className="text-sm text-muted-foreground">{t("viewPlans.perAnalysis")}</p>
                   </div>
                 </div>

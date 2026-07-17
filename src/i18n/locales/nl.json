@@ -188,7 +188,9 @@
     "caseStudy": "Praktijkvoorbeeld",
     "athleticTraining": "Atletiektraining",
     "followUs": "Volg Ons",
-    "copyright": "© {{year}} Valorform. Alle rechten voorbehouden."
+    "copyright": "© {{year}} Valorform. Alle rechten voorbehouden.",
+    "localOffersTitle": "Lokaal aanbod — München Oost",
+    "localOffersAria": "Lokaal aanbod"
   },
   "checkout": {
     "title": "Afrekenen",
