@@ -113,7 +113,7 @@ const LactateTest = () => {
                     <p className="text-muted-foreground">{t("whatWeDo.lactateTest.description")}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-4xl font-bold text-primary">{formatPrice(129)}</p>
+                    <p className="text-4xl font-bold text-primary whitespace-nowrap">{formatPrice(129)}</p>
                     <p className="text-sm text-muted-foreground">{t("servicePages.perTest")}</p>
                   </div>
                 </div>
@@ -127,7 +127,7 @@ const LactateTest = () => {
                   </div>
                   <div className="text-right">
                     <p className="text-sm text-muted-foreground line-through">{formatPrice(258)}</p>
-                    <p className="text-4xl font-bold text-primary">{formatPrice(229)}</p>
+                    <p className="text-4xl font-bold text-primary whitespace-nowrap">{formatPrice(229)}</p>
                     <p className="text-sm text-primary font-semibold">{t("servicePages.saveAmount", { amount: formatPrice(29) })}</p>
                   </div>
                 </div>

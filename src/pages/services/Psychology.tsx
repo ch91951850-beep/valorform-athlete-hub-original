@@ -111,7 +111,7 @@ const Psychology = () => {
                   </div>
                   <div className="text-right flex items-center gap-4">
                     <div>
-                      <p className="text-4xl font-bold text-primary">{formatPrice(40)}</p>
+                      <p className="text-4xl font-bold text-primary whitespace-nowrap">{formatPrice(40)}</p>
                       <p className="text-sm text-muted-foreground">{t("servicePages.perSession")}</p>
                     </div>
                     <Button onClick={handleAddToCart} size="lg">

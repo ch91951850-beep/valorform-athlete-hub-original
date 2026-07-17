@@ -118,7 +118,7 @@ const FullBodyWeight = () => {
                     <p className="text-muted-foreground">{t("whatWeDo.fullBodyWeight.description")}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-4xl font-bold text-primary">{formatPrice(35)}</p>
+                    <p className="text-4xl font-bold text-primary whitespace-nowrap">{formatPrice(35)}</p>
                     <p className="text-sm text-muted-foreground">{t("servicePages.perTest")}</p>
                   </div>
                 </div>
