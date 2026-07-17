@@ -188,7 +188,9 @@
     "caseStudy": "Case Study",
     "athleticTraining": "Athletic Training",
     "followUs": "Follow Us",
-    "copyright": "© {{year}} Valorform. All rights reserved."
+    "copyright": "© {{year}} Valorform. All rights reserved.",
+    "localOffersTitle": "Local offerings — Munich East",
+    "localOffersAria": "Local offerings"
   },
   "checkout": {
     "title": "Checkout",

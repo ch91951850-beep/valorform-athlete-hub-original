@@ -188,7 +188,9 @@
     "caseStudy": "Studium przypadku",
     "athleticTraining": "Trening atletyczny",
     "followUs": "Obserwuj Nas",
-    "copyright": "© {{year}} Valorform. Wszelkie prawa zastrzeżone."
+    "copyright": "© {{year}} Valorform. Wszelkie prawa zastrzeżone.",
+    "localOffersTitle": "Oferty lokalne — Monachium Wschód",
+    "localOffersAria": "Oferty lokalne"
   },
   "checkout": {
     "title": "Kasa",
