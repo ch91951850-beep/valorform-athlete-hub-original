@@ -1541,6 +1541,22 @@
     "areasOfExpertise": {
       "title": "Kompetenzbereiche | Leistungstraining & Sportwissenschaft",
       "description": "Unsere Kernbereiche: wissenschaftlich fundiertes Personal Training, athletisches Leistungscoaching, Elite-Fußballtraining und präzise Sporternährung."
+    },
+    "football": {
+      "title": "Fußball Individualtraining München — Solo & Gruppe | Valorform",
+      "description": "Wissenschaftlich fundiertes Fußball-Coaching in München. Stürmer-, Duo-, Solo- und Kleingruppen-Einheiten für Amateure und Profis."
+    },
+    "gym": {
+      "title": "Kraft- & Gym-Training München | Valorform",
+      "description": "Individuelle Gym- und Krafttrainingsprogramme in München oder online für Fitness-Enthusiasten und Athleten."
+    },
+    "nutrition": {
+      "title": "Sporternährungs-Coaching München | Valorform",
+      "description": "1:1 Sporternährungs-Coaching in München oder online — Energieversorgung, Körperkomposition und Regeneration."
+    },
+    "psychology": {
+      "title": "Sportpsychologie-Sitzung München — 45 € | Valorform",
+      "description": "1:1 Sportpsychologie in München oder online für Fokus, Motivation und Wettkampfmentalität. 45 €."
     }
   },
   "seoLongform": {

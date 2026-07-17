@@ -121,9 +121,13 @@ const META: Record<string, Meta> = {
 const SEO_I18N_KEY: Record<string, string> = {
   evaluation: "perfAssess",
   "fat-analysis": "fatAnalysis",
+  "football-training": "football",
   "full-body-weight": "fullBody",
+  "gym-training": "gym",
   "lactate-test": "lactate",
+  nutrition: "nutrition",
   "performance-diagnostic": "perfDiag",
+  psychology: "psychology",
   "vo2-max": "vo2max",
 };
 

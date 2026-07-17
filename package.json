@@ -12,6 +12,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "i18n:check": "bunx tsx scripts/i18n-check.ts",
+    "mobile:check": "node scripts/mobile-regression.mjs",
     "ci:check": "bun run i18n:check && bun run test"
   },
   "dependencies": {
