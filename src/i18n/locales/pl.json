@@ -1541,6 +1541,22 @@
     "areasOfExpertise": {
       "title": "Obszary specjalizacji | Trening wydolnościowy i nauki o sporcie",
       "description": "Nasze kluczowe obszary: trening personalny oparty na nauce, coaching wydolności atletycznej, elitarny trening piłkarski i precyzyjne żywienie sportowe."
+    },
+    "football": {
+      "title": "Trening piłkarski Monachium — solo i grupa | Valorform",
+      "description": "Naukowy coaching piłkarski w Monachium. Sesje dla napastników, duetów, solo i małych grup dla amatorów i elity."
+    },
+    "gym": {
+      "title": "Trening siłowy i na siłowni Monachium | Valorform",
+      "description": "Spersonalizowane programy siłowe w Monachium lub online dla entuzjastów fitnessu i sportowców."
+    },
+    "nutrition": {
+      "title": "Coaching żywieniowy dla sportowców Monachium | Valorform",
+      "description": "Indywidualny coaching żywieniowy w Monachium lub online — odżywianie, kompozycja ciała i regeneracja."
+    },
+    "psychology": {
+      "title": "Sesja psychologii sportu Monachium — 45 € | Valorform",
+      "description": "Indywidualna sesja psychologii sportu w Monachium lub online — koncentracja, motywacja i mentalność startowa. 45 €."
     }
   },
   "seoLongform": {

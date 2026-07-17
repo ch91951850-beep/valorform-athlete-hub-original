@@ -1541,6 +1541,22 @@
     "areasOfExpertise": {
       "title": "Expertisegebieden | Prestatietraining & Sportwetenschap",
       "description": "Onze kernexpertise: wetenschappelijk onderbouwde personal training, atletische prestatiecoaching, elite voetbaltraining en precieze sportvoeding."
+    },
+    "football": {
+      "title": "Voetbaltraining München — solo & groep | Valorform",
+      "description": "Wetenschappelijk voetbalcoaching in München. Spits-, duo-, solo- en kleine groepstrainingen voor amateurs en topsporters."
+    },
+    "gym": {
+      "title": "Kracht- & gymtraining München | Valorform",
+      "description": "Persoonlijke gym- en krachttrainingsprogramma's in München of online voor fitnessliefhebbers en atleten."
+    },
+    "nutrition": {
+      "title": "Sportvoedingscoaching München | Valorform",
+      "description": "1-op-1 sportvoedingscoaching in München of online — voeding, lichaamssamenstelling en herstel."
+    },
+    "psychology": {
+      "title": "Sportpsychologie sessie München — €45 | Valorform",
+      "description": "1-op-1 sportpsychologie in München of online voor focus, motivatie en wedstrijdmentaliteit. €45."
     }
   },
   "seoLongform": {
