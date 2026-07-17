@@ -21,6 +21,10 @@ const keys = [
   "fatAnalysis",
   "fullBody",
   "evaluation",
+  "football",
+  "gym",
+  "nutrition",
+  "psychology",
 ] as const;
 
 const locales: Record<string, SeoMap> = {
