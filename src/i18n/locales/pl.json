@@ -2026,5 +2026,11 @@
         }
       ]
     }
+  },
+  "evaluationAddOn": {
+    "badge": "Dodatek",
+    "title": "Ocena",
+    "description": "Pełna 60-minutowa ocena sportowa — analiza ruchu, pomiary bazowe i spersonalizowany plan działania. Pasuje do każdego planu.",
+    "add": "Dodaj"
   }
 }

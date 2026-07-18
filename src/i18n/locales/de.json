@@ -2026,5 +2026,11 @@
         }
       ]
     }
+  },
+  "evaluationAddOn": {
+    "badge": "Zusatz",
+    "title": "Leistungsbeurteilung",
+    "description": "60-minütige sportliche Leistungsbeurteilung — Bewegungsanalyse, Basiswerte und ein individueller Aktionsplan. Passt zu jedem Plan.",
+    "add": "Hinzufügen"
   }
 }

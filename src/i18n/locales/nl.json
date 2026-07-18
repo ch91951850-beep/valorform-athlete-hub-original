@@ -2026,5 +2026,11 @@
         }
       ]
     }
+  },
+  "evaluationAddOn": {
+    "badge": "Add-on",
+    "title": "Evaluatie",
+    "description": "Volledige 60 minuten atletische evaluatie — bewegingsscreening, basismetingen en een persoonlijk actieplan. Combineert met elk plan.",
+    "add": "Toevoegen"
   }
 }

@@ -200,10 +200,10 @@ export const Navigation = () => {
           </div>
 
           {/* User Actions */}
-          <div className="flex items-center gap-3">
-            <SearchDialog />
+          <div className="flex items-center gap-1 sm:gap-2 md:gap-3 shrink-0">
+            <div className="hidden sm:block"><SearchDialog /></div>
             <LanguageSwitcher />
-            <CurrencySelector />
+            <div className="hidden sm:block"><CurrencySelector /></div>
             <CartDrawer />
             
             {user ? (
@@ -250,17 +250,16 @@ export const Navigation = () => {
                 </Button>
               </Link>
             )}
-
             {/* Mobile Menu Toggle */}
             <Button
               variant="ghost"
               size="icon"
-              className="md:hidden"
+              className="md:hidden text-primary hover:text-primary/80 hover:bg-primary/10 shrink-0"
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
-              {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              {mobileMenuOpen ? <X className="h-7 w-7" strokeWidth={2.5} /> : <Menu className="h-7 w-7" strokeWidth={2.5} />}
             </Button>
           </div>
         </div>

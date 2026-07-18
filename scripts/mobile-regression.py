@@ -32,7 +32,12 @@ SLUGS = [
     "psychology",
     "vo2-max",
 ]
-VIEWPORT = {"width": 390, "height": 844}  # iPhone 12/13/14
+VIEWPORTS = [
+    {"width": 360, "height": 800},  # Small Android
+    {"width": 390, "height": 844},  # iPhone 12/13/14
+    {"width": 430, "height": 932},  # iPhone 15 Pro Max
+    {"width": 768, "height": 1024}, # iPad portrait / small tablet
+]
 
 PRICE_WRAP_JS = """
 () => {
@@ -52,31 +57,37 @@ PRICE_WRAP_JS = """
 
 async def main():
     failures = []
+    total = 0
     async with async_playwright() as pw:
         browser = await pw.chromium.launch(headless=True)
-        ctx = await browser.new_context(viewport=VIEWPORT, device_scale_factor=2)
-        page = await ctx.new_page()
-        for lang in LOCALES:
-            for slug in SLUGS:
-                url = f"{BASE}/services/{slug}?lng={lang}"
-                try:
-                    await page.goto(url, wait_until="networkidle", timeout=30_000)
-                    await page.wait_for_timeout(300)
-                    sw = await page.evaluate("() => document.documentElement.scrollWidth")
-                    if sw > VIEWPORT["width"] + 1:
-                        failures.append(f"[{lang}] {slug}: horizontal overflow scrollWidth={sw} > {VIEWPORT['width']}")
-                    wrapped = await page.evaluate(PRICE_WRAP_JS)
-                    for w in wrapped:
-                        failures.append(f"[{lang}] {slug}: price '{w['text']}' wraps (h={w['h']:.0f} lh={w['lh']:.0f})")
-                except Exception as e:
-                    failures.append(f"[{lang}] {slug}: navigation error — {e}")
+        for vp in VIEWPORTS:
+            ctx = await browser.new_context(viewport=vp, device_scale_factor=2)
+            page = await ctx.new_page()
+            label = f"{vp['width']}x{vp['height']}"
+            for lang in LOCALES:
+                for slug in SLUGS:
+                    total += 1
+                    url = f"{BASE}/services/{slug}?lng={lang}"
+                    try:
+                        await page.goto(url, wait_until="networkidle", timeout=30_000)
+                        await page.wait_for_timeout(200)
+                        sw = await page.evaluate("() => document.documentElement.scrollWidth")
+                        if sw > vp["width"] + 1:
+                            failures.append(f"[{label}][{lang}] {slug}: horizontal overflow scrollWidth={sw} > {vp['width']}")
+                        wrapped = await page.evaluate(PRICE_WRAP_JS)
+                        for w in wrapped:
+                            failures.append(f"[{label}][{lang}] {slug}: price '{w['text']}' wraps (h={w['h']:.0f} lh={w['lh']:.0f})")
+                    except Exception as e:
+                        failures.append(f"[{label}][{lang}] {slug}: navigation error — {e}")
+            await ctx.close()
         await browser.close()
 
     if failures:
-        print(f"\n✗ Mobile regression failures ({len(failures)}):\n")
+        print(f"\n✗ Mobile regression failures ({len(failures)} / {total} checks):\n")
         for f in failures:
             print("  " + f)
         sys.exit(1)
-    print(f"\n✓ Mobile regression passed for {len(LOCALES)*len(SLUGS)} page/locale combos.")
+    print(f"\n✓ Mobile regression passed for {total} viewport/locale/page combos.")
 
 asyncio.run(main())
+

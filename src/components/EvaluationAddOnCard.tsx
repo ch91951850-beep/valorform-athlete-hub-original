@@ -21,7 +21,7 @@ export const EvaluationAddOnCard = () => {
   const handleAdd = () => {
     addItem({
       id: "service-evaluation",
-      name: "Evaluation",
+      name: t("evaluationAddOn.title"),
       price: formatPrice(69),
       duration: "60 min",
       category: "service",
@@ -30,27 +30,26 @@ export const EvaluationAddOnCard = () => {
     });
     toast({
       title: t("common.addedToCart", "Added to cart"),
-      description: `Evaluation (${formatPrice(69)})`,
+      description: `${t("evaluationAddOn.title")} (${formatPrice(69)})`,
     });
   };
 
   return (
     <Card className="bg-card border-border hover:border-primary transition-colors">
       <CardContent className="p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 mb-1">
-            <Badge variant="outline" className="text-xs">Add-on</Badge>
-            <h3 className="text-xl font-bold text-foreground">Evaluation</h3>
+        <div className="min-w-0">
+          <div className="flex items-center gap-2 mb-1 flex-wrap">
+            <Badge variant="outline" className="text-xs">{t("evaluationAddOn.badge")}</Badge>
+            <h3 className="text-xl font-bold text-foreground break-words">{t("evaluationAddOn.title")}</h3>
           </div>
-          <p className="text-sm text-muted-foreground max-w-xl">
-            Full 60-minute athletic evaluation — movement screen, baseline metrics, and
-            a personalised action plan. Pairs with any plan.
+          <p className="text-sm text-muted-foreground max-w-xl break-words">
+            {t("evaluationAddOn.description")}
           </p>
         </div>
-        <div className="flex items-center gap-4">
-          <span className="text-2xl font-bold text-primary">{formatPrice(69)}</span>
+        <div className="flex items-center gap-4 shrink-0">
+          <span className="text-2xl font-bold text-primary whitespace-nowrap">{formatPrice(69)}</span>
           <Button onClick={handleAdd} size="sm">
-            <Plus className="w-4 h-4 mr-1" /> Add
+            <Plus className="w-4 h-4 mr-1" /> {t("evaluationAddOn.add")}
           </Button>
         </div>
       </CardContent>
@@ -59,3 +58,4 @@ export const EvaluationAddOnCard = () => {
 };
 
 export default EvaluationAddOnCard;
+
