@@ -200,67 +200,24 @@ export const Navigation = () => {
           </div>
 
           {/* User Actions */}
-          <div className="flex items-center gap-3">
-            <SearchDialog />
+          <div className="flex items-center gap-1 sm:gap-2 md:gap-3 shrink-0">
+            <div className="hidden sm:block"><SearchDialog /></div>
             <LanguageSwitcher />
-            <CurrencySelector />
+            <div className="hidden sm:block"><CurrencySelector /></div>
             <CartDrawer />
             
             {user ? (
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="icon" className="rounded-full" aria-label={t("nav.userAccount") || "User account"}>
-                    <Avatar className="h-8 w-8">
-                      <AvatarImage src={profile?.avatar_url || undefined} alt={profile?.full_name || "User"} />
-                      <AvatarFallback className="bg-primary/20 text-primary text-sm">
-                        {getInitials()}
-                      </AvatarFallback>
-                    </Avatar>
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-56">
-                  <div className="px-2 py-1.5">
-                    <p className="text-sm font-medium">{profile?.full_name || t("nav.user")}</p>
-                    <p className="text-xs text-muted-foreground truncate">{user.email}</p>
-                  </div>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem asChild>
-                    <Link to="/dashboard" className="cursor-pointer">
-                      <User className="h-4 w-4 mr-2" />
-                      {t("nav.dashboard")}
-                    </Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem asChild>
-                    <Link to="/settings" className="cursor-pointer">
-                      <Settings className="h-4 w-4 mr-2" />
-                      {t("nav.settings")}
-                    </Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={handleLogout} className="cursor-pointer text-destructive">
-                    <LogOut className="h-4 w-4 mr-2" />
-                    {t("auth.logout")}
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            ) : (
-              <Link to="/login" aria-label={t("auth.login") || "Login"}>
-                <Button variant="ghost" size="icon" className="text-primary hover:text-primary/80" aria-label={t("auth.login") || "Login"}>
-                  <User className="h-5 w-5" />
-                </Button>
-              </Link>
-            )}
-
+...
             {/* Mobile Menu Toggle */}
             <Button
               variant="ghost"
               size="icon"
-              className="md:hidden"
+              className="md:hidden text-primary hover:text-primary/80 hover:bg-primary/10 shrink-0"
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
-              {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              {mobileMenuOpen ? <X className="h-7 w-7" strokeWidth={2.5} /> : <Menu className="h-7 w-7" strokeWidth={2.5} />}
             </Button>
           </div>
         </div>
