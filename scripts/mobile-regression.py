@@ -32,7 +32,12 @@ SLUGS = [
     "psychology",
     "vo2-max",
 ]
-VIEWPORT = {"width": 390, "height": 844}  # iPhone 12/13/14
+VIEWPORTS = [
+    {"width": 360, "height": 800},  # Small Android
+    {"width": 390, "height": 844},  # iPhone 12/13/14
+    {"width": 430, "height": 932},  # iPhone 15 Pro Max
+    {"width": 768, "height": 1024}, # iPad portrait / small tablet
+]
 
 PRICE_WRAP_JS = """
 () => {
