@@ -2026,5 +2026,11 @@
         }
       ]
     }
+  },
+  "evaluationAddOn": {
+    "badge": "Add-on",
+    "title": "Evaluation",
+    "description": "Full 60-minute athletic evaluation — movement screen, baseline metrics, and a personalised action plan. Pairs with any plan.",
+    "add": "Add"
   }
 }
