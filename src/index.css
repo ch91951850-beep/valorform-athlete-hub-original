@@ -77,9 +77,12 @@ All colors MUST be HSL.
   /* Safety net: headings and paragraphs should never blow out the viewport
      on narrow screens because of long localized words. */
   h1, h2, h3, h4, h5, h6, p, li, a, span {
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
     word-break: normal;
+    -webkit-hyphens: auto;
+    hyphens: auto;
   }
+
 
   #root, main, section, article {
     max-width: 100%;

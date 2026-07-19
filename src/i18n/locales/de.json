@@ -19,14 +19,14 @@
     "athleticTraining": "Athletiktraining",
     "fatAnalysis": "Fettanalyse",
     "footballTraining": "Fußball Individualtraining",
-    "fullBodyWeight": "Gesamtkörpergewicht",
+    "fullBodyWeight": "Gesamt­körper­gewicht",
     "gymTraining": "Fitnesstraining",
     "lactateTest": "Laktattest",
     "nutrition": "Ernährung",
-    "performanceDiagnostic": "Leistungsdiagnostik",
-    "psychology": "Psychologie",
+    "performanceDiagnostic": "Leistungs­diagnostik",
+    "psychology": "Psycho­logie",
     "vo2Max": "VO2 Max",
-    "evaluation": "Leistungsbewertung"
+    "evaluation": "Leistungs­bewertung"
   },
   "hero": {
     "title": "Wissenschaftlich fundiertes Personal Training",
@@ -53,11 +53,11 @@
       "text": "Jedes Programm basiert auf der neuesten Forschung in Sportwissenschaft und Leistungsoptimierung. Entscheidungen basierend auf Daten, nicht auf Meinungen."
     },
     "psychology": {
-      "title": "Psychologie",
+      "title": "Psycho­logie",
       "text": "Mentales Leistungscoaching zum Aufbau von Selbstvertrauen, Fokus und einer Siegermentalität. Wir bauen Gewohnheiten auf, die im echten Leben bestehen und dich diszipliniert machen."
     },
     "aboutHeading": "Über Valorform — München, Deutschland",
-    "aboutBody": "Valorform ist eine sportwissenschaftliche Trainings- und Testklinik für athletische Leistungsfähigkeit mit Sitz in München. Wir bieten hochwertige Leistungsdiagnostik, VO2max-Tests, Laktatschwellenanalysen, Körperzusammensetzungsmessungen und individuelle Sporternährungsberatung für Freizeitsportler und Wettkampfathleten. Unser Münchner Studio verbindet laborgestützte Testprotokolle mit persönlichem 1:1-Coaching, sodass jede Trainingsphase messbar, periodisiert und anhand erneut getesteter Biomarker angepasst wird – statt auf Vermutungen zu basieren. Ob du als Amateur in den Sport zurückkehrst, dich als Fußballspieler auf die Saison vorbereitest, als Läufer eine Bestzeit anpeilst oder als vielbeschäftigter Profi echte Ergebnisse ohne verlorene Stunden im Gym willst – unsere Coaches bauen einen wissenschaftlich fundierten Weg von der ersten Analyse bis zur Höchstleistung. Sessions finden in München vor Ort und weltweit online statt, auf Deutsch, Englisch, Polnisch und Niederländisch. Jeder Plan verbindet physiologische Daten – aerobe Kapazität, Laktatschwellen, Ruheumsatz, Körperzusammensetzung – mit Kraft- und Konditionstraining, sportartspezifischer Technikarbeit, Ernährungsplanung und sportpsychologischer Unterstützung. Buche jetzt deine Valorform-Analyse und trainiere auf Basis von Evidenz statt Annahmen, mit einem Team, das deine Fortschritte wie das Leistungsprojekt behandelt, das sie verdienen."
+    "aboutBody": "Valorform ist eine sportwissenschaftliche Trainings- und Testklinik für athletische Leistungsfähigkeit mit Sitz in München. Wir bieten hochwertige Leistungs­diagnostik, VO2max-Tests, Laktatschwellenanalysen, Körper­zusammen­setzungsmessungen und individuelle Sport­ernährungsberatung für Freizeitsportler und Wettkampfathleten. Unser Münchner Studio verbindet laborgestützte Testprotokolle mit persönlichem 1:1-Coaching, sodass jede Trainingsphase messbar, periodisiert und anhand erneut getesteter Biomarker angepasst wird – statt auf Vermutungen zu basieren. Ob du als Amateur in den Sport zurückkehrst, dich als Fußballspieler auf die Saison vorbereitest, als Läufer eine Bestzeit anpeilst oder als vielbeschäftigter Profi echte Ergebnisse ohne verlorene Stunden im Gym willst – unsere Coaches bauen einen wissenschaftlich fundierten Weg von der ersten Analyse bis zur Höchstleistung. Sessions finden in München vor Ort und weltweit online statt, auf Deutsch, Englisch, Polnisch und Niederländisch. Jeder Plan verbindet physiologische Daten – aerobe Kapazität, Laktatschwellen, Ruheumsatz, Körper­zusammen­setzung – mit Kraft- und Konditionstraining, sportartspezifischer Technikarbeit, Ernährungsplanung und sportpsychologischer Unterstützung. Buche jetzt deine Valorform-Analyse und trainiere auf Basis von Evidenz statt Annahmen, mit einem Team, das deine Fortschritte wie das Leistungsprojekt behandelt, das sie verdienen."
   },
   "goalSelector": {
     "heading": "Was ist dein primäres Leistungsziel?",
@@ -88,7 +88,7 @@
       "point3": "Diejenigen, die umfassende Leistungsoptimierung in allen Bereichen suchen"
     },
     "footballTraining": {
-      "title": "Fußballtraining",
+      "title": "Fußball­training",
       "description": "Für Fußballspieler, die ihr Spiel mit spezialisiertem Training verbessern möchten",
       "point1": "Fußballspieler auf jedem Niveau, die sich verbessern wollen",
       "point2": "Diejenigen, die auf Geschwindigkeit, Agilität und taktisches Bewusstsein fokussiert sind",
@@ -100,14 +100,14 @@
     "description": "Umfassende Trainingslösungen, die modernste Sportwissenschaft mit personalisiertem Coaching verbinden",
     "fatAnalysis": {
       "title": "Fettanalyse",
-      "description": "Körperzusammensetzungstests zur Verfolgung und Optimierung deiner Figur"
+      "description": "Körper­zusammen­setzungstests zur Verfolgung und Optimierung deiner Figur"
     },
     "footballTraining": {
-      "title": "Fußballtraining",
+      "title": "Fußball­training",
       "description": "Sportspezifische Übungen, Taktik und technische Entwicklung"
     },
     "fullBodyWeight": {
-      "title": "Gesamtkörpergewicht",
+      "title": "Gesamt­körper­gewicht",
       "description": "Verfolgt die Körpermasse für Trainingsanpassungen"
     },
     "gymTraining": {
@@ -123,11 +123,11 @@
       "description": "Personalisierte Essenspläne, optimiert für Leistung und Erholung"
     },
     "performanceDiagnostic": {
-      "title": "Leistungsdiagnostik",
+      "title": "Leistungs­diagnostik",
       "description": "Umfassende Bewertung deiner körperlichen Fähigkeiten und Leistungskennzahlen"
     },
     "psychology": {
-      "title": "Psychologie",
+      "title": "Psycho­logie",
       "description": "Mentales Training für Fokus, Selbstvertrauen und Wettkampfmentalität"
     },
     "vo2Max": {
@@ -135,7 +135,7 @@
       "description": "Test der maximalen Sauerstoffverwertung"
     },
     "evaluation": {
-      "title": "Leistungsbewertung",
+      "title": "Leistungs­bewertung",
       "description": "Umfassende Erstbewertung deines Fitness- und Leistungsniveaus"
     }
   },
@@ -144,7 +144,7 @@
     "description": "Alles, was du über unsere Programme wissen musst",
     "q1": {
       "question": "Was macht Valorform anders als andere Trainingsprogramme?",
-      "answer": "Wir kombinieren evidenzbasierte Sportwissenschaft mit personalisiertem Coaching. Jedes Programm ist datengesteuert und auf deine spezifischen Ziele zugeschnitten, egal ob du ein Elite-Athlet oder Fitness-Enthusiast bist. Unser multidisziplinärer Ansatz umfasst Training, Ernährung und Psychologie."
+      "answer": "Wir kombinieren evidenzbasierte Sportwissenschaft mit personalisiertem Coaching. Jedes Programm ist datengesteuert und auf deine spezifischen Ziele zugeschnitten, egal ob du ein Elite-Athlet oder Fitness-Enthusiast bist. Unser multidisziplinärer Ansatz umfasst Training, Ernährung und Psycho­logie."
     },
     "q2": {
       "question": "Wie weiß ich, welches Programm das richtige für mich ist?",
@@ -152,7 +152,7 @@
     },
     "q3": {
       "question": "Was ist in den 3er-Pack-Programmen enthalten?",
-      "answer": "Das 3er-Pack kombiniert Training/Fitnessstudio-Sitzungen, Ernährungsplanung und Psychologie-Coaching. Dieser umfassende Ansatz behandelt alle Aspekte der Leistung - körperliches Training, richtige Ernährung und die Entwicklung der richtigen Einstellung für Erfolg."
+      "answer": "Das 3er-Pack kombiniert Training/Fitnessstudio-Sitzungen, Ernährungsplanung und Psycho­logie-Coaching. Dieser umfassende Ansatz behandelt alle Aspekte der Leistung - körperliches Training, richtige Ernährung und die Entwicklung der richtigen Einstellung für Erfolg."
     },
     "q4": {
       "question": "Kann ich zwischen Programmen wechseln?",
@@ -160,7 +160,7 @@
     },
     "q5": {
       "question": "Bietet ihr Teamtraining an?",
-      "answer": "Absolut. Wir bieten spezialisiertes Teamtraining für Fußball-/Fußballvereine und Sportmannschaften. Programme beinhalten taktisches Training, Konditionierung und Team-Psychologie-Sitzungen. Kontaktiere uns für maßgeschneiderte Teampakete."
+      "answer": "Absolut. Wir bieten spezialisiertes Teamtraining für Fußball-/Fußballvereine und Sportmannschaften. Programme beinhalten taktisches Training, Konditionierung und Team-Psycho­logie-Sitzungen. Kontaktiere uns für maßgeschneiderte Teampakete."
     },
     "q6": {
       "question": "Wie oft werde ich meinen Trainer treffen?",
@@ -168,11 +168,11 @@
     },
     "q7": {
       "question": "Welche Testdienste bietet ihr an?",
-      "answer": "Wir bieten umfassende Tests an, darunter: Fettanalyse (kostenlos), Gesamtkörpergewicht-Tracking (20€), Laktattest (100€), VO2 Max Test (100€) und ein Laktat + VO2 Max Kombipaket (150€, 50€ Ersparnis). Wir bieten auch Evaluationssitzungen (20€) an. Diese Bewertungen liefern Daten zur Optimierung deines Trainings."
+      "answer": "Wir bieten umfassende Tests an, darunter: Fettanalyse (kostenlos), Gesamt­körper­gewicht-Tracking (20€), Laktattest (100€), VO2 Max Test (100€) und ein Laktat + VO2 Max Kombipaket (150€, 50€ Ersparnis). Wir bieten auch Evaluationssitzungen (20€) an. Diese Bewertungen liefern Daten zur Optimierung deines Trainings."
     },
     "q8": {
       "question": "Sind Sitzungen online oder persönlich verfügbar?",
-      "answer": "Wir bieten beides an! Viele Kunden bevorzugen hybride Modelle - persönliche Trainingseinheiten kombiniert mit Online-Ernährungs- und Psychologie-Beratungen. Du wirst deine Präferenzen während der Erstbewertung besprechen."
+      "answer": "Wir bieten beides an! Viele Kunden bevorzugen hybride Modelle - persönliche Trainingseinheiten kombiniert mit Online-Ernährungs- und Psycho­logie-Beratungen. Du wirst deine Präferenzen während der Erstbewertung besprechen."
     }
   },
   "contact": {
@@ -293,7 +293,7 @@
       "pack1": "1 Paket",
       "pack2": "2 Pakete",
       "pack3": "3 Pakete (Komplett)",
-      "performanceDiagnostic": "Leistungsdiagnostik",
+      "performanceDiagnostic": "Leistungs­diagnostik",
       "trainingProgram": "Trainingsprogramm",
       "everythingIn1": "Alles aus 1 Paket",
       "nutritionGuidance": "Ernährungsberatung",
@@ -325,11 +325,11 @@
     },
     "assessments": {
       "bodyComp": {
-        "name": "Körperzusammensetzungs-Analyse",
-        "audience": "Für alle, die eine präzise Ausgangsbasis ihrer Körperzusammensetzung möchten."
+        "name": "Körper­zusammen­setzungs-Analyse",
+        "audience": "Für alle, die eine präzise Ausgangsbasis ihrer Körper­zusammen­setzung möchten."
       },
       "evaluation": {
-        "name": "Leistungsdiagnostik",
+        "name": "Leistungs­diagnostik",
         "audience": "Erstkunden – legt Trainingsrichtung und Ziele fest."
       },
       "fatAnalysis": {
@@ -349,7 +349,7 @@
         "audience": "Läufer/Radfahrer, die ein Laktatschwellen-Profil möchten."
       },
       "perfDiag": {
-        "name": "Leistungsdiagnostik",
+        "name": "Leistungs­diagnostik",
         "audience": "Athleten, die limitierende Faktoren und nächste Schritte identifizieren."
       }
     },
@@ -377,9 +377,9 @@
       "training": "Training",
       "trainingDesc": "Fokussiertes Training mit monatlichen Fortschrittsüberprüfungen und Lastanpassungen.",
       "trainingPlusOne": "Training + Eins",
-      "trainingPlusOneDesc": "Kombiniere Training mit Ernährung oder Psychologie für verbesserte Leistungsentwicklung.",
+      "trainingPlusOneDesc": "Kombiniere Training mit Ernährung oder Psycho­logie für verbesserte Leistungsentwicklung.",
       "completePackage": "Komplettpaket",
-      "completePackageDesc": "Totale Entwicklung: Training, Ernährung und Psychologie für maximale Ergebnisse.",
+      "completePackageDesc": "Totale Entwicklung: Training, Ernährung und Psycho­logie für maximale Ergebnisse.",
       "weeklyCheckups": "Monatliche 30-Min-Check-ups",
       "loadAdjustments": "Trainingslasten-Anpassungen",
       "dualTracking": "Duale Fortschrittsverfolgung",
@@ -409,14 +409,14 @@
       "premiumEliteTitle": "Premium Elite-Pläne - 2 Präsenzsitzungen pro Komponente",
       "premiumEliteDesc": "Training mit maximaler Intensität mit 2 Präsenzsitzungen pro Woche pro Komponente.",
       "singleComponent": "Einzelkomponente",
-      "singleComponentDesc": "Wähle Training, Ernährung oder Psychologie. Elite-Entwicklung mit 1 Präsenzsitzung pro Woche und umfassender monatlicher Unterstützung.",
+      "singleComponentDesc": "Wähle Training, Ernährung oder Psycho­logie. Elite-Entwicklung mit 1 Präsenzsitzung pro Woche und umfassender monatlicher Unterstützung.",
       "twoComponents": "Zwei Komponenten",
-      "twoComponentsDesc": "Kombiniere zwei Bereiche: Training, Ernährung oder Psychologie. 2 Präsenzsitzungen pro Woche für umfassende duale Entwicklung.",
+      "twoComponentsDesc": "Kombiniere zwei Bereiche: Training, Ernährung oder Psycho­logie. 2 Präsenzsitzungen pro Woche für umfassende duale Entwicklung.",
       "completePackage": "Komplettpaket",
-      "completePackageDesc": "Totale Elite-Entwicklung: Training, Ernährung und Psychologie. 3 Präsenzsitzungen pro Woche für maximalen Wettbewerbsvorteil.",
+      "completePackageDesc": "Totale Elite-Entwicklung: Training, Ernährung und Psycho­logie. 3 Präsenzsitzungen pro Woche für maximalen Wettbewerbsvorteil.",
       "completeElitePackage": "Komplettes Elite-Paket",
       "completeElitePackageDesc": "Maximale Elite-Entwicklung in allen drei Bereichen. 6 Präsenzsitzungen pro Woche für unübertroffene Transformation und Spitzenleistung.",
-      "premiumSingleDesc": "Wähle Training, Ernährung oder Psychologie. 2 Präsenzsitzungen pro Woche für beschleunigten Fortschritt und intensive Entwicklung.",
+      "premiumSingleDesc": "Wähle Training, Ernährung oder Psycho­logie. 2 Präsenzsitzungen pro Woche für beschleunigten Fortschritt und intensive Entwicklung.",
       "premiumTwoDesc": "Kombiniere zwei Bereiche mit je 2 Präsenzsitzungen pro Woche. Insgesamt 4 wöchentliche Sitzungen für Elite-Doppel-Transformation.",
       "selectPlan": "Plan wählen",
       "inPersonSession": "Präsenzsitzung/Woche",
@@ -445,10 +445,10 @@
       "addToCart": "In den Warenkorb"
     },
     "footballTraining": {
-      "title": "Fußballtraining",
+      "title": "Fußball­training",
       "subtitle": "Spezialisiertes Training für Fußballspieler auf jedem Niveau",
       "whatIsIt": "Was ist es?",
-      "whatIsItText": "Fußballtraining ist sportspezifische Programmierung, die deine Leistung auf dem Platz verbessern soll. Es sind spezialisierte Einheiten, die auf die exakten körperlichen Anforderungen des Fußballs abzielen – Geschwindigkeit, Agilität, Kraft, Kondition und technische Fähigkeiten kombinierend. Jede Einheit ist darauf ausgelegt, die spezifischen Attribute zu entwickeln, die für fußballerische Exzellenz benötigt werden.",
+      "whatIsItText": "Fußball­training ist sportspezifische Programmierung, die deine Leistung auf dem Platz verbessern soll. Es sind spezialisierte Einheiten, die auf die exakten körperlichen Anforderungen des Fußballs abzielen – Geschwindigkeit, Agilität, Kraft, Kondition und technische Fähigkeiten kombinierend. Jede Einheit ist darauf ausgelegt, die spezifischen Attribute zu entwickeln, die für fußballerische Exzellenz benötigt werden.",
       "whyImportant": "Warum ist es wichtig?",
       "whyImportantText": "Allgemeine Fitness reicht für Fußball-Exzellenz nicht aus. Der Sport erfordert einzigartige Kombinationen aus explosiver Kraft, schnellen Richtungswechseln, anhaltenden Hochintensitätsbelastungen und technischer Präzision unter Ermüdung. Sportspezifisches Training schließt die Lücke zwischen fit sein und fußballbereit sein.",
       "whatIsItFor": "Wofür ist es?",
@@ -471,10 +471,10 @@
       "perHour": "pro Stunde",
       "periodizedPlans": "Periodisierte Monatspläne",
       "periodizedPlansDesc": "Umfassende monatliche Programme mit kontinuierlicher Unterstützung und professioneller Anleitung. Alle Pläne beinhalten monatliche 30-minütige Check-ups, bei denen wir deinen Fortschritt überprüfen, detaillierte Notizen senden und Trainingsbelastungen basierend auf deiner Entwicklung anpassen. Langfristige Pläne beinhalten monatliche Präsenzsitzungen für verbesserte Leistungsoptimierung.",
-      "footballTrainingPack": "Fußballtraining",
+      "footballTrainingPack": "Fußball­training",
       "footballTrainingPackDesc": "Fokussiertes fußballspezifisches Training mit monatlichen Fortschrittsüberprüfungen und taktischen Anpassungen.",
       "footballPlusOne": "Fußball + Eins",
-      "footballPlusOneDesc": "Kombiniere Fußballtraining mit Fitness oder Ernährung für verbesserte Leistungsentwicklung.",
+      "footballPlusOneDesc": "Kombiniere Fußball­training mit Fitness oder Ernährung für verbesserte Leistungsentwicklung.",
       "completePackage": "Komplettpaket",
       "completePackageDesc": "Totale Athletenentwicklung: Fußball, Fitness und Ernährung für maximale Leistungssteigerung.",
       "weeklyCheckups": "Monatliche 30-Min-Check-ups",
@@ -498,10 +498,10 @@
   "servicePages": {
     "whatItIs": "Was es ist",
     "benefitsInSport": "Vorteile im Sport",
-    "performanceImpact": "Leistungsauswirkung",
+    "performanceImpact": "Leistungs­auswirkung",
     "pricing": "Preise",
     "addToCart": "In den Warenkorb",
-    "wantRegularTracking": "Möchtest du regelmäßiges Körperzusammensetzungs-Tracking?",
+    "wantRegularTracking": "Möchtest du regelmäßiges Körper­zusammen­setzungs-Tracking?",
     "viewOurPrograms": "Unsere Programme ansehen",
     "periodizedPlans": "Periodisierte Monatspläne",
     "readyToBuild": "Bereit, Stärke aufzubauen?",
@@ -521,7 +521,7 @@
       "faqs": [
         {
           "q": "Was macht das Personal Training von Valorform in München wissenschaftlich fundiert?",
-          "a": "Jeder Plan beginnt mit objektiven Daten — Bewegungsscreening, Körperzusammensetzung und optional VO2-Max- oder Laktattest. Darauf aufbauend erstellen wir periodisierte Kraft- und Konditionsblöcke basierend auf Ihren echten Werten und testen alle 8–12 Wochen erneut, damit Fortschritt messbar statt angenommen ist."
+          "a": "Jeder Plan beginnt mit objektiven Daten — Bewegungsscreening, Körper­zusammen­setzung und optional VO2-Max- oder Laktattest. Darauf aufbauend erstellen wir periodisierte Kraft- und Konditionsblöcke basierend auf Ihren echten Werten und testen alle 8–12 Wochen erneut, damit Fortschritt messbar statt angenommen ist."
         },
         {
           "q": "Wie viele Einheiten pro Woche brauche ich für sichtbare Ergebnisse?",
@@ -549,8 +549,8 @@
     "fullBodyWeightImpact": "Bietet eine Grundlage für die Anpassung von Trainingsbelastungen, Ernährung und Konditionsprogrammen.",
     "lactateBenefits": "Bestimmt die anaerobe Schwelle und Ausdauerkapazität. Das Verständnis deiner Laktatschwelle ermöglicht eine präzise Identifizierung der Trainingszonen.",
     "lactateImpact": "Passt die Konditionsintensität an, um Ausdauer zu maximieren, Ermüdung zu verzögern und die Erholung während intensiver Spiele zu verbessern.",
-    "fatBenefits": "Identifiziert überschüssiges Fett, das Geschwindigkeit verlangsamen, Ausdauer reduzieren und Agilität beeinträchtigen kann. Das Verständnis deiner Körperzusammensetzung hilft, den Fortschritt genauer zu verfolgen.",
-    "fatImpact": "Die Optimierung der Körperzusammensetzung verbessert Beschleunigung, Agilität, Ausdauer und allgemeine Energieeffizienz.",
+    "fatBenefits": "Identifiziert überschüssiges Fett, das Geschwindigkeit verlangsamen, Ausdauer reduzieren und Agilität beeinträchtigen kann. Das Verständnis deiner Körper­zusammen­setzung hilft, den Fortschritt genauer zu verfolgen.",
+    "fatImpact": "Die Optimierung der Körper­zusammen­setzung verbessert Beschleunigung, Agilität, Ausdauer und allgemeine Energieeffizienz.",
     "psychologyBenefits": "Verbessert Fokus, reduziert Stress und stärkt die Belastbarkeit unter Druck.",
     "psychologyImpact": "Bessere Entscheidungsfindung, erhöhtes Selbstvertrauen und Beständigkeit im Training und Wettkampf.",
     "performanceBenefits": "Entwickelt physische Fähigkeiten, die für Wettbewerbsleistung in allen Aspekten deines Sports benötigt werden.",
@@ -565,7 +565,7 @@
       "faqs": [
         {
           "q": "Was ist eine sportliche Leistungsevaluation?",
-          "a": "Es handelt sich um eine strukturierte Basisuntersuchung — Gesundheitsanamnese, Bewegungsscreening, Körperzusammensetzung und wichtige Kraft- oder Ausdauer-Benchmarks —, mit der ein Trainingsplan auf Basis echter Daten statt Vermutungen erstellt wird."
+          "a": "Es handelt sich um eine strukturierte Basisuntersuchung — Gesundheitsanamnese, Bewegungsscreening, Körper­zusammen­setzung und wichtige Kraft- oder Ausdauer-Benchmarks —, mit der ein Trainingsplan auf Basis echter Daten statt Vermutungen erstellt wird."
         },
         {
           "q": "Für wen ist die Leistungsevaluation geeignet?",
@@ -573,7 +573,7 @@
         },
         {
           "q": "Wie lange dauert die Evaluation und was bekomme ich?",
-          "a": "Die Sitzung dauert etwa 60 Minuten in unserem Münchner Studio. Sie erhalten einen schriftlichen Bericht zu Bewegungsqualität, Körperzusammensetzung, Basiswerten und einem priorisierten nächsten Schritt, der auf Ihre Ziele abgestimmt ist."
+          "a": "Die Sitzung dauert etwa 60 Minuten in unserem Münchner Studio. Sie erhalten einen schriftlichen Bericht zu Bewegungsqualität, Körper­zusammen­setzung, Basiswerten und einem priorisierten nächsten Schritt, der auf Ihre Ziele abgestimmt ist."
         },
         {
           "q": "Wie oft sollte ich die Evaluation wiederholen?",
@@ -593,20 +593,20 @@
           "a": "Bei Männern liegt der essentielle Fettanteil bei 2–5 %, bei Athleten 6–13 %, im Fitnessbereich 14–17 % und im Durchschnitt 18–24 %. Bei Frauen liegt der essentielle Fettanteil bei 10–13 %, bei Athletinnen 14–20 %, im Fitnessbereich 21–24 % und im Durchschnitt 25–31 %. Ausdauer- und Physique-Athleten zielen in Wettkampfphasen oft auf den unteren Bereich der Athletenwerte."
         },
         {
-          "q": "Wie oft sollte ich meine Körperzusammensetzung neu testen?",
+          "q": "Wie oft sollte ich meine Körper­zusammen­setzung neu testen?",
           "a": "Aktive Klienten, die Fett abbauen oder Muskelmasse aufbauen möchten, sollten alle 4–6 Wochen neu testen. Dieses Intervall ist lang genug, um messbare Veränderungen zu zeigen, aber kurz genug, um Ernährung und Training rechtzeitig anzupassen. Messen Sie stets zur gleichen Tageszeit und im gleichen Hydrationszustand für verlässliche Trenddaten."
         }
       ]
     },
     "footballTraining": {
-      "faqTitle": "Fußballtraining FAQ",
+      "faqTitle": "Fußball­training FAQ",
       "faqs": [
         {
           "q": "Für wen ist das individuelle Fußballcoaching von Valorform in München gedacht?",
           "a": "Wir trainieren Amateur- und Halbprofi-Fußballer jeden Alters — von Jugendspielern, die Grundlagen aufbauen, bis zu Erwachsenen, die sich auf die Kreisliga oder Bezirksliga vorbereiten. Sitzungen finden 1:1 (Solo), 1:2 (Dual), 1:3 (Trio) oder als Striker-Pro-Pakete statt, je nach Fokus und Budget."
         },
         {
-          "q": "Was beinhaltet eine typische individuelle Fußballtrainingseinheit?",
+          "q": "Was beinhaltet eine typische individuelle Fußball­trainingseinheit?",
           "a": "Jede 45-minütige Einheit kombiniert technisches Training (Ballkontrolle, Passspiel, Abschluss), positionsspezifische taktische Übungen sowie Schnelligkeits-, Agilitäts- und Sprint-Konditionstraining. Jeder Trainingsblock wird um Ihren Spielplan herum periodisiert und anhand erneut getesteter physischer Benchmarks angepasst, sodass Fortschritt messbar statt geschätzt ist."
         },
         {
@@ -618,13 +618,13 @@
           "a": "Ja — viele unserer Amateurspieler nutzen gezielte 1:1-Blöcke, um eine bestimmte Schwäche (Abschluss, erste Ballannahme, Sprintgeschwindigkeit) vor Probetrainings zu verbessern. Wir filmen Einheiten, vergleichen Ihre Werte mit Liga-Durchschnitten und erstellen ein präsentationsreifes Fähigkeitenprofil für Scouts."
         },
         {
-          "q": "Kombinieren Sie Fußballcoaching mit Leistungsdiagnostik?",
+          "q": "Kombinieren Sie Fußballcoaching mit Leistungs­diagnostik?",
           "a": "Auf jeden Fall. Die meisten Spieler kombinieren Coaching mit einem VO2-Max- und Laktattest, um die aerobe Basis für 90-minütige Spiele aufzubauen, sowie mit einer Körperfettanalyse, um Gewicht und Kraft-Gewichts-Verhältnis über die Saison zu steuern. So wird das Training vom generischen zum vollständig datenbasierten Prozess."
         }
       ],
       "priceNotFound": "Preis nicht gefunden",
       "addedToCart": "Fußball {{name}} wurde dem Warenkorb hinzugefügt!",
-      "sessionsHeading": "Fußballtrainingseinheiten",
+      "sessionsHeading": "Fußball­trainingseinheiten",
       "sessionsDescription": "Personalisiertes 1:1-Fußballcoaching, abgestimmt auf Ihre Ziele. Das Training konzentriert sich auf das, was Sie verbessern möchten, kombiniert mit unseren professionellen Empfehlungen zur Maximierung Ihrer Entwicklung. Verfügbar als Einzelsitzung oder im Training mit Partner/Gruppe für besseren Wert.",
       "perSession": "/Einheit",
       "addToCart": "In den Warenkorb",
@@ -643,7 +643,7 @@
       "faqs": [
         {
           "q": "Was ist eine Ganzkörpergewichtsmessung?",
-          "a": "Eine Ganzkörpergewichtsmessung erfasst das Gesamtgewicht sowie die Körperzusammensetzung — Fettmasse, fettfreie Masse, Hydration und Stoffwechsel-Basiswerte —, damit Sie genau wissen, was die Zahl auf der Waage wirklich bedeutet."
+          "a": "Eine Ganzkörpergewichtsmessung erfasst das Gesamtgewicht sowie die Körper­zusammen­setzung — Fettmasse, fettfreie Masse, Hydration und Stoffwechsel-Basiswerte —, damit Sie genau wissen, was die Zahl auf der Waage wirklich bedeutet."
         },
         {
           "q": "Wie genau ist Ihr Körpergewichtstest?",
@@ -684,29 +684,29 @@
       "faqTitle": "Ernährungscoaching FAQ",
       "faqs": [
         {
-          "q": "Wie funktioniert Sporternährungscoaching bei Valorform München?",
-          "a": "Wir beginnen mit einer umfassenden Aufnahme — Trainingsbelastung, Körperzusammensetzung, Essvorlieben, Krankengeschichte — und erstellen dann einen periodisierten Ernährungsplan, abgestimmt auf Ihre Trainingsblöcke. Das Coaching erfolgt 1:1 in München oder online, mit wöchentlichen Check-ins und monatlicher Neuausrichtung."
+          "q": "Wie funktioniert Sport­ernährungscoaching bei Valorform München?",
+          "a": "Wir beginnen mit einer umfassenden Aufnahme — Trainingsbelastung, Körper­zusammen­setzung, Essvorlieben, Krankengeschichte — und erstellen dann einen periodisierten Ernährungsplan, abgestimmt auf Ihre Trainingsblöcke. Das Coaching erfolgt 1:1 in München oder online, mit wöchentlichen Check-ins und monatlicher Neuausrichtung."
         },
         {
           "q": "Kann Ernährungscoaching mir helfen, Fett zu verlieren, ohne Leistung einzubüßen?",
           "a": "Ja. Wir kombinieren moderate Kaloriendefizite mit ausreichend Protein (typischerweise 1,8–2,2 g/kg) und periodisierter Kohlenhydrataufnahme rund um die Trainingseinheiten, sodass Sie Muskelmasse und aerobe Leistung erhalten, während Sie Körperfett reduzieren."
         },
         {
-          "q": "Kombinieren Sie Ernährungscoaching mit Körperzusammensetzungs- und VO2-Max-Tests?",
-          "a": "Auf jeden Fall. Ernährung funktioniert am besten mit objektivem Feedback — wir empfehlen, laufendes Coaching mit vierteljährlichen Körperzusammensetzungstests zu kombinieren und, für Ausdauerathleten, mit einem erneuten VO2-Max- oder Laktattest, um zu bestätigen, dass Ihre Ernährung das Training unterstützt."
+          "q": "Kombinieren Sie Ernährungscoaching mit Körper­zusammen­setzungs- und VO2-Max-Tests?",
+          "a": "Auf jeden Fall. Ernährung funktioniert am besten mit objektivem Feedback — wir empfehlen, laufendes Coaching mit vierteljährlichen Körper­zusammen­setzungstests zu kombinieren und, für Ausdauerathleten, mit einem erneuten VO2-Max- oder Laktattest, um zu bestätigen, dass Ihre Ernährung das Training unterstützt."
         }
       ],
       "priceNotFound": "Preis nicht gefunden"
     },
     "performanceDiagnostic": {
-      "faqTitle": "Leistungsdiagnostik FAQ",
+      "faqTitle": "Leistungs­diagnostik FAQ",
       "faqs": [
         {
-          "q": "Was ist eine vollständige Leistungsdiagnostik?",
+          "q": "Was ist eine vollständige Leistungs­diagnostik?",
           "a": "Eine umfassende sportliche Leistungsuntersuchung — VO2 Max, Laktatschwellen, Kraft-, Leistungs- und Schnelligkeits-Benchmarks — zusammengefasst in einem Bericht mit Trainingszonen und einem periodisierten, auf Ihre Sportart abgestimmten Plan."
         },
         {
-          "q": "Wer profitiert von einer Leistungsdiagnostik in München?",
+          "q": "Wer profitiert von einer Leistungs­diagnostik in München?",
           "a": "Ausdauersportler, Fußballer, Triathleten und ambitionierte Fitnessbegeisterte, die objektive Daten statt generischer Vorlagen oder Uhrenschätzungen für ihr Training nutzen möchten."
         },
         {
@@ -720,18 +720,18 @@
       ]
     },
     "psychology": {
-      "faqTitle": "Sportpsychologie FAQ",
+      "faqTitle": "Sport­psychologie FAQ",
       "faqs": [
         {
-          "q": "Was ist Sportpsychologie-Coaching?",
+          "q": "Was ist Sport­psychologie-Coaching?",
           "a": "Strukturiertes 1:1-Coaching, das mentale Fähigkeiten trainiert — Fokus, Selbstvertrauen, Erregungskontrolle, Selbstgespräche und Wettkampfroutinen — genauso wie körperliche Fähigkeiten trainiert werden: bewertet, geübt und überprüft."
         },
         {
-          "q": "Wer profitiert von Sportpsychologie?",
+          "q": "Wer profitiert von Sport­psychologie?",
           "a": "Jeder, dessen Leistung durch Nervosität, Inkonsistenz oder Motivationstiefs begrenzt wird: Wettkampfathleten am Spieltag, Fitnessbegeisterte in einem Plateau oder Fußballer, die sich auf Probetrainings und wichtige Spiele unter Druck vorbereiten."
         },
         {
-          "q": "Wie wird Sportpsychologie bei Valorform durchgeführt?",
+          "q": "Wie wird Sport­psychologie bei Valorform durchgeführt?",
           "a": "Sitzungen finden 1:1 in unserem Münchner Studio oder weltweit per sicherem Video statt. Jeder Block umfasst eine Aufnahme, einen Plan für mentale Fähigkeiten, wöchentliche Übungsaufgaben und monatliche Reviews, um messbare Veränderungen zu verfolgen."
         },
         {
@@ -801,7 +801,7 @@
     "elenaRole": "Amateurfußballerin",
     "elenaAchievement": "Halbprofessionellen Vertrag gesichert",
     "elenaDuration": "10 Monate",
-    "elenaQuote": "Das Psychologie-Coaching war ein entscheidender Faktor. Ich habe gelernt, mit Drucksituationen umzugehen und konstant zu performen. Der ganzheitliche Ansatz hat mich darauf vorbereitet, mein Spiel auf die nächste Stufe zu heben.",
+    "elenaQuote": "Das Psycho­logie-Coaching war ein entscheidender Faktor. Ich habe gelernt, mit Drucksituationen umzugehen und konstant zu performen. Der ganzheitliche Ansatz hat mich darauf vorbereitet, mein Spiel auf die nächste Stufe zu heben.",
     "elenaMetric": "Vertrag",
     "davidName": "David Chen",
     "davidRole": "Fitness-Enthusiast",
@@ -1048,7 +1048,7 @@
     "6months": "6 Monate",
     "12months": "12 Monate",
     "components": "Einzubeziehende Komponenten",
-    "componentsPlaceholder": "z.B. Fußballtraining, Krafttraining, Ernährung, Psychologie",
+    "componentsPlaceholder": "z.B. Fußball­training, Krafttraining, Ernährung, Psycho­logie",
     "goals": "Trainingsziele",
     "goalsPlaceholder": "Was erhoffst du dir von dem periodisierten Trainingsplan?",
     "cancel": "Abbrechen",
@@ -1072,9 +1072,9 @@
     "subscribe": "Abonnieren",
     "subscribing": "Abonnieren...",
     "thankYou": "Vielen Dank für deine Anmeldung!",
-    "dailyTips": "Du erhältst tägliche Tipps zu Psychologie, Ernährung, Fitness und Fußballtraining.",
+    "dailyTips": "Du erhältst tägliche Tipps zu Psycho­logie, Ernährung, Fitness und Fußball­training.",
     "enterEmail": "E-Mail eingeben",
-    "getTips": "Tägliche Tipps zu Psychologie, Ernährung, Fitness & Fußballtraining.",
+    "getTips": "Tägliche Tipps zu Psycho­logie, Ernährung, Fitness & Fußball­training.",
     "alreadySubscribed": "Bereits abonniert",
     "alreadySubscribedDesc": "Diese E-Mail ist bereits für unseren Newsletter angemeldet.",
     "invalidEmail": "Ungültige E-Mail",
@@ -1090,7 +1090,7 @@
     "email": "E-Mail",
     "interestedIn": "Ich interessiere mich für",
     "selectCategory": "Kategorie auswählen",
-    "football": "Fußballtraining",
+    "football": "Fußball­training",
     "fitness": "Fitness-Enthusiast",
     "elite": "Elite-Athlet",
     "language": "Sprache",
@@ -1131,15 +1131,15 @@
     "football": "Fußball",
     "whatPlansOffer": "Welche Pläne bietet ihr an?",
     "howMuchCost": "Wie viel kostet es?",
-    "tellFootball": "Erzähl mir vom Fußballtraining",
-    "pricingResponse": "Wir bieten verschiedene Preispläne an:\n\n**Fitness-Enthusiast-Pläne:**\n- 1 Monat: 77–154 €\n- 3 Monate: 208–440 €\n- 6 Monate: 380–808 €\n- 12 Monate: 737–1.426 €\n\n**Fußballtraining:**\n- Einzelsession: 42 €\n- Monatspläne: verschieden\n\n**Elite-Athlet-Pläne:**\n- Ab 178 €/Monat\n\n**Einzelleistungen:**\n- Fettanalyse: Kostenlos\n- Evaluation: 24 €\n- Laktattest: 119 €\n- VO2-Max-Test: 119 €\n- Laktat + VO2 Max Kombi: 178 €\n- Leistungstraining: 30 €\n\nMöchtest du mehr Details zu einem bestimmten Plan?",
-    "plansResponse": "Wir haben drei Haupttrainingskategorien:\n\n**1. Fitness-Enthusiast** – Für alle, die sich verbessern möchten, aber noch nicht voll engagiert sind. Wähle 1–3 Pakete (Training, Ernährung, Psychologie)\n\n**2. Elite-Athlet** – Für voll engagierte Personen, die detaillierte Veränderungen und maximale Ergebnisse wollen\n\n**3. Fußballtraining** – Sportspezifisches Training mit 45-Minuten-Sessions, wähle 1–8 Schwerpunktbereiche (Schnelligkeit, Agilität, Kondition, Kraft, Technik, Taktik, Spielintelligenz, Mobilität)\n\n**4. Teamtraining** – Gruppensessions für Teams\n\nWelche Kategorie interessiert dich am meisten?",
-    "servicesResponse": "Unsere umfassenden Dienstleistungen umfassen:\n\n**Tests & Analysen:**\n- Leistungsdiagnostik – Wissenschaftliche Tests\n- Fettanalyse – Körperfettmessung\n- Laktattest – Anaerobe Schwellenmessung\n- VO2-Max-Test – Aerobe Kapazitätsbewertung\n\n**Training:**\n- Fitnesstraining – Kraft und Hypertrophie\n- Fußballtraining – Sportspezifische Sessions\n- Privattraining – 1-zu-1-Coaching\n- Teamtraining – Gruppensessions\n\n**Unterstützungsdienste:**\n- Ernährung – Personalisierte Ernährungspläne\n- Psychologie – Mentale Leistungsunterstützung\n\nWelcher Service interessiert dich?",
-    "footballResponse": "Unser Fußballtraining ist speziell für Fußballspieler konzipiert:\n\n- **Dauer:** 45-Minuten-Sessions\n- **Häufigkeit:** Einmal pro Woche pro Paket\n- **Schwerpunkte:** Wähle 1–8 Bereiche: Schnelligkeit, Agilität, Kondition, Kraft, Technik, Taktik, Spielintelligenz und Mobilität\n- **Preise:** Ab 95 € (1 Paket) bis 628 € (8 Pakete) pro Monat\n\nJedes Paket steht für 1 Session, die innerhalb eines Monats genutzt werden muss. Das Training wird auf deine Leistung auf dem Spielfeld zugeschnitten.\n\nInteressiert am Fußballtraining?",
+    "tellFootball": "Erzähl mir vom Fußball­training",
+    "pricingResponse": "Wir bieten verschiedene Preispläne an:\n\n**Fitness-Enthusiast-Pläne:**\n- 1 Monat: 77–154 €\n- 3 Monate: 208–440 €\n- 6 Monate: 380–808 €\n- 12 Monate: 737–1.426 €\n\n**Fußball­training:**\n- Einzelsession: 42 €\n- Monatspläne: verschieden\n\n**Elite-Athlet-Pläne:**\n- Ab 178 €/Monat\n\n**Einzelleistungen:**\n- Fettanalyse: Kostenlos\n- Evaluation: 24 €\n- Laktattest: 119 €\n- VO2-Max-Test: 119 €\n- Laktat + VO2 Max Kombi: 178 €\n- Leistungstraining: 30 €\n\nMöchtest du mehr Details zu einem bestimmten Plan?",
+    "plansResponse": "Wir haben drei Haupttrainingskategorien:\n\n**1. Fitness-Enthusiast** – Für alle, die sich verbessern möchten, aber noch nicht voll engagiert sind. Wähle 1–3 Pakete (Training, Ernährung, Psycho­logie)\n\n**2. Elite-Athlet** – Für voll engagierte Personen, die detaillierte Veränderungen und maximale Ergebnisse wollen\n\n**3. Fußball­training** – Sportspezifisches Training mit 45-Minuten-Sessions, wähle 1–8 Schwerpunktbereiche (Schnelligkeit, Agilität, Kondition, Kraft, Technik, Taktik, Spielintelligenz, Mobilität)\n\n**4. Teamtraining** – Gruppensessions für Teams\n\nWelche Kategorie interessiert dich am meisten?",
+    "servicesResponse": "Unsere umfassenden Dienstleistungen umfassen:\n\n**Tests & Analysen:**\n- Leistungs­diagnostik – Wissenschaftliche Tests\n- Fettanalyse – Körperfettmessung\n- Laktattest – Anaerobe Schwellenmessung\n- VO2-Max-Test – Aerobe Kapazitätsbewertung\n\n**Training:**\n- Fitnesstraining – Kraft und Hypertrophie\n- Fußball­training – Sportspezifische Sessions\n- Privattraining – 1-zu-1-Coaching\n- Teamtraining – Gruppensessions\n\n**Unterstützungsdienste:**\n- Ernährung – Personalisierte Ernährungspläne\n- Psycho­logie – Mentale Leistungsunterstützung\n\nWelcher Service interessiert dich?",
+    "footballResponse": "Unser Fußball­training ist speziell für Fußballspieler konzipiert:\n\n- **Dauer:** 45-Minuten-Sessions\n- **Häufigkeit:** Einmal pro Woche pro Paket\n- **Schwerpunkte:** Wähle 1–8 Bereiche: Schnelligkeit, Agilität, Kondition, Kraft, Technik, Taktik, Spielintelligenz und Mobilität\n- **Preise:** Ab 95 € (1 Paket) bis 628 € (8 Pakete) pro Monat\n\nJedes Paket steht für 1 Session, die innerhalb eines Monats genutzt werden muss. Das Training wird auf deine Leistung auf dem Spielfeld zugeschnitten.\n\nInteressiert am Fußball­training?",
     "eliteResponse": "Elite-Athlet-Pläne sind für voll engagierte Personen, die Folgendes möchten:\n\n- Detaillierte Leistungsanalyse\n- Maßgeschneiderte Trainingsprogramme\n- Fortschrittliche Ernährungsplanung\n- Mentales Leistungscoaching\n- Regelmäßige Fortschrittsverfolgung\n- Prioritäts-Support\n\nDiese Pläne sind hochgradig personalisiert, basierend auf deinen spezifischen Zielen, deiner Sportart und deinem Engagement. Möchtest du deine spezifischen Bedürfnisse besprechen?",
-    "fitnessResponse": "Fitness-Enthusiast-Pläne sind perfekt für Einsteiger oder alle, die strukturiertes Training wünschen:\n\n**Wähle deine Pakete:**\n- 1-Paket: Training ODER Ernährung ODER Psychologie\n- 2-Paket: Zwei beliebige der oben genannten\n- 3-Paket: Alle drei kombiniert\n\n**Laufzeiten:** 1, 3, 6 oder 12 Monate\n\nDieser flexible Ansatz ermöglicht es dir, dich auf das Wichtigste zu konzentrieren und gleichzeitig erschwinglich zu bleiben. Bereit, loszulegen?",
+    "fitnessResponse": "Fitness-Enthusiast-Pläne sind perfekt für Einsteiger oder alle, die strukturiertes Training wünschen:\n\n**Wähle deine Pakete:**\n- 1-Paket: Training ODER Ernährung ODER Psycho­logie\n- 2-Paket: Zwei beliebige der oben genannten\n- 3-Paket: Alle drei kombiniert\n\n**Laufzeiten:** 1, 3, 6 oder 12 Monate\n\nDieser flexible Ansatz ermöglicht es dir, dich auf das Wichtigste zu konzentrieren und gleichzeitig erschwinglich zu bleiben. Bereit, loszulegen?",
     "contactResponse": "Für persönliche Unterstützung besuche bitte unseren Kontaktbereich am Ende jeder Seite. Wir haben spezielle Formulare für:\n\n- Fitness-Enthusiasten\n- Elite-Athleten\n- Fußballspieler\n\nDu erreichst uns auch unter: startupidea2026@gmail.com\n\nKann ich dir noch bei etwas anderem helfen, bevor du uns direkt kontaktierst?",
-    "howItWorksResponse": "Der Einstieg ist einfach:\n\n1. **Wähle deinen Plan** – Durchsuche unsere Fitness-Enthusiast-, Elite-Athlet- oder Fußballtrainingsoptionen\n2. **Wähle Optionen** – Bestimme deine Trainingsschwerpunkte und Laufzeit\n3. **In den Warenkorb** – Überprüfe deine Auswahl\n4. **Kauf abschließen** – Nutze unsere sicheren Zahlungsoptionen\n5. **Loslegen** – Wir kontaktieren dich, um deine erste Session zu planen\n\nBrauchst du Hilfe bei der Auswahl des richtigen Plans? Ich kann dich beraten!",
+    "howItWorksResponse": "Der Einstieg ist einfach:\n\n1. **Wähle deinen Plan** – Durchsuche unsere Fitness-Enthusiast-, Elite-Athlet- oder Fußball­trainingsoptionen\n2. **Wähle Optionen** – Bestimme deine Trainingsschwerpunkte und Laufzeit\n3. **In den Warenkorb** – Überprüfe deine Auswahl\n4. **Kauf abschließen** – Nutze unsere sicheren Zahlungsoptionen\n5. **Loslegen** – Wir kontaktieren dich, um deine erste Session zu planen\n\nBrauchst du Hilfe bei der Auswahl des richtigen Plans? Ich kann dich beraten!",
     "defaultResponse": "Das kann ich direkt für dich übernehmen:\n\n• Den passenden Plan zu deinem Ziel empfehlen\n• Preise, Sessions und Regeln erklären\n• Durch Buchung, Zahlung oder Konto führen\n\nGib mir ein paar Details, dann übernehme ich. Bei kontospezifischen Fragen schreib an support@valorform.com."
   },
   "dashboard": {
@@ -1155,7 +1155,7 @@
     "quickActions": "Schnellaktionen",
     "gymTraining": "Fitnesstraining",
     "nutritionConsultation": "Ernährungsberatung",
-    "psychologySession": "Psychologiesitzung",
+    "psychologySession": "Psycho­logiesitzung",
     "strength": "Kraft",
     "endurance": "Ausdauer",
     "bodyFat": "Körperfett %",
@@ -1267,9 +1267,9 @@
     "loginRequired": "Bitte melde dich an, um eine Einheit zu buchen",
     "gymTraining": "Fitnesstraining",
     "nutritionConsultation": "Ernährungsberatung",
-    "psychologySession": "Psychologie-Sitzung",
-    "performanceDiagnostic": "Leistungsdiagnostik",
-    "footballTraining": "Fußballtraining",
+    "psychologySession": "Psycho­logie-Sitzung",
+    "performanceDiagnostic": "Leistungs­diagnostik",
+    "footballTraining": "Fußball­training",
     "lactateTest": "Laktattest",
     "vo2Max": "VO2-Max-Test",
     "myBookings": "Meine Buchungen",
@@ -1294,9 +1294,9 @@
       "progressNotes": "Fortschrittsnotizen und Tracking",
       "loadDietMods": "Belastungs- und Ernährungsanpassungen",
       "personalizedProgram": "Personalisiertes Trainingsprogramm",
-      "trainingNutritionOrPsych": "Training + Ernährung ODER Psychologie",
+      "trainingNutritionOrPsych": "Training + Ernährung ODER Psycho­logie",
       "dualTracking": "Doppeltes Fortschritts-Tracking",
-      "trainingNutritionPsych": "Training + Ernährung + Psychologie",
+      "trainingNutritionPsych": "Training + Ernährung + Psycho­logie",
       "completeHolistic": "Ganzheitliche Entwicklung"
     },
     "elite": {
@@ -1382,16 +1382,16 @@
   "serviceIncludes": {
     "title": "Was enthalten ist",
     "body-composition": {
-      "heading": "Körperzusammensetzungs-Analyse",
+      "heading": "Körper­zusammen­setzungs-Analyse",
       "bullets": [
-        "Präzise Bestimmung der Körperzusammensetzung",
+        "Präzise Bestimmung der Körper­zusammen­setzung",
         "Bewertung von Fett- und Magermasse",
         "Ausgangsbasis für Fortschrittskontrolle",
         "Professioneller Messbericht"
       ]
     },
     "evaluation": {
-      "heading": "Leistungsdiagnostik",
+      "heading": "Leistungs­diagnostik",
       "bullets": [
         "Trainings- und Leistungsanalyse",
         "Bewegungs-Screening",
@@ -1450,7 +1450,7 @@
       ]
     },
     "performance-diagnostic": {
-      "heading": "Leistungsdiagnostik",
+      "heading": "Leistungs­diagnostik",
       "bullets": [
         "Athletisches Leistungsscreening",
         "Identifikation limitierender Faktoren",
@@ -1459,7 +1459,7 @@
       ]
     },
     "football-training": {
-      "heading": "Fußballtraining",
+      "heading": "Fußball­training",
       "bullets": [
         "Entwicklung technischer Fähigkeiten",
         "Passspiel, Torschuss und Ballkontrolle",
@@ -1519,8 +1519,8 @@
       "description": "Bestimme deine Laktatschwelle und persönlichen Trainingszonen mit sportwissenschaftlicher Diagnostik in München."
     },
     "perfDiag": {
-      "title": "Leistungsdiagnostik — Sportliches Profiling | Valorform",
-      "description": "Umfassende Leistungsdiagnostik zu Kraft, Power und Konditionsmarkern, verfügbar in München."
+      "title": "Leistungs­diagnostik — Sportliches Profiling | Valorform",
+      "description": "Umfassende Leistungs­diagnostik zu Kraft, Power und Konditionsmarkern, verfügbar in München."
     },
     "perfAssess": {
       "title": "Performance Assessment München | Valorform",
@@ -1540,7 +1540,7 @@
     },
     "areasOfExpertise": {
       "title": "Kompetenzbereiche | Leistungstraining & Sportwissenschaft",
-      "description": "Unsere Kernbereiche: wissenschaftlich fundiertes Personal Training, athletisches Leistungscoaching, Elite-Fußballtraining und präzise Sporternährung."
+      "description": "Unsere Kernbereiche: wissenschaftlich fundiertes Personal Training, athletisches Leistungscoaching, Elite-Fußball­training und präzise Sport­ernährung."
     },
     "football": {
       "title": "Fußball Individualtraining München — Solo & Gruppe | Valorform",
@@ -1551,22 +1551,22 @@
       "description": "Individuelle Gym- und Krafttrainingsprogramme in München oder online für Fitness-Enthusiasten und Athleten."
     },
     "nutrition": {
-      "title": "Sporternährungs-Coaching München | Valorform",
-      "description": "1:1 Sporternährungs-Coaching in München oder online — Energieversorgung, Körperkomposition und Regeneration."
+      "title": "Sport­ernährungs-Coaching München | Valorform",
+      "description": "1:1 Sport­ernährungs-Coaching in München oder online — Energieversorgung, Körperkomposition und Regeneration."
     },
     "psychology": {
-      "title": "Sportpsychologie-Sitzung München — 45 € | Valorform",
-      "description": "1:1 Sportpsychologie in München oder online für Fokus, Motivation und Wettkampfmentalität. 45 €."
+      "title": "Sport­psychologie-Sitzung München — 45 € | Valorform",
+      "description": "1:1 Sport­psychologie in München oder online für Fokus, Motivation und Wettkampfmentalität. 45 €."
     }
   },
   "seoLongform": {
     "home": {
       "title": "Wissenschaftsbasiertes Performance-Training in München",
-      "intro": "Valorform verbindet Sportwissenschaft, Leistungsdiagnostik auf Laborniveau und individuelles Coaching, damit Athleten, Fitness-Enthusiasten und Fußballer in München intelligenter trainieren, besser regenerieren und messbare Ergebnisse erzielen.",
+      "intro": "Valorform verbindet Sportwissenschaft, Leistungs­diagnostik auf Laborniveau und individuelles Coaching, damit Athleten, Fitness-Enthusiasten und Fußballer in München intelligenter trainieren, besser regenerieren und messbare Ergebnisse erzielen.",
       "sections": [
         {
           "h": "Individuelles Coaching mit echten Daten",
-          "p": "Jedes Valorform-Programm beginnt mit einer vollständigen Bewertung deiner Trainingshistorie, deiner Regenerationsfähigkeit und deines aktuellen körperlichen Ausgangsniveaus. Auf dieser Basis kombinieren wir Laktattest, VO2-max-Messung und Körperzusammensetzungsanalyse, um einen Plan zu erstellen, der zu deinen Zielen, deinem Alltag und deinem Sport passt. Ob dein erster Halbmarathon, das Comeback nach einer Verletzung oder eine neue Bestleistung im Gym — jede Trainingsentscheidung basiert auf realen Daten. Wöchentliche Check-ins halten den Plan an das anpassen, wie dein Körper tatsächlich reagiert."
+          "p": "Jedes Valorform-Programm beginnt mit einer vollständigen Bewertung deiner Trainingshistorie, deiner Regenerationsfähigkeit und deines aktuellen körperlichen Ausgangsniveaus. Auf dieser Basis kombinieren wir Laktattest, VO2-max-Messung und Körper­zusammen­setzungsanalyse, um einen Plan zu erstellen, der zu deinen Zielen, deinem Alltag und deinem Sport passt. Ob dein erster Halbmarathon, das Comeback nach einer Verletzung oder eine neue Bestleistung im Gym — jede Trainingsentscheidung basiert auf realen Daten. Wöchentliche Check-ins halten den Plan an das anpassen, wie dein Körper tatsächlich reagiert."
         },
         {
           "h": "In München zuhause, international ausgerichtet",
@@ -1588,11 +1588,11 @@
       "sections": [
         {
           "h": "Diagnostik und Testing",
-          "p": "Laktatschwellentest, VO2-max-Test, Körperzusammensetzungsanalyse, Fettanalyse und Ganzkörper-Gewichtsauswertung geben dir das objektive Bild deines aktuellen Körperzustands. Das sind keine Marketing-Spielereien — es ist die Grundlage jeder Trainingsentscheidung. Regelmäßige Retests zeigen, wie dein Training tatsächlich wirkt."
+          "p": "Laktatschwellentest, VO2-max-Test, Körper­zusammen­setzungsanalyse, Fettanalyse und Ganzkörper-Gewichtsauswertung geben dir das objektive Bild deines aktuellen Körperzustands. Das sind keine Marketing-Spielereien — es ist die Grundlage jeder Trainingsentscheidung. Regelmäßige Retests zeigen, wie dein Training tatsächlich wirkt."
         },
         {
           "h": "Coaching und Training",
-          "p": "Gym-Training, Fußballtraining, Athletikcoaching und Sportpsychologie machen aus Daten wöchentliche Aktion. Programme sind in Monatsblöcken periodisiert mit progressiver Belastung, Deload-Wochen und klaren Leistungszielen. Fußballtraining läuft in Solo-, Duo-, Trio- oder Kleingruppenformat, immer 45 Minuten, einmal pro Woche, mit strikten Pünktlichkeitsregeln."
+          "p": "Gym-Training, Fußball­training, Athletikcoaching und Sport­psychologie machen aus Daten wöchentliche Aktion. Programme sind in Monatsblöcken periodisiert mit progressiver Belastung, Deload-Wochen und klaren Leistungszielen. Fußball­training läuft in Solo-, Duo-, Trio- oder Kleingruppenformat, immer 45 Minuten, einmal pro Woche, mit strikten Pünktlichkeitsregeln."
         },
         {
           "h": "Ernährung und Regeneration",
@@ -1627,8 +1627,8 @@
       ]
     },
     "footballCategory": {
-      "title": "Fußballtraining auf Basis der Sportwissenschaft",
-      "intro": "Ob Amateurliga in München oder Weg Richtung Halbprofi — Valorforms Fußballtraining verbindet Technik, Athletik und Leistungsdiagnostik in einem System.",
+      "title": "Fußball­training auf Basis der Sportwissenschaft",
+      "intro": "Ob Amateurliga in München oder Weg Richtung Halbprofi — Valorforms Fußball­training verbindet Technik, Athletik und Leistungs­diagnostik in einem System.",
       "sections": [
         {
           "h": "Solo, Duo, Trio und Kleingruppe",
@@ -1644,7 +1644,7 @@
         },
         {
           "h": "Faire, transparente Preise",
-          "p": "Fußballtraining ist klar bepreist für Solo, Duo, Trio, Striker Pro und Premium-Monatsstufen. Team-Training ist auf Anfrage über ein individuelles Angebot verfügbar — beschreib die Bedürfnisse deines Teams über das Kontaktformular."
+          "p": "Fußball­training ist klar bepreist für Solo, Duo, Trio, Striker Pro und Premium-Monatsstufen. Team-Training ist auf Anfrage über ein individuelles Angebot verfügbar — beschreib die Bedürfnisse deines Teams über das Kontaktformular."
         }
       ]
     }
@@ -1704,9 +1704,9 @@
       ]
     },
     "evaluation": {
-      "heading": "Leistungsdiagnostik — Unser Prozess",
-      "sub": "Objektive athletische Leistungsdiagnostik in München — Testung, Analyse und individuelle Empfehlungen in einer einzigen Sitzung.",
-      "srOnly": "Unsere athletische Leistungsdiagnostik in München bewertet Schnelligkeit, Kraft, Agilität, Ausdauer, Power und Bewegungsqualität durch objektive Leistungstests. Jede Diagnostik beinhaltet eine ausführliche Ergebnisbesprechung und individuelle Empfehlungen, damit Athleten ihre Leistung effizient verbessern können.",
+      "heading": "Leistungs­diagnostik — Unser Prozess",
+      "sub": "Objektive athletische Leistungs­diagnostik in München — Testung, Analyse und individuelle Empfehlungen in einer einzigen Sitzung.",
+      "srOnly": "Unsere athletische Leistungs­diagnostik in München bewertet Schnelligkeit, Kraft, Agilität, Ausdauer, Power und Bewegungsqualität durch objektive Leistungstests. Jede Diagnostik beinhaltet eine ausführliche Ergebnisbesprechung und individuelle Empfehlungen, damit Athleten ihre Leistung effizient verbessern können.",
       "items": [
         {
           "label": "Schritt 1",
@@ -1731,9 +1731,9 @@
       ]
     },
     "fatAnalysis": {
-      "heading": "Körperzusammensetzungs-Analyse — Unser Prozess",
-      "sub": "Präzise Körperzusammensetzungs-Analyse in München — von der vollständigen Messung bis zur langfristigen Fortschrittskontrolle.",
-      "srOnly": "Unsere Körperzusammensetzungs-Analyse in München misst Körperfettanteil, Muskelmasse, Skelettmuskulatur, viszerales Fett, Körperwasser, Knochenmasse, BMI, metabolisches Alter, Proteinanteil und Physique-Rating. Diese objektiven Messungen helfen Athleten, Ernährung zu optimieren, die Entwicklung zu überwachen und die langfristige athletische Leistung zu verbessern.",
+      "heading": "Körper­zusammen­setzungs-Analyse — Unser Prozess",
+      "sub": "Präzise Körper­zusammen­setzungs-Analyse in München — von der vollständigen Messung bis zur langfristigen Fortschrittskontrolle.",
+      "srOnly": "Unsere Körper­zusammen­setzungs-Analyse in München misst Körperfettanteil, Muskelmasse, Skelettmuskulatur, viszerales Fett, Körperwasser, Knochenmasse, BMI, metabolisches Alter, Proteinanteil und Physique-Rating. Diese objektiven Messungen helfen Athleten, Ernährung zu optimieren, die Entwicklung zu überwachen und die langfristige athletische Leistung zu verbessern.",
       "items": [
         {
           "label": "Schritt 1",
@@ -1748,7 +1748,7 @@
         {
           "label": "Schritt 3",
           "title": "Individuelle Empfehlungen",
-          "body": "Auf Basis deiner Ergebnisse geben wir praxisnahe Empfehlungen zu Ernährung, Training und Körperzusammensetzungs-Zielen."
+          "body": "Auf Basis deiner Ergebnisse geben wir praxisnahe Empfehlungen zu Ernährung, Training und Körper­zusammen­setzungs-Zielen."
         },
         {
           "label": "Schritt 4",
@@ -1759,17 +1759,17 @@
     },
     "fullBodyWeight": {
       "heading": "Deine Ganzkörper-Gewichtsanalyse: Was dich erwartet",
-      "sub": "Ganzkörper-Gewichtsanalyse in München geht weit über die Personenwaage hinaus — wir messen die Körperzusammensetzung, verfolgen Trends und machen aus jeder Zahl einen klaren Fitnessplan.",
+      "sub": "Ganzkörper-Gewichtsanalyse in München geht weit über die Personenwaage hinaus — wir messen die Körper­zusammen­setzung, verfolgen Trends und machen aus jeder Zahl einen klaren Fitnessplan.",
       "items": [
         {
           "label": "Schritt 1",
           "title": "Anamnese & Zielsetzung",
-          "body": "Wir besprechen deine Gesundheitsgeschichte, Trainingsbelastung und Körperzusammensetzungs-Ziele, damit die Sitzung auf die Werte fokussiert ist, die für dich am wichtigsten sind."
+          "body": "Wir besprechen deine Gesundheitsgeschichte, Trainingsbelastung und Körper­zusammen­setzungs-Ziele, damit die Sitzung auf die Werte fokussiert ist, die für dich am wichtigsten sind."
         },
         {
           "label": "Schritt 2",
-          "title": "Präzisions-Wiegung & Körperzusammensetzung",
-          "body": "Medizinische Waagen und bioelektrische Impedanz erfassen Gesamtkörpergewicht, Fettmasse, Magermasse, Hydrationsstatus und metabolische Basislinie in einem schnellen Scan."
+          "title": "Präzisions-Wiegung & Körper­zusammen­setzung",
+          "body": "Medizinische Waagen und bioelektrische Impedanz erfassen Gesamt­körper­gewicht, Fettmasse, Magermasse, Hydrationsstatus und metabolische Basislinie in einem schnellen Scan."
         },
         {
           "label": "Schritt 3",
@@ -1832,9 +1832,9 @@
       ]
     },
     "nutrition": {
-      "heading": "Sporternährung — Unser Prozess",
-      "sub": "Individuelles Sporternährungs-Coaching in München — praxisnahe Strategien, die zu deinem Training, deiner Regeneration und deinem Wettkampfplan passen.",
-      "srOnly": "Unser Sporternährungs-Coaching in München hilft Athleten, Regeneration, Leistung und langfristige Entwicklung durch individuelle Ernährungsstrategien zu verbessern. Wir konzentrieren uns auf Energieverfügbarkeit, Hydration, Proteinzufuhr, Kohlenhydrat-Fueling, Regenerationsernährung und gesunde Körperzusammensetzung, um die athletische Leistung zu maximieren.",
+      "heading": "Sport­ernährung — Unser Prozess",
+      "sub": "Individuelles Sport­ernährungs-Coaching in München — praxisnahe Strategien, die zu deinem Training, deiner Regeneration und deinem Wettkampfplan passen.",
+      "srOnly": "Unser Sport­ernährungs-Coaching in München hilft Athleten, Regeneration, Leistung und langfristige Entwicklung durch individuelle Ernährungsstrategien zu verbessern. Wir konzentrieren uns auf Energieverfügbarkeit, Hydration, Proteinzufuhr, Kohlenhydrat-Fueling, Regenerationsernährung und gesunde Körper­zusammen­setzung, um die athletische Leistung zu maximieren.",
       "items": [
         {
           "label": "Schritt 1",
@@ -1859,9 +1859,9 @@
       ]
     },
     "performanceDiagnostic": {
-      "heading": "Leistungsdiagnostik — Unser Prozess",
-      "sub": "Leistungsdiagnostik auf Laborniveau in München — VO₂max- und Laktattests werden in einen umsetzbaren Ausdauertrainingsplan übersetzt.",
-      "srOnly": "Unsere Leistungsdiagnostik in München umfasst VO₂max-Tests und Laktattests auf Laborniveau, um die Ausdauerkapazität und individuelle Trainingszonen zu bestimmen. Jede Leistungsdiagnostik endet mit einer detaillierten Besprechung der Ergebnisse und deren Anwendung auf zukünftiges Ausdauertraining und athletische Entwicklung.",
+      "heading": "Leistungs­diagnostik — Unser Prozess",
+      "sub": "Leistungs­diagnostik auf Laborniveau in München — VO₂max- und Laktattests werden in einen umsetzbaren Ausdauertrainingsplan übersetzt.",
+      "srOnly": "Unsere Leistungs­diagnostik in München umfasst VO₂max-Tests und Laktattests auf Laborniveau, um die Ausdauerkapazität und individuelle Trainingszonen zu bestimmen. Jede Leistungs­diagnostik endet mit einer detaillierten Besprechung der Ergebnisse und deren Anwendung auf zukünftiges Ausdauertraining und athletische Entwicklung.",
       "items": [
         {
           "label": "Schritt 1",
@@ -1886,8 +1886,8 @@
       ]
     },
     "psychology": {
-      "heading": "Die 4 Säulen des Sportpsychologie-Coachings",
-      "sub": "Sportpsychologie in München auf Basis von Bestandsaufnahme, mentalen Fähigkeiten, Wettkampfroutinen und Reflexion — die mentale Seite der Leistung, trainiert wie die körperliche.",
+      "heading": "Die 4 Säulen des Sport­psychologie-Coachings",
+      "sub": "Sport­psychologie in München auf Basis von Bestandsaufnahme, mentalen Fähigkeiten, Wettkampfroutinen und Reflexion — die mentale Seite der Leistung, trainiert wie die körperliche.",
       "items": [
         {
           "label": "Schritt 1",
@@ -1930,9 +1930,9 @@
       "toastErrorDescription": "Preis nicht gefunden. Bitte versuche es erneut."
     },
     "footballTraining": {
-      "seoTitle": "Fußballtraining — Solo, Duo, Trio & Striker Pro | Valorform",
+      "seoTitle": "Fußball­training — Solo, Duo, Trio & Striker Pro | Valorform",
       "seoDescription": "Fußballspezifisches Training: Technik, Taktik, Kondition und Torabschluss. Solo-, Dual-Force-, Elite-Trio- und Striker-Pro-Pakete von 1 bis 20 Einheiten.",
-      "imageAlt": "Fußballtraining",
+      "imageAlt": "Fußball­training",
       "toastAddedTitle": "Zum Warenkorb hinzugefügt!",
       "toastAddedDescription": "{{name}} ({{duration}}) wurde deinem Warenkorb hinzugefügt."
     },
@@ -1997,7 +1997,7 @@
     "serviceIncludes": {},
     "testimonials": {
       "title": "Echte Durchbrüche echter Athleten",
-      "subtitle": "Personal Training in München, Laktatschwellen-Tests für Läufer, Jugend-Fußballtraining in München — das sagen unsere Kunden.",
+      "subtitle": "Personal Training in München, Laktatschwellen-Tests für Läufer, Jugend-Fußball­training in München — das sagen unsere Kunden.",
       "starsAriaLabel": "5 von 5 Sternen",
       "items": [
         {
@@ -2016,7 +2016,7 @@
           "name": "Marco S.",
           "sport": "Fitness-Enthusiast",
           "headline": "9 kg abgenommen und messbar an Kraft gewonnen",
-          "quote": "Personal Training in meiner Nähe, das wirklich die Körperzusammensetzung erfasst und den Plan monatlich anpasst."
+          "quote": "Personal Training in meiner Nähe, das wirklich die Körper­zusammen­setzung erfasst und den Plan monatlich anpasst."
         },
         {
           "name": "Sofia R.",

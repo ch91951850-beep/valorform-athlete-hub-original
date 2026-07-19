@@ -9,7 +9,7 @@
     "newsletter": "Nieuwsbrief",
     "fitnessEnthusiasts": "Fitness enthousiasten",
     "eliteAthletes": "Elite sporters",
-    "footballTraining": "Voetbaltraining",
+    "footballTraining": "Voetbal­training",
     "user": "Gebruiker",
     "dashboard": "Dashboard",
     "settings": "Instellingen",
@@ -18,13 +18,13 @@
   "services": {
     "athleticTraining": "Atletiektraining",
     "fatAnalysis": "Vetanalyse",
-    "footballTraining": "Voetbaltraining",
-    "fullBodyWeight": "Lichaamsgewicht",
+    "footballTraining": "Voetbal­training",
+    "fullBodyWeight": "Lichaams­gewicht",
     "gymTraining": "Gym training",
     "lactateTest": "Lactaattest",
     "nutrition": "Voeding",
-    "performanceDiagnostic": "Prestatiediagnostiek",
-    "psychology": "Psychologie",
+    "performanceDiagnostic": "Prestatie­diagnostiek",
+    "psychology": "Psycho­logie",
     "vo2Max": "VO2 Max",
     "evaluation": "Evaluatie"
   },
@@ -53,7 +53,7 @@
       "text": "Elk programma is gebouwd op het laatste onderzoek in sportwetenschappen en prestatieoptimalisatie. Beslissingen gebaseerd op data, niet op meningen."
     },
     "psychology": {
-      "title": "Psychologie",
+      "title": "Psycho­logie",
       "text": "Mentale prestatiecoaching om vertrouwen, focus en een winnende mindset op te bouwen. Wij bouwen gewoontes die het echte leven overleven en je gedisciplineerd maken."
     },
     "aboutHeading": "Over Valorform — München, Duitsland",
@@ -88,7 +88,7 @@
       "point3": "Degenen die uitgebreide prestatieoptimalisatie zoeken op alle gebieden"
     },
     "footballTraining": {
-      "title": "Voetbaltraining",
+      "title": "Voetbal­training",
       "description": "Voor voetballers die hun spel willen verbeteren met gespecialiseerde training",
       "point1": "Voetballers op elk niveau die willen verbeteren",
       "point2": "Degenen gericht op snelheid, behendigheid en tactisch bewustzijn",
@@ -103,11 +103,11 @@
       "description": "Lichaamssamenstelling testen om je fysiek te volgen en te optimaliseren"
     },
     "footballTraining": {
-      "title": "Voetbaltraining",
+      "title": "Voetbal­training",
       "description": "Sportspecifieke oefeningen, tactiek en technische vaardigheidsontwikkeling"
     },
     "fullBodyWeight": {
-      "title": "Lichaamsgewicht",
+      "title": "Lichaams­gewicht",
       "description": "Volgt lichaamsmassa voor trainingsaanpassingen"
     },
     "gymTraining": {
@@ -123,11 +123,11 @@
       "description": "Gepersonaliseerde maaltijdplannen geoptimaliseerd voor prestatie en herstel"
     },
     "performanceDiagnostic": {
-      "title": "Prestatiediagnostiek",
+      "title": "Prestatie­diagnostiek",
       "description": "Uitgebreide beoordeling van je fysieke capaciteiten en prestatiegegevens"
     },
     "psychology": {
-      "title": "Psychologie",
+      "title": "Psycho­logie",
       "description": "Mentale training voor focus, vertrouwen en competitieve mindset"
     },
     "vo2Max": {
@@ -152,7 +152,7 @@
     },
     "q3": {
       "question": "Wat zit er in de 3-pack programma's?",
-      "answer": "Het 3-pack combineert Training/Gym sessies, Voedingsplanning en Psychologie coaching. Deze uitgebreide aanpak behandelt alle aspecten van prestatie - fysieke training, je lichaam correct voeden en de juiste mindset ontwikkelen voor succes."
+      "answer": "Het 3-pack combineert Training/Gym sessies, Voedingsplanning en Psycho­logie coaching. Deze uitgebreide aanpak behandelt alle aspecten van prestatie - fysieke training, je lichaam correct voeden en de juiste mindset ontwikkelen voor succes."
     },
     "q4": {
       "question": "Kan ik wisselen tussen programma's?",
@@ -168,7 +168,7 @@
     },
     "q7": {
       "question": "Welke testdiensten bieden jullie aan?",
-      "answer": "Wij bieden uitgebreide tests aan, waaronder: Vetanalyse (gratis), Lichaamsgewicht tracking (€25), Lactaattest (€120), VO2 Max Test (€120) en een Lactaat + VO2 Max combipakket (€180, €60 besparing). We bieden ook evaluatiesessies (€25) aan. Deze beoordelingen leveren data om je training te optimaliseren."
+      "answer": "Wij bieden uitgebreide tests aan, waaronder: Vetanalyse (gratis), Lichaams­gewicht tracking (€25), Lactaattest (€120), VO2 Max Test (€120) en een Lactaat + VO2 Max combipakket (€180, €60 besparing). We bieden ook evaluatiesessies (€25) aan. Deze beoordelingen leveren data om je training te optimaliseren."
     },
     "q8": {
       "question": "Zijn sessies online of persoonlijk beschikbaar?",
@@ -235,7 +235,7 @@
     "eliteSubtitle": "Maximale prestatieoptimalisatie",
     "eliteTraining": "Elite Trainingsplan (1 Persoonlijke Sessie/Component/Week)",
     "premiumElite": "Premium Elite Plannen (2 Persoonlijke Sessies/Component/Week)",
-    "footballTraining": "Voetbaltraining",
+    "footballTraining": "Voetbal­training",
     "footballSubtitle": "Sportspecifieke trainingsprogramma's (45min sessies)",
     "soloAthlete": "Solo Atleet Pakket",
     "dualAthlete": "Duo Atleet Pakket",
@@ -293,7 +293,7 @@
       "pack1": "1 Pakket",
       "pack2": "2 Pakketten",
       "pack3": "3 Pakketten (Compleet)",
-      "performanceDiagnostic": "Prestatiediagnostiek",
+      "performanceDiagnostic": "Prestatie­diagnostiek",
       "trainingProgram": "Trainingsprogramma",
       "everythingIn1": "Alles uit 1 Pakket",
       "nutritionGuidance": "Voedingsadvies",
@@ -349,7 +349,7 @@
         "audience": "Lopers/wielrenners die een lactaatdrempelprofiel willen."
       },
       "perfDiag": {
-        "name": "Prestatiediagnostiek",
+        "name": "Prestatie­diagnostiek",
         "audience": "Sporters die beperkende factoren en vervolgstappen identificeren."
       }
     },
@@ -377,9 +377,9 @@
       "training": "Training",
       "trainingDesc": "Gerichte training met maandelijkse voortgangsbeoordelingen en belastingsaanpassingen.",
       "trainingPlusOne": "Training + Één",
-      "trainingPlusOneDesc": "Combineer training met Voeding of Psychologie voor verbeterde prestatieontwikkeling.",
+      "trainingPlusOneDesc": "Combineer training met Voeding of Psycho­logie voor verbeterde prestatieontwikkeling.",
       "completePackage": "Compleet Pakket",
-      "completePackageDesc": "Totale ontwikkeling: Training, Voeding en Psychologie voor maximale resultaten.",
+      "completePackageDesc": "Totale ontwikkeling: Training, Voeding en Psycho­logie voor maximale resultaten.",
       "weeklyCheckups": "Maandelijkse 30-min check-ups",
       "loadAdjustments": "Trainingsbelasting aanpassingen",
       "dualTracking": "Dubbele voortgang tracking",
@@ -409,14 +409,14 @@
       "premiumEliteTitle": "Premium Elite Plannen - 2 Persoonlijke Sessies/Component",
       "premiumEliteDesc": "Training met maximale intensiteit met 2 persoonlijke sessies per week per component.",
       "singleComponent": "Enkel Component",
-      "singleComponentDesc": "Kies Training, Voeding of Psychologie. Elite-niveau gerichte ontwikkeling met 1 persoonlijke sessie per week en uitgebreide maandelijkse ondersteuning.",
+      "singleComponentDesc": "Kies Training, Voeding of Psycho­logie. Elite-niveau gerichte ontwikkeling met 1 persoonlijke sessie per week en uitgebreide maandelijkse ondersteuning.",
       "twoComponents": "Twee Componenten",
-      "twoComponentsDesc": "Combineer twee: Training, Voeding of Psychologie. 2 persoonlijke sessies per week voor uitgebreide dubbele ontwikkeling.",
+      "twoComponentsDesc": "Combineer twee: Training, Voeding of Psycho­logie. 2 persoonlijke sessies per week voor uitgebreide dubbele ontwikkeling.",
       "completePackage": "Compleet Pakket",
-      "completePackageDesc": "Totale elite ontwikkeling: Training, Voeding en Psychologie. 3 persoonlijke sessies per week voor maximaal concurrentievoordeel.",
+      "completePackageDesc": "Totale elite ontwikkeling: Training, Voeding en Psycho­logie. 3 persoonlijke sessies per week voor maximaal concurrentievoordeel.",
       "completeElitePackage": "Compleet Elite Pakket",
       "completeElitePackageDesc": "Maximale elite ontwikkeling in alle drie componenten. 6 persoonlijke sessies per week voor ongeëvenaarde transformatie en topprestaties.",
-      "premiumSingleDesc": "Kies Training, Voeding of Psychologie. 2 persoonlijke sessies per week voor versnelde vooruitgang en intensieve ontwikkeling.",
+      "premiumSingleDesc": "Kies Training, Voeding of Psycho­logie. 2 persoonlijke sessies per week voor versnelde vooruitgang en intensieve ontwikkeling.",
       "premiumTwoDesc": "Combineer twee componenten met elk 2 persoonlijke sessies per week. Totaal 4 wekelijkse sessies voor elite dubbele transformatie.",
       "selectPlan": "Selecteer Plan",
       "inPersonSession": "persoonlijke sessie/week",
@@ -445,10 +445,10 @@
       "addToCart": "Toevoegen aan winkelwagen"
     },
     "footballTraining": {
-      "title": "Voetbaltraining",
+      "title": "Voetbal­training",
       "subtitle": "Gespecialiseerde training voor voetballers op elk niveau",
       "whatIsIt": "Wat is het?",
-      "whatIsItText": "Voetbaltraining is sportspecifieke programmering ontworpen om je prestaties op het veld te verbeteren. Dit zijn gespecialiseerde sessies die gericht zijn op de exacte fysieke eisen van voetbal – snelheid, behendigheid, kracht, conditie en technische vaardigheden combinerend. Elke sessie is afgestemd op het ontwikkelen van de specifieke eigenschappen die nodig zijn voor voetbal excellentie.",
+      "whatIsItText": "Voetbal­training is sportspecifieke programmering ontworpen om je prestaties op het veld te verbeteren. Dit zijn gespecialiseerde sessies die gericht zijn op de exacte fysieke eisen van voetbal – snelheid, behendigheid, kracht, conditie en technische vaardigheden combinerend. Elke sessie is afgestemd op het ontwikkelen van de specifieke eigenschappen die nodig zijn voor voetbal excellentie.",
       "whyImportant": "Waarom is het belangrijk?",
       "whyImportantText": "Algemene fitness is niet genoeg voor voetbal excellentie. De sport vereist unieke combinaties van explosieve kracht, snelle richtingsveranderingen, aanhoudende hoge-intensiteit inspanningen en technische precisie onder vermoeidheid. Sportspecifieke training overbrugt de kloof tussen fit zijn en voetbalklaar zijn.",
       "whatIsItFor": "Waar is het voor?",
@@ -471,7 +471,7 @@
       "perHour": "per uur",
       "periodizedPlans": "Geperiodiseerde Maandplannen",
       "periodizedPlansDesc": "Uitgebreide maandelijkse programma's met continue ondersteuning en professionele begeleiding. Alle plannen bevatten maandelijkse 30-minuten check-ups waarbij we je voortgang bespreken, gedetailleerde notities sturen en trainingsbelastingen aanpassen op basis van je ontwikkeling. Langetermijn plannen omvatten maandelijkse persoonlijke sessies voor verbeterde prestatieoptimalisatie.",
-      "footballTrainingPack": "Voetbaltraining",
+      "footballTrainingPack": "Voetbal­training",
       "footballTrainingPackDesc": "Gerichte voetbalspecifieke training met maandelijkse voortgangsbeoordelingen en tactische aanpassingen.",
       "footballPlusOne": "Voetbal + Één",
       "footballPlusOneDesc": "Combineer voetbaltraining met gym of voeding voor verbeterde prestatieontwikkeling.",
@@ -624,7 +624,7 @@
       ],
       "priceNotFound": "Prijs niet gevonden",
       "addedToCart": "Voetbal {{name}} toegevoegd aan winkelwagen!",
-      "sessionsHeading": "Voetbaltrainingssessies",
+      "sessionsHeading": "Voetbal­trainingssessies",
       "sessionsDescription": "Persoonlijke 1-op-1 voetbalcoaching afgestemd op jouw doelen. De training richt zich op wat jij wilt verbeteren, gecombineerd met onze professionele adviezen om je ontwikkeling te maximaliseren. Beschikbaar als individuele sessies of train met een partner/groep voor meer waarde.",
       "perSession": "/sessie",
       "addToCart": "Toevoegen aan winkelwagen",
@@ -639,7 +639,7 @@
       "strikerSpecial": "Striker Special"
     },
     "fullBodyWeight": {
-      "faqTitle": "Lichaamsgewicht FAQ — meting, nauwkeurigheid & gezonde bereiken",
+      "faqTitle": "Lichaams­gewicht FAQ — meting, nauwkeurigheid & gezonde bereiken",
       "faqs": [
         {
           "q": "Wat is een volledige lichaamsgewichtmeting?",
@@ -1011,7 +1011,7 @@
     "6months": "6 Maanden",
     "12months": "12 Maanden",
     "components": "Op te nemen componenten",
-    "componentsPlaceholder": "bijv. Voetbaltraining, Krachttraining, Voeding, Psychologie",
+    "componentsPlaceholder": "bijv. Voetbal­training, Krachttraining, Voeding, Psycho­logie",
     "goals": "Trainingsdoelen",
     "goalsPlaceholder": "Wat hoop je te bereiken met het geperiodiseerde trainingsplan?",
     "cancel": "Annuleren",
@@ -1053,7 +1053,7 @@
     "email": "E-mail",
     "interestedIn": "Ik ben geïnteresseerd in",
     "selectCategory": "Selecteer categorie",
-    "football": "Voetbaltraining",
+    "football": "Voetbal­training",
     "fitness": "Fitness Enthousiasteling",
     "elite": "Elite Atleet",
     "language": "Taal",
@@ -1095,14 +1095,14 @@
     "whatPlansOffer": "Welke plannen bieden jullie aan?",
     "howMuchCost": "Hoeveel kost het?",
     "tellFootball": "Vertel me over voetbaltraining",
-    "pricingResponse": "We bieden verschillende prijsplannen aan:\n\n**Fitness Enthousiasteling Plannen:**\n- 1 Maand: €77–€154\n- 3 Maanden: €208–€440\n- 6 Maanden: €380–€808\n- 12 Maanden: €737–€1.426\n\n**Voetbaltraining:**\n- Enkele sessie: €42\n- Maandplannen: divers\n\n**Elite Atleet Plannen:**\n- Vanaf €178/maand\n\n**Individuele diensten:**\n- Vetanalyse: Gratis\n- Evaluatie: €24\n- Lactaattest: €119\n- VO2 Max Test: €119\n- Lactaat + VO2 Max Combo: €178\n- Prestatietraining: €30\n\nWil je meer details over een specifiek plan?",
-    "plansResponse": "We hebben drie hoofdcategorieën:\n\n**1. Fitness Enthousiasteling** – Voor wie zich wil verbeteren maar niet volledig toegewijd is. Kies 1–3 pakketten (Training, Voeding, Psychologie)\n\n**2. Elite Atleet** – Voor volledig toegewijde personen die gedetailleerde veranderingen en maximale resultaten willen\n\n**3. Voetbaltraining** – Sportspecifieke training met 45-minuten sessies, kies 1–8 focusgebieden (Snelheid, Behendigheid, Conditie, Kracht, Vaardigheden, Tactiek, Spelintelligentie, Mobiliteit)\n\n**4. Teamtraining** – Groepssessies voor teams\n\nWelke categorie interesseert je het meest?",
-    "servicesResponse": "Onze uitgebreide diensten omvatten:\n\n**Testen & Analyse:**\n- Prestatiediagnostiek – Wetenschappelijke tests\n- Vetanalyse – Lichaamsvetpercentage meting\n- Lactaattest – Anaerobe drempelmeting\n- VO2 Max Test – Aerobe capaciteitsbeoordeling\n\n**Training:**\n- Gym Training – Kracht en hypertrofie\n- Voetbaltraining – Sportspecifieke sessies\n- Privétraining – 1-op-1 coaching\n- Teamtraining – Groepssessies\n\n**Ondersteunende diensten:**\n- Voeding – Gepersonaliseerde maaltijdplannen\n- Psychologie – Mentale prestatieondersteuning\n\nWelke dienst interesseert je?",
+    "pricingResponse": "We bieden verschillende prijsplannen aan:\n\n**Fitness Enthousiasteling Plannen:**\n- 1 Maand: €77–€154\n- 3 Maanden: €208–€440\n- 6 Maanden: €380–€808\n- 12 Maanden: €737–€1.426\n\n**Voetbal­training:**\n- Enkele sessie: €42\n- Maandplannen: divers\n\n**Elite Atleet Plannen:**\n- Vanaf €178/maand\n\n**Individuele diensten:**\n- Vetanalyse: Gratis\n- Evaluatie: €24\n- Lactaattest: €119\n- VO2 Max Test: €119\n- Lactaat + VO2 Max Combo: €178\n- Prestatietraining: €30\n\nWil je meer details over een specifiek plan?",
+    "plansResponse": "We hebben drie hoofdcategorieën:\n\n**1. Fitness Enthousiasteling** – Voor wie zich wil verbeteren maar niet volledig toegewijd is. Kies 1–3 pakketten (Training, Voeding, Psycho­logie)\n\n**2. Elite Atleet** – Voor volledig toegewijde personen die gedetailleerde veranderingen en maximale resultaten willen\n\n**3. Voetbal­training** – Sportspecifieke training met 45-minuten sessies, kies 1–8 focusgebieden (Snelheid, Behendigheid, Conditie, Kracht, Vaardigheden, Tactiek, Spelintelligentie, Mobiliteit)\n\n**4. Teamtraining** – Groepssessies voor teams\n\nWelke categorie interesseert je het meest?",
+    "servicesResponse": "Onze uitgebreide diensten omvatten:\n\n**Testen & Analyse:**\n- Prestatie­diagnostiek – Wetenschappelijke tests\n- Vetanalyse – Lichaamsvetpercentage meting\n- Lactaattest – Anaerobe drempelmeting\n- VO2 Max Test – Aerobe capaciteitsbeoordeling\n\n**Training:**\n- Gym Training – Kracht en hypertrofie\n- Voetbal­training – Sportspecifieke sessies\n- Privétraining – 1-op-1 coaching\n- Teamtraining – Groepssessies\n\n**Ondersteunende diensten:**\n- Voeding – Gepersonaliseerde maaltijdplannen\n- Psycho­logie – Mentale prestatieondersteuning\n\nWelke dienst interesseert je?",
     "footballResponse": "Onze voetbaltraining is speciaal ontworpen voor voetballers:\n\n- **Duur:** 45-minuten sessies\n- **Frequentie:** Eenmaal per week per pakket\n- **Focusgebieden:** Kies 1–8 gebieden: Snelheid, Behendigheid, Conditie, Kracht, Vaardigheden, Tactiek, Spelintelligentie en Mobiliteit\n- **Prijzen:** Vanaf €95 (1 pakket) tot €628 (8 pakketten) per maand\n\nElk pakket staat voor 1 sessie die binnen een maand moet worden gebruikt. Alle training is afgestemd op je prestaties op het veld.\n\nGeïnteresseerd in voetbaltraining?",
     "eliteResponse": "Elite Atleet plannen zijn voor volledig toegewijde personen die het volgende willen:\n\n- Gedetailleerde prestatieanalyse\n- Op maat gemaakte trainingsprogramma's\n- Geavanceerde voedingsplanning\n- Mentale prestatiecoaching\n- Regelmatige voortgangsregistratie\n- Prioriteitsondersteuning\n\nDeze plannen zijn sterk gepersonaliseerd op basis van je specifieke doelen, sport en toewijdingsniveau. Wil je je specifieke behoeften bespreken?",
-    "fitnessResponse": "Fitness Enthousiasteling plannen zijn perfect voor beginners of iedereen die gestructureerde training wil:\n\n**Kies je pakketten:**\n- 1-Pakket: Training OF Voeding OF Psychologie\n- 2-Pakket: Twee van bovenstaande\n- 3-Pakket: Alle drie gecombineerd\n\n**Duur:** 1, 3, 6 of 12 maanden\n\nDeze flexibele aanpak laat je focussen op wat het belangrijkst is terwijl het betaalbaar blijft. Klaar om te beginnen?",
+    "fitnessResponse": "Fitness Enthousiasteling plannen zijn perfect voor beginners of iedereen die gestructureerde training wil:\n\n**Kies je pakketten:**\n- 1-Pakket: Training OF Voeding OF Psycho­logie\n- 2-Pakket: Twee van bovenstaande\n- 3-Pakket: Alle drie gecombineerd\n\n**Duur:** 1, 3, 6 of 12 maanden\n\nDeze flexibele aanpak laat je focussen op wat het belangrijkst is terwijl het betaalbaar blijft. Klaar om te beginnen?",
     "contactResponse": "Voor persoonlijke hulp bezoek onze Contactpagina onderaan elke pagina. We hebben speciale formulieren voor:\n\n- Fitness Enthousiastelingen\n- Elite Atleten\n- Voetballers\n\nJe kunt ons ook bereiken op: startupidea2026@gmail.com\n\nKan ik je nog ergens anders mee helpen voordat je ons direct contacteert?",
-    "howItWorksResponse": "Beginnen is eenvoudig:\n\n1. **Kies je plan** – Bekijk onze Fitness Enthousiasteling-, Elite Atleet- of Voetbaltrainingsopties\n2. **Selecteer opties** – Kies je trainingsfocusgebieden en duur\n3. **Voeg toe aan winkelwagen** – Bekijk je selectie\n4. **Voltooi aankoop** – Gebruik onze veilige betalingsopties\n5. **Ga van start** – We nemen contact met je op om je eerste sessie te plannen\n\nHulp nodig bij het kiezen van het juiste plan? Ik kan je begeleiden!",
+    "howItWorksResponse": "Beginnen is eenvoudig:\n\n1. **Kies je plan** – Bekijk onze Fitness Enthousiasteling-, Elite Atleet- of Voetbal­trainingsopties\n2. **Selecteer opties** – Kies je trainingsfocusgebieden en duur\n3. **Voeg toe aan winkelwagen** – Bekijk je selectie\n4. **Voltooi aankoop** – Gebruik onze veilige betalingsopties\n5. **Ga van start** – We nemen contact met je op om je eerste sessie te plannen\n\nHulp nodig bij het kiezen van het juiste plan? Ik kan je begeleiden!",
     "defaultResponse": "Dit kan ik meteen voor je doen:\n\n• Een plan aanraden op basis van je doel\n• Prijzen, sessies en regels uitleggen\n• Je door boeking, betaling of account loodsen\n\nGeef me wat meer details, dan pak ik het op. Voor accountzaken: support@valorform.com."
   },
   "dashboard": {
@@ -1118,7 +1118,7 @@
     "quickActions": "Snelle Acties",
     "gymTraining": "Sportschooltraining",
     "nutritionConsultation": "Voedingsconsult",
-    "psychologySession": "Psychologie Sessie",
+    "psychologySession": "Psycho­logie Sessie",
     "strength": "Kracht",
     "endurance": "Uithoudingsvermogen",
     "bodyFat": "Lichaamsvet %",
@@ -1267,9 +1267,9 @@
     "loginRequired": "Log in om een sessie te boeken",
     "gymTraining": "Gym training",
     "nutritionConsultation": "Voedingsconsult",
-    "psychologySession": "Psychologie sessie",
-    "performanceDiagnostic": "Prestatiediagnostiek",
-    "footballTraining": "Voetbaltraining",
+    "psychologySession": "Psycho­logie sessie",
+    "performanceDiagnostic": "Prestatie­diagnostiek",
+    "footballTraining": "Voetbal­training",
     "lactateTest": "Lactaattest",
     "vo2Max": "VO2 Max test",
     "myBookings": "Mijn boekingen",
@@ -1308,9 +1308,9 @@
       "progressNotes": "Voortgangsnotities en tracking",
       "loadDietMods": "Belasting- en dieetaanpassingen",
       "personalizedProgram": "Gepersonaliseerd trainingsprogramma",
-      "trainingNutritionOrPsych": "Training + Voeding OF Psychologie",
+      "trainingNutritionOrPsych": "Training + Voeding OF Psycho­logie",
       "dualTracking": "Dubbele voortgangsregistratie",
-      "trainingNutritionPsych": "Training + Voeding + Psychologie",
+      "trainingNutritionPsych": "Training + Voeding + Psycho­logie",
       "completeHolistic": "Complete holistische ontwikkeling"
     },
     "elite": {
@@ -1409,9 +1409,9 @@
       ]
     },
     "full-body-weight": {
-      "heading": "Volledige Lichaamsgewichtanalyse",
+      "heading": "Volledige Lichaams­gewichtanalyse",
       "bullets": [
-        "Lichaamsgewicht",
+        "Lichaams­gewicht",
         "Lichaamsvetpercentage",
         "Spiermassa",
         "Vetvrije massa",
@@ -1450,7 +1450,7 @@
       ]
     },
     "performance-diagnostic": {
-      "heading": "Prestatiediagnostiek",
+      "heading": "Prestatie­diagnostiek",
       "bullets": [
         "Athletische prestatie-screening",
         "Identificatie van beperkende factoren",
@@ -1459,7 +1459,7 @@
       ]
     },
     "football-training": {
-      "heading": "Voetbaltraining",
+      "heading": "Voetbal­training",
       "bullets": [
         "Ontwikkeling van technische vaardigheden",
         "Passen, schieten en balcontrole",
@@ -1519,11 +1519,11 @@
       "description": "Bepaal je lactaatdrempel en persoonlijke trainingszones met sportwetenschappelijke testen in München."
     },
     "perfDiag": {
-      "title": "Prestatiediagnostiek — Atletische profilering | Valorform",
+      "title": "Prestatie­diagnostiek — Atletische profilering | Valorform",
       "description": "Uitgebreide prestatiediagnostiek voor kracht, power en conditiemarkers, beschikbaar in München."
     },
     "perfAssess": {
-      "title": "Prestatiebeoordeling München | Valorform",
+      "title": "Prestatie­beoordeling München | Valorform",
       "description": "Volledige prestatiebeoordeling van bewegingskwaliteit, kracht en conditie voor atleten en actieve volwassenen."
     },
     "fatAnalysis": {
@@ -1543,7 +1543,7 @@
       "description": "Onze kernexpertise: wetenschappelijk onderbouwde personal training, atletische prestatiecoaching, elite voetbaltraining en precieze sportvoeding."
     },
     "football": {
-      "title": "Voetbaltraining München — solo & groep | Valorform",
+      "title": "Voetbal­training München — solo & groep | Valorform",
       "description": "Wetenschappelijk voetbalcoaching in München. Spits-, duo-, solo- en kleine groepstrainingen voor amateurs en topsporters."
     },
     "gym": {
@@ -1551,11 +1551,11 @@
       "description": "Persoonlijke gym- en krachttrainingsprogramma's in München of online voor fitnessliefhebbers en atleten."
     },
     "nutrition": {
-      "title": "Sportvoedingscoaching München | Valorform",
+      "title": "Sport­voedingscoaching München | Valorform",
       "description": "1-op-1 sportvoedingscoaching in München of online — voeding, lichaamssamenstelling en herstel."
     },
     "psychology": {
-      "title": "Sportpsychologie sessie München — €45 | Valorform",
+      "title": "Sport­psychologie sessie München — €45 | Valorform",
       "description": "1-op-1 sportpsychologie in München of online voor focus, motivatie en wedstrijdmentaliteit. €45."
     }
   },
@@ -1592,11 +1592,11 @@
         },
         {
           "h": "Coaching en training",
-          "p": "Gymtraining, voetbaltraining, atletisch performance-coaching en sportpsychologie zetten data om in wekelijkse actie. Programma's zijn geperiodiseerd in maandblokken met progressieve belasting, deload-weken en heldere prestatiedoelen. Voetbaltraining wordt aangeboden in solo-, duo-, trio- en kleine-groepsformaten, altijd 45 minuten, één keer per week, met strikte punctualiteitsregels."
+          "p": "Gymtraining, voetbaltraining, atletisch performance-coaching en sportpsychologie zetten data om in wekelijkse actie. Programma's zijn geperiodiseerd in maandblokken met progressieve belasting, deload-weken en heldere prestatiedoelen. Voetbal­training wordt aangeboden in solo-, duo-, trio- en kleine-groepsformaten, altijd 45 minuten, één keer per week, met strikte punctualiteitsregels."
         },
         {
           "h": "Voeding en herstel",
-          "p": "Sportvoedingsplannen worden ontworpen rond je trainingslast, doelen voor lichaamssamenstelling en dagelijks leven — niet rond trends. We werken met echte voeding, eerlijke macrodoelen en heldere hydratatie- en supplementadviezen. Herstel wordt net zo bewust gepland als training zelf."
+          "p": "Sport­voedingsplannen worden ontworpen rond je trainingslast, doelen voor lichaamssamenstelling en dagelijks leven — niet rond trends. We werken met echte voeding, eerlijke macrodoelen en heldere hydratatie- en supplementadviezen. Herstel wordt net zo bewust gepland als training zelf."
         },
         {
           "h": "Voor elk niveau",
@@ -1627,7 +1627,7 @@
       ]
     },
     "footballCategory": {
-      "title": "Voetbaltraining gebouwd op sportwetenschap",
+      "title": "Voetbal­training gebouwd op sportwetenschap",
       "intro": "Of je nu amateurcompetitie speelt in München of richting semi-prof-niveau wilt duwen — Valorforms voetbaltraining combineert techniek, atletische conditie en prestatietesten in één systeem.",
       "sections": [
         {
@@ -1644,7 +1644,7 @@
         },
         {
           "h": "Eerlijke, transparante prijzen",
-          "p": "Voetbaltraining is helder geprijsd voor solo, duo, trio, Striker Pro en Premium maandniveaus. Teamtraining is op aanvraag beschikbaar via een op maat gemaakte offerte — beschrijf de behoeften van je team via het contactformulier."
+          "p": "Voetbal­training is helder geprijsd voor solo, duo, trio, Striker Pro en Premium maandniveaus. Teamtraining is op aanvraag beschikbaar via een op maat gemaakte offerte — beschrijf de behoeften van je team via het contactformulier."
         }
       ]
     }
@@ -1832,7 +1832,7 @@
       ]
     },
     "nutrition": {
-      "heading": "Sportvoeding — Ons proces",
+      "heading": "Sport­voeding — Ons proces",
       "sub": "Individuele sportvoedingscoaching in München — praktische strategieën die passen bij je training, herstel en wedstrijdplanning.",
       "srOnly": "Onze sportvoedingscoaching in München helpt atleten om herstel, prestaties en lange-termijn ontwikkeling te verbeteren via individuele voedingsstrategieën. We richten ons op energiebeschikbaarheid, hydratatie, eiwitinname, koolhydraten, hersteldvoeding en gezonde lichaamssamenstelling om prestaties te maximaliseren.",
       "items": [
@@ -1859,8 +1859,8 @@
       ]
     },
     "performanceDiagnostic": {
-      "heading": "Prestatiediagnostiek — Ons proces",
-      "sub": "Prestatiediagnostiek op labniveau in München — VO₂max- en lactaattesten vertaald naar een uitvoerbaar duurtrainingsplan.",
+      "heading": "Prestatie­diagnostiek — Ons proces",
+      "sub": "Prestatie­diagnostiek op labniveau in München — VO₂max- en lactaattesten vertaald naar een uitvoerbaar duurtrainingsplan.",
       "srOnly": "Onze prestatiediagnostiek in München omvat VO₂max- en lactaattesten op labniveau om uithoudingscapaciteit en individuele trainingszones te bepalen. Elke diagnostiek eindigt met een uitgebreid consult dat je resultaten uitlegt en hoe je ze toepast in toekomstige duurtraining en atletische ontwikkeling.",
       "items": [
         {
@@ -1887,7 +1887,7 @@
     },
     "psychology": {
       "heading": "De 4 pijlers van sportpsychologie-coaching",
-      "sub": "Sportpsychologie in München gebouwd op assessment, mentale vaardigheden, wedstrijdroutines en reflectie — de mentale kant van prestatie, gecoacht als de fysieke.",
+      "sub": "Sport­psychologie in München gebouwd op assessment, mentale vaardigheden, wedstrijdroutines en reflectie — de mentale kant van prestatie, gecoacht als de fysieke.",
       "items": [
         {
           "label": "Stap 1",
@@ -1930,9 +1930,9 @@
       "toastErrorDescription": "Prijs niet gevonden. Probeer het opnieuw."
     },
     "footballTraining": {
-      "seoTitle": "Voetbaltraining — Solo, Dual, Trio & Striker Pro | Valorform",
+      "seoTitle": "Voetbal­training — Solo, Dual, Trio & Striker Pro | Valorform",
       "seoDescription": "Voetbalspecifieke training: techniek, tactiek, conditie en afwerking. Solo-, Dual Force-, Elite Trio- en Striker Pro-pakketten van 1 tot 20 sessies.",
-      "imageAlt": "Voetbaltraining",
+      "imageAlt": "Voetbal­training",
       "toastAddedTitle": "Toegevoegd aan winkelwagen!",
       "toastAddedDescription": "{{name}} ({{duration}}) is toegevoegd aan je winkelwagen."
     },
