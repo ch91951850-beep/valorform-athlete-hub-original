@@ -2032,5 +2032,19 @@
     "title": "Evaluatie",
     "description": "Volledige 60 minuten atletische evaluatie — bewegingsscreening, basismetingen en een persoonlijk actieplan. Combineert met elk plan.",
     "add": "Toevoegen"
+  },
+  "exploreServices": {
+    "heading": "Ontdek onze prestatiediensten in München",
+    "nutrition": "Sportvoedingscoaching München",
+    "vo2": "Wetenschappelijke VO2max- & lactaattest",
+    "gym": "Atletische personal training",
+    "lactate": "Lactaatdrempelanalyse München",
+    "football": "Individuele voetbaltraining München",
+    "evaluation": "Prestatiebeoordeling München",
+    "fat": "Lichaamssamenstellingsanalyse München",
+    "psychology": "Sportpsychologiecoaching München",
+    "localHeader": "Lokale landingspagina's:",
+    "aria": "Ontdek onze diensten",
+    "ariaNav": "Contextuele servicelinks"
   }
 }

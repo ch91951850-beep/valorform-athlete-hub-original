@@ -518,31 +518,31 @@ const Index = () => {
 
       {/* Internal-linking module — pushes homepage ranking power directly into revenue keywords */}
       <section
-        aria-label="Explore our services"
+        aria-label={t("exploreServices.aria")}
         className="py-12 px-4 border-t border-border/50"
         style={{ contentVisibility: "auto", containIntrinsicSize: "400px" } as React.CSSProperties}
       >
         <div className="container mx-auto max-w-5xl text-center">
-          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-6">Explore Our Munich Performance Services</h2>
-          <nav aria-label="Contextual service links" className="flex flex-wrap justify-center gap-x-6 gap-y-3 text-base">
-            <Link to="/services/nutrition" className="text-primary hover:underline underline-offset-4 font-medium">Sports Nutrition Coaching Munich</Link>
+          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-6">{t("exploreServices.heading")}</h2>
+          <nav aria-label={t("exploreServices.ariaNav")} className="flex flex-wrap justify-center gap-x-6 gap-y-3 text-base">
+            <Link to="/services/nutrition" className="text-primary hover:underline underline-offset-4 font-medium">{t("exploreServices.nutrition")}</Link>
             <span className="text-muted-foreground" aria-hidden="true">·</span>
-            <Link to="/services/vo2-max" className="text-primary hover:underline underline-offset-4 font-medium">Science-Backed VO2 Max &amp; Lactate Testing</Link>
+            <Link to="/services/vo2-max" className="text-primary hover:underline underline-offset-4 font-medium">{t("exploreServices.vo2")}</Link>
             <span className="text-muted-foreground" aria-hidden="true">·</span>
-            <Link to="/services/gym-training" className="text-primary hover:underline underline-offset-4 font-medium">Athletic Performance Personal Training</Link>
+            <Link to="/services/gym-training" className="text-primary hover:underline underline-offset-4 font-medium">{t("exploreServices.gym")}</Link>
             <span className="text-muted-foreground" aria-hidden="true">·</span>
-            <Link to="/services/lactate-test" className="text-primary hover:underline underline-offset-4 font-medium">Lactate Threshold Analysis Munich</Link>
+            <Link to="/services/lactate-test" className="text-primary hover:underline underline-offset-4 font-medium">{t("exploreServices.lactate")}</Link>
             <span className="text-muted-foreground" aria-hidden="true">·</span>
-            <Link to="/services/football-training" className="text-primary hover:underline underline-offset-4 font-medium">Football Individual Coaching Munich</Link>
+            <Link to="/services/football-training" className="text-primary hover:underline underline-offset-4 font-medium">{t("exploreServices.football")}</Link>
             <span className="text-muted-foreground" aria-hidden="true">·</span>
-            <Link to="/services/evaluation" className="text-primary hover:underline underline-offset-4 font-medium">Performance Assessment Munich</Link>
+            <Link to="/services/evaluation" className="text-primary hover:underline underline-offset-4 font-medium">{t("exploreServices.evaluation")}</Link>
             <span className="text-muted-foreground" aria-hidden="true">·</span>
-            <Link to="/services/fat-analysis" className="text-primary hover:underline underline-offset-4 font-medium">Body Composition Analysis Munich</Link>
+            <Link to="/services/fat-analysis" className="text-primary hover:underline underline-offset-4 font-medium">{t("exploreServices.fat")}</Link>
             <span className="text-muted-foreground" aria-hidden="true">·</span>
-            <Link to="/services/psychology" className="text-primary hover:underline underline-offset-4 font-medium">Sports Psychology Coaching Munich</Link>
+            <Link to="/services/psychology" className="text-primary hover:underline underline-offset-4 font-medium">{t("exploreServices.psychology")}</Link>
           </nav>
           <p className="text-xs text-muted-foreground mt-6">
-            Local landing pages:{" "}
+            {t("exploreServices.localHeader")}{" "}
             <Link to="/leistungsdiagnostik-trudering" className="underline hover:text-primary">Leistungsdiagnostik Trudering</Link>{" · "}
             <Link to="/vo2max-test-riem" className="underline hover:text-primary">VO2max Test Riem</Link>{" · "}
             <Link to="/personal-trainer-muenchen-ost" className="underline hover:text-primary">Personal Trainer München Ost</Link>
