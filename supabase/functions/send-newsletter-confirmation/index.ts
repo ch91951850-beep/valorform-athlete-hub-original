@@ -71,6 +71,30 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     const sanitizedEmail = email.trim().toLowerCase();
+    const callerEmail = (claimsData.claims.email as string | undefined)?.trim().toLowerCase();
+
+    // Only allow sending to (a) the caller's own authenticated email, or
+    // (b) an email that exists in newsletter_subscribers (created moments ago by the client).
+    // This prevents authenticated users from using this endpoint as a Valorform-branded
+    // email relay to arbitrary third parties.
+    const admin = createClient(
+      Deno.env.get("SUPABASE_URL")!,
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+    );
+    const { data: subRow } = await admin
+      .from("newsletter_subscribers")
+      .select("email")
+      .eq("email", sanitizedEmail)
+      .maybeSingle();
+
+    if (sanitizedEmail !== callerEmail && !subRow) {
+      console.log("[NEWSLETTER] Rejected relay attempt to non-subscriber, non-self email");
+      return new Response(JSON.stringify({ error: "Not allowed" }), {
+        status: 403,
+        headers: { "Content-Type": "application/json", ...corsHeaders },
+      });
+    }
+
     const lang = normalizeLang(language);
     const t = newsletter[lang];
     console.log("[NEWSLETTER] Sending confirmation to:", maskEmail(sanitizedEmail), "lang:", lang);
