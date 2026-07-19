@@ -2032,5 +2032,19 @@
     "title": "Ocena",
     "description": "Pełna 60-minutowa ocena sportowa — analiza ruchu, pomiary bazowe i spersonalizowany plan działania. Pasuje do każdego planu.",
     "add": "Dodaj"
+  },
+  "exploreServices": {
+    "heading": "Odkryj nasze usługi wydolnościowe w Monachium",
+    "nutrition": "Coaching żywienia sportowego Monachium",
+    "vo2": "Badania VO2 max i mleczanu oparte na nauce",
+    "gym": "Atletyczny trening personalny",
+    "lactate": "Analiza progu mleczanowego Monachium",
+    "football": "Indywidualny trening piłkarski Monachium",
+    "evaluation": "Ocena wydolności Monachium",
+    "fat": "Analiza składu ciała Monachium",
+    "psychology": "Coaching psychologii sportu Monachium",
+    "localHeader": "Lokalne strony docelowe:",
+    "aria": "Odkryj nasze usługi",
+    "ariaNav": "Kontekstowe linki do usług"
   }
 }

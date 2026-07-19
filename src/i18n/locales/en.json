@@ -2032,5 +2032,19 @@
     "title": "Evaluation",
     "description": "Full 60-minute athletic evaluation — movement screen, baseline metrics, and a personalised action plan. Pairs with any plan.",
     "add": "Add"
+  },
+  "exploreServices": {
+    "heading": "Explore Our Munich Performance Services",
+    "nutrition": "Sports Nutrition Coaching Munich",
+    "vo2": "Science-Backed VO2 Max & Lactate Testing",
+    "gym": "Athletic Performance Personal Training",
+    "lactate": "Lactate Threshold Analysis Munich",
+    "football": "Football Individual Coaching Munich",
+    "evaluation": "Performance Assessment Munich",
+    "fat": "Body Composition Analysis Munich",
+    "psychology": "Sports Psychology Coaching Munich",
+    "localHeader": "Local landing pages:",
+    "aria": "Explore our services",
+    "ariaNav": "Contextual service links"
   }
 }

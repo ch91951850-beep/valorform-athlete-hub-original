@@ -2032,5 +2032,19 @@
     "title": "Leistungsbeurteilung",
     "description": "60-minütige sportliche Leistungsbeurteilung — Bewegungsanalyse, Basiswerte und ein individueller Aktionsplan. Passt zu jedem Plan.",
     "add": "Hinzufügen"
+  },
+  "exploreServices": {
+    "heading": "Unsere Leistungsdienste in München entdecken",
+    "nutrition": "Sport­ernährungs­coaching München",
+    "vo2": "Wissenschaftlich fundierter VO2max- & Laktattest",
+    "gym": "Athletisches Personal Training",
+    "lactate": "Laktatschwellen­analyse München",
+    "football": "Fußball-Individual­training München",
+    "evaluation": "Leistungs­bewertung München",
+    "fat": "Körper­zusammensetzungs­analyse München",
+    "psychology": "Sport­psychologie-Coaching München",
+    "localHeader": "Lokale Landingpages:",
+    "aria": "Unsere Dienste entdecken",
+    "ariaNav": "Kontextuelle Service-Links"
   }
 }
