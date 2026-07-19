@@ -48,4 +48,16 @@ i18n
     load: 'languageOnly', // Load 'de' instead of 'de-DE'
   });
 
+// Keep <html lang> in sync so CSS `hyphens: auto` uses the right dictionary
+// (critical for long German compound words like "Sporternährung").
+if (typeof document !== 'undefined') {
+  const applyLang = (lng: string) => {
+    const base = (lng || 'en').split('-')[0];
+    document.documentElement.setAttribute('lang', base);
+  };
+  applyLang(i18n.language);
+  i18n.on('languageChanged', applyLang);
+}
+
 export default i18n;
+
