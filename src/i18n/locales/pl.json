@@ -23,8 +23,8 @@
     "gymTraining": "Trening siłowy",
     "lactateTest": "Test mleczanowy",
     "nutrition": "Żywienie",
-    "performanceDiagnostic": "Diagnostyka wydolności",
-    "psychology": "Psychologia",
+    "performanceDiagnostic": "Diagno­styka wydol­ności",
+    "psychology": "Psycho­logia",
     "vo2Max": "VO2 Max",
     "evaluation": "Ocena"
   },
@@ -53,7 +53,7 @@
       "text": "Każdy program jest zbudowany na najnowszych badaniach w naukach o sporcie i optymalizacji wydajności. Decyzje oparte na danych, nie opiniach."
     },
     "psychology": {
-      "title": "Psychologia",
+      "title": "Psycho­logia",
       "text": "Coaching mentalny budujący pewność siebie, skupienie i zwycięską mentalność. Budujemy nawyki, które przetrwają w prawdziwym życiu i uczynią cię zdyscyplinowanym."
     },
     "aboutHeading": "O Valorform — Monachium, Niemcy",
@@ -127,7 +127,7 @@
       "description": "Kompleksowa ocena twoich możliwości fizycznych i wskaźników wydolności"
     },
     "psychology": {
-      "title": "Psychologia",
+      "title": "Psycho­logia",
       "description": "Trening mentalny dla skupienia, pewności siebie i mentalności zawodnika"
     },
     "vo2Max": {
@@ -293,7 +293,7 @@
       "pack1": "1 Pakiet",
       "pack2": "2 Pakiety",
       "pack3": "3 Pakiety (Kompletny)",
-      "performanceDiagnostic": "Diagnostyka wydajności",
+      "performanceDiagnostic": "Diagno­styka wydaj­ności",
       "trainingProgram": "Program treningowy",
       "everythingIn1": "Wszystko z 1 Pakietu",
       "nutritionGuidance": "Doradztwo żywieniowe",
@@ -305,7 +305,7 @@
     "assessmentsTestingSubtitle": "Indywidualne oceny i testy wydolnościowe na poziomie laboratoryjnym.",
     "athleticIndividualCoaching": "Indywidualny trening atletyczny",
     "athleticIndividualCoachingSubtitle": "Atletyczna wydolność niezależna od dyscypliny — szybkość, moc, zwinność, kondycja.",
-    "coachingIntro": "Wybierz opcję coachingu najlepiej dopasowaną do Twoich celów. Indywidualny trening piłkarski i atletyczny odbywają się w Monachium (stacjonarnie). Programy dla Entuzjastów Fitness i Elitarnych Sportowców są dostępne stacjonarnie w Monachium lub w pełni online na całym świecie.",
+    "coachingIntro": "Wybierz opcję coachingu najlepiej dopasowaną do Twoich celów. Indywi­dualny trening piłkar­ski i atletyczny odbywają się w Monachium (stacjonarnie). Programy dla Entuzjastów Fitness i Elitarnych Sportowców są dostępne stacjonarnie w Monachium lub w pełni online na całym świecie.",
     "athleticSolo": "Solo Sportowiec",
     "athleticDual": "Dual Force (2 sportowców)",
     "athleticTrio": "Elite Trio (3 sportowców)",
@@ -329,7 +329,7 @@
         "audience": "Dla każdego, kto chce poznać dokładny punkt wyjścia składu ciała."
       },
       "evaluation": {
-        "name": "Ocena wydolności",
+        "name": "Ocena wydol­ności",
         "audience": "Dla nowych klientów — wyznacza kierunek treningu i cele."
       },
       "fatAnalysis": {
@@ -349,7 +349,7 @@
         "audience": "Dla biegaczy/kolarzy chcących profil progu mleczanowego."
       },
       "perfDiag": {
-        "name": "Diagnostyka wydolności",
+        "name": "Diagno­styka wydol­ności",
         "audience": "Dla sportowców identyfikujących czynniki limitujące i kolejne kroki."
       }
     },
@@ -379,7 +379,7 @@
       "trainingPlusOne": "Trening + Jeden",
       "trainingPlusOneDesc": "Połącz trening z żywieniem lub psychologią dla lepszego rozwoju wydajności.",
       "completePackage": "Kompletny Pakiet",
-      "completePackageDesc": "Całkowity rozwój: Trening, Żywienie i Psychologia dla maksymalnych wyników.",
+      "completePackageDesc": "Całkowity rozwój: Trening, Żywienie i Psycho­logia dla maksymalnych wyników.",
       "weeklyCheckups": "Comiesięczne 30-min check-upy",
       "loadAdjustments": "Dostosowania obciążenia treningowego",
       "dualTracking": "Podwójne śledzenie postępów",
@@ -413,7 +413,7 @@
       "twoComponents": "Dwa komponenty",
       "twoComponentsDesc": "Połącz dowolne dwa: Trening, Żywienie lub Psychologię. 2 sesje osobiste tygodniowo dla kompleksowego podwójnego rozwoju.",
       "completePackage": "Kompletny pakiet",
-      "completePackageDesc": "Całkowity rozwój elitarny: Trening, Żywienie i Psychologia. 3 sesje osobiste tygodniowo dla maksymalnej przewagi konkurencyjnej.",
+      "completePackageDesc": "Całkowity rozwój elitarny: Trening, Żywienie i Psycho­logia. 3 sesje osobiste tygodniowo dla maksymalnej przewagi konkurencyjnej.",
       "completeElitePackage": "Kompletny pakiet elitarny",
       "completeElitePackageDesc": "Maksymalny rozwój elitarny we wszystkich trzech komponentach. 6 sesji osobistych tygodniowo dla niezrównanej transformacji i szczytowej wydajności.",
       "premiumSingleDesc": "Wybierz Trening, Żywienie lub Psychologię. 2 sesje osobiste tygodniowo dla przyspieszonego postępu i intensywnego rozwoju.",
@@ -498,7 +498,7 @@
   "servicePages": {
     "whatItIs": "Czym jest",
     "benefitsInSport": "Korzyści w sporcie",
-    "performanceImpact": "Wpływ na wydajność",
+    "performanceImpact": "Wpływ na wydaj­ność",
     "pricing": "Cennik",
     "addToCart": "Dodaj do koszyka",
     "wantRegularTracking": "Chcesz regularnego śledzenia składu ciała?",
@@ -1011,7 +1011,7 @@
     "6months": "6 Miesięcy",
     "12months": "12 Miesięcy",
     "components": "Komponenty do uwzględnienia",
-    "componentsPlaceholder": "np. Trening piłkarski, Trening siłowy, Żywienie, Psychologia",
+    "componentsPlaceholder": "np. Trening piłkarski, Trening siłowy, Żywienie, Psycho­logia",
     "goals": "Cele treningowe",
     "goalsPlaceholder": "Co chcesz osiągnąć dzięki periodyzowanemu planowi treningowemu?",
     "cancel": "Anuluj",
@@ -1096,11 +1096,11 @@
     "howMuchCost": "Ile to kosztuje?",
     "tellFootball": "Opowiedz mi o treningu piłkarskim",
     "pricingResponse": "Oferujemy różne plany cenowe:\n\n**Plany dla entuzjastów fitnessu:**\n- 1 miesiąc: 280–560 zł\n- 3 miesiące: 756–1.600 zł\n- 6 miesięcy: 1.382–2.938 zł\n- 12 miesięcy: 2.678–5.184 zł\n\n**Trening piłkarski:**\n- Pojedyncza sesja: 151 zł\n- Plany miesięczne: różne\n\n**Plany dla elit:**\n- Od 648 zł/miesiąc\n\n**Usługi indywidualne:**\n- Analiza tkanki tłuszczowej: Za darmo\n- Ewaluacja: 86 zł\n- Test mleczanowy: 432 zł\n- Test VO2 Max: 432 zł\n- Kombo Mleczan + VO2 Max: 648 zł\n- Trening wydolnościowy: 108 zł\n\nChcesz więcej szczegółów o konkretnym planie?",
-    "plansResponse": "Mamy trzy główne kategorie treningowe:\n\n**1. Entuzjasta fitnessu** – Dla tych, którzy chcą się poprawić, ale nie są w pełni zaangażowani. Wybierz 1–3 pakiety (Trening, Odżywianie, Psychologia)\n\n**2. Elitarny sportowiec** – Dla w pełni zaangażowanych osób chcących szczegółowych zmian i maksymalnych wyników\n\n**3. Trening piłkarski** – Trening sportowy z 45-minutowymi sesjami, wybierz 1–8 obszarów (Szybkość, Zwinność, Kondycja, Siła, Umiejętności, Taktyka, Inteligencja gry, Mobilność)\n\n**4. Trening zespołowy** – Sesje grupowe dla drużyn\n\nKtóra kategoria interesuje Cię najbardziej?",
-    "servicesResponse": "Nasze kompleksowe usługi obejmują:\n\n**Testy i analizy:**\n- Diagnostyka wydolnościowa – Testy naukowe\n- Analiza tkanki tłuszczowej – Pomiar % tkanki tłuszczowej\n- Test mleczanowy – Pomiar progu anaerobowego\n- Test VO2 Max – Ocena wydolności tlenowej\n\n**Trening:**\n- Trening siłowy – Siła i hipertrofia\n- Trening piłkarski – Sesje sportowe\n- Trening prywatny – Coaching 1 na 1\n- Trening zespołowy – Sesje grupowe\n\n**Usługi wsparcia:**\n- Odżywianie – Spersonalizowane plany żywieniowe\n- Psychologia – Wsparcie mentalne\n\nKtóra usługa Cię interesuje?",
+    "plansResponse": "Mamy trzy główne kategorie treningowe:\n\n**1. Entuzjasta fitnessu** – Dla tych, którzy chcą się poprawić, ale nie są w pełni zaangażowani. Wybierz 1–3 pakiety (Trening, Odżywianie, Psycho­logia)\n\n**2. Elitarny sportowiec** – Dla w pełni zaangażowanych osób chcących szczegółowych zmian i maksymalnych wyników\n\n**3. Trening piłkarski** – Trening sportowy z 45-minutowymi sesjami, wybierz 1–8 obszarów (Szybkość, Zwinność, Kondycja, Siła, Umiejętności, Taktyka, Inteligencja gry, Mobilność)\n\n**4. Trening zespołowy** – Sesje grupowe dla drużyn\n\nKtóra kategoria interesuje Cię najbardziej?",
+    "servicesResponse": "Nasze kompleksowe usługi obejmują:\n\n**Testy i analizy:**\n- Diagno­styka wydol­nościowa – Testy naukowe\n- Analiza tkanki tłuszczowej – Pomiar % tkanki tłuszczowej\n- Test mleczanowy – Pomiar progu anaerobowego\n- Test VO2 Max – Ocena wydol­ności tlenowej\n\n**Trening:**\n- Trening siłowy – Siła i hipertrofia\n- Trening piłkarski – Sesje sportowe\n- Trening prywatny – Coaching 1 na 1\n- Trening zespołowy – Sesje grupowe\n\n**Usługi wsparcia:**\n- Odżywianie – Spersonalizowane plany żywieniowe\n- Psycho­logia – Wsparcie mentalne\n\nKtóra usługa Cię interesuje?",
     "footballResponse": "Nasz trening piłkarski jest specjalnie zaprojektowany dla piłkarzy:\n\n- **Czas trwania:** 45-minutowe sesje\n- **Częstotliwość:** Raz w tygodniu na pakiet\n- **Obszary:** Wybierz 1–8 obszarów: Szybkość, Zwinność, Kondycja, Siła, Umiejętności, Taktyka, Inteligencja gry i Mobilność\n- **Ceny:** Od 346 zł (1 pakiet) do 2.282 zł (8 pakietów) miesięcznie\n\nKażdy pakiet to 1 sesja, którą należy wykorzystać w ciągu miesiąca. Cały trening jest dostosowany do poprawy Twojej gry na boisku.\n\nZainteresowany treningiem piłkarskim?",
     "eliteResponse": "Plany dla elitarnych sportowców są dla w pełni zaangażowanych osób, które chcą:\n\n- Szczegółową analizę wydajności\n- Spersonalizowane programy treningowe\n- Zaawansowane planowanie żywienia\n- Coaching mentalny\n- Regularne śledzenie postępów\n- Priorytetowe wsparcie\n\nTe plany są wysoce spersonalizowane na podstawie Twoich celów, sportu i poziomu zaangażowania. Chcesz omówić swoje konkretne potrzeby?",
-    "fitnessResponse": "Plany dla entuzjastów fitnessu są idealne dla początkujących lub osób chcących ustrukturyzowanego treningu:\n\n**Wybierz pakiety:**\n- 1-Pakiet: Trening LUB Odżywianie LUB Psychologia\n- 2-Pakiet: Dowolne dwa z powyższych\n- 3-Pakiet: Wszystkie trzy połączone\n\n**Okresy:** 1, 3, 6 lub 12 miesięcy\n\nTo elastyczne podejście pozwala skupić się na tym, co najważniejsze, zachowując przystępność cenową. Gotowy, żeby zacząć?",
+    "fitnessResponse": "Plany dla entuzjastów fitnessu są idealne dla początkujących lub osób chcących ustrukturyzowanego treningu:\n\n**Wybierz pakiety:**\n- 1-Pakiet: Trening LUB Odżywianie LUB Psycho­logia\n- 2-Pakiet: Dowolne dwa z powyższych\n- 3-Pakiet: Wszystkie trzy połączone\n\n**Okresy:** 1, 3, 6 lub 12 miesięcy\n\nTo elastyczne podejście pozwala skupić się na tym, co najważniejsze, zachowując przystępność cenową. Gotowy, żeby zacząć?",
     "contactResponse": "Aby uzyskać spersonalizowaną pomoc, odwiedź naszą sekcję Kontakt na dole każdej strony. Mamy dedykowane formularze dla:\n\n- Entuzjastów fitnessu\n- Elitarnych sportowców\n- Piłkarzy\n\nMożesz też napisać do nas na: startupidea2026@gmail.com\n\nCzy mogę Ci jeszcze w czymś pomóc przed bezpośrednim kontaktem?",
     "howItWorksResponse": "Rozpoczęcie jest proste:\n\n1. **Wybierz plan** – Przeglądaj nasze opcje Fitness, Elite lub Trening piłkarski\n2. **Wybierz opcje** – Określ swoje obszary treningowe i okres\n3. **Dodaj do koszyka** – Sprawdź swój wybór\n4. **Zakończ zakup** – Skorzystaj z naszych bezpiecznych opcji płatności\n5. **Zacznij** – Skontaktujemy się z Tobą, aby zaplanować pierwszą sesję\n\nPotrzebujesz pomocy w wyborze odpowiedniego planu? Mogę Cię poprowadzić!",
     "defaultResponse": "Oto, co mogę zrobić od razu:\n\n• Zarekomendować plan dopasowany do Twojego celu\n• Wyjaśnić ceny, sesje i zasady\n• Przeprowadzić Cię przez rezerwację, płatność lub konto\n\nPodaj kilka szczegółów, a zajmę się resztą. Sprawy konta: support@valorform.com."
@@ -1268,7 +1268,7 @@
     "gymTraining": "Trening siłowy",
     "nutritionConsultation": "Konsultacja żywieniowa",
     "psychologySession": "Sesja psychologiczna",
-    "performanceDiagnostic": "Diagnostyka wydolności",
+    "performanceDiagnostic": "Diagno­styka wydol­ności",
     "footballTraining": "Trening piłkarski",
     "lactateTest": "Test mleczanowy",
     "vo2Max": "Test VO2 Max",
@@ -1308,9 +1308,9 @@
       "progressNotes": "Notatki postępów i śledzenie",
       "loadDietMods": "Modyfikacje obciążeń i diety",
       "personalizedProgram": "Spersonalizowany program treningowy",
-      "trainingNutritionOrPsych": "Trening + Dieta LUB Psychologia",
+      "trainingNutritionOrPsych": "Trening + Dieta LUB Psycho­logia",
       "dualTracking": "Podwójne śledzenie postępów",
-      "trainingNutritionPsych": "Trening + Dieta + Psychologia",
+      "trainingNutritionPsych": "Trening + Dieta + Psycho­logia",
       "completeHolistic": "Całościowy rozwój holistyczny"
     },
     "elite": {
@@ -1391,7 +1391,7 @@
       ]
     },
     "evaluation": {
-      "heading": "Ocena wydolności",
+      "heading": "Ocena wydol­ności",
       "bullets": [
         "Ocena treningu i wydolności",
         "Skryning ruchowy",
@@ -1450,7 +1450,7 @@
       ]
     },
     "performance-diagnostic": {
-      "heading": "Diagnostyka wydolności",
+      "heading": "Diagno­styka wydol­ności",
       "bullets": [
         "Skryning wydolności sportowej",
         "Identyfikacja czynników limitujących",
@@ -1511,7 +1511,7 @@
       "description": "Porównaj plany coachingowe Valorform: indywidualny coaching piłkarski i atletyczny w Monachium oraz pakiety dla entuzjastów fitnessu i elitarnych sportowców — stacjonarnie i online."
     },
     "vo2max": {
-      "title": "Test VO2max — Ocena wydolności tlenowej | Valorform",
+      "title": "Test VO2max — Ocena wydol­ności tlenowej | Valorform",
       "description": "Zmierz swoje VO2max i wydolność tlenową z precyzyjnymi testami w Monachium. Spersonalizowana analiza wytrzymałości dla sportowców i pasjonatów fitnessu."
     },
     "lactate": {
@@ -1519,11 +1519,11 @@
       "description": "Określ swój próg mleczanowy i spersonalizowane strefy treningowe dzięki testom opartym na nauce o sporcie w Monachium."
     },
     "perfDiag": {
-      "title": "Diagnostyka wydolnościowa — Profilowanie sportowca | Valorform",
+      "title": "Diagno­styka wydol­nościowa — Profilowanie sportowca | Valorform",
       "description": "Kompleksowa diagnostyka wydolnościowa: siła, moc i parametry kondycyjne, dostępna w Monachium."
     },
     "perfAssess": {
-      "title": "Ocena wydolności — Monachium | Valorform",
+      "title": "Ocena wydol­ności — Monachium | Valorform",
       "description": "Pełna ocena wydolności obejmująca jakość ruchu, siłę i bazę kondycyjną dla sportowców i aktywnych dorosłych."
     },
     "fatAnalysis": {
@@ -1704,7 +1704,7 @@
       ]
     },
     "evaluation": {
-      "heading": "Ocena wydolności — Nasz proces",
+      "heading": "Ocena wydol­ności — Nasz proces",
       "sub": "Obiektywna ocena wydolności sportowej w Monachium — testy, analiza i indywidualne rekomendacje w jednej sesji.",
       "srOnly": "Nasza ocena wydolności sportowej w Monachium mierzy szybkość, siłę, zwinność, wytrzymałość, moc i jakość ruchu poprzez obiektywne testy wydolnościowe. Każda ocena zawiera szczegółową konsultację wyników i indywidualne rekomendacje, aby sportowcy efektywnie poprawiali swoje wyniki.",
       "items": [
@@ -1859,8 +1859,8 @@
       ]
     },
     "performanceDiagnostic": {
-      "heading": "Diagnostyka wydolnościowa — Nasz proces",
-      "sub": "Diagnostyka wydolnościowa na poziomie laboratoryjnym w Monachium — testy VO₂max i mleczanowe przełożone na praktyczny plan treningu wytrzymałościowego.",
+      "heading": "Diagno­styka wydol­nościowa — Nasz proces",
+      "sub": "Diagno­styka wydol­nościowa na poziomie laboratoryjnym w Monachium — testy VO₂max i mleczanowe przełożone na praktyczny plan treningu wytrzymałościowego.",
       "srOnly": "Nasza diagnostyka wydolnościowa w Monachium obejmuje testy VO₂max i mleczanowe na poziomie laboratoryjnym, aby określić wydolność wytrzymałościową i indywidualne strefy treningowe. Każda diagnostyka kończy się szczegółową konsultacją wyjaśniającą wyniki i sposób ich zastosowania w przyszłym treningu wytrzymałościowym.",
       "items": [
         {
@@ -1887,7 +1887,7 @@
     },
     "psychology": {
       "heading": "4 filary coachingu psychologii sportu",
-      "sub": "Psychologia sportu w Monachium oparta na ocenie, umiejętnościach mentalnych, rutynach startowych i refleksji — mentalna strona wydolności trenowana jak fizyczna.",
+      "sub": "Psycho­logia sportu w Monachium oparta na ocenie, umiejętnościach mentalnych, rutynach startowych i refleksji — mentalna strona wydolności trenowana jak fizyczna.",
       "items": [
         {
           "label": "Krok 1",
