@@ -60,7 +60,7 @@ const langLabel: Record<QALang, string> = {
 };
 
 export const QATranslationsPanel = () => {
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();
   const [active, setActive] = useState<boolean>(
