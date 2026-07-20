@@ -60,7 +60,7 @@ const langLabel: Record<QALang, string> = {
 };
 
 export const QATranslationsPanel = () => {
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();
   const [active, setActive] = useState<boolean>(
@@ -196,7 +196,7 @@ export const QATranslationsPanel = () => {
         onClick={() => setActive(true)}
         className="fixed bottom-8 right-24 z-[2147483645] shadow-lg"
       >
-        <Flag className="h-4 w-4 mr-1" /> QA Mode
+        <Flag className="h-4 w-4 mr-1" /> {t("qaMode.button")}
       </Button>
     );
   }

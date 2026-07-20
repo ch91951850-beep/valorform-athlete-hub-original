@@ -38,8 +38,8 @@ export const Footer = () => {
 
           {/* Services (SEO internal-link block) */}
           <div className="flex flex-col items-center md:items-start">
-            <h3 className="text-lg font-bold text-foreground mb-4">Services</h3>
-            <nav aria-label="Services" className="flex flex-col gap-2 text-sm">
+            <h3 className="text-lg font-bold text-foreground mb-4">{t('footer.services')}</h3>
+            <nav aria-label={t('footer.services')} className="flex flex-col gap-2 text-sm">
               <Link to="/services/gym-training" className="text-muted-foreground hover:text-primary transition-colors">Personal Training</Link>
               <Link to="/services/nutrition" className="text-muted-foreground hover:text-primary transition-colors">Sports Nutrition</Link>
               <Link to="/categories/athletic-training" className="text-muted-foreground hover:text-primary transition-colors">Athletic Performance</Link>
@@ -121,7 +121,7 @@ export const Footer = () => {
 
         <div className="mt-8 text-center text-sm">
           <Link to="/review" className="text-muted-foreground hover:text-primary underline underline-offset-4 transition-colors">
-            Are you an athlete training with us? Leave a data-driven review here.
+            {t('footer.reviewCta')}
           </Link>
         </div>
 

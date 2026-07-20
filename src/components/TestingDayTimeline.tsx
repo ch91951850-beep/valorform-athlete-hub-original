@@ -1,37 +1,22 @@
 import { Card } from "@/components/ui/card";
 import { ClipboardList, Activity, BarChart3 } from "lucide-react";
-
-const STEPS = [
-  {
-    icon: ClipboardList,
-    label: "Step 1",
-    title: "Physiological Baseline Assessment",
-    body: "Setting up equipment, calibrating sensors and tracking body metrics (HR, weight, composition).",
-  },
-  {
-    icon: Activity,
-    label: "Step 2",
-    title: "Graded Exercise Threshold Protocol",
-    body: "The active running or cycling test to measure real-time lactate accumulation and VO₂ data.",
-  },
-  {
-    icon: BarChart3,
-    label: "Step 3",
-    title: "Performance Data Consultation",
-    body: "Sitting down to interpret your personalized metabolic charts and training zones, plus next steps.",
-  },
-] as const;
+import { useTranslation } from "react-i18next";
 
 export function TestingDayTimeline() {
+  const { t } = useTranslation();
+  const STEPS = [
+    { icon: ClipboardList, label: t("testingDay.step1Label"), title: t("testingDay.step1Title"), body: t("testingDay.step1Body") },
+    { icon: Activity, label: t("testingDay.step2Label"), title: t("testingDay.step2Title"), body: t("testingDay.step2Body") },
+    { icon: BarChart3, label: t("testingDay.step3Label"), title: t("testingDay.step3Title"), body: t("testingDay.step3Body") },
+  ];
   return (
     <section aria-labelledby="testing-day-heading" className="py-20 px-4 bg-card/40">
       <div className="container mx-auto max-w-5xl">
         <h2 id="testing-day-heading" className="text-4xl md:text-5xl font-bold text-center mb-4 text-foreground">
-          Your Testing Day: What To Expect
+          {t("testingDay.heading")}
         </h2>
         <p className="text-center text-lg text-muted-foreground mb-14 max-w-3xl mx-auto">
-          Lactate threshold testing for runners and cyclists, VO₂ max diagnostics and athletic
-          performance coaching — here's exactly how your testing day flows.
+          {t("testingDay.subtitle")}
         </p>
         <ol className="relative grid md:grid-cols-3 gap-8 md:gap-6">
           <div

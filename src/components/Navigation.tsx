@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { User, Menu, X, LogOut, Settings, CalendarDays, ChevronDown } from "lucide-react";
 import { SearchDialog } from "@/components/SearchDialog";
 import { Button } from "@/components/ui/button";
@@ -40,6 +40,24 @@ export const Navigation = () => {
   const { t } = useTranslation();
   const { user, profile } = useUserProfile();
   const navigate = useNavigate();
+  const location = useLocation();
+  const isActive = (path: string) => {
+    if (path === "/") return location.pathname === "/";
+    return location.pathname === path || location.pathname.startsWith(path + "/");
+  };
+
+  // Lock body scroll while mobile menu is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      const prev = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => { document.body.style.overflow = prev; };
+    }
+  }, [mobileMenuOpen]);
+
+  // Close mobile menu on route change
+  useEffect(() => { setMobileMenuOpen(false); }, [location.pathname]);
+
 
   // SEO-prioritized primary services dropdown — keyword-conscious labels first
   const primaryServices = [
@@ -266,35 +284,35 @@ export const Navigation = () => {
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden py-4 border-t border-border">
-            <div className="flex flex-col gap-2">
-              <Link to="/" className="px-4 py-2 text-foreground hover:bg-muted rounded-md transition-colors">
+          <div className="md:hidden border-t border-border overflow-y-auto overscroll-contain" style={{ maxHeight: "calc(100vh - 5rem)" }}>
+            <div className="flex flex-col gap-2 py-4">
+              <Link to="/" className={`px-4 py-2 rounded-md transition-colors ${isActive("/") ? "bg-primary/15 text-primary font-semibold border-l-4 border-primary" : "text-foreground hover:bg-muted"}`} aria-current={isActive("/") ? "page" : undefined}>
                 {t('nav.home')}
               </Link>
               <div className="px-4 py-2">
                 <Link to="/areas-of-expertise">
-                  <p className="text-sm font-semibold text-muted-foreground mb-2 hover:text-primary transition-colors">{t('nav.whatAreWeDoing')}</p>
+                  <p className={`text-sm font-semibold mb-2 transition-colors ${isActive("/areas-of-expertise") ? "text-primary" : "text-muted-foreground hover:text-primary"}`}>{t('nav.whatAreWeDoing')}</p>
                 </Link>
                 <div className="flex flex-col gap-1 pl-4">
                   {services.map((service) => (
-                    <Link key={service.titleKey} to={service.path} className="py-1 text-sm text-foreground hover:text-primary transition-colors">
+                    <Link key={service.titleKey} to={service.path} className={`py-1 text-sm transition-colors ${isActive(service.path) ? "text-primary font-semibold" : "text-foreground hover:text-primary"}`} aria-current={isActive(service.path) ? "page" : undefined}>
                       {t(service.titleKey)}
                     </Link>
                   ))}
                 </div>
               </div>
-              <Link to="/reviews" className="px-4 py-2 text-foreground hover:bg-muted rounded-md transition-colors">
+              <Link to="/reviews" className={`px-4 py-2 rounded-md transition-colors ${isActive("/reviews") ? "bg-primary/15 text-primary font-semibold border-l-4 border-primary" : "text-foreground hover:bg-muted"}`} aria-current={isActive("/reviews") ? "page" : undefined}>
                 {t('nav.caseStudy')}
               </Link>
               <div className="px-4 py-2">
                 <p className="text-sm font-semibold text-muted-foreground mb-2">{t('nav.viewPlans')}</p>
                 <div className="flex flex-col gap-1 pl-4">
                   {viewPlanOptions.map((option: any) => (
-                    <Link key={option.path} to={option.path} className="py-1 text-sm text-foreground hover:text-primary transition-colors">
+                    <Link key={option.path} to={option.path} className={`py-1 text-sm transition-colors ${isActive(option.path) ? "text-primary font-semibold" : "text-foreground hover:text-primary"}`} aria-current={isActive(option.path) ? "page" : undefined}>
                       {option.title ?? t(option.titleKey)}
                     </Link>
                   ))}
-                  <Link to="/view-plans" className="py-1 text-sm text-muted-foreground border-t border-border mt-2 pt-2">
+                  <Link to="/view-plans" className={`py-1 text-sm border-t border-border mt-2 pt-2 transition-colors ${isActive("/view-plans") ? "text-primary font-semibold" : "text-muted-foreground hover:text-primary"}`} aria-current={isActive("/view-plans") ? "page" : undefined}>
                     {t('nav.viewAllPlans')}
                   </Link>
                 </div>

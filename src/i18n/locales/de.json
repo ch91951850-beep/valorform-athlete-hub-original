@@ -190,7 +190,9 @@
     "followUs": "Folge Uns",
     "copyright": "© {{year}} Valorform. Alle Rechte vorbehalten.",
     "localOffersTitle": "Lokale Angebote — München Ost",
-    "localOffersAria": "Lokale Angebote"
+    "localOffersAria": "Lokale Angebote",
+    "services": "Dienstleistungen",
+    "reviewCta": "Trainierst du als Athlet bei uns? Hinterlasse hier eine datenbasierte Bewertung."
   },
   "checkout": {
     "title": "Kasse",
@@ -375,7 +377,7 @@
       "periodizedPlans": "Periodisierte Monatspläne",
       "periodizedPlansDesc": "Umfassende monatliche Programme mit kontinuierlicher Unterstützung und professioneller Anleitung.",
       "training": "Training",
-      "trainingDesc": "Fokussiertes Training mit monatlichen Fortschrittsüberprüfungen und Lastanpassungen.",
+      "trainingDesc": "Fokussiertes Training mit monatlichen Fortschrittsüberprüfungen und Last­anpassungen.",
       "trainingPlusOne": "Training + Eins",
       "trainingPlusOneDesc": "Kombiniere Training mit Ernährung oder Psycho­logie für verbesserte Leistungsentwicklung.",
       "completePackage": "Komplettpaket",
@@ -2034,7 +2036,7 @@
     "add": "Hinzufügen"
   },
   "exploreServices": {
-    "heading": "Unsere Leistungsdienste in München entdecken",
+    "heading": "Entdecke unsere Services in München",
     "nutrition": "Sport­ernährungs­coaching München",
     "vo2": "Wissenschaftlich fundierter VO2max- & Laktattest",
     "gym": "Athletisches Personal Training",
@@ -2046,5 +2048,21 @@
     "localHeader": "Lokale Landingpages:",
     "aria": "Unsere Dienste entdecken",
     "ariaNav": "Kontextuelle Service-Links"
+  },
+  "qaMode": {
+    "button": "QA-Modus"
+  },
+  "testingDay": {
+    "heading": "Dein Testtag: Was dich erwartet",
+    "subtitle": "Laktatschwellentests für Läufer und Radfahrer, VO₂max-Diagnostik und athletisches Leistungscoaching — so läuft dein Testtag genau ab.",
+    "step1Label": "Schritt 1",
+    "step1Title": "Physiologische Ausgangsanalyse",
+    "step1Body": "Einrichten der Geräte, Kalibrieren der Sensoren und Erfassen der Körperwerte (HF, Gewicht, Zusammensetzung).",
+    "step2Label": "Schritt 2",
+    "step2Title": "Stufen-Belastungstest zur Schwellenbestimmung",
+    "step2Body": "Der aktive Lauf- oder Radtest zur Echtzeit-Messung von Laktatakkumulation und VO₂-Daten.",
+    "step3Label": "Schritt 3",
+    "step3Title": "Leistungsdaten-Beratung",
+    "step3Body": "Gemeinsame Auswertung deiner individuellen Stoffwechselkurven, Trainingszonen und der nächsten Schritte."
   }
 }

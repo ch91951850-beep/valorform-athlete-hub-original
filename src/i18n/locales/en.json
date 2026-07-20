@@ -190,7 +190,9 @@
     "followUs": "Follow Us",
     "copyright": "© {{year}} Valorform. All rights reserved.",
     "localOffersTitle": "Local offerings — Munich East",
-    "localOffersAria": "Local offerings"
+    "localOffersAria": "Local offerings",
+    "services": "Services",
+    "reviewCta": "Are you an athlete training with us? Leave a data-driven review here."
   },
   "checkout": {
     "title": "Checkout",
@@ -2034,7 +2036,7 @@
     "add": "Add"
   },
   "exploreServices": {
-    "heading": "Explore Our Munich Performance Services",
+    "heading": "Explore Our Munich Services",
     "nutrition": "Sports Nutrition Coaching Munich",
     "vo2": "Science-Backed VO2 Max & Lactate Testing",
     "gym": "Athletic Performance Personal Training",
@@ -2046,5 +2048,21 @@
     "localHeader": "Local landing pages:",
     "aria": "Explore our services",
     "ariaNav": "Contextual service links"
+  },
+  "qaMode": {
+    "button": "QA Mode"
+  },
+  "testingDay": {
+    "heading": "Your Testing Day: What To Expect",
+    "subtitle": "Lactate threshold testing for runners and cyclists, VO₂ max diagnostics and athletic performance coaching — here's exactly how your testing day flows.",
+    "step1Label": "Step 1",
+    "step1Title": "Physiological Baseline Assessment",
+    "step1Body": "Setting up equipment, calibrating sensors and tracking body metrics (HR, weight, composition).",
+    "step2Label": "Step 2",
+    "step2Title": "Graded Exercise Threshold Protocol",
+    "step2Body": "The active running or cycling test to measure real-time lactate accumulation and VO₂ data.",
+    "step3Label": "Step 3",
+    "step3Title": "Performance Data Consultation",
+    "step3Body": "Sitting down to interpret your personalized metabolic charts and training zones, plus next steps."
   }
 }
