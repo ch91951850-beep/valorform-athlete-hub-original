@@ -40,6 +40,24 @@ export const Navigation = () => {
   const { t } = useTranslation();
   const { user, profile } = useUserProfile();
   const navigate = useNavigate();
+  const location = useLocation();
+  const isActive = (path: string) => {
+    if (path === "/") return location.pathname === "/";
+    return location.pathname === path || location.pathname.startsWith(path + "/");
+  };
+
+  // Lock body scroll while mobile menu is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      const prev = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => { document.body.style.overflow = prev; };
+    }
+  }, [mobileMenuOpen]);
+
+  // Close mobile menu on route change
+  useEffect(() => { setMobileMenuOpen(false); }, [location.pathname]);
+
 
   // SEO-prioritized primary services dropdown — keyword-conscious labels first
   const primaryServices = [
