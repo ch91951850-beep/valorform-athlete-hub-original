@@ -190,7 +190,9 @@
     "followUs": "Volg Ons",
     "copyright": "© {{year}} Valorform. Alle rechten voorbehouden.",
     "localOffersTitle": "Lokaal aanbod — München Oost",
-    "localOffersAria": "Lokaal aanbod"
+    "localOffersAria": "Lokaal aanbod",
+    "services": "Diensten",
+    "reviewCta": "Train je als atleet bij ons? Laat hier een datagedreven review achter."
   },
   "checkout": {
     "title": "Afrekenen",
@@ -2034,7 +2036,7 @@
     "add": "Toevoegen"
   },
   "exploreServices": {
-    "heading": "Ontdek onze prestatiediensten in München",
+    "heading": "Ontdek onze Services in München",
     "nutrition": "Sportvoedingscoaching München",
     "vo2": "Wetenschappelijke VO2max- & lactaattest",
     "gym": "Atletische personal training",
@@ -2046,5 +2048,21 @@
     "localHeader": "Lokale landingspagina's:",
     "aria": "Ontdek onze diensten",
     "ariaNav": "Contextuele servicelinks"
+  },
+  "qaMode": {
+    "button": "QA-modus"
+  },
+  "testingDay": {
+    "heading": "Jouw testdag: wat je kunt verwachten",
+    "subtitle": "Lactaatdrempeltesten voor hardlopers en fietsers, VO₂max-diagnostiek en atletische prestatiecoaching — zo verloopt jouw testdag precies.",
+    "step1Label": "Stap 1",
+    "step1Title": "Fysiologische nulmeting",
+    "step1Body": "Apparatuur opstellen, sensoren kalibreren en lichaamswaarden meten (HR, gewicht, samenstelling).",
+    "step2Label": "Stap 2",
+    "step2Title": "Getrapt drempelprotocol",
+    "step2Body": "De actieve loop- of fietstest die realtime lactaatophoping en VO₂-data meet.",
+    "step3Label": "Stap 3",
+    "step3Title": "Prestatiedata-consult",
+    "step3Body": "Samen je persoonlijke metabole grafieken, trainingszones en de volgende stappen doornemen."
   }
 }

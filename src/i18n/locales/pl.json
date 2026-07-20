@@ -190,7 +190,9 @@
     "followUs": "Obserwuj Nas",
     "copyright": "© {{year}} Valorform. Wszelkie prawa zastrzeżone.",
     "localOffersTitle": "Oferty lokalne — Monachium Wschód",
-    "localOffersAria": "Oferty lokalne"
+    "localOffersAria": "Oferty lokalne",
+    "services": "Usługi",
+    "reviewCta": "Trenujesz z nami jako sportowiec? Zostaw tutaj opartą na danych recenzję."
   },
   "checkout": {
     "title": "Kasa",
@@ -2034,7 +2036,7 @@
     "add": "Dodaj"
   },
   "exploreServices": {
-    "heading": "Odkryj nasze usługi wydolnościowe w Monachium",
+    "heading": "Odkryj nasze usługi w Monachium",
     "nutrition": "Coaching żywienia sportowego Monachium",
     "vo2": "Badania VO2 max i mleczanu oparte na nauce",
     "gym": "Atletyczny trening personalny",
@@ -2046,5 +2048,21 @@
     "localHeader": "Lokalne strony docelowe:",
     "aria": "Odkryj nasze usługi",
     "ariaNav": "Kontekstowe linki do usług"
+  },
+  "qaMode": {
+    "button": "Tryb QA"
+  },
+  "testingDay": {
+    "heading": "Twój dzień testów: czego się spodziewać",
+    "subtitle": "Testy progu mleczanowego dla biegaczy i kolarzy, diagnostyka VO₂ max i coaching wydolności sportowej — oto dokładny przebieg twojego dnia testów.",
+    "step1Label": "Krok 1",
+    "step1Title": "Fizjologiczna ocena wyjściowa",
+    "step1Body": "Konfiguracja sprzętu, kalibracja czujników i pomiar parametrów ciała (HR, waga, skład).",
+    "step2Label": "Krok 2",
+    "step2Title": "Stopniowany protokół progu wysiłkowego",
+    "step2Body": "Aktywny test biegowy lub rowerowy mierzący w czasie rzeczywistym akumulację mleczanu i dane VO₂.",
+    "step3Label": "Krok 3",
+    "step3Title": "Konsultacja danych wydolnościowych",
+    "step3Body": "Wspólna interpretacja twoich spersonalizowanych wykresów metabolicznych, stref treningowych i dalszych kroków."
   }
 }
