@@ -121,7 +121,7 @@ export const Footer = () => {
 
         <div className="mt-8 text-center text-sm">
           <Link to="/review" className="text-muted-foreground hover:text-primary underline underline-offset-4 transition-colors">
-            Are you an athlete training with us? Leave a data-driven review here.
+            {t('footer.reviewCta')}
           </Link>
         </div>
 
