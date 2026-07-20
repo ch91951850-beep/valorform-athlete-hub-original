@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { User, Menu, X, LogOut, Settings, CalendarDays, ChevronDown } from "lucide-react";
 import { SearchDialog } from "@/components/SearchDialog";
 import { Button } from "@/components/ui/button";
