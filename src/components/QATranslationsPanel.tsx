@@ -196,7 +196,7 @@ export const QATranslationsPanel = () => {
         onClick={() => setActive(true)}
         className="fixed bottom-8 right-24 z-[2147483645] shadow-lg"
       >
-        <Flag className="h-4 w-4 mr-1" /> QA Mode
+        <Flag className="h-4 w-4 mr-1" /> {t("qaMode.button")}
       </Button>
     );
   }
