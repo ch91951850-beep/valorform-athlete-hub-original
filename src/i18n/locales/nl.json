@@ -192,7 +192,29 @@
     "localOffersTitle": "Lokaal aanbod — München Oost",
     "localOffersAria": "Lokaal aanbod",
     "services": "Diensten",
-    "reviewCta": "Train je als atleet bij ons? Laat hier een datagedreven review achter."
+    "reviewCta": "Train je als atleet bij ons? Laat hier een datagedreven review achter.",
+    "footerServices": {
+      "personalTraining": "Personal training",
+      "sportsNutrition": "Sportvoeding",
+      "athleticPerformance": "Atletische prestaties",
+      "footballTraining": "Voetbaltraining",
+      "lactateVO2": "Lactaat- & VO₂max-test",
+      "bodyComposition": "Lichaamssamenstellings­analyse"
+    },
+    "localOffers": {
+      "trudering": "Prestatiediagnostiek Trudering",
+      "vo2Riem": "VO2max-test Riem",
+      "trainerEast": "Personal trainer München Oost",
+      "trainerMunich": "Personal trainer München",
+      "personalMunich": "Personal training München",
+      "nutritionMunich": "Sportvoeding München",
+      "athleticMunich": "Atletiektraining München",
+      "footballMunich": "Voetbaltraining München"
+    },
+    "address": {
+      "line1": "Ingeborg-Bachmann-Str.",
+      "line2": "81829 München, Duitsland"
+    }
   },
   "checkout": {
     "title": "Afrekenen",
@@ -1048,7 +1070,15 @@
     "subscriptionFailed": "Inschrijving mislukt",
     "somethingWrong": "Er is iets misgegaan. Probeer het opnieuw.",
     "successSubscribed": "Succesvol ingeschreven!",
-    "checkInbox": "Controleer je inbox voor een bevestigingsmail."
+    "checkInbox": "Controleer je inbox voor een bevestigingsmail.",
+    "topics": {
+      "chooseTopics": "Kies je onderwerpen",
+      "atLeastOne": "Kies minstens één onderwerp",
+      "nutrition": "Voeding",
+      "performance": "Prestatie",
+      "psychology": "Psychologie",
+      "topicsHelp": "Je ontvangt dagelijks één tip, afwisselend uit je gekozen onderwerpen."
+    }
   },
   "contactForm": {
     "name": "Naam",
