@@ -42,27 +42,34 @@ const motivationalQuotes = [
   "Don't stop when you're tired. Stop when you're done.",
 ];
 
+type Topic = "nutrition" | "performance" | "psychology";
+const ALL_TOPICS: Topic[] = ["nutrition", "performance", "psychology"];
+
 export const NewsletterPopover = () => {
   const { t, i18n } = useTranslation();
   const [email, setEmail] = useState("");
+  const [topics, setTopics] = useState<Topic[]>([...ALL_TOPICS]);
   const [isLoading, setIsLoading] = useState(false);
   const [isSubscribed, setIsSubscribed] = useState(false);
-  const [currentQuote, setCurrentQuote] = useState(() => 
+  const [currentQuote, setCurrentQuote] = useState(() =>
     motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)]
   );
   const { toast } = useToast();
 
   const handleOpenChange = (open: boolean) => {
     if (open) {
-      // Change quote every time popover opens
       setCurrentQuote(motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)]);
     }
   };
 
+  const toggleTopic = (topic: Topic) => {
+    setTopics((prev) =>
+      prev.includes(topic) ? prev.filter((t) => t !== topic) : [...prev, topic]
+    );
+  };
+
   const handleSubscribe = async () => {
-    // Validate email with zod
     const validationResult = emailSchema.safeParse(email);
-    
     if (!validationResult.success) {
       toast({
         title: t("newsletter.invalidEmail"),
@@ -71,15 +78,22 @@ export const NewsletterPopover = () => {
       });
       return;
     }
+    if (topics.length === 0) {
+      toast({
+        title: t("newsletter.topics.chooseTopics"),
+        description: t("newsletter.topics.atLeastOne"),
+        variant: "destructive",
+      });
+      return;
+    }
 
     const validatedEmail = validationResult.data;
     setIsLoading(true);
-    
+
     try {
-      // Insert subscriber into database (server-side constraint also validates)
       const { error: dbError } = await supabase
         .from("newsletter_subscribers")
-        .insert({ email: validatedEmail });
+        .insert({ email: validatedEmail, topics });
 
       if (dbError) {
         if (dbError.code === "23505") {
@@ -88,7 +102,6 @@ export const NewsletterPopover = () => {
             description: t("newsletter.alreadySubscribedDesc"),
           });
         } else if (dbError.code === "23514") {
-          // Check constraint violation (invalid email format)
           toast({
             title: t("newsletter.invalidEmailFormat"),
             description: t("newsletter.pleaseValidEmail"),
@@ -101,15 +114,10 @@ export const NewsletterPopover = () => {
         return;
       }
 
-      // Send confirmation email via edge function
       const { error: emailError } = await supabase.functions.invoke("send-newsletter-confirmation", {
         body: { email: validatedEmail, language: i18n.language },
       });
-
-      if (emailError) {
-        // Log error without exposing email
-        console.error("Error sending confirmation email");
-      }
+      if (emailError) console.error("Error sending confirmation email");
 
       setIsSubscribed(true);
       setEmail("");
@@ -140,40 +148,56 @@ export const NewsletterPopover = () => {
       <PopoverContent className="w-80 p-6" align="end">
         <div className="space-y-4">
           <div className="text-center">
-            <p className="text-sm italic text-muted-foreground mb-4">
-              "{currentQuote}"
-            </p>
+            <p className="text-sm italic text-muted-foreground mb-2">"{currentQuote}"</p>
           </div>
-          
+
           {isSubscribed ? (
             <div className="text-center py-4">
               <p className="text-primary font-semibold">{t("newsletter.thankYou")}</p>
               <p className="text-sm text-muted-foreground mt-2">
-                {t("newsletter.dailyTips")}
+                {t("newsletter.topics.topicsHelp")}
               </p>
             </div>
           ) : (
             <>
+              <Input
+                type="email"
+                placeholder={t("newsletter.enterEmail")}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="bg-background border-border"
+                maxLength={254}
+              />
+
               <div className="space-y-2">
-                <Input
-                  type="email"
-                  placeholder={t("newsletter.enterEmail")}
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="bg-background border-border"
-                  maxLength={254}
-                />
+                <p className="text-sm font-semibold text-foreground">
+                  {t("newsletter.topics.chooseTopics")}
+                </p>
+                <div className="flex flex-col gap-2">
+                  {ALL_TOPICS.map((topic) => (
+                    <label key={topic} className="flex items-center gap-2 text-sm cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={topics.includes(topic)}
+                        onChange={() => toggleTopic(topic)}
+                        className="h-4 w-4 accent-primary"
+                      />
+                      <span>{t(`newsletter.topics.${topic}`)}</span>
+                    </label>
+                  ))}
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  {t("newsletter.topics.topicsHelp")}
+                </p>
               </div>
-              <Button 
-                onClick={handleSubscribe} 
+
+              <Button
+                onClick={handleSubscribe}
                 disabled={isLoading}
                 className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
               >
                 {isLoading ? t("newsletter.subscribing") : t("newsletter.subscribe")}
               </Button>
-              <p className="text-xs text-muted-foreground text-center">
-                {t("newsletter.getTips")}
-              </p>
             </>
           )}
         </div>

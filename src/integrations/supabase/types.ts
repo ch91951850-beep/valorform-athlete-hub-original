@@ -173,6 +173,7 @@ export type Database = {
           id: string
           is_confirmed: boolean
           last_topic_sent: string | null
+          topics: string[]
           topics_sent_count: number
           updated_at: string
         }
@@ -182,6 +183,7 @@ export type Database = {
           id?: string
           is_confirmed?: boolean
           last_topic_sent?: string | null
+          topics?: string[]
           topics_sent_count?: number
           updated_at?: string
         }
@@ -191,6 +193,7 @@ export type Database = {
           id?: string
           is_confirmed?: boolean
           last_topic_sent?: string | null
+          topics?: string[]
           topics_sent_count?: number
           updated_at?: string
         }

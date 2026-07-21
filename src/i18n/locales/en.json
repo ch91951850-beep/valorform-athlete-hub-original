@@ -192,7 +192,29 @@
     "localOffersTitle": "Local offerings — Munich East",
     "localOffersAria": "Local offerings",
     "services": "Services",
-    "reviewCta": "Are you an athlete training with us? Leave a data-driven review here."
+    "reviewCta": "Are you an athlete training with us? Leave a data-driven review here.",
+    "footerServices": {
+      "personalTraining": "Personal Training",
+      "sportsNutrition": "Sports Nutrition",
+      "athleticPerformance": "Athletic Performance",
+      "footballTraining": "Football Training",
+      "lactateVO2": "Lactate & VO₂ Max Testing",
+      "bodyComposition": "Body Composition Analysis"
+    },
+    "localOffers": {
+      "trudering": "Performance Diagnostics Trudering",
+      "vo2Riem": "VO2 Max Test Riem",
+      "trainerEast": "Personal Trainer Munich East",
+      "trainerMunich": "Personal Trainer Munich",
+      "personalMunich": "Personal Training Munich",
+      "nutritionMunich": "Sports Nutrition Munich",
+      "athleticMunich": "Athletic Training Munich",
+      "footballMunich": "Football Training Munich"
+    },
+    "address": {
+      "line1": "Ingeborg-Bachmann-Str.",
+      "line2": "81829 Munich, Germany"
+    }
   },
   "checkout": {
     "title": "Checkout",
@@ -1119,7 +1141,15 @@
     "subscriptionFailed": "Subscription failed",
     "somethingWrong": "Something went wrong. Please try again.",
     "successSubscribed": "Successfully subscribed!",
-    "checkInbox": "Check your inbox for a confirmation email."
+    "checkInbox": "Check your inbox for a confirmation email.",
+    "topics": {
+      "chooseTopics": "Choose your topics",
+      "atLeastOne": "Select at least one topic",
+      "nutrition": "Nutrition",
+      "performance": "Performance",
+      "psychology": "Psychology",
+      "topicsHelp": "You'll receive one tip per day, rotating through the topics you selected."
+    }
   },
   "supportChat": {
     "title": "AI Support",

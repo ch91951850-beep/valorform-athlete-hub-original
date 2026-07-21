@@ -40,12 +40,12 @@ export const Footer = () => {
           <div className="flex flex-col items-center md:items-start">
             <h3 className="text-lg font-bold text-foreground mb-4">{t('footer.services')}</h3>
             <nav aria-label={t('footer.services')} className="flex flex-col gap-2 text-sm">
-              <Link to="/services/gym-training" className="text-muted-foreground hover:text-primary transition-colors">Personal Training</Link>
-              <Link to="/services/nutrition" className="text-muted-foreground hover:text-primary transition-colors">Sports Nutrition</Link>
-              <Link to="/categories/athletic-training" className="text-muted-foreground hover:text-primary transition-colors">Athletic Performance</Link>
-              <Link to="/services/football-training" className="text-muted-foreground hover:text-primary transition-colors">Football Training</Link>
-              <Link to="/services/vo2-max" className="text-muted-foreground hover:text-primary transition-colors">Lactate &amp; VO₂ Max Testing</Link>
-              <Link to="/services/fat-analysis" className="text-muted-foreground hover:text-primary transition-colors">Body Composition Analysis</Link>
+              <Link to="/services/gym-training" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.footerServices.personalTraining')}</Link>
+              <Link to="/services/nutrition" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.footerServices.sportsNutrition')}</Link>
+              <Link to="/categories/athletic-training" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.footerServices.athleticPerformance')}</Link>
+              <Link to="/services/football-training" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.footerServices.footballTraining')}</Link>
+              <Link to="/services/vo2-max" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.footerServices.lactateVO2')}</Link>
+              <Link to="/services/fat-analysis" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.footerServices.bodyComposition')}</Link>
             </nav>
           </div>
 
@@ -69,7 +69,7 @@ export const Footer = () => {
               </a>
             </div>
             <p className="text-xs text-muted-foreground mt-4 text-center md:text-right">
-              Ingeborg-Bachmann-Str.<br />81829 Munich, Germany
+              {t('footer.address.line1')}<br />{t('footer.address.line2')}
             </p>
             <iframe
               title="Valorform location — Ingeborg-Bachmann-Str., Munich"
@@ -88,14 +88,14 @@ export const Footer = () => {
           <h3 className="text-lg font-bold text-foreground mb-3 text-center md:text-left">{t('footer.localOffersTitle')}</h3>
 
           <nav aria-label={t('footer.localOffersAria')} className="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2 text-sm">
-            <Link to="/leistungsdiagnostik-trudering" className="text-muted-foreground hover:text-primary transition-colors">Leistungsdiagnostik Trudering</Link>
-            <Link to="/vo2max-test-riem" className="text-muted-foreground hover:text-primary transition-colors">VO2max Test Riem</Link>
-            <Link to="/personal-trainer-muenchen-ost" className="text-muted-foreground hover:text-primary transition-colors">Personal Trainer München Ost</Link>
-            <Link to="/personal-trainer-munich" className="text-muted-foreground hover:text-primary transition-colors">Personal Trainer Munich</Link>
-            <Link to="/personal-training-muenchen" className="text-muted-foreground hover:text-primary transition-colors">Personal Training München</Link>
-            <Link to="/sports-nutrition-muenchen" className="text-muted-foreground hover:text-primary transition-colors">Sports Nutrition München</Link>
-            <Link to="/athletic-training-muenchen" className="text-muted-foreground hover:text-primary transition-colors">Athletic Training München</Link>
-            <Link to="/football-training-muenchen" className="text-muted-foreground hover:text-primary transition-colors">Football Training München</Link>
+            <Link to="/leistungsdiagnostik-trudering" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.localOffers.trudering')}</Link>
+            <Link to="/vo2max-test-riem" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.localOffers.vo2Riem')}</Link>
+            <Link to="/personal-trainer-muenchen-ost" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.localOffers.trainerEast')}</Link>
+            <Link to="/personal-trainer-munich" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.localOffers.trainerMunich')}</Link>
+            <Link to="/personal-training-muenchen" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.localOffers.personalMunich')}</Link>
+            <Link to="/sports-nutrition-muenchen" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.localOffers.nutritionMunich')}</Link>
+            <Link to="/athletic-training-muenchen" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.localOffers.athleticMunich')}</Link>
+            <Link to="/football-training-muenchen" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.localOffers.footballMunich')}</Link>
           </nav>
 
           {/* Hidden local SEO text — crawlable by Google, Google Maps and other search engines */}

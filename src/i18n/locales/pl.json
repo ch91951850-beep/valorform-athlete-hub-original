@@ -192,7 +192,29 @@
     "localOffersTitle": "Oferty lokalne — Monachium Wschód",
     "localOffersAria": "Oferty lokalne",
     "services": "Usługi",
-    "reviewCta": "Trenujesz z nami jako sportowiec? Zostaw tutaj opartą na danych recenzję."
+    "reviewCta": "Trenujesz z nami jako sportowiec? Zostaw tutaj opartą na danych recenzję.",
+    "footerServices": {
+      "personalTraining": "Trening personalny",
+      "sportsNutrition": "Żywienie sportowe",
+      "athleticPerformance": "Wydolność atletyczna",
+      "footballTraining": "Trening piłkarski",
+      "lactateVO2": "Test mleczanowy i VO₂ max",
+      "bodyComposition": "Analiza składu ciała"
+    },
+    "localOffers": {
+      "trudering": "Diagnostyka wydolnościowa Trudering",
+      "vo2Riem": "Test VO2 max Riem",
+      "trainerEast": "Trener personalny Monachium Wschód",
+      "trainerMunich": "Trener personalny Monachium",
+      "personalMunich": "Trening personalny Monachium",
+      "nutritionMunich": "Żywienie sportowe Monachium",
+      "athleticMunich": "Trening atletyczny Monachium",
+      "footballMunich": "Trening piłkarski Monachium"
+    },
+    "address": {
+      "line1": "Ingeborg-Bachmann-Str.",
+      "line2": "81829 Monachium, Niemcy"
+    }
   },
   "checkout": {
     "title": "Kasa",
@@ -1048,7 +1070,15 @@
     "subscriptionFailed": "Subskrypcja nie powiodła się",
     "somethingWrong": "Coś poszło nie tak. Spróbuj ponownie.",
     "successSubscribed": "Pomyślnie zasubskrybowano!",
-    "checkInbox": "Sprawdź skrzynkę odbiorczą, aby znaleźć e-mail potwierdzający."
+    "checkInbox": "Sprawdź skrzynkę odbiorczą, aby znaleźć e-mail potwierdzający.",
+    "topics": {
+      "chooseTopics": "Wybierz swoje tematy",
+      "atLeastOne": "Wybierz co najmniej jeden temat",
+      "nutrition": "Żywienie",
+      "performance": "Wydolność",
+      "psychology": "Psychologia",
+      "topicsHelp": "Codziennie otrzymasz jedną wskazówkę, rotacyjnie z wybranych tematów."
+    }
   },
   "contactForm": {
     "name": "Imię",

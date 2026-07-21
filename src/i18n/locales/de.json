@@ -192,7 +192,29 @@
     "localOffersTitle": "Lokale Angebote — München Ost",
     "localOffersAria": "Lokale Angebote",
     "services": "Dienstleistungen",
-    "reviewCta": "Trainierst du als Athlet bei uns? Hinterlasse hier eine datenbasierte Bewertung."
+    "reviewCta": "Trainierst du als Athlet bei uns? Hinterlasse hier eine datenbasierte Bewertung.",
+    "footerServices": {
+      "personalTraining": "Personal Training",
+      "sportsNutrition": "Sporternährung",
+      "athleticPerformance": "Athletische Leistung",
+      "footballTraining": "Fußballtraining",
+      "lactateVO2": "Laktat- & VO₂max-Test",
+      "bodyComposition": "Körperzusammensetzungs­analyse"
+    },
+    "localOffers": {
+      "trudering": "Leistungsdiagnostik Trudering",
+      "vo2Riem": "VO2max Test Riem",
+      "trainerEast": "Personal Trainer München Ost",
+      "trainerMunich": "Personal Trainer München",
+      "personalMunich": "Personal Training München",
+      "nutritionMunich": "Sporternährung München",
+      "athleticMunich": "Athletiktraining München",
+      "footballMunich": "Fußballtraining München"
+    },
+    "address": {
+      "line1": "Ingeborg-Bachmann-Str.",
+      "line2": "81829 München, Deutschland"
+    }
   },
   "checkout": {
     "title": "Kasse",
@@ -1085,7 +1107,15 @@
     "subscriptionFailed": "Anmeldung fehlgeschlagen",
     "somethingWrong": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
     "successSubscribed": "Erfolgreich abonniert!",
-    "checkInbox": "Überprüfe deinen Posteingang auf eine Bestätigungs-E-Mail."
+    "checkInbox": "Überprüfe deinen Posteingang auf eine Bestätigungs-E-Mail.",
+    "topics": {
+      "chooseTopics": "Wähle deine Themen",
+      "atLeastOne": "Wähle mindestens ein Thema",
+      "nutrition": "Ernährung",
+      "performance": "Leistung",
+      "psychology": "Psychologie",
+      "topicsHelp": "Du erhältst täglich einen Tipp – im Wechsel zwischen deinen gewählten Themen."
+    }
   },
   "contactForm": {
     "name": "Name",
