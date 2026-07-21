@@ -69,7 +69,7 @@ export const Footer = () => {
               </a>
             </div>
             <p className="text-xs text-muted-foreground mt-4 text-center md:text-right">
-              Ingeborg-Bachmann-Str.<br />81829 Munich, Germany
+              {t('footer.address.line1')}<br />{t('footer.address.line2')}
             </p>
             <iframe
               title="Valorform location — Ingeborg-Bachmann-Str., Munich"
