@@ -40,12 +40,12 @@ export const Footer = () => {
           <div className="flex flex-col items-center md:items-start">
             <h3 className="text-lg font-bold text-foreground mb-4">{t('footer.services')}</h3>
             <nav aria-label={t('footer.services')} className="flex flex-col gap-2 text-sm">
-              <Link to="/services/gym-training" className="text-muted-foreground hover:text-primary transition-colors">Personal Training</Link>
-              <Link to="/services/nutrition" className="text-muted-foreground hover:text-primary transition-colors">Sports Nutrition</Link>
-              <Link to="/categories/athletic-training" className="text-muted-foreground hover:text-primary transition-colors">Athletic Performance</Link>
-              <Link to="/services/football-training" className="text-muted-foreground hover:text-primary transition-colors">Football Training</Link>
-              <Link to="/services/vo2-max" className="text-muted-foreground hover:text-primary transition-colors">Lactate &amp; VO₂ Max Testing</Link>
-              <Link to="/services/fat-analysis" className="text-muted-foreground hover:text-primary transition-colors">Body Composition Analysis</Link>
+              <Link to="/services/gym-training" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.footerServices.personalTraining')}</Link>
+              <Link to="/services/nutrition" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.footerServices.sportsNutrition')}</Link>
+              <Link to="/categories/athletic-training" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.footerServices.athleticPerformance')}</Link>
+              <Link to="/services/football-training" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.footerServices.footballTraining')}</Link>
+              <Link to="/services/vo2-max" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.footerServices.lactateVO2')}</Link>
+              <Link to="/services/fat-analysis" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.footerServices.bodyComposition')}</Link>
             </nav>
           </div>
 
