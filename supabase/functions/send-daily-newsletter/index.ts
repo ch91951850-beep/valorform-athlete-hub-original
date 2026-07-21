@@ -151,44 +151,49 @@ serve(async (req) => {
     const sb = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
     const { data: subs, error } = await sb
       .from("newsletter_subscribers")
-      .select("id,email")
+      .select("id,email,topics,topics_sent_count")
       .eq("is_confirmed", true);
     if (error) throw error;
 
     if (dryRun) {
       return new Response(JSON.stringify({
-        dryRun: true, topic, tip, subscriberCount: subs?.length ?? 0,
+        dryRun: true, date: today.toISOString().slice(0, 10),
+        subscriberCount: subs?.length ?? 0,
       }), { headers: { "Content-Type": "application/json" } });
     }
 
     let sent = 0, failed = 0;
     const errors: { email: string; error: string }[] = [];
     for (const s of subs ?? []) {
-      const r = await sendOne(s.email, topic, tip);
+      // Per-subscriber topic list (fallback to all three if legacy row has none).
+      const subTopics: Topic[] = (Array.isArray(s.topics) && s.topics.length > 0
+        ? s.topics.filter((t: string): t is Topic => TOPICS.includes(t as Topic))
+        : [...TOPICS]);
+      if (subTopics.length === 0) continue;
+
+      // Rotate through the subscriber's selected topics using their sent count.
+      const idx = (s.topics_sent_count ?? 0) % subTopics.length;
+      const subTopic: Topic = subTopics[idx];
+      const subTip = tipForDate(subTopic, today);
+
+      const r = await sendOne(s.email, subTopic, subTip);
       if (r.ok) {
         sent++;
-        // Fetch current count, then increment + store last topic.
-        const { data: row } = await sb
-          .from("newsletter_subscribers")
-          .select("topics_sent_count")
-          .eq("id", s.id)
-          .single();
         await sb
           .from("newsletter_subscribers")
           .update({
-            last_topic_sent: topic,
-            topics_sent_count: (row?.topics_sent_count ?? 0) + 1,
+            last_topic_sent: subTopic,
+            topics_sent_count: (s.topics_sent_count ?? 0) + 1,
           })
           .eq("id", s.id);
       } else {
         failed++;
         errors.push({ email: s.email.replace(/(.{2}).*(@.*)/, "$1***$2"), error: r.error ?? `HTTP ${r.status}` });
       }
-      // Gentle pacing to stay well under Resend's 10 req/s default.
       await new Promise((r) => setTimeout(r, 120));
     }
 
-    return new Response(JSON.stringify({ topic, tip: tip.title, sent, failed, errors }), {
+    return new Response(JSON.stringify({ sent, failed, errors }), {
       headers: { "Content-Type": "application/json" },
     });
   } catch (e) {
