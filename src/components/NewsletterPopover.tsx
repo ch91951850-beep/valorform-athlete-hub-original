@@ -115,7 +115,7 @@ export const NewsletterPopover = () => {
       }
 
       const { error: emailError } = await supabase.functions.invoke("send-newsletter-confirmation", {
-        body: { email: validatedEmail, language: i18n.language },
+        body: { email: validatedEmail, language: i18n.language, topics },
       });
       if (emailError) console.error("Error sending confirmation email");
 
