@@ -22,7 +22,7 @@
     "fullBodyWeight": "Masa całego ciała",
     "gymTraining": "Trening siłowy",
     "lactateTest": "Test mleczanowy",
-    "nutrition": "Żywienie",
+    "nutrition": "Wywyżywienie",
     "performanceDiagnostic": "Diagno­styka wydol­ności",
     "psychology": "Psycho­logia",
     "vo2Max": "VO2 Max",
@@ -57,7 +57,7 @@
       "text": "Coaching mentalny budujący pewność siebie, skupienie i zwycięską mentalność. Budujemy nawyki, które przetrwają w prawdziwym życiu i uczynią cię zdyscyplinowanym."
     },
     "aboutHeading": "O Valorform — Monachium, Niemcy",
-    "aboutBody": "Valorform to oparta na naukach o sporcie klinika treningu i testów wydolnościowych z siedzibą w Monachium. Oferujemy zaawansowaną diagnostykę wydolnościową, testy VO2 Max, analizę progu mleczanowego, pomiary składu ciała oraz indywidualne poradnictwo żywieniowe dla amatorów i zawodników. Nasze monachijskie studio łączy laboratoryjne protokoły testowe z osobistym coachingiem 1:1, dzięki czemu każdy blok treningowy jest mierzalny, periodyzowany i modyfikowany na podstawie powtórzonych biomarkerów, a nie domysłów. Niezależnie od tego, czy jesteś amatorem wracającym do sportu, piłkarzem przygotowującym się do sezonu, biegaczem walczącym o rekord życiowy, czy zapracowanym profesjonalistą, który chce realnych efektów bez straconych godzin na siłowni — nasi trenerzy budują naukową ścieżkę od pierwszej oceny po szczyt formy. Sesje odbywają się osobiście w Monachium oraz w pełni online na całym świecie, w języku polskim, angielskim, niemieckim i niderlandzkim. Każdy plan łączy dane fizjologiczne — wydolność tlenową, progi mleczanowe, spoczynkową przemianę materii, skład ciała — z treningiem siłowym i kondycyjnym, techniką specyficzną dla dyscypliny, programowaniem żywienia i wsparciem psychologicznym. Umów się na diagnostykę Valorform i trenuj na podstawie dowodów, nie założeń, z zespołem, który traktuje twój postęp jak projekt wydolnościowy, na jaki zasługuje."
+    "aboutBody": "Valorform to oparta na naukach o sporcie klinika treningu i testów wydolnościowych z siedzibą w Monachium. Oferujemy zaawansowaną diagnostykę wydolnościową, testy VO2 Max, analizę progu mleczanowego, pomiary składu ciała oraz indywidualne poradnictwo wyżywieniowe dla amatorów i zawodników. Nasze monachijskie studio łączy laboratoryjne protokoły testowe z osobistym coachingiem 1:1, dzięki czemu każdy blok treningowy jest mierzalny, periodyzowany i modyfikowany na podstawie powtórzonych biomarkerów, a nie domysłów. Niezależnie od tego, czy jesteś amatorem wracającym do sportu, piłkarzem przygotowującym się do sezonu, biegaczem walczącym o rekord życiowy, czy zapracowanym profesjonalistą, który chce realnych efektów bez straconych godzin na siłowni — nasi trenerzy budują naukową ścieżkę od pierwszej oceny po szczyt formy. Sesje odbywają się osobiście w Monachium oraz w pełni online na całym świecie, w języku polskim, angielskim, niemieckim i niderlandzkim. Każdy plan łączy dane fizjologiczne — wydolność tlenową, progi mleczanowe, spoczynkową przemianę materii, skład ciała — z treningiem siłowym i kondycyjnym, techniką specyficzną dla dyscypliny, programowaniem żywienia i wsparciem psychologicznym. Umów się na diagnostykę Valorform i trenuj na podstawie dowodów, nie założeń, z zespołem, który traktuje twój postęp jak projekt wydolnościowy, na jaki zasługuje."
   },
   "goalSelector": {
     "heading": "Jaki jest twój główny cel wydolnościowy?",
@@ -119,7 +119,7 @@
       "description": "Zmierz swój próg beztlenowy, aby zoptymalizować intensywność treningu"
     },
     "nutrition": {
-      "title": "Żywienie",
+      "title": "Wywyżywienie",
       "description": "Spersonalizowane plany posiłków zoptymalizowane pod kątem wydajności i regeneracji"
     },
     "performanceDiagnostic": {
@@ -144,7 +144,7 @@
     "description": "Wszystko, co musisz wiedzieć o naszych programach",
     "q1": {
       "question": "Co wyróżnia Valorform spośród innych programów treningowych?",
-      "answer": "Łączymy naukę o sporcie opartą na dowodach ze spersonalizowanym coachingiem. Każdy program jest oparty na danych i dostosowany do twoich konkretnych celów, niezależnie od tego, czy jesteś elitarnym sportowcem, czy entuzjastą fitness. Nasze wielodyscyplinarne podejście obejmuje trening, żywienie i psychologię."
+      "answer": "Łączymy naukę o sporcie opartą na dowodach ze spersonalizowanym coachingiem. Każdy program jest oparty na danych i dostosowany do twoich konkretnych celów, niezależnie od tego, czy jesteś elitarnym sportowcem, czy entuzjastą fitness. Nasze wielodyscyplinarne podejście obejmuje trening, wyżywienie i psychologię."
     },
     "q2": {
       "question": "Jak mam wiedzieć, który program jest dla mnie odpowiedni?",
@@ -172,7 +172,7 @@
     },
     "q8": {
       "question": "Czy sesje są dostępne online czy osobiście?",
-      "answer": "Oferujemy jedno i drugie! Wielu klientów preferuje modele hybrydowe - osobiste sesje treningowe połączone z konsultacjami żywieniowymi i psychologicznymi online. Omówisz swoje preferencje podczas wstępnej oceny."
+      "answer": "Oferujemy jedno i drugie! Wielu klientów preferuje modele hybrydowe - osobiste sesje treningowe połączone z konsultacjami wyżywieniowymi i psychologicznymi online. Omówisz swoje preferencje podczas wstępnej oceny."
     }
   },
   "contact": {
@@ -195,7 +195,7 @@
     "reviewCta": "Trenujesz z nami jako sportowiec? Zostaw tutaj opartą na danych recenzję.",
     "footerServices": {
       "personalTraining": "Trening personalny",
-      "sportsNutrition": "Żywienie sportowe",
+      "sportsNutrition": "Wywyżywienie sportowe",
       "athleticPerformance": "Wydolność atletyczna",
       "footballTraining": "Trening piłkarski",
       "lactateVO2": "Test mleczanowy i VO₂ max",
@@ -207,7 +207,7 @@
       "trainerEast": "Trener personalny Monachium Wschód",
       "trainerMunich": "Trener personalny Monachium",
       "personalMunich": "Trening personalny Monachium",
-      "nutritionMunich": "Żywienie sportowe Monachium",
+      "nutritionMunich": "Wywyżywienie sportowe Monachium",
       "athleticMunich": "Trening atletyczny Monachium",
       "footballMunich": "Trening piłkarski Monachium"
     },
@@ -288,7 +288,7 @@
     "fullCustomPeriodization": "Pełna niestandardowa periodyzacja",
     "fullMatchAnalysis": "Pełna analiza meczu co tydzień",
     "gymPitchTesting": "Testy siłownia + boisko",
-    "nutritionGuidance": "Doradztwo żywieniowe",
+    "nutritionGuidance": "Doradztwo wyżywieniowe",
     "psychRoutines": "Psychologiczne rutyny wydajności",
     "unlimitedFeedback": "Nieograniczona informacja zwrotna od trenera",
     "tacticalIdentity": "Budowanie tożsamości taktycznej",
@@ -306,7 +306,7 @@
       "progressNotes": "Notatki postępu",
       "loadModifications": "Modyfikacje obciążenia",
       "inPersonSessions": "Sesje osobiste",
-      "nutritionGuidance": "Doradztwo żywieniowe",
+      "nutritionGuidance": "Doradztwo wyżywieniowe",
       "psychologySupport": "Wsparcie psychologiczne",
       "videoAnalysis": "Analiza wideo",
       "startingPrice": "Cena startowa",
@@ -320,7 +320,7 @@
       "performanceDiagnostic": "Diagno­styka wydaj­ności",
       "trainingProgram": "Program treningowy",
       "everythingIn1": "Wszystko z 1 Pakietu",
-      "nutritionGuidance": "Doradztwo żywieniowe",
+      "nutritionGuidance": "Doradztwo wyżywieniowe",
       "everythingIn2": "Wszystko z 2 Pakietów",
       "psychologySupport": "Wsparcie psychologiczne",
       "completeTracking": "Pełne śledzenie"
@@ -401,9 +401,9 @@
       "training": "Trening",
       "trainingDesc": "Skupiony trening z comiesięcznymi przeglądami postępów i dostosowaniami obciążenia.",
       "trainingPlusOne": "Trening + Jeden",
-      "trainingPlusOneDesc": "Połącz trening z żywieniem lub psychologią dla lepszego rozwoju wydajności.",
+      "trainingPlusOneDesc": "Połącz trening z wyżywieniem lub psychologią dla lepszego rozwoju wydajności.",
       "completePackage": "Kompletny Pakiet",
-      "completePackageDesc": "Całkowity rozwój: Trening, Żywienie i Psycho­logia dla maksymalnych wyników.",
+      "completePackageDesc": "Całkowity rozwój: Trening, Wywyżywienie i Psycho­logia dla maksymalnych wyników.",
       "weeklyCheckups": "Comiesięczne 30-min check-upy",
       "loadAdjustments": "Dostosowania obciążenia treningowego",
       "dualTracking": "Podwójne śledzenie postępów",
@@ -433,14 +433,14 @@
       "premiumEliteTitle": "Plany Premium Elite - 2 sesje osobiste/komponent",
       "premiumEliteDesc": "Trening o maksymalnej intensywności z 2 sesjami osobistymi na tydzień na komponent.",
       "singleComponent": "Pojedynczy komponent",
-      "singleComponentDesc": "Wybierz Trening, Żywienie lub Psychologię. Elitarny rozwój z 1 sesją osobistą tygodniowo i kompleksowym wsparciem comiesięcznym.",
+      "singleComponentDesc": "Wybierz Trening, Wywyżywienie lub Psychologię. Elitarny rozwój z 1 sesją osobistą tygodniowo i kompleksowym wsparciem comiesięcznym.",
       "twoComponents": "Dwa komponenty",
-      "twoComponentsDesc": "Połącz dowolne dwa: Trening, Żywienie lub Psychologię. 2 sesje osobiste tygodniowo dla kompleksowego podwójnego rozwoju.",
+      "twoComponentsDesc": "Połącz dowolne dwa: Trening, Wywyżywienie lub Psychologię. 2 sesje osobiste tygodniowo dla kompleksowego podwójnego rozwoju.",
       "completePackage": "Kompletny pakiet",
-      "completePackageDesc": "Całkowity rozwój elitarny: Trening, Żywienie i Psycho­logia. 3 sesje osobiste tygodniowo dla maksymalnej przewagi konkurencyjnej.",
+      "completePackageDesc": "Całkowity rozwój elitarny: Trening, Wywyżywienie i Psycho­logia. 3 sesje osobiste tygodniowo dla maksymalnej przewagi konkurencyjnej.",
       "completeElitePackage": "Kompletny pakiet elitarny",
       "completeElitePackageDesc": "Maksymalny rozwój elitarny we wszystkich trzech komponentach. 6 sesji osobistych tygodniowo dla niezrównanej transformacji i szczytowej wydajności.",
-      "premiumSingleDesc": "Wybierz Trening, Żywienie lub Psychologię. 2 sesje osobiste tygodniowo dla przyspieszonego postępu i intensywnego rozwoju.",
+      "premiumSingleDesc": "Wybierz Trening, Wywyżywienie lub Psychologię. 2 sesje osobiste tygodniowo dla przyspieszonego postępu i intensywnego rozwoju.",
       "premiumTwoDesc": "Połącz dowolne dwa komponenty z 2 sesjami osobistymi tygodniowo każdy. Łącznie 4 cotygodniowe sesje dla elitarnej podwójnej transformacji.",
       "selectPlan": "Wybierz plan",
       "inPersonSession": "sesja osobista/tydzień",
@@ -498,9 +498,9 @@
       "footballTrainingPack": "Trening piłkarski",
       "footballTrainingPackDesc": "Skupiony trening specyficzny dla piłki nożnej z comiesięcznymi przeglądami postępów i taktycznymi dostosowaniami.",
       "footballPlusOne": "Piłka + Jeden",
-      "footballPlusOneDesc": "Połącz trening piłkarski z siłownią lub żywieniem dla lepszego rozwoju wydajności.",
+      "footballPlusOneDesc": "Połącz trening piłkarski z siłownią lub wyżywieniem dla lepszego rozwoju wydajności.",
       "completePackage": "Kompletny pakiet",
-      "completePackageDesc": "Całkowity rozwój sportowca: Piłka nożna, Siłownia i Żywienie dla maksymalnych zysków wydajnościowych.",
+      "completePackageDesc": "Całkowity rozwój sportowca: Piłka nożna, Siłownia i Wywyżywienie dla maksymalnych zysków wydajnościowych.",
       "weeklyCheckups": "Comiesięczne 30-min check-upy",
       "loadAdjustments": "Dostosowania obciążenia treningowego",
       "dualTracking": "Podwójne śledzenie postępów",
@@ -708,16 +708,16 @@
       "faqTitle": "FAQ dietetyki sportowej",
       "faqs": [
         {
-          "q": "Jak działa coaching żywieniowy sportowców w Valorform Monachium?",
-          "a": "Zaczynamy od pełnego wywiadu — obciążenia treningowego, składu ciała, preferencji żywieniowych, historii medycznej — a następnie budujemy periodyzowany plan żywieniowy dopasowany do Twoich bloków treningowych. Coaching odbywa się 1:1 w Monachium lub online, z cotygodniowymi kontrolami i comiesięczną rekalibracją."
+          "q": "Jak działa coaching wyżywieniowy sportowców w Valorform Monachium?",
+          "a": "Zaczynamy od pełnego wywiadu — obciążenia treningowego, składu ciała, preferencji wyżywieniowych, historii medycznej — a następnie budujemy periodyzowany plan wyżywieniowy dopasowany do Twoich bloków treningowych. Coaching odbywa się 1:1 w Monachium lub online, z cotygodniowymi kontrolami i comiesięczną rekalibracją."
         },
         {
-          "q": "Czy coaching żywieniowy może pomóc mi stracić tłuszcz bez utraty wydajności?",
+          "q": "Czy coaching wyżywieniowy może pomóc mi stracić tłuszcz bez utraty wydajności?",
           "a": "Tak. Łączymy łagodny deficyt kaloryczny z odpowiednią ilością białka (zazwyczaj 1,8–2,2 g/kg) i periodyzowanym spożyciem węglowodanów wokół sesji treningowych, dzięki czemu zachowujesz masę mięśniową i wydolność tlenową podczas redukcji tkanki tłuszczowej."
         },
         {
-          "q": "Czy łączycie coaching żywieniowy z testami składu ciała i VO2 max?",
-          "a": "Oczywiście. Żywienie działa najlepiej z obiektywną informacją zwrotną — zalecamy łączenie bieżącego coachingu z kwartalnymi ponownymi testami składu ciała oraz, dla sportowców wytrzymałościowych, ponownym testem VO2 max lub mleczanowym, aby potwierdzić, że odżywianie wspiera trening."
+          "q": "Czy łączycie coaching wyżywieniowy z testami składu ciała i VO2 max?",
+          "a": "Oczywiście. Wywyżywienie działa najlepiej z obiektywną informacją zwrotną — zalecamy łączenie bieżącego coachingu z kwartalnymi ponownymi testami składu ciała oraz, dla sportowców wytrzymałościowych, ponownym testem VO2 max lub mleczanowym, aby potwierdzić, że odżywianie wspiera trening."
         }
       ],
       "priceNotFound": "Nie znaleziono ceny"
@@ -849,7 +849,7 @@
     "sophieRole": "Początkująca na siłowni",
     "sophieAchievement": "Zbudowała trwałe nawyki",
     "sophieDuration": "8 miesięcy",
-    "sophieQuote": "Wskazówki żywieniowe i wsparcie psychologiczne pomogły mi zbudować zdrową relację z ćwiczeniami. Nigdy nie czułam się silniejsza ani bardziej pewna swojego ciała.",
+    "sophieQuote": "Wskazówki wyżywieniowe i wsparcie psychologiczne pomogły mi zbudować zdrową relację z ćwiczeniami. Nigdy nie czułam się silniejsza ani bardziej pewna swojego ciała.",
     "sophieMetric": "Konsekwencja"
   },
   "auth": {
@@ -1035,7 +1035,7 @@
     "6months": "6 Miesięcy",
     "12months": "12 Miesięcy",
     "components": "Komponenty do uwzględnienia",
-    "componentsPlaceholder": "np. Trening piłkarski, Trening siłowy, Żywienie, Psycho­logia",
+    "componentsPlaceholder": "np. Trening piłkarski, Trening siłowy, Wywyżywienie, Psycho­logia",
     "goals": "Cele treningowe",
     "goalsPlaceholder": "Co chcesz osiągnąć dzięki periodyzowanemu planowi treningowemu?",
     "cancel": "Anuluj",
@@ -1074,7 +1074,7 @@
     "topics": {
       "chooseTopics": "Wybierz swoje tematy",
       "atLeastOne": "Wybierz co najmniej jeden temat",
-      "nutrition": "Żywienie",
+      "nutrition": "Wywyżywienie",
       "performance": "Wydolność",
       "psychology": "Psychologia",
       "topicsHelp": "Codziennie otrzymasz jedną wskazówkę, rotacyjnie z wybranych tematów."
@@ -1129,7 +1129,7 @@
     "tellFootball": "Opowiedz mi o treningu piłkarskim",
     "pricingResponse": "Oferujemy różne plany cenowe:\n\n**Plany dla entuzjastów fitnessu:**\n- 1 miesiąc: 280–560 zł\n- 3 miesiące: 756–1.600 zł\n- 6 miesięcy: 1.382–2.938 zł\n- 12 miesięcy: 2.678–5.184 zł\n\n**Trening piłkarski:**\n- Pojedyncza sesja: 151 zł\n- Plany miesięczne: różne\n\n**Plany dla elit:**\n- Od 648 zł/miesiąc\n\n**Usługi indywidualne:**\n- Analiza tkanki tłuszczowej: Za darmo\n- Ewaluacja: 86 zł\n- Test mleczanowy: 432 zł\n- Test VO2 Max: 432 zł\n- Kombo Mleczan + VO2 Max: 648 zł\n- Trening wydolnościowy: 108 zł\n\nChcesz więcej szczegółów o konkretnym planie?",
     "plansResponse": "Mamy trzy główne kategorie treningowe:\n\n**1. Entuzjasta fitnessu** – Dla tych, którzy chcą się poprawić, ale nie są w pełni zaangażowani. Wybierz 1–3 pakiety (Trening, Odżywianie, Psycho­logia)\n\n**2. Elitarny sportowiec** – Dla w pełni zaangażowanych osób chcących szczegółowych zmian i maksymalnych wyników\n\n**3. Trening piłkarski** – Trening sportowy z 45-minutowymi sesjami, wybierz 1–8 obszarów (Szybkość, Zwinność, Kondycja, Siła, Umiejętności, Taktyka, Inteligencja gry, Mobilność)\n\n**4. Trening zespołowy** – Sesje grupowe dla drużyn\n\nKtóra kategoria interesuje Cię najbardziej?",
-    "servicesResponse": "Nasze kompleksowe usługi obejmują:\n\n**Testy i analizy:**\n- Diagno­styka wydol­nościowa – Testy naukowe\n- Analiza tkanki tłuszczowej – Pomiar % tkanki tłuszczowej\n- Test mleczanowy – Pomiar progu anaerobowego\n- Test VO2 Max – Ocena wydol­ności tlenowej\n\n**Trening:**\n- Trening siłowy – Siła i hipertrofia\n- Trening piłkarski – Sesje sportowe\n- Trening prywatny – Coaching 1 na 1\n- Trening zespołowy – Sesje grupowe\n\n**Usługi wsparcia:**\n- Odżywianie – Spersonalizowane plany żywieniowe\n- Psycho­logia – Wsparcie mentalne\n\nKtóra usługa Cię interesuje?",
+    "servicesResponse": "Nasze kompleksowe usługi obejmują:\n\n**Testy i analizy:**\n- Diagno­styka wydol­nościowa – Testy naukowe\n- Analiza tkanki tłuszczowej – Pomiar % tkanki tłuszczowej\n- Test mleczanowy – Pomiar progu anaerobowego\n- Test VO2 Max – Ocena wydol­ności tlenowej\n\n**Trening:**\n- Trening siłowy – Siła i hipertrofia\n- Trening piłkarski – Sesje sportowe\n- Trening prywatny – Coaching 1 na 1\n- Trening zespołowy – Sesje grupowe\n\n**Usługi wsparcia:**\n- Odżywianie – Spersonalizowane plany wyżywieniowe\n- Psycho­logia – Wsparcie mentalne\n\nKtóra usługa Cię interesuje?",
     "footballResponse": "Nasz trening piłkarski jest specjalnie zaprojektowany dla piłkarzy:\n\n- **Czas trwania:** 45-minutowe sesje\n- **Częstotliwość:** Raz w tygodniu na pakiet\n- **Obszary:** Wybierz 1–8 obszarów: Szybkość, Zwinność, Kondycja, Siła, Umiejętności, Taktyka, Inteligencja gry i Mobilność\n- **Ceny:** Od 346 zł (1 pakiet) do 2.282 zł (8 pakietów) miesięcznie\n\nKażdy pakiet to 1 sesja, którą należy wykorzystać w ciągu miesiąca. Cały trening jest dostosowany do poprawy Twojej gry na boisku.\n\nZainteresowany treningiem piłkarskim?",
     "eliteResponse": "Plany dla elitarnych sportowców są dla w pełni zaangażowanych osób, które chcą:\n\n- Szczegółową analizę wydajności\n- Spersonalizowane programy treningowe\n- Zaawansowane planowanie żywienia\n- Coaching mentalny\n- Regularne śledzenie postępów\n- Priorytetowe wsparcie\n\nTe plany są wysoce spersonalizowane na podstawie Twoich celów, sportu i poziomu zaangażowania. Chcesz omówić swoje konkretne potrzeby?",
     "fitnessResponse": "Plany dla entuzjastów fitnessu są idealne dla początkujących lub osób chcących ustrukturyzowanego treningu:\n\n**Wybierz pakiety:**\n- 1-Pakiet: Trening LUB Odżywianie LUB Psycho­logia\n- 2-Pakiet: Dowolne dwa z powyższych\n- 3-Pakiet: Wszystkie trzy połączone\n\n**Okresy:** 1, 3, 6 lub 12 miesięcy\n\nTo elastyczne podejście pozwala skupić się na tym, co najważniejsze, zachowując przystępność cenową. Gotowy, żeby zacząć?",
@@ -1298,7 +1298,7 @@
     "fillAllFields": "Proszę wypełnić wszystkie wymagane pola",
     "loginRequired": "Proszę się zalogować, aby zarezerwować sesję",
     "gymTraining": "Trening siłowy",
-    "nutritionConsultation": "Konsultacja żywieniowa",
+    "nutritionConsultation": "Konsultacja wyżywieniowa",
     "psychologySession": "Sesja psychologiczna",
     "performanceDiagnostic": "Diagno­styka wydol­ności",
     "footballTraining": "Trening piłkarski",
@@ -1363,7 +1363,7 @@
       "customPeriodization": "Pełna indywidualna periodyzacja",
       "fullMatchAnalysis": "Cotygodniowa pełna analiza wideo meczu",
       "gymPitchTesting": "Testy siłownia + boisko",
-      "nutritionGuidance": "Poradnictwo żywieniowe",
+      "nutritionGuidance": "Poradnictwo wyżywieniowe",
       "psychPerformance": "Psychologiczne rutyny wydajności",
       "unlimitedFeedback": "Nieograniczony feedback trenera",
       "tacticalIdentity": "Budowanie tożsamości taktycznej",
@@ -1572,7 +1572,7 @@
     },
     "areasOfExpertise": {
       "title": "Obszary specjalizacji | Trening wydolnościowy i nauki o sporcie",
-      "description": "Nasze kluczowe obszary: trening personalny oparty na nauce, coaching wydolności atletycznej, elitarny trening piłkarski i precyzyjne żywienie sportowe."
+      "description": "Nasze kluczowe obszary: trening personalny oparty na nauce, coaching wydolności atletycznej, elitarny trening piłkarski i precyzyjne wyżywienie sportowe."
     },
     "football": {
       "title": "Trening piłkarski Monachium — solo i grupa | Valorform",
@@ -1583,8 +1583,8 @@
       "description": "Spersonalizowane programy siłowe w Monachium lub online dla entuzjastów fitnessu i sportowców."
     },
     "nutrition": {
-      "title": "Coaching żywieniowy dla sportowców Monachium | Valorform",
-      "description": "Indywidualny coaching żywieniowy w Monachium lub online — odżywianie, kompozycja ciała i regeneracja."
+      "title": "Coaching wyżywieniowy dla sportowców Monachium | Valorform",
+      "description": "Indywidualny coaching wyżywieniowy w Monachium lub online — odżywianie, kompozycja ciała i regeneracja."
     },
     "psychology": {
       "title": "Sesja psychologii sportu Monachium — 45 € | Valorform",
@@ -1628,7 +1628,7 @@
         },
         {
           "h": "Odżywianie i regeneracja",
-          "p": "Plany żywieniowe projektowane są wokół Twojego obciążenia treningowego, celów kompozycyjnych i codziennego życia — nie wokół trendów. Pracujemy z prawdziwym jedzeniem, uczciwymi celami makroskładnikowymi i jasnymi wytycznymi dotyczącymi nawodnienia i suplementacji. Regeneracja jest planowana tak samo świadomie jak trening."
+          "p": "Plany wyżywieniowe projektowane są wokół Twojego obciążenia treningowego, celów kompozycyjnych i codziennego życia — nie wokół trendów. Pracujemy z prawdziwym jedzeniem, uczciwymi celami makroskładnikowymi i jasnymi wytycznymi dotyczącymi nawodnienia i suplementacji. Regeneracja jest planowana tak samo świadomie jak trening."
         },
         {
           "h": "Dla każdego poziomu",
@@ -1806,7 +1806,7 @@
         {
           "label": "Krok 3",
           "title": "Raport i plan działania",
-          "body": "Wychodzisz z jasnym rozbiciem profilu masy ciała, celami trendu oraz planem żywieniowym lub treningowym, aby każda wartość poszła w dobrym kierunku."
+          "body": "Wychodzisz z jasnym rozbiciem profilu masy ciała, celami trendu oraz planem wyżywieniowym lub treningowym, aby każda wartość poszła w dobrym kierunku."
         }
       ]
     },
@@ -1864,29 +1864,29 @@
       ]
     },
     "nutrition": {
-      "heading": "Żywienie sportowe — Nasz proces",
-      "sub": "Zindywidualizowany coaching żywieniowy w Monachium — praktyczne strategie pasujące do twojego treningu, regeneracji i harmonogramu startów.",
-      "srOnly": "Nasz coaching żywieniowy w Monachium pomaga sportowcom poprawić regenerację, wydolność i długoterminowy rozwój poprzez indywidualne strategie żywieniowe. Skupiamy się na dostępności energii, nawodnieniu, spożyciu białka, tankowaniu węglowodanów, żywieniu regeneracyjnym i zdrowym składzie ciała, aby zmaksymalizować wydolność.",
+      "heading": "Wywyżywienie sportowe — Nasz proces",
+      "sub": "Zindywidualizowany coaching wyżywieniowy w Monachium — praktyczne strategie pasujące do twojego treningu, regeneracji i harmonogramu startów.",
+      "srOnly": "Nasz coaching wyżywieniowy w Monachium pomaga sportowcom poprawić regenerację, wydolność i długoterminowy rozwój poprzez indywidualne strategie wyżywieniowe. Skupiamy się na dostępności energii, nawodnieniu, spożyciu białka, tankowaniu węglowodanów, żywieniu regeneracyjnym i zdrowym składzie ciała, aby zmaksymalizować wydolność.",
       "items": [
         {
           "label": "Krok 1",
           "title": "Ocena żywienia",
-          "body": "Oceniamy twoje nawyki żywieniowe, wymagania treningowe i cele wydolnościowe."
+          "body": "Oceniamy twoje nawyki wyżywieniowe, wymagania treningowe i cele wydolnościowe."
         },
         {
           "label": "Krok 2",
-          "title": "Indywidualna strategia żywieniowa",
+          "title": "Indywidualna strategia wyżywieniowa",
           "body": "Rekomendacje są dopasowane do twoich potrzeb energetycznych, wymagań regeneracyjnych i harmonogramu startów."
         },
         {
           "label": "Krok 3",
           "title": "Praktyczne wdrożenie",
-          "body": "Proste, realistyczne strategie żywieniowe sprawiają, że zdrowe odżywianie jest zrównoważone bez zbędnych ograniczeń."
+          "body": "Proste, realistyczne strategie wyżywieniowe sprawiają, że zdrowe odżywianie jest zrównoważone bez zbędnych ograniczeń."
         },
         {
           "label": "Krok 4",
           "title": "Stałe wsparcie",
-          "body": "Plany żywieniowe ewoluują wraz z twoim treningiem i rozwojem sportowym."
+          "body": "Plany wyżywieniowe ewoluują wraz z twoim treningiem i rozwojem sportowym."
         }
       ]
     },
@@ -2054,7 +2054,7 @@
           "name": "Sofia R.",
           "sport": "Triathlonistka",
           "headline": "VO₂max wzrosło o 11% w jeden sezon",
-          "quote": "Testy mleczanowe i VO2max dla biegaczy i kolarzy oraz coaching żywieniowy — wreszcie trener, który udowadnia, co działa."
+          "quote": "Testy mleczanowe i VO2max dla biegaczy i kolarzy oraz coaching wyżywieniowy — wreszcie trener, który udowadnia, co działa."
         }
       ]
     }
