@@ -63,6 +63,8 @@ const AdminPriceAudit = lazy(() => import("./pages/AdminPriceAudit"));
 const AdminEmailHealth = lazy(() => import("./pages/AdminEmailHealth"));
 const AdminSecurityEvents = lazy(() => import("./pages/AdminSecurityEvents"));
 const Unsubscribe = lazy(() => import("./pages/Unsubscribe"));
+const ManageNewsletter = lazy(() => import("./pages/ManageNewsletter"));
+const AdminNewsletterLog = lazy(() => import("./pages/AdminNewsletterLog"));
 const QATranslationsReport = lazy(() => import("./pages/QATranslationsReport"));
 const LocalLanding = lazy(() => import("./pages/LocalLanding"));
 
@@ -146,6 +148,8 @@ const App = () => (
               <Route path="/admin/price-audit" element={<AdminRoute><AdminPriceAudit /></AdminRoute>} />
               <Route path="/admin/security-events" element={<AdminRoute><AdminSecurityEvents /></AdminRoute>} />
               <Route path="/unsubscribe" element={<Unsubscribe />} />
+              <Route path="/manage-newsletter" element={<ManageNewsletter />} />
+              <Route path="/admin/newsletter-log" element={<AdminRoute><AdminNewsletterLog /></AdminRoute>} />
               <Route path="/qa-translations" element={<QATranslationsReport />} />
               <Route path="/leistungsdiagnostik-trudering" element={<LocalLanding slug="leistungsdiagnostik-trudering" />} />
               <Route path="/vo2max-test-riem" element={<LocalLanding slug="vo2max-test-riem" />} />

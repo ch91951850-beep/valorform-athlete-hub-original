@@ -166,6 +166,47 @@ export type Database = {
           },
         ]
       }
+      newsletter_send_log: {
+        Row: {
+          email: string
+          error_message: string | null
+          id: string
+          sent_at: string
+          status: string
+          subscriber_id: string | null
+          tip_title: string
+          topic: string
+        }
+        Insert: {
+          email: string
+          error_message?: string | null
+          id?: string
+          sent_at?: string
+          status: string
+          subscriber_id?: string | null
+          tip_title: string
+          topic: string
+        }
+        Update: {
+          email?: string
+          error_message?: string | null
+          id?: string
+          sent_at?: string
+          status?: string
+          subscriber_id?: string | null
+          tip_title?: string
+          topic?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "newsletter_send_log_subscriber_id_fkey"
+            columns: ["subscriber_id"]
+            isOneToOne: false
+            referencedRelation: "newsletter_subscribers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       newsletter_subscribers: {
         Row: {
           created_at: string
@@ -173,8 +214,10 @@ export type Database = {
           id: string
           is_confirmed: boolean
           last_topic_sent: string | null
+          manage_token: string
           topics: string[]
           topics_sent_count: number
+          unsubscribed_at: string | null
           updated_at: string
         }
         Insert: {
@@ -183,8 +226,10 @@ export type Database = {
           id?: string
           is_confirmed?: boolean
           last_topic_sent?: string | null
+          manage_token?: string
           topics?: string[]
           topics_sent_count?: number
+          unsubscribed_at?: string | null
           updated_at?: string
         }
         Update: {
@@ -193,8 +238,10 @@ export type Database = {
           id?: string
           is_confirmed?: boolean
           last_topic_sent?: string | null
+          manage_token?: string
           topics?: string[]
           topics_sent_count?: number
+          unsubscribed_at?: string | null
           updated_at?: string
         }
         Relationships: []

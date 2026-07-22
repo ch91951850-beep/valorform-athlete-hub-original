@@ -1,18 +1,26 @@
+// Sends the newsletter welcome/confirmation email + the subscriber's first
+// daily tip (topic 0 of their selection). Called once at signup by the
+// NewsletterPopover. Anti-relay guard: the recipient MUST already exist in
+// newsletter_subscribers (the client inserts the row seconds before invoking).
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { newsletter, normalizeLang } from "../_shared/email-i18n.ts";
+import { newsletter, normalizeLang, type Lang } from "../_shared/email-i18n.ts";
+import {
+  TIPS, TOPICS, TOPIC_LABEL, TOPIC_EMOJI, buildTipHtml, tipForDate, type Topic,
+} from "../_shared/newsletter-tips.ts";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
+const FROM = "Valorform <onboarding@resend.dev>";
+const BASE_URL = "https://valorform.com";
 
 const ALLOWED_ORIGINS = [
-  'https://xlsfqlezabkohyqoutac.lovableproject.com',
-  'http://localhost:5173',
-  'http://localhost:3000',
+  "https://xlsfqlezabkohyqoutac.lovableproject.com",
+  "http://localhost:5173",
+  "http://localhost:3000",
 ];
-
 const getCorsHeaders = (origin: string | null) => {
-  const isAllowed = origin && ALLOWED_ORIGINS.some(allowed =>
-    origin === allowed || origin.endsWith('.lovableproject.com') || origin.endsWith('.lovable.app')
+  const isAllowed = origin && ALLOWED_ORIGINS.some((a) =>
+    origin === a || origin.endsWith(".lovableproject.com") || origin.endsWith(".lovable.app") || origin.endsWith(".valorform.com") || origin === "https://valorform.com",
   );
   return {
     "Access-Control-Allow-Origin": isAllowed ? origin : ALLOWED_ORIGINS[0],
@@ -20,147 +28,158 @@ const getCorsHeaders = (origin: string | null) => {
   };
 };
 
-interface ConfirmationRequest {
-  email: string;
-  language?: string;
-}
+const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+const maskEmail = (e: string) => e.replace(/(.{2})(.*)(@.*)/, "$1***$3");
 
-const maskEmail = (email: string): string => {
-  if (!email || !email.includes("@")) return "[invalid]";
-  return email.replace(/(.{2})(.*)(@.*)/, "$1***$3");
+// Localized labels for the topic-selection recap in the welcome email.
+const TOPIC_LABEL_I18N: Record<Lang, Record<Topic, string>> = {
+  en: { nutrition: "Nutrition", performance: "Performance", psychology: "Psychology" },
+  de: { nutrition: "Ernährung", performance: "Leistung", psychology: "Psychologie" },
+  nl: { nutrition: "Voeding", performance: "Prestaties", psychology: "Psychologie" },
+  pl: { nutrition: "Wyżywienie", performance: "Wydajność", psychology: "Psychologie" },
 };
 
-const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+const YOU_SELECTED: Record<Lang, string> = {
+  en: "You selected these topics:",
+  de: "Du hast diese Themen ausgewählt:",
+  nl: "Je hebt deze onderwerpen gekozen:",
+  pl: "Wybrałeś te tematy:",
+};
+
+const FIRST_TIP_HINT: Record<Lang, string> = {
+  en: "Your first tip is on the way in a separate email.",
+  de: "Dein erster Tipp kommt gleich in einer separaten E-Mail.",
+  nl: "Je eerste tip komt zo in een aparte e-mail.",
+  pl: "Pierwsza wskazówka dotrze osobnym e-mailem.",
+};
+
+async function resendSend(to: string, subject: string, html: string) {
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${RESEND_API_KEY}` },
+    body: JSON.stringify({ from: FROM, to: [to], subject, html }),
+  });
+  const ok = res.ok;
+  await res.text().catch(() => "");
+  return { ok, status: res.status };
+}
 
 const handler = async (req: Request): Promise<Response> => {
   const origin = req.headers.get("origin");
   const corsHeaders = getCorsHeaders(origin);
-
-  if (req.method === "OPTIONS") {
-    return new Response(null, { headers: corsHeaders });
-  }
+  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
-    // Require authenticated user to prevent abuse / spam relay
-    const authHeader = req.headers.get("Authorization") || "";
-    if (!authHeader.toLowerCase().startsWith("bearer ")) {
-      return new Response(JSON.stringify({ error: "Unauthorized" }), {
-        status: 401, headers: { "Content-Type": "application/json", ...corsHeaders },
-      });
-    }
-    const sb = createClient(
-      Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_ANON_KEY")!,
-    );
-    const token = authHeader.replace(/^Bearer\s+/i, "");
-    const { data: claimsData, error: claimsError } = await sb.auth.getClaims(token);
-    if (claimsError || !claimsData?.claims?.sub) {
-      return new Response(JSON.stringify({ error: "Unauthorized" }), {
-        status: 401, headers: { "Content-Type": "application/json", ...corsHeaders },
-      });
-    }
-
-    const { email, language }: ConfirmationRequest = await req.json();
+    const { email, language, topics } = await req.json() as {
+      email: string; language?: string; topics?: string[];
+    };
 
     if (!email || typeof email !== "string" || email.length > 254 || !emailRegex.test(email)) {
-      console.log("[NEWSLETTER] Invalid email format received");
-      return new Response(
-        JSON.stringify({ error: "Invalid email format" }),
-        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
-      );
+      return new Response(JSON.stringify({ error: "Invalid email format" }), {
+        status: 400, headers: { "Content-Type": "application/json", ...corsHeaders },
+      });
     }
-
     const sanitizedEmail = email.trim().toLowerCase();
-    const callerEmail = (claimsData.claims.email as string | undefined)?.trim().toLowerCase();
 
-    // Only allow sending to (a) the caller's own authenticated email, or
-    // (b) an email that exists in newsletter_subscribers (created moments ago by the client).
-    // This prevents authenticated users from using this endpoint as a Valorform-branded
-    // email relay to arbitrary third parties.
+    // Anti-relay: require the row to already exist (the popover inserts it
+    // moments before invoking this function).
     const admin = createClient(
       Deno.env.get("SUPABASE_URL")!,
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     );
     const { data: subRow } = await admin
       .from("newsletter_subscribers")
-      .select("email")
+      .select("id,email,topics,manage_token")
       .eq("email", sanitizedEmail)
       .maybeSingle();
-
-    if (sanitizedEmail !== callerEmail && !subRow) {
-      console.log("[NEWSLETTER] Rejected relay attempt to non-subscriber, non-self email");
-      return new Response(JSON.stringify({ error: "Not allowed" }), {
-        status: 403,
-        headers: { "Content-Type": "application/json", ...corsHeaders },
+    if (!subRow) {
+      return new Response(JSON.stringify({ error: "Subscriber not found" }), {
+        status: 403, headers: { "Content-Type": "application/json", ...corsHeaders },
       });
     }
 
     const lang = normalizeLang(language);
     const t = newsletter[lang];
-    console.log("[NEWSLETTER] Sending confirmation to:", maskEmail(sanitizedEmail), "lang:", lang);
+    const selectedTopics: Topic[] = (Array.isArray(topics) && topics.length > 0
+      ? topics
+      : (subRow.topics as string[] | null) ?? []
+    ).filter((x): x is Topic => TOPICS.includes(x as Topic));
+    const manageToken = subRow.manage_token as string | null;
+    const manageLink = manageToken
+      ? `${BASE_URL}/manage-newsletter?token=${manageToken}`
+      : `${BASE_URL}/unsubscribe?email=${encodeURIComponent(sanitizedEmail)}`;
+    const unsubLink = manageToken
+      ? `${BASE_URL}/manage-newsletter?token=${manageToken}&action=unsubscribe`
+      : `${BASE_URL}/unsubscribe?email=${encodeURIComponent(sanitizedEmail)}`;
 
-    const bulletsHtml = t.bullets.map(
-      (b, i) => `<li><strong>${["🧠","🥗","💪","⚽"][i] ?? ""} ${b.title}:</strong> ${b.body}</li>`
-    ).join("");
+    const topicListHtml = selectedTopics.length
+      ? `<p><strong>${YOU_SELECTED[lang]}</strong></p><ul>${
+          selectedTopics.map((topic) =>
+            `<li>${TOPIC_EMOJI[topic]} ${TOPIC_LABEL_I18N[lang][topic]}</li>`,
+          ).join("")
+        }</ul><p>${FIRST_TIP_HINT[lang]}</p>`
+      : "";
 
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${RESEND_API_KEY}`,
-      },
-      body: JSON.stringify({
-        from: "Valorform <onboarding@resend.dev>",
-        to: [sanitizedEmail],
-        subject: `${t.subject} 🏆`,
-        html: `
-          <!DOCTYPE html>
-          <html lang="${lang}">
-          <head>
-            <meta charset="utf-8">
-            <style>
-              body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
-              .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-              .header { background: linear-gradient(135deg, #f97316, #ea580c); color: white; padding: 30px; text-align: center; border-radius: 10px 10px 10px 0; }
-              .content { background: #f9fafb; padding: 30px; border-radius: 0 0 10px 10px; }
-              .highlight { color: #f97316; font-weight: bold; }
-              .footer { text-align: center; margin-top: 20px; color: #666; font-size: 12px; }
-            </style>
-          </head>
-          <body>
-            <div class="container">
-              <div class="header"><h1>${t.heading} 🏆</h1></div>
-              <div class="content">
-                <p>${t.hi}</p>
-                <p>${t.thanks}</p>
-                <p>${t.joined}</p>
-                <ul>${bulletsHtml}</ul>
-                <p>${t.cadence}</p>
-                <p>${t.closing}<br><span class="highlight">${t.team}</span></p>
-              </div>
-              <div class="footer">
-                <p>© ${new Date().getFullYear()} Valorform. ${t.rights}</p>
-              </div>
-            </div>
-          </body>
-          </html>
-        `,
-      }),
-    });
+    console.log("[NEWSLETTER] Confirmation to:", maskEmail(sanitizedEmail), "lang:", lang, "topics:", selectedTopics);
 
-    await response.json();
-    console.log("[NEWSLETTER] Email sent successfully");
+    // 1) Welcome / confirmation email
+    const welcomeHtml = `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><style>
+      body{font-family:Arial,sans-serif;line-height:1.6;color:#333}
+      .container{max-width:600px;margin:0 auto;padding:20px}
+      .header{background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;padding:30px;text-align:center;border-radius:10px 10px 10px 0}
+      .content{background:#f9fafb;padding:30px;border-radius:0 0 10px 10px}
+      .highlight{color:#f97316;font-weight:bold}
+      .footer{text-align:center;margin-top:20px;color:#666;font-size:12px}
+    </style></head><body><div class="container">
+      <div class="header"><h1>${t.heading} 🏆</h1></div>
+      <div class="content">
+        <p>${t.hi}</p><p>${t.thanks}</p>
+        ${topicListHtml}
+        <p>${t.cadence}</p>
+        <p>${t.closing}<br><span class="highlight">${t.team}</span></p>
+        <hr style="border:none;border-top:1px solid #e2e8f0;margin:24px 0">
+        <p style="font-size:12px;color:#94a3b8;line-height:1.5">
+          <a href="${manageLink}" style="color:#ea580c">Manage topics</a> ·
+          <a href="${unsubLink}" style="color:#ea580c">Unsubscribe</a>
+        </p>
+      </div>
+      <div class="footer"><p>© ${new Date().getFullYear()} Valorform. ${t.rights}</p></div>
+    </div></body></html>`;
 
-    return new Response(JSON.stringify({ success: true }), {
-      status: 200,
-      headers: { "Content-Type": "application/json", ...corsHeaders },
-    });
+    const r1 = await resendSend(sanitizedEmail, `${t.subject} 🏆`, welcomeHtml);
+
+    // 2) First daily tip, chosen from the first selected topic.
+    let r2: { ok: boolean; status: number } = { ok: true, status: 0 };
+    if (selectedTopics.length > 0) {
+      const firstTopic = selectedTopics[0];
+      const tip = tipForDate(firstTopic, new Date());
+      const tipHtml = buildTipHtml(firstTopic, tip, unsubLink, manageLink);
+      r2 = await resendSend(sanitizedEmail, `${TOPIC_EMOJI[firstTopic]} ${tip.title}`, tipHtml);
+      // Log the first tip and advance the rotation counter so the daily job
+      // sends the *next* topic tomorrow.
+      await admin.from("newsletter_send_log").insert({
+        subscriber_id: subRow.id, email: sanitizedEmail,
+        topic: firstTopic, tip_title: tip.title,
+        status: r2.ok ? "sent" : "failed",
+        error_message: r2.ok ? null : `HTTP ${r2.status}`,
+      });
+      if (r2.ok) {
+        await admin.from("newsletter_subscribers")
+          .update({ last_topic_sent: firstTopic, topics_sent_count: 1 })
+          .eq("id", subRow.id);
+      }
+    }
+
+    return new Response(
+      JSON.stringify({ success: r1.ok, welcomeStatus: r1.status, firstTipStatus: r2.status }),
+      { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } },
+    );
   } catch (error: unknown) {
     const errorMessage = error instanceof Error ? error.message : "Unknown error";
     console.error("[NEWSLETTER] Error:", errorMessage);
     return new Response(
       JSON.stringify({ error: "Failed to send confirmation email" }),
-      { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      { status: 500, headers: { "Content-Type": "application/json", ...getCorsHeaders(req.headers.get("origin")) } },
     );
   }
 };
