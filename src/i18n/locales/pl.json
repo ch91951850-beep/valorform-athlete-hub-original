@@ -22,7 +22,7 @@
     "fullBodyWeight": "Masa całego ciała",
     "gymTraining": "Trening siłowy",
     "lactateTest": "Test mleczanowy",
-    "nutrition": "Wywyżywienie",
+    "nutrition": "Wyżywienie",
     "performanceDiagnostic": "Diagno­styka wydol­ności",
     "psychology": "Psycho­logia",
     "vo2Max": "VO2 Max",
@@ -119,7 +119,7 @@
       "description": "Zmierz swój próg beztlenowy, aby zoptymalizować intensywność treningu"
     },
     "nutrition": {
-      "title": "Wywyżywienie",
+      "title": "Wyżywienie",
       "description": "Spersonalizowane plany posiłków zoptymalizowane pod kątem wydajności i regeneracji"
     },
     "performanceDiagnostic": {
@@ -195,7 +195,7 @@
     "reviewCta": "Trenujesz z nami jako sportowiec? Zostaw tutaj opartą na danych recenzję.",
     "footerServices": {
       "personalTraining": "Trening personalny",
-      "sportsNutrition": "Wywyżywienie sportowe",
+      "sportsNutrition": "Wyżywienie sportowe",
       "athleticPerformance": "Wydolność atletyczna",
       "footballTraining": "Trening piłkarski",
       "lactateVO2": "Test mleczanowy i VO₂ max",
@@ -207,7 +207,7 @@
       "trainerEast": "Trener personalny Monachium Wschód",
       "trainerMunich": "Trener personalny Monachium",
       "personalMunich": "Trening personalny Monachium",
-      "nutritionMunich": "Wywyżywienie sportowe Monachium",
+      "nutritionMunich": "Wyżywienie sportowe Monachium",
       "athleticMunich": "Trening atletyczny Monachium",
       "footballMunich": "Trening piłkarski Monachium"
     },
@@ -403,7 +403,7 @@
       "trainingPlusOne": "Trening + Jeden",
       "trainingPlusOneDesc": "Połącz trening z wyżywieniem lub psychologią dla lepszego rozwoju wydajności.",
       "completePackage": "Kompletny Pakiet",
-      "completePackageDesc": "Całkowity rozwój: Trening, Wywyżywienie i Psycho­logia dla maksymalnych wyników.",
+      "completePackageDesc": "Całkowity rozwój: Trening, Wyżywienie i Psycho­logia dla maksymalnych wyników.",
       "weeklyCheckups": "Comiesięczne 30-min check-upy",
       "loadAdjustments": "Dostosowania obciążenia treningowego",
       "dualTracking": "Podwójne śledzenie postępów",
@@ -433,14 +433,14 @@
       "premiumEliteTitle": "Plany Premium Elite - 2 sesje osobiste/komponent",
       "premiumEliteDesc": "Trening o maksymalnej intensywności z 2 sesjami osobistymi na tydzień na komponent.",
       "singleComponent": "Pojedynczy komponent",
-      "singleComponentDesc": "Wybierz Trening, Wywyżywienie lub Psychologię. Elitarny rozwój z 1 sesją osobistą tygodniowo i kompleksowym wsparciem comiesięcznym.",
+      "singleComponentDesc": "Wybierz Trening, Wyżywienie lub Psychologię. Elitarny rozwój z 1 sesją osobistą tygodniowo i kompleksowym wsparciem comiesięcznym.",
       "twoComponents": "Dwa komponenty",
-      "twoComponentsDesc": "Połącz dowolne dwa: Trening, Wywyżywienie lub Psychologię. 2 sesje osobiste tygodniowo dla kompleksowego podwójnego rozwoju.",
+      "twoComponentsDesc": "Połącz dowolne dwa: Trening, Wyżywienie lub Psychologię. 2 sesje osobiste tygodniowo dla kompleksowego podwójnego rozwoju.",
       "completePackage": "Kompletny pakiet",
-      "completePackageDesc": "Całkowity rozwój elitarny: Trening, Wywyżywienie i Psycho­logia. 3 sesje osobiste tygodniowo dla maksymalnej przewagi konkurencyjnej.",
+      "completePackageDesc": "Całkowity rozwój elitarny: Trening, Wyżywienie i Psycho­logia. 3 sesje osobiste tygodniowo dla maksymalnej przewagi konkurencyjnej.",
       "completeElitePackage": "Kompletny pakiet elitarny",
       "completeElitePackageDesc": "Maksymalny rozwój elitarny we wszystkich trzech komponentach. 6 sesji osobistych tygodniowo dla niezrównanej transformacji i szczytowej wydajności.",
-      "premiumSingleDesc": "Wybierz Trening, Wywyżywienie lub Psychologię. 2 sesje osobiste tygodniowo dla przyspieszonego postępu i intensywnego rozwoju.",
+      "premiumSingleDesc": "Wybierz Trening, Wyżywienie lub Psychologię. 2 sesje osobiste tygodniowo dla przyspieszonego postępu i intensywnego rozwoju.",
       "premiumTwoDesc": "Połącz dowolne dwa komponenty z 2 sesjami osobistymi tygodniowo każdy. Łącznie 4 cotygodniowe sesje dla elitarnej podwójnej transformacji.",
       "selectPlan": "Wybierz plan",
       "inPersonSession": "sesja osobista/tydzień",
@@ -500,7 +500,7 @@
       "footballPlusOne": "Piłka + Jeden",
       "footballPlusOneDesc": "Połącz trening piłkarski z siłownią lub wyżywieniem dla lepszego rozwoju wydajności.",
       "completePackage": "Kompletny pakiet",
-      "completePackageDesc": "Całkowity rozwój sportowca: Piłka nożna, Siłownia i Wywyżywienie dla maksymalnych zysków wydajnościowych.",
+      "completePackageDesc": "Całkowity rozwój sportowca: Piłka nożna, Siłownia i Wyżywienie dla maksymalnych zysków wydajnościowych.",
       "weeklyCheckups": "Comiesięczne 30-min check-upy",
       "loadAdjustments": "Dostosowania obciążenia treningowego",
       "dualTracking": "Podwójne śledzenie postępów",
@@ -717,7 +717,7 @@
         },
         {
           "q": "Czy łączycie coaching wyżywieniowy z testami składu ciała i VO2 max?",
-          "a": "Oczywiście. Wywyżywienie działa najlepiej z obiektywną informacją zwrotną — zalecamy łączenie bieżącego coachingu z kwartalnymi ponownymi testami składu ciała oraz, dla sportowców wytrzymałościowych, ponownym testem VO2 max lub mleczanowym, aby potwierdzić, że odżywianie wspiera trening."
+          "a": "Oczywiście. Wyżywienie działa najlepiej z obiektywną informacją zwrotną — zalecamy łączenie bieżącego coachingu z kwartalnymi ponownymi testami składu ciała oraz, dla sportowców wytrzymałościowych, ponownym testem VO2 max lub mleczanowym, aby potwierdzić, że odżywianie wspiera trening."
         }
       ],
       "priceNotFound": "Nie znaleziono ceny"
@@ -1035,7 +1035,7 @@
     "6months": "6 Miesięcy",
     "12months": "12 Miesięcy",
     "components": "Komponenty do uwzględnienia",
-    "componentsPlaceholder": "np. Trening piłkarski, Trening siłowy, Wywyżywienie, Psycho­logia",
+    "componentsPlaceholder": "np. Trening piłkarski, Trening siłowy, Wyżywienie, Psycho­logia",
     "goals": "Cele treningowe",
     "goalsPlaceholder": "Co chcesz osiągnąć dzięki periodyzowanemu planowi treningowemu?",
     "cancel": "Anuluj",
@@ -1074,7 +1074,7 @@
     "topics": {
       "chooseTopics": "Wybierz swoje tematy",
       "atLeastOne": "Wybierz co najmniej jeden temat",
-      "nutrition": "Wywyżywienie",
+      "nutrition": "Wyżywienie",
       "performance": "Wydolność",
       "psychology": "Psychologia",
       "topicsHelp": "Codziennie otrzymasz jedną wskazówkę, rotacyjnie z wybranych tematów."
@@ -1864,7 +1864,7 @@
       ]
     },
     "nutrition": {
-      "heading": "Wywyżywienie sportowe — Nasz proces",
+      "heading": "Wyżywienie sportowe — Nasz proces",
       "sub": "Zindywidualizowany coaching wyżywieniowy w Monachium — praktyczne strategie pasujące do twojego treningu, regeneracji i harmonogramu startów.",
       "srOnly": "Nasz coaching wyżywieniowy w Monachium pomaga sportowcom poprawić regenerację, wydolność i długoterminowy rozwój poprzez indywidualne strategie wyżywieniowe. Skupiamy się na dostępności energii, nawodnieniu, spożyciu białka, tankowaniu węglowodanów, żywieniu regeneracyjnym i zdrowym składzie ciała, aby zmaksymalizować wydolność.",
       "items": [
