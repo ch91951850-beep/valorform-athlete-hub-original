@@ -69,8 +69,8 @@ serve(async (req) => {
         status: 401, headers: { "Content-Type": "application/json" },
       });
     }
-    if (!RESEND_API_KEY) {
-      return new Response(JSON.stringify({ error: "RESEND_API_KEY missing" }), { status: 500 });
+    if (!RESEND_API_KEY || !LOVABLE_API_KEY) {
+      return new Response(JSON.stringify({ error: "Resend gateway not configured" }), { status: 500 });
     }
 
     const dryRun = url.searchParams.get("dryRun") === "1";
