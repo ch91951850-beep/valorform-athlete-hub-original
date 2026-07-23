@@ -93,7 +93,7 @@ export const NewsletterPopover = () => {
     try {
       const { error: dbError } = await supabase
         .from("newsletter_subscribers")
-        .insert({ email: validatedEmail, topics });
+        .insert({ email: validatedEmail, topics, language: i18n.language });
 
       if (dbError) {
         if (dbError.code === "23505") {
@@ -113,11 +113,7 @@ export const NewsletterPopover = () => {
         setIsLoading(false);
         return;
       }
-
-      const { error: emailError } = await supabase.functions.invoke("send-newsletter-confirmation", {
-        body: { email: validatedEmail, language: i18n.language, topics },
-      });
-      if (emailError) console.error("Error sending confirmation email");
+      // Welcome + first-tip emails fire automatically via the newsletter_send_welcome DB trigger.
 
       setIsSubscribed(true);
       setEmail("");
