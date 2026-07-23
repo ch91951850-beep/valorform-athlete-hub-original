@@ -1,0 +1,1 @@
+REVOKE EXECUTE ON FUNCTION public.newsletter_send_welcome() FROM PUBLIC, anon, authenticated;
