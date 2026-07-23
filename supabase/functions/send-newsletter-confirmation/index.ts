@@ -10,7 +10,9 @@ import {
 } from "../_shared/newsletter-tips.ts";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
-const FROM = "Valorform <onboarding@resend.dev>";
+const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
+const RESEND_GATEWAY_URL = "https://connector-gateway.lovable.dev/resend/emails";
+const FROM = "Valorform <newsletter@valorform.com>";
 const BASE_URL = "https://valorform.com";
 
 const ALLOWED_ORIGINS = [
