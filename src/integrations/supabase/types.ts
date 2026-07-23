@@ -213,6 +213,7 @@ export type Database = {
           email: string
           id: string
           is_confirmed: boolean
+          language: string
           last_topic_sent: string | null
           manage_token: string
           topics: string[]
@@ -225,6 +226,7 @@ export type Database = {
           email: string
           id?: string
           is_confirmed?: boolean
+          language?: string
           last_topic_sent?: string | null
           manage_token?: string
           topics?: string[]
@@ -237,6 +239,7 @@ export type Database = {
           email?: string
           id?: string
           is_confirmed?: boolean
+          language?: string
           last_topic_sent?: string | null
           manage_token?: string
           topics?: string[]
