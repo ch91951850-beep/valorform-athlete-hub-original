@@ -29,9 +29,13 @@ function manageUrl(token: string | null, email: string): string {
 async function sendOne(to: string, topic: Topic, tip: { title: string; body: string }, token: string | null) {
   const html = buildTipHtml(topic, tip, unsubUrl(token, to), manageUrl(token, to));
   const subject = `${TOPIC_EMOJI[topic]} ${tip.title}`;
-  const res = await fetch("https://api.resend.com/emails", {
+  const res = await fetch(RESEND_GATEWAY_URL, {
     method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${RESEND_API_KEY}` },
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${LOVABLE_API_KEY}`,
+      "X-Connection-Api-Key": RESEND_API_KEY ?? "",
+    },
     body: JSON.stringify({ from: FROM, to: [to], subject, html }),
   });
   if (!res.ok) {
