@@ -8,6 +8,8 @@ import {
 } from "../_shared/newsletter-tips.ts";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
+const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
+const RESEND_GATEWAY_URL = "https://connector-gateway.lovable.dev/resend/emails";
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const FROM = "Valorform <newsletter@valorform.com>";
@@ -27,9 +29,13 @@ function manageUrl(token: string | null, email: string): string {
 async function sendOne(to: string, topic: Topic, tip: { title: string; body: string }, token: string | null) {
   const html = buildTipHtml(topic, tip, unsubUrl(token, to), manageUrl(token, to));
   const subject = `${TOPIC_EMOJI[topic]} ${tip.title}`;
-  const res = await fetch("https://api.resend.com/emails", {
+  const res = await fetch(RESEND_GATEWAY_URL, {
     method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${RESEND_API_KEY}` },
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${LOVABLE_API_KEY}`,
+      "X-Connection-Api-Key": RESEND_API_KEY ?? "",
+    },
     body: JSON.stringify({ from: FROM, to: [to], subject, html }),
   });
   if (!res.ok) {
@@ -63,8 +69,8 @@ serve(async (req) => {
         status: 401, headers: { "Content-Type": "application/json" },
       });
     }
-    if (!RESEND_API_KEY) {
-      return new Response(JSON.stringify({ error: "RESEND_API_KEY missing" }), { status: 500 });
+    if (!RESEND_API_KEY || !LOVABLE_API_KEY) {
+      return new Response(JSON.stringify({ error: "Resend gateway not configured" }), { status: 500 });
     }
 
     const dryRun = url.searchParams.get("dryRun") === "1";

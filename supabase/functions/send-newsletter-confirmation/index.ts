@@ -10,7 +10,9 @@ import {
 } from "../_shared/newsletter-tips.ts";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
-const FROM = "Valorform <onboarding@resend.dev>";
+const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
+const RESEND_GATEWAY_URL = "https://connector-gateway.lovable.dev/resend/emails";
+const FROM = "Valorform <newsletter@valorform.com>";
 const BASE_URL = "https://valorform.com";
 
 const ALLOWED_ORIGINS = [
@@ -54,13 +56,22 @@ const FIRST_TIP_HINT: Record<Lang, string> = {
 };
 
 async function resendSend(to: string, subject: string, html: string) {
-  const res = await fetch("https://api.resend.com/emails", {
+  const res = await fetch(RESEND_GATEWAY_URL, {
     method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${RESEND_API_KEY}` },
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${LOVABLE_API_KEY}`,
+      "X-Connection-Api-Key": RESEND_API_KEY ?? "",
+    },
     body: JSON.stringify({ from: FROM, to: [to], subject, html }),
   });
   const ok = res.ok;
-  await res.text().catch(() => "");
+  if (!ok) {
+    const body = await res.text().catch(() => "");
+    console.error("[NEWSLETTER] Resend gateway error", res.status, body.slice(0, 300));
+  } else {
+    await res.text().catch(() => "");
+  }
   return { ok, status: res.status };
 }
 
