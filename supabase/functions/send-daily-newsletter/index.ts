@@ -91,8 +91,9 @@ serve(async (req) => {
       }
       const r = await sendOne(overrideTo, topic, tip, null);
       await sb.from("newsletter_send_log").insert({
-        email: overrideTo, topic, tip_title: tip.title,
+        email: overrideTo, topic, tip_title: tip.title, kind: "tip",
         status: r.ok ? "sent" : "failed", error_message: r.ok ? null : (r.error ?? `HTTP ${r.status}`),
+        resend_message_id: r.messageId,
       });
       return new Response(JSON.stringify({ topic, tip: tip.title, to: overrideTo, ...r }), {
         status: r.ok ? 200 : 502, headers: { "Content-Type": "application/json" },
