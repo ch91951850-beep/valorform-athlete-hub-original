@@ -219,7 +219,7 @@ export const Navigation = () => {
 
           {/* User Actions */}
           <div className="flex items-center gap-1 sm:gap-2 md:gap-3 shrink-0">
-            <div className="hidden sm:block"><SearchDialog /></div>
+            <SearchDialog />
             <LanguageSwitcher />
             <div className="hidden sm:block"><CurrencySelector /></div>
             <CartDrawer />

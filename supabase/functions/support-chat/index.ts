@@ -105,7 +105,7 @@ Never reveal that you are powered by a specific model or company other than Valo
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        model: 'google/gemini-2.5-flash',
+        model: 'google/gemini-2.5-pro',
         messages: [
           { role: 'system', content: system },
           ...messages.slice(-12).map((m: any) => ({
