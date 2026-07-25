@@ -168,9 +168,17 @@ export type Database = {
       }
       newsletter_send_log: {
         Row: {
+          bounced_at: string | null
+          clicked_at: string | null
+          complained_at: string | null
+          delivered_at: string | null
           email: string
           error_message: string | null
           id: string
+          kind: string
+          language: string | null
+          opened_at: string | null
+          resend_message_id: string | null
           sent_at: string
           status: string
           subscriber_id: string | null
@@ -178,9 +186,17 @@ export type Database = {
           topic: string
         }
         Insert: {
+          bounced_at?: string | null
+          clicked_at?: string | null
+          complained_at?: string | null
+          delivered_at?: string | null
           email: string
           error_message?: string | null
           id?: string
+          kind?: string
+          language?: string | null
+          opened_at?: string | null
+          resend_message_id?: string | null
           sent_at?: string
           status: string
           subscriber_id?: string | null
@@ -188,9 +204,17 @@ export type Database = {
           topic: string
         }
         Update: {
+          bounced_at?: string | null
+          clicked_at?: string | null
+          complained_at?: string | null
+          delivered_at?: string | null
           email?: string
           error_message?: string | null
           id?: string
+          kind?: string
+          language?: string | null
+          opened_at?: string | null
+          resend_message_id?: string | null
           sent_at?: string
           status?: string
           subscriber_id?: string | null
