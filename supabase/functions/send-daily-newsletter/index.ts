@@ -127,8 +127,10 @@ serve(async (req) => {
       const r = await sendOne(s.email, subTopic, subTip, s.manage_token ?? null);
       await sb.from("newsletter_send_log").insert({
         subscriber_id: s.id, email: s.email, topic: subTopic, tip_title: subTip.title,
+        kind: "tip", language: (s as { language?: string }).language ?? null,
         status: r.ok ? "sent" : "failed",
         error_message: r.ok ? null : (r.error ?? `HTTP ${r.status}`),
+        resend_message_id: r.messageId,
       });
       if (r.ok) {
         sent++;
