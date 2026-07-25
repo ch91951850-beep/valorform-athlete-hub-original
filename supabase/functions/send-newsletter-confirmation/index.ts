@@ -65,15 +65,49 @@ async function resendSend(to: string, subject: string, html: string) {
     },
     body: JSON.stringify({ from: FROM, to: [to], subject, html }),
   });
-  const ok = res.ok;
-  if (!ok) {
-    const body = await res.text().catch(() => "");
-    console.error("[NEWSLETTER] Resend gateway error", res.status, body.slice(0, 300));
-  } else {
-    await res.text().catch(() => "");
+  const raw = await res.text().catch(() => "");
+  if (!res.ok) {
+    console.error("[NEWSLETTER] Resend gateway error", res.status, raw.slice(0, 300));
+    return { ok: false, status: res.status, messageId: null as string | null, error: raw.slice(0, 300) };
   }
-  return { ok, status: res.status };
+  let messageId: string | null = null;
+  try { messageId = (JSON.parse(raw) as { id?: string }).id ?? null; } catch { /* ignore */ }
+  return { ok: true, status: res.status, messageId, error: null as string | null };
 }
+
+function buildWelcomeHtml(lang: Lang, selectedTopics: Topic[], manageLink: string, unsubLink: string): string {
+  const t = newsletter[lang];
+  const topicListHtml = selectedTopics.length
+    ? `<p><strong>${YOU_SELECTED[lang]}</strong></p><ul>${
+        selectedTopics.map((topic) =>
+          `<li>${TOPIC_EMOJI[topic]} ${TOPIC_LABEL_I18N[lang][topic]}</li>`,
+        ).join("")
+      }</ul><p>${FIRST_TIP_HINT[lang]}</p>`
+    : "";
+  return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><style>
+    body{font-family:Arial,sans-serif;line-height:1.6;color:#333}
+    .container{max-width:600px;margin:0 auto;padding:20px}
+    .header{background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;padding:30px;text-align:center;border-radius:10px 10px 10px 0}
+    .content{background:#f9fafb;padding:30px;border-radius:0 0 10px 10px}
+    .highlight{color:#f97316;font-weight:bold}
+    .footer{text-align:center;margin-top:20px;color:#666;font-size:12px}
+  </style></head><body><div class="container">
+    <div class="header"><h1>${t.heading} 🏆</h1></div>
+    <div class="content">
+      <p>${t.hi}</p><p>${t.thanks}</p>
+      ${topicListHtml}
+      <p>${t.cadence}</p>
+      <p>${t.closing}<br><span class="highlight">${t.team}</span></p>
+      <hr style="border:none;border-top:1px solid #e2e8f0;margin:24px 0">
+      <p style="font-size:12px;color:#94a3b8;line-height:1.5">
+        <a href="${manageLink}" style="color:#ea580c">Manage topics</a> ·
+        <a href="${unsubLink}" style="color:#ea580c">Unsubscribe</a>
+      </p>
+    </div>
+    <div class="footer"><p>© ${new Date().getFullYear()} Valorform. ${t.rights}</p></div>
+  </div></body></html>`;
+}
+
 
 const handler = async (req: Request): Promise<Response> => {
   const origin = req.headers.get("origin");
