@@ -38,13 +38,15 @@ async function sendOne(to: string, topic: Topic, tip: { title: string; body: str
     },
     body: JSON.stringify({ from: FROM, to: [to], subject, html }),
   });
+  const raw = await res.text().catch(() => "");
   if (!res.ok) {
-    const text = await res.text().catch(() => "");
-    return { ok: false, status: res.status, error: text.slice(0, 300) };
+    return { ok: false, status: res.status, error: raw.slice(0, 300), messageId: null as string | null };
   }
-  await res.text();
-  return { ok: true, status: res.status };
+  let messageId: string | null = null;
+  try { messageId = (JSON.parse(raw) as { id?: string }).id ?? null; } catch { /* ignore */ }
+  return { ok: true, status: res.status, messageId };
 }
+
 
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok");
@@ -89,8 +91,9 @@ serve(async (req) => {
       }
       const r = await sendOne(overrideTo, topic, tip, null);
       await sb.from("newsletter_send_log").insert({
-        email: overrideTo, topic, tip_title: tip.title,
+        email: overrideTo, topic, tip_title: tip.title, kind: "tip",
         status: r.ok ? "sent" : "failed", error_message: r.ok ? null : (r.error ?? `HTTP ${r.status}`),
+        resend_message_id: r.messageId,
       });
       return new Response(JSON.stringify({ topic, tip: tip.title, to: overrideTo, ...r }), {
         status: r.ok ? 200 : 502, headers: { "Content-Type": "application/json" },
@@ -99,7 +102,7 @@ serve(async (req) => {
 
     const { data: subs, error } = await sb
       .from("newsletter_subscribers")
-      .select("id,email,topics,topics_sent_count,manage_token")
+      .select("id,email,topics,topics_sent_count,manage_token,language")
       .eq("is_confirmed", true)
       .is("unsubscribed_at", null);
     if (error) throw error;
@@ -124,8 +127,10 @@ serve(async (req) => {
       const r = await sendOne(s.email, subTopic, subTip, s.manage_token ?? null);
       await sb.from("newsletter_send_log").insert({
         subscriber_id: s.id, email: s.email, topic: subTopic, tip_title: subTip.title,
+        kind: "tip", language: (s as { language?: string }).language ?? null,
         status: r.ok ? "sent" : "failed",
         error_message: r.ok ? null : (r.error ?? `HTTP ${r.status}`),
+        resend_message_id: r.messageId,
       });
       if (r.ok) {
         sent++;
