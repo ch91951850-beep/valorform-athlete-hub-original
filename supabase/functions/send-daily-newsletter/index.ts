@@ -38,13 +38,15 @@ async function sendOne(to: string, topic: Topic, tip: { title: string; body: str
     },
     body: JSON.stringify({ from: FROM, to: [to], subject, html }),
   });
+  const raw = await res.text().catch(() => "");
   if (!res.ok) {
-    const text = await res.text().catch(() => "");
-    return { ok: false, status: res.status, error: text.slice(0, 300) };
+    return { ok: false, status: res.status, error: raw.slice(0, 300), messageId: null as string | null };
   }
-  await res.text();
-  return { ok: true, status: res.status };
+  let messageId: string | null = null;
+  try { messageId = (JSON.parse(raw) as { id?: string }).id ?? null; } catch { /* ignore */ }
+  return { ok: true, status: res.status, messageId };
 }
+
 
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok");
