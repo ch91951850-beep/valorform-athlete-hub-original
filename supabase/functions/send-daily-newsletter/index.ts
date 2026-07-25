@@ -102,7 +102,7 @@ serve(async (req) => {
 
     const { data: subs, error } = await sb
       .from("newsletter_subscribers")
-      .select("id,email,topics,topics_sent_count,manage_token")
+      .select("id,email,topics,topics_sent_count,manage_token,language")
       .eq("is_confirmed", true)
       .is("unsubscribed_at", null);
     if (error) throw error;
