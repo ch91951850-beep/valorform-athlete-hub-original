@@ -115,6 +115,7 @@ const PAGES: Record<string, LocalPage> = {
 };
 
 export default function LocalLanding({ slug }: { slug: keyof typeof PAGES }) {
+  const { t } = useTranslation();
   const p = PAGES[slug];
   if (!p) return null;
 
