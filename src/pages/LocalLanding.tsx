@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import { ServiceFaq } from "@/components/ServiceFaq";
+import { useTranslation } from "react-i18next";
 
 type LocalPage = {
   slug: string;
