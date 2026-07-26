@@ -88,9 +88,11 @@ function mount(slug: LocalSlug) {
   );
 }
 
-/** Visible text with the German long-form body (lang="de") stripped out. */
+/** Visible article-scope text with the German long-form body (lang="de") stripped out.
+ *  Shared chrome (Navigation/Footer) is audited separately by footer.locale.test.tsx. */
 function labelText(container: HTMLElement): string {
-  const clone = container.cloneNode(true) as HTMLElement;
+  const scope = (container.querySelector("article") ?? container) as HTMLElement;
+  const clone = scope.cloneNode(true) as HTMLElement;
   clone.querySelectorAll('[lang="de"]').forEach((n) => n.remove());
   return clone.textContent ?? "";
 }
