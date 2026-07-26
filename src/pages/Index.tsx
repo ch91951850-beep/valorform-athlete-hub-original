@@ -543,9 +543,10 @@ const Index = () => {
           </nav>
           <p className="text-xs text-muted-foreground mt-6">
             {t("exploreServices.localHeader")}{" "}
-            <Link to="/leistungsdiagnostik-trudering" className="underline hover:text-primary">Leistungsdiagnostik Trudering</Link>{" · "}
-            <Link to="/vo2max-test-riem" className="underline hover:text-primary">VO2max Test Riem</Link>{" · "}
-            <Link to="/personal-trainer-muenchen-ost" className="underline hover:text-primary">Personal Trainer München Ost</Link>
+            <Link to="/leistungsdiagnostik-trudering" className="underline hover:text-primary">{t("footer.localOffers.trudering")}</Link>{" · "}
+            <Link to="/vo2max-test-riem" className="underline hover:text-primary">{t("footer.localOffers.vo2Riem")}</Link>{" · "}
+            <Link to="/personal-trainer-muenchen-ost" className="underline hover:text-primary">{t("footer.localOffers.trainerEast")}</Link>
+
           </p>
         </div>
       </section>
