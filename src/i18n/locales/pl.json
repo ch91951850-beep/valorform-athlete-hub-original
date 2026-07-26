@@ -2094,5 +2094,55 @@
     "step3Label": "Krok 3",
     "step3Title": "Konsultacja danych wydolnościowych",
     "step3Body": "Wspólna interpretacja twoich spersonalizowanych wykresów metabolicznych, stref treningowych i dalszych kroków."
+  },
+  "localLanding": {
+    "breadcrumbHome": "Strona główna",
+    "breadcrumbAria": "Ścieżka nawigacji",
+    "ctaConsult": "Umów bezpłatną konsultację",
+    "ctaVo2": "Zarezerwuj test VO2 max",
+    "ctaLactate": "Zarezerwuj test mleczanowy",
+    "faqTitle": "Najczęściej zadawane pytania",
+    "moreLocal": "Więcej ofert lokalnych:",
+    "pages": {
+      "truderingDiagnostics": {
+        "neighborhood": "Trudering",
+        "title": "Diagnostyka wydolnościowa Trudering — VO2 max i mleczan | Valorform",
+        "description": "Diagnostyka wydolnościowa w Monachium-Trudering: VO2 max, test mleczanowy i analiza składu ciała dla amatorów, biegaczy i piłkarzy.",
+        "h1": "Diagnostyka wydolnościowa Trudering — nauka o sporcie dla amatorów i sportowców",
+        "intro": "Tuż obok dzielnicy Trudering we wschodnim Monachium Valorform oferuje laboratoryjną diagnostykę wydolnościową dla ambitnych amatorów, biegaczy, piłkarzy i zawodników wytrzymałościowych. Trenujesz na podstawie realnych danych, nie przeczuć.",
+        "faq1q": "Jak daleko jest Valorform od Trudering?",
+        "faq1a": "Nasze studio znajduje się przy Ingeborg-Bachmann-Strasse, 81829 Monachium, we wschodnim Monachium, kilka minut od Trudering i Riem.",
+        "faq2q": "Dla kogo jest diagnostyka wydolnościowa w Trudering?",
+        "faq2a": "Dla biegaczy, piłkarzy amatorów, triathlonistów i wszystkich, którzy chcą trenować na podstawie danych — również dla początkujących.",
+        "faq3q": "Ile kosztuje test VO2 max w Valorform?",
+        "faq3a": "Pojedynczy test VO2 max kosztuje 149 €, test mleczanowy 129 €. Pakiet łączony to 229 € wraz z analizą i strefami treningowymi."
+      },
+      "vo2Riem": {
+        "neighborhood": "Riem",
+        "title": "Test VO2 max Riem — diagnostyka wytrzymałości dla biegaczy | Valorform",
+        "description": "Test VO2 max w Monachium-Riem: zmierz maksymalny pobór tlenu, wyznacz strefy treningowe i popraw wytrzymałość naukowo.",
+        "h1": "Test VO2 max Riem — naukowy pomiar maksymalnego poboru tlenu",
+        "intro": "W Monachium-Riem wielu biegaczy trenuje w Riemer Park, a ambitni amatorzy grają w lokalnych klubach Messestadt. Test VO2 max w Valorform zamienia ten trening w plan oparty na danych.",
+        "faq1q": "Gdzie dokładnie odbywa się test VO2 max w Riem?",
+        "faq1a": "W naszym studiu przy Ingeborg-Bachmann-Strasse, 81829 Monachium — kilka minut od Messestadt Riem i Riemer Park.",
+        "faq2q": "Jak często powtarzać test VO2 max?",
+        "faq2a": "Zalecamy powtórkę co 8–12 tygodni, aby obiektywnie widzieć postęp i aktualizować strefy treningowe.",
+        "faq3q": "Jaki wynik VO2 max jest dobry dla biegacza amatora?",
+        "faq3a": "Nietrenujący mężczyźni mają 30–40 ml/kg/min, kobiety 25–35. Ambitni amatorzy osiągają 45–55, elita ponad 70."
+      },
+      "trainerEast": {
+        "neighborhood": "Monachium Wschód",
+        "title": "Trener personalny Monachium Wschód — coaching naukowy | Valorform",
+        "description": "Trening personalny w Monachium Wschód: coaching 1:1, periodyzowane plany treningowe i diagnostyka wydolnościowa dla amatorów, biegaczy i piłkarzy.",
+        "h1": "Trener personalny Monachium Wschód — coaching 1:1 oparty na danych",
+        "intro": "Valorform to Twój trener personalny we wschodnim Monachium. Łączymy diagnostykę sportową z periodyzowanym coachingiem 1:1 — mierzalny postęp zamiast szablonowych planów.",
+        "faq1q": "Gdzie odbywają się treningi z Valorform we wschodnim Monachium?",
+        "faq1a": "W naszym studiu przy Ingeborg-Bachmann-Strasse, 81829 Monachium, na świeżym powietrzu w parkach wschodniego Monachium lub online.",
+        "faq2q": "Ile kosztuje trening personalny w Valorform?",
+        "faq2a": "Trening personalny zaczyna się od 75 € za sesję. Oferujemy też periodyzowane pakiety miesięczne i pakiety elite z diagnostyką.",
+        "faq3q": "Czy mogę zacząć jako początkujący?",
+        "faq3a": "Tak. Każdy plan dopasowujemy do Twojego obecnego poziomu, doświadczenia i celów."
+      }
+    }
   }
 }

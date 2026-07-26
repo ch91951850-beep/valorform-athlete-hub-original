@@ -2094,5 +2094,55 @@
     "step3Label": "Schritt 3",
     "step3Title": "Leistungsdaten-Beratung",
     "step3Body": "Gemeinsame Auswertung deiner individuellen Stoffwechselkurven, Trainingszonen und der nächsten Schritte."
+  },
+  "localLanding": {
+    "breadcrumbHome": "Startseite",
+    "breadcrumbAria": "Brotkrumen-Navigation",
+    "ctaConsult": "Kostenloses Erstgespräch anfragen",
+    "ctaVo2": "VO2max Test buchen",
+    "ctaLactate": "Laktattest buchen",
+    "faqTitle": "Häufig gestellte Fragen",
+    "moreLocal": "Weitere lokale Angebote:",
+    "pages": {
+      "truderingDiagnostics": {
+        "neighborhood": "Trudering",
+        "title": "Leistungsdiagnostik Trudering — VO2max & Laktattest | Valorform",
+        "description": "Sportwissenschaftliche Leistungsdiagnostik in München-Trudering: VO2max, Laktatstufentest und Körperanalyse für Amateurathleten, Läufer und Fußballer.",
+        "h1": "Leistungsdiagnostik Trudering — Sportwissenschaft für Amateure & Athleten",
+        "intro": "Valorform bietet in unmittelbarer Nähe zu Trudering, München-Ost, eine laborbasierte Leistungsdiagnostik für ambitionierte Freizeitsportler, Läufer, Fußballer und Ausdauerathleten. Statt Bauchgefühl trainierst du auf Basis realer physiologischer Daten.",
+        "faq1q": "Wie weit ist Valorform von Trudering entfernt?",
+        "faq1a": "Unser Studio liegt in der Ingeborg-Bachmann-Straße, 81829 München, direkt im Münchner Osten und wenige Minuten von Trudering, Riem und Waldtrudering entfernt.",
+        "faq2q": "Für wen ist die Leistungsdiagnostik in Trudering geeignet?",
+        "faq2a": "Für Läufer, Amateurfußballer, Triathleten und alle Freizeitsportler, die auf Basis echter Daten trainieren wollen — auch für Einsteiger.",
+        "faq3q": "Was kostet ein VO2max-Test bei Valorform?",
+        "faq3a": "Ein einzelner VO2max-Test kostet 149 €, ein Laktatstufentest 129 €. Als Kombi-Diagnostik zahlst du 229 € inklusive Auswertung und Trainingszonen."
+      },
+      "vo2Riem": {
+        "neighborhood": "Riem",
+        "title": "VO2max Test Riem — Ausdauerdiagnostik für Läufer | Valorform",
+        "description": "VO2max Test in München-Riem: maximale Sauerstoffaufnahme messen, Trainingszonen definieren, Ausdauer wissenschaftlich verbessern.",
+        "h1": "VO2max Test Riem — Deine maximale Sauerstoffaufnahme wissenschaftlich messen",
+        "intro": "In München-Riem trainieren viele Läufer im Riemer Park und ambitionierte Amateurathleten in den Sportvereinen der Messestadt. Ein VO2max-Test bei Valorform verwandelt dieses Training in einen datengetriebenen Plan.",
+        "faq1q": "Wo genau findet der VO2max Test in Riem statt?",
+        "faq1a": "Der Test findet in unserem Studio in der Ingeborg-Bachmann-Straße, 81829 München statt — wenige Minuten von der Messestadt Riem und dem Riemer Park entfernt.",
+        "faq2q": "Wie oft sollte ich meinen VO2max testen lassen?",
+        "faq2a": "Wir empfehlen einen Retest alle 8–12 Wochen, damit du Fortschritte objektiv siehst und deine Trainingszonen aktuell bleiben.",
+        "faq3q": "Was ist ein guter VO2max-Wert für einen Amateurläufer?",
+        "faq3a": "Untrainierte Männer liegen bei 30–40 ml/kg/min, Frauen bei 25–35. Ambitionierte Amateure erreichen 45–55, Eliteathleten über 70."
+      },
+      "trainerEast": {
+        "neighborhood": "München Ost",
+        "title": "Personal Trainer München Ost — Wissenschaftliches Coaching | Valorform",
+        "description": "Personal Training in München-Ost: 1:1 Coaching, periodisierte Trainingspläne, Leistungsdiagnostik. Für Amateurathleten, Läufer und Fußballer.",
+        "h1": "Personal Trainer München Ost — Datengetriebenes 1:1 Coaching",
+        "intro": "Valorform ist dein Personal Trainer im Münchner Osten. Wir kombinieren sportwissenschaftliche Leistungsdiagnostik mit periodisiertem 1:1 Coaching — für messbare Fortschritte statt Standardpläne.",
+        "faq1q": "Wo trainiert man mit Valorform im Münchner Osten?",
+        "faq1a": "In unserem Studio in der Ingeborg-Bachmann-Straße, 81829 München, im Freien in Parks im Münchner Osten oder online per Videocoaching.",
+        "faq2q": "Was kostet Personal Training bei Valorform?",
+        "faq2a": "Personal Training startet ab 75 € pro Einheit. Dazu gibt es periodisierte Monatspakete und Elite-Pakete mit inkludierter Diagnostik.",
+        "faq3q": "Kann ich als Anfänger direkt starten?",
+        "faq3a": "Ja. Jeder Plan wird an dein aktuelles Leistungsniveau, deine Erfahrung und deine Ziele individuell angepasst."
+      }
+    }
   }
 }
