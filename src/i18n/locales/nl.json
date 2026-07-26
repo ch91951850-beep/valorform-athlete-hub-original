@@ -2094,5 +2094,55 @@
     "step3Label": "Stap 3",
     "step3Title": "Prestatiedata-consult",
     "step3Body": "Samen je persoonlijke metabole grafieken, trainingszones en de volgende stappen doornemen."
+  },
+  "localLanding": {
+    "breadcrumbHome": "Home",
+    "breadcrumbAria": "Kruimelpad",
+    "ctaConsult": "Vraag een gratis kennismaking aan",
+    "ctaVo2": "Boek een VO2max-test",
+    "ctaLactate": "Boek een lactaattest",
+    "faqTitle": "Veelgestelde vragen",
+    "moreLocal": "Meer lokaal aanbod:",
+    "pages": {
+      "truderingDiagnostics": {
+        "neighborhood": "Trudering",
+        "title": "Prestatiediagnostiek Trudering — VO2max & lactaat | Valorform",
+        "description": "Sportwetenschappelijke prestatiediagnostiek in München-Trudering: VO2max, lactaattest en lichaamsanalyse voor amateurs, hardlopers en voetballers.",
+        "h1": "Prestatiediagnostiek Trudering — sportwetenschap voor amateurs en atleten",
+        "intro": "Vlak bij Trudering in München-Oost biedt Valorform labgebaseerde prestatiediagnostiek voor ambitieuze recreanten, hardlopers, voetballers en duursporters. Je traint op echte fysiologische data in plaats van op gevoel.",
+        "faq1q": "Hoe ver ligt Valorform van Trudering?",
+        "faq1a": "Onze studio staat aan de Ingeborg-Bachmann-Strasse, 81829 München, in München-Oost en op enkele minuten van Trudering en Riem.",
+        "faq2q": "Voor wie is prestatiediagnostiek in Trudering bedoeld?",
+        "faq2a": "Voor hardlopers, amateurvoetballers, triatleten en iedere sporter die op basis van echte data wil trainen — ook beginners.",
+        "faq3q": "Wat kost een VO2max-test bij Valorform?",
+        "faq3a": "Een losse VO2max-test kost € 149 en een lactaattest € 129. De combinatie kost € 229, inclusief analyse en trainingszones."
+      },
+      "vo2Riem": {
+        "neighborhood": "Riem",
+        "title": "VO2max-test Riem — duurdiagnostiek voor hardlopers | Valorform",
+        "description": "VO2max-test in München-Riem: meet je maximale zuurstofopname, bepaal je trainingszones en verbeter je uithoudingsvermogen wetenschappelijk.",
+        "h1": "VO2max-test Riem — meet je maximale zuurstofopname wetenschappelijk",
+        "intro": "In München-Riem trainen veel hardlopers in het Riemer Park en spelen ambitieuze amateurs bij de clubs rond Messestadt. Een VO2max-test bij Valorform maakt van die training een datagedreven plan.",
+        "faq1q": "Waar vindt de VO2max-test in Riem plaats?",
+        "faq1a": "In onze studio aan de Ingeborg-Bachmann-Strasse, 81829 München — enkele minuten van Messestadt Riem en het Riemer Park.",
+        "faq2q": "Hoe vaak moet ik mijn VO2max opnieuw laten testen?",
+        "faq2a": "Wij adviseren een hertest elke 8–12 weken, zodat vooruitgang meetbaar blijft en je zones actueel zijn.",
+        "faq3q": "Wat is een goede VO2max voor een amateurhardloper?",
+        "faq3a": "Ongetrainde mannen zitten op 30–40 ml/kg/min en vrouwen op 25–35. Ambitieuze amateurs halen 45–55, topduursporters boven 70."
+      },
+      "trainerEast": {
+        "neighborhood": "München Oost",
+        "title": "Personal trainer München Oost — wetenschappelijke coaching | Valorform",
+        "description": "Personal training in München-Oost: 1-op-1 coaching, geperiodiseerde trainingsplannen en prestatiediagnostiek voor amateurs, hardlopers en voetballers.",
+        "h1": "Personal trainer München Oost — datagedreven 1-op-1 coaching",
+        "intro": "Valorform is jouw personal trainer in München-Oost. Wij combineren sportwetenschappelijke diagnostiek met geperiodiseerde 1-op-1 coaching — meetbare vooruitgang in plaats van standaardschema's.",
+        "faq1q": "Waar train je met Valorform in München-Oost?",
+        "faq1a": "In onze studio aan de Ingeborg-Bachmann-Strasse, 81829 München, buiten in de parken van München-Oost of online via videocoaching.",
+        "faq2q": "Wat kost personal training bij Valorform?",
+        "faq2a": "Personal training start vanaf € 75 per sessie, met daarnaast geperiodiseerde maandpakketten en elite-pakketten inclusief diagnostiek.",
+        "faq3q": "Kan ik als beginner meteen starten?",
+        "faq3a": "Ja. Elk plan wordt afgestemd op jouw huidige niveau, ervaring en doelen."
+      }
+    }
   }
 }
