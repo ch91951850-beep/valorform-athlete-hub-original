@@ -188,12 +188,12 @@ export default function LocalLanding({ slug }: { slug: keyof typeof PAGES }) {
           </div>
 
           <div className="text-sm text-muted-foreground border-t border-border pt-6">
-            <p className="mb-2 font-semibold text-foreground">Weitere lokale Angebote:</p>
+            <p className="mb-2 font-semibold text-foreground">{t("footer.localOffersTitle")}</p>
             <ul className="flex flex-wrap gap-x-4 gap-y-2">
-              <li><Link to="/leistungsdiagnostik-trudering" className="hover:text-primary underline-offset-4 hover:underline">Leistungsdiagnostik Trudering</Link></li>
-              <li><Link to="/vo2max-test-riem" className="hover:text-primary underline-offset-4 hover:underline">VO2max Test Riem</Link></li>
-              <li><Link to="/personal-trainer-muenchen-ost" className="hover:text-primary underline-offset-4 hover:underline">Personal Trainer München Ost</Link></li>
-              <li><Link to="/personal-trainer-munich" className="hover:text-primary underline-offset-4 hover:underline">Personal Trainer Munich</Link></li>
+              <li><Link to="/leistungsdiagnostik-trudering" className="hover:text-primary underline-offset-4 hover:underline">{t("footer.localOffers.trudering")}</Link></li>
+              <li><Link to="/vo2max-test-riem" className="hover:text-primary underline-offset-4 hover:underline">{t("footer.localOffers.vo2Riem")}</Link></li>
+              <li><Link to="/personal-trainer-muenchen-ost" className="hover:text-primary underline-offset-4 hover:underline">{t("footer.localOffers.trainerEast")}</Link></li>
+              <li><Link to="/personal-trainer-munich" className="hover:text-primary underline-offset-4 hover:underline">{t("footer.localOffers.trainerMunich")}</Link></li>
             </ul>
           </div>
         </div>
