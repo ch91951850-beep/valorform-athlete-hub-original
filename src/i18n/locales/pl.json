@@ -2144,5 +2144,28 @@
         "faq3a": "Tak. Każdy plan dopasowujemy do Twojego obecnego poziomu, doświadczenia i celów."
       }
     }
+  },
+  "blog": {
+    "metaTitle": "Poradniki treningowe i żywieniowe | Valorform Monachium",
+    "metaDescription": "Oparte na badaniach poradniki o VO2 max, progu mleczanowym i żywieniu sportowym od trenerów Valorform w Monachium.",
+    "heading": "Poradniki i baza wiedzy",
+    "intro": "Praktyczne, oparte na dowodach artykuły o diagnostyce wydolności, treningu wytrzymałościowym i żywieniu sportowym — pisane przez trenerów, którzy wykonują testy.",
+    "categoriesTitle": "Kategorie",
+    "allArticles": "Wszystkie artykuły",
+    "popularTitle": "Popularne artykuły",
+    "servicesTitle": "Powiązane usługi",
+    "readMore": "Czytaj poradnik",
+    "readingTime": "{{minutes}} min czytania",
+    "shareTitle": "Udostępnij ten artykuł",
+    "shareOn": "Udostępnij na {{network}}",
+    "relatedTitle": "Powiązane artykuły",
+    "recommendedTitle": "Polecane materiały",
+    "navLabel": "Poradniki",
+    "categories": {
+      "performance": "Wydolność",
+      "diagnostics": "Diagnostyka",
+      "nutrition": "Wyżywienie",
+      "general": "Ogólne"
+    }
   }
 }

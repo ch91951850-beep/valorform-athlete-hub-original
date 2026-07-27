@@ -31,6 +31,41 @@ interface Route {
 
 const ROUTES: Route[] = [
   {
+    path: "/blog",
+    title: "Training & Nutrition Resources | Valorform Munich",
+    description:
+      "Evidence-based guides on VO2 max, lactate threshold training and sports nutrition from Valorform's performance coaches in Munich.",
+    h1: "Resources & Training Guides",
+    body: "Practical, evidence-based articles from the Valorform performance coaches in Munich: how to improve your VO2 max, how lactate thresholds (LT1 and LT2) define your training zones, and how to fuel endurance training with the right carbohydrate, protein and micronutrient targets.",
+  },
+  {
+    path: "/blog/improve-vo2max",
+    title: "How to Improve Your VO2 Max: A Data-Driven Guide",
+    description:
+      "Learn how VO2 max is measured, what a good score looks like, and the training that raises it in 8-12 weeks.",
+    h1: "How to Improve Your VO2 Max: A Data-Driven Guide",
+    body: "VO2 max is the maximum amount of oxygen your body can take in, transport and use per minute. Watch estimates can be 10-15% off; a laboratory test with breath-by-breath gas analysis gives the real value plus ventilatory thresholds VT1 and VT2. Build an aerobic base, add 4-6 x 3-5 minute intervals at 90-95% of max heart rate, keep threshold work and recover deliberately for 10-20% gains in 8-12 weeks.",
+    ogType: "article",
+  },
+  {
+    path: "/blog/lactate-threshold-training",
+    title: "Lactate Threshold Training: Why LT1 and LT2 Matter",
+    description:
+      "What a lactate step test reveals, how LT1 and LT2 define your zones, and how to train each one.",
+    h1: "Lactate Threshold Training: Why LT1 and LT2 Matter",
+    body: "A lactate step test produces two anchors: LT1, the aerobic threshold at the top of easy training, and LT2, the anaerobic threshold you can hold for roughly one hour. Generic formulas misplace both by 10-20 beats per minute. Train the bulk of volume below LT1, tempo work between LT1 and LT2, cruise intervals at LT2 and short VO2 max intervals above it.",
+    ogType: "article",
+  },
+  {
+    path: "/blog/nutrition-for-endurance",
+    title: "Sports Nutrition for Endurance: Carbs, Protein and Timing",
+    description:
+      "Practical fuelling targets for training days, race day and recovery, without fad diets.",
+    h1: "Sports Nutrition for Endurance: Carbs, Protein and Timing",
+    body: "Under-fuelling is more common than over-fuelling among amateur endurance athletes. Match carbohydrate to session type (3-5, 5-7 or 7-10 g/kg per day), take 1.6-2.0 g/kg protein across four meals, keep fat at 20-30% of intake and prioritise iron, vitamin D and calcium. On race day use a familiar carbohydrate-rich meal three hours before and 30-60 g of carbohydrate per hour.",
+    ogType: "article",
+  },
+  {
     path: "/",
     title: "Valorform — Personal Training Munich | Performance Coaching",
     description:

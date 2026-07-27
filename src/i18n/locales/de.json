@@ -2144,5 +2144,28 @@
         "faq3a": "Ja. Jeder Plan wird an dein aktuelles Leistungsniveau, deine Erfahrung und deine Ziele individuell angepasst."
       }
     }
+  },
+  "blog": {
+    "metaTitle": "Training & Ernährung: Ratgeber | Valorform München",
+    "metaDescription": "Wissenschaftlich fundierte Ratgeber zu VO2max, Laktatschwellen-Training und Sporternährung von den Performance-Coaches von Valorform in München.",
+    "heading": "Ratgeber & Trainingswissen",
+    "intro": "Praxisnahe, wissenschaftlich fundierte Artikel zu Leistungsdiagnostik, Ausdauertraining und Sporternährung — geschrieben von den Coaches, die die Tests durchführen.",
+    "categoriesTitle": "Kategorien",
+    "allArticles": "Alle Artikel",
+    "popularTitle": "Beliebte Artikel",
+    "servicesTitle": "Passende Leistungen",
+    "readMore": "Ratgeber lesen",
+    "readingTime": "{{minutes}} Min. Lesezeit",
+    "shareTitle": "Diesen Artikel teilen",
+    "shareOn": "Auf {{network}} teilen",
+    "relatedTitle": "Ähnliche Artikel",
+    "recommendedTitle": "Empfohlene Inhalte",
+    "navLabel": "Ratgeber",
+    "categories": {
+      "performance": "Leistung",
+      "diagnostics": "Diagnostik",
+      "nutrition": "Ernährung",
+      "general": "Allgemein"
+    }
   }
 }

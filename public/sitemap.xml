@@ -126,6 +126,26 @@
     <priority>0.75</priority>
   </url>
   <url>
+    <loc>https://valorform.com/blog</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://valorform.com/blog/improve-vo2max</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://valorform.com/blog/lactate-threshold-training</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://valorform.com/blog/nutrition-for-endurance</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://valorform.com/imprint</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>

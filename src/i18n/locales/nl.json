@@ -2144,5 +2144,28 @@
         "faq3a": "Ja. Elk plan wordt afgestemd op jouw huidige niveau, ervaring en doelen."
       }
     }
+  },
+  "blog": {
+    "metaTitle": "Trainings- en voedingsgidsen | Valorform München",
+    "metaDescription": "Wetenschappelijk onderbouwde gidsen over VO2max, lactaatdrempeltraining en sportvoeding van de coaches van Valorform in München.",
+    "heading": "Gidsen & trainingskennis",
+    "intro": "Praktische, wetenschappelijk onderbouwde artikelen over prestatiediagnostiek, duurtraining en sportvoeding — geschreven door de coaches die de tests uitvoeren.",
+    "categoriesTitle": "Categorieën",
+    "allArticles": "Alle artikelen",
+    "popularTitle": "Populaire artikelen",
+    "servicesTitle": "Gerelateerde diensten",
+    "readMore": "Lees de gids",
+    "readingTime": "{{minutes}} min leestijd",
+    "shareTitle": "Deel dit artikel",
+    "shareOn": "Deel op {{network}}",
+    "relatedTitle": "Gerelateerde artikelen",
+    "recommendedTitle": "Aanbevolen bronnen",
+    "navLabel": "Gidsen",
+    "categories": {
+      "performance": "Prestatie",
+      "diagnostics": "Diagnostiek",
+      "nutrition": "Voeding",
+      "general": "Algemeen"
+    }
   }
 }
