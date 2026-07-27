@@ -67,6 +67,8 @@ const ManageNewsletter = lazy(() => import("./pages/ManageNewsletter"));
 const AdminNewsletterLog = lazy(() => import("./pages/AdminNewsletterLog"));
 const QATranslationsReport = lazy(() => import("./pages/QATranslationsReport"));
 const LocalLanding = lazy(() => import("./pages/LocalLanding"));
+const Blog = lazy(() => import("./pages/Blog"));
+const BlogPost = lazy(() => import("./pages/BlogPost"));
 
 const queryClient = new QueryClient();
 
@@ -154,6 +156,11 @@ const App = () => (
               <Route path="/leistungsdiagnostik-trudering" element={<LocalLanding slug="leistungsdiagnostik-trudering" />} />
               <Route path="/vo2max-test-riem" element={<LocalLanding slug="vo2max-test-riem" />} />
               <Route path="/personal-trainer-muenchen-ost" element={<LocalLanding slug="personal-trainer-muenchen-ost" />} />
+              <Route path="/blog" element={<Blog />} />
+              <Route path="/blog/:slug" element={<BlogPost />} />
+              <Route path="/sports-nutrition-muenchen" element={<Navigate to="/services/nutrition" replace />} />
+              <Route path="/athletic-training-muenchen" element={<Navigate to="/categories/athletic-training" replace />} />
+              <Route path="/football-training-muenchen" element={<Navigate to="/services/football-training" replace />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             </Suspense>

@@ -33,6 +33,7 @@ export const Footer = () => {
               <Link to="/categories/normal-people" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.fitnessEnthusiastPlans')}</Link>
               <Link to="/categories/elite-athletes" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.eliteAthletePlans')}</Link>
               <Link to="/reviews" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.caseStudy')}</Link>
+              <Link to="/blog" className="text-muted-foreground hover:text-primary transition-colors">{t('blog.heading')}</Link>
             </nav>
           </div>
 
@@ -134,6 +135,10 @@ export const Footer = () => {
           <ul>
             <li><Link to="/">Home</Link></li>
             <li><Link to="/areas-of-expertise">Services &amp; Areas of Expertise</Link></li>
+            <li><Link to="/blog">Training &amp; Nutrition Resources</Link></li>
+            <li><Link to="/blog/improve-vo2max">How to Improve Your VO2 Max</Link></li>
+            <li><Link to="/blog/lactate-threshold-training">Lactate Threshold Training Guide</Link></li>
+            <li><Link to="/blog/nutrition-for-endurance">Sports Nutrition for Endurance</Link></li>
             <li><Link to="/view-plans">Coaching Plans &amp; Pricing</Link></li>
             <li><Link to="/reviews">Client Case Studies &amp; Reviews</Link></li>
             <li><Link to="/elite-athletes">Elite Athletes</Link></li>
