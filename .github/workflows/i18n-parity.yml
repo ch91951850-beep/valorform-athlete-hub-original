@@ -32,5 +32,12 @@ jobs:
       - name: Locale key parity (DE / EN / NL required, PL optional)
         run: bun run i18n:check
 
+      - name: Hardcoded-German scan on local landing routes (EN / PL / NL)
+        run: bun run seo:scan-de
+
+      - name: Localization coverage report (local landing pages)
+        run: bun run i18n:coverage
+
       - name: Vitest — i18n + SEO regression subset
         run: bunx vitest run src/test/i18n-parity.test.ts src/test/seo.i18n.test.ts src/test/seo.regression.test.tsx src/test/seo.services.completeness.test.ts src/test/localLanding.i18n.test.tsx
+
