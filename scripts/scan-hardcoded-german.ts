@@ -37,8 +37,13 @@ const GERMAN_MARKERS = [
   "Trainingsplan",
 ];
 
-/** Source files that render local landing routes. */
-const SOURCE_FILES = ["src/pages/LocalLanding.tsx", "src/pages/PersonalTrainerMunich.tsx"];
+/**
+ * Source files that render locale-aware local landing routes.
+ * `src/pages/PersonalTrainerMunich.tsx` is intentionally German-only local
+ * SEO copy (same rationale as the lang="de" BODY block) and is excluded.
+ */
+const SOURCE_FILES = ["src/pages/LocalLanding.tsx"];
+
 
 function load(lang: string): Json {
   return JSON.parse(readFileSync(resolve(`src/i18n/locales/${lang}.json`), "utf8"));
