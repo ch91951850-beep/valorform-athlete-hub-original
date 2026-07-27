@@ -2144,5 +2144,28 @@
         "faq3a": "Yes. Every plan is tailored to your current fitness level, your experience and your goals."
       }
     }
+  },
+  "blog": {
+    "metaTitle": "Training & Nutrition Resources | Valorform Munich",
+    "metaDescription": "Evidence-based guides on VO2 max, lactate threshold training and sports nutrition from Valorform's performance coaches in Munich.",
+    "heading": "Resources & Training Guides",
+    "intro": "Practical, evidence-based articles on performance diagnostics, endurance training and sports nutrition — written by the coaches who run the tests.",
+    "categoriesTitle": "Categories",
+    "allArticles": "All articles",
+    "popularTitle": "Popular articles",
+    "servicesTitle": "Related services",
+    "readMore": "Read the guide",
+    "readingTime": "{{minutes}} min read",
+    "shareTitle": "Share this article",
+    "shareOn": "Share on {{network}}",
+    "relatedTitle": "Related articles",
+    "recommendedTitle": "Recommended resources",
+    "navLabel": "Resources",
+    "categories": {
+      "performance": "Performance",
+      "diagnostics": "Diagnostics",
+      "nutrition": "Nutrition",
+      "general": "General"
+    }
   }
 }
