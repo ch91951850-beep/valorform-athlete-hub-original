@@ -47,6 +47,8 @@ const entries: SitemapEntry[] = [
   { path: "/vo2max-test-riem", changefreq: "monthly", priority: "0.75" },
   { path: "/personal-trainer-muenchen-ost", changefreq: "monthly", priority: "0.75" },
   { path: "/blog", changefreq: "weekly", priority: "0.8" },
+  { path: "/sitemap", changefreq: "weekly", priority: "0.5" },
+
   { path: "/blog/improve-vo2max", changefreq: "monthly", priority: "0.7" },
   { path: "/blog/lactate-threshold-training", changefreq: "monthly", priority: "0.7" },
   { path: "/blog/nutrition-for-endurance", changefreq: "monthly", priority: "0.7" },
