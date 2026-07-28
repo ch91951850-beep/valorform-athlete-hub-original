@@ -292,6 +292,11 @@ function rewriteHead(html: string, route: Route): string {
   // (Helmet emits them per-route at runtime), so we add them here for the static HTML.
   const injected =
     `\n    <link rel="canonical" href="${url}" />\n` +
+    // Self-referencing hreflang set. All four languages are served from the same
+    // URL (client-side i18n), so each URL annotates itself for "en" and "x-default".
+    // Self-referencing annotations are reciprocal by definition — no missing return links.
+    `    <link rel="alternate" hreflang="en" href="${url}" />\n` +
+    `    <link rel="alternate" hreflang="x-default" href="${url}" />\n` +
     `    <meta property="og:url" content="${url}" />\n` +
     `    <meta property="og:title" content="${escapeAttr(route.title)}" />\n` +
     `    <meta property="og:description" content="${escapeAttr(route.description)}" />\n` +
@@ -335,7 +340,7 @@ function rewriteSeoFallback(html: string, route: Route): string {
     ["/cookies", "Cookies"],
     ["/imprint", "Imprint"],
     ["/terms", "Terms and Conditions"],
-    ["/login", "Login"],
+    ["/sitemap", "HTML Sitemap"],
   ];
   const socialLinks: Array<[string, string]> = [
     ["https://www.youtube.com/@Valorform", "YouTube"],

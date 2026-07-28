@@ -146,8 +146,7 @@ const Index = () => {
               alt="Valorform coaching team working with athletes in Munich"
               loading="lazy"
               decoding="async"
-              className="w-full h-full object-cover"
-            />
+              className="w-full h-full object-cover" width={1200} height={800} />
           </picture>
           <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/60 to-background"></div>
         </div>

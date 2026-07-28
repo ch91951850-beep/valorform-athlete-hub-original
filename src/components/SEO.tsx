@@ -20,7 +20,12 @@ export const SEO = ({ title, description, path, ogType = "website", image, jsonL
       <title>{title}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={url} />
+      {/* Self-referencing hreflang set — all locales are served from the same URL,
+          so the annotation is reciprocal and no return links can be missing. */}
+      <link rel="alternate" hrefLang="en" href={url} />
+      <link rel="alternate" hrefLang="x-default" href={url} />
       {noindex ? <meta name="robots" content="noindex, nofollow" /> : null}
+
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />
