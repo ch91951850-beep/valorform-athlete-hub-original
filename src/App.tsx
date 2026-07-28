@@ -69,6 +69,8 @@ const QATranslationsReport = lazy(() => import("./pages/QATranslationsReport"));
 const LocalLanding = lazy(() => import("./pages/LocalLanding"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
+const SiteMapPage = lazy(() => import("./pages/SiteMapPage"));
+
 
 const queryClient = new QueryClient();
 
