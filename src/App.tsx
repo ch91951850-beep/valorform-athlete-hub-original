@@ -160,6 +160,8 @@ const App = () => (
               <Route path="/personal-trainer-muenchen-ost" element={<LocalLanding slug="personal-trainer-muenchen-ost" />} />
               <Route path="/blog" element={<Blog />} />
               <Route path="/blog/:slug" element={<BlogPost />} />
+              <Route path="/sitemap" element={<SiteMapPage />} />
+
               <Route path="/sports-nutrition-muenchen" element={<Navigate to="/services/nutrition" replace />} />
               <Route path="/athletic-training-muenchen" element={<Navigate to="/categories/athletic-training" replace />} />
               <Route path="/football-training-muenchen" element={<Navigate to="/services/football-training" replace />} />
