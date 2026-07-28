@@ -119,8 +119,10 @@
     <meta name="geo.placename" content="Munich" />
 
     <!-- canonical/og:url/og:title/og:description intentionally omitted here — each route emits its own via react-helmet-async (src/components/SEO.tsx). Site-wide og:* fallback kept below for non-JS social crawlers. -->
-    <link rel="alternate" hreflang="en" href="https://valorform.com/" />
-    <link rel="alternate" hreflang="x-default" href="https://valorform.com/" />
+    <!-- hreflang is emitted per-route (self-referencing + x-default) by scripts/prerender-routes.ts.
+         A site-wide annotation pointing every URL at "/" produced non-reciprocal
+         "missing return link" errors in Search Console, so it is deliberately not set here. -->
+
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Valorform" />
