@@ -112,8 +112,7 @@ const NormalPeopleCategory = () => {
             <img 
               src={normalTraining1} 
               alt={t("categoryPages.normalPeople.imageAlt")} 
-              className="w-full h-64 md:h-96 object-cover"
-            />
+              className="w-full h-64 md:h-96 object-cover" width={1200} height={800} loading="lazy" decoding="async" />
           </div>
           
           <Card className="bg-card border-border mb-12">

@@ -61,8 +61,7 @@ const FullBodyWeight = () => {
           <img 
             src={bodyWeightImage} 
             alt={t("services.fullBodyWeight")} 
-            className="w-full h-64 object-cover rounded-lg mb-8 shadow-lg"
-          />
+            className="w-full h-64 object-cover rounded-lg mb-8 shadow-lg" width={1200} height={800} loading="lazy" decoding="async" />
           
           <Card className="bg-card border-border mb-8">
             <CardContent className="p-8 space-y-8">

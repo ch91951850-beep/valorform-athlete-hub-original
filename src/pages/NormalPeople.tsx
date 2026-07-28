@@ -43,8 +43,8 @@ const NormalPeople = () => {
           <AvailabilityBadges inPerson online align="center" className="mb-10" />
 
           <div className="grid md:grid-cols-2 gap-6 mb-16">
-            <img src={normalImg1} alt="Group fitness training in Munich" className="w-full h-64 object-cover rounded-lg" loading="lazy" />
-            <img src={normalImg2} alt="Outdoor personal training" className="w-full h-64 object-cover rounded-lg" loading="lazy" />
+            <img src={normalImg1} alt="Group fitness training in Munich" className="w-full h-64 object-cover rounded-lg" loading="lazy" width={1200} height={800} />
+            <img src={normalImg2} alt="Outdoor personal training" className="w-full h-64 object-cover rounded-lg" loading="lazy" width={1200} height={800} />
           </div>
 
           <Card className="bg-card border-primary border-2 max-w-3xl mx-auto mb-16">

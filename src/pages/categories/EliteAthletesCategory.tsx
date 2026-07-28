@@ -221,8 +221,8 @@ const EliteAthletesCategory = () => {
           <h1 className="text-5xl md:text-6xl font-bold mb-6 text-foreground">{t("categories.eliteAthletes.title")}</h1>
           
           <div className="grid md:grid-cols-2 gap-6 mb-8">
-            <img src={eliteImage1} alt={t("categoryPages.eliteAthletes.imageAlt1")} className="w-full h-64 object-cover rounded-lg shadow-lg" />
-            <img src={eliteImage2} alt={t("categoryPages.eliteAthletes.imageAlt2")} className="w-full h-64 object-cover rounded-lg shadow-lg" />
+            <img src={eliteImage1} alt={t("categoryPages.eliteAthletes.imageAlt1")} className="w-full h-64 object-cover rounded-lg shadow-lg" width={1200} height={800} loading="lazy" decoding="async" />
+            <img src={eliteImage2} alt={t("categoryPages.eliteAthletes.imageAlt2")} className="w-full h-64 object-cover rounded-lg shadow-lg" width={1200} height={800} loading="lazy" decoding="async" />
           </div>
           
           <Card className="bg-card border-border mb-12">
