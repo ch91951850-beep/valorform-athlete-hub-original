@@ -131,6 +131,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://valorform.com/sitemap</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://valorform.com/blog/improve-vo2max</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
