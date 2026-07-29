@@ -18,6 +18,23 @@ const ALLOWED_ORIGINS = [
   "http://localhost:3000",
 ];
 
+const isAllowedOrigin = (origin: string) =>
+  ALLOWED_ORIGINS.includes(origin) ||
+  origin.endsWith(".lovableproject.com") ||
+  origin.endsWith(".lovable.app");
+
+/** Only allow return URLs on our own origins; otherwise fall back to the default. */
+const safeReturnUrl = (candidate: string | undefined, fallback: string) => {
+  if (!candidate) return fallback;
+  try {
+    const u = new URL(candidate);
+    if ((u.protocol === "https:" || u.protocol === "http:") && isAllowedOrigin(u.origin)) {
+      return u.toString();
+    }
+  } catch { /* invalid URL */ }
+  return fallback;
+};
+
 const corsFor = (origin: string | null) => {
   const ok = origin && (ALLOWED_ORIGINS.includes(origin)
     || origin.endsWith(".lovableproject.com")
