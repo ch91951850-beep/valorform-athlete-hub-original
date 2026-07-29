@@ -87,7 +87,18 @@ const normalize = (lang: string): BlogLocale => {
     : "en";
 };
 
-/** All posts for a locale (English fallback per slug), newest first. */
+/**
+ * Publishing cadence: one post per week. Articles are written ahead of time
+ * with a future `date` in their frontmatter and stay hidden until that date
+ * arrives, so the site releases new content weekly rather than daily.
+ */
+export function isPublished(post: { date: string }, now: Date = new Date()): boolean {
+  if (!post.date) return true;
+  const today = now.toISOString().slice(0, 10);
+  return post.date <= today;
+}
+
+/** All published posts for a locale (English fallback per slug), newest first. */
 export function getPosts(lang: string): BlogPost[] {
   const locale = normalize(lang);
   const slugs = Array.from(new Set(ALL.map((p) => p.slug)));
@@ -98,6 +109,7 @@ export function getPosts(lang: string): BlogPost[] {
         ALL.find((p) => p.slug === slug && p.locale === "en"),
     )
     .filter((p): p is BlogPost => Boolean(p))
+    .filter((p) => isPublished(p))
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 }
 
