@@ -79,8 +79,11 @@ serve(async (req) => {
     const customerId = customers.data[0].id;
     log("customer found", { customerId, email });
 
-    const origin = req.headers.get("origin") || ALLOWED_ORIGINS[0];
-    const returnUrl = body.returnUrl || `${origin}/dashboard`;
+    const reqOrigin = req.headers.get("origin");
+    const origin = (reqOrigin && isAllowedOrigin(reqOrigin)) ? reqOrigin : ALLOWED_ORIGINS[2];
+    const defaultReturn = `${origin}/dashboard`;
+    // Open-redirect guard: only accept a caller-supplied returnUrl on an allowed origin.
+    const returnUrl = safeReturnUrl(body.returnUrl, defaultReturn);
 
     // Build portal session
     const params: Stripe.BillingPortal.SessionCreateParams = {
