@@ -9,10 +9,30 @@
  * No <lastmod> is emitted: the project has no authoritative per-page
  * modification timestamp, and a build-time date would be misleading.
  */
-import { writeFileSync } from "fs";
+import { writeFileSync, readdirSync, readFileSync, existsSync } from "fs";
 import { resolve } from "path";
 
 const BASE_URL = "https://valorform.com";
+
+/**
+ * Blog posts publish weekly: a post is live only once its frontmatter `date`
+ * has arrived, so future-dated drafts stay out of the sitemap.
+ */
+function listPublishedPosts(): string[] {
+  const dir = resolve("src/content/blog");
+  if (!existsSync(dir)) return [];
+  const today = new Date().toISOString().slice(0, 10);
+  return readdirSync(dir, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .filter((d) => {
+      const en = resolve(dir, d.name, "en.md");
+      if (!existsSync(en)) return false;
+      const date = /^date:\s*"?([0-9-]{10})"?/m.exec(readFileSync(en, "utf8"))?.[1];
+      return !date || date <= today;
+    })
+    .map((d) => d.name)
+    .sort();
+}
 
 interface SitemapEntry {
   path: string;
@@ -49,9 +69,11 @@ const entries: SitemapEntry[] = [
   { path: "/blog", changefreq: "weekly", priority: "0.8" },
   { path: "/sitemap", changefreq: "weekly", priority: "0.5" },
 
-  { path: "/blog/improve-vo2max", changefreq: "monthly", priority: "0.7" },
-  { path: "/blog/lactate-threshold-training", changefreq: "monthly", priority: "0.7" },
-  { path: "/blog/nutrition-for-endurance", changefreq: "monthly", priority: "0.7" },
+  ...listPublishedPosts().map((slug) => ({
+    path: `/blog/${slug}`,
+    changefreq: "monthly" as const,
+    priority: "0.7",
+  })),
   { path: "/imprint", changefreq: "yearly", priority: "0.3" },
   { path: "/terms", changefreq: "yearly", priority: "0.3" },
   { path: "/cookies", changefreq: "yearly", priority: "0.3" },

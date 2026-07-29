@@ -18,6 +18,23 @@ const ALLOWED_ORIGINS = [
   "http://localhost:3000",
 ];
 
+const isAllowedOrigin = (origin: string) =>
+  ALLOWED_ORIGINS.includes(origin) ||
+  origin.endsWith(".lovableproject.com") ||
+  origin.endsWith(".lovable.app");
+
+/** Only allow return URLs on our own origins; otherwise fall back to the default. */
+const safeReturnUrl = (candidate: string | undefined, fallback: string) => {
+  if (!candidate) return fallback;
+  try {
+    const u = new URL(candidate);
+    if ((u.protocol === "https:" || u.protocol === "http:") && isAllowedOrigin(u.origin)) {
+      return u.toString();
+    }
+  } catch { /* invalid URL */ }
+  return fallback;
+};
+
 const corsFor = (origin: string | null) => {
   const ok = origin && (ALLOWED_ORIGINS.includes(origin)
     || origin.endsWith(".lovableproject.com")
@@ -79,8 +96,11 @@ serve(async (req) => {
     const customerId = customers.data[0].id;
     log("customer found", { customerId, email });
 
-    const origin = req.headers.get("origin") || ALLOWED_ORIGINS[0];
-    const returnUrl = body.returnUrl || `${origin}/dashboard`;
+    const reqOrigin = req.headers.get("origin");
+    const origin = (reqOrigin && isAllowedOrigin(reqOrigin)) ? reqOrigin : ALLOWED_ORIGINS[2];
+    const defaultReturn = `${origin}/dashboard`;
+    // Open-redirect guard: only accept a caller-supplied returnUrl on an allowed origin.
+    const returnUrl = safeReturnUrl(body.returnUrl, defaultReturn);
 
     // Build portal session
     const params: Stripe.BillingPortal.SessionCreateParams = {
