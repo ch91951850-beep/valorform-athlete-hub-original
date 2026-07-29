@@ -87,7 +87,7 @@ export default function PersonalTrainerMunich() {
     <div className="min-h-screen bg-background">
       <SEO
         title="Personal Trainer München — Personal Training | Valorform"
-        description="Personal Trainer in München: 1:1 Personal Training, Leistungsdiagnostik, Laktat- & VO2max-Test, Kraft- und Ausdauercoaching. Termine im Studio, outdoor oder online."
+        description="Personal Trainer in München: 1:1 Training, Leistungsdiagnostik, Laktat- & VO2max-Test. Termine im Studio, outdoor oder online."
         path="/personal-trainer-munich"
         ogType="product"
         jsonLd={[serviceJsonLd, faqJsonLd]}
