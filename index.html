@@ -283,6 +283,7 @@
       <source media="(max-width: 767px)" srcset="/hero-bg-mobile.webp" type="image/webp" />
       <source srcset="/hero-bg.webp" type="image/webp" />
       <img src="/hero-bg.webp" alt="Athlete training at Valorform performance studio in Munich" fetchpriority="high" decoding="async"
+           width="1920" height="1080"
            style="position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:#1a1a1a;" />
     </picture>
 
@@ -328,24 +329,24 @@
       </ul></nav>
     </div>
 
-    <div id="seo-fallback" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
-      <h2>About Valorform — Munich, Germany</h2>
-      <p>Valorform is a sports-science athletic performance training and testing clinic based in Munich, Germany. We provide premium performance diagnostics, VO2 Max testing, lactate threshold analysis, body composition tracking, and custom sports nutrition coaching for everyday athletes and competitive players. Our Munich studio combines laboratory-grade assessment protocols with personalised 1:1 coaching so every training block is measurable, periodised, and rebuilt against retested biomarkers rather than guesswork. Whether you are an amateur returning to sport, a competitive footballer preparing for the season, a runner chasing a personal best, or a busy professional who wants real results without wasted hours in the gym, our coaches build a science-first pathway from your first evaluation through peak performance. Sessions run in-person across Munich and fully online worldwide, delivered in English, German, Polish, and Dutch. Every plan integrates physiological data — aerobic capacity, lactate thresholds, resting metabolic rate, body composition — with strength and conditioning, sport-specific technical work, nutrition programming, and sports psychology support. Book a Valorform assessment today and train on evidence, not assumptions, with a team that treats your progress like the performance project it deserves to be.</p>
-    </div>
+    <!-- The sitewide "About Valorform" block used to live here with its own <h2>. It was
+         identical on every URL, which made Screaming Frog report duplicate <h2>s across the
+         whole site. Per-route copy is injected into #seo-fallback by scripts/prerender-routes.ts
+         instead — do not re-add a sitewide heading here. -->
 
     <div id="root"></div>
 
 
     <noscript>
       <div style="max-width:720px;margin:2rem auto;padding:1rem;font-family:system-ui,sans-serif;color:#111;">
-        <h1>Valorform — Science-Based Personal Training &amp; Performance Coaching in Munich</h1>
+        <p><strong>Valorform — Science-Based Personal Training &amp; Performance Coaching in Munich</strong></p>
         <p>
           Valorform delivers 1:1 personal training in Munich (München) built on real
           performance testing: VO2 max, lactate threshold and body composition analysis.
           We coach fitness enthusiasts, competitive athletes and football players
           in-person across Munich and fully online worldwide.
         </p>
-        <h2>About Valorform — Munich, Germany</h2>
+        <p><strong>About Valorform — Munich, Germany</strong></p>
         <p>
           Valorform is a Munich-based sports performance studio combining laboratory-grade
           performance diagnostics with personalised 1:1 coaching. Our services include VO2 max
@@ -364,14 +365,14 @@
           Leistungsdiagnostik or a long-term performance coach, Valorform delivers a transparent,
           science-first pathway from your first assessment to peak performance.
         </p>
-        <h2>Personal Trainer München &amp; Personal Training Munich</h2>
+        <p><strong>Personal Trainer München &amp; Personal Training Munich</strong></p>
         <p>
           Als Personal Trainer in München bieten wir Leistungsdiagnostik,
           periodisierte Trainingspläne und 1:1 Personal Training — im Studio,
           outdoor oder online. See our dedicated page:
           <a href="https://valorform.com/personal-trainer-munich">Personal Trainer München</a>.
         </p>
-        <h2>Testing &amp; Coaching Services</h2>
+        <p><strong>Testing &amp; Coaching Services</strong></p>
         <ul>
           <li><a href="https://valorform.com/services/vo2-max">VO2 Max Test Munich</a></li>
           <li><a href="https://valorform.com/services/lactate-test">Lactate Threshold Test Munich</a></li>
