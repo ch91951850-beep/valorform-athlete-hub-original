@@ -49,9 +49,11 @@ const entries: SitemapEntry[] = [
   { path: "/blog", changefreq: "weekly", priority: "0.8" },
   { path: "/sitemap", changefreq: "weekly", priority: "0.5" },
 
-  { path: "/blog/improve-vo2max", changefreq: "monthly", priority: "0.7" },
-  { path: "/blog/lactate-threshold-training", changefreq: "monthly", priority: "0.7" },
-  { path: "/blog/nutrition-for-endurance", changefreq: "monthly", priority: "0.7" },
+  ...listPublishedPosts().map((slug) => ({
+    path: `/blog/${slug}`,
+    changefreq: "monthly" as const,
+    priority: "0.7",
+  })),
   { path: "/imprint", changefreq: "yearly", priority: "0.3" },
   { path: "/terms", changefreq: "yearly", priority: "0.3" },
   { path: "/cookies", changefreq: "yearly", priority: "0.3" },
