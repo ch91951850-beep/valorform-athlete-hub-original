@@ -259,6 +259,41 @@ const ROUTES: Route[] = [
     body: "Everything you need to understand VO2 max: definition, direct laboratory measurement vs field estimation (Cooper test, 1.5-mile run), age-graded percentile tables and evidence-based training strategies to improve it.",
     ogType: "article",
   },
+  // Legal / utility pages. These are linked from every page footer, so without their
+  // own prerendered HTML they inherited the homepage canonical and were reported as
+  // "Non-Indexable — Canonicalised" in Screaming Frog.
+  {
+    path: "/imprint",
+    title: "Imprint & Legal Notice | Valorform Munich",
+    description:
+      "Legal notice (Impressum) for Valorform: company details, responsible person, contact address and regulatory information.",
+    h1: "Imprint & Legal Notice",
+    body: "Legal notice for Valorform, the science-based personal training and performance testing studio in Munich, Germany. Includes the responsible person, postal address, contact details and the information required under German law (Impressum, § 5 TMG).",
+  },
+  {
+    path: "/terms",
+    title: "Terms & Conditions | Valorform Munich",
+    description:
+      "Valorform terms and conditions: booking, cancellation, payment, refunds and the rules that apply to coaching and testing sessions.",
+    h1: "Terms & Conditions",
+    body: "The terms that apply to every Valorform coaching plan, testing session and online purchase: booking and cancellation rules, late arrival policy, payment and refund handling, plan durations and how sessions are delivered in Munich or online.",
+  },
+  {
+    path: "/cookies",
+    title: "Cookie Policy | Valorform Munich",
+    description:
+      "How Valorform uses cookies and analytics, which categories exist, and how you can change your consent at any time.",
+    h1: "Cookie Policy",
+    body: "An overview of the cookies Valorform sets: strictly necessary cookies for the shop and login, preference cookies for language and currency, and analytics cookies used to measure how the site is used. You can change or withdraw your consent at any time.",
+  },
+  {
+    path: "/sitemap",
+    title: "Sitemap — All Pages | Valorform Munich",
+    description:
+      "Browse every page on valorform.com: services, coaching plans, guides, resources and local Munich landing pages.",
+    h1: "Sitemap — Every Page on Valorform",
+    body: "A complete, human-readable index of valorform.com: all ten services, the four coaching categories, plans and pricing, VO2 max and training guides, blog resources, local Munich landing pages and legal pages.",
+  },
 ];
 
 function ensureDir(filePath: string) {
