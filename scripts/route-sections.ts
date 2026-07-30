@@ -412,6 +412,48 @@ export const ROUTE_SECTIONS: Record<string, RouteSection[]> = {
       p: "If a page is missing or a link is broken, tell us. The contact form on the home page reaches a coach directly. We fix broken links quickly.",
     },
   ],
+  "/blog/improve-vo2max": [
+    {
+      h2: "Why the Number Matters",
+      p: "VO2 max sets the ceiling on your endurance. A higher value means you recover faster between sprints. Football players feel it late in a match. Runners feel it on the last climb. It is not the only thing that matters, but it is a good place to start.",
+    },
+    {
+      h2: "Test It Properly",
+      p: "A watch estimate can be off by ten to fifteen percent. A lab test measures every breath instead. It also gives your two ventilatory thresholds. Those set the zones you will actually train in. Retest after eight to twelve weeks.",
+    },
+    {
+      h2: "The Training That Works",
+      p: "Build a big easy base first. Most of your week should feel comfortable. Then add four to six intervals of three to five minutes near your top effort. Keep one threshold session. Sleep well and eat enough. Gains of ten to twenty percent are normal.",
+    },
+  ],
+  "/blog/lactate-threshold-training": [
+    {
+      h2: "Two Points That Shape Your Week",
+      p: "A step test gives two anchors. The first marks the top of easy training. The second is the pace you can hold for about an hour. Everything in your plan sits above, below or between those two points.",
+    },
+    {
+      h2: "Why Formulas Miss",
+      p: "Age based heart rate formulas can be off by ten to twenty beats. That turns an easy run into a hard one without you noticing. Over weeks that stops progress. A test gives you your own numbers instead of an average.",
+    },
+    {
+      h2: "How to Use Your Zones",
+      p: "Keep most volume below the first point. Use tempo work between the two. Run cruise intervals at the second point. Save short hard intervals for above it. Retest after each training block and update the paces.",
+    },
+  ],
+  "/blog/nutrition-for-endurance": [
+    {
+      h2: "Most Athletes Eat Too Little",
+      p: "Under fuelling is more common than over fuelling. Low energy hurts sleep, mood and recovery first. Performance drops later. Fixing intake often gives a bigger gain than adding another session.",
+    },
+    {
+      h2: "Simple Daily Targets",
+      p: "Match carbohydrate to the day. Easy days need less, hard days need more. Aim for around one point six to two grams of protein per kilo. Spread it over four meals. Keep fat at a fifth to a third of intake.",
+    },
+    {
+      h2: "Race and Match Day",
+      p: "Eat a familiar carbohydrate rich meal about three hours before. Take thirty to sixty grams of carbohydrate per hour during long efforts. Drink to thirst and add salt when it is hot. Never try something new on the day.",
+    },
+  ],
   "/blog": [
     {
       h2: "What You Will Find Here",
