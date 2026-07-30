@@ -15,6 +15,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { resolve, dirname, join } from "node:path";
+import { ROUTE_SECTIONS } from "./route-sections";
 
 const DIST = resolve(process.cwd(), "dist");
 const SOURCE = join(DIST, "index.html");
@@ -344,6 +345,22 @@ function rewriteHead(html: string, route: Route): string {
   return out;
 }
 
+/**
+ * Renders the per-route H2 + paragraph blocks from scripts/route-sections.ts.
+ * These push each static page past the 200-word crawl threshold, give every page
+ * descriptive <h2>s, and are written in short, plain sentences for readability.
+ */
+function sectionsMarkup(route: Route): string {
+  const sections = ROUTE_SECTIONS[route.path] ?? [];
+  if (!sections.length) return "";
+  return sections
+    .map(
+      (s) =>
+        `      <h2>${escapeHtml(s.h2)}</h2>\n      <p>${escapeHtml(s.p)}</p>\n`,
+    )
+    .join("");
+}
+
 function rewriteSeoFallback(html: string, route: Route): string {
   const navLinks: Array<[string, string]> = [
     ["/", "Home"],
@@ -389,6 +406,7 @@ function rewriteSeoFallback(html: string, route: Route): string {
     `<div id="seo-fallback" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;">\n` +
     `      <h1>${escapeHtml(route.h1)}</h1>\n` +
     `      <p>${escapeHtml(route.body)}</p>\n` +
+    sectionsMarkup(route) +
     `      <img src="/logo.webp" alt="Valorform logo — science-based personal training and performance coaching in Munich" width="120" height="120" />\n` +
     `      <nav aria-label="Site links"><ul>\n        ${linkItems}\n      </ul></nav>\n` +
     `    </div>`;
