@@ -74,7 +74,7 @@ export const Footer = () => {
             </p>
             <iframe
               title="Valorform location — Ingeborg-Bachmann-Str., Munich"
-              src="https://www.google.com/maps?q=Ingeborg-Bachmann-Str.,81829+Munich,Germany&output=embed"
+              src="https://maps.google.com/maps?q=Ingeborg-Bachmann-Str.%2C%2081829%20M%C3%BCnchen%2C%20Germany&z=14&output=embed"
               width="100%"
               height="180"
               style={{ border: 0, marginTop: "0.75rem", borderRadius: "0.5rem" }}
