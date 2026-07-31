@@ -44,6 +44,12 @@ const entries: SitemapEntry[] = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
   { path: "/personal-trainer-munich", changefreq: "monthly", priority: "0.95" },
   { path: "/view-plans", changefreq: "weekly", priority: "0.9" },
+  { path: "/tools", changefreq: "weekly", priority: "0.85" },
+  { path: "/tools/protein-calculator", changefreq: "monthly", priority: "0.8" },
+  { path: "/tools/hydration-calculator", changefreq: "monthly", priority: "0.8" },
+  { path: "/tools/sprint-speed-calculator", changefreq: "monthly", priority: "0.8" },
+  { path: "/tools/training-load-calculator", changefreq: "monthly", priority: "0.8" },
+
   { path: "/areas-of-expertise", changefreq: "monthly", priority: "0.85" },
   { path: "/categories/normal-people", changefreq: "monthly", priority: "0.85" },
   { path: "/categories/athletic-training", changefreq: "monthly", priority: "0.85" },
