@@ -74,14 +74,22 @@ export const Footer = () => {
             </p>
             <iframe
               title="Valorform location — Ingeborg-Bachmann-Str., Munich"
-              src="https://maps.google.com/maps?q=Ingeborg-Bachmann-Str.%2C%2081829%20M%C3%BCnchen%2C%20Germany&z=14&output=embed"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=11.6520%2C48.1300%2C11.7020%2C48.1560&layer=mapnik&marker=48.1430%2C11.6770"
               width="100%"
               height="180"
               style={{ border: 0, marginTop: "0.75rem", borderRadius: "0.5rem" }}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
             />
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Ingeborg-Bachmann-Str.%2C%2081829%20M%C3%BCnchen"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block text-xs text-muted-foreground hover:text-primary transition-colors mt-2 text-center md:text-right"
+            >
+              {t('footer.address.line1')} — Google Maps
+            </a>
+
           </div>
         </div>
 
