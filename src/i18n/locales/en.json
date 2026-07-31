@@ -2167,5 +2167,209 @@
       "nutrition": "Nutrition",
       "general": "General"
     }
+  },
+  "tools": {
+    "yourData": "Your data",
+    "yourResult": "Your result",
+    "howItWorks": "How this calculator works",
+    "ctaTitle": "Turn numbers into a training plan",
+    "ctaBody": "A calculator gives you a starting point. A test gives you the truth. Book a Valorform assessment in Munich or online and get a plan built on your own data.",
+    "ctaPrimary": "See training plans",
+    "ctaSecondary": "Talk to a coach",
+    "relatedServices": "Related services",
+    "relatedArticles": "Related articles",
+    "otherTools": "Other tools",
+    "allArticles": "All articles",
+    "categories": {
+      "nutrition": "Nutrition tools",
+      "performance": "Performance tools",
+      "body": "Body composition tools"
+    },
+    "fields": {
+      "age": "Age",
+      "gender": "Gender",
+      "weight": "Bodyweight",
+      "sessions": "Training sessions",
+      "goal": "Goal",
+      "temperature": "Temperature",
+      "duration": "Session duration",
+      "rpe": "Session RPE",
+      "weeklySessions": "Sessions per week",
+      "t5": "5 m time",
+      "t10": "10 m time",
+      "t20": "20 m time",
+      "t30": "30 m time",
+      "t40": "40 m time"
+    },
+    "options": {
+      "male": "Male",
+      "female": "Female",
+      "maintain": "Maintain",
+      "gain": "Build muscle",
+      "lose": "Lose fat"
+    },
+    "results": {
+      "dailyProtein": "Daily protein",
+      "perKg": "Per kilo of bodyweight",
+      "perMeal": "Per meal (4 meals)",
+      "postTraining": "After training",
+      "dailyFluid": "Daily fluid",
+      "duringTraining": "During training",
+      "sodium": "Sodium",
+      "perQuarter": "Per 15 minutes",
+      "avgSpeed": "Average speed over 40 m",
+      "topSpeed": "Top speed (30-40 m)",
+      "accelSpeed": "Acceleration speed (0-10 m)",
+      "accelIndex": "Acceleration index",
+      "sessionLoad": "Session load",
+      "weeklyLoad": "Weekly load",
+      "monotony": "Monotony",
+      "recoveryHours": "Recovery window"
+    },
+    "serviceNames": {
+      "nutrition": "Sports Nutrition",
+      "fat-analysis": "Body Composition Analysis",
+      "performance-diagnostic": "Performance Diagnostics",
+      "football-training": "Football Individual Training",
+      "gym-training": "Gym & Strength Training"
+    },
+    "hub": {
+      "heading": "Tools & Resources",
+      "metaTitle": "Free Football & Athletic Training Calculators | Valorform",
+      "metaDescription": "Free calculators for football and athletic performance: protein, hydration, sprint speed and training load. Built by Valorform's coaches in Munich.",
+      "intro": "Free calculators for football players, athletes and coaches. Each one uses the same numbers we use in our assessments in Munich. Enter your data, read the result, then see what it means for your training.",
+      "whyTitle": "Why we built these tools",
+      "whyBody": "Most athletes train on guesses. A guess about protein. A guess about how hard a session really was. These tools replace the guess with a number. They are not a lab test, and they are not medical advice. They give you a sensible starting point and a way to track change. If you want the real numbers, book an assessment and we will measure them properly."
+    },
+    "items": {
+      "protein-calculator": {
+        "name": "Protein Calculator",
+        "tagline": "Find your daily protein target and how to split it across the day.",
+        "metaTitle": "Protein Calculator for Football Players | Valorform",
+        "metaDescription": "Work out your daily protein target from bodyweight, training load and goal. Free calculator with meal-by-meal guidance from Valorform's coaches.",
+        "h1": "Protein Calculator for Athletes",
+        "intro": "Enter your bodyweight, training frequency and goal. You get a daily protein target, a per-meal split and a post-training amount.",
+        "explanation": "Protein needs scale with bodyweight, not with plate size. Research on trained athletes lands between 1.6 and 2.2 grams per kilo per day. We use 1.6 g/kg to hold your current shape, 2.0 g/kg to build muscle and 2.2 g/kg when you are losing fat, because protein protects muscle in a calorie deficit. Athletes training five or more times a week get a small bump. So do athletes over 40, who need more protein to trigger the same muscle response.\n\nSpread it out. Four servings of 0.4 g/kg beat one large evening meal. Aim for a serving within two hours of training. Whole foods first: milk, eggs, meat, fish, tofu, beans and lentils all work. A shake is a convenience, not a requirement.",
+        "advice": {
+          "maintain": "This target keeps your current muscle mass while you train. Hit it on rest days too — recovery does not take days off.",
+          "gain": "To build muscle you also need a small calorie surplus and progressive strength work. Protein alone will not add mass.",
+          "lose": "A higher protein intake protects muscle while you lose fat. Keep strength training and drop calories slowly, not sharply."
+        },
+        "faq": [
+          {
+            "q": "How much protein does a football player need per day?",
+            "a": "Most football players do well on 1.6 to 2.2 grams per kilo of bodyweight per day. A 70 kg player lands between 112 and 154 grams. The higher end applies when you are cutting body fat or training six times a week."
+          },
+          {
+            "q": "Is too much protein bad for you?",
+            "a": "For healthy athletes, intakes up to around 2.5 g/kg show no harm in the research. Very high intakes mostly crowd out carbohydrate, which is the fuel your matches depend on. If you have kidney problems, speak to a doctor first."
+          },
+          {
+            "q": "Do I need a protein shake?",
+            "a": "No. A shake is convenient after training or on a busy school day. The same protein from milk, eggs, chicken, fish or lentils works just as well."
+          },
+          {
+            "q": "When should I eat protein around training?",
+            "a": "Within about two hours of finishing. Around 0.4 g per kilo of bodyweight in that meal is enough to switch on recovery."
+          }
+        ]
+      },
+      "hydration-calculator": {
+        "name": "Daily Hydration Calculator",
+        "tagline": "Daily fluid target plus what to drink during training and matches.",
+        "metaTitle": "Hydration Calculator for Athletes | Valorform",
+        "metaDescription": "Calculate your daily fluid needs from bodyweight, temperature and training duration. Includes sodium guidance for football training and matches.",
+        "h1": "Daily Hydration Calculator",
+        "intro": "Enter your bodyweight, the temperature and how long you train. You get a daily fluid target, a during-session amount and a sodium guide.",
+        "explanation": "Baseline needs sit around 35 ml per kilo of bodyweight per day. Training adds roughly 600 ml per hour of sweat loss, and heat pushes that higher. This calculator adds 40 ml for every degree above 20°C.\n\nLosing 2% of bodyweight in fluid measurably slows sprint speed and blurs decision-making late in a match. That is only 1.4 litres for a 70 kg player. Drink to a plan, not to thirst. Take 150 to 250 ml every 15 minutes during hard sessions.\n\nSodium matters as much as water. Sweat carries 500 to 1500 mg of sodium per litre. Plain water alone in the heat can leave you low on salt and still cramping. Use an electrolyte drink for sessions over 60 minutes or anything played in real heat.",
+        "advice": {
+          "hot": "In heat, start the session already topped up, drink at every break and add electrolytes. Weigh yourself before and after to check your real sweat rate.",
+          "cold": "Cold weather blunts thirst but you still sweat under kit. Keep sipping even when you do not feel like it.",
+          "normal": "Spread your intake across the day. Pale straw-coloured urine is a good practical check."
+        },
+        "faq": [
+          {
+            "q": "How much should a footballer drink on match day?",
+            "a": "Start hydrated, take 150 to 250 ml every 15 minutes of play where possible, and replace 150% of any weight lost afterwards. A 1 kg loss means about 1.5 litres over the following hours."
+          },
+          {
+            "q": "Do I need electrolytes or is water enough?",
+            "a": "Water is fine for easy sessions under an hour. Beyond that, or in the heat, add sodium. Cramping late in matches is often a sodium and fatigue problem, not a water problem."
+          },
+          {
+            "q": "Can I drink too much?",
+            "a": "Yes. Drinking far more than you sweat dilutes blood sodium and is dangerous. Use the calculated target as a ceiling, not a minimum to beat."
+          },
+          {
+            "q": "How do I measure my own sweat rate?",
+            "a": "Weigh yourself naked before and after a session, and note what you drank. Weight lost plus fluid drunk equals sweat loss for that session."
+          }
+        ]
+      },
+      "sprint-speed-calculator": {
+        "name": "Sprint Speed Calculator",
+        "tagline": "Turn 5-40 m split times into speed, top speed and an acceleration profile.",
+        "metaTitle": "Sprint Speed Calculator (5-40 m Splits) | Valorform",
+        "metaDescription": "Enter your 5, 10, 20, 30 and 40 m sprint times to get average speed, top speed and your acceleration profile, with training advice for football.",
+        "h1": "Sprint Speed & Acceleration Calculator",
+        "intro": "Enter your split times over 5, 10, 20, 30 and 40 metres. You get average speed, estimated top speed and whether you are acceleration or speed dominant.",
+        "explanation": "Football is played in short bursts. Most sprints in a match are under 20 metres, so acceleration matters more than pure top speed for the majority of players. This tool splits the two.\n\nAverage speed comes from your full 40 m time. Top speed is estimated from the flying 30-40 m segment, where you are no longer accelerating hard. The acceleration index compares your 0-10 m speed with your top speed. A high index means you get going quickly but stop gaining. A low index means you have a strong top end but a slow first step.\n\nAcceleration responds to strength, especially heavy squats, hip thrusts and sled pushes, plus short 10-20 m starts. Top speed responds to sprinting at full effort with full recovery. Both need quality, not volume: five to eight sprints with three minutes rest beats twenty tired ones.",
+        "advice": {
+          "accelDominant": "You start well but your top end lags. Add maximum-velocity sprints of 30-40 m with full recovery, and work on stride mechanics.",
+          "speedDominant": "You have a strong top speed but a slow first step. Prioritise heavy strength work and 10 m starts from a static position.",
+          "balanced": "Your acceleration and top speed are well matched. Keep both in the week and add change-of-direction work for match transfer."
+        },
+        "faq": [
+          {
+            "q": "What is a good 10 m sprint time in football?",
+            "a": "Senior male academy players typically run 1.65 to 1.85 seconds over 10 m from a static start. Youth players are slower and improve with maturity and training. Compare yourself with your own previous test first."
+          },
+          {
+            "q": "How do I get faster in football?",
+            "a": "Two things: get stronger, and sprint at genuine maximum speed each week. Strength drives the first three steps. Full-effort sprinting with long rest drives top speed. Neither improves during tired conditioning drills."
+          },
+          {
+            "q": "Are hand-timed sprints accurate?",
+            "a": "Hand timing typically reads 0.2 to 0.3 seconds faster than electronic gates. Use the same method every time so you at least compare like with like."
+          },
+          {
+            "q": "How often should I sprint train?",
+            "a": "Twice a week is enough for most players, kept short and fresh, and placed away from heavy match days."
+          }
+        ]
+      },
+      "training-load-calculator": {
+        "name": "Training Load Calculator",
+        "tagline": "Session RPE load, weekly load and how long to recover.",
+        "metaTitle": "Training Load Calculator (Session RPE) | Valorform",
+        "metaDescription": "Calculate session and weekly training load from duration and RPE. Understand monotony, recovery needs and injury risk with Valorform's free tool.",
+        "h1": "Training Load Calculator",
+        "intro": "Enter session duration, how hard it felt on a 1-10 scale and how often you train. You get your session load, weekly load and a recovery window.",
+        "explanation": "Session RPE load is simply duration in minutes multiplied by your rated effort from 1 to 10. It is the most widely used load measure in team sport because it needs no equipment and tracks well against GPS data.\n\nA 90 minute session at RPE 7 gives 630 arbitrary units. Weekly load is the sum across sessions. What matters is not one big number but how the number changes. Sharp weekly jumps, usually more than about 30%, are consistently linked with higher soft-tissue injury rates.\n\nMonotony describes how similar your days are. Hard, hard, hard is worse than hard, easy, hard even at the same total. Plan easy days on purpose. Rate the session 30 minutes after it ends, not during it, or fatigue distorts the score.",
+        "advice": {
+          "high": "This is a hard session. Give it a full 48 hours before the next high-intensity day, and prioritise sleep, food and fluid tonight.",
+          "moderate": "A solid session. A normal 24 hour turnaround is fine if you eat and sleep well.",
+          "low": "A light session. This is the kind of day that lets your hard days stay hard — keep some of them in the week."
+        },
+        "faq": [
+          {
+            "q": "What is session RPE?",
+            "a": "Rate of perceived exertion on a 1-10 scale for the whole session, multiplied by the duration in minutes. It gives one number describing how demanding the session was."
+          },
+          {
+            "q": "What is a safe weekly increase in training load?",
+            "a": "Most practitioners keep weekly increases under roughly 10-30%. Large sudden jumps, especially after a break, are the pattern most often linked with injury."
+          },
+          {
+            "q": "What does monotony mean?",
+            "a": "It is how similar your daily loads are across the week. High monotony with high load is the combination associated with illness and overreaching. Build in genuinely easy days."
+          },
+          {
+            "q": "When should I rate a session?",
+            "a": "About 30 minutes after finishing. Rating during the session tracks the hardest moment rather than the whole thing."
+          }
+        ]
+      }
+    }
   }
 }

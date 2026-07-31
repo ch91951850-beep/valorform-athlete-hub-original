@@ -2167,5 +2167,209 @@
       "nutrition": "Voeding",
       "general": "Algemeen"
     }
+  },
+  "tools": {
+    "yourData": "Jouw gegevens",
+    "yourResult": "Jouw resultaat",
+    "howItWorks": "Hoe deze calculator werkt",
+    "ctaTitle": "Maak van cijfers een trainingsplan",
+    "ctaBody": "Een calculator geeft een startpunt. Een test geeft de waarheid. Boek een Valorform-analyse in München of online en krijg een plan op basis van je eigen data.",
+    "ctaPrimary": "Bekijk trainingsplannen",
+    "ctaSecondary": "Praat met een coach",
+    "relatedServices": "Gerelateerde diensten",
+    "relatedArticles": "Gerelateerde artikelen",
+    "otherTools": "Andere tools",
+    "allArticles": "Alle artikelen",
+    "categories": {
+      "nutrition": "Voedingstools",
+      "performance": "Prestatietools",
+      "body": "Lichaamssamenstelling"
+    },
+    "fields": {
+      "age": "Leeftijd",
+      "gender": "Geslacht",
+      "weight": "Lichaamsgewicht",
+      "sessions": "Trainingen",
+      "goal": "Doel",
+      "temperature": "Temperatuur",
+      "duration": "Duur van de sessie",
+      "rpe": "RPE van de sessie",
+      "weeklySessions": "Trainingen per week",
+      "t5": "Tijd op 5 m",
+      "t10": "Tijd op 10 m",
+      "t20": "Tijd op 20 m",
+      "t30": "Tijd op 30 m",
+      "t40": "Tijd op 40 m"
+    },
+    "options": {
+      "male": "Man",
+      "female": "Vrouw",
+      "maintain": "Behouden",
+      "gain": "Spieren opbouwen",
+      "lose": "Vet verliezen"
+    },
+    "results": {
+      "dailyProtein": "Eiwit per dag",
+      "perKg": "Per kilo lichaamsgewicht",
+      "perMeal": "Per maaltijd (4 maaltijden)",
+      "postTraining": "Na de training",
+      "dailyFluid": "Vocht per dag",
+      "duringTraining": "Tijdens de training",
+      "sodium": "Natrium",
+      "perQuarter": "Per 15 minuten",
+      "avgSpeed": "Gemiddelde snelheid over 40 m",
+      "topSpeed": "Topsnelheid (30-40 m)",
+      "accelSpeed": "Versnelling (0-10 m)",
+      "accelIndex": "Versnellingsindex",
+      "sessionLoad": "Belasting van de sessie",
+      "weeklyLoad": "Weekbelasting",
+      "monotony": "Monotonie",
+      "recoveryHours": "Hersteltijd"
+    },
+    "serviceNames": {
+      "nutrition": "Sportvoeding",
+      "fat-analysis": "Lichaamssamenstellingsanalyse",
+      "performance-diagnostic": "Prestatiediagnostiek",
+      "football-training": "Individuele voetbaltraining",
+      "gym-training": "Kracht- en gymtraining"
+    },
+    "hub": {
+      "heading": "Tools & Bronnen",
+      "metaTitle": "Gratis calculators voor voetbal en atletiektraining | Valorform",
+      "metaDescription": "Gratis calculators voor voetbal en atletiek: eiwit, hydratatie, sprintsnelheid en trainingsbelasting. Gemaakt door de coaches van Valorform in München.",
+      "intro": "Gratis calculators voor voetballers, atleten en coaches. Elke tool gebruikt dezelfde cijfers als onze analyses in München. Vul je gegevens in, lees het resultaat en zie wat het betekent voor je training.",
+      "whyTitle": "Waarom we deze tools maakten",
+      "whyBody": "De meeste atleten trainen op gevoel. Gevoel bij eiwit. Gevoel bij hoe zwaar een sessie echt was. Deze tools vervangen het gevoel door een getal. Ze zijn geen labtest en geen medisch advies. Ze geven een verstandig startpunt en een manier om verandering te volgen. Wil je de echte waarden, boek dan een analyse — dan meten we ze goed."
+    },
+    "items": {
+      "protein-calculator": {
+        "name": "Eiwitcalculator",
+        "tagline": "Bepaal je dagelijkse eiwitdoel en de verdeling over de dag.",
+        "metaTitle": "Eiwitcalculator voor voetballers | Valorform",
+        "metaDescription": "Bereken je dagelijkse eiwitbehoefte op basis van gewicht, trainingsbelasting en doel. Gratis calculator met verdeling per maaltijd.",
+        "h1": "Eiwitcalculator voor atleten",
+        "intro": "Vul je gewicht, trainingsfrequentie en doel in. Je krijgt een dagdoel, een verdeling per maaltijd en een hoeveelheid na de training.",
+        "explanation": "Eiwitbehoefte schaalt met lichaamsgewicht, niet met bordgrootte. Onderzoek bij getrainde atleten komt uit tussen 1,6 en 2,2 gram per kilo per dag. Wij gebruiken 1,6 g/kg om te behouden, 2,0 g/kg om spieren op te bouwen en 2,2 g/kg tijdens vetverlies, omdat eiwit spieren beschermt in een calorietekort. Wie vijf keer per week of vaker traint, krijgt een kleine opslag. Atleten boven de 40 ook.\n\nVerdeel het. Vier porties van 0,4 g/kg werken beter dan één grote avondmaaltijd. Neem een portie binnen twee uur na de training. Eerst echte voeding: melk, eieren, vlees, vis, tofu, bonen en linzen. Een shake is gemak, geen verplichting.",
+        "advice": {
+          "maintain": "Dit doel houdt je spiermassa in stand tijdens het trainen. Haal het ook op rustdagen — herstel neemt geen vrij.",
+          "gain": "Voor spieropbouw heb je ook een klein calorieoverschot en progressieve krachttraining nodig. Eiwit alleen is niet genoeg.",
+          "lose": "Meer eiwit beschermt spieren tijdens vetverlies. Blijf krachttrainen en verlaag calorieën geleidelijk."
+        },
+        "faq": [
+          {
+            "q": "Hoeveel eiwit heeft een voetballer per dag nodig?",
+            "a": "De meeste voetballers doen het goed op 1,6 tot 2,2 gram per kilo lichaamsgewicht per dag. Een speler van 70 kg zit tussen 112 en 154 gram."
+          },
+          {
+            "q": "Is te veel eiwit schadelijk?",
+            "a": "Bij gezonde atleten laat onderzoek tot ongeveer 2,5 g/kg geen schade zien. Heel hoge innames verdringen vooral koolhydraten, je wedstrijdbrandstof. Bij nierproblemen eerst een arts raadplegen."
+          },
+          {
+            "q": "Heb ik een eiwitshake nodig?",
+            "a": "Nee. Een shake is handig na de training of op een drukke dag. Melk, eieren, kip, vis of linzen doen hetzelfde."
+          },
+          {
+            "q": "Wanneer moet ik eiwit eten rond de training?",
+            "a": "Binnen ongeveer twee uur na afloop. Zo'n 0,4 g per kilo lichaamsgewicht in die maaltijd is genoeg om herstel op gang te brengen."
+          }
+        ]
+      },
+      "hydration-calculator": {
+        "name": "Hydratatiecalculator",
+        "tagline": "Dagelijkse vochtbehoefte plus drinkplan voor training en wedstrijd.",
+        "metaTitle": "Hydratatiecalculator voor atleten | Valorform",
+        "metaDescription": "Bereken je dagelijkse vochtbehoefte op basis van gewicht, temperatuur en trainingsduur, inclusief natriumadvies voor voetbal.",
+        "h1": "Dagelijkse hydratatiecalculator",
+        "intro": "Vul gewicht, temperatuur en trainingsduur in. Je krijgt een dagdoel, een hoeveelheid tijdens de sessie en een natriumadvies.",
+        "explanation": "De basisbehoefte ligt rond 35 ml per kilo lichaamsgewicht per dag. Training voegt ongeveer 600 ml per uur zweetverlies toe en hitte verhoogt dat verder. Deze calculator telt 40 ml op per graad boven 20°C.\n\nTwee procent gewichtsverlies door vocht vertraagt meetbaar je sprintsnelheid en vertroebelt beslissingen laat in de wedstrijd. Voor 70 kg is dat maar 1,4 liter. Drink volgens plan, niet op dorst. Neem 150 tot 250 ml per 15 minuten tijdens zware sessies.\n\nNatrium telt net zo zwaar als water. Zweet bevat 500 tot 1500 mg natrium per liter. Alleen water in de hitte kan leiden tot zouttekort en toch kramp. Gebruik een elektrolytendrank bij sessies boven 60 minuten of in echte hitte.",
+        "advice": {
+          "hot": "Start in de hitte al goed gehydrateerd, drink bij elke onderbreking en voeg elektrolyten toe. Weeg je voor en na om je echte zweetverlies te kennen.",
+          "cold": "Kou dempt dorst, maar onder je kleding zweet je nog steeds. Blijf drinken.",
+          "normal": "Verdeel je inname over de dag. Lichtgele urine is een goede praktische check."
+        },
+        "faq": [
+          {
+            "q": "Hoeveel moet een voetballer drinken op wedstrijddag?",
+            "a": "Start gehydrateerd, drink waar mogelijk 150 tot 250 ml per 15 minuten spel en vul daarna 150% van het verloren gewicht aan. 1 kg verlies is ongeveer 1,5 liter."
+          },
+          {
+            "q": "Heb ik elektrolyten nodig of is water genoeg?",
+            "a": "Water volstaat bij rustige sessies onder een uur. Daarboven of in de hitte voeg je natrium toe. Late kramp is vaak een zout- en vermoeidheidsprobleem."
+          },
+          {
+            "q": "Kan ik te veel drinken?",
+            "a": "Ja. Veel meer drinken dan je zweet verdunt het natrium in je bloed en is gevaarlijk. Gebruik het doel als bovengrens."
+          },
+          {
+            "q": "Hoe meet ik mijn eigen zweetverlies?",
+            "a": "Weeg jezelf zonder kleding voor en na een sessie en noteer wat je dronk. Gewichtsverlies plus gedronken vocht is je zweetverlies."
+          }
+        ]
+      },
+      "sprint-speed-calculator": {
+        "name": "Sprintsnelheidcalculator",
+        "tagline": "Zet 5-40 m tussentijden om in snelheid, topsnelheid en profiel.",
+        "metaTitle": "Sprintcalculator (5-40 m tussentijden) | Valorform",
+        "metaDescription": "Vul je tijden op 5, 10, 20, 30 en 40 m in voor gemiddelde snelheid, topsnelheid en je versnellingsprofiel voor voetbal.",
+        "h1": "Sprint- en versnellingscalculator",
+        "intro": "Vul je tussentijden op 5, 10, 20, 30 en 40 meter in. Je krijgt gemiddelde snelheid, geschatte topsnelheid en je profiel.",
+        "explanation": "Voetbal bestaat uit korte versnellingen. De meeste sprints in een wedstrijd zijn korter dan 20 meter, dus versnelling telt voor de meeste spelers zwaarder dan pure topsnelheid. Deze tool scheidt beide.\n\nGemiddelde snelheid komt uit je volledige 40 m tijd. Topsnelheid wordt geschat uit het vliegende deel van 30 naar 40 meter. De versnellingsindex vergelijkt je snelheid over 0-10 m met je topsnelheid. Een hoge index betekent een snelle start met weinig eindsnelheid. Een lage index betekent een sterk einde met een trage eerste stap.\n\nVersnelling reageert op kracht: zware squats, hip thrusts, sledepushes en korte starts over 10 tot 20 meter. Topsnelheid reageert op volledige sprints met volledige rust. Kwaliteit gaat boven volume: vijf tot acht sprints met drie minuten rust verslaan twintig vermoeide herhalingen.",
+        "advice": {
+          "accelDominant": "Je start goed, maar je eindsnelheid blijft achter. Voeg maximale sprints van 30-40 m met volledige rust toe en werk aan looptechniek.",
+          "speedDominant": "Je hebt een sterke topsnelheid maar een trage eerste stap. Zet in op zware krachttraining en starts over 10 m vanuit stilstand.",
+          "balanced": "Versnelling en topsnelheid zijn goed in balans. Houd beide in de week en voeg richtingsveranderingen toe."
+        },
+        "faq": [
+          {
+            "q": "Wat is een goede 10 m sprinttijd in het voetbal?",
+            "a": "Mannelijke academiespelers op seniorenniveau lopen meestal 1,65 tot 1,85 seconden over 10 m vanuit stilstand. Jongere spelers zijn trager en verbeteren met rijping en training."
+          },
+          {
+            "q": "Hoe word ik sneller in het voetbal?",
+            "a": "Twee dingen: word sterker en sprint elke week echt maximaal. Kracht stuurt de eerste drie passen, volle sprints met lange rust sturen topsnelheid."
+          },
+          {
+            "q": "Zijn handgeklokte tijden nauwkeurig?",
+            "a": "Handklokken leest doorgaans 0,2 tot 0,3 seconde sneller dan fotocellen. Gebruik altijd dezelfde methode."
+          },
+          {
+            "q": "Hoe vaak moet ik sprinttraining doen?",
+            "a": "Twee keer per week is voor de meeste spelers genoeg — kort, fris en niet vlak bij zware wedstrijddagen."
+          }
+        ]
+      },
+      "training-load-calculator": {
+        "name": "Trainingsbelastingcalculator",
+        "tagline": "Sessiebelasting, weekbelasting en hoe lang je moet herstellen.",
+        "metaTitle": "Trainingsbelastingcalculator (session RPE) | Valorform",
+        "metaDescription": "Bereken sessie- en weekbelasting uit duur en RPE. Begrijp monotonie, herstelbehoefte en blessurerisico met deze gratis tool.",
+        "h1": "Trainingsbelastingcalculator",
+        "intro": "Vul de duur in, hoe zwaar het voelde op een schaal van 1 tot 10 en hoe vaak je traint. Je krijgt sessiebelasting, weekbelasting en hersteltijd.",
+        "explanation": "Session RPE-belasting is simpelweg de duur in minuten maal je ervaren inspanning van 1 tot 10. Het is de meest gebruikte maat in teamsport omdat er geen apparatuur voor nodig is en het goed samenloopt met GPS-data.\n\nEen sessie van 90 minuten op RPE 7 geeft 630 arbitraire eenheden. Weekbelasting is de som. Niet één groot getal telt, maar hoe het getal verandert. Sprongen van meer dan ongeveer 30% per week hangen samen met meer spierblessures.\n\nMonotonie beschrijft hoe gelijk je dagen zijn. Zwaar, zwaar, zwaar is slechter dan zwaar, licht, zwaar bij dezelfde som. Plan lichte dagen bewust in. Beoordeel de sessie 30 minuten na afloop, niet tijdens.",
+        "advice": {
+          "high": "Dit was een zware sessie. Neem volledige 48 uur tot de volgende intensieve dag en let vandaag op slaap, eten en drinken.",
+          "moderate": "Een degelijke sessie. 24 uur is prima als je goed eet en slaapt.",
+          "low": "Een lichte sessie. Juist zulke dagen houden je zware dagen zwaar."
+        },
+        "faq": [
+          {
+            "q": "Wat is session RPE?",
+            "a": "De ervaren inspanning van de hele sessie op een schaal van 1 tot 10, vermenigvuldigd met de duur in minuten. Eén getal voor de belasting."
+          },
+          {
+            "q": "Hoeveel mag de weekbelasting stijgen?",
+            "a": "In de praktijk blijft de stijging onder ongeveer 10-30%. Grote plotselinge sprongen, zeker na een pauze, zijn het patroon dat met blessures samenhangt."
+          },
+          {
+            "q": "Wat betekent monotonie?",
+            "a": "Hoe gelijk je dagelijkse belasting over de week is. Hoge monotonie bij hoge belasting hangt samen met ziekte en overbelasting."
+          },
+          {
+            "q": "Wanneer beoordeel ik een sessie?",
+            "a": "Ongeveer 30 minuten na afloop. Beoordelen tijdens de sessie weerspiegelt alleen het zwaarste moment."
+          }
+        ]
+      }
+    }
   }
 }

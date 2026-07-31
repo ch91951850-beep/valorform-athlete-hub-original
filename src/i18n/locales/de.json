@@ -2167,5 +2167,209 @@
       "nutrition": "Ernährung",
       "general": "Allgemein"
     }
+  },
+  "tools": {
+    "yourData": "Deine Daten",
+    "yourResult": "Dein Ergebnis",
+    "howItWorks": "So funktioniert dieser Rechner",
+    "ctaTitle": "Aus Zahlen wird ein Trainingsplan",
+    "ctaBody": "Ein Rechner gibt dir einen Startpunkt. Ein Test gibt dir die Wahrheit. Buche eine Valorform-Analyse in München oder online und erhalte einen Plan auf Basis deiner eigenen Daten.",
+    "ctaPrimary": "Trainingspläne ansehen",
+    "ctaSecondary": "Mit einem Coach sprechen",
+    "relatedServices": "Passende Leistungen",
+    "relatedArticles": "Passende Artikel",
+    "otherTools": "Weitere Tools",
+    "allArticles": "Alle Artikel",
+    "categories": {
+      "nutrition": "Ernährungs-Tools",
+      "performance": "Leistungs-Tools",
+      "body": "Körperzusammensetzung"
+    },
+    "fields": {
+      "age": "Alter",
+      "gender": "Geschlecht",
+      "weight": "Körpergewicht",
+      "sessions": "Trainingseinheiten",
+      "goal": "Ziel",
+      "temperature": "Temperatur",
+      "duration": "Dauer der Einheit",
+      "rpe": "RPE der Einheit",
+      "weeklySessions": "Einheiten pro Woche",
+      "t5": "5-m-Zeit",
+      "t10": "10-m-Zeit",
+      "t20": "20-m-Zeit",
+      "t30": "30-m-Zeit",
+      "t40": "40-m-Zeit"
+    },
+    "options": {
+      "male": "Männlich",
+      "female": "Weiblich",
+      "maintain": "Halten",
+      "gain": "Muskeln aufbauen",
+      "lose": "Fett verlieren"
+    },
+    "results": {
+      "dailyProtein": "Protein pro Tag",
+      "perKg": "Pro Kilo Körpergewicht",
+      "perMeal": "Pro Mahlzeit (4 Mahlzeiten)",
+      "postTraining": "Nach dem Training",
+      "dailyFluid": "Flüssigkeit pro Tag",
+      "duringTraining": "Während des Trainings",
+      "sodium": "Natrium",
+      "perQuarter": "Pro 15 Minuten",
+      "avgSpeed": "Durchschnitts­tempo über 40 m",
+      "topSpeed": "Höchst­geschwindigkeit (30-40 m)",
+      "accelSpeed": "Beschleunigung (0-10 m)",
+      "accelIndex": "Beschleunigungs­index",
+      "sessionLoad": "Belastung der Einheit",
+      "weeklyLoad": "Wochen­belastung",
+      "monotony": "Monotonie",
+      "recoveryHours": "Erholungs­fenster"
+    },
+    "serviceNames": {
+      "nutrition": "Sporternährung",
+      "fat-analysis": "Körperzusammensetzungs-Analyse",
+      "performance-diagnostic": "Leistungsdiagnostik",
+      "football-training": "Fußball-Individualtraining",
+      "gym-training": "Kraft- & Gymtraining"
+    },
+    "hub": {
+      "heading": "Tools & Ressourcen",
+      "metaTitle": "Kostenlose Rechner für Fußball & Athletiktraining | Valorform",
+      "metaDescription": "Kostenlose Rechner für Fußball und Athletik: Protein, Flüssigkeit, Sprintgeschwindigkeit und Trainingsbelastung. Entwickelt von Valorform in München.",
+      "intro": "Kostenlose Rechner für Fußballer, Athleten und Trainer. Jeder nutzt die Zahlen, mit denen wir auch in unseren Analysen in München arbeiten. Daten eingeben, Ergebnis lesen, verstehen was es für dein Training bedeutet.",
+      "whyTitle": "Warum es diese Tools gibt",
+      "whyBody": "Die meisten Athleten trainieren nach Gefühl. Gefühl beim Protein. Gefühl bei der Härte der Einheit. Diese Tools ersetzen das Gefühl durch eine Zahl. Sie sind kein Labortest und keine medizinische Beratung. Sie geben dir einen sinnvollen Startpunkt und eine Möglichkeit, Veränderung zu verfolgen. Wenn du die echten Werte willst, buche eine Analyse — dann messen wir sie richtig."
+    },
+    "items": {
+      "protein-calculator": {
+        "name": "Protein-Rechner",
+        "tagline": "Finde deinen täglichen Proteinbedarf und die Verteilung über den Tag.",
+        "metaTitle": "Protein-Rechner für Fußballer | Valorform",
+        "metaDescription": "Berechne deinen täglichen Proteinbedarf aus Körpergewicht, Trainingsumfang und Ziel. Kostenloser Rechner mit Verteilung pro Mahlzeit.",
+        "h1": "Protein-Rechner für Athleten",
+        "intro": "Gib Körpergewicht, Trainingshäufigkeit und Ziel ein. Du erhältst deinen Tagesbedarf, die Menge pro Mahlzeit und die Menge nach dem Training.",
+        "explanation": "Der Proteinbedarf richtet sich nach dem Körpergewicht, nicht nach der Tellergröße. Studien mit trainierten Athleten liegen zwischen 1,6 und 2,2 Gramm pro Kilo und Tag. Wir nutzen 1,6 g/kg zum Halten, 2,0 g/kg für den Muskelaufbau und 2,2 g/kg beim Fettabbau, weil Protein im Kaloriendefizit die Muskulatur schützt. Wer fünfmal pro Woche oder öfter trainiert, bekommt einen kleinen Zuschlag. Ebenso Athleten über 40, die mehr Protein für denselben Reiz brauchen.\n\nVerteile es. Vier Portionen mit 0,4 g/kg sind besser als eine große Mahlzeit am Abend. Eine Portion sollte innerhalb von zwei Stunden nach dem Training kommen. Zuerst echte Lebensmittel: Milch, Eier, Fleisch, Fisch, Tofu, Bohnen und Linsen. Ein Shake ist bequem, aber kein Muss.",
+        "advice": {
+          "maintain": "Dieser Wert hält deine Muskelmasse im Training. Erreiche ihn auch an freien Tagen — Regeneration macht keine Pause.",
+          "gain": "Für Muskelaufbau brauchst du zusätzlich einen leichten Kalorienüberschuss und progressives Krafttraining. Protein allein reicht nicht.",
+          "lose": "Mehr Protein schützt die Muskulatur beim Fettabbau. Halte das Krafttraining bei und senke die Kalorien langsam."
+        },
+        "faq": [
+          {
+            "q": "Wie viel Protein braucht ein Fußballer pro Tag?",
+            "a": "Die meisten Fußballer fahren mit 1,6 bis 2,2 Gramm pro Kilo Körpergewicht gut. Ein 70-kg-Spieler liegt bei 112 bis 154 Gramm. Der obere Bereich gilt beim Fettabbau oder bei sechs Einheiten pro Woche."
+          },
+          {
+            "q": "Ist zu viel Protein schädlich?",
+            "a": "Bei gesunden Athleten zeigen Studien bis rund 2,5 g/kg keine Nachteile. Sehr hohe Mengen verdrängen vor allem Kohlenhydrate, also deinen Spieltreibstoff. Bei Nierenproblemen vorher ärztlich abklären."
+          },
+          {
+            "q": "Brauche ich einen Proteinshake?",
+            "a": "Nein. Ein Shake ist praktisch nach dem Training oder an vollen Schultagen. Milch, Eier, Hähnchen, Fisch oder Linsen leisten dasselbe."
+          },
+          {
+            "q": "Wann sollte ich Protein rund ums Training essen?",
+            "a": "Innerhalb von etwa zwei Stunden nach Schluss. Rund 0,4 g pro Kilo in dieser Mahlzeit reichen aus, um die Regeneration zu starten."
+          }
+        ]
+      },
+      "hydration-calculator": {
+        "name": "Flüssigkeitsrechner",
+        "tagline": "Tagesbedarf plus Trinkplan für Training und Spiel.",
+        "metaTitle": "Flüssigkeitsrechner für Athleten | Valorform",
+        "metaDescription": "Berechne deinen täglichen Flüssigkeitsbedarf aus Gewicht, Temperatur und Trainingsdauer — inklusive Natrium-Empfehlung für Training und Spiel.",
+        "h1": "Täglicher Flüssigkeitsrechner",
+        "intro": "Gib Körpergewicht, Temperatur und Trainingsdauer ein. Du erhältst deinen Tagesbedarf, die Menge während der Einheit und eine Natrium-Empfehlung.",
+        "explanation": "Der Grundbedarf liegt bei etwa 35 ml pro Kilo Körpergewicht und Tag. Training kommt mit rund 600 ml pro Stunde Schweißverlust dazu, Hitze erhöht das weiter. Dieser Rechner addiert 40 ml pro Grad über 20°C.\n\nEin Verlust von 2% des Körpergewichts verlangsamt messbar die Sprintgeschwindigkeit und trübt Entscheidungen im Spielverlauf. Das sind bei 70 kg nur 1,4 Liter. Trink nach Plan, nicht nach Durst. In harten Einheiten alle 15 Minuten 150 bis 250 ml.\n\nNatrium ist so wichtig wie Wasser. Schweiß enthält 500 bis 1500 mg Natrium pro Liter. Nur Wasser bei Hitze kann zu Salzmangel und trotzdem zu Krämpfen führen. Nutze ein Elektrolytgetränk bei Einheiten über 60 Minuten oder bei echter Hitze.",
+        "advice": {
+          "hot": "Bei Hitze schon gut hydriert starten, in jeder Pause trinken und Elektrolyte ergänzen. Wiege dich vorher und nachher, um deine echte Schweißrate zu kennen.",
+          "cold": "Kälte dämpft den Durst, unter der Kleidung schwitzt du trotzdem. Trinke weiter, auch ohne Durstgefühl.",
+          "normal": "Verteile die Menge über den Tag. Hellgelber Urin ist ein guter Praxis-Check."
+        },
+        "faq": [
+          {
+            "q": "Wie viel sollte ein Fußballer am Spieltag trinken?",
+            "a": "Hydriert starten, wenn möglich alle 15 Minuten 150 bis 250 ml, und danach 150% des verlorenen Gewichts ersetzen. 1 kg Verlust heißt rund 1,5 Liter über die Folgestunden."
+          },
+          {
+            "q": "Brauche ich Elektrolyte oder reicht Wasser?",
+            "a": "Für lockere Einheiten unter einer Stunde reicht Wasser. Darüber hinaus oder bei Hitze gehört Natrium dazu. Späte Krämpfe sind oft ein Salz- und Ermüdungsproblem, kein Wasserproblem."
+          },
+          {
+            "q": "Kann ich zu viel trinken?",
+            "a": "Ja. Deutlich mehr trinken als schwitzen verdünnt das Blutnatrium und ist gefährlich. Nutze den Zielwert als Obergrenze, nicht als Mindestmenge."
+          },
+          {
+            "q": "Wie messe ich meine Schweißrate?",
+            "a": "Wiege dich vor und nach der Einheit ohne Kleidung und notiere die getrunkene Menge. Gewichtsverlust plus getrunkene Menge ergibt den Schweißverlust."
+          }
+        ]
+      },
+      "sprint-speed-calculator": {
+        "name": "Sprint-Geschwindigkeitsrechner",
+        "tagline": "Aus 5-40-m-Zwischenzeiten Tempo, Höchstgeschwindigkeit und Profil berechnen.",
+        "metaTitle": "Sprint-Rechner (5-40 m Zwischenzeiten) | Valorform",
+        "metaDescription": "Gib deine 5-, 10-, 20-, 30- und 40-m-Zeiten ein und erhalte Durchschnittstempo, Höchstgeschwindigkeit und dein Beschleunigungsprofil für den Fußball.",
+        "h1": "Sprint- und Beschleunigungsrechner",
+        "intro": "Gib deine Zwischenzeiten über 5, 10, 20, 30 und 40 Meter ein. Du erhältst Durchschnittstempo, geschätzte Höchstgeschwindigkeit und dein Profil.",
+        "explanation": "Fußball besteht aus kurzen Antritten. Die meisten Sprints im Spiel sind unter 20 Meter lang, deshalb zählt Beschleunigung für die meisten Spieler mehr als reine Höchstgeschwindigkeit. Dieses Tool trennt beides.\n\nDas Durchschnittstempo kommt aus der gesamten 40-m-Zeit. Die Höchstgeschwindigkeit wird aus dem fliegenden Abschnitt von 30 auf 40 Meter geschätzt. Der Beschleunigungsindex vergleicht dein Tempo über 0-10 m mit deiner Höchstgeschwindigkeit. Ein hoher Index heißt: schneller Start, wenig Endgeschwindigkeit. Ein niedriger Index heißt: starkes Ende, langsamer erster Schritt.\n\nBeschleunigung reagiert auf Kraft — schwere Kniebeugen, Hip Thrusts, Schlittenschübe — und auf kurze Starts über 10 bis 20 Meter. Höchstgeschwindigkeit reagiert auf volle Sprints mit vollständiger Pause. Beides braucht Qualität statt Umfang: fünf bis acht Sprints mit drei Minuten Pause schlagen zwanzig müde Läufe.",
+        "advice": {
+          "accelDominant": "Du startest gut, aber dein Endtempo hinkt. Ergänze maximale Sprints über 30-40 m mit voller Pause und arbeite an der Lauftechnik.",
+          "speedDominant": "Du hast ein starkes Endtempo, aber einen langsamen ersten Schritt. Setze auf schweres Krafttraining und 10-m-Starts aus dem Stand.",
+          "balanced": "Beschleunigung und Höchstgeschwindigkeit passen gut zusammen. Halte beides in der Woche und ergänze Richtungswechsel für den Spielbezug."
+        },
+        "faq": [
+          {
+            "q": "Was ist eine gute 10-m-Sprintzeit im Fußball?",
+            "a": "Männliche Nachwuchsspieler im Seniorenbereich laufen meist 1,65 bis 1,85 Sekunden über 10 m aus dem Stand. Jüngere Spieler sind langsamer und verbessern sich mit Reife und Training. Vergleiche dich zuerst mit deinem eigenen Vortest."
+          },
+          {
+            "q": "Wie werde ich im Fußball schneller?",
+            "a": "Zwei Dinge: stärker werden und jede Woche wirklich maximal sprinten. Kraft treibt die ersten drei Schritte. Volle Sprints mit langer Pause treiben die Höchstgeschwindigkeit. Beides verbessert sich nicht in müden Konditionsübungen."
+          },
+          {
+            "q": "Sind handgestoppte Zeiten genau?",
+            "a": "Handstoppen liegt meist 0,2 bis 0,3 Sekunden unter Lichtschranken. Nutze immer dieselbe Methode, damit du wenigstens Gleiches vergleichst."
+          },
+          {
+            "q": "Wie oft sollte ich Sprinttraining machen?",
+            "a": "Zweimal pro Woche reicht für die meisten Spieler — kurz, frisch und mit Abstand zu harten Spieltagen."
+          }
+        ]
+      },
+      "training-load-calculator": {
+        "name": "Trainingsbelastungs-Rechner",
+        "tagline": "Belastung pro Einheit, Wochenbelastung und Erholungsbedarf.",
+        "metaTitle": "Trainingsbelastungs-Rechner (Session RPE) | Valorform",
+        "metaDescription": "Berechne Belastung pro Einheit und Woche aus Dauer und RPE. Verstehe Monotonie, Erholungsbedarf und Verletzungsrisiko — kostenlos von Valorform.",
+        "h1": "Trainingsbelastungs-Rechner",
+        "intro": "Gib Dauer, empfundene Härte von 1 bis 10 und deine Einheiten pro Woche ein. Du erhältst Belastung, Wochenbelastung und ein Erholungsfenster.",
+        "explanation": "Die Session-RPE-Belastung ist einfach die Dauer in Minuten mal die empfundene Anstrengung von 1 bis 10. Sie ist das meistgenutzte Maß im Mannschaftssport, weil sie ohne Technik auskommt und gut mit GPS-Daten übereinstimmt.\n\nEine Einheit über 90 Minuten bei RPE 7 ergibt 630 Einheiten. Die Wochenbelastung ist die Summe. Entscheidend ist nicht eine große Zahl, sondern wie sich die Zahl verändert. Sprünge von mehr als etwa 30% pro Woche gehen regelmäßig mit mehr Muskelverletzungen einher.\n\nMonotonie beschreibt, wie ähnlich sich deine Tage sind. Hart, hart, hart ist schlechter als hart, locker, hart — bei gleicher Summe. Plane lockere Tage bewusst ein. Bewerte die Einheit 30 Minuten nach Schluss, nicht mittendrin.",
+        "advice": {
+          "high": "Das war eine harte Einheit. Lass volle 48 Stunden bis zum nächsten intensiven Tag und achte heute auf Schlaf, Essen und Trinken.",
+          "moderate": "Eine solide Einheit. 24 Stunden Abstand reichen, wenn Ernährung und Schlaf passen.",
+          "low": "Eine lockere Einheit. Genau solche Tage machen deine harten Tage erst möglich — behalte einige davon in der Woche."
+        },
+        "faq": [
+          {
+            "q": "Was ist Session RPE?",
+            "a": "Die empfundene Anstrengung der gesamten Einheit auf einer Skala von 1 bis 10, multipliziert mit der Dauer in Minuten. Ergibt eine Zahl für die Beanspruchung."
+          },
+          {
+            "q": "Wie stark darf die Wochenbelastung steigen?",
+            "a": "In der Praxis bleibt die Steigerung meist unter rund 10-30%. Große plötzliche Sprünge, besonders nach einer Pause, sind das typische Verletzungsmuster."
+          },
+          {
+            "q": "Was bedeutet Monotonie?",
+            "a": "Wie ähnlich deine Tagesbelastungen über die Woche sind. Hohe Monotonie bei hoher Belastung wird mit Infekten und Überlastung in Verbindung gebracht. Plane echte lockere Tage ein."
+          },
+          {
+            "q": "Wann bewerte ich eine Einheit?",
+            "a": "Etwa 30 Minuten nach Schluss. Eine Bewertung während der Einheit bildet nur den härtesten Moment ab."
+          }
+        ]
+      }
+    }
   }
 }
