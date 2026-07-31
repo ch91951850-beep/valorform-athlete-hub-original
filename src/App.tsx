@@ -70,6 +70,8 @@ const LocalLanding = lazy(() => import("./pages/LocalLanding"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
 const SiteMapPage = lazy(() => import("./pages/SiteMapPage"));
+const ToolsHub = lazy(() => import("./pages/tools/ToolsHub"));
+const ToolPage = lazy(() => import("./pages/tools/ToolPage"));
 
 
 const queryClient = new QueryClient();
@@ -161,6 +163,8 @@ const App = () => (
               <Route path="/blog" element={<Blog />} />
               <Route path="/blog/:slug" element={<BlogPost />} />
               <Route path="/sitemap" element={<SiteMapPage />} />
+              <Route path="/tools" element={<ToolsHub />} />
+              <Route path="/tools/:slug" element={<ToolPage />} />
 
               <Route path="/sports-nutrition-muenchen" element={<Navigate to="/services/nutrition" replace />} />
               <Route path="/athletic-training-muenchen" element={<Navigate to="/categories/athletic-training" replace />} />

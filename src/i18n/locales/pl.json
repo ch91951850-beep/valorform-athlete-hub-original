@@ -2167,5 +2167,209 @@
       "nutrition": "Wyżywienie",
       "general": "Ogólne"
     }
+  },
+  "tools": {
+    "yourData": "Twoje dane",
+    "yourResult": "Twój wynik",
+    "howItWorks": "Jak działa ten kalkulator",
+    "ctaTitle": "Zamień liczby w plan treningowy",
+    "ctaBody": "Kalkulator daje punkt wyjścia. Test daje prawdę. Umów ocenę Valorform w Monachium lub online i otrzymaj plan oparty na własnych danych.",
+    "ctaPrimary": "Zobacz plany treningowe",
+    "ctaSecondary": "Porozmawiaj z trenerem",
+    "relatedServices": "Powiązane usługi",
+    "relatedArticles": "Powiązane artykuły",
+    "otherTools": "Inne narzędzia",
+    "allArticles": "Wszystkie artykuły",
+    "categories": {
+      "nutrition": "Narzędzia żywieniowe",
+      "performance": "Narzędzia wydolnościowe",
+      "body": "Skład ciała"
+    },
+    "fields": {
+      "age": "Wiek",
+      "gender": "Płeć",
+      "weight": "Masa ciała",
+      "sessions": "Jednostki treningowe",
+      "goal": "Cel",
+      "temperature": "Temperatura",
+      "duration": "Czas trwania",
+      "rpe": "RPE jednostki",
+      "weeklySessions": "Treningi w tygodniu",
+      "t5": "Czas na 5 m",
+      "t10": "Czas na 10 m",
+      "t20": "Czas na 20 m",
+      "t30": "Czas na 30 m",
+      "t40": "Czas na 40 m"
+    },
+    "options": {
+      "male": "Mężczyzna",
+      "female": "Kobieta",
+      "maintain": "Utrzymanie",
+      "gain": "Budowa mięśni",
+      "lose": "Redukcja tłuszczu"
+    },
+    "results": {
+      "dailyProtein": "Białko dziennie",
+      "perKg": "Na kilogram masy ciała",
+      "perMeal": "Na posiłek (4 posiłki)",
+      "postTraining": "Po treningu",
+      "dailyFluid": "Płyny dziennie",
+      "duringTraining": "Podczas treningu",
+      "sodium": "Sód",
+      "perQuarter": "Na 15 minut",
+      "avgSpeed": "Średnia prędkość na 40 m",
+      "topSpeed": "Prędkość maksymalna (30-40 m)",
+      "accelSpeed": "Przyspieszenie (0-10 m)",
+      "accelIndex": "Wskaźnik przyspieszenia",
+      "sessionLoad": "Obciążenie jednostki",
+      "weeklyLoad": "Obciążenie tygodniowe",
+      "monotony": "Monotonia",
+      "recoveryHours": "Okno regeneracji"
+    },
+    "serviceNames": {
+      "nutrition": "Wyżywienie sportowe",
+      "fat-analysis": "Analiza składu ciała",
+      "performance-diagnostic": "Diagnostyka wydolnościowa",
+      "football-training": "Indywidualny trening piłkarski",
+      "gym-training": "Trening siłowy na siłowni"
+    },
+    "hub": {
+      "heading": "Narzędzia i materiały",
+      "metaTitle": "Darmowe kalkulatory dla piłkarzy i sportowców | Valorform",
+      "metaDescription": "Darmowe kalkulatory: białko, nawodnienie, prędkość sprintu i obciążenie treningowe. Stworzone przez trenerów Valorform w Monachium.",
+      "intro": "Darmowe kalkulatory dla piłkarzy, sportowców i trenerów. Każdy z nich korzysta z tych samych liczb, których używamy w naszych ocenach w Monachium. Wpisz dane, odczytaj wynik i zobacz, co oznacza dla twojego treningu.",
+      "whyTitle": "Dlaczego stworzyliśmy te narzędzia",
+      "whyBody": "Większość sportowców trenuje na wyczucie. Wyczucie przy białku. Wyczucie przy ocenie ciężkości treningu. Te narzędzia zamieniają wyczucie w liczbę. Nie są testem laboratoryjnym ani poradą medyczną. Dają rozsądny punkt wyjścia i sposób śledzenia zmian. Jeśli chcesz prawdziwych wartości, umów się na ocenę — zmierzymy je porządnie."
+    },
+    "items": {
+      "protein-calculator": {
+        "name": "Kalkulator białka",
+        "tagline": "Poznaj dzienne zapotrzebowanie na białko i jego rozkład w ciągu dnia.",
+        "metaTitle": "Kalkulator białka dla piłkarzy | Valorform",
+        "metaDescription": "Oblicz dzienne zapotrzebowanie na białko na podstawie masy ciała, treningów i celu. Darmowy kalkulator z rozkładem na posiłki.",
+        "h1": "Kalkulator białka dla sportowców",
+        "intro": "Wpisz masę ciała, częstotliwość treningów i cel. Otrzymasz dzienne zapotrzebowanie, porcję na posiłek oraz porcję po treningu.",
+        "explanation": "Zapotrzebowanie na białko zależy od masy ciała, nie od wielkości talerza. Badania na wytrenowanych sportowcach wskazują 1,6 do 2,2 grama na kilogram dziennie. Używamy 1,6 g/kg na utrzymanie, 2,0 g/kg na budowę mięśni i 2,2 g/kg przy redukcji, bo białko chroni mięśnie przy deficycie kalorycznym. Sportowcy trenujący pięć razy w tygodniu lub więcej dostają niewielki dodatek. Podobnie osoby po 40. roku życia.\n\nRozłóż je. Cztery porcje po 0,4 g/kg działają lepiej niż jeden duży posiłek wieczorem. Jedna porcja w ciągu dwóch godzin po treningu. Najpierw pełnowartościowe produkty: mleko, jajka, mięso, ryby, tofu, fasola i soczewica. Odżywka to wygoda, nie konieczność.",
+        "advice": {
+          "maintain": "Ta wartość utrzyma masę mięśniową podczas treningów. Realizuj ją także w dni wolne — regeneracja nie ma przerw.",
+          "gain": "Do budowy mięśni potrzebna jest też niewielka nadwyżka kaloryczna i progresywny trening siłowy. Samo białko nie wystarczy.",
+          "lose": "Wyższa podaż białka chroni mięśnie podczas redukcji. Utrzymaj trening siłowy i obniżaj kalorie powoli."
+        },
+        "faq": [
+          {
+            "q": "Ile białka potrzebuje piłkarz dziennie?",
+            "a": "Większość piłkarzy dobrze funkcjonuje na 1,6 do 2,2 grama na kilogram masy ciała dziennie. Zawodnik ważący 70 kg mieści się w przedziale 112-154 gramów."
+          },
+          {
+            "q": "Czy zbyt dużo białka szkodzi?",
+            "a": "U zdrowych sportowców badania nie wykazują szkód do około 2,5 g/kg. Bardzo wysoka podaż wypiera głównie węglowodany, czyli paliwo meczowe. Przy chorobach nerek skonsultuj się z lekarzem."
+          },
+          {
+            "q": "Czy potrzebuję odżywki białkowej?",
+            "a": "Nie. Odżywka bywa wygodna po treningu lub w napięty dzień. Mleko, jajka, kurczak, ryba czy soczewica dają to samo."
+          },
+          {
+            "q": "Kiedy jeść białko wokół treningu?",
+            "a": "W ciągu około dwóch godzin po zakończeniu. Około 0,4 g na kilogram masy ciała w tym posiłku wystarczy, by uruchomić regenerację."
+          }
+        ]
+      },
+      "hydration-calculator": {
+        "name": "Kalkulator nawodnienia",
+        "tagline": "Dzienne zapotrzebowanie na płyny oraz plan picia na trening i mecz.",
+        "metaTitle": "Kalkulator nawodnienia dla sportowców | Valorform",
+        "metaDescription": "Oblicz dzienne zapotrzebowanie na płyny na podstawie masy ciała, temperatury i czasu treningu. Zawiera zalecenia dotyczące sodu.",
+        "h1": "Kalkulator dziennego nawodnienia",
+        "intro": "Wpisz masę ciała, temperaturę i czas treningu. Otrzymasz dzienne zapotrzebowanie, ilość na trening i zalecenie dotyczące sodu.",
+        "explanation": "Zapotrzebowanie podstawowe to około 35 ml na kilogram masy ciała dziennie. Trening dokłada mniej więcej 600 ml na godzinę potu, a upał podnosi tę wartość. Kalkulator dodaje 40 ml na każdy stopień powyżej 20°C.\n\nUtrata 2% masy ciała mierzalnie spowalnia sprint i pogarsza decyzje w końcówce meczu. Dla zawodnika 70 kg to tylko 1,4 litra. Pij według planu, nie według pragnienia. Podczas ciężkich jednostek 150-250 ml co 15 minut.\n\nSód jest równie ważny jak woda. Pot zawiera 500-1500 mg sodu na litr. Sama woda w upale może skończyć się niedoborem soli i skurczami. Przy jednostkach powyżej 60 minut lub w upale używaj napoju elektrolitowego.",
+        "advice": {
+          "hot": "W upale zaczynaj nawodniony, pij w każdej przerwie i dodaj elektrolity. Zważ się przed i po, aby poznać realne tempo pocenia.",
+          "cold": "Chłód tłumi pragnienie, ale pod strojem nadal się pocisz. Pij mimo braku pragnienia.",
+          "normal": "Rozłóż płyny na cały dzień. Jasnosłomkowy kolor moczu to dobry praktyczny sprawdzian."
+        },
+        "faq": [
+          {
+            "q": "Ile powinien pić piłkarz w dniu meczu?",
+            "a": "Zacznij nawodniony, w miarę możliwości pij 150-250 ml co 15 minut gry, a po meczu uzupełnij 150% utraconej masy. Utrata 1 kg to około 1,5 litra."
+          },
+          {
+            "q": "Czy potrzebuję elektrolitów, czy wystarczy woda?",
+            "a": "Do lekkich jednostek poniżej godziny wystarczy woda. Powyżej tego lub w upale dołóż sód. Skurcze w końcówce to najczęściej problem soli i zmęczenia."
+          },
+          {
+            "q": "Czy można pić za dużo?",
+            "a": "Tak. Picie znacznie ponad utratę potu rozcieńcza sód we krwi i jest niebezpieczne. Traktuj wynik jako górną granicę."
+          },
+          {
+            "q": "Jak zmierzyć własne tempo pocenia?",
+            "a": "Zważ się przed i po treningu bez ubrania i zanotuj wypite płyny. Ubytek masy plus wypite płyny to strata potu."
+          }
+        ]
+      },
+      "sprint-speed-calculator": {
+        "name": "Kalkulator prędkości sprintu",
+        "tagline": "Zamień czasy na 5-40 m w prędkość, prędkość maksymalną i profil.",
+        "metaTitle": "Kalkulator sprintu (czasy 5-40 m) | Valorform",
+        "metaDescription": "Wpisz czasy na 5, 10, 20, 30 i 40 m, aby poznać średnią prędkość, prędkość maksymalną i profil przyspieszenia w piłce nożnej.",
+        "h1": "Kalkulator prędkości i przyspieszenia",
+        "intro": "Wpisz czasy międzyczasowe na 5, 10, 20, 30 i 40 metrów. Otrzymasz średnią prędkość, szacowaną prędkość maksymalną i swój profil.",
+        "explanation": "Piłka nożna to krótkie zrywy. Większość sprintów w meczu ma poniżej 20 metrów, więc dla większości zawodników przyspieszenie liczy się bardziej niż czysta prędkość maksymalna. To narzędzie rozdziela obie cechy.\n\nŚrednia prędkość wynika z pełnego czasu na 40 m. Prędkość maksymalna szacowana jest z lotnego odcinka 30-40 m. Wskaźnik przyspieszenia porównuje prędkość na 0-10 m z prędkością maksymalną. Wysoki wskaźnik oznacza szybki start i słabszą końcówkę. Niski oznacza mocną końcówkę i wolny pierwszy krok.\n\nPrzyspieszenie poprawia siła: ciężkie przysiady, hip thrusty, pchanie sań oraz krótkie starty na 10-20 m. Prędkość maksymalna poprawia się przez sprinty na pełnej intensywności z pełną przerwą. Liczy się jakość: pięć do ośmiu sprintów z trzyminutową przerwą bije dwadzieścia zmęczonych powtórzeń.",
+        "advice": {
+          "accelDominant": "Startujesz dobrze, ale końcówka odstaje. Dodaj sprinty maksymalne na 30-40 m z pełną przerwą i popracuj nad techniką biegu.",
+          "speedDominant": "Masz mocną prędkość maksymalną, ale wolny pierwszy krok. Postaw na ciężki trening siłowy i starty na 10 m z miejsca.",
+          "balanced": "Przyspieszenie i prędkość maksymalna są dobrze zbalansowane. Utrzymaj oba akcenty i dołóż zmiany kierunku."
+        },
+        "faq": [
+          {
+            "q": "Jaki jest dobry czas na 10 m w piłce nożnej?",
+            "a": "Zawodnicy akademii w wieku seniorskim biegają zwykle 1,65-1,85 sekundy na 10 m ze startu zatrzymanego. Młodsi są wolniejsi i poprawiają się z wiekiem i treningiem."
+          },
+          {
+            "q": "Jak stać się szybszym w piłce nożnej?",
+            "a": "Dwie rzeczy: zwiększ siłę i sprintuj co tydzień na prawdziwym maksimum. Siła napędza pierwsze trzy kroki, a pełne sprinty z długą przerwą prędkość maksymalną."
+          },
+          {
+            "q": "Czy pomiar stoperem jest dokładny?",
+            "a": "Ręczny pomiar zwykle pokazuje 0,2-0,3 sekundy mniej niż fotokomórki. Używaj zawsze tej samej metody."
+          },
+          {
+            "q": "Jak często trenować sprint?",
+            "a": "Dwa razy w tygodniu wystarczy większości zawodników — krótko, na świeżo i z dala od ciężkich dni meczowych."
+          }
+        ]
+      },
+      "training-load-calculator": {
+        "name": "Kalkulator obciążenia treningowego",
+        "tagline": "Obciążenie jednostki, obciążenie tygodniowe i potrzeba regeneracji.",
+        "metaTitle": "Kalkulator obciążenia treningowego (session RPE) | Valorform",
+        "metaDescription": "Oblicz obciążenie jednostki i tygodnia na podstawie czasu i RPE. Zrozum monotonię, regenerację i ryzyko kontuzji.",
+        "h1": "Kalkulator obciążenia treningowego",
+        "intro": "Wpisz czas trwania, odczuwaną ciężkość od 1 do 10 oraz liczbę treningów w tygodniu. Otrzymasz obciążenie, sumę tygodniową i okno regeneracji.",
+        "explanation": "Obciążenie session RPE to po prostu czas w minutach pomnożony przez odczuwany wysiłek od 1 do 10. To najczęściej używana miara w sportach zespołowych, bo nie wymaga sprzętu i dobrze zgadza się z danymi GPS.\n\nJednostka 90 minut przy RPE 7 daje 630 jednostek umownych. Obciążenie tygodniowe to suma. Ważna jest nie jedna duża liczba, lecz jej zmiana. Skoki powyżej około 30% tygodniowo wiążą się z większą liczbą urazów mięśniowych.\n\nMonotonia opisuje, jak podobne są twoje dni. Ciężko, ciężko, ciężko jest gorsze niż ciężko, lekko, ciężko przy tej samej sumie. Planuj lekkie dni świadomie. Oceniaj jednostkę 30 minut po jej zakończeniu.",
+        "advice": {
+          "high": "To była ciężka jednostka. Odczekaj pełne 48 godzin do kolejnego intensywnego dnia i zadbaj o sen, jedzenie i płyny.",
+          "moderate": "Solidna jednostka. 24 godziny przerwy wystarczą przy dobrym śnie i odżywianiu.",
+          "low": "Lekka jednostka. Takie dni sprawiają, że ciężkie dni mogą pozostać ciężkie."
+        },
+        "faq": [
+          {
+            "q": "Czym jest session RPE?",
+            "a": "Odczuwany wysiłek całej jednostki w skali 1-10 pomnożony przez czas w minutach. Daje jedną liczbę opisującą obciążenie."
+          },
+          {
+            "q": "O ile bezpiecznie zwiększać obciążenie tygodniowe?",
+            "a": "W praktyce wzrost utrzymuje się poniżej około 10-30%. Duże nagłe skoki, zwłaszcza po przerwie, to typowy schemat prowadzący do urazu."
+          },
+          {
+            "q": "Co oznacza monotonia?",
+            "a": "To podobieństwo dziennych obciążeń w tygodniu. Wysoka monotonia przy wysokim obciążeniu wiąże się z infekcjami i przeciążeniem."
+          },
+          {
+            "q": "Kiedy oceniać jednostkę?",
+            "a": "Około 30 minut po zakończeniu. Ocena w trakcie odzwierciedla tylko najcięższy moment."
+          }
+        ]
+      }
+    }
   }
 }
