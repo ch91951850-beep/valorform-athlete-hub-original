@@ -2596,6 +2596,31 @@
       "guides": "Gidsen & artikelen",
       "local": "München & omgeving",
       "legal": "Bedrijf & juridisch"
+    },
+    "labels": {
+      "home": "Home — personal training & performance coaching München",
+      "expertise": "Diensten & expertisegebieden",
+      "plans": "Coachingpakketten & prijzen",
+      "reviews": "Casestudy's & klantreviews",
+      "blog": "Kennisbank — training & voeding",
+      "catFootball": "Voetbaltrainingspakketten",
+      "catAthletic": "Atletische trainingspakketten",
+      "catFitness": "Pakketten voor fitnessliefhebbers",
+      "catElite": "Pakketten voor topsporters",
+      "progFitness": "Programma voor fitnessliefhebbers",
+      "progElite": "Programma voor topsporters",
+      "guideVo2": "VO2 max — de complete gids",
+      "postVo2": "Zo verbeter je je VO2 max",
+      "postLactate": "Lactaatdrempeltraining: LT1 en LT2",
+      "postNutrition": "Sportvoeding voor duursporters",
+      "localMunich": "Personal trainer München",
+      "localTrudering": "Prestatiediagnostiek Trudering",
+      "localRiem": "VO2 max-test Riem",
+      "localEast": "Personal trainer München Oost",
+      "imprint": "Colofon",
+      "terms": "Algemene voorwaarden",
+      "cookies": "Cookiebeleid",
+      "toolsHub": "Tools & calculators"
     }
   }
 }

@@ -2596,6 +2596,31 @@
       "guides": "Poradniki i artykuły",
       "local": "Monachium i okolice",
       "legal": "Firma i informacje prawne"
+    },
+    "labels": {
+      "home": "Strona główna — trening personalny i coaching wydolności w Monachium",
+      "expertise": "Usługi i obszary specjalizacji",
+      "plans": "Plany coachingowe i cennik",
+      "reviews": "Studia przypadków i opinie klientów",
+      "blog": "Baza wiedzy — trening i żywienie",
+      "catFootball": "Plany treningu piłkarskiego",
+      "catAthletic": "Plany treningu motorycznego",
+      "catFitness": "Plany dla entuzjastów fitnessu",
+      "catElite": "Plany dla sportowców wyczynowych",
+      "progFitness": "Program dla entuzjastów fitnessu",
+      "progElite": "Program dla sportowców wyczynowych",
+      "guideVo2": "VO2 max — kompletny przewodnik",
+      "postVo2": "Jak poprawić VO2 max",
+      "postLactate": "Trening progu mleczanowego: LT1 i LT2",
+      "postNutrition": "Żywienie sportowe dla wytrzymałościowców",
+      "localMunich": "Trener personalny Monachium",
+      "localTrudering": "Diagnostyka wydolności Trudering",
+      "localRiem": "Test VO2 max Riem",
+      "localEast": "Trener personalny Monachium Wschód",
+      "imprint": "Nota prawna",
+      "terms": "Regulamin",
+      "cookies": "Polityka cookies",
+      "toolsHub": "Narzędzia i kalkulatory"
     }
   }
 }

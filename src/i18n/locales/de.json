@@ -2596,6 +2596,31 @@
       "guides": "Guides & Artikel",
       "local": "München & Umgebung",
       "legal": "Unternehmen & Rechtliches"
+    },
+    "labels": {
+      "home": "Startseite — Personal Training & Performance Coaching München",
+      "expertise": "Leistungen & Kompetenzbereiche",
+      "plans": "Coaching-Pakete & Preise",
+      "reviews": "Fallstudien & Kundenstimmen",
+      "blog": "Wissen — Trainings- & Ernährungsratgeber",
+      "catFootball": "Fußballtraining-Pakete",
+      "catAthletic": "Athletiktraining-Pakete",
+      "catFitness": "Pakete für Fitnessbegeisterte",
+      "catElite": "Pakete für Leistungssportler",
+      "progFitness": "Programm für Fitnessbegeisterte",
+      "progElite": "Programm für Leistungssportler",
+      "guideVo2": "VO2max — der komplette Guide",
+      "postVo2": "So verbesserst du deine VO2max",
+      "postLactate": "Training an der Laktatschwelle: LT1 und LT2",
+      "postNutrition": "Sporternährung für Ausdauersportler",
+      "localMunich": "Personal Trainer München",
+      "localTrudering": "Leistungsdiagnostik Trudering",
+      "localRiem": "VO2max-Test Riem",
+      "localEast": "Personal Trainer München Ost",
+      "imprint": "Impressum",
+      "terms": "Allgemeine Geschäftsbedingungen",
+      "cookies": "Cookie-Richtlinie",
+      "toolsHub": "Tools & Rechner"
     }
   }
 }

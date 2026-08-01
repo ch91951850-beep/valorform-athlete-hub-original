@@ -2596,6 +2596,31 @@
       "guides": "Guides & articles",
       "local": "Munich & local",
       "legal": "Company & legal"
+    },
+    "labels": {
+      "home": "Home — Personal Training & Performance Coaching Munich",
+      "expertise": "Services & Areas of Expertise",
+      "plans": "Coaching Plans & Pricing",
+      "reviews": "Client Case Studies & Reviews",
+      "blog": "Resources — Training & Nutrition Knowledge Center",
+      "catFootball": "Football Training Plans",
+      "catAthletic": "Athletic Training Plans",
+      "catFitness": "Fitness Enthusiast Plans",
+      "catElite": "Elite Athlete Plans",
+      "progFitness": "Fitness Enthusiasts Programme",
+      "progElite": "Elite Athlete Programme",
+      "guideVo2": "VO2 Max — The Complete Guide",
+      "postVo2": "How to Improve Your VO2 Max",
+      "postLactate": "Lactate Threshold Training: LT1 and LT2",
+      "postNutrition": "Sports Nutrition for Endurance Athletes",
+      "localMunich": "Personal Trainer Munich",
+      "localTrudering": "Performance Diagnostics Trudering",
+      "localRiem": "VO2 Max Test Riem",
+      "localEast": "Personal Trainer Munich East",
+      "imprint": "Imprint",
+      "terms": "Terms and Conditions",
+      "cookies": "Cookie Policy",
+      "toolsHub": "Tools & Calculators"
     }
   }
 }
