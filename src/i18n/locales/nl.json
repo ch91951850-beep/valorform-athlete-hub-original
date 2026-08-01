@@ -13,7 +13,8 @@
     "user": "Gebruiker",
     "dashboard": "Dashboard",
     "settings": "Instellingen",
-    "myAccount": "Mijn account"
+    "myAccount": "Mijn account",
+    "tools": "Tools & calculators"
   },
   "services": {
     "athleticTraining": "Atletiektraining",
@@ -214,7 +215,8 @@
     "address": {
       "line1": "Ingeborg-Bachmann-Str.",
       "line2": "81829 München, Duitsland"
-    }
+    },
+    "toolsHeading": "Gratis tools & calculators"
   },
   "checkout": {
     "title": "Afrekenen",
@@ -2199,7 +2201,15 @@
       "t10": "Tijd op 10 m",
       "t20": "Tijd op 20 m",
       "t30": "Tijd op 30 m",
-      "t40": "Tijd op 40 m"
+      "t40": "Tijd op 40 m",
+      "height": "Lengte",
+      "waist": "Tailleomtrek",
+      "neck": "Nekomtrek",
+      "hip": "Heupomtrek (vrouwen)",
+      "restingHr": "Rusthartslag",
+      "cooperDistance": "Cooper-testafstand (12 min)",
+      "weightLifted": "Getild gewicht",
+      "reps": "Herhalingen"
     },
     "options": {
       "male": "Man",
@@ -2224,7 +2234,31 @@
       "sessionLoad": "Belasting van de sessie",
       "weeklyLoad": "Weekbelasting",
       "monotony": "Monotonie",
-      "recoveryHours": "Hersteltijd"
+      "recoveryHours": "Hersteltijd",
+      "maintenanceKcal": "Onderhoudscalorieën",
+      "targetKcal": "Doelcalorieën",
+      "proteinG": "Eiwit",
+      "carbsG": "Koolhydraten",
+      "fatG": "Vet",
+      "bmi": "BMI",
+      "healthyMin": "Gezond gewicht vanaf",
+      "healthyMax": "Gezond gewicht tot",
+      "bodyFat": "Lichaamsvet",
+      "fatMass": "Vetmassa",
+      "leanMass": "Vetvrije massa",
+      "vo2max": "Geschatte VO2 max",
+      "vo2Cooper": "Uit Cooper-test",
+      "vo2Hr": "Uit hartslag",
+      "estMaxHr": "Geschatte maximale hartslag",
+      "zone1": "Zone 1 — herstel",
+      "zone2": "Zone 2 — aerobe basis",
+      "zone3": "Zone 3 — tempo",
+      "zone4": "Zone 4 — drempel",
+      "zone5": "Zone 5 — VO2 max",
+      "oneRm": "Geschatte 1RM",
+      "load90": "90% — krachtwerk",
+      "load80": "80% — hypertrofie",
+      "load70": "70% — snelkracht"
     },
     "serviceNames": {
       "nutrition": "Sportvoeding",
@@ -2369,7 +2403,194 @@
             "a": "Ongeveer 30 minuten na afloop. Beoordelen tijdens de sessie weerspiegelt alleen het zwaarste moment."
           }
         ]
+      },
+      "calorie-macro-calculator": {
+        "name": "Calorie- en macrocalculator",
+        "tagline": "Dagelijkse calorieën plus verdeling over eiwit, koolhydraten en vet voor jouw doel.",
+        "metaTitle": "Calorie- en macrocalculator voor sporters | Valorform",
+        "metaDescription": "Bereken je dagelijkse calorieën en macro's op basis van gewicht, lengte, leeftijd en trainingsbelasting.",
+        "h1": "Calorie- en macrocalculator",
+        "intro": "Vul je lichaamsgegevens, trainingsfrequentie en doel in. Je krijgt onderhoudscalorieën, een doelinname en een macroverdeling.",
+        "explanation": "Onderhoudscalorieën komen uit de Mifflin-St Jeor-formule, vermenigvuldigd met een activiteitsfactor die stijgt met het aantal sessies per week. Vanaf vier sessies per week loopt die factor duidelijk op.\n\nEiwit stellen we in per kilo lichaamsgewicht, vet beschermt je hormoonhuishouding en koolhydraten vullen de rest. Bij voetballers houden koolhydraten de sprintkwaliteit in de laatste twintig minuten overeind, dus schrap ze niet als eerste.",
+        "advice": {
+          "maintain": "Houd je inname stabiel en beoordeel voortgang op prestatie en weektrend, niet op losse dagen.",
+          "gain": "Een overschot van ongeveer 350 kcal ondersteunt spiergroei zonder onnodig vet. Combineer het met progressieve krachttraining.",
+          "lose": "Een tekort van rond 450 kcal is genoeg. Houd eiwit hoog en koolhydraten rond je training."
+        },
+        "faq": [
+          {
+            "q": "Hoe nauwkeurig zijn berekende calorieën?",
+            "a": "Het is een startpunt met circa 10% marge. Volg twee weken gewicht en prestatie en pas dan met 200 kcal aan."
+          },
+          {
+            "q": "Moet ik elke dag hetzelfde eten?",
+            "a": "Stem inname af op belasting: meer koolhydraten op wedstrijd- en zware trainingsdagen, iets minder op rustdagen."
+          },
+          {
+            "q": "Moet ik altijd blijven tellen?",
+            "a": "Nee. Tel lang genoeg om je porties te leren kennen en werk daarna met structuur en gewoontes."
+          }
+        ]
+      },
+      "bmi-calculator": {
+        "name": "BMI-calculator",
+        "tagline": "Body-mass-index plus het gezonde gewichtsbereik voor jouw lengte.",
+        "metaTitle": "BMI-calculator voor sporters | Valorform München",
+        "metaDescription": "Bereken je BMI en gezonde gewichtsbereik en lees waarom sporters lichaamssamenstelling nodig hebben in plaats van alleen BMI.",
+        "h1": "BMI-calculator",
+        "intro": "Vul lengte en gewicht in. Je krijgt je BMI en het gewichtsbereik dat voor jouw lengte in de gezonde band valt.",
+        "explanation": "BMI is een screeningsgetal, geen diagnose. Het deelt gewicht door lengte in het kwadraat en weet niets over hoeveel daarvan spiermassa is.\n\nGespierde voetballers belanden vaak in de categorie overgewicht terwijl hun vetpercentage laag is. Daarom combineren we BMI altijd met een meting van de lichaamssamenstelling.",
+        "advice": {
+          "normal": "Je zit in de gezonde band. Controleer met lichaamssamenstelling hoe spier en vet verdeeld zijn.",
+          "high": "Een hogere BMI kan extra spier of extra vet betekenen. Meet eerst je lichaamssamenstelling.",
+          "low": "Een lage BMI bij sporters wijst vaak op te weinig energie-inname. Toets die eerst aan je belasting."
+        },
+        "faq": [
+          {
+            "q": "Is BMI nuttig voor voetballers?",
+            "a": "Alleen als ruwe indicatie. Twee spelers met dezelfde BMI kunnen tien procentpunt in vetpercentage verschillen."
+          },
+          {
+            "q": "Wat kan ik beter gebruiken?",
+            "a": "Analyse van de lichaamssamenstelling: vetmassa, vetvrije massa en omtrekken in de tijd."
+          },
+          {
+            "q": "Hoe vaak meten?",
+            "a": "Elke acht tot twaalf weken onder dezelfde omstandigheden is genoeg voor een echte trend."
+          }
+        ]
+      },
+      "body-fat-calculator": {
+        "name": "Vetpercentage-calculator",
+        "tagline": "Schat vetpercentage, vetmassa en vetvrije massa op basis van omtrekmetingen.",
+        "metaTitle": "Vetpercentage-calculator | Valorform München",
+        "metaDescription": "Schat vetpercentage, vetmassa en vetvrije massa met de omtrekmethode van de US Navy. Gratis calculator voor sporters.",
+        "h1": "Vetpercentage-calculator",
+        "intro": "Meet taille, nek en lengte met een meetlint. Vrouwen voegen de heupomtrek toe. Je krijgt een geschat vetpercentage en de verdeling tussen vet en vetvrije massa.",
+        "explanation": "De calculator gebruikt de omtrekformule van de US Navy. De afwijking ten opzichte van laboratoriummethoden is ongeveer drie procentpunt, genoeg om de richting te volgen.\n\nVoor sporters telt vooral de vetvrije massa. Daalt het vetpercentage terwijl de vetvrije massa gelijk blijft, dan werkt het plan. Dalen ze allebei, dan eet je te weinig.",
+        "advice": {
+          "normal": "Je zit in een normaal sportief bereik. Blijf vetvrije massa volgen, niet alleen het percentage.",
+          "high": "Werk met een klein calorietekort en veel eiwit terwijl de trainingskwaliteit gelijk blijft.",
+          "low": "Een zeer laag vetpercentage beïnvloedt hormonen, herstel en blessurerisico. Laat dit beoordelen voordat je verder zakt."
+        },
+        "faq": [
+          {
+            "q": "Hoe nauwkeurig is de meetlintmethode?",
+            "a": "Circa drie procentpunt, maar zeer consistent als je steeds op dezelfde plek en hetzelfde tijdstip meet."
+          },
+          {
+            "q": "Waar meet ik de taille?",
+            "a": "Vrouwen op het smalste punt, mannen ter hoogte van de navel, ontspannen en zonder het lint strak te trekken."
+          },
+          {
+            "q": "Welk vetpercentage hebben voetballers?",
+            "a": "Mannelijke veldspelers zitten meestal tussen 8 en 14%, vrouwen tussen 16 en 24%, met individuele verschillen."
+          }
+        ]
+      },
+      "vo2-max-calculator": {
+        "name": "VO2 max-calculator",
+        "tagline": "Schat je VO2 max uit een Cooper-test en je rusthartslag.",
+        "metaTitle": "VO2 max-calculator — Cooper-testschatting | Valorform",
+        "metaDescription": "Schat je VO2 max uit een 12 minuten durende Cooper-test en je rusthartslag en vergelijk met labtesten in München.",
+        "h1": "VO2 max-calculator",
+        "intro": "Loop 12 minuten zo ver mogelijk, vul afstand, leeftijd en rusthartslag in. Je krijgt twee onafhankelijke VO2 max-schattingen en het gemiddelde.",
+        "explanation": "De Cooper-schatting komt uit je afstand in 12 minuten, de hartslagschatting uit de verhouding tussen maximale en rusthartslag. Grote verschillen betekenen meestal een slecht ingedeeld tempo of een slecht gemeten rusthartslag.\n\nEen schatting geeft de orde van grootte. Een spiro-ergometrie in het lab geeft je echte maximum, je drempels en exacte trainingszones. Gebruik de calculator voor de trend en de labtest voor je plan.",
+        "advice": {
+          "high": "Sterke aerobe basis. Vooruitgang komt nu uit drempel- en VO2 max-intervallen, niet uit meer rustig volume.",
+          "normal": "Degelijk middengebied. Voeg wekelijks één drempel- en één intervaltraining toe en hertest na acht weken.",
+          "low": "Bouw eerst rustig aeroob volume op. De eerste winst komt vooral uit consistente zone 2."
+        },
+        "faq": [
+          {
+            "q": "Hoe voer ik een Cooper-test goed uit?",
+            "a": "Warm op, loop op een baan of vlakke ronde, houd gelijkmatig tempo en noteer de afstand na exact 12 minuten."
+          },
+          {
+            "q": "Hoe nauwkeurig is de schatting?",
+            "a": "Ongeveer 10 tot 15% afwijking van een labwaarde, maar betrouwbaar om je eigen progressie te volgen."
+          },
+          {
+            "q": "Waarom een VO2 max-test in het lab?",
+            "a": "Omdat die gasuitwisseling direct meet en drempels en trainingszones geeft die een schatting niet kan leveren."
+          }
+        ]
+      },
+      "heart-rate-zones-calculator": {
+        "name": "Hartslagzone-calculator",
+        "tagline": "Vijf trainingszones berekend uit je leeftijd en rusthartslag.",
+        "metaTitle": "Hartslagzone-calculator (Karvonen) | Valorform",
+        "metaDescription": "Bereken je vijf hartslagzones met de Karvonen-methode op basis van hartslagreserve. Gratis tool voor voetballers en duursporters.",
+        "h1": "Hartslagzone-calculator",
+        "intro": "Vul je leeftijd en rusthartslag in. Je krijgt vijf trainingszones op basis van hartslagreserve, individueler dan een simpel percentage van je maximum.",
+        "explanation": "De Karvonen-methode rekent met hartslagreserve: het verschil tussen rust- en maximale hartslag. Daardoor passen de zones bij jouw huidige conditie in plaats van bij een algemene tabel.\n\nHet grootste deel van je week hoort in zone 1 en 2. Drempelwerk in zone 4 en intervallen in zone 5 zijn krachtig, maar twee zware sessies per week is meestal het plafond.",
+        "advice": {
+          "high": "Een lage rusthartslag wijst op een goede aerobe basis. Blijf polariseren: vooral rustig, af en toe zeer hard.",
+          "normal": "Normaal bereik. Bouw zone 2-volume op en voeg wekelijks één drempeltraining toe.",
+          "low": "Een hoge rusthartslag kan duiden op vermoeidheid, ziekte of stress. Meet opnieuw op een rustige ochtend."
+        },
+        "faq": [
+          {
+            "q": "Geschatte of gemeten maximale hartslag?",
+            "a": "Gemeten is beter. Een labtest of begeleide maximaaltest geeft veel nauwkeurigere zones dan een leeftijdsformule."
+          },
+          {
+            "q": "Hoeveel tijd in zone 2?",
+            "a": "Voor de meeste sporters 70 tot 80% van de wekelijkse trainingstijd, ook voor voetballers in de voorbereiding."
+          },
+          {
+            "q": "Waarom toont mijn horloge andere zones?",
+            "a": "De meeste horloges gebruiken een percentage van het geschatte maximum in plaats van hartslagreserve."
+          }
+        ]
+      },
+      "one-rep-max-calculator": {
+        "name": "1RM-calculator",
+        "tagline": "Schat je one rep max en de trainingsbelastingen voor kracht, hypertrofie en snelheid.",
+        "metaTitle": "1RM-calculator met trainingsbelastingen | Valorform",
+        "metaDescription": "Schat je one rep max uit een submaximale set en krijg exacte belastingen voor kracht, hypertrofie en snelkracht.",
+        "h1": "1RM-calculator",
+        "intro": "Vul het getilde gewicht in en het aantal schone herhalingen. Je krijgt een geschatte one rep max plus de belastingen op 90, 80 en 70 procent.",
+        "explanation": "De schatting gebruikt de Epley-formule. Die is het nauwkeurigst tussen twee en acht herhalingen; boven de tien herhalingen schuift het getal weg omdat uithoudingsvermogen gaat domineren.\n\nGebruik de percentages om blokken te plannen: maximaalkracht rond 90%, hypertrofie rond 80%, snelkracht rond 70% waar de stangsnelheid hoog blijft. Herbereken elke vier tot zes weken in plaats van vaak een echte max te testen.",
+        "advice": {
+          "high": "Een set met weinig herhalingen geeft de nauwkeurigste schatting. Plan daarmee je volgende krachtblok.",
+          "normal": "Drie tot acht herhalingen is ideaal voor de schatting. Deze belastingen zijn betrouwbaar om mee te plannen.",
+          "low": "Boven tien herhalingen overschat de formule. Test opnieuw met een zware set van drie tot vijf herhalingen."
+        },
+        "faq": [
+          {
+            "q": "Is schatten veiliger dan een echte 1RM-test?",
+            "a": "Ja, zeker bij jeugdspelers. Een submaximale set geeft veel minder technisch en blessurerisico."
+          },
+          {
+            "q": "Hoe vaak herberekenen?",
+            "a": "Elke vier tot zes weken, of zodra je werksets duidelijk lichter voelen."
+          },
+          {
+            "q": "Werkt het voor elke oefening?",
+            "a": "Goed voor squat, bankdrukken, deadlift en press. Minder betrouwbaar voor explosieve lifts zoals de power clean."
+          }
+        ]
       }
+    },
+    "relatedToolsTitle": "Gratis calculators bij deze dienst",
+    "relatedToolsBody": "Reken je waarden zelf door vóór je eerste sessie.",
+    "seeAll": "Bekijk alle tools & calculators"
+  },
+  "htmlSitemap": {
+    "title": "Sitemap — alle pagina's | Valorform München",
+    "description": "Bekijk alle pagina's van Valorform: voetbal- en atletische training, personal training, voedingscoaching, prestatiediagnostiek, calculators, gidsen en locaties in München.",
+    "heading": "Sitemap",
+    "h1": "Sitemap — alle pagina's van Valorform",
+    "intro": "Een volledig overzicht van onze pagina's over voetbaltraining, atletische training, personal training en voedingscoaching, plus calculators, gidsen en locaties in München.",
+    "groups": {
+      "main": "Hoofdpagina's",
+      "programmes": "Programma's",
+      "services": "Diensten",
+      "tools": "Tools & calculators",
+      "guides": "Gidsen & artikelen",
+      "local": "München & omgeving",
+      "legal": "Bedrijf & juridisch"
     }
   }
 }

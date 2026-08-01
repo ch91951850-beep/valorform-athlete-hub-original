@@ -13,7 +13,8 @@
     "user": "User",
     "dashboard": "Dashboard",
     "settings": "Settings",
-    "myAccount": "My Account"
+    "myAccount": "My Account",
+    "tools": "Tools & Calculators"
   },
   "services": {
     "athleticTraining": "Athletic Individual Coaching",
@@ -214,7 +215,8 @@
     "address": {
       "line1": "Ingeborg-Bachmann-Str.",
       "line2": "81829 Munich, Germany"
-    }
+    },
+    "toolsHeading": "Free tools & calculators"
   },
   "checkout": {
     "title": "Checkout",
@@ -2199,7 +2201,15 @@
       "t10": "10 m time",
       "t20": "20 m time",
       "t30": "30 m time",
-      "t40": "40 m time"
+      "t40": "40 m time",
+      "height": "Height",
+      "waist": "Waist circumference",
+      "neck": "Neck circumference",
+      "hip": "Hip circumference (women)",
+      "restingHr": "Resting heart rate",
+      "cooperDistance": "Cooper test distance (12 min)",
+      "weightLifted": "Weight lifted",
+      "reps": "Repetitions completed"
     },
     "options": {
       "male": "Male",
@@ -2224,7 +2234,31 @@
       "sessionLoad": "Session load",
       "weeklyLoad": "Weekly load",
       "monotony": "Monotony",
-      "recoveryHours": "Recovery window"
+      "recoveryHours": "Recovery window",
+      "maintenanceKcal": "Maintenance calories",
+      "targetKcal": "Target calories",
+      "proteinG": "Protein",
+      "carbsG": "Carbohydrates",
+      "fatG": "Fat",
+      "bmi": "BMI",
+      "healthyMin": "Healthy weight from",
+      "healthyMax": "Healthy weight to",
+      "bodyFat": "Body fat",
+      "fatMass": "Fat mass",
+      "leanMass": "Lean mass",
+      "vo2max": "Estimated VO2 max",
+      "vo2Cooper": "From Cooper test",
+      "vo2Hr": "From heart rate",
+      "estMaxHr": "Estimated max heart rate",
+      "zone1": "Zone 1 — recovery",
+      "zone2": "Zone 2 — aerobic base",
+      "zone3": "Zone 3 — tempo",
+      "zone4": "Zone 4 — threshold",
+      "zone5": "Zone 5 — VO2 max",
+      "oneRm": "Estimated 1RM",
+      "load90": "90% — strength work",
+      "load80": "80% — hypertrophy",
+      "load70": "70% — speed strength"
     },
     "serviceNames": {
       "nutrition": "Sports Nutrition",
@@ -2369,7 +2403,194 @@
             "a": "About 30 minutes after finishing. Rating during the session tracks the hardest moment rather than the whole thing."
           }
         ]
+      },
+      "calorie-macro-calculator": {
+        "name": "Calorie & Macro Calculator",
+        "tagline": "Daily calories plus a protein, carbohydrate and fat split for your goal.",
+        "metaTitle": "Calorie and Macro Calculator for Athletes | Valorform",
+        "metaDescription": "Work out your daily calories and macros from bodyweight, height, age and training load. Built for football and athletic training.",
+        "h1": "Calorie & Macro Calculator",
+        "intro": "Enter your body data, how often you train and your goal. You get maintenance calories, a target intake and a macro split.",
+        "explanation": "Maintenance calories come from the Mifflin-St Jeor equation multiplied by an activity factor that grows with your weekly session count. Training four or more times a week moves that factor sharply upward.\n\nProtein is set per kilo of bodyweight, fat covers hormone health, and carbohydrate fills the rest. For football players carbohydrate is the fuel that keeps sprint quality alive in the last twenty minutes, so it should not be the first thing you cut.",
+        "advice": {
+          "maintain": "Keep intake steady and judge progress by performance and weekly weight trend, not single days.",
+          "gain": "A surplus of roughly 350 kcal supports lean gain without unnecessary fat. Pair it with progressive strength work.",
+          "lose": "A deficit of around 450 kcal is enough. Keep protein high and carbohydrate around training so speed and power hold up."
+        },
+        "faq": [
+          {
+            "q": "How accurate are calculated calories?",
+            "a": "They are a starting point within about 10%. Track two weeks of weight and performance, then adjust by 200 kcal at a time."
+          },
+          {
+            "q": "Should I eat the same every day?",
+            "a": "Match intake to load. Eat more carbohydrate on match and hard training days, slightly less on rest days."
+          },
+          {
+            "q": "Do I need to count forever?",
+            "a": "No. Count long enough to learn what your portions look like, then move to structure and habits."
+          }
+        ]
+      },
+      "bmi-calculator": {
+        "name": "BMI Calculator",
+        "tagline": "Body mass index plus the healthy weight range for your height.",
+        "metaTitle": "BMI Calculator for Athletes | Valorform Munich",
+        "metaDescription": "Calculate your BMI and healthy weight range, and see why athletes need body composition data instead of BMI alone.",
+        "h1": "BMI Calculator",
+        "intro": "Enter height and bodyweight. You get your BMI and the weight range that sits in the healthy band for your height.",
+        "explanation": "BMI is a screening number, not a diagnosis. It divides weight by height squared and knows nothing about how much of that weight is muscle.\n\nMuscular football players often land in the overweight band while carrying low body fat. That is why we pair BMI with a body composition measurement before making any nutrition decision.",
+        "advice": {
+          "normal": "You sit in the healthy band. Use body composition testing to check muscle and fat distribution.",
+          "high": "A higher BMI can mean extra muscle or extra fat. Measure body composition before changing anything.",
+          "low": "A low BMI in an athlete often means under-fuelling. Check intake against training load first."
+        },
+        "faq": [
+          {
+            "q": "Is BMI useful for footballers?",
+            "a": "Only as a rough screen. Two players with the same BMI can differ by ten percentage points of body fat."
+          },
+          {
+            "q": "What should I use instead?",
+            "a": "Body composition analysis: fat mass, lean mass and circumference tracking over time."
+          },
+          {
+            "q": "How often should I measure?",
+            "a": "Every eight to twelve weeks, under the same conditions, is enough to see a real trend."
+          }
+        ]
+      },
+      "body-fat-calculator": {
+        "name": "Body Fat Calculator",
+        "tagline": "Estimate body fat percentage, fat mass and lean mass from tape measurements.",
+        "metaTitle": "Body Fat Percentage Calculator | Valorform Munich",
+        "metaDescription": "Estimate body fat percentage, fat mass and lean mass using the US Navy circumference method. Free calculator for athletes.",
+        "h1": "Body Fat Calculator",
+        "intro": "Measure your waist, neck and height with a tape. Women also add hip circumference. You get an estimated body fat percentage and the split between fat and lean mass.",
+        "explanation": "This uses the US Navy circumference formula. It is accurate to roughly three percentage points against laboratory methods, which is enough to track direction over time.\n\nLean mass is the number that matters most for athletes. If body fat drops while lean mass holds, the plan is working. If both drop, you are under-fuelling and performance will follow.",
+        "advice": {
+          "normal": "You are in a typical athletic range. Keep tracking lean mass, not just the percentage.",
+          "high": "Focus on a small calorie deficit and high protein while keeping training quality. Slow loss protects muscle.",
+          "low": "Very low body fat can affect hormones, recovery and injury risk. Confirm with a proper assessment before going lower."
+        },
+        "faq": [
+          {
+            "q": "How accurate is the tape method?",
+            "a": "Within about three percentage points, and very consistent if you always measure at the same spot at the same time of day."
+          },
+          {
+            "q": "Where do I measure the waist?",
+            "a": "At the narrowest point for women and at navel height for men, relaxed and without pulling the tape tight."
+          },
+          {
+            "q": "What body fat should a footballer have?",
+            "a": "Most male outfield players sit between 8 and 14%, women between 16 and 24%, but individual ranges differ."
+          }
+        ]
+      },
+      "vo2-max-calculator": {
+        "name": "VO2 Max Calculator",
+        "tagline": "Estimate VO2 max from a Cooper test and your resting heart rate.",
+        "metaTitle": "VO2 Max Calculator — Cooper Test Estimate | Valorform",
+        "metaDescription": "Estimate your VO2 max from a 12-minute Cooper test and resting heart rate, and compare it with laboratory testing in Munich.",
+        "h1": "VO2 Max Calculator",
+        "intro": "Run as far as you can in 12 minutes, enter the distance, your age and your resting heart rate. You get two independent VO2 max estimates and their average.",
+        "explanation": "The Cooper estimate comes from your 12-minute distance. The heart rate estimate uses the ratio between maximum and resting heart rate. Two methods that disagree usually mean the test was paced badly or resting heart rate was measured after coffee or a bad night.\n\nAn estimate tells you roughly where you stand. A laboratory spiroergometry test tells you your true maximum, your thresholds and the exact heart rate zones to train in. Use the calculator to track change, use the lab test to set the plan.",
+        "advice": {
+          "high": "Strong aerobic base. Progress now comes from threshold and VO2 max intervals, not more easy volume.",
+          "normal": "Solid mid-range. Add one threshold session and one interval session per week and retest in eight weeks.",
+          "low": "Build easy aerobic volume first. Most of the early gain comes from consistent zone 2 work."
+        },
+        "faq": [
+          {
+            "q": "How do I run a Cooper test properly?",
+            "a": "Warm up, run on a track or flat loop, keep an even pace and record total distance after exactly 12 minutes."
+          },
+          {
+            "q": "How accurate is the estimate?",
+            "a": "Within roughly 10 to 15% of a laboratory value, and reliable for tracking your own progress."
+          },
+          {
+            "q": "Why book a laboratory VO2 max test?",
+            "a": "Because it measures gas exchange directly and gives thresholds and training zones an estimate cannot provide."
+          }
+        ]
+      },
+      "heart-rate-zones-calculator": {
+        "name": "Heart Rate Zone Calculator",
+        "tagline": "Five training zones calculated from your age and resting heart rate.",
+        "metaTitle": "Heart Rate Zone Calculator (Karvonen) | Valorform",
+        "metaDescription": "Calculate your five heart rate training zones with the Karvonen heart rate reserve method. Free tool for football and endurance athletes.",
+        "h1": "Heart Rate Zone Calculator",
+        "intro": "Enter your age and resting heart rate. You get five training zones based on heart rate reserve, which is more individual than a simple percentage of maximum.",
+        "explanation": "The Karvonen method works from heart rate reserve — the gap between resting and maximum heart rate. That makes the zones fit your current fitness rather than a generic table.\n\nMost of your week should sit in zones 1 and 2. Zone 4 threshold work and zone 5 intervals are powerful, but two hard sessions a week is usually the ceiling before recovery starts to suffer.",
+        "advice": {
+          "high": "A low resting heart rate suggests good aerobic conditioning. Keep polarising: mostly easy, occasionally very hard.",
+          "normal": "Typical range. Build zone 2 volume and add one threshold session per week.",
+          "low": "A high resting heart rate can mean fatigue, illness or stress. Retest on a calm morning before trusting the zones."
+        },
+        "faq": [
+          {
+            "q": "Should I use estimated or measured max heart rate?",
+            "a": "Measured is better. A laboratory test or a supervised max test gives far more accurate zones than an age formula."
+          },
+          {
+            "q": "How much time in zone 2?",
+            "a": "Roughly 70 to 80% of weekly training time for most athletes, including football players in pre-season."
+          },
+          {
+            "q": "Why does my watch show different zones?",
+            "a": "Most watches use a percentage of estimated maximum rather than heart rate reserve, so the bands shift."
+          }
+        ]
+      },
+      "one-rep-max-calculator": {
+        "name": "One Rep Max Calculator",
+        "tagline": "Estimate your 1RM and the training loads for strength, hypertrophy and speed.",
+        "metaTitle": "1RM Calculator with Training Loads | Valorform",
+        "metaDescription": "Estimate your one rep max from a submaximal set and get exact loads for strength, hypertrophy and speed strength work.",
+        "h1": "One Rep Max Calculator",
+        "intro": "Enter the weight you lifted and how many clean repetitions you completed. You get an estimated one rep max plus the loads for 90, 80 and 70% of it.",
+        "explanation": "The estimate uses the Epley formula. It is most accurate between two and eight repetitions; above ten reps the number drifts because endurance starts to dominate.\n\nUse the percentage loads to plan blocks. Maximal strength lives near 90%, hypertrophy around 80%, and speed strength around 70% where bar speed stays high. Recalculate every four to six weeks rather than testing a true max often.",
+        "advice": {
+          "high": "A low rep set gives the most accurate estimate. Use it to set your next strength block.",
+          "normal": "Three to eight reps is the sweet spot for estimation. These loads are reliable for planning.",
+          "low": "Above ten reps the estimate overshoots. Retest with a heavier set of three to five reps."
+        },
+        "faq": [
+          {
+            "q": "Is estimating safer than testing a true 1RM?",
+            "a": "Yes, especially for youth players. A submaximal set carries far less technical and injury risk."
+          },
+          {
+            "q": "How often should I recalculate?",
+            "a": "Every four to six weeks, or whenever your working sets feel clearly easier."
+          },
+          {
+            "q": "Does it work for every lift?",
+            "a": "It works well for squat, bench, deadlift and press. It is less reliable for explosive lifts like the power clean."
+          }
+        ]
       }
+    },
+    "relatedToolsTitle": "Free calculators for this service",
+    "relatedToolsBody": "Run the numbers yourself before your first session.",
+    "seeAll": "See all tools & calculators"
+  },
+  "htmlSitemap": {
+    "title": "Sitemap — All Pages | Valorform Munich",
+    "description": "Browse every page on Valorform: football and athletic training programmes, personal training, nutrition coaching, performance diagnostics, calculators, guides and Munich locations.",
+    "heading": "Sitemap",
+    "h1": "Sitemap — every page on Valorform",
+    "intro": "A complete index of our football training, athletic training, personal training and nutrition coaching pages, plus calculators, guides and Munich locations.",
+    "groups": {
+      "main": "Main pages",
+      "programmes": "Programmes",
+      "services": "Services",
+      "tools": "Tools & calculators",
+      "guides": "Guides & articles",
+      "local": "Munich & local",
+      "legal": "Company & legal"
     }
   }
 }
