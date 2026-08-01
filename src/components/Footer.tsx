@@ -34,6 +34,7 @@ export const Footer = () => {
               <Link to="/categories/elite-athletes" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.eliteAthletePlans')}</Link>
               <Link to="/reviews" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.caseStudy')}</Link>
               <Link to="/blog" className="text-muted-foreground hover:text-primary transition-colors">{t('blog.heading')}</Link>
+              <Link to="/tools" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.toolsHeading')}</Link>
             </nav>
           </div>
 
@@ -176,6 +177,17 @@ export const Footer = () => {
             <li><Link to="/services/psychology">Psychology</Link></li>
             <li><Link to="/services/vo2-max">VO2 Max Test</Link></li>
             <li><Link to="/guides/vo2-max">VO2 Max Guide</Link></li>
+            <li><Link to="/tools">Tools &amp; Calculators</Link></li>
+            <li><Link to="/tools/protein-calculator">Protein Calculator</Link></li>
+            <li><Link to="/tools/hydration-calculator">Hydration Calculator</Link></li>
+            <li><Link to="/tools/calorie-macro-calculator">Calorie &amp; Macro Calculator</Link></li>
+            <li><Link to="/tools/sprint-speed-calculator">Sprint Speed Calculator</Link></li>
+            <li><Link to="/tools/training-load-calculator">Training Load Calculator</Link></li>
+            <li><Link to="/tools/vo2-max-calculator">VO2 Max Calculator</Link></li>
+            <li><Link to="/tools/heart-rate-zones-calculator">Heart Rate Zone Calculator</Link></li>
+            <li><Link to="/tools/one-rep-max-calculator">One Rep Max Calculator</Link></li>
+            <li><Link to="/tools/bmi-calculator">BMI Calculator</Link></li>
+            <li><Link to="/tools/body-fat-calculator">Body Fat Calculator</Link></li>
             <li><Link to="/cookies">Cookies</Link></li>
             <li><Link to="/imprint">Imprint</Link></li>
             <li><Link to="/terms">Terms and Conditions</Link></li>

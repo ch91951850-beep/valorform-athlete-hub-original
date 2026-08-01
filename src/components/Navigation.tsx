@@ -182,6 +182,14 @@ export const Navigation = () => {
 
                 <NavigationMenuItem>
                   <NavigationMenuLink asChild>
+                    <Link to="/tools" className="px-4 py-2 text-primary hover:text-primary/80 transition-colors font-semibold">
+                      {t('nav.tools')}
+                    </Link>
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+
+                <NavigationMenuItem>
+                  <NavigationMenuLink asChild>
                     <Link to="/reviews" className="px-4 py-2 text-primary hover:text-primary/80 transition-colors font-semibold">
                       {t('nav.caseStudy')}
                     </Link>
@@ -301,6 +309,9 @@ export const Navigation = () => {
                   ))}
                 </div>
               </div>
+              <Link to="/tools" className={`px-4 py-2 rounded-md transition-colors ${isActive("/tools") ? "bg-primary/15 text-primary font-semibold border-l-4 border-primary" : "text-foreground hover:bg-muted"}`} aria-current={isActive("/tools") ? "page" : undefined}>
+                {t('nav.tools')}
+              </Link>
               <Link to="/reviews" className={`px-4 py-2 rounded-md transition-colors ${isActive("/reviews") ? "bg-primary/15 text-primary font-semibold border-l-4 border-primary" : "text-foreground hover:bg-muted"}`} aria-current={isActive("/reviews") ? "page" : undefined}>
                 {t('nav.caseStudy')}
               </Link>

@@ -119,7 +119,13 @@ const Index = () => {
             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 object-contain opacity-10 pointer-events-none mix-blend-lighten"
           />
           <h1 className="text-6xl md:text-8xl font-bold text-foreground mb-6 animate-in fade-in duration-1000">
-            {t('hero.title')}<br />{t('hero.subtitle')}
+            {t('hero.title').split('\n').map((line, i) => (
+              <span key={i}>
+                {i > 0 ? <br className="hidden md:inline" /> : null}
+                {i > 0 ? " " : null}
+                {line}
+              </span>
+            ))}<br />{t('hero.subtitle')}
             <span className="sr-only"> — Science-Backed Personal Training and Performance Coaching in Munich (Personal Trainer München, Leistungsdiagnostik, Laktattest, VO2 max)</span>
           </h1>
 

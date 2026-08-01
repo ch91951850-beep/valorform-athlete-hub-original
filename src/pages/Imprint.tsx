@@ -30,7 +30,7 @@ const Imprint = () => {
                 <div>
                   <h2 className="text-2xl font-bold mb-3 text-primary">{t("imprint.companyInfo.title")}</h2>
                   <p className="text-muted-foreground mb-2">
-                    <strong className="text-foreground">{t("imprint.companyInfo.name")}:</strong> Valorform
+                    <strong className="text-foreground">{t("imprint.companyInfo.name")}:</strong> Philip Owczarek
                   </p>
                   <p className="text-muted-foreground mb-2">
                     <strong className="text-foreground">{t("imprint.companyInfo.address")}:</strong> Munich, Bavaria, Germany
@@ -49,7 +49,7 @@ const Imprint = () => {
                     <strong className="text-foreground">{t("imprint.contact.email")}:</strong> contact@valorform.com
                   </p>
                   <p className="text-muted-foreground mb-2">
-                    <strong className="text-foreground">{t("imprint.contact.phone")}:</strong> <a href="tel:+491781705249" className="hover:text-primary transition-colors">+49 178 1705249</a>
+                    <strong className="text-foreground">{t("imprint.contact.phone")}:</strong> <a href="tel:+491781705249" className="hover:text-primary transition-colors">+491781705249</a>
                   </p>
                   <p className="text-muted-foreground mb-2">
                     <strong className="text-foreground">{t("imprint.contact.website")}:</strong> www.valorform.com
@@ -59,7 +59,7 @@ const Imprint = () => {
                 <div>
                   <h2 className="text-2xl font-bold mb-3 text-primary">{t("imprint.responsible.title")}</h2>
                   <p className="text-muted-foreground">
-                    <strong className="text-foreground">{t("imprint.responsible.name")}:</strong> Valorform — Performance Coaching
+                    <strong className="text-foreground">{t("imprint.responsible.name")}:</strong> Philip Owczarek
                   </p>
                   <p className="text-muted-foreground">
                     <strong className="text-foreground">{t("imprint.responsible.position")}:</strong> Owner & Head Coach
