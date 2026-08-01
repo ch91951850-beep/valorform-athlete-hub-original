@@ -1,6 +1,7 @@
 import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
+import { RelatedTools } from "@/components/RelatedTools";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -145,6 +146,7 @@ const Evaluation = () => {
       <ServiceFaq title={t("servicePages.evaluation.faqTitle")} items={evaluationFaqs} idPrefix="evaluation" />
 
       <ScrollToTop />
+      <RelatedTools serviceSlug="evaluation" />
       <Footer />
     </div>
   );

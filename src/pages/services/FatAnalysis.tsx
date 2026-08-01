@@ -2,6 +2,7 @@ import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServiceP
 import { FatAnalysisPillars } from "@/components/FatAnalysisPillars";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
+import { RelatedTools } from "@/components/RelatedTools";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -176,6 +177,7 @@ const FatAnalysis = () => {
 
 
       <ScrollToTop />
+      <RelatedTools serviceSlug="fat-analysis" />
       <Footer />
     </div>
   );
