@@ -1,6 +1,7 @@
 import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
+import { RelatedTools } from "@/components/RelatedTools";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -204,6 +205,7 @@ const FootballTraining = () => {
       <ServiceFaq title={t("servicePages.footballTraining.faqTitle")} items={footballFaqs} idPrefix="football" />
 
       <ScrollToTop />
+      <RelatedTools serviceSlug="football-training" />
       <Footer />
     </div>
   );

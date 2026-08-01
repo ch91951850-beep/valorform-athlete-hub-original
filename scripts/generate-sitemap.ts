@@ -49,6 +49,12 @@ const entries: SitemapEntry[] = [
   { path: "/tools/hydration-calculator", changefreq: "monthly", priority: "0.8" },
   { path: "/tools/sprint-speed-calculator", changefreq: "monthly", priority: "0.8" },
   { path: "/tools/training-load-calculator", changefreq: "monthly", priority: "0.8" },
+  { path: "/tools/calorie-macro-calculator", changefreq: "monthly", priority: "0.8" },
+  { path: "/tools/vo2-max-calculator", changefreq: "monthly", priority: "0.8" },
+  { path: "/tools/heart-rate-zones-calculator", changefreq: "monthly", priority: "0.8" },
+  { path: "/tools/one-rep-max-calculator", changefreq: "monthly", priority: "0.8" },
+  { path: "/tools/bmi-calculator", changefreq: "monthly", priority: "0.8" },
+  { path: "/tools/body-fat-calculator", changefreq: "monthly", priority: "0.8" },
 
   { path: "/areas-of-expertise", changefreq: "monthly", priority: "0.85" },
   { path: "/categories/normal-people", changefreq: "monthly", priority: "0.85" },

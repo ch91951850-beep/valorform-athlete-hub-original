@@ -13,7 +13,8 @@
     "user": "Użytkownik",
     "dashboard": "Panel",
     "settings": "Ustawienia",
-    "myAccount": "Moje konto"
+    "myAccount": "Moje konto",
+    "tools": "Narzędzia i kalkulatory"
   },
   "services": {
     "athleticTraining": "Trening atletyczny",
@@ -214,7 +215,8 @@
     "address": {
       "line1": "Ingeborg-Bachmann-Str.",
       "line2": "81829 Monachium, Niemcy"
-    }
+    },
+    "toolsHeading": "Darmowe narzędzia i kalkulatory"
   },
   "checkout": {
     "title": "Kasa",
@@ -2199,7 +2201,15 @@
       "t10": "Czas na 10 m",
       "t20": "Czas na 20 m",
       "t30": "Czas na 30 m",
-      "t40": "Czas na 40 m"
+      "t40": "Czas na 40 m",
+      "height": "Wzrost",
+      "waist": "Obwód talii",
+      "neck": "Obwód szyi",
+      "hip": "Obwód bioder (kobiety)",
+      "restingHr": "Tętno spoczynkowe",
+      "cooperDistance": "Dystans testu Coopera (12 min)",
+      "weightLifted": "Podniesiony ciężar",
+      "reps": "Liczba powtórzeń"
     },
     "options": {
       "male": "Mężczyzna",
@@ -2224,14 +2234,43 @@
       "sessionLoad": "Obciążenie jednostki",
       "weeklyLoad": "Obciążenie tygodniowe",
       "monotony": "Monotonia",
-      "recoveryHours": "Okno regeneracji"
+      "recoveryHours": "Okno regeneracji",
+      "maintenanceKcal": "Kalorie na utrzymanie",
+      "targetKcal": "Kalorie docelowe",
+      "proteinG": "Białko",
+      "carbsG": "Węglowodany",
+      "fatG": "Tłuszcz",
+      "bmi": "BMI",
+      "healthyMin": "Zdrowa masa od",
+      "healthyMax": "Zdrowa masa do",
+      "bodyFat": "Tkanka tłuszczowa",
+      "fatMass": "Masa tłuszczu",
+      "leanMass": "Masa beztłuszczowa",
+      "vo2max": "Szacowane VO2 max",
+      "vo2Cooper": "Z testu Coopera",
+      "vo2Hr": "Z tętna",
+      "estMaxHr": "Szacowane tętno maksymalne",
+      "zone1": "Strefa 1 — regeneracja",
+      "zone2": "Strefa 2 — baza tlenowa",
+      "zone3": "Strefa 3 — tempo",
+      "zone4": "Strefa 4 — próg",
+      "zone5": "Strefa 5 — VO2 max",
+      "oneRm": "Szacowany ciężar maksymalny (1RM)",
+      "load90": "90% — praca siłowa",
+      "load80": "80% — hipertrofia",
+      "load70": "70% — siła szybkościowa"
     },
     "serviceNames": {
       "nutrition": "Wyżywienie sportowe",
       "fat-analysis": "Analiza składu ciała",
       "performance-diagnostic": "Diagnostyka wydolnościowa",
       "football-training": "Indywidualny trening piłkarski",
-      "gym-training": "Trening siłowy na siłowni"
+      "gym-training": "Trening siłowy na siłowni",
+      "vo2-max": "Test VO2 max",
+      "lactate-test": "Test progu mleczanowego",
+      "evaluation": "Ocena wydolności",
+      "full-body-weight": "Trening całego ciała",
+      "psychology": "Psychologia sportu"
     },
     "hub": {
       "heading": "Narzędzia i materiały",
@@ -2369,7 +2408,219 @@
             "a": "Około 30 minut po zakończeniu. Ocena w trakcie odzwierciedla tylko najcięższy moment."
           }
         ]
+      },
+      "calorie-macro-calculator": {
+        "name": "Kalkulator kalorii i makroskładników",
+        "tagline": "Dzienne kalorie oraz podział na białko, węglowodany i tłuszcze pod Twój cel.",
+        "metaTitle": "Kalkulator kalorii i makroskładników dla sportowców | Valorform",
+        "metaDescription": "Oblicz dzienne kalorie i makroskładniki na podstawie masy ciała, wzrostu, wieku i obciążeń treningowych.",
+        "h1": "Kalkulator kalorii i makroskładników",
+        "intro": "Podaj dane ciała, częstotliwość treningów i cel. Otrzymasz kalorie na utrzymanie, wartość docelową oraz podział makroskładników.",
+        "explanation": "Kalorie na utrzymanie liczymy według wzoru Mifflina-St Jeora pomnożonego przez współczynnik aktywności, który rośnie wraz z liczbą treningów w tygodniu. Od czterech jednostek tygodniowo współczynnik wyraźnie rośnie.\n\nBiałko ustalamy na kilogram masy ciała, tłuszcz zabezpiecza gospodarkę hormonalną, a węglowodany uzupełniają resztę. U piłkarzy to węglowodany utrzymują jakość sprintu w ostatnich dwudziestu minutach, więc nie tnij ich jako pierwszych.",
+        "advice": {
+          "maintain": "Utrzymuj stałą podaż i oceniaj postęp po wynikach oraz tygodniowym trendzie masy, nie po pojedynczych dniach.",
+          "gain": "Nadwyżka około 350 kcal wspiera budowę mięśni bez zbędnego tłuszczu. Połącz ją z progresywnym treningiem siłowym.",
+          "lose": "Deficyt około 450 kcal w zupełności wystarczy. Trzymaj wysokie białko i węglowodany wokół treningu."
+        },
+        "faq": [
+          {
+            "q": "Jak dokładne są wyliczone kalorie?",
+            "a": "To punkt wyjścia z błędem około 10%. Obserwuj dwa tygodnie masy i formy, potem zmieniaj po 200 kcal."
+          },
+          {
+            "q": "Czy każdego dnia jeść tak samo?",
+            "a": "Dopasuj podaż do obciążeń: więcej węglowodanów w dni meczowe i ciężkich treningów, mniej w dni wolne."
+          },
+          {
+            "q": "Czy muszę liczyć zawsze?",
+            "a": "Nie. Licz na tyle długo, by poznać swoje porcje, a potem opieraj się na strukturze i nawykach."
+          }
+        ]
+      },
+      "bmi-calculator": {
+        "name": "Kalkulator BMI",
+        "tagline": "Wskaźnik masy ciała oraz zdrowy zakres masy dla Twojego wzrostu.",
+        "metaTitle": "Kalkulator BMI dla sportowców | Valorform Monachium",
+        "metaDescription": "Oblicz BMI i zdrowy zakres masy ciała oraz sprawdź, dlaczego sportowcy potrzebują analizy składu ciała.",
+        "h1": "Kalkulator BMI",
+        "intro": "Podaj wzrost i masę ciała. Otrzymasz BMI oraz zakres masy mieszczący się w zdrowym przedziale dla Twojego wzrostu.",
+        "explanation": "BMI to wskaźnik przesiewowy, a nie diagnoza. Dzieli masę przez wzrost do kwadratu i nie wie nic o tym, ile z tej masy stanowią mięśnie.\n\nUmięśnieni piłkarze często trafiają do przedziału nadwagi przy niskim poziomie tkanki tłuszczowej. Dlatego zawsze łączymy BMI z analizą składu ciała.",
+        "advice": {
+          "normal": "Jesteś w zdrowym przedziale. Sprawdź analizą składu ciała rozkład mięśni i tłuszczu.",
+          "high": "Wyższe BMI może oznaczać więcej mięśni albo więcej tłuszczu. Najpierw zmierz skład ciała.",
+          "low": "Niskie BMI u sportowca często oznacza zbyt małą podaż energii. Sprawdź ją względem obciążeń."
+        },
+        "faq": [
+          {
+            "q": "Czy BMI ma sens u piłkarzy?",
+            "a": "Tylko jako zgrubny wskaźnik. Dwóch zawodników z tym samym BMI może różnić się o dziesięć punktów procentowych tłuszczu."
+          },
+          {
+            "q": "Czego używać zamiast tego?",
+            "a": "Analizy składu ciała: masa tłuszczu, masa beztłuszczowa i obwody w czasie."
+          },
+          {
+            "q": "Jak często mierzyć?",
+            "a": "Co osiem do dwunastu tygodni w tych samych warunkach wystarczy, by zobaczyć realny trend."
+          }
+        ]
+      },
+      "body-fat-calculator": {
+        "name": "Kalkulator tkanki tłuszczowej",
+        "tagline": "Oszacuj procent tkanki tłuszczowej, masę tłuszczu i masę beztłuszczową z pomiarów obwodów.",
+        "metaTitle": "Kalkulator procentu tkanki tłuszczowej | Valorform Monachium",
+        "metaDescription": "Oszacuj procent tkanki tłuszczowej, masę tłuszczu i masę beztłuszczową metodą obwodową US Navy.",
+        "h1": "Kalkulator tkanki tłuszczowej",
+        "intro": "Zmierz talię, szyję i wzrost centymetrem. Kobiety dodają obwód bioder. Otrzymasz szacowany procent tłuszczu oraz podział na masę tłuszczową i beztłuszczową.",
+        "explanation": "Kalkulator korzysta ze wzoru obwodowego US Navy. Odchylenie względem metod laboratoryjnych wynosi około trzech punktów procentowych, co wystarcza do śledzenia kierunku zmian.\n\nDla sportowca najważniejsza jest masa beztłuszczowa. Jeśli tłuszcz spada, a masa beztłuszczowa się utrzymuje, plan działa. Jeśli spada jedno i drugie, jesz za mało i forma pójdzie w dół.",
+        "advice": {
+          "normal": "Jesteś w typowym zakresie sportowym. Śledź masę beztłuszczową, nie tylko procent.",
+          "high": "Postaw na niewielki deficyt kaloryczny i wysokie białko przy zachowaniu jakości treningu.",
+          "low": "Bardzo niski poziom tłuszczu wpływa na hormony, regenerację i ryzyko kontuzji. Skonsultuj to przed dalszą redukcją."
+        },
+        "faq": [
+          {
+            "q": "Jak dokładna jest metoda obwodowa?",
+            "a": "Około trzech punktów procentowych, ale bardzo powtarzalna przy pomiarze w tym samym miejscu i porze dnia."
+          },
+          {
+            "q": "Gdzie mierzyć talię?",
+            "a": "Kobiety w najwęższym miejscu, mężczyźni na wysokości pępka, na luzie i bez zaciskania taśmy."
+          },
+          {
+            "q": "Jaki poziom tłuszczu mają piłkarze?",
+            "a": "Mężczyźni z pola najczęściej 8-14%, kobiety 16-24%, z indywidualnymi różnicami."
+          }
+        ]
+      },
+      "vo2-max-calculator": {
+        "name": "Kalkulator VO2 max",
+        "tagline": "Oszacuj VO2 max na podstawie testu Coopera i tętna spoczynkowego.",
+        "metaTitle": "Kalkulator VO2 max — szacowanie testem Coopera | Valorform",
+        "metaDescription": "Oszacuj VO2 max z 12-minutowego testu Coopera i tętna spoczynkowego oraz porównaj wynik z badaniem laboratoryjnym w Monachium.",
+        "h1": "Kalkulator VO2 max",
+        "intro": "Przebiegnij jak najdalej w 12 minut, wpisz dystans, wiek i tętno spoczynkowe. Otrzymasz dwa niezależne oszacowania VO2 max i ich średnią.",
+        "explanation": "Szacowanie Coopera opiera się na dystansie z 12 minut, a szacowanie tętnowe na stosunku tętna maksymalnego do spoczynkowego. Duża rozbieżność zwykle oznacza źle rozłożone tempo albo źle zmierzone tętno spoczynkowe.\n\nSzacunek pokazuje rząd wielkości. Badanie spiroergometryczne w laboratorium pokazuje realne maksimum, progi i dokładne strefy treningowe. Kalkulatora używaj do śledzenia zmian, badania do planowania.",
+        "advice": {
+          "high": "Mocna baza tlenowa. Postęp przyniosą teraz interwały progowe i VO2 max, a nie większa objętość spokojna.",
+          "normal": "Solidny środek. Dodaj jedną jednostkę progową i jedną interwałową tygodniowo, retest po ośmiu tygodniach.",
+          "low": "Najpierw zbuduj spokojną objętość tlenową. Największy wczesny postęp daje konsekwentna strefa 2."
+        },
+        "faq": [
+          {
+            "q": "Jak poprawnie wykonać test Coopera?",
+            "a": "Rozgrzej się, biegnij po bieżni lub płaskiej pętli, trzymaj równe tempo i zapisz dystans po dokładnie 12 minutach."
+          },
+          {
+            "q": "Jak dokładne jest szacowanie?",
+            "a": "Około 10-15% odchylenia od wyniku laboratoryjnego, ale wiarygodne do śledzenia własnych postępów."
+          },
+          {
+            "q": "Po co badanie VO2 max w laboratorium?",
+            "a": "Bo mierzy wymianę gazową bezpośrednio i daje progi oraz strefy treningowe, których szacunek nie zapewni."
+          }
+        ]
+      },
+      "heart-rate-zones-calculator": {
+        "name": "Kalkulator stref tętna",
+        "tagline": "Pięć stref treningowych wyliczonych z wieku i tętna spoczynkowego.",
+        "metaTitle": "Kalkulator stref tętna (Karvonen) | Valorform",
+        "metaDescription": "Oblicz pięć stref tętna metodą Karvonena opartą na rezerwie tętna. Darmowe narzędzie dla piłkarzy i biegaczy.",
+        "h1": "Kalkulator stref tętna",
+        "intro": "Podaj wiek i tętno spoczynkowe. Otrzymasz pięć stref treningowych opartych na rezerwie tętna, bardziej indywidualnych niż zwykły procent tętna maksymalnego.",
+        "explanation": "Metoda Karvonena korzysta z rezerwy tętna, czyli różnicy między tętnem spoczynkowym a maksymalnym. Dzięki temu strefy odpowiadają Twojej aktualnej formie, a nie ogólnej tabeli.\n\nWiększość tygodnia powinna przypadać na strefy 1 i 2. Praca progowa w strefie 4 i interwały w strefie 5 są skuteczne, ale dwie mocne jednostki tygodniowo to zwykle granica.",
+        "advice": {
+          "high": "Niskie tętno spoczynkowe wskazuje na dobrą bazę tlenową. Trzymaj model spolaryzowany: głównie spokojnie, czasem bardzo mocno.",
+          "normal": "Typowy zakres. Buduj objętość w strefie 2 i dodaj jedną jednostkę progową w tygodniu.",
+          "low": "Wysokie tętno spoczynkowe może oznaczać zmęczenie, infekcję lub stres. Zmierz ponownie spokojnym porankiem."
+        },
+        "faq": [
+          {
+            "q": "Tętno maksymalne szacowane czy zmierzone?",
+            "a": "Lepiej zmierzone. Badanie laboratoryjne lub nadzorowany test maksymalny daje znacznie dokładniejsze strefy niż wzór na wiek."
+          },
+          {
+            "q": "Ile czasu w strefie 2?",
+            "a": "U większości zawodników około 70-80% tygodniowego czasu treningu, także u piłkarzy w okresie przygotowawczym."
+          },
+          {
+            "q": "Dlaczego zegarek pokazuje inne strefy?",
+            "a": "Bo większość zegarków liczy procent szacowanego tętna maksymalnego, a nie rezerwę tętna."
+          }
+        ]
+      },
+      "one-rep-max-calculator": {
+        "name": "Kalkulator ciężaru maksymalnego (1RM)",
+        "tagline": "Oszacuj 1RM oraz obciążenia treningowe pod siłę, hipertrofię i szybkość.",
+        "metaTitle": "Kalkulator 1RM z obciążeniami treningowymi | Valorform",
+        "metaDescription": "Oszacuj ciężar maksymalny z serii submaksymalnej i otrzymaj obciążenia pod siłę maksymalną, hipertrofię i siłę szybkościową.",
+        "h1": "Kalkulator ciężaru maksymalnego (1RM)",
+        "intro": "Wpisz podniesiony ciężar i liczbę czystych powtórzeń. Otrzymasz szacowane 1RM oraz obciążenia na poziomie 90, 80 i 70 procent.",
+        "explanation": "Kalkulator korzysta ze wzoru Epleya. Najdokładniejszy jest przy dwóch do ośmiu powtórzeniach; powyżej dziesięciu wynik zawyża, bo zaczyna dominować wytrzymałość siłowa.\n\nWykorzystaj procenty do planowania bloków: siła maksymalna blisko 90%, hipertrofia około 80%, siła szybkościowa około 70%, gdzie prędkość sztangi pozostaje wysoka. Przeliczaj co cztery do sześciu tygodni zamiast często testować realne maksimum.",
+        "advice": {
+          "high": "Seria na małej liczbie powtórzeń daje najdokładniejsze oszacowanie. Zaplanuj na jej podstawie kolejny blok siłowy.",
+          "normal": "Trzy do ośmiu powtórzeń to optymalny zakres. Te obciążenia są wiarygodne do planowania.",
+          "low": "Powyżej dziesięciu powtórzeń wzór zawyża wynik. Powtórz test na cięższej serii 3-5 powtórzeń."
+        },
+        "faq": [
+          {
+            "q": "Czy szacowanie jest bezpieczniejsze niż test 1RM?",
+            "a": "Tak, zwłaszcza u młodzieży. Seria submaksymalna niesie dużo mniejsze ryzyko techniczne i kontuzji."
+          },
+          {
+            "q": "Jak często przeliczać?",
+            "a": "Co cztery do sześciu tygodni albo gdy serie robocze wyraźnie się ułatwią."
+          },
+          {
+            "q": "Czy działa dla każdego ćwiczenia?",
+            "a": "Dobrze dla przysiadu, wyciskania, martwego ciągu i wyciskania nad głowę. Gorzej dla ćwiczeń dynamicznych jak zarzut."
+          }
+        ]
       }
+    },
+    "relatedToolsTitle": "Darmowe kalkulatory do tej usługi",
+    "relatedToolsBody": "Policz swoje wartości przed pierwszą sesją.",
+    "seeAll": "Zobacz wszystkie narzędzia"
+  },
+  "htmlSitemap": {
+    "title": "Mapa strony — wszystkie strony | Valorform Monachium",
+    "description": "Przeglądaj wszystkie strony Valorform: trening piłkarski i motoryczny, trening personalny, coaching żywieniowy, diagnostyka wydolności, kalkulatory, poradniki i lokalizacje w Monachium.",
+    "heading": "Mapa strony",
+    "h1": "Mapa strony — wszystkie strony Valorform",
+    "intro": "Pełny spis naszych stron o treningu piłkarskim, treningu motorycznym, treningu personalnym i żywieniu, a także kalkulatory, poradniki i lokalizacje w Monachium.",
+    "groups": {
+      "main": "Strony główne",
+      "programmes": "Programy",
+      "services": "Usługi",
+      "tools": "Narzędzia i kalkulatory",
+      "guides": "Poradniki i artykuły",
+      "local": "Monachium i okolice",
+      "legal": "Firma i informacje prawne"
+    },
+    "labels": {
+      "home": "Strona główna — trening personalny i coaching wydolności w Monachium",
+      "expertise": "Usługi i obszary specjalizacji",
+      "plans": "Plany coachingowe i cennik",
+      "reviews": "Studia przypadków i opinie klientów",
+      "blog": "Baza wiedzy — trening i żywienie",
+      "catFootball": "Plany treningu piłkarskiego",
+      "catAthletic": "Plany treningu motorycznego",
+      "catFitness": "Plany dla entuzjastów fitnessu",
+      "catElite": "Plany dla sportowców wyczynowych",
+      "progFitness": "Program dla entuzjastów fitnessu",
+      "progElite": "Program dla sportowców wyczynowych",
+      "guideVo2": "VO2 max — kompletny przewodnik",
+      "postVo2": "Jak poprawić VO2 max",
+      "postLactate": "Trening progu mleczanowego: LT1 i LT2",
+      "postNutrition": "Żywienie sportowe dla wytrzymałościowców",
+      "localMunich": "Trener personalny Monachium",
+      "localTrudering": "Diagnostyka wydolności Trudering",
+      "localRiem": "Test VO2 max Riem",
+      "localEast": "Trener personalny Monachium Wschód",
+      "imprint": "Nota prawna",
+      "terms": "Regulamin",
+      "cookies": "Polityka cookies",
+      "toolsHub": "Narzędzia i kalkulatory"
     }
   }
 }

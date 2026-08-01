@@ -157,7 +157,7 @@ export const TOOLS: ToolDef[] = [
     slug: "training-load-calculator",
     category: "performance",
     icon: "📈",
-    relatedServices: ["performance-diagnostic", "gym-training"],
+    relatedServices: ["performance-diagnostic", "psychology", "gym-training"],
     relatedPosts: ["lactate-threshold-training"],
     fields: [
       { key: "duration", type: "number", unit: "min", min: 5, max: 300, defaultValue: 90 },
@@ -179,7 +179,189 @@ export const TOOLS: ToolDef[] = [
       };
     },
   },
+  {
+    slug: "calorie-macro-calculator",
+    category: "nutrition",
+    icon: "🍽️",
+    relatedServices: ["nutrition", "fat-analysis"],
+    relatedPosts: ["nutrition-for-endurance"],
+    fields: [
+      { key: "age", type: "number", unit: "yrs", min: 10, max: 80, defaultValue: 22 },
+      { key: "gender", type: "select", options: ["male", "female"], defaultValue: "male" },
+      { key: "weight", type: "number", unit: "kg", min: 30, max: 160, defaultValue: 72 },
+      { key: "height", type: "number", unit: "cm", min: 120, max: 220, defaultValue: 178 },
+      { key: "sessions", type: "number", unit: "x/week", min: 0, max: 14, defaultValue: 4 },
+      { key: "goal", type: "select", options: ["maintain", "gain", "lose"], defaultValue: "maintain" },
+    ],
+    compute: (v) => {
+      const w = num(v.weight);
+      const h = num(v.height);
+      const a = num(v.age);
+      const bmr = v.gender === "female" ? 10 * w + 6.25 * h - 5 * a - 161 : 10 * w + 6.25 * h - 5 * a + 5;
+      const s = num(v.sessions);
+      const factor = s >= 6 ? 1.8 : s >= 4 ? 1.65 : s >= 2 ? 1.5 : 1.35;
+      const maintenance = bmr * factor;
+      const target = v.goal === "gain" ? maintenance + 350 : v.goal === "lose" ? maintenance - 450 : maintenance;
+      const protein = w * (v.goal === "lose" ? 2.2 : 1.8);
+      const fat = w * 1.0;
+      const carbs = Math.max(0, (target - protein * 4 - fat * 9) / 4);
+      return {
+        results: [
+          { labelKey: "maintenanceKcal", value: round(maintenance), unit: "kcal" },
+          { labelKey: "targetKcal", value: round(target), unit: "kcal" },
+          { labelKey: "proteinG", value: round(protein), unit: "g" },
+          { labelKey: "carbsG", value: round(carbs), unit: "g" },
+          { labelKey: "fatG", value: round(fat), unit: "g" },
+        ],
+        adviceKey: v.goal === "gain" ? "gain" : v.goal === "lose" ? "lose" : "maintain",
+      };
+    },
+  },
+  {
+    slug: "bmi-calculator",
+    category: "body",
+    icon: "⚖️",
+    relatedServices: ["fat-analysis", "evaluation", "nutrition"],
+    relatedPosts: ["nutrition-for-endurance"],
+    fields: [
+      { key: "weight", type: "number", unit: "kg", min: 30, max: 200, defaultValue: 72 },
+      { key: "height", type: "number", unit: "cm", min: 120, max: 220, defaultValue: 178 },
+    ],
+    compute: (v) => {
+      const w = num(v.weight);
+      const h = num(v.height) / 100;
+      const bmi = h > 0 ? w / (h * h) : 0;
+      return {
+        results: [
+          { labelKey: "bmi", value: round(bmi, 1) },
+          { labelKey: "healthyMin", value: round(18.5 * h * h, 1), unit: "kg" },
+          { labelKey: "healthyMax", value: round(24.9 * h * h, 1), unit: "kg" },
+        ],
+        adviceKey: bmi >= 25 ? "high" : bmi < 18.5 ? "low" : "normal",
+      };
+    },
+  },
+  {
+    slug: "body-fat-calculator",
+    category: "body",
+    icon: "📏",
+    relatedServices: ["fat-analysis", "nutrition"],
+    relatedPosts: ["nutrition-for-endurance"],
+    fields: [
+      { key: "gender", type: "select", options: ["male", "female"], defaultValue: "male" },
+      { key: "weight", type: "number", unit: "kg", min: 30, max: 200, defaultValue: 72 },
+      { key: "height", type: "number", unit: "cm", min: 120, max: 220, defaultValue: 178 },
+      { key: "waist", type: "number", unit: "cm", min: 50, max: 160, defaultValue: 80 },
+      { key: "neck", type: "number", unit: "cm", min: 25, max: 60, defaultValue: 38 },
+      { key: "hip", type: "number", unit: "cm", min: 60, max: 170, defaultValue: 95, optional: true },
+    ],
+    compute: (v) => {
+      const h = num(v.height);
+      const waist = num(v.waist);
+      const neck = num(v.neck);
+      const hip = num(v.hip);
+      const log10 = Math.log10;
+      let bf =
+        v.gender === "female"
+          ? 495 / (1.29579 - 0.35004 * log10(Math.max(1, waist + hip - neck)) + 0.221 * log10(h)) - 450
+          : 495 / (1.0324 - 0.19077 * log10(Math.max(1, waist - neck)) + 0.15456 * log10(h)) - 450;
+      bf = Math.min(60, Math.max(3, bf));
+      const w = num(v.weight);
+      return {
+        results: [
+          { labelKey: "bodyFat", value: round(bf, 1), unit: "%" },
+          { labelKey: "fatMass", value: round((w * bf) / 100, 1), unit: "kg" },
+          { labelKey: "leanMass", value: round(w - (w * bf) / 100, 1), unit: "kg" },
+        ],
+        adviceKey: bf >= (v.gender === "female" ? 30 : 22) ? "high" : bf <= (v.gender === "female" ? 16 : 8) ? "low" : "normal",
+      };
+    },
+  },
+  {
+    slug: "vo2-max-calculator",
+    category: "performance",
+    icon: "🫁",
+    relatedServices: ["performance-diagnostic", "vo2-max", "football-training"],
+    relatedPosts: ["improve-vo2max"],
+    fields: [
+      { key: "age", type: "number", unit: "yrs", min: 10, max: 80, defaultValue: 22 },
+      { key: "restingHr", type: "number", unit: "bpm", min: 30, max: 110, defaultValue: 58 },
+      { key: "cooperDistance", type: "number", unit: "m", min: 800, max: 5000, step: 10, defaultValue: 2800 },
+    ],
+    compute: (v) => {
+      const age = num(v.age);
+      const rhr = num(v.restingHr);
+      const maxHr = 208 - 0.7 * age;
+      const hrVo2 = 15.3 * (maxHr / Math.max(30, rhr));
+      const cooper = (num(v.cooperDistance) - 504.9) / 44.73;
+      const avg = (hrVo2 + cooper) / 2;
+      return {
+        results: [
+          { labelKey: "vo2max", value: round(avg, 1), unit: "ml/kg/min" },
+          { labelKey: "vo2Cooper", value: round(cooper, 1), unit: "ml/kg/min" },
+          { labelKey: "vo2Hr", value: round(hrVo2, 1), unit: "ml/kg/min" },
+          { labelKey: "estMaxHr", value: round(maxHr), unit: "bpm" },
+        ],
+        adviceKey: avg >= 55 ? "high" : avg >= 45 ? "normal" : "low",
+      };
+    },
+  },
+  {
+    slug: "heart-rate-zones-calculator",
+    category: "performance",
+    icon: "❤️",
+    relatedServices: ["lactate-test", "performance-diagnostic", "gym-training"],
+    relatedPosts: ["lactate-threshold-training"],
+    fields: [
+      { key: "age", type: "number", unit: "yrs", min: 10, max: 80, defaultValue: 22 },
+      { key: "restingHr", type: "number", unit: "bpm", min: 30, max: 110, defaultValue: 58 },
+    ],
+    compute: (v) => {
+      const age = num(v.age);
+      const rhr = num(v.restingHr);
+      const maxHr = 208 - 0.7 * age;
+      const reserve = maxHr - rhr;
+      const z = (lo: number, hi: number) => `${Math.round(rhr + reserve * lo)}–${Math.round(rhr + reserve * hi)}`;
+      return {
+        results: [
+          { labelKey: "zone1", value: z(0.5, 0.6), unit: "bpm" },
+          { labelKey: "zone2", value: z(0.6, 0.7), unit: "bpm" },
+          { labelKey: "zone3", value: z(0.7, 0.8), unit: "bpm" },
+          { labelKey: "zone4", value: z(0.8, 0.9), unit: "bpm" },
+          { labelKey: "zone5", value: z(0.9, 1.0), unit: "bpm" },
+        ],
+        adviceKey: rhr <= 55 ? "high" : rhr >= 75 ? "low" : "normal",
+      };
+    },
+  },
+  {
+    slug: "one-rep-max-calculator",
+    category: "performance",
+    icon: "🏋️",
+    relatedServices: ["gym-training", "full-body-weight", "performance-diagnostic"],
+    relatedPosts: ["improve-vo2max"],
+    fields: [
+      { key: "weightLifted", type: "number", unit: "kg", min: 10, max: 400, step: 0.5, defaultValue: 80 },
+      { key: "reps", type: "number", unit: "reps", min: 1, max: 15, defaultValue: 5 },
+    ],
+    compute: (v) => {
+      const w = num(v.weightLifted);
+      const r = Math.min(15, Math.max(1, num(v.reps)));
+      const oneRm = w * (1 + r / 30);
+      return {
+        results: [
+          { labelKey: "oneRm", value: round(oneRm, 1), unit: "kg" },
+          { labelKey: "load90", value: round(oneRm * 0.9, 1), unit: "kg" },
+          { labelKey: "load80", value: round(oneRm * 0.8, 1), unit: "kg" },
+          { labelKey: "load70", value: round(oneRm * 0.7, 1), unit: "kg" },
+        ],
+        adviceKey: r >= 10 ? "low" : r >= 5 ? "normal" : "high",
+      };
+    },
+  },
 ];
 
 export const getTool = (slug?: string) => TOOLS.find((t) => t.slug === slug);
 export const toolsByCategory = (c: ToolCategory) => TOOLS.filter((t) => t.category === c);
+export const toolsForService = (serviceSlug: string) => TOOLS.filter((t) => t.relatedServices.includes(serviceSlug));
+

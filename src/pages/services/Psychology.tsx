@@ -1,6 +1,7 @@
 import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
+import { RelatedTools } from "@/components/RelatedTools";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -152,6 +153,7 @@ const Psychology = () => {
       <ServiceFaq title={t("servicePages.psychology.faqTitle")} items={psychologyFaqs} idPrefix="psychology" />
 
       <ScrollToTop />
+      <RelatedTools serviceSlug="psychology" />
       <Footer />
     </div>
   );

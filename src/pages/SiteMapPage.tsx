@@ -11,71 +11,88 @@ import { SEO } from "@/components/SEO";
  */
 
 interface Group {
+  /** i18n key under htmlSitemap.groups */
   heading: string;
-  links: Array<{ to: string; label: string }>;
+  links: Array<{ to: string; labelKey: string }>;
 }
 
 const GROUPS: Group[] = [
   {
-    heading: "Main pages",
+    heading: "main",
     links: [
-      { to: "/", label: "Home — Personal Training & Performance Coaching Munich" },
-      { to: "/areas-of-expertise", label: "Services & Areas of Expertise" },
-      { to: "/view-plans", label: "Coaching Plans & Pricing" },
-      { to: "/reviews", label: "Client Case Studies & Reviews" },
-      { to: "/blog", label: "Resources — Training & Nutrition Knowledge Center" },
+      { to: "/", labelKey: "htmlSitemap.labels.home" },
+      { to: "/areas-of-expertise", labelKey: "htmlSitemap.labels.expertise" },
+      { to: "/view-plans", labelKey: "htmlSitemap.labels.plans" },
+      { to: "/reviews", labelKey: "htmlSitemap.labels.reviews" },
+      { to: "/blog", labelKey: "htmlSitemap.labels.blog" },
     ],
   },
   {
-    heading: "Programmes",
+    heading: "programmes",
     links: [
-      { to: "/categories/football-training", label: "Football Training Plans" },
-      { to: "/categories/athletic-training", label: "Athletic Training Plans" },
-      { to: "/categories/normal-people", label: "Fitness Enthusiast Plans" },
-      { to: "/categories/elite-athletes", label: "Elite Athlete Plans" },
-      { to: "/normal-people", label: "Fitness Enthusiasts Programme" },
-      { to: "/elite-athletes", label: "Elite Athlete Programme" },
+      { to: "/categories/football-training", labelKey: "htmlSitemap.labels.catFootball" },
+      { to: "/categories/athletic-training", labelKey: "htmlSitemap.labels.catAthletic" },
+      { to: "/categories/normal-people", labelKey: "htmlSitemap.labels.catFitness" },
+      { to: "/categories/elite-athletes", labelKey: "htmlSitemap.labels.catElite" },
+      { to: "/normal-people", labelKey: "htmlSitemap.labels.progFitness" },
+      { to: "/elite-athletes", labelKey: "htmlSitemap.labels.progElite" },
     ],
   },
   {
-    heading: "Services",
+    heading: "services",
     links: [
-      { to: "/services/evaluation", label: "Evaluation" },
-      { to: "/services/fat-analysis", label: "Body Composition Analysis" },
-      { to: "/services/football-training", label: "Football Individual Coaching" },
-      { to: "/services/full-body-weight", label: "Full Body Weight Training" },
-      { to: "/services/gym-training", label: "Athletic Strength & Gym Training" },
-      { to: "/services/lactate-test", label: "Lactate Threshold Test" },
-      { to: "/services/nutrition", label: "Performance Nutrition Coaching" },
-      { to: "/services/performance-diagnostic", label: "Performance Diagnostics" },
-      { to: "/services/psychology", label: "Sport Psychology" },
-      { to: "/services/vo2-max", label: "VO2 Max Test" },
+      { to: "/services/evaluation", labelKey: "tools.serviceNames.evaluation" },
+      { to: "/services/fat-analysis", labelKey: "tools.serviceNames.fat-analysis" },
+      { to: "/services/football-training", labelKey: "tools.serviceNames.football-training" },
+      { to: "/services/full-body-weight", labelKey: "tools.serviceNames.full-body-weight" },
+      { to: "/services/gym-training", labelKey: "tools.serviceNames.gym-training" },
+      { to: "/services/lactate-test", labelKey: "tools.serviceNames.lactate-test" },
+      { to: "/services/nutrition", labelKey: "tools.serviceNames.nutrition" },
+      { to: "/services/performance-diagnostic", labelKey: "tools.serviceNames.performance-diagnostic" },
+      { to: "/services/psychology", labelKey: "tools.serviceNames.psychology" },
+      { to: "/services/vo2-max", labelKey: "tools.serviceNames.vo2-max" },
     ],
   },
   {
-    heading: "Guides & articles",
+    heading: "tools",
     links: [
-      { to: "/guides/vo2-max", label: "VO2 Max — The Complete Guide" },
-      { to: "/blog/improve-vo2max", label: "How to Improve Your VO2 Max" },
-      { to: "/blog/lactate-threshold-training", label: "Lactate Threshold Training: LT1 and LT2" },
-      { to: "/blog/nutrition-for-endurance", label: "Sports Nutrition for Endurance Athletes" },
+      { to: "/tools", labelKey: "htmlSitemap.labels.toolsHub" },
+      { to: "/tools/protein-calculator", labelKey: "tools.items.protein-calculator.name" },
+      { to: "/tools/hydration-calculator", labelKey: "tools.items.hydration-calculator.name" },
+      { to: "/tools/calorie-macro-calculator", labelKey: "tools.items.calorie-macro-calculator.name" },
+      { to: "/tools/sprint-speed-calculator", labelKey: "tools.items.sprint-speed-calculator.name" },
+      { to: "/tools/training-load-calculator", labelKey: "tools.items.training-load-calculator.name" },
+      { to: "/tools/vo2-max-calculator", labelKey: "tools.items.vo2-max-calculator.name" },
+      { to: "/tools/heart-rate-zones-calculator", labelKey: "tools.items.heart-rate-zones-calculator.name" },
+      { to: "/tools/one-rep-max-calculator", labelKey: "tools.items.one-rep-max-calculator.name" },
+      { to: "/tools/bmi-calculator", labelKey: "tools.items.bmi-calculator.name" },
+      { to: "/tools/body-fat-calculator", labelKey: "tools.items.body-fat-calculator.name" },
     ],
   },
   {
-    heading: "Munich & local",
+    heading: "guides",
     links: [
-      { to: "/personal-trainer-munich", label: "Personal Trainer Munich" },
-      { to: "/leistungsdiagnostik-trudering", label: "Performance Diagnostics Trudering" },
-      { to: "/vo2max-test-riem", label: "VO2 Max Test Riem" },
-      { to: "/personal-trainer-muenchen-ost", label: "Personal Trainer Munich East" },
+      { to: "/guides/vo2-max", labelKey: "htmlSitemap.labels.guideVo2" },
+      { to: "/blog/improve-vo2max", labelKey: "htmlSitemap.labels.postVo2" },
+      { to: "/blog/lactate-threshold-training", labelKey: "htmlSitemap.labels.postLactate" },
+      { to: "/blog/nutrition-for-endurance", labelKey: "htmlSitemap.labels.postNutrition" },
     ],
   },
   {
-    heading: "Company & legal",
+    heading: "local",
     links: [
-      { to: "/imprint", label: "Imprint / Impressum" },
-      { to: "/terms", label: "Terms and Conditions" },
-      { to: "/cookies", label: "Cookie Policy" },
+      { to: "/personal-trainer-munich", labelKey: "htmlSitemap.labels.localMunich" },
+      { to: "/leistungsdiagnostik-trudering", labelKey: "htmlSitemap.labels.localTrudering" },
+      { to: "/vo2max-test-riem", labelKey: "htmlSitemap.labels.localRiem" },
+      { to: "/personal-trainer-muenchen-ost", labelKey: "htmlSitemap.labels.localEast" },
+    ],
+  },
+  {
+    heading: "legal",
+    links: [
+      { to: "/imprint", labelKey: "htmlSitemap.labels.imprint" },
+      { to: "/terms", labelKey: "htmlSitemap.labels.terms" },
+      { to: "/cookies", labelKey: "htmlSitemap.labels.cookies" },
     ],
   },
 ];
@@ -95,11 +112,8 @@ const SiteMapPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title={t("htmlSitemap.title", "Sitemap — All Pages | Valorform Munich")}
-        description={t(
-          "htmlSitemap.description",
-          "Browse every page on Valorform: football and athletic training programmes, personal training, nutrition coaching, performance diagnostics, guides and Munich locations.",
-        )}
+        title={t("htmlSitemap.title")}
+        description={t("htmlSitemap.description")}
         path="/sitemap"
         jsonLd={jsonLd}
       />
@@ -113,34 +127,26 @@ const SiteMapPage = () => {
               </Link>
             </li>
             <li aria-hidden="true">/</li>
-            <li aria-current="page">{t("htmlSitemap.heading", "Sitemap")}</li>
+            <li aria-current="page">{t("htmlSitemap.heading")}</li>
           </ol>
         </nav>
 
         <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-          {t("htmlSitemap.h1", "Sitemap — every page on Valorform")}
+          {t("htmlSitemap.h1")}
         </h1>
-        <p className="text-muted-foreground mb-12 max-w-3xl">
-          {t(
-            "htmlSitemap.intro",
-            "A complete index of our football training, athletic training, personal training and nutrition coaching pages, plus guides and Munich locations. Search engines can also use the XML sitemap at /sitemap.xml.",
-          )}
-        </p>
+        <p className="text-muted-foreground mb-12 max-w-3xl">{t("htmlSitemap.intro")}</p>
 
         <div className="grid gap-10 md:grid-cols-2">
           {GROUPS.map((group) => (
-            <section key={group.heading} aria-labelledby={`sm-${group.heading.replace(/\s+/g, "-")}`}>
-              <h2
-                id={`sm-${group.heading.replace(/\s+/g, "-")}`}
-                className="text-xl font-bold text-primary mb-4"
-              >
-                {group.heading}
+            <section key={group.heading} aria-labelledby={`sm-${group.heading}`}>
+              <h2 id={`sm-${group.heading}`} className="text-xl font-bold text-primary mb-4">
+                {t(`htmlSitemap.groups.${group.heading}`)}
               </h2>
               <ul className="space-y-2 text-sm">
                 {group.links.map((l) => (
                   <li key={l.to}>
                     <Link to={l.to} className="text-muted-foreground hover:text-primary transition-colors">
-                      {l.label}
+                      {t(l.labelKey)}
                     </Link>
                   </li>
                 ))}

@@ -13,7 +13,8 @@
     "user": "Benutzer",
     "dashboard": "Dashboard",
     "settings": "Einstellungen",
-    "myAccount": "Mein Konto"
+    "myAccount": "Mein Konto",
+    "tools": "Tools & Rechner"
   },
   "services": {
     "athleticTraining": "Athletiktraining",
@@ -29,7 +30,7 @@
     "evaluation": "Leistungs­bewertung"
   },
   "hero": {
-    "title": "Wissenschaftlich fundiertes Personal Training",
+    "title": "Wissenschaftlich fundiertes\nPersonal Training",
     "subtitle": "und Performance Coaching",
     "cta": "Jetzt starten"
   },
@@ -214,7 +215,8 @@
     "address": {
       "line1": "Ingeborg-Bachmann-Str.",
       "line2": "81829 München, Deutschland"
-    }
+    },
+    "toolsHeading": "Kostenlose Tools & Rechner"
   },
   "checkout": {
     "title": "Kasse",
@@ -2199,7 +2201,15 @@
       "t10": "10-m-Zeit",
       "t20": "20-m-Zeit",
       "t30": "30-m-Zeit",
-      "t40": "40-m-Zeit"
+      "t40": "40-m-Zeit",
+      "height": "Körpergröße",
+      "waist": "Taillenumfang",
+      "neck": "Halsumfang",
+      "hip": "Hüftumfang (Frauen)",
+      "restingHr": "Ruhepuls",
+      "cooperDistance": "Cooper-Test-Distanz (12 Min.)",
+      "weightLifted": "Bewegtes Gewicht",
+      "reps": "Wiederholungen"
     },
     "options": {
       "male": "Männlich",
@@ -2224,14 +2234,43 @@
       "sessionLoad": "Belastung der Einheit",
       "weeklyLoad": "Wochen­belastung",
       "monotony": "Monotonie",
-      "recoveryHours": "Erholungs­fenster"
+      "recoveryHours": "Erholungs­fenster",
+      "maintenanceKcal": "Erhaltungskalorien",
+      "targetKcal": "Zielkalorien",
+      "proteinG": "Protein",
+      "carbsG": "Kohlenhydrate",
+      "fatG": "Fett",
+      "bmi": "BMI",
+      "healthyMin": "Gesundes Gewicht ab",
+      "healthyMax": "Gesundes Gewicht bis",
+      "bodyFat": "Körperfett",
+      "fatMass": "Fettmasse",
+      "leanMass": "Magermasse",
+      "vo2max": "Geschätzte VO2max",
+      "vo2Cooper": "Aus Cooper-Test",
+      "vo2Hr": "Aus Herzfrequenz",
+      "estMaxHr": "Geschätzte maximale Herzfrequenz",
+      "zone1": "Zone 1 — Regeneration",
+      "zone2": "Zone 2 — Grundlagenausdauer",
+      "zone3": "Zone 3 — Tempo",
+      "zone4": "Zone 4 — Schwelle",
+      "zone5": "Zone 5 — VO2max",
+      "oneRm": "Geschätztes 1RM",
+      "load90": "90 % — Maximalkraft",
+      "load80": "80 % — Hypertrophie",
+      "load70": "70 % — Schnellkraft"
     },
     "serviceNames": {
       "nutrition": "Sporternährung",
       "fat-analysis": "Körperzusammensetzungs-Analyse",
       "performance-diagnostic": "Leistungsdiagnostik",
       "football-training": "Fußball-Individualtraining",
-      "gym-training": "Kraft- & Gymtraining"
+      "gym-training": "Kraft- & Gymtraining",
+      "vo2-max": "VO2max-Test",
+      "lactate-test": "Laktattest",
+      "evaluation": "Leistungsbewertung",
+      "full-body-weight": "Ganzkörper-Krafttraining",
+      "psychology": "Sportpsychologie"
     },
     "hub": {
       "heading": "Tools & Ressourcen",
@@ -2369,7 +2408,219 @@
             "a": "Etwa 30 Minuten nach Schluss. Eine Bewertung während der Einheit bildet nur den härtesten Moment ab."
           }
         ]
+      },
+      "calorie-macro-calculator": {
+        "name": "Kalorien- und Makro-Rechner",
+        "tagline": "Tageskalorien plus Verteilung auf Protein, Kohlenhydrate und Fett für dein Ziel.",
+        "metaTitle": "Kalorien- und Makrorechner für Sportler | Valorform",
+        "metaDescription": "Berechne Tageskalorien und Makros aus Gewicht, Größe, Alter und Trainingsumfang. Entwickelt für Fußball- und Athletiktraining.",
+        "h1": "Kalorien- und Makro-Rechner",
+        "intro": "Gib deine Körperdaten, deine Trainingshäufigkeit und dein Ziel ein. Du erhältst Erhaltungskalorien, eine Zielzufuhr und eine Makroverteilung.",
+        "explanation": "Die Erhaltungskalorien basieren auf der Mifflin-St-Jeor-Formel, multipliziert mit einem Aktivitätsfaktor, der mit der Zahl der Einheiten pro Woche steigt. Ab vier Einheiten pro Woche steigt dieser Faktor deutlich.\n\nProtein wird pro Kilogramm Körpergewicht festgelegt, Fett sichert den Hormonhaushalt, Kohlenhydrate füllen den Rest. Für Fußballer sind Kohlenhydrate der Treibstoff, der die Sprintqualität in den letzten zwanzig Minuten hält. Sie sollten nicht als Erstes gestrichen werden.",
+        "advice": {
+          "maintain": "Halte die Zufuhr stabil und bewerte den Fortschritt an Leistung und Wochentrend, nicht an einzelnen Tagen.",
+          "gain": "Ein Überschuss von rund 350 kcal unterstützt Muskelaufbau ohne unnötiges Fett. Kombiniere ihn mit progressivem Krafttraining.",
+          "lose": "Ein Defizit von etwa 450 kcal reicht aus. Halte Protein hoch und Kohlenhydrate rund ums Training, damit Schnelligkeit und Kraft bleiben."
+        },
+        "faq": [
+          {
+            "q": "Wie genau sind berechnete Kalorien?",
+            "a": "Sie sind ein Startwert mit etwa 10 % Abweichung. Beobachte zwei Wochen Gewicht und Leistung und passe dann in 200-kcal-Schritten an."
+          },
+          {
+            "q": "Soll ich jeden Tag gleich essen?",
+            "a": "Passe die Zufuhr an die Belastung an: mehr Kohlenhydrate an Spiel- und harten Trainingstagen, etwas weniger an Ruhetagen."
+          },
+          {
+            "q": "Muss ich dauerhaft zählen?",
+            "a": "Nein. Zähle so lange, bis du deine Portionen einschätzen kannst, und arbeite danach mit Struktur und Gewohnheiten."
+          }
+        ]
+      },
+      "bmi-calculator": {
+        "name": "BMI-Rechner",
+        "tagline": "Body-Mass-Index plus gesunder Gewichtsbereich für deine Körpergröße.",
+        "metaTitle": "BMI-Rechner für Sportler | Valorform München",
+        "metaDescription": "Berechne deinen BMI und den gesunden Gewichtsbereich und erfahre, warum Sportler zusätzlich Körperzusammensetzungsdaten brauchen.",
+        "h1": "BMI-Rechner",
+        "intro": "Gib Körpergröße und Gewicht ein. Du erhältst deinen BMI und den Gewichtsbereich, der für deine Größe im gesunden Bereich liegt.",
+        "explanation": "Der BMI ist ein Screening-Wert, keine Diagnose. Er teilt Gewicht durch Körpergröße im Quadrat und weiß nichts darüber, wie viel davon Muskulatur ist.\n\nMuskulöse Fußballer landen oft im Übergewichtsbereich, obwohl ihr Körperfettanteil niedrig ist. Deshalb kombinieren wir den BMI immer mit einer Körperzusammensetzungsmessung, bevor wir Ernährungsentscheidungen treffen.",
+        "advice": {
+          "normal": "Du liegst im gesunden Bereich. Prüfe mit einer Körperanalyse die Verteilung von Muskel und Fett.",
+          "high": "Ein höherer BMI kann mehr Muskulatur oder mehr Fett bedeuten. Miss die Körperzusammensetzung, bevor du etwas änderst.",
+          "low": "Ein niedriger BMI bedeutet bei Sportlern häufig zu geringe Energiezufuhr. Prüfe zuerst die Zufuhr im Verhältnis zur Belastung."
+        },
+        "faq": [
+          {
+            "q": "Ist der BMI für Fußballer sinnvoll?",
+            "a": "Nur als grober Richtwert. Zwei Spieler mit gleichem BMI können sich um zehn Prozentpunkte Körperfett unterscheiden."
+          },
+          {
+            "q": "Was ist die bessere Alternative?",
+            "a": "Die Körperzusammensetzungsanalyse: Fettmasse, Magermasse und Umfänge über die Zeit."
+          },
+          {
+            "q": "Wie oft sollte ich messen?",
+            "a": "Alle acht bis zwölf Wochen unter gleichen Bedingungen reicht, um einen echten Trend zu sehen."
+          }
+        ]
+      },
+      "body-fat-calculator": {
+        "name": "Körperfett-Rechner",
+        "tagline": "Schätze Körperfettanteil, Fettmasse und Magermasse aus Umfangsmessungen.",
+        "metaTitle": "Körperfettanteil-Rechner | Valorform München",
+        "metaDescription": "Schätze Körperfettanteil, Fettmasse und Magermasse mit der US-Navy-Umfangsmethode. Kostenloser Rechner für Sportler.",
+        "h1": "Körperfett-Rechner",
+        "intro": "Miss Taille, Hals und Körpergröße mit einem Maßband. Frauen ergänzen den Hüftumfang. Du erhältst einen geschätzten Körperfettanteil und die Aufteilung in Fett- und Magermasse.",
+        "explanation": "Grundlage ist die US-Navy-Umfangsformel. Sie liegt etwa drei Prozentpunkte neben Labormethoden, was für die Verlaufskontrolle ausreicht.\n\nEntscheidend für Sportler ist die Magermasse. Sinkt der Fettanteil, während die Magermasse bleibt, funktioniert der Plan. Sinken beide, isst du zu wenig und die Leistung folgt nach unten.",
+        "advice": {
+          "normal": "Du liegst in einem typischen sportlichen Bereich. Verfolge weiter die Magermasse, nicht nur den Prozentwert.",
+          "high": "Arbeite mit kleinem Kaloriendefizit und viel Protein bei gleichbleibender Trainingsqualität. Langsame Abnahme schützt Muskulatur.",
+          "low": "Sehr niedriges Körperfett kann Hormone, Regeneration und Verletzungsrisiko beeinflussen. Lass das vor weiterer Reduktion prüfen."
+        },
+        "faq": [
+          {
+            "q": "Wie genau ist die Maßband-Methode?",
+            "a": "Etwa drei Prozentpunkte Abweichung, dafür sehr konstant, wenn du immer an derselben Stelle und Tageszeit misst."
+          },
+          {
+            "q": "Wo messe ich die Taille?",
+            "a": "Frauen an der schmalsten Stelle, Männer auf Nabelhöhe, entspannt und ohne das Band zu straffen."
+          },
+          {
+            "q": "Welcher Körperfettanteil ist im Fußball üblich?",
+            "a": "Männliche Feldspieler liegen meist zwischen 8 und 14 %, Frauen zwischen 16 und 24 %, individuell abweichend."
+          }
+        ]
+      },
+      "vo2-max-calculator": {
+        "name": "VO2max-Rechner",
+        "tagline": "Schätze deine VO2max aus einem Cooper-Test und deinem Ruhepuls.",
+        "metaTitle": "VO2max-Rechner — Schätzung per Cooper-Test | Valorform",
+        "metaDescription": "Schätze deine VO2max aus dem 12-Minuten-Cooper-Test und dem Ruhepuls und vergleiche sie mit einer Labordiagnostik in München.",
+        "h1": "VO2max-Rechner",
+        "intro": "Laufe 12 Minuten so weit wie möglich, trage Distanz, Alter und Ruhepuls ein. Du erhältst zwei unabhängige VO2max-Schätzungen und deren Mittelwert.",
+        "explanation": "Die Cooper-Schätzung basiert auf der 12-Minuten-Distanz, die Herzfrequenz-Schätzung auf dem Verhältnis von maximaler zu Ruheherzfrequenz. Weichen beide stark ab, war meist das Tempo schlecht eingeteilt oder der Ruhepuls ungünstig gemessen.\n\nEine Schätzung zeigt die Größenordnung. Eine Spiroergometrie im Labor zeigt dein echtes Maximum, deine Schwellen und die genauen Trainingsbereiche. Nutze den Rechner für den Verlauf, die Labordiagnostik für die Planung.",
+        "advice": {
+          "high": "Starke aerobe Basis. Fortschritt kommt jetzt über Schwellen- und VO2max-Intervalle, nicht über mehr lockeres Volumen.",
+          "normal": "Solider Mittelwert. Ergänze eine Schwellen- und eine Intervalleinheit pro Woche und teste nach acht Wochen erneut.",
+          "low": "Baue zuerst lockeres aerobes Volumen auf. Der größte frühe Fortschritt kommt aus konsequentem Zone-2-Training."
+        },
+        "faq": [
+          {
+            "q": "Wie führe ich den Cooper-Test korrekt durch?",
+            "a": "Aufwärmen, auf Bahn oder flacher Runde laufen, gleichmäßiges Tempo halten und die Distanz nach genau 12 Minuten notieren."
+          },
+          {
+            "q": "Wie genau ist die Schätzung?",
+            "a": "Etwa 10 bis 15 % Abweichung zum Laborwert, aber zuverlässig für die eigene Verlaufskontrolle."
+          },
+          {
+            "q": "Warum eine VO2max-Messung im Labor?",
+            "a": "Weil dort der Gasaustausch direkt gemessen wird und du Schwellen und Trainingsbereiche erhältst, die eine Schätzung nicht liefert."
+          }
+        ]
+      },
+      "heart-rate-zones-calculator": {
+        "name": "Herzfrequenzzonen-Rechner",
+        "tagline": "Fünf Trainingsbereiche aus Alter und Ruhepuls berechnet.",
+        "metaTitle": "Herzfrequenzzonen-Rechner (Karvonen) | Valorform",
+        "metaDescription": "Berechne deine fünf Herzfrequenz-Trainingsbereiche mit der Karvonen-Methode über die Herzfrequenzreserve.",
+        "h1": "Herzfrequenzzonen-Rechner",
+        "intro": "Gib Alter und Ruhepuls ein. Du erhältst fünf Trainingsbereiche auf Basis der Herzfrequenzreserve, die individueller ist als ein einfacher Prozentsatz der Maximalfrequenz.",
+        "explanation": "Die Karvonen-Methode rechnet mit der Herzfrequenzreserve, also der Spanne zwischen Ruhe- und Maximalpuls. Dadurch passen die Bereiche zu deinem aktuellen Fitnesszustand statt zu einer allgemeinen Tabelle.\n\nDer größte Teil der Woche gehört in Zone 1 und 2. Schwellenarbeit in Zone 4 und Intervalle in Zone 5 sind wirkungsvoll, aber zwei harte Einheiten pro Woche sind meist die Obergrenze.",
+        "advice": {
+          "high": "Ein niedriger Ruhepuls spricht für eine gute aerobe Basis. Bleib polarisiert: überwiegend locker, gelegentlich sehr hart.",
+          "normal": "Typischer Bereich. Baue Zone-2-Umfang auf und ergänze eine Schwelleneinheit pro Woche.",
+          "low": "Ein hoher Ruhepuls kann Müdigkeit, Infekt oder Stress bedeuten. Miss an einem ruhigen Morgen erneut, bevor du den Zonen vertraust."
+        },
+        "faq": [
+          {
+            "q": "Geschätzte oder gemessene maximale Herzfrequenz?",
+            "a": "Gemessen ist besser. Eine Labordiagnostik oder ein betreuter Maximaltest liefert deutlich genauere Bereiche als eine Altersformel."
+          },
+          {
+            "q": "Wie viel Zeit in Zone 2?",
+            "a": "Für die meisten Sportler etwa 70 bis 80 % der Wochenzeit, auch für Fußballer in der Vorbereitung."
+          },
+          {
+            "q": "Warum zeigt meine Uhr andere Zonen?",
+            "a": "Die meisten Uhren rechnen mit einem Prozentsatz der geschätzten Maximalfrequenz statt mit der Herzfrequenzreserve."
+          }
+        ]
+      },
+      "one-rep-max-calculator": {
+        "name": "1RM-Rechner",
+        "tagline": "Schätze dein Einer-Maximum und die Trainingslasten für Kraft, Hypertrophie und Schnellkraft.",
+        "metaTitle": "1RM-Rechner mit Trainingslasten | Valorform",
+        "metaDescription": "Schätze dein Einer-Maximum aus einem submaximalen Satz und erhalte genaue Lasten für Maximalkraft, Hypertrophie und Schnellkraft.",
+        "h1": "1RM-Rechner",
+        "intro": "Trage das bewegte Gewicht und die Zahl sauberer Wiederholungen ein. Du erhältst ein geschätztes Einer-Maximum sowie die Lasten für 90, 80 und 70 Prozent.",
+        "explanation": "Die Schätzung nutzt die Epley-Formel. Am genauesten ist sie zwischen zwei und acht Wiederholungen; über zehn Wiederholungen wird der Wert ungenau, weil Kraftausdauer dominiert.\n\nNutze die Prozentlasten zur Blockplanung: Maximalkraft nahe 90 %, Hypertrophie um 80 %, Schnellkraft um 70 %, wo die Hantelgeschwindigkeit hoch bleibt. Rechne alle vier bis sechs Wochen neu, statt häufig ein echtes Maximum zu testen.",
+        "advice": {
+          "high": "Ein Satz mit wenigen Wiederholungen liefert die genaueste Schätzung. Plane damit deinen nächsten Kraftblock.",
+          "normal": "Drei bis acht Wiederholungen sind ideal für die Schätzung. Diese Lasten sind planungssicher.",
+          "low": "Über zehn Wiederholungen überschätzt die Formel. Teste erneut mit drei bis fünf schweren Wiederholungen."
+        },
+        "faq": [
+          {
+            "q": "Ist Schätzen sicherer als ein echtes 1RM?",
+            "a": "Ja, besonders im Jugendbereich. Ein submaximaler Satz bedeutt deutlich weniger technisches und Verletzungsrisiko."
+          },
+          {
+            "q": "Wie oft neu berechnen?",
+            "a": "Alle vier bis sechs Wochen oder sobald sich die Arbeitssätze klar leichter anfühlen."
+          },
+          {
+            "q": "Funktioniert das für jede Übung?",
+            "a": "Für Kniebeuge, Bankdrücken, Kreuzheben und Drücken gut. Für explosive Übungen wie Umsetzen weniger zuverlässig."
+          }
+        ]
       }
+    },
+    "relatedToolsTitle": "Kostenlose Rechner zu dieser Leistung",
+    "relatedToolsBody": "Rechne die Werte vor deiner ersten Einheit selbst durch.",
+    "seeAll": "Alle Tools & Rechner ansehen"
+  },
+  "htmlSitemap": {
+    "title": "Sitemap — Alle Seiten | Valorform München",
+    "description": "Alle Seiten von Valorform im Überblick: Fußball- und Athletiktraining, Personal Training, Ernährungscoaching, Leistungsdiagnostik, Rechner, Guides und Standorte in München.",
+    "heading": "Sitemap",
+    "h1": "Sitemap — alle Seiten von Valorform",
+    "intro": "Ein vollständiges Verzeichnis unserer Seiten zu Fußballtraining, Athletiktraining, Personal Training und Ernährungscoaching, dazu Rechner, Guides und Standorte in München.",
+    "groups": {
+      "main": "Hauptseiten",
+      "programmes": "Programme",
+      "services": "Leistungen",
+      "tools": "Tools & Rechner",
+      "guides": "Guides & Artikel",
+      "local": "München & Umgebung",
+      "legal": "Unternehmen & Rechtliches"
+    },
+    "labels": {
+      "home": "Startseite — Personal Training & Performance Coaching München",
+      "expertise": "Leistungen & Kompetenzbereiche",
+      "plans": "Coaching-Pakete & Preise",
+      "reviews": "Fallstudien & Kundenstimmen",
+      "blog": "Wissen — Trainings- & Ernährungsratgeber",
+      "catFootball": "Fußballtraining-Pakete",
+      "catAthletic": "Athletiktraining-Pakete",
+      "catFitness": "Pakete für Fitnessbegeisterte",
+      "catElite": "Pakete für Leistungssportler",
+      "progFitness": "Programm für Fitnessbegeisterte",
+      "progElite": "Programm für Leistungssportler",
+      "guideVo2": "VO2max — der komplette Guide",
+      "postVo2": "So verbesserst du deine VO2max",
+      "postLactate": "Training an der Laktatschwelle: LT1 und LT2",
+      "postNutrition": "Sporternährung für Ausdauersportler",
+      "localMunich": "Personal Trainer München",
+      "localTrudering": "Leistungsdiagnostik Trudering",
+      "localRiem": "VO2max-Test Riem",
+      "localEast": "Personal Trainer München Ost",
+      "imprint": "Impressum",
+      "terms": "Allgemeine Geschäftsbedingungen",
+      "cookies": "Cookie-Richtlinie",
+      "toolsHub": "Tools & Rechner"
     }
   }
 }
