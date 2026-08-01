@@ -11,13 +11,14 @@ import { SEO } from "@/components/SEO";
  */
 
 interface Group {
+  /** i18n key under htmlSitemap.groups */
   heading: string;
   links: Array<{ to: string; label: string }>;
 }
 
 const GROUPS: Group[] = [
   {
-    heading: "Main pages",
+    heading: "main",
     links: [
       { to: "/", label: "Home — Personal Training & Performance Coaching Munich" },
       { to: "/areas-of-expertise", label: "Services & Areas of Expertise" },
@@ -27,7 +28,7 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    heading: "Programmes",
+    heading: "programmes",
     links: [
       { to: "/categories/football-training", label: "Football Training Plans" },
       { to: "/categories/athletic-training", label: "Athletic Training Plans" },
@@ -38,7 +39,7 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    heading: "Services",
+    heading: "services",
     links: [
       { to: "/services/evaluation", label: "Evaluation" },
       { to: "/services/fat-analysis", label: "Body Composition Analysis" },
@@ -53,7 +54,23 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    heading: "Guides & articles",
+    heading: "tools",
+    links: [
+      { to: "/tools", label: "Tools & Calculators" },
+      { to: "/tools/protein-calculator", label: "Protein Calculator" },
+      { to: "/tools/hydration-calculator", label: "Hydration Calculator" },
+      { to: "/tools/calorie-macro-calculator", label: "Calorie & Macro Calculator" },
+      { to: "/tools/sprint-speed-calculator", label: "Sprint Speed Calculator" },
+      { to: "/tools/training-load-calculator", label: "Training Load Calculator" },
+      { to: "/tools/vo2-max-calculator", label: "VO2 Max Calculator" },
+      { to: "/tools/heart-rate-zones-calculator", label: "Heart Rate Zone Calculator" },
+      { to: "/tools/one-rep-max-calculator", label: "One Rep Max Calculator" },
+      { to: "/tools/bmi-calculator", label: "BMI Calculator" },
+      { to: "/tools/body-fat-calculator", label: "Body Fat Calculator" },
+    ],
+  },
+  {
+    heading: "guides",
     links: [
       { to: "/guides/vo2-max", label: "VO2 Max — The Complete Guide" },
       { to: "/blog/improve-vo2max", label: "How to Improve Your VO2 Max" },
@@ -62,7 +79,7 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    heading: "Munich & local",
+    heading: "local",
     links: [
       { to: "/personal-trainer-munich", label: "Personal Trainer Munich" },
       { to: "/leistungsdiagnostik-trudering", label: "Performance Diagnostics Trudering" },
@@ -71,7 +88,7 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    heading: "Company & legal",
+    heading: "legal",
     links: [
       { to: "/imprint", label: "Imprint / Impressum" },
       { to: "/terms", label: "Terms and Conditions" },
@@ -95,11 +112,8 @@ const SiteMapPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title={t("htmlSitemap.title", "Sitemap — All Pages | Valorform Munich")}
-        description={t(
-          "htmlSitemap.description",
-          "Browse every page on Valorform: football and athletic training programmes, personal training, nutrition coaching, performance diagnostics, guides and Munich locations.",
-        )}
+        title={t("htmlSitemap.title")}
+        description={t("htmlSitemap.description")}
         path="/sitemap"
         jsonLd={jsonLd}
       />
@@ -113,28 +127,20 @@ const SiteMapPage = () => {
               </Link>
             </li>
             <li aria-hidden="true">/</li>
-            <li aria-current="page">{t("htmlSitemap.heading", "Sitemap")}</li>
+            <li aria-current="page">{t("htmlSitemap.heading")}</li>
           </ol>
         </nav>
 
         <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-          {t("htmlSitemap.h1", "Sitemap — every page on Valorform")}
+          {t("htmlSitemap.h1")}
         </h1>
-        <p className="text-muted-foreground mb-12 max-w-3xl">
-          {t(
-            "htmlSitemap.intro",
-            "A complete index of our football training, athletic training, personal training and nutrition coaching pages, plus guides and Munich locations. Search engines can also use the XML sitemap at /sitemap.xml.",
-          )}
-        </p>
+        <p className="text-muted-foreground mb-12 max-w-3xl">{t("htmlSitemap.intro")}</p>
 
         <div className="grid gap-10 md:grid-cols-2">
           {GROUPS.map((group) => (
-            <section key={group.heading} aria-labelledby={`sm-${group.heading.replace(/\s+/g, "-")}`}>
-              <h2
-                id={`sm-${group.heading.replace(/\s+/g, "-")}`}
-                className="text-xl font-bold text-primary mb-4"
-              >
-                {group.heading}
+            <section key={group.heading} aria-labelledby={`sm-${group.heading}`}>
+              <h2 id={`sm-${group.heading}`} className="text-xl font-bold text-primary mb-4">
+                {t(`htmlSitemap.groups.${group.heading}`)}
               </h2>
               <ul className="space-y-2 text-sm">
                 {group.links.map((l) => (
