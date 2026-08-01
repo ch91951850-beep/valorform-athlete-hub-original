@@ -2265,7 +2265,12 @@
       "fat-analysis": "Body Composition Analysis",
       "performance-diagnostic": "Performance Diagnostics",
       "football-training": "Football Individual Training",
-      "gym-training": "Gym & Strength Training"
+      "gym-training": "Gym & Strength Training",
+      "vo2-max": "VO2 Max Test",
+      "lactate-test": "Lactate Threshold Test",
+      "evaluation": "Performance Evaluation",
+      "full-body-weight": "Full Body Weight Training",
+      "psychology": "Sport Psychology"
     },
     "hub": {
       "heading": "Tools & Resources",

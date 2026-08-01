@@ -2265,7 +2265,12 @@
       "fat-analysis": "Analiza składu ciała",
       "performance-diagnostic": "Diagnostyka wydolnościowa",
       "football-training": "Indywidualny trening piłkarski",
-      "gym-training": "Trening siłowy na siłowni"
+      "gym-training": "Trening siłowy na siłowni",
+      "vo2-max": "Test VO2 max",
+      "lactate-test": "Test progu mleczanowego",
+      "evaluation": "Ocena wydolności",
+      "full-body-weight": "Trening całego ciała",
+      "psychology": "Psychologia sportu"
     },
     "hub": {
       "heading": "Narzędzia i materiały",

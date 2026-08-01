@@ -2265,7 +2265,12 @@
       "fat-analysis": "Lichaamssamenstellingsanalyse",
       "performance-diagnostic": "Prestatiediagnostiek",
       "football-training": "Individuele voetbaltraining",
-      "gym-training": "Kracht- en gymtraining"
+      "gym-training": "Kracht- en gymtraining",
+      "vo2-max": "VO2 max-test",
+      "lactate-test": "Lactaatdrempeltest",
+      "evaluation": "Prestatie-evaluatie",
+      "full-body-weight": "Full body krachttraining",
+      "psychology": "Sportpsychologie"
     },
     "hub": {
       "heading": "Tools & Bronnen",

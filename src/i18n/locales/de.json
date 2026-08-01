@@ -2265,7 +2265,12 @@
       "fat-analysis": "Körperzusammensetzungs-Analyse",
       "performance-diagnostic": "Leistungsdiagnostik",
       "football-training": "Fußball-Individualtraining",
-      "gym-training": "Kraft- & Gymtraining"
+      "gym-training": "Kraft- & Gymtraining",
+      "vo2-max": "VO2max-Test",
+      "lactate-test": "Laktattest",
+      "evaluation": "Leistungsbewertung",
+      "full-body-weight": "Ganzkörper-Krafttraining",
+      "psychology": "Sportpsychologie"
     },
     "hub": {
       "heading": "Tools & Ressourcen",

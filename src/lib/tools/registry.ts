@@ -157,7 +157,7 @@ export const TOOLS: ToolDef[] = [
     slug: "training-load-calculator",
     category: "performance",
     icon: "📈",
-    relatedServices: ["performance-diagnostic", "gym-training"],
+    relatedServices: ["performance-diagnostic", "psychology", "gym-training"],
     relatedPosts: ["lactate-threshold-training"],
     fields: [
       { key: "duration", type: "number", unit: "min", min: 5, max: 300, defaultValue: 90 },
@@ -221,7 +221,7 @@ export const TOOLS: ToolDef[] = [
     slug: "bmi-calculator",
     category: "body",
     icon: "⚖️",
-    relatedServices: ["fat-analysis", "nutrition"],
+    relatedServices: ["fat-analysis", "evaluation", "nutrition"],
     relatedPosts: ["nutrition-for-endurance"],
     fields: [
       { key: "weight", type: "number", unit: "kg", min: 30, max: 200, defaultValue: 72 },
@@ -281,7 +281,7 @@ export const TOOLS: ToolDef[] = [
     slug: "vo2-max-calculator",
     category: "performance",
     icon: "🫁",
-    relatedServices: ["performance-diagnostic", "football-training"],
+    relatedServices: ["performance-diagnostic", "vo2-max", "football-training"],
     relatedPosts: ["improve-vo2max"],
     fields: [
       { key: "age", type: "number", unit: "yrs", min: 10, max: 80, defaultValue: 22 },
@@ -310,7 +310,7 @@ export const TOOLS: ToolDef[] = [
     slug: "heart-rate-zones-calculator",
     category: "performance",
     icon: "❤️",
-    relatedServices: ["performance-diagnostic", "gym-training"],
+    relatedServices: ["lactate-test", "performance-diagnostic", "gym-training"],
     relatedPosts: ["lactate-threshold-training"],
     fields: [
       { key: "age", type: "number", unit: "yrs", min: 10, max: 80, defaultValue: 22 },
@@ -338,7 +338,7 @@ export const TOOLS: ToolDef[] = [
     slug: "one-rep-max-calculator",
     category: "performance",
     icon: "🏋️",
-    relatedServices: ["gym-training", "performance-diagnostic"],
+    relatedServices: ["gym-training", "full-body-weight", "performance-diagnostic"],
     relatedPosts: ["improve-vo2max"],
     fields: [
       { key: "weightLifted", type: "number", unit: "kg", min: 10, max: 400, step: 0.5, defaultValue: 80 },
