@@ -143,7 +143,7 @@ export const BENCHMARKS: BenchmarkDef[] = [
     slug: "vo2max-standards",
     category: "endurance",
     icon: "🫁",
-    relatedTools: ["vo2max-calculator", "heart-rate-zones-calculator"],
+    relatedTools: ["vo2-max-calculator", "heart-rate-zones-calculator"],
     relatedServices: ["vo2-max", "performance-diagnostic", "athletic-training"],
     relatedPosts: ["improve-vo2max"],
     tables: [
@@ -168,7 +168,7 @@ export const BENCHMARKS: BenchmarkDef[] = [
     slug: "yo-yo-test-standards",
     category: "endurance",
     icon: "📈",
-    relatedTools: ["vo2max-calculator"],
+    relatedTools: ["vo2-max-calculator"],
     relatedServices: ["athletic-training", "football-training"],
     relatedPosts: ["improve-vo2max"],
     tables: [
