@@ -167,6 +167,8 @@ const App = () => (
               <Route path="/sitemap" element={<SiteMapPage />} />
               <Route path="/tools" element={<ToolsHub />} />
               <Route path="/tools/:slug" element={<ToolPage />} />
+              <Route path="/benchmarks" element={<BenchmarksHub />} />
+              <Route path="/benchmarks/:slug" element={<BenchmarkPage />} />
 
               <Route path="/sports-nutrition-muenchen" element={<Navigate to="/services/nutrition" replace />} />
               <Route path="/athletic-training-muenchen" element={<Navigate to="/categories/athletic-training" replace />} />
