@@ -2622,5 +2622,325 @@
       "cookies": "Cookie Policy",
       "toolsHub": "Tools & Calculators"
     }
+  },
+  "benchmarks": {
+    "hub": {
+      "metaTitle": "Football & Athletic Performance Benchmarks by Age | Valorform",
+      "metaDescription": "Free performance standards for football and athletic training: sprint, VO2 max, jump, strength and body-composition norms by age group and playing position.",
+      "heading": "Benchmarks & performance standards",
+      "intro": "Numbers only help when you know what a good number looks like. These tables show what players hit at each level, from developing youth players to elite squads, so you can see where you stand today and what the next step looks like.",
+      "whyTitle": "Why benchmarks matter",
+      "whyBody": "A test score on its own says very little. The same 30 m sprint time can be strong for a U14 player and slow for a senior winger. Benchmarks turn a raw number into a decision: keep the plan, change the plan, or focus on a different quality for the next block.",
+      "howTitle": "How we built these tables",
+      "howBody": "The values come from published testing literature on youth and adult football players, combined with the data we collect during performance diagnostics in Munich. Treat them as guide rails, not verdicts. Testing conditions, surface, footwear and time of season all move the numbers."
+    },
+    "categories": {
+      "speed": "Speed & agility",
+      "endurance": "Endurance",
+      "power": "Power",
+      "strength": "Strength",
+      "body": "Body composition"
+    },
+    "levels": {
+      "developing": "Developing",
+      "club": "Club level",
+      "regional": "Regional",
+      "elite": "Elite"
+    },
+    "groups": {
+      "u12": "U12",
+      "u14": "U14",
+      "u16": "U16",
+      "u18": "U18",
+      "senior": "Senior"
+    },
+    "positions": {
+      "goalkeeper": "Goalkeeper",
+      "centreBack": "Centre-back",
+      "fullBack": "Full-back",
+      "midfielder": "Midfielder",
+      "winger": "Winger",
+      "striker": "Striker"
+    },
+    "tables": {
+      "byAge": "Standards by age group",
+      "byPosition": "Standards by playing position"
+    },
+    "labels": {
+      "group": "Age group",
+      "position": "Position",
+      "unit": "Unit",
+      "higherBetter": "Higher is better",
+      "lowerBetter": "Lower is better",
+      "methodTitle": "How the test is done",
+      "improveTitle": "How to improve your score",
+      "faqTitle": "Frequently asked questions",
+      "relatedTools": "Related calculators",
+      "relatedServices": "Related services",
+      "relatedArticles": "Related reading",
+      "backToHub": "All benchmarks",
+      "toTools": "Try the free calculators",
+      "ctaTitle": "Want your own numbers?",
+      "ctaBody": "A performance diagnostic in Munich gives you every value on this page measured under controlled conditions, plus a training plan built on the result.",
+      "ctaButton": "Book a performance diagnostic"
+    },
+    "relatedTitle": "Compare yourself: performance standards",
+    "relatedBody": "See how your results line up against players of the same age and position.",
+    "seeAll": "See all benchmarks",
+    "items": {
+      "10m-sprint-standards": {
+        "name": "10 m sprint standards",
+        "tagline": "What a good result looks like for the 10 m sprint, by age group.",
+        "metaTitle": "10 m sprint standards by Age & Level | Valorform",
+        "metaDescription": "Compare your result for the 10 m sprint against developing, club, regional and elite standards. Free reference table plus how to improve.",
+        "intro": "This page shows what the 10 m sprint looks like at four levels of play. Find your age group, read across, and you have an honest picture of where you stand. Use the \"how to improve\" section below to turn that picture into a plan.",
+        "method": "Two timing gates, 10 m apart, on a dry pitch or indoor track. Start from a standing split stance 30 cm behind the first gate, no rocking, no run-up. Three attempts with full recovery, best time counts.",
+        "improve": "The first ten metres are a strength problem before they are a technique problem. Push horizontally: heavy sled pushes, split squats and hip-thrust work build the force you need. Then add short accelerations of 6 to 15 m at full effort, fully recovered, twice a week.",
+        "faq": [
+          {
+            "q": "How accurate are these standards?",
+            "a": "They are guide rails drawn from published testing research and our own diagnostics in Munich. Expect a spread of a few percent between testing setups, so always compare a result with your own previous result measured the same way."
+          },
+          {
+            "q": "How often should I retest?",
+            "a": "Every six to eight weeks. Acceleration responds quickly to training but also drops quickly during heavy match periods."
+          },
+          {
+            "q": "What if I am below the standard for my age?",
+            "a": "That is information, not a verdict. Youth athletes mature at different rates, and one weak quality rarely limits a career. Train the quality deliberately for eight to twelve weeks and retest before drawing conclusions."
+          }
+        ]
+      },
+      "30m-sprint-standards": {
+        "name": "30 m sprint standards",
+        "tagline": "What a good result looks like for the 30 m sprint, by age group and playing position.",
+        "metaTitle": "30 m sprint standards by Age & Level | Valorform",
+        "metaDescription": "Compare your result for the 30 m sprint against developing, club, regional and elite standards for every playing position. Free reference table plus how to improve.",
+        "intro": "This page shows what the 30 m sprint looks like at four levels of play. Find your age group, read across, and you have an honest picture of where you stand. Use the \"how to improve\" section below to turn that picture into a plan.",
+        "method": "Timing gates at 0 and 30 m, standing start, football boots on grass or trainers indoors. Run three times with three to four minutes rest. Record the best time and, if you can, the 10 m split as well.",
+        "improve": "Between 20 and 30 m you are no longer accelerating, you are holding top speed. That needs actual maximum-velocity running: flying sprints of 20 to 30 m after a build-up, once or twice a week, always fresh and never at the end of a hard session.",
+        "faq": [
+          {
+            "q": "How accurate are these standards?",
+            "a": "They are guide rails drawn from published testing research and our own diagnostics in Munich. Expect a spread of a few percent between testing setups, so always compare a result with your own previous result measured the same way."
+          },
+          {
+            "q": "How often should I retest?",
+            "a": "Three to four times per season is enough: pre-season, mid-season and after each speed block."
+          },
+          {
+            "q": "What if I am below the standard for my age?",
+            "a": "That is information, not a verdict. Youth athletes mature at different rates, and one weak quality rarely limits a career. Train the quality deliberately for eight to twelve weeks and retest before drawing conclusions."
+          }
+        ]
+      },
+      "505-agility-standards": {
+        "name": "505 agility test standards",
+        "tagline": "What a good result looks like for the 505 change-of-direction test, by age group.",
+        "metaTitle": "505 agility test standards by Age & Level | Valorform",
+        "metaDescription": "Compare your result for the 505 change-of-direction test against developing, club, regional and elite standards. Free reference table plus how to improve.",
+        "intro": "This page shows what the 505 change-of-direction test looks like at four levels of play. Find your age group, read across, and you have an honest picture of where you stand. Use the \"how to improve\" section below to turn that picture into a plan.",
+        "method": "Sprint 10 m into the gate, turn 180 degrees on a marked line 5 m further, and sprint back through the gate. Only the 5 m in and 5 m out are timed. Test both legs; a difference above five percent is worth looking at.",
+        "improve": "A fast turn needs braking strength and a low body position. Train eccentric work such as slow-lowering split squats and Nordic curls, then practise decelerating from full speed into a planted turn. Quality over volume: six to ten good turns per leg beats thirty sloppy ones.",
+        "faq": [
+          {
+            "q": "How accurate are these standards?",
+            "a": "They are guide rails drawn from published testing research and our own diagnostics in Munich. Expect a spread of a few percent between testing setups, so always compare a result with your own previous result measured the same way."
+          },
+          {
+            "q": "How often should I retest?",
+            "a": "Every eight weeks, and always after returning from an ankle or knee injury."
+          },
+          {
+            "q": "What if I am below the standard for my age?",
+            "a": "That is information, not a verdict. Youth athletes mature at different rates, and one weak quality rarely limits a career. Train the quality deliberately for eight to twelve weeks and retest before drawing conclusions."
+          }
+        ]
+      },
+      "vo2max-standards": {
+        "name": "VO2 max standards for footballers",
+        "tagline": "What a good result looks like for VO2 max, by age group and playing position.",
+        "metaTitle": "VO2 max standards for footballers by Age & Level | Valorform",
+        "metaDescription": "Compare your result for VO2 max against developing, club, regional and elite standards for every playing position. Free reference table plus how to improve.",
+        "intro": "This page shows what VO2 max looks like at four levels of play. Find your age group, read across, and you have an honest picture of where you stand. Use the \"how to improve\" section below to turn that picture into a plan.",
+        "method": "Measured directly with a mask and gas analysis on a treadmill ramp protocol, or estimated from a field test. Direct measurement is the reference; field estimates carry an error of roughly three to five points.",
+        "improve": "Two levers move this number: large volumes of easy aerobic work and short, hard intervals close to maximum. A practical week is one long easy run, one session of four-minute intervals at around ninety percent of maximum heart rate, and the rest of your football load unchanged.",
+        "faq": [
+          {
+            "q": "How accurate are these standards?",
+            "a": "They are guide rails drawn from published testing research and our own diagnostics in Munich. Expect a spread of a few percent between testing setups, so always compare a result with your own previous result measured the same way."
+          },
+          {
+            "q": "How often should I retest?",
+            "a": "Twice a season is plenty: once in pre-season and once mid-season to check the endurance block worked."
+          },
+          {
+            "q": "What if I am below the standard for my age?",
+            "a": "That is information, not a verdict. Youth athletes mature at different rates, and one weak quality rarely limits a career. Train the quality deliberately for eight to twelve weeks and retest before drawing conclusions."
+          }
+        ]
+      },
+      "yo-yo-test-standards": {
+        "name": "Yo-Yo intermittent recovery test standards",
+        "tagline": "What a good result looks like for the Yo-Yo IR1 test, by age group.",
+        "metaTitle": "Yo-Yo intermittent recovery test standards by Age & Level | Valorform",
+        "metaDescription": "Compare your result for the Yo-Yo IR1 test against developing, club, regional and elite standards. Free reference table plus how to improve.",
+        "intro": "This page shows what the Yo-Yo IR1 test looks like at four levels of play. Find your age group, read across, and you have an honest picture of where you stand. Use the \"how to improve\" section below to turn that picture into a plan.",
+        "method": "Shuttle runs of 2 x 20 m at rising speeds set by an audio signal, with ten seconds of active recovery between shuttles. The test ends after two failures to reach the line in time. The score is the total distance covered.",
+        "improve": "This test rewards repeated high-intensity efforts, so train them. Small-sided games with short rest, plus intervals of fifteen seconds hard and fifteen seconds easy, build exactly the quality the test measures. Add one longer aerobic session per week as the base underneath it.",
+        "faq": [
+          {
+            "q": "How accurate are these standards?",
+            "a": "They are guide rails drawn from published testing research and our own diagnostics in Munich. Expect a spread of a few percent between testing setups, so always compare a result with your own previous result measured the same way."
+          },
+          {
+            "q": "How often should I retest?",
+            "a": "Three times a season works well: start of pre-season, end of pre-season, and mid-season."
+          },
+          {
+            "q": "What if I am below the standard for my age?",
+            "a": "That is information, not a verdict. Youth athletes mature at different rates, and one weak quality rarely limits a career. Train the quality deliberately for eight to twelve weeks and retest before drawing conclusions."
+          }
+        ]
+      },
+      "lactate-threshold-standards": {
+        "name": "Lactate threshold speed standards",
+        "tagline": "What a good result looks like for lactate threshold running speed, by age group.",
+        "metaTitle": "Lactate threshold speed standards by Age & Level | Valorform",
+        "metaDescription": "Compare your result for lactate threshold running speed against developing, club, regional and elite standards. Free reference table plus how to improve.",
+        "intro": "This page shows what lactate threshold running speed looks like at four levels of play. Find your age group, read across, and you have an honest picture of where you stand. Use the \"how to improve\" section below to turn that picture into a plan.",
+        "method": "A step test on a treadmill or track: three-minute stages with rising speed, a small blood sample from the earlobe or fingertip after each stage. The speed at a blood lactate of 4 mmol/l is reported here.",
+        "improve": "Threshold speed rises with steady work just below the threshold. Two sessions a week do the job: twenty to forty minutes of continuous running at a pace you could hold for an hour, or the same total time broken into blocks of eight to twelve minutes.",
+        "faq": [
+          {
+            "q": "How accurate are these standards?",
+            "a": "They are guide rails drawn from published testing research and our own diagnostics in Munich. Expect a spread of a few percent between testing setups, so always compare a result with your own previous result measured the same way."
+          },
+          {
+            "q": "How often should I retest?",
+            "a": "Every ten to twelve weeks, because threshold adaptations build slowly."
+          },
+          {
+            "q": "What if I am below the standard for my age?",
+            "a": "That is information, not a verdict. Youth athletes mature at different rates, and one weak quality rarely limits a career. Train the quality deliberately for eight to twelve weeks and retest before drawing conclusions."
+          }
+        ]
+      },
+      "vertical-jump-standards": {
+        "name": "Vertical jump standards",
+        "tagline": "What a good result looks like for the countermovement jump, by age group and playing position.",
+        "metaTitle": "Vertical jump standards by Age & Level | Valorform",
+        "metaDescription": "Compare your result for the countermovement jump against developing, club, regional and elite standards for every playing position. Free reference table plus how to improve.",
+        "intro": "This page shows what the countermovement jump looks like at four levels of play. Find your age group, read across, and you have an honest picture of where you stand. Use the \"how to improve\" section below to turn that picture into a plan.",
+        "method": "Countermovement jump with hands on the hips, measured on a jump mat or with a phone app using flight time. Three attempts, best result counts. Keep the same measuring method every time you retest.",
+        "improve": "Jump height follows leg strength and rate of force development. Squat and trap-bar deadlift for strength twice a week, then add low-volume plyometrics: three sets of five jumps, fully recovered, with an emphasis on landing quietly and pushing hard on the way up.",
+        "faq": [
+          {
+            "q": "How accurate are these standards?",
+            "a": "They are guide rails drawn from published testing research and our own diagnostics in Munich. Expect a spread of a few percent between testing setups, so always compare a result with your own previous result measured the same way."
+          },
+          {
+            "q": "How often should I retest?",
+            "a": "Monthly. Jump height is also a useful daily readiness check when you have a jump mat available."
+          },
+          {
+            "q": "What if I am below the standard for my age?",
+            "a": "That is information, not a verdict. Youth athletes mature at different rates, and one weak quality rarely limits a career. Train the quality deliberately for eight to twelve weeks and retest before drawing conclusions."
+          }
+        ]
+      },
+      "broad-jump-standards": {
+        "name": "Standing broad jump standards",
+        "tagline": "What a good result looks like for the standing broad jump, by age group.",
+        "metaTitle": "Standing broad jump standards by Age & Level | Valorform",
+        "metaDescription": "Compare your result for the standing broad jump against developing, club, regional and elite standards. Free reference table plus how to improve.",
+        "intro": "This page shows what the standing broad jump looks like at four levels of play. Find your age group, read across, and you have an honest picture of where you stand. Use the \"how to improve\" section below to turn that picture into a plan.",
+        "method": "Stand behind a line with feet shoulder-width apart, swing the arms and jump forward as far as possible, landing on both feet without falling backwards. Measure from the line to the nearest heel. Three attempts, best result counts.",
+        "improve": "This is horizontal power, the same quality that drives acceleration. Train hip hinges, sled pushes and bounding over 15 to 20 m. Two short sessions per week of six to eight quality jumps is enough to move the number over a block.",
+        "faq": [
+          {
+            "q": "How accurate are these standards?",
+            "a": "They are guide rails drawn from published testing research and our own diagnostics in Munich. Expect a spread of a few percent between testing setups, so always compare a result with your own previous result measured the same way."
+          },
+          {
+            "q": "How often should I retest?",
+            "a": "Every six to eight weeks. It needs no equipment, so it is easy to repeat at the club."
+          },
+          {
+            "q": "What if I am below the standard for my age?",
+            "a": "That is information, not a verdict. Youth athletes mature at different rates, and one weak quality rarely limits a career. Train the quality deliberately for eight to twelve weeks and retest before drawing conclusions."
+          }
+        ]
+      },
+      "squat-strength-standards": {
+        "name": "Back squat strength standards",
+        "tagline": "What a good result looks like for relative back squat strength, by age group.",
+        "metaTitle": "Back squat strength standards by Age & Level | Valorform",
+        "metaDescription": "Compare your result for relative back squat strength against developing, club, regional and elite standards. Free reference table plus how to improve.",
+        "intro": "This page shows what relative back squat strength looks like at four levels of play. Find your age group, read across, and you have an honest picture of where you stand. Use the \"how to improve\" section below to turn that picture into a plan.",
+        "method": "Values are one-rep maximum divided by body weight. Youth players should estimate the maximum from a set of three to five clean repetitions rather than testing a true single. Depth to at least parallel, with a spotter or safety bars.",
+        "improve": "Strength grows with consistent, unspectacular work: two sessions a week, three to five sets of three to six repetitions, adding a little weight when all reps move well. Technique and full recovery matter more than chasing a new maximum every month.",
+        "faq": [
+          {
+            "q": "How accurate are these standards?",
+            "a": "They are guide rails drawn from published testing research and our own diagnostics in Munich. Expect a spread of a few percent between testing setups, so always compare a result with your own previous result measured the same way."
+          },
+          {
+            "q": "How often should I retest?",
+            "a": "Every eight to twelve weeks, at the end of a strength block."
+          },
+          {
+            "q": "What if I am below the standard for my age?",
+            "a": "That is information, not a verdict. Youth athletes mature at different rates, and one weak quality rarely limits a career. Train the quality deliberately for eight to twelve weeks and retest before drawing conclusions."
+          }
+        ]
+      },
+      "bench-press-standards": {
+        "name": "Bench press strength standards",
+        "tagline": "What a good result looks like for relative bench press strength, by age group.",
+        "metaTitle": "Bench press strength standards by Age & Level | Valorform",
+        "metaDescription": "Compare your result for relative bench press strength against developing, club, regional and elite standards. Free reference table plus how to improve.",
+        "intro": "This page shows what relative bench press strength looks like at four levels of play. Find your age group, read across, and you have an honest picture of where you stand. Use the \"how to improve\" section below to turn that picture into a plan.",
+        "method": "One-rep maximum divided by body weight, bar touching the chest, feet flat, no bouncing. As with the squat, youth players estimate from a set of three to five repetitions instead of a true single.",
+        "improve": "Upper-body strength supports duels, throw-ins and landing control, so it belongs in the plan even for footballers. Two pressing sessions a week, balanced with the same volume of rowing and pulling work to keep the shoulders healthy.",
+        "faq": [
+          {
+            "q": "How accurate are these standards?",
+            "a": "They are guide rails drawn from published testing research and our own diagnostics in Munich. Expect a spread of a few percent between testing setups, so always compare a result with your own previous result measured the same way."
+          },
+          {
+            "q": "How often should I retest?",
+            "a": "Every eight to twelve weeks, in the same session block as your squat retest."
+          },
+          {
+            "q": "What if I am below the standard for my age?",
+            "a": "That is information, not a verdict. Youth athletes mature at different rates, and one weak quality rarely limits a career. Train the quality deliberately for eight to twelve weeks and retest before drawing conclusions."
+          }
+        ]
+      },
+      "body-fat-standards": {
+        "name": "Body fat percentage standards",
+        "tagline": "What a good result looks like for body fat percentage, by age group.",
+        "metaTitle": "Body fat percentage standards by Age & Level | Valorform",
+        "metaDescription": "Compare your result for body fat percentage against developing, club, regional and elite standards. Free reference table plus how to improve.",
+        "intro": "This page shows what body fat percentage looks like at four levels of play. Find your age group, read across, and you have an honest picture of where you stand. Use the \"how to improve\" section below to turn that picture into a plan.",
+        "method": "Measured by skinfold calipers at the same sites by the same tester, or by bioelectrical impedance under standard conditions: morning, fasted, well hydrated. The trend across measurements matters far more than any single value.",
+        "improve": "Body composition changes through food, not through extra running on top of a full football week. Keep protein high, build meals around whole foods, and aim for a small, sustainable energy deficit if you need to lose fat. Growing youth players should focus on eating enough, not on cutting.",
+        "faq": [
+          {
+            "q": "How accurate are these standards?",
+            "a": "They are guide rails drawn from published testing research and our own diagnostics in Munich. Expect a spread of a few percent between testing setups, so always compare a result with your own previous result measured the same way."
+          },
+          {
+            "q": "How often should I retest?",
+            "a": "Every four to six weeks, always with the same method and at the same time of day."
+          },
+          {
+            "q": "What if I am below the standard for my age?",
+            "a": "That is information, not a verdict. Youth athletes mature at different rates, and one weak quality rarely limits a career. Train the quality deliberately for eight to twelve weeks and retest before drawing conclusions."
+          }
+        ]
+      }
+    }
   }
 }

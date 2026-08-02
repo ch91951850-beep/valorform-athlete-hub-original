@@ -2622,5 +2622,325 @@
       "cookies": "Cookiebeleid",
       "toolsHub": "Tools & calculators"
     }
+  },
+  "benchmarks": {
+    "hub": {
+      "metaTitle": "Prestatienormen voor voetbal en atletische training | Valorform",
+      "metaDescription": "Gratis prestatienormen voor voetbal en atletische training: sprint, VO2max, sprongkracht, kracht en lichaamssamenstelling per leeftijdsgroep en positie.",
+      "heading": "Normwaarden & prestatiestandaarden",
+      "intro": "Cijfers helpen pas als je weet wat een goed cijfer is. Deze tabellen laten zien welke waarden spelers op elk niveau halen, van jeugd in ontwikkeling tot eliteselecties. Zo zie je waar je nu staat en wat de volgende stap is.",
+      "whyTitle": "Waarom normwaarden belangrijk zijn",
+      "whyBody": "Een testuitslag op zichzelf zegt weinig. Dezelfde 30 m-tijd is sterk voor een O14-speler en traag voor een senior buitenspeler. Normwaarden maken van een getal een beslissing: plan houden, plan wijzigen of in het volgende blok aan een andere eigenschap werken.",
+      "howTitle": "Hoe deze tabellen tot stand kwamen",
+      "howBody": "De waarden komen uit gepubliceerd testonderzoek bij jeugd- en seniorenvoetballers, aangevuld met de data uit onze prestatiediagnostiek in München. Zie ze als richtlijn, niet als oordeel. Testomstandigheden, ondergrond, schoeisel en het moment in het seizoen verschuiven de cijfers."
+    },
+    "categories": {
+      "speed": "Snelheid & wendbaarheid",
+      "endurance": "Uithoudingsvermogen",
+      "power": "Explosiviteit",
+      "strength": "Kracht",
+      "body": "Lichaamssamenstelling"
+    },
+    "levels": {
+      "developing": "In ontwikkeling",
+      "club": "Clubniveau",
+      "regional": "Regionaal",
+      "elite": "Elite"
+    },
+    "groups": {
+      "u12": "O12",
+      "u14": "O14",
+      "u16": "O16",
+      "u18": "O18",
+      "senior": "Senioren"
+    },
+    "positions": {
+      "goalkeeper": "Keeper",
+      "centreBack": "Centrale verdediger",
+      "fullBack": "Vleugelverdediger",
+      "midfielder": "Middenvelder",
+      "winger": "Buitenspeler",
+      "striker": "Spits"
+    },
+    "tables": {
+      "byAge": "Normwaarden per leeftijdsgroep",
+      "byPosition": "Normwaarden per positie"
+    },
+    "labels": {
+      "group": "Leeftijdsgroep",
+      "position": "Positie",
+      "unit": "Eenheid",
+      "higherBetter": "Hoger is beter",
+      "lowerBetter": "Lager is beter",
+      "methodTitle": "Zo verloopt de test",
+      "improveTitle": "Zo verbeter je je score",
+      "faqTitle": "Veelgestelde vragen",
+      "relatedTools": "Bijbehorende rekentools",
+      "relatedServices": "Bijbehorende diensten",
+      "relatedArticles": "Verder lezen",
+      "backToHub": "Alle normwaarden",
+      "toTools": "Probeer de gratis rekentools",
+      "ctaTitle": "Wil je je eigen cijfers?",
+      "ctaBody": "Een prestatiediagnostiek in München meet elke waarde op deze pagina onder gecontroleerde omstandigheden, met een trainingsplan op basis van het resultaat.",
+      "ctaButton": "Prestatiediagnostiek boeken"
+    },
+    "relatedTitle": "Vergelijk jezelf: prestatiestandaarden",
+    "relatedBody": "Bekijk hoe jouw resultaten zich verhouden tot spelers van dezelfde leeftijd en positie.",
+    "seeAll": "Bekijk alle normwaarden",
+    "items": {
+      "10m-sprint-standards": {
+        "name": "10 m sprint normwaarden",
+        "tagline": "Hoe een goed resultaat voor de 10 m sprint eruitziet, per leeftijdsgroep.",
+        "metaTitle": "10 m sprint normwaarden per leeftijd en niveau | Valorform",
+        "metaDescription": "Vergelijk je resultaat voor de 10 m sprint met normen voor ontwikkeling, clubniveau, regionaal en elite. Gratis tabel plus tips om te verbeteren.",
+        "intro": "Deze pagina laat zien hoe de 10 m sprint eruitziet op vier speelniveaus. Zoek je leeftijdsgroep, lees de rij en je hebt een eerlijk beeld van waar je staat. Het onderdeel over verbeteren maakt daar een plan van.",
+        "method": "Twee tijdpoortjes op 10 m afstand, op een droog veld of binnenbaan. Start staand, 30 cm achter het eerste poortje, zonder wiegen of aanloop. Drie pogingen met volledig herstel, de beste tijd telt.",
+        "improve": "De eerste tien meter zijn eerst een krachtprobleem en pas daarna een techniekprobleem. Werk horizontaal: zware slededuws, split squats en hip thrusts bouwen de kracht op. Voeg korte versnellingen van 6 tot 15 m toe op volle intensiteit, volledig hersteld, twee keer per week.",
+        "faq": [
+          {
+            "q": "Hoe nauwkeurig zijn deze normen?",
+            "a": "Het zijn richtlijnen uit gepubliceerd testonderzoek en onze eigen diagnostiek in München. Tussen testopstellingen zit enkele procenten verschil, dus vergelijk altijd met je eigen eerdere meting volgens dezelfde methode."
+          },
+          {
+            "q": "Hoe vaak moet ik hertesten?",
+            "a": "Elke zes tot acht weken. Acceleratie reageert snel op training, maar zakt net zo snel tijdens drukke wedstrijdperiodes."
+          },
+          {
+            "q": "Wat als ik onder de norm voor mijn leeftijd zit?",
+            "a": "Dat is informatie, geen oordeel. Jeugdspelers rijpen in verschillend tempo en één zwakkere eigenschap bepaalt zelden een carrière. Train die eigenschap acht tot twaalf weken gericht en hertest voordat je conclusies trekt."
+          }
+        ]
+      },
+      "30m-sprint-standards": {
+        "name": "30 m sprint normwaarden",
+        "tagline": "Hoe een goed resultaat voor de 30 m sprint eruitziet, per leeftijdsgroep en positie.",
+        "metaTitle": "30 m sprint normwaarden per leeftijd en niveau | Valorform",
+        "metaDescription": "Vergelijk je resultaat voor de 30 m sprint met normen voor ontwikkeling, clubniveau, regionaal en elite per positie. Gratis tabel plus tips om te verbeteren.",
+        "intro": "Deze pagina laat zien hoe de 30 m sprint eruitziet op vier speelniveaus. Zoek je leeftijdsgroep, lees de rij en je hebt een eerlijk beeld van waar je staat. Het onderdeel over verbeteren maakt daar een plan van.",
+        "method": "Tijdpoortjes op 0 en 30 m, staande start, voetbalschoenen op gras of zaalschoenen binnen. Drie keer lopen met drie tot vier minuten rust. Noteer de beste tijd en zo mogelijk ook de 10 m-tussentijd.",
+        "improve": "Tussen 20 en 30 m versnel je niet meer, dan houd je topsnelheid vast. Daarvoor is echt maximaalsnelheidswerk nodig: vliegende sprints van 20 tot 30 m na een aanloop, een tot twee keer per week, altijd fris en nooit aan het eind van een zware training.",
+        "faq": [
+          {
+            "q": "Hoe nauwkeurig zijn deze normen?",
+            "a": "Het zijn richtlijnen uit gepubliceerd testonderzoek en onze eigen diagnostiek in München. Tussen testopstellingen zit enkele procenten verschil, dus vergelijk altijd met je eigen eerdere meting volgens dezelfde methode."
+          },
+          {
+            "q": "Hoe vaak moet ik hertesten?",
+            "a": "Drie tot vier keer per seizoen is genoeg: voorbereiding, midden in het seizoen en na elk snelheidsblok."
+          },
+          {
+            "q": "Wat als ik onder de norm voor mijn leeftijd zit?",
+            "a": "Dat is informatie, geen oordeel. Jeugdspelers rijpen in verschillend tempo en één zwakkere eigenschap bepaalt zelden een carrière. Train die eigenschap acht tot twaalf weken gericht en hertest voordat je conclusies trekt."
+          }
+        ]
+      },
+      "505-agility-standards": {
+        "name": "505 wendbaarheidstest normwaarden",
+        "tagline": "Hoe een goed resultaat voor de 505 richtingsveranderingstest eruitziet, per leeftijdsgroep.",
+        "metaTitle": "505 wendbaarheidstest normwaarden per leeftijd en niveau | Valorform",
+        "metaDescription": "Vergelijk je resultaat voor de 505 richtingsveranderingstest met normen voor ontwikkeling, clubniveau, regionaal en elite. Gratis tabel plus tips om te verbeteren.",
+        "intro": "Deze pagina laat zien hoe de 505 richtingsveranderingstest eruitziet op vier speelniveaus. Zoek je leeftijdsgroep, lees de rij en je hebt een eerlijk beeld van waar je staat. Het onderdeel over verbeteren maakt daar een plan van.",
+        "method": "Sprint 10 m tot het poortje, draai na nog eens 5 m 180 graden op een lijn en sprint terug door het poortje. Alleen de 5 m heen en 5 m terug worden geklokt. Test beide benen; een verschil boven vijf procent verdient aandacht.",
+        "improve": "Een snelle draai vraagt remkracht en een lage lichaamspositie. Train excentrisch met langzaam zakkende split squats en Nordic curls, en oefen daarna afremmen vanuit volle snelheid naar een geplante draai. Kwaliteit boven volume: zes tot tien goede draaien per been is beter dan dertig slordige.",
+        "faq": [
+          {
+            "q": "Hoe nauwkeurig zijn deze normen?",
+            "a": "Het zijn richtlijnen uit gepubliceerd testonderzoek en onze eigen diagnostiek in München. Tussen testopstellingen zit enkele procenten verschil, dus vergelijk altijd met je eigen eerdere meting volgens dezelfde methode."
+          },
+          {
+            "q": "Hoe vaak moet ik hertesten?",
+            "a": "Elke acht weken, en altijd na terugkeer van een enkel- of knieblessure."
+          },
+          {
+            "q": "Wat als ik onder de norm voor mijn leeftijd zit?",
+            "a": "Dat is informatie, geen oordeel. Jeugdspelers rijpen in verschillend tempo en één zwakkere eigenschap bepaalt zelden een carrière. Train die eigenschap acht tot twaalf weken gericht en hertest voordat je conclusies trekt."
+          }
+        ]
+      },
+      "vo2max-standards": {
+        "name": "VO2max normwaarden voor voetballers",
+        "tagline": "Hoe een goed resultaat voor VO2max eruitziet, per leeftijdsgroep en positie.",
+        "metaTitle": "VO2max normwaarden voor voetballers per leeftijd en niveau | Valorform",
+        "metaDescription": "Vergelijk je resultaat voor VO2max met normen voor ontwikkeling, clubniveau, regionaal en elite per positie. Gratis tabel plus tips om te verbeteren.",
+        "intro": "Deze pagina laat zien hoe VO2max eruitziet op vier speelniveaus. Zoek je leeftijdsgroep, lees de rij en je hebt een eerlijk beeld van waar je staat. Het onderdeel over verbeteren maakt daar een plan van.",
+        "method": "Direct gemeten met masker en gasanalyse via een oplopend loopbandprotocol, of geschat uit een veldtest. Directe meting is de referentie; veldschattingen hebben een foutmarge van ongeveer drie tot vijf punten.",
+        "improve": "Twee knoppen bewegen dit getal: veel rustig aeroob volume en korte, harde intervallen dicht bij maximaal. Een werkbare week is één lange rustige duurloop, één sessie met intervallen van vier minuten op ongeveer negentig procent van de maximale hartslag, en de rest van je voetbalbelasting ongewijzigd.",
+        "faq": [
+          {
+            "q": "Hoe nauwkeurig zijn deze normen?",
+            "a": "Het zijn richtlijnen uit gepubliceerd testonderzoek en onze eigen diagnostiek in München. Tussen testopstellingen zit enkele procenten verschil, dus vergelijk altijd met je eigen eerdere meting volgens dezelfde methode."
+          },
+          {
+            "q": "Hoe vaak moet ik hertesten?",
+            "a": "Twee keer per seizoen is ruim voldoende: in de voorbereiding en halverwege het seizoen om het duurblok te controleren."
+          },
+          {
+            "q": "Wat als ik onder de norm voor mijn leeftijd zit?",
+            "a": "Dat is informatie, geen oordeel. Jeugdspelers rijpen in verschillend tempo en één zwakkere eigenschap bepaalt zelden een carrière. Train die eigenschap acht tot twaalf weken gericht en hertest voordat je conclusies trekt."
+          }
+        ]
+      },
+      "yo-yo-test-standards": {
+        "name": "Yo-Yo test normwaarden",
+        "tagline": "Hoe een goed resultaat voor de Yo-Yo IR1-test eruitziet, per leeftijdsgroep.",
+        "metaTitle": "Yo-Yo test normwaarden per leeftijd en niveau | Valorform",
+        "metaDescription": "Vergelijk je resultaat voor de Yo-Yo IR1-test met normen voor ontwikkeling, clubniveau, regionaal en elite. Gratis tabel plus tips om te verbeteren.",
+        "intro": "Deze pagina laat zien hoe de Yo-Yo IR1-test eruitziet op vier speelniveaus. Zoek je leeftijdsgroep, lees de rij en je hebt een eerlijk beeld van waar je staat. Het onderdeel over verbeteren maakt daar een plan van.",
+        "method": "Shuttleloopjes van 2 x 20 m op oplopende snelheid volgens een geluidssignaal, met tien seconden actief herstel ertussen. De test stopt na twee keer de lijn niet halen. De score is de totaal afgelegde afstand.",
+        "improve": "Deze test beloont herhaalde hoge intensiteit, dus train dat ook. Partijvormen op klein veld met korte rust plus intervallen van vijftien seconden hard en vijftien seconden rustig ontwikkelen precies die eigenschap. Eén langere aerobe sessie per week vormt de basis eronder.",
+        "faq": [
+          {
+            "q": "Hoe nauwkeurig zijn deze normen?",
+            "a": "Het zijn richtlijnen uit gepubliceerd testonderzoek en onze eigen diagnostiek in München. Tussen testopstellingen zit enkele procenten verschil, dus vergelijk altijd met je eigen eerdere meting volgens dezelfde methode."
+          },
+          {
+            "q": "Hoe vaak moet ik hertesten?",
+            "a": "Drie keer per seizoen werkt goed: begin voorbereiding, eind voorbereiding en halverwege het seizoen."
+          },
+          {
+            "q": "Wat als ik onder de norm voor mijn leeftijd zit?",
+            "a": "Dat is informatie, geen oordeel. Jeugdspelers rijpen in verschillend tempo en één zwakkere eigenschap bepaalt zelden een carrière. Train die eigenschap acht tot twaalf weken gericht en hertest voordat je conclusies trekt."
+          }
+        ]
+      },
+      "lactate-threshold-standards": {
+        "name": "Lactaatdrempel normwaarden",
+        "tagline": "Hoe een goed resultaat voor de loopsnelheid op de lactaatdrempel eruitziet, per leeftijdsgroep.",
+        "metaTitle": "Lactaatdrempel normwaarden per leeftijd en niveau | Valorform",
+        "metaDescription": "Vergelijk je resultaat voor de loopsnelheid op de lactaatdrempel met normen voor ontwikkeling, clubniveau, regionaal en elite. Gratis tabel plus tips om te verbeteren.",
+        "intro": "Deze pagina laat zien hoe de loopsnelheid op de lactaatdrempel eruitziet op vier speelniveaus. Zoek je leeftijdsgroep, lees de rij en je hebt een eerlijk beeld van waar je staat. Het onderdeel over verbeteren maakt daar een plan van.",
+        "method": "Een staptest op loopband of baan: fasen van drie minuten met oplopende snelheid en na elke fase een kleine bloedafname uit oorlel of vingertop. Weergegeven is de snelheid bij een lactaatwaarde van 4 mmol/l.",
+        "improve": "Drempelsnelheid stijgt door rustig werk net onder de drempel. Twee sessies per week volstaan: twintig tot veertig minuten doorlopen op een tempo dat je een uur volhoudt, of dezelfde tijd verdeeld in blokken van acht tot twaalf minuten.",
+        "faq": [
+          {
+            "q": "Hoe nauwkeurig zijn deze normen?",
+            "a": "Het zijn richtlijnen uit gepubliceerd testonderzoek en onze eigen diagnostiek in München. Tussen testopstellingen zit enkele procenten verschil, dus vergelijk altijd met je eigen eerdere meting volgens dezelfde methode."
+          },
+          {
+            "q": "Hoe vaak moet ik hertesten?",
+            "a": "Elke tien tot twaalf weken, omdat drempelaanpassingen langzaam opbouwen."
+          },
+          {
+            "q": "Wat als ik onder de norm voor mijn leeftijd zit?",
+            "a": "Dat is informatie, geen oordeel. Jeugdspelers rijpen in verschillend tempo en één zwakkere eigenschap bepaalt zelden een carrière. Train die eigenschap acht tot twaalf weken gericht en hertest voordat je conclusies trekt."
+          }
+        ]
+      },
+      "vertical-jump-standards": {
+        "name": "Verticale sprong normwaarden",
+        "tagline": "Hoe een goed resultaat voor de countermovement jump eruitziet, per leeftijdsgroep en positie.",
+        "metaTitle": "Verticale sprong normwaarden per leeftijd en niveau | Valorform",
+        "metaDescription": "Vergelijk je resultaat voor de countermovement jump met normen voor ontwikkeling, clubniveau, regionaal en elite per positie. Gratis tabel plus tips om te verbeteren.",
+        "intro": "Deze pagina laat zien hoe de countermovement jump eruitziet op vier speelniveaus. Zoek je leeftijdsgroep, lees de rij en je hebt een eerlijk beeld van waar je staat. Het onderdeel over verbeteren maakt daar een plan van.",
+        "method": "Countermovement jump met de handen in de zij, gemeten op een sprongmat of met een app via de vluchttijd. Drie pogingen, de beste telt. Gebruik bij elke hertest dezelfde meetmethode.",
+        "improve": "Spronghoogte volgt beenkracht en krachtontwikkelingssnelheid. Twee keer per week squat en trap-bar deadlift voor kracht, aangevuld met plyometrie in laag volume: drie series van vijf sprongen, volledig hersteld, met nadruk op stil landen en hard afzetten.",
+        "faq": [
+          {
+            "q": "Hoe nauwkeurig zijn deze normen?",
+            "a": "Het zijn richtlijnen uit gepubliceerd testonderzoek en onze eigen diagnostiek in München. Tussen testopstellingen zit enkele procenten verschil, dus vergelijk altijd met je eigen eerdere meting volgens dezelfde methode."
+          },
+          {
+            "q": "Hoe vaak moet ik hertesten?",
+            "a": "Maandelijks. Spronghoogte is met een sprongmat ook een bruikbare dagelijkse readiness-check."
+          },
+          {
+            "q": "Wat als ik onder de norm voor mijn leeftijd zit?",
+            "a": "Dat is informatie, geen oordeel. Jeugdspelers rijpen in verschillend tempo en één zwakkere eigenschap bepaalt zelden een carrière. Train die eigenschap acht tot twaalf weken gericht en hertest voordat je conclusies trekt."
+          }
+        ]
+      },
+      "broad-jump-standards": {
+        "name": "Verspringen vanuit stand normwaarden",
+        "tagline": "Hoe een goed resultaat voor het verspringen vanuit stand eruitziet, per leeftijdsgroep.",
+        "metaTitle": "Verspringen vanuit stand normwaarden per leeftijd en niveau | Valorform",
+        "metaDescription": "Vergelijk je resultaat voor het verspringen vanuit stand met normen voor ontwikkeling, clubniveau, regionaal en elite. Gratis tabel plus tips om te verbeteren.",
+        "intro": "Deze pagina laat zien hoe het verspringen vanuit stand eruitziet op vier speelniveaus. Zoek je leeftijdsgroep, lees de rij en je hebt een eerlijk beeld van waar je staat. Het onderdeel over verbeteren maakt daar een plan van.",
+        "method": "Sta achter een lijn met de voeten op schouderbreedte, zwaai de armen en spring zo ver mogelijk naar voren, landend op beide voeten zonder achterover te vallen. Meet van de lijn tot de dichtstbijzijnde hiel. Drie pogingen, beste telt.",
+        "improve": "Dit is horizontale explosiviteit, dezelfde eigenschap die acceleratie aandrijft. Train hip hinges, slededuws en bounding over 15 tot 20 m. Twee korte sessies per week met zes tot acht kwaliteitssprongen volstaan om het getal binnen een blok te verbeteren.",
+        "faq": [
+          {
+            "q": "Hoe nauwkeurig zijn deze normen?",
+            "a": "Het zijn richtlijnen uit gepubliceerd testonderzoek en onze eigen diagnostiek in München. Tussen testopstellingen zit enkele procenten verschil, dus vergelijk altijd met je eigen eerdere meting volgens dezelfde methode."
+          },
+          {
+            "q": "Hoe vaak moet ik hertesten?",
+            "a": "Elke zes tot acht weken. Er is geen materiaal nodig, dus makkelijk te herhalen bij de club."
+          },
+          {
+            "q": "Wat als ik onder de norm voor mijn leeftijd zit?",
+            "a": "Dat is informatie, geen oordeel. Jeugdspelers rijpen in verschillend tempo en één zwakkere eigenschap bepaalt zelden een carrière. Train die eigenschap acht tot twaalf weken gericht en hertest voordat je conclusies trekt."
+          }
+        ]
+      },
+      "squat-strength-standards": {
+        "name": "Squat krachtnormwaarden",
+        "tagline": "Hoe een goed resultaat voor relatieve squatkracht eruitziet, per leeftijdsgroep.",
+        "metaTitle": "Squat krachtnormwaarden per leeftijd en niveau | Valorform",
+        "metaDescription": "Vergelijk je resultaat voor relatieve squatkracht met normen voor ontwikkeling, clubniveau, regionaal en elite. Gratis tabel plus tips om te verbeteren.",
+        "intro": "Deze pagina laat zien hoe relatieve squatkracht eruitziet op vier speelniveaus. Zoek je leeftijdsgroep, lees de rij en je hebt een eerlijk beeld van waar je staat. Het onderdeel over verbeteren maakt daar een plan van.",
+        "method": "De waarden zijn het één-herhalingsmaximum gedeeld door het lichaamsgewicht. Jeugdspelers schatten het maximum beter uit een set van drie tot vijf schone herhalingen dan met een echte maximaalpoging. Diepte minimaal tot parallel, met spotter of veiligheidsbeugels.",
+        "improve": "Kracht groeit door consistent, onspectaculair werk: twee sessies per week, drie tot vijf series van drie tot zes herhalingen, met kleine gewichtsverhogingen als alle herhalingen goed lopen. Techniek en volledig herstel wegen zwaarder dan elke maand een nieuw maximum jagen.",
+        "faq": [
+          {
+            "q": "Hoe nauwkeurig zijn deze normen?",
+            "a": "Het zijn richtlijnen uit gepubliceerd testonderzoek en onze eigen diagnostiek in München. Tussen testopstellingen zit enkele procenten verschil, dus vergelijk altijd met je eigen eerdere meting volgens dezelfde methode."
+          },
+          {
+            "q": "Hoe vaak moet ik hertesten?",
+            "a": "Elke acht tot twaalf weken, aan het eind van een krachtblok."
+          },
+          {
+            "q": "Wat als ik onder de norm voor mijn leeftijd zit?",
+            "a": "Dat is informatie, geen oordeel. Jeugdspelers rijpen in verschillend tempo en één zwakkere eigenschap bepaalt zelden een carrière. Train die eigenschap acht tot twaalf weken gericht en hertest voordat je conclusies trekt."
+          }
+        ]
+      },
+      "bench-press-standards": {
+        "name": "Bankdrukken krachtnormwaarden",
+        "tagline": "Hoe een goed resultaat voor relatieve bankdrukkracht eruitziet, per leeftijdsgroep.",
+        "metaTitle": "Bankdrukken krachtnormwaarden per leeftijd en niveau | Valorform",
+        "metaDescription": "Vergelijk je resultaat voor relatieve bankdrukkracht met normen voor ontwikkeling, clubniveau, regionaal en elite. Gratis tabel plus tips om te verbeteren.",
+        "intro": "Deze pagina laat zien hoe relatieve bankdrukkracht eruitziet op vier speelniveaus. Zoek je leeftijdsgroep, lees de rij en je hebt een eerlijk beeld van waar je staat. Het onderdeel over verbeteren maakt daar een plan van.",
+        "method": "Één-herhalingsmaximum gedeeld door lichaamsgewicht, stang raakt de borst, voeten plat, niet stuiteren. Net als bij de squat schatten jeugdspelers uit een set van drie tot vijf herhalingen.",
+        "improve": "Bovenlichaamskracht helpt bij duels, ingooien en landingscontrole en hoort dus ook bij voetballers in het plan. Twee duwsessies per week, gebalanceerd met evenveel roei- en trekwerk om de schouders gezond te houden.",
+        "faq": [
+          {
+            "q": "Hoe nauwkeurig zijn deze normen?",
+            "a": "Het zijn richtlijnen uit gepubliceerd testonderzoek en onze eigen diagnostiek in München. Tussen testopstellingen zit enkele procenten verschil, dus vergelijk altijd met je eigen eerdere meting volgens dezelfde methode."
+          },
+          {
+            "q": "Hoe vaak moet ik hertesten?",
+            "a": "Elke acht tot twaalf weken, in hetzelfde testblok als je squat-hertest."
+          },
+          {
+            "q": "Wat als ik onder de norm voor mijn leeftijd zit?",
+            "a": "Dat is informatie, geen oordeel. Jeugdspelers rijpen in verschillend tempo en één zwakkere eigenschap bepaalt zelden een carrière. Train die eigenschap acht tot twaalf weken gericht en hertest voordat je conclusies trekt."
+          }
+        ]
+      },
+      "body-fat-standards": {
+        "name": "Vetpercentage normwaarden",
+        "tagline": "Hoe een goed resultaat voor het vetpercentage eruitziet, per leeftijdsgroep.",
+        "metaTitle": "Vetpercentage normwaarden per leeftijd en niveau | Valorform",
+        "metaDescription": "Vergelijk je resultaat voor het vetpercentage met normen voor ontwikkeling, clubniveau, regionaal en elite. Gratis tabel plus tips om te verbeteren.",
+        "intro": "Deze pagina laat zien hoe het vetpercentage eruitziet op vier speelniveaus. Zoek je leeftijdsgroep, lees de rij en je hebt een eerlijk beeld van waar je staat. Het onderdeel over verbeteren maakt daar een plan van.",
+        "method": "Gemeten met een huidplooimeter op dezelfde plekken door dezelfde tester, of met bio-impedantie onder standaardcondities: 's ochtends, nuchter, goed gehydrateerd. De trend over meerdere metingen telt veel zwaarder dan één losse waarde.",
+        "improve": "Lichaamssamenstelling verandert via voeding, niet via extra hardlopen bovenop een volle voetbalweek. Houd de eiwitinname hoog, bouw maaltijden rond onbewerkte producten en werk zo nodig met een klein, vol te houden energietekort. Groeiende jeugdspelers richten zich op genoeg eten, niet op afvallen.",
+        "faq": [
+          {
+            "q": "Hoe nauwkeurig zijn deze normen?",
+            "a": "Het zijn richtlijnen uit gepubliceerd testonderzoek en onze eigen diagnostiek in München. Tussen testopstellingen zit enkele procenten verschil, dus vergelijk altijd met je eigen eerdere meting volgens dezelfde methode."
+          },
+          {
+            "q": "Hoe vaak moet ik hertesten?",
+            "a": "Elke vier tot zes weken, steeds met dezelfde methode en op hetzelfde tijdstip."
+          },
+          {
+            "q": "Wat als ik onder de norm voor mijn leeftijd zit?",
+            "a": "Dat is informatie, geen oordeel. Jeugdspelers rijpen in verschillend tempo en één zwakkere eigenschap bepaalt zelden een carrière. Train die eigenschap acht tot twaalf weken gericht en hertest voordat je conclusies trekt."
+          }
+        ]
+      }
+    }
   }
 }
