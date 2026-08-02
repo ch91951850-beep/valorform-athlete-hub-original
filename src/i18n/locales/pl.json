@@ -2622,5 +2622,325 @@
       "cookies": "Polityka cookies",
       "toolsHub": "Narzędzia i kalkulatory"
     }
+  },
+  "benchmarks": {
+    "hub": {
+      "metaTitle": "Normy wydolności w piłce i treningu atletycznym | Valorform",
+      "metaDescription": "Darmowe normy wynikowe dla piłki nożnej i treningu atletycznego: sprint, VO2max, skoczność, siła i skład ciała według kategorii wiekowej i pozycji.",
+      "heading": "Normy i standardy wynikowe",
+      "intro": "Liczby pomagają tylko wtedy, gdy wiesz, co znaczy dobry wynik. Te tabele pokazują, jakie wartości osiągają zawodnicy na każdym poziomie – od młodzieży po elitę. Zobaczysz, gdzie jesteś dziś i jaki jest kolejny krok.",
+      "whyTitle": "Dlaczego normy są ważne",
+      "whyBody": "Sam wynik testu mówi niewiele. Ten sam czas na 30 m jest mocny dla zawodnika U14 i wolny dla seniora grającego na skrzydle. Normy zamieniają liczbę w decyzję: zostawić plan, zmienić plan albo popracować nad inną cechą.",
+      "howTitle": "Jak powstały te tabele",
+      "howBody": "Wartości pochodzą z opublikowanych badań nad piłkarzami młodzieżowymi i dorosłymi oraz z danych z naszej diagnostyki wydolnościowej w Monachium. To drogowskaz, nie wyrok. Warunki testu, nawierzchnia, obuwie i moment sezonu zmieniają wyniki."
+    },
+    "categories": {
+      "speed": "Szybkość i zwinność",
+      "endurance": "Wytrzymałość",
+      "power": "Moc",
+      "strength": "Siła",
+      "body": "Skład ciała"
+    },
+    "levels": {
+      "developing": "Rozwojowy",
+      "club": "Poziom klubowy",
+      "regional": "Regionalny",
+      "elite": "Elita"
+    },
+    "groups": {
+      "u12": "U12",
+      "u14": "U14",
+      "u16": "U16",
+      "u18": "U18",
+      "senior": "Seniorzy"
+    },
+    "positions": {
+      "goalkeeper": "Bramkarz",
+      "centreBack": "Środkowy obrońca",
+      "fullBack": "Boczny obrońca",
+      "midfielder": "Pomocnik",
+      "winger": "Skrzydłowy",
+      "striker": "Napastnik"
+    },
+    "tables": {
+      "byAge": "Normy według kategorii wiekowej",
+      "byPosition": "Normy według pozycji na boisku"
+    },
+    "labels": {
+      "group": "Kategoria wiekowa",
+      "position": "Pozycja",
+      "unit": "Jednostka",
+      "higherBetter": "Więcej znaczy lepiej",
+      "lowerBetter": "Mniej znaczy lepiej",
+      "methodTitle": "Jak wygląda test",
+      "improveTitle": "Jak poprawić wynik",
+      "faqTitle": "Najczęstsze pytania",
+      "relatedTools": "Powiązane kalkulatory",
+      "relatedServices": "Powiązane usługi",
+      "relatedArticles": "Powiązane artykuły",
+      "backToHub": "Wszystkie normy",
+      "toTools": "Wypróbuj darmowe kalkulatory",
+      "ctaTitle": "Chcesz poznać własne wyniki?",
+      "ctaBody": "Diagnostyka wydolnościowa w Monachium mierzy każdą wartość z tej strony w kontrolowanych warunkach i kończy się planem treningowym opartym na wynikach.",
+      "ctaButton": "Zarezerwuj diagnostykę"
+    },
+    "relatedTitle": "Porównaj się: standardy wynikowe",
+    "relatedBody": "Sprawdź, jak Twoje wyniki wypadają na tle zawodników w tym samym wieku i na tej samej pozycji.",
+    "seeAll": "Zobacz wszystkie normy",
+    "items": {
+      "10m-sprint-standards": {
+        "name": "Normy sprintu na 10 m",
+        "tagline": "Jak wygląda dobry wynik w kategorii sprint na 10 m według wieku.",
+        "metaTitle": "Normy sprintu na 10 m według wieku i poziomu | Valorform",
+        "metaDescription": "Porównaj swój wynik (sprint na 10 m) z normami dla poziomu rozwojowego, klubowego, regionalnego i elity. Darmowa tabela i wskazówki, jak się poprawić.",
+        "intro": "Ta strona pokazuje, jak wygląda sprint na 10 m na czterech poziomach gry. Znajdź swoją kategorię wiekową, przeczytaj wiersz i masz uczciwy obraz swojego poziomu. Sekcja o poprawie zamienia ten obraz w plan.",
+        "method": "Dwie fotokomórki w odległości 10 m, na suchej murawie lub w hali. Start z miejsca, 30 cm za pierwszą bramką, bez bujania i bez rozbiegu. Trzy próby z pełną przerwą, liczy się najlepszy czas.",
+        "improve": "Pierwsze dziesięć metrów to najpierw problem siły, a dopiero potem techniki. Pracuj poziomo: ciężkie pchanie sań, przysiady w wykroku i hip thrust budują potrzebną siłę. Dodaj krótkie przyspieszenia na 6–15 m z pełną intensywnością i pełną przerwą, dwa razy w tygodniu.",
+        "faq": [
+          {
+            "q": "Jak dokładne są te normy?",
+            "a": "To wartości orientacyjne z opublikowanych badań i z naszej diagnostyki w Monachium. Między różnymi protokołami występuje kilkuprocentowy rozrzut, więc zawsze porównuj wynik z własnym wcześniejszym pomiarem wykonanym tak samo."
+          },
+          {
+            "q": "Jak często powtarzać test?",
+            "a": "Co sześć do ośmiu tygodni. Przyspieszenie szybko reaguje na trening, ale równie szybko spada w gęstym terminarzu meczowym."
+          },
+          {
+            "q": "Co, jeśli jestem poniżej normy dla mojego wieku?",
+            "a": "To informacja, nie wyrok. Młodzi zawodnicy dojrzewają w różnym tempie, a jedna słabsza cecha rzadko przesądza o karierze. Trenuj ją świadomie przez osiem–dwanaście tygodni i powtórz test, zanim wyciągniesz wnioski."
+          }
+        ]
+      },
+      "30m-sprint-standards": {
+        "name": "Normy sprintu na 30 m",
+        "tagline": "Jak wygląda dobry wynik w kategorii sprint na 30 m według wieku i pozycji.",
+        "metaTitle": "Normy sprintu na 30 m według wieku i poziomu | Valorform",
+        "metaDescription": "Porównaj swój wynik (sprint na 30 m) z normami dla poziomu rozwojowego, klubowego, regionalnego i elity dla każdej pozycji. Darmowa tabela i wskazówki, jak się poprawić.",
+        "intro": "Ta strona pokazuje, jak wygląda sprint na 30 m na czterech poziomach gry. Znajdź swoją kategorię wiekową, przeczytaj wiersz i masz uczciwy obraz swojego poziomu. Sekcja o poprawie zamienia ten obraz w plan.",
+        "method": "Fotokomórki na 0 i 30 m, start z miejsca, korki na trawie lub obuwie halowe. Trzy próby z przerwą trzy–cztery minuty. Zapisz najlepszy czas, a jeśli możesz, także międzyczas na 10 m.",
+        "improve": "Między 20 a 30 m już nie przyspieszasz, tylko utrzymujesz prędkość maksymalną. Potrzebujesz biegania na prędkości maksymalnej: sprinty lotne 20–30 m po rozbiegu, raz lub dwa razy w tygodniu, zawsze na świeżo i nigdy na końcu ciężkiego treningu.",
+        "faq": [
+          {
+            "q": "Jak dokładne są te normy?",
+            "a": "To wartości orientacyjne z opublikowanych badań i z naszej diagnostyki w Monachium. Między różnymi protokołami występuje kilkuprocentowy rozrzut, więc zawsze porównuj wynik z własnym wcześniejszym pomiarem wykonanym tak samo."
+          },
+          {
+            "q": "Jak często powtarzać test?",
+            "a": "Trzy–cztery razy w sezonie wystarczą: w przygotowaniu, w środku sezonu i po każdym bloku szybkościowym."
+          },
+          {
+            "q": "Co, jeśli jestem poniżej normy dla mojego wieku?",
+            "a": "To informacja, nie wyrok. Młodzi zawodnicy dojrzewają w różnym tempie, a jedna słabsza cecha rzadko przesądza o karierze. Trenuj ją świadomie przez osiem–dwanaście tygodni i powtórz test, zanim wyciągniesz wnioski."
+          }
+        ]
+      },
+      "505-agility-standards": {
+        "name": "Normy testu zwinności 505",
+        "tagline": "Jak wygląda dobry wynik w kategorii test zmiany kierunku 505 według wieku.",
+        "metaTitle": "Normy testu zwinności 505 według wieku i poziomu | Valorform",
+        "metaDescription": "Porównaj swój wynik (test zmiany kierunku 505) z normami dla poziomu rozwojowego, klubowego, regionalnego i elity. Darmowa tabela i wskazówki, jak się poprawić.",
+        "intro": "Ta strona pokazuje, jak wygląda test zmiany kierunku 505 na czterech poziomach gry. Znajdź swoją kategorię wiekową, przeczytaj wiersz i masz uczciwy obraz swojego poziomu. Sekcja o poprawie zamienia ten obraz w plan.",
+        "method": "Sprint 10 m do bramki, po kolejnych 5 m obrót o 180 stopni na zaznaczonej linii i sprint z powrotem przez bramkę. Mierzone jest tylko 5 m tam i 5 m z powrotem. Testuj obie nogi; różnica powyżej pięciu procent wymaga uwagi.",
+        "improve": "Szybki zwrot wymaga siły hamowania i niskiej pozycji ciała. Trenuj ekscentrycznie: powolne przysiady w wykroku i Nordic curl, a potem ćwicz hamowanie z pełnej prędkości do zwrotu z podparciem. Jakość ponad ilość: sześć–dziesięć dobrych zwrotów na nogę bije trzydzieści niedbałych.",
+        "faq": [
+          {
+            "q": "Jak dokładne są te normy?",
+            "a": "To wartości orientacyjne z opublikowanych badań i z naszej diagnostyki w Monachium. Między różnymi protokołami występuje kilkuprocentowy rozrzut, więc zawsze porównuj wynik z własnym wcześniejszym pomiarem wykonanym tak samo."
+          },
+          {
+            "q": "Jak często powtarzać test?",
+            "a": "Co osiem tygodni i zawsze po powrocie z urazu kostki lub kolana."
+          },
+          {
+            "q": "Co, jeśli jestem poniżej normy dla mojego wieku?",
+            "a": "To informacja, nie wyrok. Młodzi zawodnicy dojrzewają w różnym tempie, a jedna słabsza cecha rzadko przesądza o karierze. Trenuj ją świadomie przez osiem–dwanaście tygodni i powtórz test, zanim wyciągniesz wnioski."
+          }
+        ]
+      },
+      "vo2max-standards": {
+        "name": "Normy VO2max dla piłkarzy",
+        "tagline": "Jak wygląda dobry wynik w kategorii VO2max według wieku i pozycji.",
+        "metaTitle": "Normy VO2max dla piłkarzy według wieku i poziomu | Valorform",
+        "metaDescription": "Porównaj swój wynik (VO2max) z normami dla poziomu rozwojowego, klubowego, regionalnego i elity dla każdej pozycji. Darmowa tabela i wskazówki, jak się poprawić.",
+        "intro": "Ta strona pokazuje, jak wygląda VO2max na czterech poziomach gry. Znajdź swoją kategorię wiekową, przeczytaj wiersz i masz uczciwy obraz swojego poziomu. Sekcja o poprawie zamienia ten obraz w plan.",
+        "method": "Pomiar bezpośredni z maską i analizą gazów na bieżni w protokole rampowym albo oszacowanie z testu terenowego. Pomiar bezpośredni to punkt odniesienia; testy terenowe mają błąd rzędu trzech do pięciu punktów.",
+        "improve": "Dwie dźwignie zmieniają tę wartość: duża objętość spokojnej pracy tlenowej i krótkie, mocne interwały blisko maksimum. Praktyczny tydzień to jeden długi spokojny bieg, jedna sesja interwałów czterominutowych przy około dziewięćdziesięciu procentach tętna maksymalnego i niezmieniony trening piłkarski.",
+        "faq": [
+          {
+            "q": "Jak dokładne są te normy?",
+            "a": "To wartości orientacyjne z opublikowanych badań i z naszej diagnostyki w Monachium. Między różnymi protokołami występuje kilkuprocentowy rozrzut, więc zawsze porównuj wynik z własnym wcześniejszym pomiarem wykonanym tak samo."
+          },
+          {
+            "q": "Jak często powtarzać test?",
+            "a": "Dwa razy w sezonie w zupełności wystarczą: w przygotowaniu i w środku sezonu, aby sprawdzić blok wytrzymałościowy."
+          },
+          {
+            "q": "Co, jeśli jestem poniżej normy dla mojego wieku?",
+            "a": "To informacja, nie wyrok. Młodzi zawodnicy dojrzewają w różnym tempie, a jedna słabsza cecha rzadko przesądza o karierze. Trenuj ją świadomie przez osiem–dwanaście tygodni i powtórz test, zanim wyciągniesz wnioski."
+          }
+        ]
+      },
+      "yo-yo-test-standards": {
+        "name": "Normy testu Yo-Yo",
+        "tagline": "Jak wygląda dobry wynik w kategorii test Yo-Yo IR1 według wieku.",
+        "metaTitle": "Normy testu Yo-Yo według wieku i poziomu | Valorform",
+        "metaDescription": "Porównaj swój wynik (test Yo-Yo IR1) z normami dla poziomu rozwojowego, klubowego, regionalnego i elity. Darmowa tabela i wskazówki, jak się poprawić.",
+        "intro": "Ta strona pokazuje, jak wygląda test Yo-Yo IR1 na czterech poziomach gry. Znajdź swoją kategorię wiekową, przeczytaj wiersz i masz uczciwy obraz swojego poziomu. Sekcja o poprawie zamienia ten obraz w plan.",
+        "method": "Biegi wahadłowe 2 x 20 m z rosnącą prędkością wyznaczaną sygnałem dźwiękowym, z dziesięcioma sekundami aktywnej przerwy. Test kończy się po drugim nieosiągnięciu linii w czasie. Wynikiem jest łączny dystans.",
+        "improve": "Test nagradza powtarzalne wysiłki o wysokiej intensywności, więc je trenuj. Gry w małych składach z krótką przerwą oraz interwały piętnaście sekund mocno i piętnaście spokojnie budują dokładnie tę cechę. Dołóż jedną dłuższą sesję tlenową w tygodniu jako bazę.",
+        "faq": [
+          {
+            "q": "Jak dokładne są te normy?",
+            "a": "To wartości orientacyjne z opublikowanych badań i z naszej diagnostyki w Monachium. Między różnymi protokołami występuje kilkuprocentowy rozrzut, więc zawsze porównuj wynik z własnym wcześniejszym pomiarem wykonanym tak samo."
+          },
+          {
+            "q": "Jak często powtarzać test?",
+            "a": "Trzy razy w sezonie sprawdza się dobrze: na początku i końcu przygotowania oraz w środku sezonu."
+          },
+          {
+            "q": "Co, jeśli jestem poniżej normy dla mojego wieku?",
+            "a": "To informacja, nie wyrok. Młodzi zawodnicy dojrzewają w różnym tempie, a jedna słabsza cecha rzadko przesądza o karierze. Trenuj ją świadomie przez osiem–dwanaście tygodni i powtórz test, zanim wyciągniesz wnioski."
+          }
+        ]
+      },
+      "lactate-threshold-standards": {
+        "name": "Normy prędkości progu mleczanowego",
+        "tagline": "Jak wygląda dobry wynik w kategorii prędkość biegu na progu mleczanowym według wieku.",
+        "metaTitle": "Normy prędkości progu mleczanowego według wieku i poziomu | Valorform",
+        "metaDescription": "Porównaj swój wynik (prędkość biegu na progu mleczanowym) z normami dla poziomu rozwojowego, klubowego, regionalnego i elity. Darmowa tabela i wskazówki, jak się poprawić.",
+        "intro": "Ta strona pokazuje, jak wygląda prędkość biegu na progu mleczanowym na czterech poziomach gry. Znajdź swoją kategorię wiekową, przeczytaj wiersz i masz uczciwy obraz swojego poziomu. Sekcja o poprawie zamienia ten obraz w plan.",
+        "method": "Test stopniowany na bieżni lub bieżni lekkoatletycznej: trzyminutowe etapy z rosnącą prędkością, po każdym mała próbka krwi z płatka ucha lub palca. Podana jest prędkość przy stężeniu mleczanu 4 mmol/l.",
+        "improve": "Prędkość progowa rośnie dzięki spokojnej pracy tuż poniżej progu. Dwie sesje w tygodniu wystarczą: dwadzieścia–czterdzieści minut biegu ciągłego w tempie utrzymywanym przez godzinę albo ten sam czas w blokach ośmiu–dwunastu minut.",
+        "faq": [
+          {
+            "q": "Jak dokładne są te normy?",
+            "a": "To wartości orientacyjne z opublikowanych badań i z naszej diagnostyki w Monachium. Między różnymi protokołami występuje kilkuprocentowy rozrzut, więc zawsze porównuj wynik z własnym wcześniejszym pomiarem wykonanym tak samo."
+          },
+          {
+            "q": "Jak często powtarzać test?",
+            "a": "Co dziesięć–dwanaście tygodni, bo adaptacje progowe budują się powoli."
+          },
+          {
+            "q": "Co, jeśli jestem poniżej normy dla mojego wieku?",
+            "a": "To informacja, nie wyrok. Młodzi zawodnicy dojrzewają w różnym tempie, a jedna słabsza cecha rzadko przesądza o karierze. Trenuj ją świadomie przez osiem–dwanaście tygodni i powtórz test, zanim wyciągniesz wnioski."
+          }
+        ]
+      },
+      "vertical-jump-standards": {
+        "name": "Normy wyskoku dosiężnego",
+        "tagline": "Jak wygląda dobry wynik w kategorii wyskok z zamachem według wieku i pozycji.",
+        "metaTitle": "Normy wyskoku dosiężnego według wieku i poziomu | Valorform",
+        "metaDescription": "Porównaj swój wynik (wyskok z zamachem) z normami dla poziomu rozwojowego, klubowego, regionalnego i elity dla każdej pozycji. Darmowa tabela i wskazówki, jak się poprawić.",
+        "intro": "Ta strona pokazuje, jak wygląda wyskok z zamachem na czterech poziomach gry. Znajdź swoją kategorię wiekową, przeczytaj wiersz i masz uczciwy obraz swojego poziomu. Sekcja o poprawie zamienia ten obraz w plan.",
+        "method": "Wyskok z zamachem z rękami na biodrach, mierzony na macie pomiarowej lub aplikacją na podstawie czasu lotu. Trzy próby, liczy się najlepsza. Przy każdym powtórnym teście używaj tej samej metody pomiaru.",
+        "improve": "Wysokość wyskoku zależy od siły nóg i tempa rozwijania siły. Dwa razy w tygodniu przysiad i martwy ciąg z gryfem trap dla siły, do tego plyometria o małej objętości: trzy serie po pięć wyskoków, w pełni wypoczęty, z naciskiem na ciche lądowanie i mocne odbicie.",
+        "faq": [
+          {
+            "q": "Jak dokładne są te normy?",
+            "a": "To wartości orientacyjne z opublikowanych badań i z naszej diagnostyki w Monachium. Między różnymi protokołami występuje kilkuprocentowy rozrzut, więc zawsze porównuj wynik z własnym wcześniejszym pomiarem wykonanym tak samo."
+          },
+          {
+            "q": "Jak często powtarzać test?",
+            "a": "Co miesiąc. Wysokość wyskoku to również dobry codzienny wskaźnik gotowości, jeśli masz matę pomiarową."
+          },
+          {
+            "q": "Co, jeśli jestem poniżej normy dla mojego wieku?",
+            "a": "To informacja, nie wyrok. Młodzi zawodnicy dojrzewają w różnym tempie, a jedna słabsza cecha rzadko przesądza o karierze. Trenuj ją świadomie przez osiem–dwanaście tygodni i powtórz test, zanim wyciągniesz wnioski."
+          }
+        ]
+      },
+      "broad-jump-standards": {
+        "name": "Normy skoku w dal z miejsca",
+        "tagline": "Jak wygląda dobry wynik w kategorii skok w dal z miejsca według wieku.",
+        "metaTitle": "Normy skoku w dal z miejsca według wieku i poziomu | Valorform",
+        "metaDescription": "Porównaj swój wynik (skok w dal z miejsca) z normami dla poziomu rozwojowego, klubowego, regionalnego i elity. Darmowa tabela i wskazówki, jak się poprawić.",
+        "intro": "Ta strona pokazuje, jak wygląda skok w dal z miejsca na czterech poziomach gry. Znajdź swoją kategorię wiekową, przeczytaj wiersz i masz uczciwy obraz swojego poziomu. Sekcja o poprawie zamienia ten obraz w plan.",
+        "method": "Stań za linią w rozkroku na szerokość barków, zamachnij ramionami i skocz jak najdalej, lądując na obu stopach bez padania do tyłu. Mierz od linii do bliższej pięty. Trzy próby, liczy się najlepsza.",
+        "improve": "To moc pozioma, ta sama cecha, która napędza przyspieszenie. Trenuj zawiasy biodrowe, pchanie sań i wieloskoki na 15–20 m. Dwie krótkie sesje w tygodniu po sześć–osiem dobrych skoków wystarczą, by poprawić wynik w ciągu bloku.",
+        "faq": [
+          {
+            "q": "Jak dokładne są te normy?",
+            "a": "To wartości orientacyjne z opublikowanych badań i z naszej diagnostyki w Monachium. Między różnymi protokołami występuje kilkuprocentowy rozrzut, więc zawsze porównuj wynik z własnym wcześniejszym pomiarem wykonanym tak samo."
+          },
+          {
+            "q": "Jak często powtarzać test?",
+            "a": "Co sześć do ośmiu tygodni. Nie wymaga sprzętu, więc łatwo powtórzyć go w klubie."
+          },
+          {
+            "q": "Co, jeśli jestem poniżej normy dla mojego wieku?",
+            "a": "To informacja, nie wyrok. Młodzi zawodnicy dojrzewają w różnym tempie, a jedna słabsza cecha rzadko przesądza o karierze. Trenuj ją świadomie przez osiem–dwanaście tygodni i powtórz test, zanim wyciągniesz wnioski."
+          }
+        ]
+      },
+      "squat-strength-standards": {
+        "name": "Normy siły w przysiadzie",
+        "tagline": "Jak wygląda dobry wynik w kategorii siła względna w przysiadzie według wieku.",
+        "metaTitle": "Normy siły w przysiadzie według wieku i poziomu | Valorform",
+        "metaDescription": "Porównaj swój wynik (siła względna w przysiadzie) z normami dla poziomu rozwojowego, klubowego, regionalnego i elity. Darmowa tabela i wskazówki, jak się poprawić.",
+        "intro": "Ta strona pokazuje, jak wygląda siła względna w przysiadzie na czterech poziomach gry. Znajdź swoją kategorię wiekową, przeczytaj wiersz i masz uczciwy obraz swojego poziomu. Sekcja o poprawie zamienia ten obraz w plan.",
+        "method": "Wartości to ciężar maksymalny na jedno powtórzenie podzielony przez masę ciała. Młodzi zawodnicy powinni oszacować maksimum z serii trzech–pięciu czystych powtórzeń zamiast testować prawdziwe jedno powtórzenie. Głębokość co najmniej do równoległości, z asekuracją.",
+        "improve": "Siła rośnie dzięki konsekwentnej, nieefektownej pracy: dwie sesje w tygodniu, trzy–pięć serii po trzy–sześć powtórzeń, z niewielkim dokładaniem ciężaru, gdy wszystkie powtórzenia idą dobrze. Technika i pełna regeneracja liczą się bardziej niż comiesięczna pogoń za rekordem.",
+        "faq": [
+          {
+            "q": "Jak dokładne są te normy?",
+            "a": "To wartości orientacyjne z opublikowanych badań i z naszej diagnostyki w Monachium. Między różnymi protokołami występuje kilkuprocentowy rozrzut, więc zawsze porównuj wynik z własnym wcześniejszym pomiarem wykonanym tak samo."
+          },
+          {
+            "q": "Jak często powtarzać test?",
+            "a": "Co osiem–dwanaście tygodni, na koniec bloku siłowego."
+          },
+          {
+            "q": "Co, jeśli jestem poniżej normy dla mojego wieku?",
+            "a": "To informacja, nie wyrok. Młodzi zawodnicy dojrzewają w różnym tempie, a jedna słabsza cecha rzadko przesądza o karierze. Trenuj ją świadomie przez osiem–dwanaście tygodni i powtórz test, zanim wyciągniesz wnioski."
+          }
+        ]
+      },
+      "bench-press-standards": {
+        "name": "Normy siły w wyciskaniu leżąc",
+        "tagline": "Jak wygląda dobry wynik w kategorii siła względna w wyciskaniu leżąc według wieku.",
+        "metaTitle": "Normy siły w wyciskaniu leżąc według wieku i poziomu | Valorform",
+        "metaDescription": "Porównaj swój wynik (siła względna w wyciskaniu leżąc) z normami dla poziomu rozwojowego, klubowego, regionalnego i elity. Darmowa tabela i wskazówki, jak się poprawić.",
+        "intro": "Ta strona pokazuje, jak wygląda siła względna w wyciskaniu leżąc na czterech poziomach gry. Znajdź swoją kategorię wiekową, przeczytaj wiersz i masz uczciwy obraz swojego poziomu. Sekcja o poprawie zamienia ten obraz w plan.",
+        "method": "Ciężar maksymalny na jedno powtórzenie podzielony przez masę ciała, sztanga dotyka klatki, stopy płasko, bez odbijania. Jak w przysiadzie, młodzi zawodnicy szacują wynik z serii trzech–pięciu powtórzeń.",
+        "improve": "Siła górnej części ciała wspiera pojedynki, wrzuty i kontrolę lądowania, więc ma miejsce w planie także u piłkarzy. Dwie sesje pchania w tygodniu, zrównoważone taką samą objętością wiosłowania i ciągnięcia, by barki pozostały zdrowe.",
+        "faq": [
+          {
+            "q": "Jak dokładne są te normy?",
+            "a": "To wartości orientacyjne z opublikowanych badań i z naszej diagnostyki w Monachium. Między różnymi protokołami występuje kilkuprocentowy rozrzut, więc zawsze porównuj wynik z własnym wcześniejszym pomiarem wykonanym tak samo."
+          },
+          {
+            "q": "Jak często powtarzać test?",
+            "a": "Co osiem–dwanaście tygodni, w tym samym bloku co retest przysiadu."
+          },
+          {
+            "q": "Co, jeśli jestem poniżej normy dla mojego wieku?",
+            "a": "To informacja, nie wyrok. Młodzi zawodnicy dojrzewają w różnym tempie, a jedna słabsza cecha rzadko przesądza o karierze. Trenuj ją świadomie przez osiem–dwanaście tygodni i powtórz test, zanim wyciągniesz wnioski."
+          }
+        ]
+      },
+      "body-fat-standards": {
+        "name": "Normy zawartości tkanki tłuszczowej",
+        "tagline": "Jak wygląda dobry wynik w kategorii zawartość tkanki tłuszczowej według wieku.",
+        "metaTitle": "Normy zawartości tkanki tłuszczowej według wieku i poziomu | Valorform",
+        "metaDescription": "Porównaj swój wynik (zawartość tkanki tłuszczowej) z normami dla poziomu rozwojowego, klubowego, regionalnego i elity. Darmowa tabela i wskazówki, jak się poprawić.",
+        "intro": "Ta strona pokazuje, jak wygląda zawartość tkanki tłuszczowej na czterech poziomach gry. Znajdź swoją kategorię wiekową, przeczytaj wiersz i masz uczciwy obraz swojego poziomu. Sekcja o poprawie zamienia ten obraz w plan.",
+        "method": "Pomiar fałdomierzem w tych samych miejscach przez tę samą osobę albo metodą bioimpedancji w warunkach standardowych: rano, na czczo, dobrze nawodniony. Trend między pomiarami znaczy dużo więcej niż pojedynczy wynik.",
+        "improve": "Skład ciała zmienia się przez jedzenie, a nie przez dodatkowe bieganie obok pełnego tygodnia piłkarskiego. Utrzymuj wysokie białko, buduj posiłki z produktów nieprzetworzonych i stosuj mały, możliwy do utrzymania deficyt, jeśli chcesz zredukować tłuszcz. Rosnący zawodnicy powinni skupić się na jedzeniu wystarczająco dużo, a nie na redukcji.",
+        "faq": [
+          {
+            "q": "Jak dokładne są te normy?",
+            "a": "To wartości orientacyjne z opublikowanych badań i z naszej diagnostyki w Monachium. Między różnymi protokołami występuje kilkuprocentowy rozrzut, więc zawsze porównuj wynik z własnym wcześniejszym pomiarem wykonanym tak samo."
+          },
+          {
+            "q": "Jak często powtarzać test?",
+            "a": "Co cztery–sześć tygodni, zawsze tą samą metodą i o tej samej porze dnia."
+          },
+          {
+            "q": "Co, jeśli jestem poniżej normy dla mojego wieku?",
+            "a": "To informacja, nie wyrok. Młodzi zawodnicy dojrzewają w różnym tempie, a jedna słabsza cecha rzadko przesądza o karierze. Trenuj ją świadomie przez osiem–dwanaście tygodni i powtórz test, zanim wyciągniesz wnioski."
+          }
+        ]
+      }
+    }
   }
 }

@@ -2622,5 +2622,325 @@
       "cookies": "Cookie-Richtlinie",
       "toolsHub": "Tools & Rechner"
     }
+  },
+  "benchmarks": {
+    "hub": {
+      "metaTitle": "Leistungsnormwerte für Fußball & Athletik nach Alter | Valorform",
+      "metaDescription": "Kostenlose Normwerte für Fußball und Athletiktraining: Sprint, VO2max, Sprungkraft, Kraft und Körperzusammensetzung nach Altersklasse und Spielposition.",
+      "heading": "Normwerte & Leistungsstandards",
+      "intro": "Zahlen helfen nur, wenn du weißt, was ein guter Wert ist. Diese Tabellen zeigen, welche Werte Spieler auf jedem Niveau erreichen – vom Nachwuchs bis zum Eliteteam. So siehst du, wo du heute stehst und was der nächste Schritt ist.",
+      "whyTitle": "Warum Normwerte wichtig sind",
+      "whyBody": "Ein Testergebnis allein sagt wenig aus. Dieselbe 30-m-Zeit ist für einen U14-Spieler stark und für einen Senioren-Flügelspieler langsam. Normwerte machen aus einer Zahl eine Entscheidung: Plan behalten, Plan ändern oder im nächsten Block an einer anderen Fähigkeit arbeiten.",
+      "howTitle": "So sind die Tabellen entstanden",
+      "howBody": "Die Werte stammen aus veröffentlichter Testliteratur zu Nachwuchs- und Erwachsenenfußball, kombiniert mit den Daten aus unserer Leistungsdiagnostik in München. Sie sind Orientierung, kein Urteil. Testbedingungen, Untergrund, Schuhwerk und Saisonzeitpunkt verändern die Zahlen."
+    },
+    "categories": {
+      "speed": "Schnelligkeit & Agilität",
+      "endurance": "Ausdauer",
+      "power": "Schnellkraft",
+      "strength": "Kraft",
+      "body": "Körperzusammensetzung"
+    },
+    "levels": {
+      "developing": "Aufbau",
+      "club": "Vereinsniveau",
+      "regional": "Regional",
+      "elite": "Elite"
+    },
+    "groups": {
+      "u12": "U12",
+      "u14": "U14",
+      "u16": "U16",
+      "u18": "U18",
+      "senior": "Erwachsene"
+    },
+    "positions": {
+      "goalkeeper": "Torwart",
+      "centreBack": "Innenverteidiger",
+      "fullBack": "Außenverteidiger",
+      "midfielder": "Mittelfeld",
+      "winger": "Flügelspieler",
+      "striker": "Stürmer"
+    },
+    "tables": {
+      "byAge": "Normwerte nach Altersklasse",
+      "byPosition": "Normwerte nach Spielposition"
+    },
+    "labels": {
+      "group": "Altersklasse",
+      "position": "Position",
+      "unit": "Einheit",
+      "higherBetter": "Höher ist besser",
+      "lowerBetter": "Niedriger ist besser",
+      "methodTitle": "So wird getestet",
+      "improveTitle": "So verbesserst du deinen Wert",
+      "faqTitle": "Häufige Fragen",
+      "relatedTools": "Passende Rechner",
+      "relatedServices": "Passende Leistungen",
+      "relatedArticles": "Passende Artikel",
+      "backToHub": "Alle Normwerte",
+      "toTools": "Zu den kostenlosen Rechnern",
+      "ctaTitle": "Willst du deine eigenen Werte?",
+      "ctaBody": "Eine Leistungsdiagnostik in München misst jeden Wert dieser Seite unter kontrollierten Bedingungen – inklusive Trainingsplan auf Basis der Ergebnisse.",
+      "ctaButton": "Leistungsdiagnostik buchen"
+    },
+    "relatedTitle": "Vergleich dich: Leistungsstandards",
+    "relatedBody": "Sieh, wie deine Werte im Vergleich zu Spielern gleichen Alters und gleicher Position liegen.",
+    "seeAll": "Alle Normwerte ansehen",
+    "items": {
+      "10m-sprint-standards": {
+        "name": "10-m-Sprint Normwerte",
+        "tagline": "Was ein guter Wert für der 10-m-Sprint ist – nach Altersklasse.",
+        "metaTitle": "10-m-Sprint Normwerte nach Alter & Niveau | Valorform",
+        "metaDescription": "Vergleiche dein Ergebnis für der 10-m-Sprint mit Werten für Aufbau, Verein, Regional und Elite. Kostenlose Tabelle plus Tipps zur Verbesserung.",
+        "intro": "Diese Seite zeigt, wie der 10-m-Sprint auf vier Spielniveaus aussieht. Suche deine Altersklasse, lies die Zeile entlang, und du hast ein ehrliches Bild deines Standes. Der Abschnitt zur Verbesserung macht daraus einen Plan.",
+        "method": "Zwei Lichtschranken im Abstand von 10 m auf trockenem Platz oder Hallenboden. Start aus dem Stand, 30 cm hinter der ersten Schranke, ohne Wippen und ohne Anlauf. Drei Versuche mit vollständiger Pause, die beste Zeit zählt.",
+        "improve": "Die ersten zehn Meter sind zuerst ein Kraftproblem, dann ein Technikproblem. Arbeite horizontal: schwere Schlittenschübe, Ausfallschritt-Kniebeugen und Hip Thrusts bauen die nötige Kraft auf. Ergänze kurze Antritte über 6 bis 15 m mit vollem Einsatz und vollständiger Pause, zweimal pro Woche.",
+        "faq": [
+          {
+            "q": "Wie genau sind diese Normwerte?",
+            "a": "Sie sind Orientierungswerte aus veröffentlichter Testforschung und unserer eigenen Diagnostik in München. Zwischen Testaufbauten liegen einige Prozent Unterschied, vergleiche deshalb immer mit deinem eigenen, gleich gemessenen Vorwert."
+          },
+          {
+            "q": "Wie oft sollte ich nachtesten?",
+            "a": "Alle sechs bis acht Wochen. Beschleunigung reagiert schnell auf Training, fällt in dichten Spielphasen aber genauso schnell wieder ab."
+          },
+          {
+            "q": "Was, wenn ich unter dem Normwert liege?",
+            "a": "Das ist eine Information, kein Urteil. Nachwuchsathleten entwickeln sich unterschiedlich schnell, und eine schwache Fähigkeit begrenzt selten eine Karriere. Trainiere sie acht bis zwölf Wochen gezielt und teste erneut, bevor du Schlüsse ziehst."
+          }
+        ]
+      },
+      "30m-sprint-standards": {
+        "name": "30-m-Sprint Normwerte",
+        "tagline": "Was ein guter Wert für der 30-m-Sprint ist – nach Altersklasse und Spielposition.",
+        "metaTitle": "30-m-Sprint Normwerte nach Alter & Niveau | Valorform",
+        "metaDescription": "Vergleiche dein Ergebnis für der 30-m-Sprint mit Werten für Aufbau, Verein, Regional und Elite – für jede Spielposition. Kostenlose Tabelle plus Tipps zur Verbesserung.",
+        "intro": "Diese Seite zeigt, wie der 30-m-Sprint auf vier Spielniveaus aussieht. Suche deine Altersklasse, lies die Zeile entlang, und du hast ein ehrliches Bild deines Standes. Der Abschnitt zur Verbesserung macht daraus einen Plan.",
+        "method": "Lichtschranken bei 0 und 30 m, Start aus dem Stand, Fußballschuhe auf Rasen oder Hallenschuhe. Drei Läufe mit drei bis vier Minuten Pause. Beste Zeit notieren, wenn möglich auch die 10-m-Zwischenzeit.",
+        "improve": "Zwischen 20 und 30 m beschleunigst du nicht mehr, du hältst Höchstgeschwindigkeit. Dafür brauchst du echtes Maximalgeschwindigkeitstraining: fliegende Sprints über 20 bis 30 m nach Anlauf, ein- bis zweimal pro Woche, immer ausgeruht und nie am Ende einer harten Einheit.",
+        "faq": [
+          {
+            "q": "Wie genau sind diese Normwerte?",
+            "a": "Sie sind Orientierungswerte aus veröffentlichter Testforschung und unserer eigenen Diagnostik in München. Zwischen Testaufbauten liegen einige Prozent Unterschied, vergleiche deshalb immer mit deinem eigenen, gleich gemessenen Vorwert."
+          },
+          {
+            "q": "Wie oft sollte ich nachtesten?",
+            "a": "Drei- bis viermal pro Saison reicht: in der Vorbereitung, zur Saisonmitte und nach jedem Schnelligkeitsblock."
+          },
+          {
+            "q": "Was, wenn ich unter dem Normwert liege?",
+            "a": "Das ist eine Information, kein Urteil. Nachwuchsathleten entwickeln sich unterschiedlich schnell, und eine schwache Fähigkeit begrenzt selten eine Karriere. Trainiere sie acht bis zwölf Wochen gezielt und teste erneut, bevor du Schlüsse ziehst."
+          }
+        ]
+      },
+      "505-agility-standards": {
+        "name": "505-Agility-Test Normwerte",
+        "tagline": "Was ein guter Wert für der 505-Richtungswechseltest ist – nach Altersklasse.",
+        "metaTitle": "505-Agility-Test Normwerte nach Alter & Niveau | Valorform",
+        "metaDescription": "Vergleiche dein Ergebnis für der 505-Richtungswechseltest mit Werten für Aufbau, Verein, Regional und Elite. Kostenlose Tabelle plus Tipps zur Verbesserung.",
+        "intro": "Diese Seite zeigt, wie der 505-Richtungswechseltest auf vier Spielniveaus aussieht. Suche deine Altersklasse, lies die Zeile entlang, und du hast ein ehrliches Bild deines Standes. Der Abschnitt zur Verbesserung macht daraus einen Plan.",
+        "method": "10 m Anlauf bis zur Lichtschranke, nach weiteren 5 m an einer Linie um 180 Grad drehen und zurück durch die Schranke sprinten. Gemessen werden nur die 5 m hin und 5 m zurück. Beide Beine testen; ein Unterschied über fünf Prozent lohnt einen genaueren Blick.",
+        "improve": "Ein schneller Richtungswechsel braucht Bremskraft und eine tiefe Körperposition. Trainiere exzentrisch, etwa langsam absenkende Ausfallschritte und Nordic Curls, und übe danach das Abbremsen aus vollem Tempo in den gesetzten Richtungswechsel. Qualität vor Menge: sechs bis zehn saubere Wechsel pro Bein sind besser als dreißig unsaubere.",
+        "faq": [
+          {
+            "q": "Wie genau sind diese Normwerte?",
+            "a": "Sie sind Orientierungswerte aus veröffentlichter Testforschung und unserer eigenen Diagnostik in München. Zwischen Testaufbauten liegen einige Prozent Unterschied, vergleiche deshalb immer mit deinem eigenen, gleich gemessenen Vorwert."
+          },
+          {
+            "q": "Wie oft sollte ich nachtesten?",
+            "a": "Alle acht Wochen und immer nach der Rückkehr aus einer Sprunggelenks- oder Knieverletzung."
+          },
+          {
+            "q": "Was, wenn ich unter dem Normwert liege?",
+            "a": "Das ist eine Information, kein Urteil. Nachwuchsathleten entwickeln sich unterschiedlich schnell, und eine schwache Fähigkeit begrenzt selten eine Karriere. Trainiere sie acht bis zwölf Wochen gezielt und teste erneut, bevor du Schlüsse ziehst."
+          }
+        ]
+      },
+      "vo2max-standards": {
+        "name": "VO2max Normwerte für Fußballer",
+        "tagline": "Was ein guter Wert für die VO2max ist – nach Altersklasse und Spielposition.",
+        "metaTitle": "VO2max Normwerte für Fußballer nach Alter & Niveau | Valorform",
+        "metaDescription": "Vergleiche dein Ergebnis für die VO2max mit Werten für Aufbau, Verein, Regional und Elite – für jede Spielposition. Kostenlose Tabelle plus Tipps zur Verbesserung.",
+        "intro": "Diese Seite zeigt, wie die VO2max auf vier Spielniveaus aussieht. Suche deine Altersklasse, lies die Zeile entlang, und du hast ein ehrliches Bild deines Standes. Der Abschnitt zur Verbesserung macht daraus einen Plan.",
+        "method": "Direkte Messung mit Maske und Atemgasanalyse im Rampenprotokoll auf dem Laufband oder Schätzung über einen Feldtest. Die direkte Messung ist der Referenzwert; Feldschätzungen haben einen Fehler von etwa drei bis fünf Punkten.",
+        "improve": "Zwei Hebel bewegen diesen Wert: viel lockeres aerobes Volumen und kurze, harte Intervalle nahe am Maximum. Eine praktikable Woche besteht aus einem langen lockeren Lauf, einer Einheit mit Vier-Minuten-Intervallen bei etwa neunzig Prozent der maximalen Herzfrequenz und der unveränderten Fußballbelastung.",
+        "faq": [
+          {
+            "q": "Wie genau sind diese Normwerte?",
+            "a": "Sie sind Orientierungswerte aus veröffentlichter Testforschung und unserer eigenen Diagnostik in München. Zwischen Testaufbauten liegen einige Prozent Unterschied, vergleiche deshalb immer mit deinem eigenen, gleich gemessenen Vorwert."
+          },
+          {
+            "q": "Wie oft sollte ich nachtesten?",
+            "a": "Zweimal pro Saison genügt: einmal in der Vorbereitung und einmal zur Saisonmitte, um den Ausdauerblock zu überprüfen."
+          },
+          {
+            "q": "Was, wenn ich unter dem Normwert liege?",
+            "a": "Das ist eine Information, kein Urteil. Nachwuchsathleten entwickeln sich unterschiedlich schnell, und eine schwache Fähigkeit begrenzt selten eine Karriere. Trainiere sie acht bis zwölf Wochen gezielt und teste erneut, bevor du Schlüsse ziehst."
+          }
+        ]
+      },
+      "yo-yo-test-standards": {
+        "name": "Yo-Yo-Test Normwerte",
+        "tagline": "Was ein guter Wert für der Yo-Yo-IR1-Test ist – nach Altersklasse.",
+        "metaTitle": "Yo-Yo-Test Normwerte nach Alter & Niveau | Valorform",
+        "metaDescription": "Vergleiche dein Ergebnis für der Yo-Yo-IR1-Test mit Werten für Aufbau, Verein, Regional und Elite. Kostenlose Tabelle plus Tipps zur Verbesserung.",
+        "intro": "Diese Seite zeigt, wie der Yo-Yo-IR1-Test auf vier Spielniveaus aussieht. Suche deine Altersklasse, lies die Zeile entlang, und du hast ein ehrliches Bild deines Standes. Der Abschnitt zur Verbesserung macht daraus einen Plan.",
+        "method": "Pendelläufe über 2 x 20 m mit steigendem Tempo nach Tonsignal, dazwischen zehn Sekunden aktive Pause. Der Test endet nach dem zweiten Verfehlen der Linie. Gewertet wird die zurückgelegte Gesamtstrecke.",
+        "improve": "Der Test belohnt wiederholte hochintensive Belastungen, also trainiere genau das. Kleinfeldspiele mit kurzen Pausen und Intervalle von fünfzehn Sekunden hart und fünfzehn Sekunden locker entwickeln genau diese Fähigkeit. Eine längere aerobe Einheit pro Woche bildet die Basis darunter.",
+        "faq": [
+          {
+            "q": "Wie genau sind diese Normwerte?",
+            "a": "Sie sind Orientierungswerte aus veröffentlichter Testforschung und unserer eigenen Diagnostik in München. Zwischen Testaufbauten liegen einige Prozent Unterschied, vergleiche deshalb immer mit deinem eigenen, gleich gemessenen Vorwert."
+          },
+          {
+            "q": "Wie oft sollte ich nachtesten?",
+            "a": "Dreimal pro Saison ist sinnvoll: zu Beginn und Ende der Vorbereitung sowie zur Saisonmitte."
+          },
+          {
+            "q": "Was, wenn ich unter dem Normwert liege?",
+            "a": "Das ist eine Information, kein Urteil. Nachwuchsathleten entwickeln sich unterschiedlich schnell, und eine schwache Fähigkeit begrenzt selten eine Karriere. Trainiere sie acht bis zwölf Wochen gezielt und teste erneut, bevor du Schlüsse ziehst."
+          }
+        ]
+      },
+      "lactate-threshold-standards": {
+        "name": "Laktatschwelle Normwerte",
+        "tagline": "Was ein guter Wert für die Laufgeschwindigkeit an der Laktatschwelle ist – nach Altersklasse.",
+        "metaTitle": "Laktatschwelle Normwerte nach Alter & Niveau | Valorform",
+        "metaDescription": "Vergleiche dein Ergebnis für die Laufgeschwindigkeit an der Laktatschwelle mit Werten für Aufbau, Verein, Regional und Elite. Kostenlose Tabelle plus Tipps zur Verbesserung.",
+        "intro": "Diese Seite zeigt, wie die Laufgeschwindigkeit an der Laktatschwelle auf vier Spielniveaus aussieht. Suche deine Altersklasse, lies die Zeile entlang, und du hast ein ehrliches Bild deines Standes. Der Abschnitt zur Verbesserung macht daraus einen Plan.",
+        "method": "Stufentest auf Laufband oder Bahn: Dreiminutenstufen mit steigendem Tempo, nach jeder Stufe eine kleine Blutprobe aus Ohrläppchen oder Fingerkuppe. Angegeben ist hier die Geschwindigkeit bei 4 mmol/l Laktat.",
+        "improve": "Die Schwellengeschwindigkeit steigt durch ruhige Arbeit knapp unterhalb der Schwelle. Zwei Einheiten pro Woche genügen: zwanzig bis vierzig Minuten Dauerlauf in einem Tempo, das du eine Stunde halten könntest, oder dieselbe Gesamtzeit in Blöcken von acht bis zwölf Minuten.",
+        "faq": [
+          {
+            "q": "Wie genau sind diese Normwerte?",
+            "a": "Sie sind Orientierungswerte aus veröffentlichter Testforschung und unserer eigenen Diagnostik in München. Zwischen Testaufbauten liegen einige Prozent Unterschied, vergleiche deshalb immer mit deinem eigenen, gleich gemessenen Vorwert."
+          },
+          {
+            "q": "Wie oft sollte ich nachtesten?",
+            "a": "Alle zehn bis zwölf Wochen, weil sich Schwellenanpassungen langsam entwickeln."
+          },
+          {
+            "q": "Was, wenn ich unter dem Normwert liege?",
+            "a": "Das ist eine Information, kein Urteil. Nachwuchsathleten entwickeln sich unterschiedlich schnell, und eine schwache Fähigkeit begrenzt selten eine Karriere. Trainiere sie acht bis zwölf Wochen gezielt und teste erneut, bevor du Schlüsse ziehst."
+          }
+        ]
+      },
+      "vertical-jump-standards": {
+        "name": "Sprunghöhe Normwerte",
+        "tagline": "Was ein guter Wert für der Countermovement-Jump ist – nach Altersklasse und Spielposition.",
+        "metaTitle": "Sprunghöhe Normwerte nach Alter & Niveau | Valorform",
+        "metaDescription": "Vergleiche dein Ergebnis für der Countermovement-Jump mit Werten für Aufbau, Verein, Regional und Elite – für jede Spielposition. Kostenlose Tabelle plus Tipps zur Verbesserung.",
+        "intro": "Diese Seite zeigt, wie der Countermovement-Jump auf vier Spielniveaus aussieht. Suche deine Altersklasse, lies die Zeile entlang, und du hast ein ehrliches Bild deines Standes. Der Abschnitt zur Verbesserung macht daraus einen Plan.",
+        "method": "Countermovement-Jump mit den Händen an der Hüfte, gemessen auf einer Sprungmatte oder per App über die Flugzeit. Drei Versuche, der beste zählt. Verwende bei jedem Retest dieselbe Messmethode.",
+        "improve": "Die Sprunghöhe folgt der Beinkraft und der Kraftentwicklungsrate. Zweimal pro Woche Kniebeuge und Trap-Bar-Kreuzheben für die Kraft, dazu Plyometrie mit geringem Umfang: drei Sätze à fünf Sprünge, vollständig erholt, mit Fokus auf leise Landung und kräftigen Abdruck.",
+        "faq": [
+          {
+            "q": "Wie genau sind diese Normwerte?",
+            "a": "Sie sind Orientierungswerte aus veröffentlichter Testforschung und unserer eigenen Diagnostik in München. Zwischen Testaufbauten liegen einige Prozent Unterschied, vergleiche deshalb immer mit deinem eigenen, gleich gemessenen Vorwert."
+          },
+          {
+            "q": "Wie oft sollte ich nachtesten?",
+            "a": "Monatlich. Die Sprunghöhe eignet sich mit Sprungmatte auch als täglicher Frischecheck."
+          },
+          {
+            "q": "Was, wenn ich unter dem Normwert liege?",
+            "a": "Das ist eine Information, kein Urteil. Nachwuchsathleten entwickeln sich unterschiedlich schnell, und eine schwache Fähigkeit begrenzt selten eine Karriere. Trainiere sie acht bis zwölf Wochen gezielt und teste erneut, bevor du Schlüsse ziehst."
+          }
+        ]
+      },
+      "broad-jump-standards": {
+        "name": "Standweitsprung Normwerte",
+        "tagline": "Was ein guter Wert für der Standweitsprung ist – nach Altersklasse.",
+        "metaTitle": "Standweitsprung Normwerte nach Alter & Niveau | Valorform",
+        "metaDescription": "Vergleiche dein Ergebnis für der Standweitsprung mit Werten für Aufbau, Verein, Regional und Elite. Kostenlose Tabelle plus Tipps zur Verbesserung.",
+        "intro": "Diese Seite zeigt, wie der Standweitsprung auf vier Spielniveaus aussieht. Suche deine Altersklasse, lies die Zeile entlang, und du hast ein ehrliches Bild deines Standes. Der Abschnitt zur Verbesserung macht daraus einen Plan.",
+        "method": "Hinter der Linie schulterbreit stehen, mit Armschwung so weit wie möglich nach vorn springen und beidbeinig landen, ohne nach hinten zu fallen. Gemessen wird von der Linie bis zur nächstgelegenen Ferse. Drei Versuche, der beste zählt.",
+        "improve": "Hier geht es um horizontale Schnellkraft, dieselbe Fähigkeit wie beim Antritt. Trainiere Hüftstreckübungen, Schlittenschübe und Sprunglauf über 15 bis 20 m. Zwei kurze Einheiten pro Woche mit sechs bis acht sauberen Sprüngen reichen, um den Wert im Verlauf eines Blocks zu verbessern.",
+        "faq": [
+          {
+            "q": "Wie genau sind diese Normwerte?",
+            "a": "Sie sind Orientierungswerte aus veröffentlichter Testforschung und unserer eigenen Diagnostik in München. Zwischen Testaufbauten liegen einige Prozent Unterschied, vergleiche deshalb immer mit deinem eigenen, gleich gemessenen Vorwert."
+          },
+          {
+            "q": "Wie oft sollte ich nachtesten?",
+            "a": "Alle sechs bis acht Wochen. Der Test braucht keine Ausrüstung und lässt sich im Verein leicht wiederholen."
+          },
+          {
+            "q": "Was, wenn ich unter dem Normwert liege?",
+            "a": "Das ist eine Information, kein Urteil. Nachwuchsathleten entwickeln sich unterschiedlich schnell, und eine schwache Fähigkeit begrenzt selten eine Karriere. Trainiere sie acht bis zwölf Wochen gezielt und teste erneut, bevor du Schlüsse ziehst."
+          }
+        ]
+      },
+      "squat-strength-standards": {
+        "name": "Kniebeuge Kraftnormwerte",
+        "tagline": "Was ein guter Wert für die relative Kniebeugenkraft ist – nach Altersklasse.",
+        "metaTitle": "Kniebeuge Kraftnormwerte nach Alter & Niveau | Valorform",
+        "metaDescription": "Vergleiche dein Ergebnis für die relative Kniebeugenkraft mit Werten für Aufbau, Verein, Regional und Elite. Kostenlose Tabelle plus Tipps zur Verbesserung.",
+        "intro": "Diese Seite zeigt, wie die relative Kniebeugenkraft auf vier Spielniveaus aussieht. Suche deine Altersklasse, lies die Zeile entlang, und du hast ein ehrliches Bild deines Standes. Der Abschnitt zur Verbesserung macht daraus einen Plan.",
+        "method": "Die Werte sind das Einer-Maximum geteilt durch das Körpergewicht. Nachwuchsspieler schätzen das Maximum besser aus einem Satz mit drei bis fünf sauberen Wiederholungen, statt ein echtes Maximum zu testen. Mindestens bis zur Parallele, mit Sicherheitsablagen oder Partner.",
+        "improve": "Kraft wächst durch konstante, unspektakuläre Arbeit: zwei Einheiten pro Woche, drei bis fünf Sätze à drei bis sechs Wiederholungen, mit kleinen Gewichtssteigerungen, wenn alle Wiederholungen sauber laufen. Technik und vollständige Erholung zählen mehr als ein neues Maximum jeden Monat.",
+        "faq": [
+          {
+            "q": "Wie genau sind diese Normwerte?",
+            "a": "Sie sind Orientierungswerte aus veröffentlichter Testforschung und unserer eigenen Diagnostik in München. Zwischen Testaufbauten liegen einige Prozent Unterschied, vergleiche deshalb immer mit deinem eigenen, gleich gemessenen Vorwert."
+          },
+          {
+            "q": "Wie oft sollte ich nachtesten?",
+            "a": "Alle acht bis zwölf Wochen, am Ende eines Kraftblocks."
+          },
+          {
+            "q": "Was, wenn ich unter dem Normwert liege?",
+            "a": "Das ist eine Information, kein Urteil. Nachwuchsathleten entwickeln sich unterschiedlich schnell, und eine schwache Fähigkeit begrenzt selten eine Karriere. Trainiere sie acht bis zwölf Wochen gezielt und teste erneut, bevor du Schlüsse ziehst."
+          }
+        ]
+      },
+      "bench-press-standards": {
+        "name": "Bankdrücken Kraftnormwerte",
+        "tagline": "Was ein guter Wert für die relative Bankdrückkraft ist – nach Altersklasse.",
+        "metaTitle": "Bankdrücken Kraftnormwerte nach Alter & Niveau | Valorform",
+        "metaDescription": "Vergleiche dein Ergebnis für die relative Bankdrückkraft mit Werten für Aufbau, Verein, Regional und Elite. Kostenlose Tabelle plus Tipps zur Verbesserung.",
+        "intro": "Diese Seite zeigt, wie die relative Bankdrückkraft auf vier Spielniveaus aussieht. Suche deine Altersklasse, lies die Zeile entlang, und du hast ein ehrliches Bild deines Standes. Der Abschnitt zur Verbesserung macht daraus einen Plan.",
+        "method": "Einer-Maximum geteilt durch Körpergewicht, Stange berührt die Brust, Füße flach, kein Abfedern. Wie bei der Kniebeuge schätzen Nachwuchsspieler aus einem Satz mit drei bis fünf Wiederholungen statt eines echten Maximums.",
+        "improve": "Oberkörperkraft hilft bei Zweikämpfen, Einwürfen und der Landungskontrolle und gehört daher auch bei Fußballern in den Plan. Zwei Drückeinheiten pro Woche, ausgeglichen mit demselben Volumen an Ruder- und Zugübungen, damit die Schultern gesund bleiben.",
+        "faq": [
+          {
+            "q": "Wie genau sind diese Normwerte?",
+            "a": "Sie sind Orientierungswerte aus veröffentlichter Testforschung und unserer eigenen Diagnostik in München. Zwischen Testaufbauten liegen einige Prozent Unterschied, vergleiche deshalb immer mit deinem eigenen, gleich gemessenen Vorwert."
+          },
+          {
+            "q": "Wie oft sollte ich nachtesten?",
+            "a": "Alle acht bis zwölf Wochen, im selben Testblock wie der Kniebeugen-Retest."
+          },
+          {
+            "q": "Was, wenn ich unter dem Normwert liege?",
+            "a": "Das ist eine Information, kein Urteil. Nachwuchsathleten entwickeln sich unterschiedlich schnell, und eine schwache Fähigkeit begrenzt selten eine Karriere. Trainiere sie acht bis zwölf Wochen gezielt und teste erneut, bevor du Schlüsse ziehst."
+          }
+        ]
+      },
+      "body-fat-standards": {
+        "name": "Körperfettanteil Normwerte",
+        "tagline": "Was ein guter Wert für der Körperfettanteil ist – nach Altersklasse.",
+        "metaTitle": "Körperfettanteil Normwerte nach Alter & Niveau | Valorform",
+        "metaDescription": "Vergleiche dein Ergebnis für der Körperfettanteil mit Werten für Aufbau, Verein, Regional und Elite. Kostenlose Tabelle plus Tipps zur Verbesserung.",
+        "intro": "Diese Seite zeigt, wie der Körperfettanteil auf vier Spielniveaus aussieht. Suche deine Altersklasse, lies die Zeile entlang, und du hast ein ehrliches Bild deines Standes. Der Abschnitt zur Verbesserung macht daraus einen Plan.",
+        "method": "Messung per Caliper an denselben Stellen durch dieselbe Person oder per Bioimpedanz unter Standardbedingungen: morgens, nüchtern, gut hydriert. Der Verlauf über mehrere Messungen zählt weit mehr als ein Einzelwert.",
+        "improve": "Die Körperzusammensetzung ändert sich über die Ernährung, nicht über zusätzliche Laufeinheiten neben einer vollen Fußballwoche. Halte die Proteinzufuhr hoch, baue Mahlzeiten aus unverarbeiteten Lebensmitteln und arbeite bei Bedarf mit einem kleinen, dauerhaft machbaren Energiedefizit. Wachsende Nachwuchsspieler sollten auf ausreichende Zufuhr achten statt auf Abnehmen.",
+        "faq": [
+          {
+            "q": "Wie genau sind diese Normwerte?",
+            "a": "Sie sind Orientierungswerte aus veröffentlichter Testforschung und unserer eigenen Diagnostik in München. Zwischen Testaufbauten liegen einige Prozent Unterschied, vergleiche deshalb immer mit deinem eigenen, gleich gemessenen Vorwert."
+          },
+          {
+            "q": "Wie oft sollte ich nachtesten?",
+            "a": "Alle vier bis sechs Wochen, immer mit derselben Methode und zur selben Tageszeit."
+          },
+          {
+            "q": "Was, wenn ich unter dem Normwert liege?",
+            "a": "Das ist eine Information, kein Urteil. Nachwuchsathleten entwickeln sich unterschiedlich schnell, und eine schwache Fähigkeit begrenzt selten eine Karriere. Trainiere sie acht bis zwölf Wochen gezielt und teste erneut, bevor du Schlüsse ziehst."
+          }
+        ]
+      }
+    }
   }
 }
