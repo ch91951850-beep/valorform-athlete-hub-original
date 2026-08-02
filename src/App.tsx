@@ -72,6 +72,8 @@ const BlogPost = lazy(() => import("./pages/BlogPost"));
 const SiteMapPage = lazy(() => import("./pages/SiteMapPage"));
 const ToolsHub = lazy(() => import("./pages/tools/ToolsHub"));
 const ToolPage = lazy(() => import("./pages/tools/ToolPage"));
+const BenchmarksHub = lazy(() => import("./pages/benchmarks/BenchmarksHub"));
+const BenchmarkPage = lazy(() => import("./pages/benchmarks/BenchmarkPage"));
 
 
 const queryClient = new QueryClient();
