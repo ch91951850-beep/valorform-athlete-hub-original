@@ -1,3 +1,6 @@
+import RegionalAthletic from "./pages/RegionalAthletic";
+import RegionalFootball from "./pages/RegionalFootball";
+import RegionalNutrition from "./pages/RegionalNutrition";
 import { useEffect, lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -173,6 +176,10 @@ const App = () => (
               <Route path="/sports-nutrition-muenchen" element={<Navigate to="/services/nutrition" replace />} />
               <Route path="/athletic-training-muenchen" element={<Navigate to="/categories/athletic-training" replace />} />
               <Route path="/football-training-muenchen" element={<Navigate to="/services/football-training" replace />} />
+              <Route path="/athletic-training/:locationSlug" element={<RegionalAthletic />} />
+              <Route path="/football-training/:locationSlug" element={<RegionalFootball />} />
+              <Route path="/nutrition-coaching/:locationSlug" element={<RegionalNutrition />} />
+
               <Route path="*" element={<NotFound />} />
             </Routes>
             </Suspense>
