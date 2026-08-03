@@ -1,7 +1,7 @@
 <Route path="/football-performance" element={<FootballPerformance />} />
-import RegionalAthletic from "./RegionalAthletic";
-import RegionalFootball from "./RegionalFootball";
-import RegionalNutrition from "./RegionalNutrition";
+import RegionalAthletic from "./pages/RegionalAthletic";
+import RegionalFootball from "./pages/RegionalFootball";
+import RegionalNutrition from "./pages/RegionalNutrition";
 import { useEffect, lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
