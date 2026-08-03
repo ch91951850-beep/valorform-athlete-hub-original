@@ -28,6 +28,23 @@ export default defineConfig(({ mode }) => ({
     mode === "development" && componentTagger(),
     asyncCssPlugin,
   ].filter(Boolean),
+  build: {
+    sourcemap: true,
+    chunkSizeWarningLimit: 900,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return;
+          if (/react-router|react-dom|\/react\//.test(id)) return "react-vendor";
+          if (id.includes("@radix-ui")) return "ui-vendor";
+          if (id.includes("@supabase")) return "supabase-vendor";
+          if (id.includes("i18next")) return "i18n-vendor";
+          if (id.includes("recharts") || id.includes("d3-")) return "charts-vendor";
+          return "vendor";
+        },
+      },
+    },
+  },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

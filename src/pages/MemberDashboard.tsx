@@ -62,7 +62,7 @@ const MemberDashboard = () => {
               {t("dashboard.title")}
             </h1>
             <Link to="/settings">
-              <Button variant="outline" size="icon">
+              <Button variant="outline" size="icon" aria-label="Account settings">
                 <Settings className="h-5 w-5" />
               </Button>
             </Link>
