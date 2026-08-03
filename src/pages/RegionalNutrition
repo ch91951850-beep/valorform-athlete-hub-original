@@ -22,7 +22,7 @@ const RegionalNutrition = () => {
           Sporternährungscoaching für {loc.name}
         </h1>
         <p className="text-xl text-muted-foreground mb-12 leading-relaxed">
-          Egal ob du im Bereich {loc.landmarks[0] || 'deiner Gemeinde'} trainierst oder Höchstleistungen anstrebst: Dein biologischer Erfolg entscheidet sich am Küchentisch. Wir konzipieren datenbasierte Ernährungsstrategien für Sportler aus {loc.name}.
+          Egal ob du im Bereich deiner Gemeinde trainierst oder Höchstleistungen anstrebst: Dein biologischer Erfolg entscheidet sich am Küchentisch. Wir konzipieren datenbasierte Ernährungsstrategien für Sportler aus {loc.name}.
         </p>
         <div className="text-center bg-card p-8 rounded-xl border border-border">
           <h3 className="text-2xl font-bold mb-4">Optimiere deine Stoffwechselprozesse datenbasiert</h3>
