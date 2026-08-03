@@ -101,7 +101,7 @@
     "description": "Uitgebreide trainingsoplossingen die geavanceerde sportwetenschappen combineren met gepersonaliseerde coaching",
     "fatAnalysis": {
       "title": "Vetanalyse",
-      "description": "Lichaamssamenstelling testen om je fysiek te volgen en te optimaliseren"
+      "description": "Een snelle lichaamsanalyse. Je gewicht wordt opgesplitst in spieren, vet en vocht. Ideaal voor minder vet en meer spieren."
     },
     "footballTraining": {
       "title": "Voetbal­training",
@@ -117,7 +117,7 @@
     },
     "lactateTest": {
       "title": "Lactaattest",
-      "description": "Meet je anaerobe drempel om trainingsintensiteit te optimaliseren"
+      "description": "Een korte staptest met kleine bloeddruppels uit je vinger. Hij toont het tempo dat je lang volhoudt, zodat elke training de juiste intensiteit heeft."
     },
     "nutrition": {
       "title": "Voeding",
@@ -129,11 +129,11 @@
     },
     "psychology": {
       "title": "Psycho­logie",
-      "description": "Mentale training voor focus, vertrouwen en competitieve mindset"
+      "description": "Praktische mentale coaching voor training en wedstrijd. Je leert simpele routines die je rustig, scherp en zelfverzekerd houden."
     },
     "vo2Max": {
       "title": "VO2 Max",
-      "description": "Test maximale zuurstofopname"
+      "description": "Een eenvoudige test op de loopband of fiets in Oost-München. Hij laat zien hoeveel zuurstof je lichaam kan gebruiken, dus hoe fit je echt bent."
     },
     "evaluation": {
       "title": "Evaluatie",
@@ -573,16 +573,16 @@
     "eliteFeedbackDesc": "Realtime coachinginzichten die je op afstand niet krijgt",
     "fullBodyWeightBenefits": "Helpt bij het monitoren van groei, krachtwinst en balans tussen spier en vet.",
     "fullBodyWeightImpact": "Biedt een basis voor het aanpassen van trainingsbelastingen, voeding en conditioneringsprogramma's.",
-    "lactateBenefits": "Bepaalt de anaërobe drempel en uithoudingscapaciteit. Het begrijpen van je lactaatdrempel maakt nauwkeurige identificatie van trainingszones mogelijk.",
-    "lactateImpact": "Past de conditie-intensiteit aan om uithoudingsvermogen te maximaliseren, vermoeidheid uit te stellen en herstel tijdens intensieve wedstrijden te verbeteren.",
-    "fatBenefits": "Identificeert overtollig vet dat snelheid kan verminderen, uithoudingsvermogen kan verminderen en behendigheid kan beïnvloeden. Het begrijpen van je lichaamssamenstelling helpt vooruitgang nauwkeuriger te volgen.",
-    "fatImpact": "Optimaliseren van lichaamssamenstelling verbetert acceleratie, behendigheid, uithoudingsvermogen en algehele energie-efficiëntie.",
-    "psychologyBenefits": "Verbetert focus, vermindert stress en versterkt veerkracht onder druk.",
-    "psychologyImpact": "Betere besluitvorming, verhoogd zelfvertrouwen en consistentie in training en wedstrijden.",
+    "lactateBenefits": "De test vindt het punt waarop je snel moe wordt. Als je dat kent, train je op het juiste tempo in plaats van altijd te hard.",
+    "lactateImpact": "Je houdt het langer vol, zakt niet in op het eind en herstelt sneller. De prestatiediagnostiek in München-Trudering geeft je die cijfers.",
+    "fatBenefits": "Te veel vet remt je af en kost energie. We meten spieren en vet apart, zodat je vooruitgang ziet die de weegschaal verbergt.",
+    "fatImpact": "Een betere lichaamssamenstelling betekent snellere sprints, makkelijker uithoudingsvermogen en minder blessures. We meten regelmatig opnieuw.",
+    "psychologyBenefits": "Je leert omgaan met zenuwen, 90 minuten scherp blijven en snel terugkomen na een fout. Simpele tools voor elke dag.",
+    "psychologyImpact": "Helderdere keuzes onder druk, stabieler zelfvertrouwen en constantere prestaties in training en wedstrijd.",
     "performanceBenefits": "Ontwikkelt fysieke capaciteiten die nodig zijn voor competitieve prestaties in alle aspecten van je sport.",
     "performanceImpactDesc": "Verhoogt acceleratie, topsnelheid, uithoudingsvermogen en algehele atletische output.",
-    "vo2Benefits": "Je VO2 Max is een van de sterkste voorspellers van uithoudingsprestaties en algehele cardiovasculaire gezondheid.",
-    "vo2Impact": "Met VO2 Max testen stellen we gepersonaliseerde trainingszones vast die ervoor zorgen dat je met de juiste intensiteit traint voor je doelen.",
+    "vo2Benefits": "Je VO2max is het beste cijfer voor uithoudingsvermogen. Een VO2max test in Oost-München laat zien hoe sterk je motor nu is. Geen gok meer, maar heldere doelen.",
+    "vo2Impact": "Je krijgt persoonlijke hartslagzones. Rustige dagen blijven rustig, zware dagen tellen echt, en je herstelt beter. Meestal voel je het verschil na zes tot acht weken.",
     "evaluationDescription": "Een grondige initiële beoordeling die je huidige fitnessniveau, bewegingskwaliteit, fysieke sterke en zwakke punten en algehele trainingsgereedheid evalueert. Deze evaluatie vormt de basis voor het creëren van een gepersonaliseerd programma afgestemd op jouw doelen.",
     "evaluationBenefits": "Identificeert spieronevenwichtigheden, mobiliteitsbeperkingen en zwakke punten voordat ze tot blessures leiden. Stelt een duidelijke basislijn vast zodat vooruitgang objectief gemeten kan worden. Helpt bij het matchen van de juiste trainingsintensiteit en programmastructuur.",
     "evaluationImpact": "Een goede evaluatie zorgt ervoor dat je trainingsplan is gebaseerd op nauwkeurige gegevens in plaats van giswerk. Dit leidt tot snellere vooruitgang, minder blessures en een programma dat meegroeit met je ontwikkeling.",

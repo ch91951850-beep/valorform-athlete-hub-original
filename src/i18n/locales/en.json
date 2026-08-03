@@ -101,7 +101,7 @@
     "description": "Comprehensive training solutions combining cutting-edge sports science with personalized coaching",
     "fatAnalysis": {
       "title": "Fat Analysis",
-      "description": "Body composition testing to track and optimize your physique"
+      "description": "A quick body composition check that splits your weight into muscle, fat and water. Perfect if you want body recomposition: less fat, more muscle, same strong you."
     },
     "footballTraining": {
       "title": "Football Training",
@@ -117,7 +117,7 @@
     },
     "lactateTest": {
       "title": "Lactate Test",
-      "description": "Measure your anaerobic threshold to optimize training intensity"
+      "description": "A short step test with small blood samples from your finger. It shows the pace you can hold for a long time, so every run and ride has the right intensity."
     },
     "nutrition": {
       "title": "Nutrition",
@@ -129,11 +129,11 @@
     },
     "psychology": {
       "title": "Psychology",
-      "description": "Mental training for focus, confidence, and competitive mindset"
+      "description": "Practical mental coaching for training and match day. You learn simple routines that keep you calm, focused and confident when it matters."
     },
     "vo2Max": {
       "title": "VO2 Max",
-      "description": "Maximum oxygen utilization testing"
+      "description": "A simple treadmill or bike test in Munich East that shows how much oxygen your body can use. It tells us how fit you really are, and where to train to get fitter."
     },
     "evaluation": {
       "title": "Performance Assessment",
@@ -573,16 +573,16 @@
     "eliteFeedbackDesc": "Real-time coaching insights you can't get remotely",
     "fullBodyWeightBenefits": "Helps monitor growth, strength gains, and balance between muscle and fat.",
     "fullBodyWeightImpact": "Provides a baseline for adjusting training loads, nutrition, and conditioning programs.",
-    "lactateBenefits": "Determines anaerobic threshold and endurance capacity. Understanding your lactate threshold allows for precise training zone identification.",
-    "lactateImpact": "Tailors conditioning intensity to maximize stamina, delay fatigue, and improve recovery during high-intensity matches.",
-    "fatBenefits": "Identifies excess fat that can slow speed, reduce endurance, and affect agility. Understanding your body composition helps track progress more accurately than weight alone.",
-    "fatImpact": "Optimizing body composition improves acceleration, agility, endurance, and overall energy efficiency on the field.",
-    "psychologyBenefits": "Improves focus, reduces stress, and strengthens resilience under pressure.",
-    "psychologyImpact": "Better decision-making, increased confidence, and consistency in training and matches.",
+    "lactateBenefits": "The test finds the exact point where your body starts to tire quickly. Knowing that point means you train at the right speed instead of always going too hard.",
+    "lactateImpact": "You last longer in games and long runs, fade less in the final minutes, and recover faster. Your Leistungsdiagnostik in Munich-Trudering gives you the numbers to prove it.",
+    "fatBenefits": "Extra body fat slows you down and costs energy. We measure muscle and fat separately, so you see real progress that the bathroom scale hides.",
+    "fatImpact": "Better body composition means quicker sprints, easier endurance and fewer injuries. We repeat the check every few weeks so your nutrition and training stay on track.",
+    "psychologyBenefits": "You learn to handle nerves, stay focused for the full 90 minutes, and bounce back after mistakes. Simple tools, used before and during training.",
+    "psychologyImpact": "Clearer decisions under pressure, steadier confidence, and more consistent performance in training and on match day.",
     "performanceBenefits": "Develops physical capabilities needed for competitive performance across all aspects of your sport.",
     "performanceImpactDesc": "Increases acceleration, top speed, endurance, and overall athletic output.",
-    "vo2Benefits": "Your VO2 Max is one of the strongest predictors of endurance performance and overall cardiovascular health.",
-    "vo2Impact": "With VO2 Max testing, we establish personalized training zones that ensure you're working at the right intensity for your goals.",
+    "vo2Benefits": "Your VO2 max is the best single number for endurance. A VO2max test in Munich East shows how strong your engine is today, so you stop guessing and start training with clear targets.",
+    "vo2Impact": "You get personal heart-rate zones. Easy days stay easy, hard days count, and you recover better between sessions. Most clients feel the difference within six to eight weeks.",
     "evaluationDescription": "A thorough initial assessment that evaluates your current fitness level, movement quality, physical strengths and weaknesses, and overall readiness for training. This evaluation forms the foundation for creating a personalized program tailored to your goals.",
     "evaluationBenefits": "Identifies muscle imbalances, mobility restrictions, and areas of weakness before they lead to injury. Establishes a clear baseline so progress can be measured objectively over time. Helps match you with the right training intensity and program structure.",
     "evaluationImpact": "A proper evaluation ensures your training plan is built on accurate data rather than guesswork. This leads to faster progress, fewer injuries, and a program that evolves with your development.",

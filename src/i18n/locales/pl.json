@@ -101,7 +101,7 @@
     "description": "Kompleksowe rozwiązania treningowe łączące nowoczesne nauki o sporcie ze spersonalizowanym coachingiem",
     "fatAnalysis": {
       "title": "Analiza Tkanki Tłuszczowej",
-      "description": "Testy składu ciała do śledzenia i optymalizacji sylwetki"
+      "description": "Szybka analiza składu ciała. Dzieli wagę na mięśnie, tłuszcz i wodę. Idealna, gdy chcesz mniej tłuszczu i więcej mięśni."
     },
     "footballTraining": {
       "title": "Trening Piłkarski",
@@ -117,7 +117,7 @@
     },
     "lactateTest": {
       "title": "Test Mleczanowy",
-      "description": "Zmierz swój próg beztlenowy, aby zoptymalizować intensywność treningu"
+      "description": "Krótki test stopniowany z małymi próbkami krwi z palca. Pokazuje tempo, które utrzymasz długo, dzięki czemu każdy trening ma właściwą intensywność."
     },
     "nutrition": {
       "title": "Wyżywienie",
@@ -129,11 +129,11 @@
     },
     "psychology": {
       "title": "Psycho­logia",
-      "description": "Trening mentalny dla skupienia, pewności siebie i mentalności zawodnika"
+      "description": "Praktyczny trening mentalny na treningi i mecze. Uczysz się prostych rutyn, które dają spokój, skupienie i pewność siebie."
     },
     "vo2Max": {
       "title": "VO2 Max",
-      "description": "Test maksymalnego wykorzystania tlenu"
+      "description": "Prosty test na bieżni lub rowerze we wschodnim Monachium. Pokazuje, ile tlenu potrafi wykorzystać Twój organizm, czyli jaka jest Twoja realna forma."
     },
     "evaluation": {
       "title": "Ocena",
@@ -573,16 +573,16 @@
     "eliteFeedbackDesc": "Spostrzeżenia coachingowe w czasie rzeczywistym, których nie uzyskasz zdalnie",
     "fullBodyWeightBenefits": "Pomaga monitorować wzrost, przyrost siły i równowagę między mięśniami a tłuszczem.",
     "fullBodyWeightImpact": "Zapewnia punkt odniesienia do dostosowywania obciążeń treningowych, żywienia i programów kondycyjnych.",
-    "lactateBenefits": "Określa próg anaerobowy i zdolność wytrzymałościową. Zrozumienie progu mleczanowego pozwala na precyzyjną identyfikację stref treningowych.",
-    "lactateImpact": "Dostosowuje intensywność kondycji, aby maksymalizować wytrzymałość, opóźnić zmęczenie i poprawić regenerację podczas intensywnych meczów.",
-    "fatBenefits": "Identyfikuje nadmiar tłuszczu, który może spowalniać prędkość, zmniejszać wytrzymałość i wpływać na zwinność. Zrozumienie składu ciała pomaga dokładniej śledzić postępy.",
-    "fatImpact": "Optymalizacja składu ciała poprawia przyspieszenie, zwinność, wytrzymałość i ogólną efektywność energetyczną.",
-    "psychologyBenefits": "Poprawia koncentrację, redukuje stres i wzmacnia odporność pod presją.",
-    "psychologyImpact": "Lepsze podejmowanie decyzji, zwiększona pewność siebie i konsekwencja w treningach i meczach.",
+    "lactateBenefits": "Test znajduje moment, w którym zaczynasz szybko się męczyć. Znając go, trenujesz we właściwym tempie, a nie ciągle na maksa.",
+    "lactateImpact": "Wytrzymujesz dłużej, nie gaśniesz na koniec i szybciej wracasz do formy. Diagnostyka wydolnościowa w Monachium-Trudering daje Ci konkretne liczby.",
+    "fatBenefits": "Nadmiar tłuszczu spowalnia i kosztuje energię. Mierzymy mięśnie i tłuszcz osobno, więc widzisz postęp, którego waga nie pokaże.",
+    "fatImpact": "Lepszy skład ciała to szybsze sprinty, łatwiejsza wytrzymałość i mniej kontuzji. Powtarzamy pomiar co kilka tygodni, by dieta i trening trzymały kurs.",
+    "psychologyBenefits": "Uczysz się radzić sobie ze stresem, utrzymać skupienie przez całe 90 minut i szybko wracać po błędzie. Proste narzędzia do codziennego użytku.",
+    "psychologyImpact": "Lepsze decyzje pod presją, stabilniejsza pewność siebie i równiejsza forma na treningu oraz w meczu.",
     "performanceBenefits": "Rozwija zdolności fizyczne potrzebne do konkurencyjnej wydajności we wszystkich aspektach twojego sportu.",
     "performanceImpactDesc": "Zwiększa przyspieszenie, prędkość maksymalną, wytrzymałość i ogólną wydajność sportową.",
-    "vo2Benefits": "Twój VO2 Max jest jednym z najsilniejszych predyktorów wydajności wytrzymałościowej i ogólnego zdrowia układu krążenia.",
-    "vo2Impact": "Dzięki testom VO2 Max ustalamy spersonalizowane strefy treningowe, które zapewniają, że trenujesz z odpowiednią intensywnością dla twoich celów.",
+    "vo2Benefits": "VO2max to najlepszy wskaźnik wytrzymałości. Test VO2max w Monachium Wschodnim pokazuje, jak mocny jest Twój silnik dziś. Koniec zgadywania, zaczynasz trenować z celem.",
+    "vo2Impact": "Dostajesz własne strefy tętna. Lekkie dni są lekkie, mocne dni mają sens, a regeneracja jest lepsza. Różnicę widać zwykle po sześciu do ośmiu tygodniach.",
     "evaluationDescription": "Dokładna wstępna ocena, która analizuje twój aktualny poziom sprawności, jakość ruchu, fizyczne mocne i słabe strony oraz ogólną gotowość do treningu. Ta ocena stanowi podstawę do stworzenia spersonalizowanego programu dostosowanego do twoich celów.",
     "evaluationBenefits": "Identyfikuje nierównowagę mięśniową, ograniczenia ruchomości i obszary słabości, zanim doprowadzą do kontuzji. Ustala jasną linię bazową, aby postępy mogły być mierzone obiektywnie. Pomaga dobrać odpowiednią intensywność treningu i strukturę programu.",
     "evaluationImpact": "Prawidłowa ocena zapewnia, że plan treningowy jest oparty na dokładnych danych, a nie na domysłach. Prowadzi to do szybszego postępu, mniejszej liczby kontuzji i programu, który ewoluuje wraz z twoim rozwojem.",
