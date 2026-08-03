@@ -101,7 +101,7 @@
     "description": "Umfassende Trainingslösungen, die modernste Sportwissenschaft mit personalisiertem Coaching verbinden",
     "fatAnalysis": {
       "title": "Fettanalyse",
-      "description": "Körper­zusammen­setzungstests zur Verfolgung und Optimierung deiner Figur"
+      "description": "Eine schnelle Körperanalyse. Sie teilt dein Gewicht in Muskeln, Fett und Wasser auf – ideal für Body Recomposition: weniger Fett, mehr Muskeln."
     },
     "footballTraining": {
       "title": "Fußball­training",
@@ -117,7 +117,7 @@
     },
     "lactateTest": {
       "title": "Laktattest",
-      "description": "Miss deine anaerobe Schwelle zur Optimierung der Trainingsintensität"
+      "description": "Ein kurzer Stufentest mit kleinen Blutproben aus der Fingerkuppe. Er zeigt das Tempo, das du lange halten kannst. So hat jede Einheit die richtige Intensität."
     },
     "nutrition": {
       "title": "Ernährung",
@@ -129,11 +129,11 @@
     },
     "psychology": {
       "title": "Psycho­logie",
-      "description": "Mentales Training für Fokus, Selbstvertrauen und Wettkampfmentalität"
+      "description": "Praktisches Mentaltraining für Training und Spieltag. Du lernst einfache Routinen, die dich ruhig, fokussiert und selbstsicher halten."
     },
     "vo2Max": {
       "title": "VO2 Max",
-      "description": "Test der maximalen Sauerstoffverwertung"
+      "description": "Ein einfacher Test auf Laufband oder Rad in München Ost. Er zeigt, wie viel Sauerstoff dein Körper nutzen kann – also wie fit du wirklich bist und wo du ansetzen solltest."
     },
     "evaluation": {
       "title": "Leistungs­bewertung",
@@ -573,16 +573,16 @@
     "eliteFeedbackDesc": "Echtzeit-Coaching-Einblicke, die du remote nicht bekommst",
     "fullBodyWeightBenefits": "Hilft bei der Überwachung von Wachstum, Kraftzuwächsen und dem Gleichgewicht zwischen Muskeln und Fett.",
     "fullBodyWeightImpact": "Bietet eine Grundlage für die Anpassung von Trainingsbelastungen, Ernährung und Konditionsprogrammen.",
-    "lactateBenefits": "Bestimmt die anaerobe Schwelle und Ausdauerkapazität. Das Verständnis deiner Laktatschwelle ermöglicht eine präzise Identifizierung der Trainingszonen.",
-    "lactateImpact": "Passt die Konditionsintensität an, um Ausdauer zu maximieren, Ermüdung zu verzögern und die Erholung während intensiver Spiele zu verbessern.",
-    "fatBenefits": "Identifiziert überschüssiges Fett, das Geschwindigkeit verlangsamen, Ausdauer reduzieren und Agilität beeinträchtigen kann. Das Verständnis deiner Körper­zusammen­setzung hilft, den Fortschritt genauer zu verfolgen.",
-    "fatImpact": "Die Optimierung der Körper­zusammen­setzung verbessert Beschleunigung, Agilität, Ausdauer und allgemeine Energieeffizienz.",
-    "psychologyBenefits": "Verbessert Fokus, reduziert Stress und stärkt die Belastbarkeit unter Druck.",
-    "psychologyImpact": "Bessere Entscheidungsfindung, erhöhtes Selbstvertrauen und Beständigkeit im Training und Wettkampf.",
+    "lactateBenefits": "Der Test findet den Punkt, ab dem du schnell müde wirst. Wenn du ihn kennst, trainierst du im richtigen Tempo statt immer zu hart.",
+    "lactateImpact": "Du hältst länger durch, brichst am Ende nicht ein und erholst dich schneller. Die Leistungsdiagnostik in München-Trudering liefert dir die Zahlen dazu.",
+    "fatBenefits": "Zu viel Körperfett bremst dich und kostet Energie. Wir messen Muskeln und Fett getrennt. So siehst du Fortschritte, die die Waage verschweigt.",
+    "fatImpact": "Eine bessere Körperzusammensetzung bedeutet schnellere Sprints, leichtere Ausdauer und weniger Verletzungen. Wir messen regelmäßig nach, damit Ernährung und Training passen.",
+    "psychologyBenefits": "Du lernst, mit Nervosität umzugehen, 90 Minuten fokussiert zu bleiben und nach Fehlern schnell zurückzukommen. Einfache Werkzeuge für den Alltag.",
+    "psychologyImpact": "Klarere Entscheidungen unter Druck, stabileres Selbstvertrauen und konstantere Leistung im Training und im Spiel.",
     "performanceBenefits": "Entwickelt physische Fähigkeiten, die für Wettbewerbsleistung in allen Aspekten deines Sports benötigt werden.",
     "performanceImpactDesc": "Erhöht Beschleunigung, Höchstgeschwindigkeit, Ausdauer und allgemeine sportliche Leistung.",
-    "vo2Benefits": "Dein VO2 Max ist einer der stärksten Prädiktoren für Ausdauerleistung und allgemeine kardiovaskuläre Gesundheit.",
-    "vo2Impact": "Mit VO2 Max-Tests legen wir personalisierte Trainingszonen fest, die sicherstellen, dass du mit der richtigen Intensität für deine Ziele trainierst.",
+    "vo2Benefits": "Dein VO2max ist die beste Kennzahl für Ausdauer. Ein VO2max Test in München Ost zeigt, wie stark dein Motor heute ist. Du rätst nicht mehr, du trainierst mit klaren Zielen.",
+    "vo2Impact": "Du bekommst persönliche Herzfrequenzzonen. Lockere Tage bleiben locker, harte Tage wirken, und du erholst dich besser. Die meisten merken den Unterschied nach sechs bis acht Wochen.",
     "evaluationDescription": "Eine gründliche Erstbewertung, die dein aktuelles Fitnessniveau, Bewegungsqualität, körperliche Stärken und Schwächen sowie die allgemeine Trainingsbereitschaft beurteilt. Diese Bewertung bildet die Grundlage für ein personalisiertes Programm, das auf deine Ziele zugeschnitten ist.",
     "evaluationBenefits": "Identifiziert Muskelungleichgewichte, Bewegungseinschränkungen und Schwachstellen, bevor sie zu Verletzungen führen. Legt eine klare Basislinie fest, damit Fortschritte objektiv gemessen werden können. Hilft dabei, die richtige Trainingsintensität und Programmstruktur zu finden.",
     "evaluationImpact": "Eine ordentliche Bewertung stellt sicher, dass dein Trainingsplan auf genauen Daten basiert und nicht auf Vermutungen. Dies führt zu schnellerem Fortschritt, weniger Verletzungen und einem Programm, das sich mit deiner Entwicklung weiterentwickelt.",
