@@ -294,6 +294,7 @@ const Checkout = () => {
                         <Button
                           variant="ghost"
                           size="icon"
+                          aria-label={t("cart.removeItem", { name: item.name, defaultValue: `Remove ${item.name}` })}
                           onClick={() => removeItem(item.id)}
                           className="text-muted-foreground hover:text-destructive"
                         >

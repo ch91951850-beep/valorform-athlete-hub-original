@@ -81,20 +81,20 @@ ${messageValue}
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <div>
-        <label className="block text-sm font-medium text-foreground mb-2">{t("contactForm.name")} *</label>
-        <Input name="name" required className="bg-background border-border" />
+        <label htmlFor="cf-name" className="block text-sm font-medium text-foreground mb-2">{t("contactForm.name")} *</label>
+        <Input id="cf-name" name="name" required className="bg-background border-border" />
       </div>
       
       <div>
-        <label className="block text-sm font-medium text-foreground mb-2">{t("contactForm.email")} *</label>
-        <Input name="email" type="email" required className="bg-background border-border" />
+        <label htmlFor="cf-email" className="block text-sm font-medium text-foreground mb-2">{t("contactForm.email")} *</label>
+        <Input id="cf-email" name="email" type="email" required className="bg-background border-border" />
       </div>
 
       {showCategorySelection && (
         <div>
-          <label className="block text-sm font-medium text-foreground mb-2">{t("contactForm.interestedIn")} *</label>
+          <label htmlFor="cf-category" className="block text-sm font-medium text-foreground mb-2">{t("contactForm.interestedIn")} *</label>
           <Select name="category" required>
-            <SelectTrigger className="bg-background border-border">
+            <SelectTrigger id="cf-category" className="bg-background border-border">
               <SelectValue placeholder={t("contactForm.selectCategory")} />
             </SelectTrigger>
             <SelectContent>
@@ -107,9 +107,9 @@ ${messageValue}
       )}
       
       <div>
-        <label className="block text-sm font-medium text-foreground mb-2">{t("contactForm.language")} *</label>
+        <label htmlFor="cf-language" className="block text-sm font-medium text-foreground mb-2">{t("contactForm.language")} *</label>
         <Select name="language" required>
-          <SelectTrigger className="bg-background border-border">
+            <SelectTrigger id="cf-language" className="bg-background border-border">
             <SelectValue placeholder={t("contactForm.selectLanguage")} />
           </SelectTrigger>
           <SelectContent>
@@ -120,9 +120,9 @@ ${messageValue}
       </div>
       
       <div>
-        <label className="block text-sm font-medium text-foreground mb-2">{t("contactForm.trainingType")} *</label>
+        <label htmlFor="cf-trainingType" className="block text-sm font-medium text-foreground mb-2">{t("contactForm.trainingType")} *</label>
         <Select name="trainingType" required>
-          <SelectTrigger className="bg-background border-border">
+            <SelectTrigger id="cf-trainingType" className="bg-background border-border">
             <SelectValue placeholder={t("contactForm.selectTrainingType")} />
           </SelectTrigger>
           <SelectContent>
@@ -134,9 +134,9 @@ ${messageValue}
       
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium text-foreground mb-2">{t("contactForm.currentFrequency")} *</label>
+          <label htmlFor="cf-currentFrequency" className="block text-sm font-medium text-foreground mb-2">{t("contactForm.currentFrequency")} *</label>
           <Select name="currentFrequency" required>
-            <SelectTrigger className="bg-background border-border">
+            <SelectTrigger id="cf-currentFrequency" className="bg-background border-border">
               <SelectValue placeholder={t("contactForm.timesWeek")} />
             </SelectTrigger>
             <SelectContent>
@@ -150,9 +150,9 @@ ${messageValue}
         </div>
         
         <div>
-          <label className="block text-sm font-medium text-foreground mb-2">{t("contactForm.desiredFrequency")} *</label>
+          <label htmlFor="cf-desiredFrequency" className="block text-sm font-medium text-foreground mb-2">{t("contactForm.desiredFrequency")} *</label>
           <Select name="desiredFrequency" required>
-            <SelectTrigger className="bg-background border-border">
+            <SelectTrigger id="cf-desiredFrequency" className="bg-background border-border">
               <SelectValue placeholder={t("contactForm.timesWeek")} />
             </SelectTrigger>
             <SelectContent>
@@ -167,8 +167,9 @@ ${messageValue}
       </div>
       
       <div>
-        <label className="block text-sm font-medium text-foreground mb-2">{t("contactForm.whatImprove")} *</label>
+        <label htmlFor="cf-improvement" className="block text-sm font-medium text-foreground mb-2">{t("contactForm.whatImprove")} *</label>
         <Textarea 
+          id="cf-improvement"
           name="improvement"
           required 
           className="bg-background border-border min-h-24"
@@ -177,8 +178,9 @@ ${messageValue}
       </div>
       
       <div>
-        <label className="block text-sm font-medium text-foreground mb-2">{t("contactForm.whyImprove")} *</label>
+        <label htmlFor="cf-why" className="block text-sm font-medium text-foreground mb-2">{t("contactForm.whyImprove")} *</label>
         <Textarea 
+          id="cf-why"
           name="why"
           required 
           className="bg-background border-border min-h-24"
@@ -187,8 +189,9 @@ ${messageValue}
       </div>
       
       <div>
-        <label className="block text-sm font-medium text-foreground mb-2">{t("contactForm.subject")} *</label>
+        <label htmlFor="cf-subject" className="block text-sm font-medium text-foreground mb-2">{t("contactForm.subject")} *</label>
         <Input 
+          id="cf-subject"
           name="subject"
           required 
           className="bg-background border-border" 
@@ -197,8 +200,9 @@ ${messageValue}
       </div>
       
       <div>
-        <label className="block text-sm font-medium text-foreground mb-2">{t("contactForm.message")} *</label>
+        <label htmlFor="cf-message" className="block text-sm font-medium text-foreground mb-2">{t("contactForm.message")} *</label>
         <Textarea 
+          id="cf-message"
           name="message"
           required 
           className="bg-background border-border min-h-32"
