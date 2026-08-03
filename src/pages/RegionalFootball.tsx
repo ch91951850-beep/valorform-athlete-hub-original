@@ -32,7 +32,7 @@ const RegionalFootball = () => {
         </div>
         <div className="text-center bg-primary/10 p-8 rounded-xl border border-primary/20">
           <h3 className="text-2xl font-bold mb-4">Maximiere deinen Impact auf dem Spielfeld</h3>
-          <Button size="lg" className="bg-primary hover:bg-primary/90 text-white">Einzeltraining anfragen</Button>
+          <a href="/" className="inline-block bg-primary text-white font-bold px-8 py-3 rounded-lg shadow-md hover:bg-primary/90 transition-colors">Einzeltraining anfragen</a>
         </div>
       </main>
       <Footer />
