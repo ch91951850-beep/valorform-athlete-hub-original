@@ -1,3 +1,4 @@
+<Route path="/football-performance" element={<FootballPerformance />} />
 import RegionalAthletic from "./RegionalAthletic";
 import RegionalFootball from "./RegionalFootball";
 import RegionalNutrition from "./RegionalNutrition";

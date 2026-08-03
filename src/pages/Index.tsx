@@ -165,7 +165,34 @@ const Index = () => {
           </p>
           
           <div className="relative z-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-5">
-            {/* Our Mission Card */}
+            {/* Professional E-E-A-T Trust Metrics Grid */}
+<section className="py-12 border-t border-b border-border/60 bg-muted/20 my-16">
+  <div className="container mx-auto max-w-5xl px-4">
+    <h3 className="text-sm font-semibold tracking-wider text-muted-foreground uppercase text-center mb-8">
+      Wissenschaftliche Qualifikationen & Akkreditierungen
+    </h3>
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      <div className="p-4 bg-card rounded-xl border border-border shadow-sm">
+        <div className="text-primary text-xl font-bold mb-1">M.Sc. / B.Sc.</div>
+        <p className="text-xs text-muted-foreground font-medium">Sportwissenschaften / Trainingswissenschaft</p>
+      </div>
+      <div className="p-4 bg-card rounded-xl border border-border shadow-sm">
+        <div className="text-primary text-xl font-bold mb-1">Zertifiziert</div>
+        <p className="text-xs text-muted-foreground font-medium">Leistungsdiagnostik & Ausdauerexperte</p>
+      </div>
+      <div className="p-4 bg-card rounded-xl border border-border shadow-sm">
+        <div className="text-primary text-xl font-bold mb-1">A-Lizenz</div>
+        <p className="text-xs text-muted-foreground font-medium">Athletiktraining & Performance Coaching</p>
+      </div>
+      <div className="p-4 bg-card rounded-xl border border-border shadow-sm">
+        <div className="text-primary text-xl font-bold mb-1">DGE Standards</div>
+        <p className="text-xs text-muted-foreground font-medium">Zertifizierte Sporternährungs-Beratung</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+			{/* Our Mission Card */}
             <Card className="group bg-gradient-to-br from-card via-card/80 to-primary/5 border-border/30 hover:border-primary/50 transition-all duration-500 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-1 overflow-hidden relative">
               <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary/50 via-primary to-primary/50" />
