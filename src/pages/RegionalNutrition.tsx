@@ -1,8 +1,8 @@
 import { useParams } from "react-router-dom";
-import { HAAR_RADIUS_GEMEINDEN } from "@/data/locationsData";
-import { Navigation } from "@/components/Navigation";
-import { Footer } from "@/components/Footer";
-import { SEO } from "@/components/SEO";
+import { HAAR_RADIUS_GEMEINDEN } from "@../data/locationsData";
+import { Navigation } from "@../components/Navigation";
+import { Footer } from "@../components/Footer";
+import { SEO } from "@../components/SEO";
 
 const RegionalNutrition = () => {
   const { locationSlug } = useParams<{ locationSlug: string }>();
