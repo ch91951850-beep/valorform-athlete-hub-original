@@ -12,7 +12,7 @@ const RegionalNutrition = () => {
     <div className="min-h-screen bg-background">
       <SEO 
         title={`Sporternährungscoaching ${loc.name} | Ernährungsplan | Valorform`}
-        description={`Personalisiertes Sporternährungscoaching für Athleten in ${loc.name}. Wissenschaftlich fundierte Pläne zur Regeneration & Fettverbrennung.`}
+        description={`Personalisiertes Sporternährungscoaching für Athleten in ${loc.name}.`}
         path={`/nutrition-coaching/${loc.slug}`}
       />
       <Navigation />
@@ -25,7 +25,7 @@ const RegionalNutrition = () => {
         </p>
         <div className="text-center bg-card p-8 rounded-xl border border-border">
           <h3 className="text-2xl font-bold mb-4">Optimiere deine Stoffwechselprozesse datenbasiert</h3>
-          <a href="/" className="inline-block bg-primary text-white font-bold px-8 py-3 rounded-lg shadow-md hover:bg-primary/90 transition-colors">Ernährungs-Checkup vereinbaren</a>
+          <a href="/" className="inline-block bg-primary text-white font-bold px-8 py-3 rounded-lg shadow-md hover:bg-primary/90 transition-colors duration-200">Ernährungs-Checkup vereinbaren</a>
         </div>
       </main>
       <Footer />
@@ -34,4 +34,3 @@ const RegionalNutrition = () => {
 };
 
 export default RegionalNutrition;
-
