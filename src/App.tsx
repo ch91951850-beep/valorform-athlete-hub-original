@@ -1,6 +1,6 @@
-import RegionalAthletic from "./pages/RegionalAthletic";
-import RegionalFootball from "./pages/RegionalFootball";
-import RegionalNutrition from "./pages/RegionalNutrition";
+import RegionalAthletic from "./RegionalAthletic";
+import RegionalFootball from "./RegionalFootball";
+import RegionalNutrition from "./RegionalNutrition";
 import { useEffect, lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
