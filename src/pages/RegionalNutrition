@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 
 const RegionalNutrition = () => {
   const { locationSlug } = useParams<{ locationSlug: string }>();
-  const loc = HAAR_RADIUS_GEMEINDEN.find(g => g.slug === locationSlug) || HAAR_RADIUS_GEMEINDEN[0];
+  const loc = HAAR_RADIUS_GEMEINDEN.find(g => g.slug === locationSlug) || HAAR_RADIUS_GEMEINDEN;
 
   return (
     <div className="min-h-screen bg-background">
