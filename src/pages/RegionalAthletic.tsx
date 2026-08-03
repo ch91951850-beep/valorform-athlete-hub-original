@@ -3,7 +3,6 @@ import { HAAR_RADIUS_GEMEINDEN } from "@/data/locationsData";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { SEO } from "@/components/SEO";
-import { Button } from "@/components/ui/button";
 
 const RegionalAthletic = () => {
   const { locationSlug } = useParams<{ locationSlug: string }>();
@@ -39,7 +38,7 @@ const RegionalAthletic = () => {
         </section>
         <div className="text-center bg-accent/10 p-8 rounded-xl border border-accent/20">
           <h3 className="text-2xl font-bold mb-4">Bringe deine Performance auf das nächste Level</h3>
-          <Button size="lg">Jetzt kostenlose Leistungsanalyse buchen</Button>
+            <a href="/" className="inline-block bg-primary text-white font-bold px-8 py-3 rounded-lg shadow-md hover:bg-primary/90 transition-colors">Jetzt kostenlose Leistungsanalyse buchen</a>
         </div>
       </main>
       <Footer />
