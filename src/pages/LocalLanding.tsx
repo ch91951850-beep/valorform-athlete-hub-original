@@ -94,6 +94,21 @@ export default function LocalLanding({ slug }: { slug: LocalSlug }) {
       },
       url: `https://valorform.com${path}`,
     },
+    ...MAIN_SERVICES.map((s) => ({
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: `${t(s.nameKey)} — ${neighborhood}`,
+      serviceType: s.serviceType,
+      url: `https://valorform.com${s.path}`,
+      provider: { "@type": "LocalBusiness", name: "Valorform", url: "https://valorform.com/" },
+      areaServed: {
+        "@type": "GeoCircle",
+        geoMidpoint: { "@type": "GeoCoordinates", latitude: 48.1246, longitude: 11.6905 },
+        geoRadius: "20000",
+        name: `${neighborhood}, Munich`,
+      },
+      description: t(`localLanding.${s.descKey}`, { location: neighborhood }),
+    })),
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
@@ -103,6 +118,7 @@ export default function LocalLanding({ slug }: { slug: LocalSlug }) {
       ],
     },
   ];
+
 
   return (
     <div className="min-h-screen bg-background">
