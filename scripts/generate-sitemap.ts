@@ -103,27 +103,41 @@ const entries: SitemapEntry[] = [
   { path: "/cookies", changefreq: "yearly", priority: "0.3" },
 ];
 
+/**
+ * Locale-aware output: all four languages (DE / EN / PL / NL) are served from
+ * the same URL through client-side i18n, so every entry carries a
+ * self-referencing xhtml:link set. Self-referencing annotations are reciprocal
+ * by definition, which keeps Search Console free of "missing return link"
+ * errors while still telling Google the URL is language-agnostic.
+ */
+const HREFLANGS = ["en", "de", "pl", "nl", "x-default"];
+
 function generateSitemap(list: SitemapEntry[]) {
-  const urls = list.map((e) =>
-    [
+  const urls = list.map((e) => {
+    const loc = `${BASE_URL}${e.path}`;
+    return [
       `  <url>`,
-      `    <loc>${BASE_URL}${e.path}</loc>`,
+      `    <loc>${loc}</loc>`,
+      ...HREFLANGS.map(
+        (l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${loc}" />`,
+      ),
       e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
       e.priority ? `    <priority>${e.priority}</priority>` : null,
       `  </url>`,
     ]
       .filter(Boolean)
-      .join("\n"),
-  );
+      .join("\n");
+  });
 
   return [
     `<?xml version="1.0" encoding="UTF-8"?>`,
-    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">`,
     ...urls,
     `</urlset>`,
     ``,
   ].join("\n");
 }
+
 
 writeFileSync(resolve("public/sitemap.xml"), generateSitemap(entries));
 console.log(`sitemap.xml written (${entries.length} entries)`);
