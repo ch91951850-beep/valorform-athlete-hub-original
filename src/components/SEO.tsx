@@ -5,10 +5,12 @@ interface SEOProps {
   title: string;
   description: string;
   path?: string;
+  ogType?: string;
+  noindex?: boolean;
   jsonLd?: any;
 }
 
-export const SEO = ({ title, description, path, jsonLd }: SEOProps) => {
+export const SEO = ({ title, description, path, ogType = "website", noindex = false, jsonLd }: SEOProps) => {
   const location = useLocation();
 
   useEffect(() => {
@@ -34,7 +36,28 @@ export const SEO = ({ title, description, path, jsonLd }: SEOProps) => {
       script.innerHTML = JSON.stringify(jsonLd);
       document.head.appendChild(script);
     }
-  }, [title, description, jsonLd]);
+    let ogTypeMeta = document.querySelector('meta[property="og:type"]');
+    if (!ogTypeMeta) {
+      ogTypeMeta = document.createElement('meta');
+      ogTypeMeta.setAttribute('property', 'og:type');
+      document.head.appendChild(ogTypeMeta);
+    }
+    ogTypeMeta.setAttribute('content', ogType);
+
+    let robots = document.querySelector('meta[name="robots"]');
+    if (noindex) {
+      if (!robots) {
+        robots = document.createElement('meta');
+        robots.setAttribute('name', 'robots');
+        document.head.appendChild(robots);
+      }
+      robots.setAttribute('content', 'noindex, nofollow');
+    } else if (robots) {
+      robots.remove();
+    }
+  }, [title, description, jsonLd, ogType, noindex]);
 
   return null;
 };
+
+export default SEO;
