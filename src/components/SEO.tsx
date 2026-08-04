@@ -35,7 +35,16 @@ export const SEO = ({ title, description, path, ogType = "website", jsonLd }: SE
       script.innerHTML = JSON.stringify(jsonLd);
       document.head.appendChild(script);
     }
-  }, [title, description, jsonLd]);
+    let ogTypeMeta = document.querySelector('meta[property="og:type"]');
+    if (!ogTypeMeta) {
+      ogTypeMeta = document.createElement('meta');
+      ogTypeMeta.setAttribute('property', 'og:type');
+      document.head.appendChild(ogTypeMeta);
+    }
+    ogTypeMeta.setAttribute('content', ogType);
+  }, [title, description, jsonLd, ogType]);
 
   return null;
 };
+
+export default SEO;
