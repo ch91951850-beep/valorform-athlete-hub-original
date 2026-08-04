@@ -160,7 +160,7 @@ export const Navigation = () => {
                   </NavigationMenuTrigger>
                   <NavigationMenuContent>
                     <div className="grid w-[420px] gap-1 p-4">
-                      <p className="px-2 pb-2 text-xs uppercase tracking-wider text-muted-foreground">Primary services</p>
+                      <p className="px-2 pb-2 text-xs uppercase tracking-wider text-muted-foreground">{t("nav.primaryServices")}</p>
                       {primaryServices.map((s) => (
                         <NavigationMenuLink key={s.path} asChild>
                           <Link to={s.path} className="block px-4 py-2 rounded-md hover:bg-muted transition-colors text-foreground font-medium">
@@ -169,7 +169,7 @@ export const Navigation = () => {
                         </NavigationMenuLink>
                       ))}
                       <div className="border-t border-border mt-2 pt-2">
-                        <p className="px-2 pb-2 text-xs uppercase tracking-wider text-muted-foreground">All services</p>
+                        <p className="px-2 pb-2 text-xs uppercase tracking-wider text-muted-foreground">{t("nav.allServices")}</p>
                         {services.map((service) => (
                           <NavigationMenuLink key={service.titleKey} asChild>
                             <Link to={service.path} className="block px-4 py-2 rounded-md hover:bg-muted transition-colors text-foreground text-sm">
