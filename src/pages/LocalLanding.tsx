@@ -33,6 +33,33 @@ export const LOCAL_PAGE_KEYS: Record<LocalSlug, string> = {
   "personal-trainer-muenchen-ost": "trainerEast",
 };
 
+/**
+ * The three core offerings surfaced on every local landing page so
+ * "<service> + <location>" and "<service> near me" queries within the
+ * ~20 km Munich-East radius land on a page that actually answers them.
+ */
+export const MAIN_SERVICES = [
+  {
+    nameKey: "services.athleticTraining",
+    descKey: "svcAthletic",
+    path: "/categories/athletic-training",
+    serviceType: "Athletic Performance Training",
+  },
+  {
+    nameKey: "services.footballTraining",
+    descKey: "svcFootball",
+    path: "/services/football-training",
+    serviceType: "Football Coaching",
+  },
+  {
+    nameKey: "services.nutrition",
+    descKey: "svcNutrition",
+    path: "/services/nutrition",
+    serviceType: "Sports Nutrition Coaching",
+  },
+] as const;
+
+
 const BODY: Record<LocalSlug, string[]> = {
   "leistungsdiagnostik-trudering": [
     "Trudering ist einer der aktivsten Stadtteile im Münchner Osten: Läufer trainieren im Truderinger Wald, Amateurfußballer bei den lokalen Vereinen, und viele Berufstätige suchen einen wissenschaftlichen Zugang zu ihrem Training. Genau hier setzt unsere Leistungsdiagnostik an. In einem einzigen Termin messen wir deine maximale Sauerstoffaufnahme (VO2max), deine Laktatschwellen und deine Körperzusammensetzung — und übersetzen die Daten in konkrete, individuelle Trainingsbereiche.",
