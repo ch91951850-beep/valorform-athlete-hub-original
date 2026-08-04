@@ -59,14 +59,16 @@ export const Navigation = () => {
   useEffect(() => { setMobileMenuOpen(false); }, [location.pathname]);
 
 
-  // SEO-prioritized primary services dropdown — keyword-conscious labels first
+  // SEO-prioritized primary services dropdown — keyword-conscious, localized labels
   const primaryServices = [
-    { title: "Personal Training", path: "/services/personal-training" },
-    { title: "Sports Nutrition", path: "/services/sports-nutrition" },
-    { title: "Athletic Training", path: "/services/athletic-performance" },
-    { title: "Football Training", path: "/services/football-training" },
-    { title: "Areas of Expertise", path: "/areas-of-expertise" },
+    { title: t("nav.personalTraining"), path: "/services/personal-training" },
+    { title: t("nav.sportsNutrition"), path: "/services/sports-nutrition" },
+    { title: t("nav.athleticTraining"), path: "/services/athletic-performance" },
+    { title: t("services.footballTraining"), path: "/services/football-training" },
+    { title: t("services.performanceDiagnostic"), path: "/services/performance-diagnostic" },
+    { title: t("nav.whatAreWeDoing"), path: "/areas-of-expertise" },
   ];
+
 
   const services = [
     { titleKey: "services.athleticTraining", path: "/categories/athletic-training" },
