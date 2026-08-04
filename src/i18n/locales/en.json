@@ -14,7 +14,12 @@
     "dashboard": "Dashboard",
     "settings": "Settings",
     "myAccount": "My Account",
-    "tools": "Tools & Calculators"
+    "tools": "Tools & Calculators",
+    "primaryServices": "Primary services",
+    "allServices": "All services",
+    "personalTraining": "Personal Training",
+    "sportsNutrition": "Sports Nutrition",
+    "athleticTraining": "Athletic Training"
   },
   "services": {
     "athleticTraining": "Athletic Individual Coaching",
@@ -2145,7 +2150,14 @@
         "faq3q": "Can I start as a complete beginner?",
         "faq3a": "Yes. Every plan is tailored to your current fitness level, your experience and your goals."
       }
-    }
+    },
+    "servicesTitle": "Our main services in {{location}}",
+    "servicesIntro": "Athletic training, football training and sports nutrition — delivered in {{location}} and everywhere within a 20 km radius of Munich East. Searching for “personal trainer near me” or “football training {{location}}”? You are in the right place.",
+    "servicesCta": "View service",
+    "svcAthletic": "Athletic training in {{location}}: endurance, strength, speed and running technique built on tested VO2 max and lactate zones.",
+    "svcFootball": "Football training in {{location}}: sprint, agility, finishing and repeated-sprint endurance for amateur and ambitious players.",
+    "svcNutrition": "Sports nutrition in {{location}}: fuelling, body recomposition and recovery plans matched to your training load.",
+    "radiusNote": "In-person coaching across Munich East and the surrounding communities within roughly 20 km — including Trudering, Riem, Haar, Vaterstetten, Ottobrunn, Kirchheim and Poing."
   },
   "blog": {
     "metaTitle": "Training & Nutrition Resources | Valorform Munich",

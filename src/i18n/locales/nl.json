@@ -14,7 +14,12 @@
     "dashboard": "Dashboard",
     "settings": "Instellingen",
     "myAccount": "Mijn account",
-    "tools": "Tools & calculators"
+    "tools": "Tools & calculators",
+    "primaryServices": "Belangrijkste diensten",
+    "allServices": "Alle diensten",
+    "personalTraining": "Personal training",
+    "sportsNutrition": "Sportvoeding",
+    "athleticTraining": "Atletiektraining"
   },
   "services": {
     "athleticTraining": "Atletiektraining",
@@ -2145,7 +2150,14 @@
         "faq3q": "Kan ik als beginner meteen starten?",
         "faq3a": "Ja. Elk plan wordt afgestemd op jouw huidige niveau, ervaring en doelen."
       }
-    }
+    },
+    "servicesTitle": "Onze belangrijkste diensten in {{location}}",
+    "servicesIntro": "Atletiektraining, voetbaltraining en sportvoeding — in {{location}} en overal binnen een straal van 20 km rond Oost-München. Zoek je “personal trainer bij mij in de buurt” of “voetbaltraining {{location}}”? Dan ben je hier goed.",
+    "servicesCta": "Bekijk dienst",
+    "svcAthletic": "Atletiektraining in {{location}}: uithoudingsvermogen, kracht, snelheid en looptechniek op basis van geteste VO2max- en lactaatzones.",
+    "svcFootball": "Voetbaltraining in {{location}}: sprint, wendbaarheid, afwerking en herhaald sprintvermogen voor amateurs en ambitieuze spelers.",
+    "svcNutrition": "Sportvoeding in {{location}}: energie-inname, lichaamsrecompositie en herstel afgestemd op je trainingsbelasting.",
+    "radiusNote": "Persoonlijke coaching in Oost-München en de omliggende gemeenten binnen ongeveer 20 km — waaronder Trudering, Riem, Haar, Vaterstetten, Ottobrunn, Kirchheim en Poing."
   },
   "blog": {
     "metaTitle": "Trainings- en voedingsgidsen | Valorform München",

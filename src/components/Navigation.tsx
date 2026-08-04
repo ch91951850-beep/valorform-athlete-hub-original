@@ -59,14 +59,16 @@ export const Navigation = () => {
   useEffect(() => { setMobileMenuOpen(false); }, [location.pathname]);
 
 
-  // SEO-prioritized primary services dropdown — keyword-conscious labels first
+  // SEO-prioritized primary services dropdown — keyword-conscious, localized labels
   const primaryServices = [
-    { title: "Personal Training", path: "/services/personal-training" },
-    { title: "Sports Nutrition", path: "/services/sports-nutrition" },
-    { title: "Athletic Training", path: "/services/athletic-performance" },
-    { title: "Football Training", path: "/services/football-training" },
-    { title: "Areas of Expertise", path: "/areas-of-expertise" },
+    { title: t("nav.personalTraining"), path: "/services/personal-training" },
+    { title: t("nav.sportsNutrition"), path: "/services/sports-nutrition" },
+    { title: t("nav.athleticTraining"), path: "/services/athletic-performance" },
+    { title: t("services.footballTraining"), path: "/services/football-training" },
+    { title: t("services.performanceDiagnostic"), path: "/services/performance-diagnostic" },
+    { title: t("nav.whatAreWeDoing"), path: "/areas-of-expertise" },
   ];
+
 
   const services = [
     { titleKey: "services.athleticTraining", path: "/categories/athletic-training" },
@@ -158,7 +160,7 @@ export const Navigation = () => {
                   </NavigationMenuTrigger>
                   <NavigationMenuContent>
                     <div className="grid w-[420px] gap-1 p-4">
-                      <p className="px-2 pb-2 text-xs uppercase tracking-wider text-muted-foreground">Primary services</p>
+                      <p className="px-2 pb-2 text-xs uppercase tracking-wider text-muted-foreground">{t("nav.primaryServices")}</p>
                       {primaryServices.map((s) => (
                         <NavigationMenuLink key={s.path} asChild>
                           <Link to={s.path} className="block px-4 py-2 rounded-md hover:bg-muted transition-colors text-foreground font-medium">
@@ -167,7 +169,7 @@ export const Navigation = () => {
                         </NavigationMenuLink>
                       ))}
                       <div className="border-t border-border mt-2 pt-2">
-                        <p className="px-2 pb-2 text-xs uppercase tracking-wider text-muted-foreground">All services</p>
+                        <p className="px-2 pb-2 text-xs uppercase tracking-wider text-muted-foreground">{t("nav.allServices")}</p>
                         {services.map((service) => (
                           <NavigationMenuLink key={service.titleKey} asChild>
                             <Link to={service.path} className="block px-4 py-2 rounded-md hover:bg-muted transition-colors text-foreground text-sm">

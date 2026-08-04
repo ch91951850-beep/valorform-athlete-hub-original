@@ -33,6 +33,33 @@ export const LOCAL_PAGE_KEYS: Record<LocalSlug, string> = {
   "personal-trainer-muenchen-ost": "trainerEast",
 };
 
+/**
+ * The three core offerings surfaced on every local landing page so
+ * "<service> + <location>" and "<service> near me" queries within the
+ * ~20 km Munich-East radius land on a page that actually answers them.
+ */
+export const MAIN_SERVICES = [
+  {
+    nameKey: "services.athleticTraining",
+    descKey: "svcAthletic",
+    path: "/categories/athletic-training",
+    serviceType: "Athletic Performance Training",
+  },
+  {
+    nameKey: "services.footballTraining",
+    descKey: "svcFootball",
+    path: "/services/football-training",
+    serviceType: "Football Coaching",
+  },
+  {
+    nameKey: "services.nutrition",
+    descKey: "svcNutrition",
+    path: "/services/nutrition",
+    serviceType: "Sports Nutrition Coaching",
+  },
+] as const;
+
+
 const BODY: Record<LocalSlug, string[]> = {
   "leistungsdiagnostik-trudering": [
     "Trudering ist einer der aktivsten Stadtteile im Münchner Osten: Läufer trainieren im Truderinger Wald, Amateurfußballer bei den lokalen Vereinen, und viele Berufstätige suchen einen wissenschaftlichen Zugang zu ihrem Training. Genau hier setzt unsere Leistungsdiagnostik an. In einem einzigen Termin messen wir deine maximale Sauerstoffaufnahme (VO2max), deine Laktatschwellen und deine Körperzusammensetzung — und übersetzen die Daten in konkrete, individuelle Trainingsbereiche.",
@@ -94,6 +121,21 @@ export default function LocalLanding({ slug }: { slug: LocalSlug }) {
       },
       url: `https://valorform.com${path}`,
     },
+    ...MAIN_SERVICES.map((s) => ({
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: `${t(s.nameKey)} — ${neighborhood}`,
+      serviceType: s.serviceType,
+      url: `https://valorform.com${s.path}`,
+      provider: { "@type": "LocalBusiness", name: "Valorform", url: "https://valorform.com/" },
+      areaServed: {
+        "@type": "GeoCircle",
+        geoMidpoint: { "@type": "GeoCoordinates", latitude: 48.1246, longitude: 11.6905 },
+        geoRadius: "20000",
+        name: `${neighborhood}, Munich`,
+      },
+      description: t(`localLanding.${s.descKey}`, { location: neighborhood }),
+    })),
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
@@ -103,6 +145,7 @@ export default function LocalLanding({ slug }: { slug: LocalSlug }) {
       ],
     },
   ];
+
 
   return (
     <div className="min-h-screen bg-background">
@@ -129,6 +172,35 @@ export default function LocalLanding({ slug }: { slug: LocalSlug }) {
               ))}
             </CardContent>
           </Card>
+
+          <section aria-labelledby={`${slug}-services`} className="mb-10">
+            <h2 id={`${slug}-services`} className="text-2xl md:text-3xl font-bold text-foreground mb-3">
+              {t("localLanding.servicesTitle", { location: neighborhood })}
+            </h2>
+            <p className="text-muted-foreground mb-6">
+              {t("localLanding.servicesIntro", { location: neighborhood })}
+            </p>
+            <div className="grid gap-4 md:grid-cols-3">
+              {MAIN_SERVICES.map((s) => (
+                <Card key={s.path} className="bg-card border-border h-full">
+                  <CardContent className="p-6 flex flex-col h-full">
+                    <h3 className="text-lg font-bold text-foreground mb-2">
+                      {t(s.nameKey)} — {neighborhood}
+                    </h3>
+                    <p className="text-sm text-muted-foreground mb-4 flex-1">
+                      {t(`localLanding.${s.descKey}`, { location: neighborhood })}
+                    </p>
+                    <Button asChild variant="outline" size="sm" className="w-full">
+                      <Link to={s.path}>{t("localLanding.servicesCta")}</Link>
+                    </Button>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+            <p className="text-sm text-muted-foreground mt-4">{t("localLanding.radiusNote")}</p>
+          </section>
+
+
 
           <div className="flex flex-wrap gap-3 mb-10">
             <Button asChild size="lg">

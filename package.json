@@ -13,12 +13,15 @@
     "test:watch": "vitest",
     "i18n:check": "bunx tsx scripts/i18n-check.ts",
     "mobile:check": "node scripts/mobile-regression.mjs",
-    "ci:check": "bun run i18n:check && bun run seo:scan-de && bun run i18n:coverage && bun run test",
+    "ci:check": "bun run i18n:check && bun run i18n:verify && bun run seo:scan-de && bun run i18n:coverage && bun run sitemap && bun run sitemap:validate && bun run test",
     "predev": "bunx tsx scripts/generate-sitemap.ts",
     "prebuild": "bunx tsx scripts/generate-sitemap.ts",
     "sitemap": "bunx tsx scripts/generate-sitemap.ts",
     "seo:scan-de": "bunx tsx scripts/scan-hardcoded-german.ts",
-    "i18n:coverage": "bunx tsx scripts/localization-coverage.ts"
+    "i18n:coverage": "bunx tsx scripts/localization-coverage.ts",
+    "i18n:verify": "bunx tsx scripts/i18n-verify.ts",
+    "sitemap:validate": "bunx tsx scripts/validate-sitemap.ts",
+    "health:check": "bunx tsx scripts/health-check.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

@@ -14,7 +14,12 @@
     "dashboard": "Panel",
     "settings": "Ustawienia",
     "myAccount": "Moje konto",
-    "tools": "Narzędzia i kalkulatory"
+    "tools": "Narzędzia i kalkulatory",
+    "primaryServices": "Główne usługi",
+    "allServices": "Wszystkie usługi",
+    "personalTraining": "Trening personalny",
+    "sportsNutrition": "Żywienie sportowe",
+    "athleticTraining": "Trening atletyczny"
   },
   "services": {
     "athleticTraining": "Trening atletyczny",
@@ -2145,7 +2150,14 @@
         "faq3q": "Czy mogę zacząć jako początkujący?",
         "faq3a": "Tak. Każdy plan dopasowujemy do Twojego obecnego poziomu, doświadczenia i celów."
       }
-    }
+    },
+    "servicesTitle": "Nasze główne usługi w {{location}}",
+    "servicesIntro": "Trening atletyczny, trening piłkarski i żywienie sportowe — w {{location}} i w całym promieniu 20 km wokół wschodniego Monachium. Szukasz „trener personalny w pobliżu” albo „trening piłkarski {{location}}”? Trafiłeś idealnie.",
+    "servicesCta": "Zobacz usługę",
+    "svcAthletic": "Trening atletyczny w {{location}}: wytrzymałość, siła, szybkość i technika biegu w oparciu o zmierzone strefy VO2max i mleczanowe.",
+    "svcFootball": "Trening piłkarski w {{location}}: przyspieszenie, zwinność, wykończenie akcji i wytrzymałość sprinterska dla amatorów i ambitnych zawodników.",
+    "svcNutrition": "Żywienie sportowe w {{location}}: energia, rekompozycja sylwetki i regeneracja dopasowane do obciążeń treningowych.",
+    "radiusNote": "Treningi stacjonarne we wschodnim Monachium i okolicznych gminach w promieniu około 20 km — m.in. Trudering, Riem, Haar, Vaterstetten, Ottobrunn, Kirchheim i Poing."
   },
   "blog": {
     "metaTitle": "Poradniki treningowe i żywieniowe | Valorform Monachium",

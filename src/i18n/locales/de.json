@@ -14,7 +14,12 @@
     "dashboard": "Dashboard",
     "settings": "Einstellungen",
     "myAccount": "Mein Konto",
-    "tools": "Tools & Rechner"
+    "tools": "Tools & Rechner",
+    "primaryServices": "Hauptleistungen",
+    "allServices": "Alle Leistungen",
+    "personalTraining": "Personal Training",
+    "sportsNutrition": "Sporternährung",
+    "athleticTraining": "Athletiktraining"
   },
   "services": {
     "athleticTraining": "Athletiktraining",
@@ -2145,7 +2150,14 @@
         "faq3q": "Kann ich als Anfänger direkt starten?",
         "faq3a": "Ja. Jeder Plan wird an dein aktuelles Leistungsniveau, deine Erfahrung und deine Ziele individuell angepasst."
       }
-    }
+    },
+    "servicesTitle": "Unsere Hauptleistungen in {{location}}",
+    "servicesIntro": "Athletiktraining, Fußballtraining und Sporternährung — in {{location}} und im gesamten Umkreis von 20 km rund um München Ost. Du suchst „Personal Trainer in meiner Nähe“ oder „Fußballtraining {{location}}“? Dann bist du hier richtig.",
+    "servicesCta": "Leistung ansehen",
+    "svcAthletic": "Athletiktraining in {{location}}: Ausdauer, Kraft, Schnelligkeit und Lauftechnik auf Basis getesteter VO2max- und Laktatzonen.",
+    "svcFootball": "Fußballtraining in {{location}}: Antritt, Agilität, Abschluss und wiederholte Sprintausdauer für Amateure und ambitionierte Spieler.",
+    "svcNutrition": "Sporternährung in {{location}}: Energieversorgung, Körperrekomposition und Regeneration passend zu deiner Trainingsbelastung.",
+    "radiusNote": "Persönliches Coaching im Münchner Osten und in den Gemeinden im Umkreis von rund 20 km — darunter Trudering, Riem, Haar, Vaterstetten, Ottobrunn, Kirchheim und Poing."
   },
   "blog": {
     "metaTitle": "Training & Ernährung: Ratgeber | Valorform München",

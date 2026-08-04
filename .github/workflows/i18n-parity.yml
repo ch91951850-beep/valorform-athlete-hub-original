@@ -38,6 +38,12 @@ jobs:
       - name: Localization coverage report (local landing pages)
         run: bun run i18n:coverage
 
+      - name: Language purity (no wrong-language strings)
+        run: bun run i18n:verify
+
+      - name: Sitemap + robots validation
+        run: bun run sitemap && bun run sitemap:validate
+
       - name: Vitest — i18n + SEO regression subset
         run: bunx vitest run src/test/i18n-parity.test.ts src/test/seo.i18n.test.ts src/test/seo.regression.test.tsx src/test/seo.services.completeness.test.ts src/test/localLanding.i18n.test.tsx
 
