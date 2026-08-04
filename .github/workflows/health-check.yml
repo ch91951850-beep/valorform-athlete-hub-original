@@ -1,0 +1,27 @@
+name: Production health-check
+
+# Verifies that valorform.com actually mounts (not just returns HTTP 200) on
+# every key route and in DE / EN / PL / NL. A failure sends the standard
+# GitHub Actions failure notification e-mail.
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch: {}
+  workflow_call: {}
+
+jobs:
+  health-check:
+    name: Key routes + locales load
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - name: Health-check production
+        env:
+          HEALTHCHECK_BASE_URL: https://valorform.com
+        run: bun run health:check
