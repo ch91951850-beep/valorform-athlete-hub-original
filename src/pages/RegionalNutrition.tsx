@@ -1,4 +1,3 @@
-var _s = $RefreshSig$();
 import { useParams } from "react-router-dom";
 import { HAAR_RADIUS_GEMEINDEN } from "@/data/locationsData";
 import { Navigation } from "@/components/Navigation";
