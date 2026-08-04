@@ -14,7 +14,12 @@
     "dashboard": "Panel",
     "settings": "Ustawienia",
     "myAccount": "Moje konto",
-    "tools": "Narzędzia i kalkulatory"
+    "tools": "Narzędzia i kalkulatory",
+    "primaryServices": "Główne usługi",
+    "allServices": "Wszystkie usługi",
+    "personalTraining": "Trening personalny",
+    "sportsNutrition": "Żywienie sportowe",
+    "athleticTraining": "Trening atletyczny"
   },
   "services": {
     "athleticTraining": "Trening atletyczny",

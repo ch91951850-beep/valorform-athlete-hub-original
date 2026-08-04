@@ -14,7 +14,12 @@
     "dashboard": "Dashboard",
     "settings": "Einstellungen",
     "myAccount": "Mein Konto",
-    "tools": "Tools & Rechner"
+    "tools": "Tools & Rechner",
+    "primaryServices": "Hauptleistungen",
+    "allServices": "Alle Leistungen",
+    "personalTraining": "Personal Training",
+    "sportsNutrition": "Sporternährung",
+    "athleticTraining": "Athletiktraining"
   },
   "services": {
     "athleticTraining": "Athletiktraining",

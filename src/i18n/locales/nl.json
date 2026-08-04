@@ -14,7 +14,12 @@
     "dashboard": "Dashboard",
     "settings": "Instellingen",
     "myAccount": "Mijn account",
-    "tools": "Tools & calculators"
+    "tools": "Tools & calculators",
+    "primaryServices": "Belangrijkste diensten",
+    "allServices": "Alle diensten",
+    "personalTraining": "Personal training",
+    "sportsNutrition": "Sportvoeding",
+    "athleticTraining": "Atletiektraining"
   },
   "services": {
     "athleticTraining": "Atletiektraining",

@@ -14,7 +14,12 @@
     "dashboard": "Dashboard",
     "settings": "Settings",
     "myAccount": "My Account",
-    "tools": "Tools & Calculators"
+    "tools": "Tools & Calculators",
+    "primaryServices": "Primary services",
+    "allServices": "All services",
+    "personalTraining": "Personal Training",
+    "sportsNutrition": "Sports Nutrition",
+    "athleticTraining": "Athletic Training"
   },
   "services": {
     "athleticTraining": "Athletic Individual Coaching",
