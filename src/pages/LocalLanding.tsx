@@ -173,6 +173,35 @@ export default function LocalLanding({ slug }: { slug: LocalSlug }) {
             </CardContent>
           </Card>
 
+          <section aria-labelledby={`${slug}-services`} className="mb-10">
+            <h2 id={`${slug}-services`} className="text-2xl md:text-3xl font-bold text-foreground mb-3">
+              {t("localLanding.servicesTitle", { location: neighborhood })}
+            </h2>
+            <p className="text-muted-foreground mb-6">
+              {t("localLanding.servicesIntro", { location: neighborhood })}
+            </p>
+            <div className="grid gap-4 md:grid-cols-3">
+              {MAIN_SERVICES.map((s) => (
+                <Card key={s.path} className="bg-card border-border h-full">
+                  <CardContent className="p-6 flex flex-col h-full">
+                    <h3 className="text-lg font-bold text-foreground mb-2">
+                      {t(s.nameKey)} — {neighborhood}
+                    </h3>
+                    <p className="text-sm text-muted-foreground mb-4 flex-1">
+                      {t(`localLanding.${s.descKey}`, { location: neighborhood })}
+                    </p>
+                    <Button asChild variant="outline" size="sm" className="w-full">
+                      <Link to={s.path}>{t("localLanding.servicesCta")}</Link>
+                    </Button>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+            <p className="text-sm text-muted-foreground mt-4">{t("localLanding.radiusNote")}</p>
+          </section>
+
+
+
           <div className="flex flex-wrap gap-3 mb-10">
             <Button asChild size="lg">
               <Link to="/#contact">{t("localLanding.ctaConsult")}</Link>
