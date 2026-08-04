@@ -6,10 +6,11 @@ interface SEOProps {
   description: string;
   path?: string;
   ogType?: string;
+  noindex?: boolean;
   jsonLd?: any;
 }
 
-export const SEO = ({ title, description, path, ogType = "website", jsonLd }: SEOProps) => {
+export const SEO = ({ title, description, path, ogType = "website", noindex = false, jsonLd }: SEOProps) => {
   const location = useLocation();
 
   useEffect(() => {
@@ -42,7 +43,19 @@ export const SEO = ({ title, description, path, ogType = "website", jsonLd }: SE
       document.head.appendChild(ogTypeMeta);
     }
     ogTypeMeta.setAttribute('content', ogType);
-  }, [title, description, jsonLd, ogType]);
+
+    let robots = document.querySelector('meta[name="robots"]');
+    if (noindex) {
+      if (!robots) {
+        robots = document.createElement('meta');
+        robots.setAttribute('name', 'robots');
+        document.head.appendChild(robots);
+      }
+      robots.setAttribute('content', 'noindex, nofollow');
+    } else if (robots) {
+      robots.remove();
+    }
+  }, [title, description, jsonLd, ogType, noindex]);
 
   return null;
 };
