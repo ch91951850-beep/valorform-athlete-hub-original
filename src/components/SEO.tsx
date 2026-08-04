@@ -80,7 +80,7 @@ export const SEO = ({ title, description, path, ogType = "website", noindex = fa
     } else if (robots) {
       robots.remove();
     }
-  }, [title, description, jsonLd, ogType, noindex]);
+  }, [title, description, jsonLd, ogType, noindex, path, location.pathname]);
 
   return null;
 };
