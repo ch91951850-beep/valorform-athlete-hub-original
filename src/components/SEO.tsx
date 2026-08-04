@@ -5,10 +5,11 @@ interface SEOProps {
   title: string;
   description: string;
   path?: string;
+  ogType?: string;
   jsonLd?: any;
 }
 
-export const SEO = ({ title, description, path, jsonLd }: SEOProps) => {
+export const SEO = ({ title, description, path, ogType = "website", jsonLd }: SEOProps) => {
   const location = useLocation();
 
   useEffect(() => {
