@@ -36,13 +36,38 @@ export const SEO = ({ title, description, path, ogType = "website", noindex = fa
       script.innerHTML = JSON.stringify(jsonLd);
       document.head.appendChild(script);
     }
-    let ogTypeMeta = document.querySelector('meta[property="og:type"]');
-    if (!ogTypeMeta) {
-      ogTypeMeta = document.createElement('meta');
-      ogTypeMeta.setAttribute('property', 'og:type');
-      document.head.appendChild(ogTypeMeta);
+    const SITE = "https://valorform.com";
+    const routePath = path ?? location.pathname;
+    const url = `${SITE}${routePath}`;
+
+    const setMeta = (attr: "name" | "property", key: string, value: string) => {
+      let el = document.head.querySelector(`meta[${attr}="${key}"]`);
+      if (!el) {
+        el = document.createElement("meta");
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.setAttribute("content", value);
+    };
+
+    // Self-referential canonical
+    let canonical = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.setAttribute("rel", "canonical");
+      document.head.appendChild(canonical);
     }
-    ogTypeMeta.setAttribute('content', ogType);
+    canonical.setAttribute("href", url);
+
+    setMeta("property", "og:type", ogType);
+    setMeta("property", "og:url", url);
+    setMeta("property", "og:title", title);
+    setMeta("property", "og:description", description);
+    setMeta("property", "og:site_name", "Valorform");
+    setMeta("name", "twitter:card", "summary_large_image");
+    setMeta("name", "twitter:title", title);
+    setMeta("name", "twitter:description", description);
+
 
     let robots = document.querySelector('meta[name="robots"]');
     if (noindex) {
