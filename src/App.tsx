@@ -285,6 +285,15 @@ const App = () => (
                   <Route path="/athletic-training/:locationSlug" element={<RegionalAthletic />} />
                   <Route path="/football-training/:locationSlug" element={<RegionalFootball />} />
                   <Route path="/nutrition-coaching/:locationSlug" element={<RegionalNutrition />} />
+                  {/* Common paths people/crawlers guess — redirect instead of 404 */}
+                  <Route path="/about" element={<Navigate to="/areas-of-expertise" replace />} />
+                  <Route path="/about-us" element={<Navigate to="/areas-of-expertise" replace />} />
+                  <Route path="/services" element={<Navigate to="/areas-of-expertise" replace />} />
+                  <Route path="/pricing" element={<Navigate to="/view-plans" replace />} />
+                  <Route path="/prices" element={<Navigate to="/view-plans" replace />} />
+                  <Route path="/plans" element={<Navigate to="/view-plans" replace />} />
+                  <Route path="/contact" element={<Navigate to="/?scroll=contact" replace />} />
+
 
                   <Route path="*" element={<NotFound />} />
                 </Routes>

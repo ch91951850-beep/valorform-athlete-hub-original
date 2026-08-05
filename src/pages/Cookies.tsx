@@ -37,9 +37,9 @@ const Cookies = () => {
             <CardContent className="p-8">
               <div className="space-y-6">
                 <div>
-                  <h2 className="text-2xl font-bold mb-4 text-primary">{t("cookies.whatAreCookies.title")}</h2>
+                  <h2 className="text-2xl font-bold mb-4 text-primary">{t("cookies.whatAreCookies")}</h2>
                   <p className="text-muted-foreground leading-relaxed">
-                    {t("cookies.whatAreCookies.text")}
+                    {t("cookies.whatAreCookiesText")}
                   </p>
                 </div>
 
