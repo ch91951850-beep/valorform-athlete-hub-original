@@ -83,6 +83,15 @@ All colors MUST be HSL.
     hyphens: auto;
   }
 
+  /* Dutch: never break words with a hyphen — wrap whole words instead. */
+  html[lang="nl"] body,
+  html[lang="nl"] h1, html[lang="nl"] h2, html[lang="nl"] h3,
+  html[lang="nl"] h4, html[lang="nl"] h5, html[lang="nl"] h6,
+  html[lang="nl"] p, html[lang="nl"] li, html[lang="nl"] a, html[lang="nl"] span {
+    -webkit-hyphens: none;
+    hyphens: none;
+  }
+
 
   #root, main, section, article {
     max-width: 100%;

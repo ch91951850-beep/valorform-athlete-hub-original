@@ -118,7 +118,7 @@ const Index = () => {
             height={384}
             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 object-contain opacity-10 pointer-events-none mix-blend-lighten"
           />
-          <h1 className="text-[clamp(1.6rem,7.2vw,2.75rem)] sm:text-5xl md:text-8xl leading-tight [hyphens:none] [text-wrap:balance] break-words max-w-[22ch] sm:max-w-none mx-auto font-bold text-foreground mb-6 animate-in fade-in duration-1000">
+          <h1 className="text-[clamp(1.35rem,6.2vw,2.75rem)] sm:text-5xl md:text-8xl leading-tight [hyphens:none] [-webkit-hyphens:none] [text-wrap:balance] [overflow-wrap:normal] [word-break:keep-all] max-w-[24ch] sm:max-w-none mx-auto font-bold text-foreground mb-6 animate-in fade-in duration-1000">
             {t('hero.title').split('\n').map((line, i) => (
               <span key={i}>
                 {i > 0 ? <br className="hidden md:inline" /> : null}
@@ -242,8 +242,8 @@ const Index = () => {
             </Card>
           </div>
           <div className="mt-16 max-w-4xl mx-auto text-center px-2">
-            <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-4 break-words hyphens-auto">{t('whoWeAre.aboutHeading')}</h3>
-            <p className="text-muted-foreground leading-relaxed text-sm md:text-lg break-words hyphens-auto text-left md:text-center">
+            <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-4 [hyphens:none] [-webkit-hyphens:none] [overflow-wrap:break-word]">{t('whoWeAre.aboutHeading')}</h3>
+            <p className="text-muted-foreground leading-relaxed text-sm md:text-lg [hyphens:none] [-webkit-hyphens:none] [overflow-wrap:break-word] text-left md:text-center">
               {t('whoWeAre.aboutBody')}
             </p>
           </div>
