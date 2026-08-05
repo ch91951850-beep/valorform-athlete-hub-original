@@ -242,8 +242,8 @@ const Index = () => {
             </Card>
           </div>
           <div className="mt-16 max-w-4xl mx-auto text-center px-2">
-            <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-4 break-words hyphens-auto">{t('whoWeAre.aboutHeading')}</h3>
-            <p className="text-muted-foreground leading-relaxed text-sm md:text-lg break-words hyphens-auto text-left md:text-center">
+            <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-4 [hyphens:none] [-webkit-hyphens:none] [overflow-wrap:break-word]">{t('whoWeAre.aboutHeading')}</h3>
+            <p className="text-muted-foreground leading-relaxed text-sm md:text-lg [hyphens:none] [-webkit-hyphens:none] [overflow-wrap:break-word] text-left md:text-center">
               {t('whoWeAre.aboutBody')}
             </p>
           </div>
