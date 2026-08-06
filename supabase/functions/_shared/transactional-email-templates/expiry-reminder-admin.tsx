@@ -50,6 +50,6 @@ export const template = {
   subject: (d: Record<string, unknown>) => `Expiry in 7d: ${(d?.customerEmail as string) || 'client'} — ${(d?.planName as string) || ''}`.trim(),
   displayName: 'Expiry reminder (admin)',
   mandatory: true,
-  to: 'startupidea2026@gmail.com',
+  to: 'plan-expiry@valorform.com',
   previewData: { customerEmail: 'client@example.com', customerName: 'Alex', planName: 'Elite Pack 2', expiresOn: new Date(Date.now() + 7 * 86400000).toISOString() },
 } satisfies TemplateEntry
