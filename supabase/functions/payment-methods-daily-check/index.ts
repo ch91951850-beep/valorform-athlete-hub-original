@@ -112,7 +112,7 @@ Deno.serve(async (req) => {
       await admin.functions.invoke("send-transactional-email", {
         body: {
           templateName: "payment-methods-alert",
-          recipientEmail: "startupidea2026@gmail.com",
+          recipientEmail: "failed@valorform.com",
           idempotencyKey: `pm-alert-${today}-${disabled.map(d => d.method).join("_")}`,
           templateData: { mode, disabled, all, dashboardUrl: "https://valorform.com/admin" },
         },
