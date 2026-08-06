@@ -86,7 +86,7 @@ export const template = {
   },
   displayName: 'Plan-switch failure alert (admin)',
   mandatory: true,
-  to: 'startupidea2026@gmail.com',
+  to: 'failed@valorform.com',
   previewData: {
     subscriptionId: 'sub_xxx',
     originalPriceId: 'price_xxx',
