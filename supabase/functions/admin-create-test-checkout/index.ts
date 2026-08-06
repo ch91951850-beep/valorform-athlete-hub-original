@@ -5,7 +5,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0?target=denonext";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 
-const ADMIN_EMAIL = "startupidea2026@gmail.com";
+const ADMIN_EMAIL = "admin@valorform.com";
 
 const ALLOWED_ORIGINS = [
   "https://xlsfqlezabkohyqoutac.lovableproject.com",
