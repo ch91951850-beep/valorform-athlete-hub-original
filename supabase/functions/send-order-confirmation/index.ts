@@ -6,7 +6,7 @@ import { orderConfirmation, normalizeLang, dateLocale } from "../_shared/email-i
 const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
-const ADMIN_EMAIL = "startupidea2026@gmail.com";
+const ADMIN_EMAIL = "admin@valorform.com";
 
 // Comprehensive HTML escape function
 function escapeHtml(text: string): string {
