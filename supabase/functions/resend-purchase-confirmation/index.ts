@@ -22,7 +22,7 @@ const corsFor = (origin: string | null) => ({
 })
 
 const RATE_LIMIT_MS = 5 * 60 * 1000
-const ADMIN_EMAIL = 'startupidea2026@gmail.com'
+const ADMIN_EMAIL = 'admin@valorform.com'
 
 function fmtMoney(cents: number, currency: string) {
   try { return new Intl.NumberFormat('en-GB', { style: 'currency', currency: currency.toUpperCase() }).format(cents / 100) }
