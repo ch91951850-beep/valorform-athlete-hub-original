@@ -86,7 +86,7 @@ export const template = {
   subject: (d: Record<string, unknown>) => `Renewal: ${(d?.customerEmail as string) || 'client'} — ${(d?.total as string) || ''}`.trim(),
   displayName: 'Subscription renewal (admin)',
   mandatory: true,
-  to: 'startupidea2026@gmail.com',
+  to: 'renewal@valorform.com',
   previewData: {
     customerEmail: 'client@example.com',
     customerName: 'Alex',
