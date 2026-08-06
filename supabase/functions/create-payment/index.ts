@@ -33,7 +33,7 @@ const getCorsHeaders = (origin: string | null) => {
 const maskEmail = (e: string) => (e?.includes("@") ? e.replace(/(.{2})(.*)(@.*)/, "$1***$3") : "[invalid]");
 const log = (s: string, d?: unknown) => console.log(`[CREATE-PAYMENT] ${s}${d ? ` ${JSON.stringify(d)}` : ""}`);
 const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
-const ADMIN_EMAIL = "startupidea2026@gmail.com";
+const ADMIN_EMAIL = "admin@valorform.com";
 
 interface ItemIn {
   priceId: string;
