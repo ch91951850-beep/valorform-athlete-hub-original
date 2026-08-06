@@ -155,7 +155,7 @@ const AdminOrdersLog = () => {
                     )}
                     {filtered.map((r) => {
                       const clientLog = emails[`${r.user_email}|purchase-receipt-client`];
-                      const adminLog = emails[`startupidea2026@gmail.com|purchase-receipt-admin`];
+                      const adminLog = emails[`receipt@valorfom.com|purchase-receipt-admin`];
                       return (
                         <TableRow key={r.id}>
                           <TableCell className="font-mono text-xs">
