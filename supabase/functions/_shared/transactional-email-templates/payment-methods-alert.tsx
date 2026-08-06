@@ -62,7 +62,7 @@ export const template = {
   },
   displayName: 'Payment methods alert (admin)',
   mandatory: true,
-  to: 'startupidea2026@gmail.com',
+  to: 'payment-issue-alert@gmail.com',
   previewData: {
     mode: 'live',
     disabled: [{ method: 'PayPal', enabled: false, detail: 'Not enabled — turn it on in Stripe Dashboard.' }],
