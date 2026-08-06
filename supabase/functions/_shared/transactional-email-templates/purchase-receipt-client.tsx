@@ -253,7 +253,7 @@ const Email = ({
               Valorform © {new Date().getFullYear()} · Performance training, periodised &amp; personal.
             </Text>
             <Text style={{ ...footerMeta, marginTop: '4px' }}>
-              Questions? Reply to this email or write to <Link href="mailto:inquiry@valorform.com" style={{ color: C.accent, fontWeight: 600 }}>inquiry@valorform.com</Link>
+              Questions? Wwrite to <Link href="mailto:support@valorform.com" style={{ color: C.accent, fontWeight: 600 }}>support@valorform.com</Link>
             </Text>
           </Section>
         </Container>
