@@ -176,7 +176,7 @@ Deno.serve(async (req) => {
     page.drawText(fmtMoney(Number(purchase.amount_cents) || 0, purchase.currency), { x: 495, y, size: 14, font: fontBold, color: orange })
 
     // Footer
-    page.drawText('Valorform • Reply to startupidea2026@gmail.com for questions about this invoice.',
+    page.drawText('Valorform • Reply to inquiry@valorform.com for questions about this invoice.',
       { x: 40, y: 60, size: 9, font, color: muted })
     page.drawText('Thank you for training with us.', { x: 40, y: 46, size: 9, font, color: muted })
 
