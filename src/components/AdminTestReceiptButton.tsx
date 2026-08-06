@@ -42,7 +42,7 @@ export const AdminTestReceiptButton = () => {
       </CardHeader>
       <CardContent className="space-y-3">
         <p className="text-sm text-muted-foreground">
-          Sends a sample purchase-receipt-admin email to <strong>startupidea2026@gmail.com</strong> with
+          Sends a sample purchase-receipt-admin email to <strong>emailcheck@valorform.com</strong> with
           the client's name, email and phone so you can verify the confirmation flow works end-to-end.
         </p>
         <div className="grid sm:grid-cols-3 gap-2">
