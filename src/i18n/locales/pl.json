@@ -143,7 +143,31 @@
     "evaluation": {
       "title": "Ocena",
       "description": "Kompleksowa wstępna ocena twojego poziomu sprawności i wydolności"
-    }
+    },
+    "h1": "Nasze obszary specjalizacji",
+    "athleticTraining": {
+      "title": "Trening atletyczny",
+      "description": "Trening wydolnościowy niezależny od dyscypliny — szybkość, moc, zwinność i kondycja. Solo, w duecie lub trio."
+    },
+    "pillars": {
+      "personal": {
+        "title": "Trening personalny i fizjologia",
+        "desc": "Trening personalny jeden na jeden w Monachium oparty na fizjologii, biomechanice i progresji obciążeń."
+      },
+      "athletic": {
+        "title": "Wydolność atletyczna i testy",
+        "desc": "Próg mleczanowy, VO₂ max i skład ciała przełożone na mierzalne przyrosty formy."
+      },
+      "football": {
+        "title": "Elitarny trening piłkarski",
+        "desc": "Kondycja piłkarska, szybkość, zwinność i coaching pod pozycję dla ambitnych zawodników."
+      },
+      "nutrition": {
+        "title": "Doradztwo żywieniowe w sporcie",
+        "desc": "Precyzyjne żywienie sportowe dopasowane do obciążeń treningowych, składu ciała i celów wydolnościowych."
+      }
+    },
+    "allServices": "Wszystkie usługi"
   },
   "faq": {
     "title": "Najczęstsze Pytania",

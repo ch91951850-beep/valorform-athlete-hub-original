@@ -143,7 +143,31 @@
     "evaluation": {
       "title": "Leistungs­bewertung",
       "description": "Umfassende Erstbewertung deines Fitness- und Leistungsniveaus"
-    }
+    },
+    "h1": "Unsere Fachgebiete",
+    "athleticTraining": {
+      "title": "Athletiktraining",
+      "description": "Sportartübergreifendes Leistungstraining — Schnelligkeit, Kraft, Agilität und Kondition. Einzel, zu zweit oder zu dritt."
+    },
+    "pillars": {
+      "personal": {
+        "title": "Personal Training & Physiologie",
+        "desc": "Eins-zu-eins Personal Training in München auf Basis von Physiologie, Biomechanik und progressiver Belastungssteigerung."
+      },
+      "athletic": {
+        "title": "Athletische Leistung & Diagnostik",
+        "desc": "Laktatschwelle, VO₂ max und Körperzusammensetzung – Messwerte, die zu messbaren Leistungssprüngen werden."
+      },
+      "football": {
+        "title": "Elite-Fußballtraining",
+        "desc": "Fußballspezifische Kondition, Schnelligkeit, Agilität und positionsbezogenes Coaching für ambitionierte Spieler."
+      },
+      "nutrition": {
+        "title": "Sporternährungsberatung",
+        "desc": "Präzise Sporternährung, abgestimmt auf Trainingsbelastung, Körperzusammensetzung und deine Leistungsziele."
+      }
+    },
+    "allServices": "Alle Leistungen"
   },
   "faq": {
     "title": "Häufige Fragen",
