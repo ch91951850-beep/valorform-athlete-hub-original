@@ -42,7 +42,7 @@ export const TeamTrainingRequestForm = ({ open, onOpenChange }: TeamTrainingRequ
       `Components: ${formData.components}`
     );
     
-    window.location.href = `mailto:startupidea2026@gmail.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:teamtraininginquiry@valorform.com?subject=${subject}&body=${body}`;
     
     toast({
       title: t("teamTraining.requestSent"),
