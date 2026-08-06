@@ -65,7 +65,7 @@ serve(async (req) => {
     const sendUrl = `${supaUrl}/functions/v1/send-transactional-email`;
     const payload = {
       templateName: "purchase-receipt-admin",
-      recipientEmail: "startupidea2026@gmail.com",
+      recipientEmail: "emailcheck@valorform.com",
       idempotencyKey: `admin-receipt-test-${stamp}`,
       templateData: {
         customerEmail: body.customerEmail || "test.client@example.com",
