@@ -181,7 +181,7 @@ export const template = {
   },
   displayName: 'Purchase receipt (admin)',
   mandatory: true,
-  to: 'startupidea2026@gmail.com',
+  to: 'receipt@valorform.com',
   previewData: {
     customerEmail: 'client@example.com',
     customerName: 'Alex Sample',
