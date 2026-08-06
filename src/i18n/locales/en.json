@@ -143,7 +143,31 @@
     "evaluation": {
       "title": "Performance Assessment",
       "description": "Training and performance assessment, movement screening, goals/needs analysis and individual recommendations"
-    }
+    },
+    "h1": "Our Areas of Expertise",
+    "athleticTraining": {
+      "title": "Athletic Training",
+      "description": "Sport-agnostic performance training — speed, power, agility and conditioning. Solo, dual or trio."
+    },
+    "pillars": {
+      "personal": {
+        "title": "Personal Training & Physiology",
+        "desc": "One-on-one personal training in Munich grounded in physiology, biomechanics and progressive overload."
+      },
+      "athletic": {
+        "title": "Athletic Performance & Testing",
+        "desc": "Lactate threshold, VO₂ max and body composition testing turned into measurable performance gains."
+      },
+      "football": {
+        "title": "Elite Football Training",
+        "desc": "Football-specific conditioning, speed, agility and position-based coaching for serious players."
+      },
+      "nutrition": {
+        "title": "Sports Nutrition Advice",
+        "desc": "Precision sports nutrition aligned with your training load, body composition and performance goals."
+      }
+    },
+    "allServices": "All services"
   },
   "faq": {
     "title": "FAQs",
@@ -1130,7 +1154,11 @@
     "formSubmitted": "Form submitted!",
     "emailClientOpen": "Your email client should open shortly.",
     "error": "Error",
-    "noLinksAllowed": "Links are not allowed in the contact form."
+    "noLinksAllowed": "Links are not allowed in the contact form.",
+    "addDetails": "Add training details (optional)",
+    "hideDetails": "Hide training details",
+    "optional": "optional",
+    "step1Hint": "Just 4 quick fields — add training details only if you want a faster, more precise reply."
   },
   "newsletter": {
     "title": "Newsletter",

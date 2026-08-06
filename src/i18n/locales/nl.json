@@ -143,7 +143,31 @@
     "evaluation": {
       "title": "Evaluatie",
       "description": "Uitgebreide initiële beoordeling van je fitness- en prestatieniveau"
-    }
+    },
+    "h1": "Onze expertisegebieden",
+    "athleticTraining": {
+      "title": "Atletische training",
+      "description": "Sportonafhankelijke prestatietraining — snelheid, kracht, wendbaarheid en conditie. Solo, duo of trio."
+    },
+    "pillars": {
+      "personal": {
+        "title": "Personal training & fysiologie",
+        "desc": "Een-op-een personal training in München op basis van fysiologie, biomechanica en progressieve belasting."
+      },
+      "athletic": {
+        "title": "Atletische prestaties & testen",
+        "desc": "Lactaatdrempel, VO₂ max en lichaamssamenstelling omgezet in meetbare prestatiewinst."
+      },
+      "football": {
+        "title": "Elite voetbaltraining",
+        "desc": "Voetbalspecifieke conditie, snelheid, wendbaarheid en positiegerichte coaching voor serieuze spelers."
+      },
+      "nutrition": {
+        "title": "Sportvoedingsadvies",
+        "desc": "Precieze sportvoeding afgestemd op je trainingsbelasting, lichaamssamenstelling en prestatiedoelen."
+      }
+    },
+    "allServices": "Alle diensten"
   },
   "faq": {
     "title": "Veelgestelde Vragen",
@@ -1119,7 +1143,11 @@
     "formSubmitted": "Formulier verzonden!",
     "emailClientOpen": "Je e-mailprogramma zou binnenkort moeten openen.",
     "error": "Fout",
-    "noLinksAllowed": "Links zijn niet toegestaan in het contactformulier."
+    "noLinksAllowed": "Links zijn niet toegestaan in het contactformulier.",
+    "addDetails": "Trainingsdetails toevoegen (optioneel)",
+    "hideDetails": "Trainingsdetails verbergen",
+    "optional": "optioneel",
+    "step1Hint": "Slechts 4 korte velden — voeg trainingsdetails toe als je een sneller, preciezer antwoord wilt."
   },
   "supportChat": {
     "title": "AI Ondersteuning",

@@ -10,9 +10,9 @@ import { SeoLongform } from "@/components/SeoLongform";
 const WhatAreWeDoing = () => {
   const { t } = useTranslation();
 
-  type ServiceCard = { titleKey?: string; descKey?: string; title?: string; description?: string; path: string; icon: string };
+  type ServiceCard = { titleKey: string; descKey: string; path: string; icon: string };
   const services: ServiceCard[] = [
-    { title: "Athletic Training", path: "/categories/athletic-training", description: "Sport-agnostic performance training — speed, power, agility and conditioning. Solo, dual or trio.", icon: "🏃" },
+    { titleKey: "whatWeDo.athleticTraining.title", path: "/categories/athletic-training", descKey: "whatWeDo.athleticTraining.description", icon: "🏃" },
     { titleKey: "whatWeDo.evaluation.title", path: "/services/evaluation", descKey: "whatWeDo.evaluation.description", icon: "📋" },
     { titleKey: "whatWeDo.fatAnalysis.title", path: "/services/fat-analysis", descKey: "whatWeDo.fatAnalysis.description", icon: "⚖️" },
     { titleKey: "whatWeDo.footballTraining.title", path: "/services/football-training", descKey: "whatWeDo.footballTraining.description", icon: "⚽" },
@@ -24,8 +24,8 @@ const WhatAreWeDoing = () => {
     { titleKey: "whatWeDo.psychology.title", path: "/services/psychology", descKey: "whatWeDo.psychology.description", icon: "🧠" },
     { titleKey: "whatWeDo.vo2Max.title", path: "/services/vo2-max", descKey: "whatWeDo.vo2Max.description", icon: "💨" },
   ].sort((a, b) => {
-    const an = (a.title ?? t(a.titleKey!)) as string;
-    const bn = (b.title ?? t(b.titleKey!)) as string;
+    const an = t(a.titleKey) as string;
+    const bn = t(b.titleKey) as string;
     return an.localeCompare(bn);
   });
 
@@ -53,8 +53,8 @@ const WhatAreWeDoing = () => {
   const servicesJsonLd = services.map((s) => ({
     "@context": "https://schema.org",
     "@type": "Service",
-    name: s.title ?? t(s.titleKey!),
-    description: s.description ?? t(s.descKey!),
+    name: t(s.titleKey) as string,
+    description: t(s.descKey) as string,
     url: `https://valorform.com${s.path}`,
     provider: { "@type": "Organization", name: "Valorform" },
   }));
@@ -89,38 +89,38 @@ const WhatAreWeDoing = () => {
             <Link to="/services/gym-training" className="block">
               <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 h-full">
                 <CardContent className="p-6">
-                  <h2 className="text-2xl font-bold mb-3 text-primary">Personal Training &amp; Physiology</h2>
-                  <p className="text-sm text-muted-foreground">One-on-one personal training in Munich grounded in physiology, biomechanics and progressive overload.</p>
+                  <h2 className="text-2xl font-bold mb-3 text-primary">{t("whatWeDo.pillars.personal.title")}</h2>
+                  <p className="text-sm text-muted-foreground">{t("whatWeDo.pillars.personal.desc")}</p>
                 </CardContent>
               </Card>
             </Link>
             <Link to="/categories/athletic-training" className="block">
               <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 h-full">
                 <CardContent className="p-6">
-                  <h2 className="text-2xl font-bold mb-3 text-primary">Athletic Performance &amp; Testing</h2>
-                  <p className="text-sm text-muted-foreground">Lactate threshold, VO₂ max and body composition testing turned into measurable performance gains.</p>
+                  <h2 className="text-2xl font-bold mb-3 text-primary">{t("whatWeDo.pillars.athletic.title")}</h2>
+                  <p className="text-sm text-muted-foreground">{t("whatWeDo.pillars.athletic.desc")}</p>
                 </CardContent>
               </Card>
             </Link>
             <Link to="/services/football-training" className="block">
               <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 h-full">
                 <CardContent className="p-6">
-                  <h2 className="text-2xl font-bold mb-3 text-primary">Elite Football Training</h2>
-                  <p className="text-sm text-muted-foreground">Football-specific conditioning, speed, agility and position-based coaching for serious players.</p>
+                  <h2 className="text-2xl font-bold mb-3 text-primary">{t("whatWeDo.pillars.football.title")}</h2>
+                  <p className="text-sm text-muted-foreground">{t("whatWeDo.pillars.football.desc")}</p>
                 </CardContent>
               </Card>
             </Link>
             <Link to="/services/nutrition" className="block">
               <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 h-full">
                 <CardContent className="p-6">
-                  <h2 className="text-2xl font-bold mb-3 text-primary">Sports Nutrition Advice</h2>
-                  <p className="text-sm text-muted-foreground">Precision sports nutrition aligned with your training load, body composition and performance goals.</p>
+                  <h2 className="text-2xl font-bold mb-3 text-primary">{t("whatWeDo.pillars.nutrition.title")}</h2>
+                  <p className="text-sm text-muted-foreground">{t("whatWeDo.pillars.nutrition.desc")}</p>
                 </CardContent>
               </Card>
             </Link>
           </section>
 
-          <h2 className="sr-only">All services</h2>
+          <h2 className="sr-only">{t("whatWeDo.allServices")}</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {services.map((service) => (
               <Link key={service.path} to={service.path} onClick={() => window.scrollTo(0, 0)}>
@@ -130,9 +130,9 @@ const WhatAreWeDoing = () => {
                       <span className="text-2xl" aria-hidden="true">{service.icon}</span>
                     </div>
                     <h3 className="text-xl font-bold mb-3 text-foreground group-hover:text-primary transition-colors">
-                      {service.title ?? t(service.titleKey!)}
+                      {t(service.titleKey)}
                     </h3>
-                    <p className="text-sm text-muted-foreground">{service.description ?? t(service.descKey!)}</p>
+                    <p className="text-sm text-muted-foreground">{t(service.descKey)}</p>
                   </CardContent>
                 </Card>
               </Link>
