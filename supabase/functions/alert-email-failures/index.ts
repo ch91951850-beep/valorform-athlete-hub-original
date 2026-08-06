@@ -1,12 +1,12 @@
 // alert-email-failures
 // Cron-driven: scans email_send_log for recent failed/bounced/complained
-// deliveries (last 30 min), emails an aggregated alert to startupidea2026@gmail.com,
+// deliveries (last 30 min), emails an aggregated alert to failed@valorform.com,
 // and records each alerted message_id in email_failure_alerts so the same
 // failure isn't re-alerted on every cron tick.
 
 import { createClient } from 'npm:@supabase/supabase-js@2'
 
-const ADMIN_EMAIL = 'startupidea2026@gmail.com'
+const ADMIN_EMAIL = 'admin@valorform.com'
 const FAILURE_STATUSES = ['dlq', 'bounced', 'complained', 'failed']
 
 const cors = {
