@@ -75,7 +75,7 @@ serve(async (req) => {
     const { error: insertErr } = await admin.from("price_audit_alerts").insert(rows);
     if (insertErr) console.error("insert price_audit_alerts failed", insertErr);
 
-    const adminEmail = body.adminEmail || "startupidea2026@gmail.com";
+    const adminEmail = body.adminEmail || "failed@valorform.com";
     let emailed = false;
     try {
       const { error: emailErr } = await admin.functions.invoke("send-transactional-email", {
