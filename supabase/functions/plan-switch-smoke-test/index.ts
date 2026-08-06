@@ -168,7 +168,7 @@ serve(async (req) => {
         await admin.functions.invoke("send-transactional-email", {
           body: {
             templateName: "plan-switch-failure-alert",
-            recipientEmail: "startupidea2026@gmail.com",
+            recipientEmail: "failed@valorform.com",
             idempotencyKey: `plan-switch-fail-${sub.id}-${Date.now()}`,
             templateData: {
               subscriptionId: sub.id,
