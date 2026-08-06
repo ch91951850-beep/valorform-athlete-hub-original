@@ -12,7 +12,7 @@ const WhatAreWeDoing = () => {
 
   type ServiceCard = { titleKey?: string; descKey?: string; title?: string; description?: string; path: string; icon: string };
   const services: ServiceCard[] = [
-    { title: "Athletic Training", path: "/categories/athletic-training", description: "Sport-agnostic performance training — speed, power, agility and conditioning. Solo, dual or trio.", icon: "🏃" },
+    { titleKey: "whatWeDo.athleticTraining.title", path: "/categories/athletic-training", descKey: "whatWeDo.athleticTraining.description", icon: "🏃" },
     { titleKey: "whatWeDo.evaluation.title", path: "/services/evaluation", descKey: "whatWeDo.evaluation.description", icon: "📋" },
     { titleKey: "whatWeDo.fatAnalysis.title", path: "/services/fat-analysis", descKey: "whatWeDo.fatAnalysis.description", icon: "⚖️" },
     { titleKey: "whatWeDo.footballTraining.title", path: "/services/football-training", descKey: "whatWeDo.footballTraining.description", icon: "⚽" },
