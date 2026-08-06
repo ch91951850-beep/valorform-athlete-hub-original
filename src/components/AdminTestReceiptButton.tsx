@@ -23,7 +23,7 @@ export const AdminTestReceiptButton = () => {
       });
       if (error) throw error;
       setResult({ ok: !!data.ok, status: data.status, idempotencyKey: data.idempotencyKey });
-      if (data.ok) toast.success("Test confirmation email queued to startupidea2026@gmail.com");
+      if (data.ok) toast.success("Test confirmation email queued to emailcheck@valorform.com");
       else toast.error(`Send returned ${data.status}`);
     } catch (e) {
       console.error(e);
