@@ -105,7 +105,7 @@ export const template = {
   },
   displayName: 'Payment methods changed (immediate)',
   mandatory: true,
-  to: 'startupidea2026@gmail.com',
+  to: 'change@valorform.com',
   previewData: {
     mode: 'live',
     changes: [{ method: 'PayPal', before: 'disabled', after: 'enabled' }],
