@@ -10,7 +10,7 @@ import { SeoLongform } from "@/components/SeoLongform";
 const WhatAreWeDoing = () => {
   const { t } = useTranslation();
 
-  type ServiceCard = { titleKey?: string; descKey?: string; title?: string; description?: string; path: string; icon: string };
+  type ServiceCard = { titleKey: string; descKey: string; path: string; icon: string };
   const services: ServiceCard[] = [
     { titleKey: "whatWeDo.athleticTraining.title", path: "/categories/athletic-training", descKey: "whatWeDo.athleticTraining.description", icon: "🏃" },
     { titleKey: "whatWeDo.evaluation.title", path: "/services/evaluation", descKey: "whatWeDo.evaluation.description", icon: "📋" },
