@@ -116,7 +116,7 @@ serve(async (req) => {
 
     const adminPayload = {
       templateName: "purchase-receipt-admin",
-      recipientEmail: "startupidea2026@gmail.com",
+      recipientEmail: "receipt@valorform.com",
       idempotencyKey: `admin-notify-${sessionId}`,
       templateData: {
         customerEmail: customerEmail || "(unknown)",
@@ -168,7 +168,7 @@ serve(async (req) => {
         await admin.from("email_failure_alerts").insert({
           message_id: `confirm-fail-${sessionId}`,
           template_name: "purchase-receipt",
-          recipient_email: customerEmail || "startupidea2026@gmail.com",
+          recipient_email: customerEmail || "failed@valorform.com",
           status: "failed",
           error_message: `admin ok=${adminResp.ok} status=${adminResp.status}; client ok=${clientResp?.ok ?? "n/a"} status=${clientResp?.status ?? "n/a"}`,
         });
@@ -178,7 +178,7 @@ serve(async (req) => {
       try {
         await sendEmail({
           templateName: "email-delivery-alert",
-          recipientEmail: "startupidea2026@gmail.com",
+          recipientEmail: "failed@valorform.com",
           idempotencyKey: `confirm-fail-${sessionId}`,
           templateData: {
             failedTemplate: "purchase-receipt",
