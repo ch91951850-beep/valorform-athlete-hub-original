@@ -225,7 +225,7 @@ const Email = ({
             <Text style={ctaHead}>One quick step to lock in your first session</Text>
             <Text style={ctaBody}>
               Reply with your <strong>phone number</strong> and the <strong>days &amp; times you're available</strong>.
-              Or write to <strong>startupidea2026@gmail.com</strong> — we'll confirm your slot within 24 hours.
+              Or write to <strong>confirming-appointment@valorform.com</strong> — we'll confirm your slot within 24 hours.
             </Text>
           </Section>
 
