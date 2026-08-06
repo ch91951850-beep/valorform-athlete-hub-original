@@ -1,11 +1,11 @@
 // send-expiration-reminders
 // Cron-driven: finds expiration_reminders due now, sends T-7 reminder
-// to both the customer and the admin (startupidea2026@gmail.com), then
+// to both the customer and the admin (expiration-reminders@valorform.com), then
 // marks the row sent.
 
 import { createClient } from 'npm:@supabase/supabase-js@2'
 
-const ADMIN_EMAIL = 'startupidea2026@gmail.com'
+const ADMIN_EMAIL = 'expiration-reminders@valorform.com'
 const cors = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
