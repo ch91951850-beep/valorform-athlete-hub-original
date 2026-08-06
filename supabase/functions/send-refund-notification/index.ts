@@ -4,7 +4,7 @@ import { Resend } from "https://esm.sh/resend@2.0.0";
 import { refund as refundI18n, normalizeLang } from "../_shared/email-i18n.ts";
 
 const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
-const ADMIN_EMAIL = "startupidea2026@gmail.com";
+const ADMIN_EMAIL = "admin@valorform.com";
 
 const ALLOWED_ORIGINS = [
   "https://xlsfqlezabkohyqoutac.lovableproject.com",
