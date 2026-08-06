@@ -1180,7 +1180,11 @@
     "formSubmitted": "Formular abgesendet!",
     "emailClientOpen": "Dein E-Mail-Client sollte in Kürze geöffnet werden.",
     "error": "Fehler",
-    "noLinksAllowed": "Links sind im Kontaktformular nicht erlaubt."
+    "noLinksAllowed": "Links sind im Kontaktformular nicht erlaubt.",
+    "addDetails": "Trainingsdetails hinzufügen (optional)",
+    "hideDetails": "Trainingsdetails ausblenden",
+    "optional": "optional",
+    "step1Hint": "Nur 4 kurze Felder — Trainingsdetails nur, wenn du eine schnellere, präzisere Antwort möchtest."
   },
   "supportChat": {
     "title": "KI-Unterstützung",

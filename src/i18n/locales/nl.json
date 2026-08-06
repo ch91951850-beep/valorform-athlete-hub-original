@@ -1143,7 +1143,11 @@
     "formSubmitted": "Formulier verzonden!",
     "emailClientOpen": "Je e-mailprogramma zou binnenkort moeten openen.",
     "error": "Fout",
-    "noLinksAllowed": "Links zijn niet toegestaan in het contactformulier."
+    "noLinksAllowed": "Links zijn niet toegestaan in het contactformulier.",
+    "addDetails": "Trainingsdetails toevoegen (optioneel)",
+    "hideDetails": "Trainingsdetails verbergen",
+    "optional": "optioneel",
+    "step1Hint": "Slechts 4 korte velden — voeg trainingsdetails toe als je een sneller, preciezer antwoord wilt."
   },
   "supportChat": {
     "title": "AI Ondersteuning",

@@ -1143,7 +1143,11 @@
     "formSubmitted": "Formularz wysłany!",
     "emailClientOpen": "Twój klient e-mail powinien się wkrótce otworzyć.",
     "error": "Błąd",
-    "noLinksAllowed": "Linki nie są dozwolone w formularzu kontaktowym."
+    "noLinksAllowed": "Linki nie są dozwolone w formularzu kontaktowym.",
+    "addDetails": "Dodaj szczegóły treningowe (opcjonalnie)",
+    "hideDetails": "Ukryj szczegóły treningowe",
+    "optional": "opcjonalne",
+    "step1Hint": "Tylko 4 krótkie pola — szczegóły treningowe dodaj, jeśli chcesz szybszą i dokładniejszą odpowiedź."
   },
   "supportChat": {
     "title": "Wsparcie AI",
