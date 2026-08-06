@@ -478,7 +478,7 @@
     "footballTraining": {
       "title": "Trening Piłkarski",
       "subtitle": "Specjalistyczny trening dla piłkarzy na każdym poziomie",
-      "whatIsIt": "Czym jest?",
+      "whatIsIt": "Co jest?",
       "whatIsItText": "Trening piłkarski to sportowo-specyficzne programowanie zaprojektowane w celu poprawy twoich osiągów na boisku. Są to specjalistyczne sesje celujące w dokładne wymagania fizyczne piłki nożnej – łączące szybkość, zwinność, siłę, kondycję i umiejętności techniczne. Każda sesja jest dostosowana do rozwoju konkretnych atrybutów potrzebnych do piłkarskiej doskonałości.",
       "whyImportant": "Dlaczego jest ważny?",
       "whyImportantText": "Ogólna kondycja nie wystarczy do piłkarskiej doskonałości. Sport wymaga unikalnych kombinacji eksplozywnej mocy, szybkich zmian kierunku, utrzymywanych wysiłków o wysokiej intensywności i technicznej precyzji pod zmęczeniem. Trening specyficzny dla sportu wypełnia lukę między byciem sprawnym a byciem gotowym na piłkę nożną.",
@@ -527,7 +527,7 @@
     }
   },
   "servicePages": {
-    "whatItIs": "Czym jest",
+    "whatItIs": "Co jest",
     "benefitsInSport": "Korzyści w sporcie",
     "performanceImpact": "Wpływ na wydaj­ność",
     "pricing": "Cennik",
@@ -595,7 +595,7 @@
       "faqTitle": "FAQ dotyczące oceny wydolności",
       "faqs": [
         {
-          "q": "Czym jest ocena wydolności sportowej?",
+          "q": "Co jest ocena wydolności sportowej?",
           "a": "To ustrukturyzowana ocena wyjściowa — wywiad zdrowotny, badanie ruchu, skład ciała oraz kluczowe testy siły i wytrzymałości — wykorzystywana do budowy planu treningowego opartego na realnych danych, a nie domysłach."
         },
         {
@@ -673,7 +673,7 @@
       "faqTitle": "FAQ pomiaru masy ciała — ocena, dokładność i zdrowe zakresy",
       "faqs": [
         {
-          "q": "Czym jest pełna ocena masy ciała?",
+          "q": "Co jest pełna ocena masy ciała?",
           "a": "Pełna ocena masy ciała mierzy całkowitą masę ciała oraz skład ciała — masę tłuszczową, beztłuszczową, nawodnienie i wartości metaboliczne — dzięki czemu wiesz dokładnie, co naprawdę oznacza liczba na wadze."
         },
         {
@@ -733,7 +733,7 @@
       "faqTitle": "FAQ diagnostyki wydolnościowej",
       "faqs": [
         {
-          "q": "Czym jest pełna diagnostyka wydolnościowa?",
+          "q": "Co jest pełna diagnostyka wydolnościowa?",
           "a": "Kompletne badanie wydolności sportowej — VO2 max, progi mleczanowe, siła, moc i szybkość — połączone w jeden raport ze strefami treningowymi i periodyzowanym planem dopasowanym do Twojego sportu."
         },
         {
@@ -754,7 +754,7 @@
       "faqTitle": "FAQ psychologii sportu",
       "faqs": [
         {
-          "q": "Czym jest coaching psychologii sportu?",
+          "q": "Co jest coaching psychologii sportu?",
           "a": "Ustrukturyzowany coaching 1:1, który trenuje umiejętności mentalne — koncentrację, pewność siebie, kontrolę pobudzenia, autosugestię i rutyny przedstartowe — dokładnie tak, jak trenowane są cechy fizyczne: ocenia się je, ćwiczy i weryfikuje."
         },
         {
@@ -952,17 +952,17 @@
     "required": "Wymagane",
     "title": "Polityka ciasteczek",
     "description": "Ta polityka wyjaśnia, jak Valorform używa ciasteczek i podobnych technologii.",
-    "whatAreCookies": "Czym są ciasteczka",
-    "whatAreCookiesText": "Ciasteczka to małe pliki tekstowe zapisywane na Twoim urządzeniu podczas wizyty na naszej stronie.",
-    "howWeUse": "Jak używamy ciasteczek",
-    "howWeUseText": "Używamy ciasteczek do różnych celów, w tym zapamiętywania preferencji i analizy ruchu na stronie.",
-    "essentialCookies": "Niezbędne ciasteczka",
-    "essentialCookiesText": "Te ciasteczka są niezbędne do prawidłowego funkcjonowania strony.",
-    "analyticsCookies": "Ciasteczka analityczne",
-    "analyticsCookiesText": "Te ciasteczka pomagają nam zrozumieć, jak odwiedzający korzystają z naszej strony.",
-    "marketingCookies": "Ciasteczka marketingowe",
-    "marketingCookiesText": "Te ciasteczka służą do śledzenia użytkowników na różnych stronach.",
-    "managePreferences": "Zarządzaj preferencjami ciasteczek",
+    "whatAreCookies": "Co są cookies",
+    "whatAreCookiesText": "Cookies to małe pliki tekstowe zapisywane na Twoim urządzeniu podczas wizyty na naszej stronie.",
+    "howWeUse": "Jak używamy cookies",
+    "howWeUseText": "Używamy cookies do różnych celów, w tym zapamiętywania preferencji i analizy ruchu na stronie.",
+    "essentialCookies": "Niezbędne cookies",
+    "essentialCookiesText": "Te cookies są niezbędne do prawidłowego funkcjonowania strony.",
+    "analyticsCookies": "Cookies analityczne",
+    "analyticsCookiesText": "Te cookies pomagają nam zrozumieć, jak odwiedzający korzystają z naszej strony.",
+    "marketingCookies": "cookies marketingowe",
+    "marketingCookiesText": "Te cookies służą do śledzenia użytkowników na różnych stronach.",
+    "managePreferences": "Zarządzaj preferencjami cookies",
     "managePreferencesText": "Możesz zmienić swoje preferencje ciasteczek w dowolnym momencie.",
     "updatePreferences": "Aktualizuj preferencje",
     "preferencesSaved": "Preferencje cookies zapisane",
@@ -1140,7 +1140,7 @@
     "footballResponse": "Nasz trening piłkarski jest specjalnie zaprojektowany dla piłkarzy:\n\n- **Czas trwania:** 45-minutowe sesje\n- **Częstotliwość:** Raz w tygodniu na pakiet\n- **Obszary:** Wybierz 1–8 obszarów: Szybkość, Zwinność, Kondycja, Siła, Umiejętności, Taktyka, Inteligencja gry i Mobilność\n- **Ceny:** Od 346 zł (1 pakiet) do 2.282 zł (8 pakietów) miesięcznie\n\nKażdy pakiet to 1 sesja, którą należy wykorzystać w ciągu miesiąca. Cały trening jest dostosowany do poprawy Twojej gry na boisku.\n\nZainteresowany treningiem piłkarskim?",
     "eliteResponse": "Plany dla elitarnych sportowców są dla w pełni zaangażowanych osób, które chcą:\n\n- Szczegółową analizę wydajności\n- Spersonalizowane programy treningowe\n- Zaawansowane planowanie żywienia\n- Coaching mentalny\n- Regularne śledzenie postępów\n- Priorytetowe wsparcie\n\nTe plany są wysoce spersonalizowane na podstawie Twoich celów, sportu i poziomu zaangażowania. Chcesz omówić swoje konkretne potrzeby?",
     "fitnessResponse": "Plany dla entuzjastów fitnessu są idealne dla początkujących lub osób chcących ustrukturyzowanego treningu:\n\n**Wybierz pakiety:**\n- 1-Pakiet: Trening LUB Odżywianie LUB Psycho­logia\n- 2-Pakiet: Dowolne dwa z powyższych\n- 3-Pakiet: Wszystkie trzy połączone\n\n**Okresy:** 1, 3, 6 lub 12 miesięcy\n\nTo elastyczne podejście pozwala skupić się na tym, co najważniejsze, zachowując przystępność cenową. Gotowy, żeby zacząć?",
-    "contactResponse": "Aby uzyskać spersonalizowaną pomoc, odwiedź naszą sekcję Kontakt na dole każdej strony. Mamy dedykowane formularze dla:\n\n- Entuzjastów fitnessu\n- Elitarnych sportowców\n- Piłkarzy\n\nMożesz też napisać do nas na: startupidea2026@gmail.com\n\nCzy mogę Ci jeszcze w czymś pomóc przed bezpośrednim kontaktem?",
+    "contactResponse": "Aby uzyskać spersonalizowaną pomoc, odwiedź naszą sekcję Kontakt na dole każdej strony. Mamy dedykowane formularze dla:\n\n- Entuzjastów fitnessu\n- Elitarnych sportowców\n- Piłkarzy\n\nMożesz też napisać do nas na: inquiryvalorform.com\n\nCzy mogę Ci jeszcze w czymś pomóc przed bezpośrednim kontaktem?",
     "howItWorksResponse": "Rozpoczęcie jest proste:\n\n1. **Wybierz plan** – Przeglądaj nasze opcje Fitness, Elite lub Trening piłkarski\n2. **Wybierz opcje** – Określ swoje obszary treningowe i okres\n3. **Dodaj do koszyka** – Sprawdź swój wybór\n4. **Zakończ zakup** – Skorzystaj z naszych bezpiecznych opcji płatności\n5. **Zacznij** – Skontaktujemy się z Tobą, aby zaplanować pierwszą sesję\n\nPotrzebujesz pomocy w wyborze odpowiedniego planu? Mogę Cię poprowadzić!",
     "defaultResponse": "Oto, co mogę zrobić od razu:\n\n• Zarekomendować plan dopasowany do Twojego celu\n• Wyjaśnić ceny, sesje i zasady\n• Przeprowadzić Cię przez rezerwację, płatność lub konto\n\nPodaj kilka szczegółów, a zajmę się resztą. Sprawy konta: support@valorform.com."
   },
@@ -2404,7 +2404,7 @@
         },
         "faq": [
           {
-            "q": "Czym jest session RPE?",
+            "q": "Co jest session RPE?",
             "a": "Odczuwany wysiłek całej jednostki w skali 1-10 pomnożony przez czas w minutach. Daje jedną liczbę opisującą obciążenie."
           },
           {
