@@ -72,7 +72,7 @@ export const template = {
   },
   displayName: 'Email delivery alert (admin)',
   mandatory: true,
-  to: 'startupidea2026@gmail.com',
+  to: 'alert-not-delivered@valorform.com',
   previewData: {
     failures: [{
       template_name: 'purchase-receipt-client',
