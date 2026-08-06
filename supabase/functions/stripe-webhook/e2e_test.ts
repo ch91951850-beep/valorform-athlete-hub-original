@@ -3,7 +3,7 @@
 // replay header, and verifies that:
 //   1) a purchases row exists with the correct price_id + billing_mode
 //   2) a client receipt email_send_log row was inserted
-//   3) an admin receipt email_send_log row was inserted (startupidea2026@gmail.com)
+//   3) an admin receipt email_send_log row was inserted (receipt@valorform.com)
 //
 // Runs against the live dev Supabase project (test mode). Requires:
 //   STRIPE_WEBHOOK_SECRET (used as the x-internal-replay-secret)
@@ -138,7 +138,7 @@ Deno.test('catalog E2E: every item grants entitlement + queues both receipts', a
         .select('template_name, recipient_email, status')
         .or(`message_id.like.receipt-client-${sessionId}%,message_id.like.receipt-admin-${sessionId}%`);
       clientOk = !!logs?.some(l => l.template_name === 'purchase-receipt-client' && l.recipient_email === TEST_EMAIL);
-      adminOk = !!logs?.some(l => l.template_name === 'purchase-receipt-admin' && l.recipient_email === 'startupidea2026@gmail.com');
+      adminOk = !!logs?.some(l => l.template_name === 'purchase-receipt-admin' && l.recipient_email === 'receipt@valorform.com');
     }
     if (!clientOk) failures.push(`${item.id}: no client receipt logged`);
     if (!adminOk) failures.push(`${item.id}: no admin receipt logged`);
