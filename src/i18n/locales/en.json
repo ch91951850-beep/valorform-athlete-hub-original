@@ -108,7 +108,7 @@
       "title": "Fat Analysis",
       "description": "A quick body composition check that splits your weight into muscle, fat and water. Perfect if you want body recomposition: less fat, more muscle, same strong you."
     },
-     "footballTraining": {
+    "footballTraining": {
       "title": "Football Training",
       "description": "Targeted training focused on sport-specific drills, tactical awareness, and technical skill refinement.",
       "benefits": "Accelerates strategic decision-making and automates execution under high-pressure competitive conditions.",
@@ -149,9 +149,7 @@
     "evaluation": {
       "title": "Performance Assessment",
       "description": "Training and performance assessment, movement screening, goals/needs analysis"
-    }
-  }
-},
+    },
     "h1": "Our Areas of Expertise",
     "athleticTraining": {
       "title": "Athletic Training",
@@ -240,8 +238,8 @@
       "bodyComposition": "Body Composition Analysis"
     },
     "localOffers": {
-      "trudering": "Football Training Trudering",
-      "athleticTruderin": "Athletic Training Trudering",
+      "trudering": "Performance Diagnostics Trudering",
+      "vo2Riem": "VO2 Max Test Riem",
       "trainerEast": "Personal Trainer Munich East",
       "trainerMunich": "Personal Trainer Munich",
       "personalMunich": "Personal Training Munich",
@@ -642,7 +640,7 @@
         },
         {
           "q": "How long does the evaluation take and what do I get?",
-          "a": "The session lasts roughly 60 minutes. You leave with a report covering movement quality, test results and a prioritized next-step plan matched to your goals."
+          "a": "The session lasts roughly 60 minutes in our Munich studio. You leave with a written report covering movement quality, body composition, baseline metrics and a prioritized next-step plan matched to your goals."
         },
         {
           "q": "How often should I redo the evaluation?",
@@ -835,22 +833,22 @@
       ],
       "newToVo2": "New to VO₂ max?",
       "readGuide": "Read our full VO2 max guide — Cooper test, calculation & how to improve max VO2 levels"
-    }
+    },
     "details": {
       "football": {
         "whatItIs": "Targeted training focused on sport-specific drills, tactical awareness, and technical skill refinement.",
-        "benefits": "You learn to read the game faster, execute skills automatically under pressure, and sharp-tune your touch. No wasted movements, just smart execution.",
-        "impact": "Higher efficiency on the ball, better spatial awareness during transitions, and precise decision-making when the tempo speeds up."
+        "benefits": "Accelerates strategic decision-making and automates execution under high-pressure competitive conditions.",
+        "impact": "Elevates on-field efficiency, positional intelligence, and technical precision during match play."
       },
       "nutrition": {
         "whatItIs": "Custom nutritional guidance featuring personalized meal plans optimized for performance and recovery.",
-        "benefits": "You fuel your body with custom meal plans that maintain stable blood sugar, eliminate energy crashes, and sharpen your focus through the final whistle.",
-        "impact": "Drastically faster muscle repair after tough sessions, less next-day soreness, and the capacity to hit your daily training blocks at full strength."
+        "benefits": "Fuels sustained energy levels, sharpens mental focus, and prevents mid-game physical burnout.",
+        "impact": "Drastically accelerates muscle tissue repair, reduces soreness, and maximizes daily training capacity."
       },
       "fitness": {
         "whatItIs": "Customized strength and conditioning programming built around your unique biometric goals and sport.",
-        "benefits": "You build explosive power, protect your knees and ankles from sudden turns, and create a robust foundation that resists impact and injuries.",
-        "impact": "Higher power output in your sprints, delayed muscle fatigue, and clean movement economy that makes hard training feel effortless."
+        "benefits": "Maximizes explosive movement power, bulletproofs joints, and significantly lowers acute injury risks.",
+        "impact": "Boosts your raw power output, delays physical fatigue, and optimizes overall movement economy."
       }
     }
   },
@@ -2349,7 +2347,9 @@
       "metaDescription": "Free calculators for football and athletic performance: protein, hydration, sprint speed and training load. Built by Valorform's coaches in Munich.",
       "intro": "Free calculators for football players, athletes and coaches. Each one uses the same numbers we use in our assessments in Munich. Enter your data, read the result, then see what it means for your training.",
       "whyTitle": "Why we built these tools",
-      "whyBody": "Most athletes train on guesses. A guess about protein. A guess about how hard a session really was. These tools replace the guess with a number. They are not a lab test, and they are not medical advice. They give you a sensible starting point and a way to track change. If you want the real numbers, book an assessment and we will measure them properly."
+      "whyBody": "Most athletes train on guesses. A guess about protein. A guess about how hard a session really was. These tools replace the guess with a number. They are not a lab test, and they are not medical advice. They give you a sensible starting point and a way to track change. If you want the real numbers, book an assessment and we will measure them properly.",
+      "servicesTitle": "Book the matching service",
+      "servicesBody": "Every calculator connects to a service we deliver in person — pick the one that fits your goal."
     },
     "items": {
       "protein-calculator": {
@@ -2703,7 +2703,9 @@
       "whyTitle": "Why benchmarks matter",
       "whyBody": "A test score on its own says very little. The same 30 m sprint time can be strong for a U14 player and slow for a senior winger. Benchmarks turn a raw number into a decision: keep the plan, change the plan, or focus on a different quality for the next block.",
       "howTitle": "How we built these tables",
-      "howBody": "The values come from published testing literature on youth and adult football players, combined with the data we collect during performance diagnostics in Munich. Treat them as guide rails, not verdicts. Testing conditions, surface, footwear and time of season all move the numbers."
+      "howBody": "The values come from published testing literature on youth and adult football players, combined with the data we collect during performance diagnostics in Munich. Treat them as guide rails, not verdicts. Testing conditions, surface, footwear and time of season all move the numbers.",
+      "servicesTitle": "Book the matching service",
+      "servicesBody": "Every calculator connects to a service we deliver in person — pick the one that fits your goal."
     },
     "categories": {
       "speed": "Speed & agility",
