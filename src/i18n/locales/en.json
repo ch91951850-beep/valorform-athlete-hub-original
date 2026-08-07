@@ -238,8 +238,8 @@
       "bodyComposition": "Body Composition Analysis"
     },
     "localOffers": {
-      "trudering": "Performance Diagnostics Trudering",
-      "vo2Riem": "VO2 Max Test Riem",
+      "trudering": "Football Training Trudering",
+      "athleticTruderin": "Athletic Training Trudering",
       "trainerEast": "Personal Trainer Munich East",
       "trainerMunich": "Personal Trainer Munich",
       "personalMunich": "Personal Training Munich",
@@ -640,7 +640,7 @@
         },
         {
           "q": "How long does the evaluation take and what do I get?",
-          "a": "The session lasts roughly 60 minutes in our Munich studio. You leave with a written report covering movement quality, body composition, baseline metrics and a prioritized next-step plan matched to your goals."
+          "a": "The session lasts roughly 60 minutes. You leave with a report covering movement quality, test results and a prioritized next-step plan matched to your goals."
         },
         {
           "q": "How often should I redo the evaluation?",
