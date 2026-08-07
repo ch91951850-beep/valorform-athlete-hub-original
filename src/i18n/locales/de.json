@@ -821,6 +821,23 @@
       ],
       "newToVo2": "Neu bei VO₂ max?",
       "readGuide": "Lesen Sie unseren vollständigen VO2-Max-Leitfaden — Cooper-Test, Berechnung & wie man den maximalen VO2-Wert verbessert"
+    },
+    "details": {
+      "football": {
+        "whatItIs": "Zielgerichtetes Training mit Fokus auf fußballspezifische Übungen, taktisches Verständnis und die Verfeinerung technischer Fertigkeiten.",
+        "benefits": "Beschleunigt die strategische Entscheidungsfindung und automatisiert Handlungsabläufe unter hohem Wettkampfdruck.",
+        "impact": "Steigert die Effizienz auf dem Platz, die positionelle Intelligenz sowie die technische Präzision während des Spiels."
+      },
+      "nutrition": {
+        "whatItIs": "Maßgeschneiderte Ernährungsberatung mit personalisierten Ernährungsplänen, optimiert für Leistung und Regeneration.",
+        "benefits": "Sorgt für konstant hohe Energielevels, schärft den mentalen Fokus und beugt einem Leistungsabfall während des Spiels vor.",
+        "impact": "Beschleunigt die Regeneration des Muskelgewebes drastisch, reduziert Muskelkater und maximiert die tägliche Trainingskapazität."
+      },
+      "fitness": {
+        "whatItIs": "Individuell angepasstes Kraft- und Konditionstraining, abgestimmt auf spezifische biometrische Ziele und die Sportart.",
+        "benefits": "Maximiert die explosive Bewegungskraft, stärkt die Gelenke präventiv und senkt das Risiko akuter Verletzungen signifikant.",
+        "impact": "Steigert die maximale Kraftentfaltung, verzögert die körperliche Ermüdung und optimiert die gesamte Bewegungsökonomie."
+      }
     }
   },
   "common": {
