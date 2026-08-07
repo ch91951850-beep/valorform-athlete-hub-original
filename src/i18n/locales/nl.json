@@ -821,6 +821,23 @@
       ],
       "newToVo2": "Nieuw met VO₂ max?",
       "readGuide": "Lees onze volledige VO2 max-gids — Coopertest, berekening & hoe je je maximale VO2-waarde verbetert"
+   },
+    "details": {
+      "football": {
+        "whatItIs": "Doelgerichte training gericht op voetbalspecifieke oefeningen, tactisch inzicht en het verfijnen van technische vaardigheden.",
+        "benefits": "Versnelt de strategische besluitvorming en automatiseert de uitvoering onder hoge wedstrijddruk.",
+        "impact": "Verhoogt de efficiëntie op het veld, het positionele inzicht en de technische precisie tijdens de wedstrijd."
+      },
+      "nutrition": {
+        "whatItIs": "Op maat gemaakt voedingsadvies met gepersonaliseerde maaltijdplannen, geoptimaliseerd voor prestatie en herstel.",
+        "benefits": "Zorgt voor een constant energieniveau, scherpt de mentale focus aan en voorkomt een fysieke inzinking tijdens de wedstrijd.",
+        "impact": "Versnelt het herstel van spierweefsel drastisch, vermindert spierpijn en maximaliseert de dagelijkse trainingscapaciteit."
+      },
+      "fitness": {
+        "whatItIs": "Gepersonaliseerde kracht- en conditietraining, afgestemd op specifieke biometrische doelen en de sport.",
+        "benefits": "Maximaliseert explosieve bewegingskracht, versterkt de gewrichten preventief en verlaagt het risico op acute blessures aanzienlijk.",
+        "impact": "Verhoogt de maximale krachtafgifte, vertraagt fysieke vermoeidheid en optimaliseert de algehele bewegingseconomie."
+      }
     }
   },
   "common": {
