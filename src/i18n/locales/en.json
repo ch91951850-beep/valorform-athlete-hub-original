@@ -108,9 +108,11 @@
       "title": "Fat Analysis",
       "description": "A quick body composition check that splits your weight into muscle, fat and water. Perfect if you want body recomposition: less fat, more muscle, same strong you."
     },
-    "footballTraining": {
+     "footballTraining": {
       "title": "Football Training",
-      "description": "Targeted training focused on sport-specific drills, tactical awareness, and technical skill refinement."
+      "description": "Targeted training focused on sport-specific drills, tactical awareness, and technical skill refinement.",
+      "benefits": "Accelerates strategic decision-making and automates execution under high-pressure competitive conditions.",
+      "impact": "Elevates on-field efficiency, positional intelligence, and technical precision during match play."
     },
     "fullBodyWeight": {
       "title": "Full Body Weight",
@@ -118,7 +120,9 @@
     },
     "gymTraining": {
       "title": "Gym Training",
-      "description": "Customized strength and conditioning programming built around your unique biometric goals and sport."
+      "description": "Customized strength and conditioning programming built around your unique biometric goals and sport.",
+      "benefits": "Maximizes explosive movement power, bulletproofs joints, and significantly lowers acute injury risks.",
+      "impact": "Boosts your raw power output, delays physical fatigue, and optimizes overall movement economy."
     },
     "lactateTest": {
       "title": "Lactate Test",
@@ -126,7 +130,9 @@
     },
     "nutrition": {
       "title": "Nutrition",
-      "description": "Custom nutritional guidance featuring personalized meal plans optimized for performance and recovery."
+      "description": "Custom nutritional guidance featuring personalized meal plans optimized for performance and recovery.",
+      "benefits": "Fuels sustained energy levels, sharpens mental focus, and prevents mid-game physical burnout.",
+      "impact": "Drastically accelerates muscle tissue repair, reduces soreness, and maximizes daily training capacity."
     },
     "performanceDiagnostic": {
       "title": "Performance Diagnostic",
@@ -142,7 +148,7 @@
     },
     "evaluation": {
       "title": "Performance Assessment",
-      "description": "Training and performance assessment, movement screening, goals/needs analysis and individual recommendations"
+      "description": "Training and performance assessment, movement screening, goals/needs analysis"
     },
     "h1": "Our Areas of Expertise",
     "athleticTraining": {
