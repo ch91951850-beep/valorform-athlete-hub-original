@@ -2335,7 +2335,9 @@
       "metaDescription": "Kostenlose Rechner für Fußball und Athletik: Protein, Flüssigkeit, Sprintgeschwindigkeit und Trainingsbelastung. Entwickelt von Valorform in München.",
       "intro": "Kostenlose Rechner für Fußballer, Athleten und Trainer. Jeder nutzt die Zahlen, mit denen wir auch in unseren Analysen in München arbeiten. Daten eingeben, Ergebnis lesen, verstehen was es für dein Training bedeutet.",
       "whyTitle": "Warum es diese Tools gibt",
-      "whyBody": "Die meisten Athleten trainieren nach Gefühl. Gefühl beim Protein. Gefühl bei der Härte der Einheit. Diese Tools ersetzen das Gefühl durch eine Zahl. Sie sind kein Labortest und keine medizinische Beratung. Sie geben dir einen sinnvollen Startpunkt und eine Möglichkeit, Veränderung zu verfolgen. Wenn du die echten Werte willst, buche eine Analyse — dann messen wir sie richtig."
+      "whyBody": "Die meisten Athleten trainieren nach Gefühl. Gefühl beim Protein. Gefühl bei der Härte der Einheit. Diese Tools ersetzen das Gefühl durch eine Zahl. Sie sind kein Labortest und keine medizinische Beratung. Sie geben dir einen sinnvollen Startpunkt und eine Möglichkeit, Veränderung zu verfolgen. Wenn du die echten Werte willst, buche eine Analyse — dann messen wir sie richtig.",
+      "servicesTitle": "Passenden Service buchen",
+      "servicesBody": "Jeder Rechner ist mit einem Service verknüpft, den wir persönlich durchführen — wähle den passenden für dein Ziel."
     },
     "items": {
       "protein-calculator": {
@@ -2689,7 +2691,9 @@
       "whyTitle": "Warum Normwerte wichtig sind",
       "whyBody": "Ein Testergebnis allein sagt wenig aus. Dieselbe 30-m-Zeit ist für einen U14-Spieler stark und für einen Senioren-Flügelspieler langsam. Normwerte machen aus einer Zahl eine Entscheidung: Plan behalten, Plan ändern oder im nächsten Block an einer anderen Fähigkeit arbeiten.",
       "howTitle": "So sind die Tabellen entstanden",
-      "howBody": "Die Werte stammen aus veröffentlichter Testliteratur zu Nachwuchs- und Erwachsenenfußball, kombiniert mit den Daten aus unserer Leistungsdiagnostik in München. Sie sind Orientierung, kein Urteil. Testbedingungen, Untergrund, Schuhwerk und Saisonzeitpunkt verändern die Zahlen."
+      "howBody": "Die Werte stammen aus veröffentlichter Testliteratur zu Nachwuchs- und Erwachsenenfußball, kombiniert mit den Daten aus unserer Leistungsdiagnostik in München. Sie sind Orientierung, kein Urteil. Testbedingungen, Untergrund, Schuhwerk und Saisonzeitpunkt verändern die Zahlen.",
+      "servicesTitle": "Passenden Service buchen",
+      "servicesBody": "Jeder Rechner ist mit einem Service verknüpft, den wir persönlich durchführen — wähle den passenden für dein Ziel."
     },
     "categories": {
       "speed": "Schnelligkeit & Agilität",
