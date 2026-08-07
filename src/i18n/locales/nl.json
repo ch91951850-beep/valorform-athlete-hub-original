@@ -821,23 +821,6 @@
       ],
       "newToVo2": "Nieuw met VO₂ max?",
       "readGuide": "Lees onze volledige VO2 max-gids — Coopertest, berekening & hoe je je maximale VO2-waarde verbetert"
-    },
-    "details": {
-      "football": {
-        "whatItIs": "Doelgerichte training gericht op voetbalspecifieke oefeningen, tactisch inzicht en het verfijnen van technische vaardigheden.",
-        "benefits": "Versnelt de strategische besluitvorming en automatiseert de uitvoering onder hoge wedstrijddruk.",
-        "impact": "Verhoogt de efficiëntie op het veld, het positionele inzicht en de technische precisie tijdens de wedstrijd."
-      },
-      "nutrition": {
-        "whatItIs": "Op maat gemaakt voedingsadvies met gepersonaliseerde maaltijdplannen, geoptimaliseerd voor prestatie en herstel.",
-        "benefits": "Zorgt voor een constant energieniveau, scherpt de mentale focus aan en voorkomt een fysieke inzinking tijdens de wedstrijd.",
-        "impact": "Versnelt het herstel van spierweefsel drastisch, vermindert spierpijn en maximaliseert de dagelijkse trainingscapaciteit."
-      },
-      "fitness": {
-        "whatItIs": "Gepersonaliseerde kracht- en conditietraining, afgestemd op specifieke biometrische doelen en de sport.",
-        "benefits": "Maximaliseert explosieve bewegingskracht, versterkt de gewrichten preventief en verlaagt het risico op acute blessures aanzienlijk.",
-        "impact": "Verhoogt de maximale krachtafgifte, vertraagt fysieke vermoeidheid en optimaliseert de algehele bewegingseconomie."
-      }
     }
   },
   "common": {
@@ -2335,9 +2318,7 @@
       "metaDescription": "Gratis calculators voor voetbal en atletiek: eiwit, hydratatie, sprintsnelheid en trainingsbelasting. Gemaakt door de coaches van Valorform in München.",
       "intro": "Gratis calculators voor voetballers, atleten en coaches. Elke tool gebruikt dezelfde cijfers als onze analyses in München. Vul je gegevens in, lees het resultaat en zie wat het betekent voor je training.",
       "whyTitle": "Waarom we deze tools maakten",
-      "whyBody": "De meeste atleten trainen op gevoel. Gevoel bij eiwit. Gevoel bij hoe zwaar een sessie echt was. Deze tools vervangen het gevoel door een getal. Ze zijn geen labtest en geen medisch advies. Ze geven een verstandig startpunt en een manier om verandering te volgen. Wil je de echte waarden, boek dan een analyse — dan meten we ze goed.",
-      "servicesTitle": "Boek de bijbehorende dienst",
-      "servicesBody": "Elke calculator is verbonden met een dienst die wij persoonlijk leveren — kies degene die bij je doel past."
+      "whyBody": "De meeste atleten trainen op gevoel. Gevoel bij eiwit. Gevoel bij hoe zwaar een sessie echt was. Deze tools vervangen het gevoel door een getal. Ze zijn geen labtest en geen medisch advies. Ze geven een verstandig startpunt en een manier om verandering te volgen. Wil je de echte waarden, boek dan een analyse — dan meten we ze goed."
     },
     "items": {
       "protein-calculator": {
@@ -2691,9 +2672,7 @@
       "whyTitle": "Waarom normwaarden belangrijk zijn",
       "whyBody": "Een testuitslag op zichzelf zegt weinig. Dezelfde 30 m-tijd is sterk voor een O14-speler en traag voor een senior buitenspeler. Normwaarden maken van een getal een beslissing: plan houden, plan wijzigen of in het volgende blok aan een andere eigenschap werken.",
       "howTitle": "Hoe deze tabellen tot stand kwamen",
-      "howBody": "De waarden komen uit gepubliceerd testonderzoek bij jeugd- en seniorenvoetballers, aangevuld met de data uit onze prestatiediagnostiek in München. Zie ze als richtlijn, niet als oordeel. Testomstandigheden, ondergrond, schoeisel en het moment in het seizoen verschuiven de cijfers.",
-      "servicesTitle": "Boek de bijbehorende dienst",
-      "servicesBody": "Elke calculator is verbonden met een dienst die wij persoonlijk leveren — kies degene die bij je doel past."
+      "howBody": "De waarden komen uit gepubliceerd testonderzoek bij jeugd- en seniorenvoetballers, aangevuld met de data uit onze prestatiediagnostiek in München. Zie ze als richtlijn, niet als oordeel. Testomstandigheden, ondergrond, schoeisel en het moment in het seizoen verschuiven de cijfers."
     },
     "categories": {
       "speed": "Snelheid & wendbaarheid",

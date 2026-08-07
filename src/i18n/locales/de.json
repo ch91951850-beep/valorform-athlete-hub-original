@@ -821,23 +821,6 @@
       ],
       "newToVo2": "Neu bei VO₂ max?",
       "readGuide": "Lesen Sie unseren vollständigen VO2-Max-Leitfaden — Cooper-Test, Berechnung & wie man den maximalen VO2-Wert verbessert"
-    },
-    "details": {
-      "football": {
-        "whatItIs": "Zielgerichtetes Training mit Fokus auf fußballspezifische Übungen, taktisches Verständnis und die Verfeinerung technischer Fertigkeiten.",
-        "benefits": "Beschleunigt die strategische Entscheidungsfindung und automatisiert Handlungsabläufe unter hohem Wettkampfdruck.",
-        "impact": "Steigert die Effizienz auf dem Platz, die positionelle Intelligenz sowie die technische Präzision während des Spiels."
-      },
-      "nutrition": {
-        "whatItIs": "Maßgeschneiderte Ernährungsberatung mit personalisierten Ernährungsplänen, optimiert für Leistung und Regeneration.",
-        "benefits": "Sorgt für konstant hohe Energielevels, schärft den mentalen Fokus und beugt einem Leistungsabfall während des Spiels vor.",
-        "impact": "Beschleunigt die Regeneration des Muskelgewebes drastisch, reduziert Muskelkater und maximiert die tägliche Trainingskapazität."
-      },
-      "fitness": {
-        "whatItIs": "Individuell angepasstes Kraft- und Konditionstraining, abgestimmt auf spezifische biometrische Ziele und die Sportart.",
-        "benefits": "Maximiert die explosive Bewegungskraft, stärkt die Gelenke präventiv und senkt das Risiko akuter Verletzungen signifikant.",
-        "impact": "Steigert die maximale Kraftentfaltung, verzögert die körperliche Ermüdung und optimiert die gesamte Bewegungsökonomie."
-      }
     }
   },
   "common": {
@@ -2335,9 +2318,7 @@
       "metaDescription": "Kostenlose Rechner für Fußball und Athletik: Protein, Flüssigkeit, Sprintgeschwindigkeit und Trainingsbelastung. Entwickelt von Valorform in München.",
       "intro": "Kostenlose Rechner für Fußballer, Athleten und Trainer. Jeder nutzt die Zahlen, mit denen wir auch in unseren Analysen in München arbeiten. Daten eingeben, Ergebnis lesen, verstehen was es für dein Training bedeutet.",
       "whyTitle": "Warum es diese Tools gibt",
-      "whyBody": "Die meisten Athleten trainieren nach Gefühl. Gefühl beim Protein. Gefühl bei der Härte der Einheit. Diese Tools ersetzen das Gefühl durch eine Zahl. Sie sind kein Labortest und keine medizinische Beratung. Sie geben dir einen sinnvollen Startpunkt und eine Möglichkeit, Veränderung zu verfolgen. Wenn du die echten Werte willst, buche eine Analyse — dann messen wir sie richtig.",
-      "servicesTitle": "Passenden Service buchen",
-      "servicesBody": "Jeder Rechner ist mit einem Service verknüpft, den wir persönlich durchführen — wähle den passenden für dein Ziel."
+      "whyBody": "Die meisten Athleten trainieren nach Gefühl. Gefühl beim Protein. Gefühl bei der Härte der Einheit. Diese Tools ersetzen das Gefühl durch eine Zahl. Sie sind kein Labortest und keine medizinische Beratung. Sie geben dir einen sinnvollen Startpunkt und eine Möglichkeit, Veränderung zu verfolgen. Wenn du die echten Werte willst, buche eine Analyse — dann messen wir sie richtig."
     },
     "items": {
       "protein-calculator": {
@@ -2691,9 +2672,7 @@
       "whyTitle": "Warum Normwerte wichtig sind",
       "whyBody": "Ein Testergebnis allein sagt wenig aus. Dieselbe 30-m-Zeit ist für einen U14-Spieler stark und für einen Senioren-Flügelspieler langsam. Normwerte machen aus einer Zahl eine Entscheidung: Plan behalten, Plan ändern oder im nächsten Block an einer anderen Fähigkeit arbeiten.",
       "howTitle": "So sind die Tabellen entstanden",
-      "howBody": "Die Werte stammen aus veröffentlichter Testliteratur zu Nachwuchs- und Erwachsenenfußball, kombiniert mit den Daten aus unserer Leistungsdiagnostik in München. Sie sind Orientierung, kein Urteil. Testbedingungen, Untergrund, Schuhwerk und Saisonzeitpunkt verändern die Zahlen.",
-      "servicesTitle": "Passenden Service buchen",
-      "servicesBody": "Jeder Rechner ist mit einem Service verknüpft, den wir persönlich durchführen — wähle den passenden für dein Ziel."
+      "howBody": "Die Werte stammen aus veröffentlichter Testliteratur zu Nachwuchs- und Erwachsenenfußball, kombiniert mit den Daten aus unserer Leistungsdiagnostik in München. Sie sind Orientierung, kein Urteil. Testbedingungen, Untergrund, Schuhwerk und Saisonzeitpunkt verändern die Zahlen."
     },
     "categories": {
       "speed": "Schnelligkeit & Agilität",

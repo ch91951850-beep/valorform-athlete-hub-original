@@ -115,16 +115,15 @@ export const Navigation = () => {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
       <div className="container mx-auto px-4">
-        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 h-20">
+        <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 sm:gap-3 group min-w-0">
-            <img src={logo} alt="Valorform Logo" width={48} height={48} fetchPriority="high" decoding="async" className="h-10 w-10 sm:h-12 sm:w-12 rounded-lg shrink-0" />
-            <span className="hidden min-[420px]:inline truncate text-xl sm:text-2xl font-bold text-primary transition-colors">
+          <Link to="/" className="flex items-center gap-3 group shrink-0 min-w-0">
+            <img src={logo} alt="Valorform Logo" width={48} height={48} fetchPriority="high" decoding="async" className="h-12 w-12 rounded-lg shrink-0" />
+            <span className="text-2xl font-bold text-primary transition-colors whitespace-nowrap">
               Valorform
             </span>
           </Link>
 
-          
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
             <NavigationMenu>

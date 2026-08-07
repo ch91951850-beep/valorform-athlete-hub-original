@@ -110,9 +110,7 @@
     },
     "footballTraining": {
       "title": "Football Training",
-      "description": "Targeted training focused on sport-specific drills, tactical awareness, and technical skill refinement.",
-      "benefits": "Accelerates strategic decision-making and automates execution under high-pressure competitive conditions.",
-      "impact": "Elevates on-field efficiency, positional intelligence, and technical precision during match play."
+      "description": "Sport-specific drills, tactics, and technical skill development"
     },
     "fullBodyWeight": {
       "title": "Full Body Weight",
@@ -120,9 +118,7 @@
     },
     "gymTraining": {
       "title": "Gym Training",
-      "description": "Customized strength and conditioning programming built around your unique biometric goals and sport.",
-      "benefits": "Maximizes explosive movement power, bulletproofs joints, and significantly lowers acute injury risks.",
-      "impact": "Boosts your raw power output, delays physical fatigue, and optimizes overall movement economy."
+      "description": "Strength and conditioning programs tailored to your goals and sport"
     },
     "lactateTest": {
       "title": "Lactate Test",
@@ -130,9 +126,7 @@
     },
     "nutrition": {
       "title": "Nutrition",
-      "description": "Custom nutritional guidance featuring personalized meal plans optimized for performance and recovery.",
-      "benefits": "Fuels sustained energy levels, sharpens mental focus, and prevents mid-game physical burnout.",
-      "impact": "Drastically accelerates muscle tissue repair, reduces soreness, and maximizes daily training capacity."
+      "description": "Personalized meal plans optimized for performance and recovery"
     },
     "performanceDiagnostic": {
       "title": "Performance Diagnostic",
@@ -148,7 +142,7 @@
     },
     "evaluation": {
       "title": "Performance Assessment",
-      "description": "Training and performance assessment, movement screening, goals/needs analysis"
+      "description": "Training and performance assessment, movement screening, goals/needs analysis and individual recommendations"
     },
     "h1": "Our Areas of Expertise",
     "athleticTraining": {
@@ -608,12 +602,6 @@
     "eliteFeedbackDesc": "Real-time coaching insights you can't get remotely",
     "fullBodyWeightBenefits": "Helps monitor growth, strength gains, and balance between muscle and fat.",
     "fullBodyWeightImpact": "Provides a baseline for adjusting training loads, nutrition, and conditioning programs.",
-    "footballBenefits": "You learn to read the game faster, execute skills automatically under pressure, and sharp-tune your touch. No wasted movements, just smart execution.",
-    "footballImpact": "Higher efficiency on the ball, better spatial awareness during transitions, and precise decision-making when the tempo speeds up.",
-    "gymBenefits": "You build explosive power, protect your knees and ankles from sudden turns, and create a robust foundation that resists impact and injuries.",
-    "gymImpact": "Higher power output in your sprints, delayed muscle fatigue, and clean movement economy that makes hard training feel effortless.",
-    "nutritionBenefits": "You fuel your body with custom meal plans that maintain stable blood sugar, eliminate energy crashes, and sharpen your focus through the final whistle.",
-    "nutritionImpact": "Drastically faster muscle repair after tough sessions, less next-day soreness, and the capacity to hit your daily training blocks at full strength.",
     "lactateBenefits": "The test finds the exact point where your body starts to tire quickly. Knowing that point means you train at the right speed instead of always going too hard.",
     "lactateImpact": "You last longer in games and long runs, fade less in the final minutes, and recover faster. Your Leistungsdiagnostik in Munich-Trudering gives you the numbers to prove it.",
     "fatBenefits": "Extra body fat slows you down and costs energy. We measure muscle and fat separately, so you see real progress that the bathroom scale hides.",
@@ -833,23 +821,6 @@
       ],
       "newToVo2": "New to VO₂ max?",
       "readGuide": "Read our full VO2 max guide — Cooper test, calculation & how to improve max VO2 levels"
-    },
-    "details": {
-      "football": {
-        "whatItIs": "Targeted training focused on sport-specific drills, tactical awareness, and technical skill refinement.",
-        "benefits": "Accelerates strategic decision-making and automates execution under high-pressure competitive conditions.",
-        "impact": "Elevates on-field efficiency, positional intelligence, and technical precision during match play."
-      },
-      "nutrition": {
-        "whatItIs": "Custom nutritional guidance featuring personalized meal plans optimized for performance and recovery.",
-        "benefits": "Fuels sustained energy levels, sharpens mental focus, and prevents mid-game physical burnout.",
-        "impact": "Drastically accelerates muscle tissue repair, reduces soreness, and maximizes daily training capacity."
-      },
-      "fitness": {
-        "whatItIs": "Customized strength and conditioning programming built around your unique biometric goals and sport.",
-        "benefits": "Maximizes explosive movement power, bulletproofs joints, and significantly lowers acute injury risks.",
-        "impact": "Boosts your raw power output, delays physical fatigue, and optimizes overall movement economy."
-      }
     }
   },
   "common": {
@@ -2347,9 +2318,7 @@
       "metaDescription": "Free calculators for football and athletic performance: protein, hydration, sprint speed and training load. Built by Valorform's coaches in Munich.",
       "intro": "Free calculators for football players, athletes and coaches. Each one uses the same numbers we use in our assessments in Munich. Enter your data, read the result, then see what it means for your training.",
       "whyTitle": "Why we built these tools",
-      "whyBody": "Most athletes train on guesses. A guess about protein. A guess about how hard a session really was. These tools replace the guess with a number. They are not a lab test, and they are not medical advice. They give you a sensible starting point and a way to track change. If you want the real numbers, book an assessment and we will measure them properly.",
-      "servicesTitle": "Book the matching service",
-      "servicesBody": "Every calculator connects to a service we deliver in person — pick the one that fits your goal."
+      "whyBody": "Most athletes train on guesses. A guess about protein. A guess about how hard a session really was. These tools replace the guess with a number. They are not a lab test, and they are not medical advice. They give you a sensible starting point and a way to track change. If you want the real numbers, book an assessment and we will measure them properly."
     },
     "items": {
       "protein-calculator": {
@@ -2703,9 +2672,7 @@
       "whyTitle": "Why benchmarks matter",
       "whyBody": "A test score on its own says very little. The same 30 m sprint time can be strong for a U14 player and slow for a senior winger. Benchmarks turn a raw number into a decision: keep the plan, change the plan, or focus on a different quality for the next block.",
       "howTitle": "How we built these tables",
-      "howBody": "The values come from published testing literature on youth and adult football players, combined with the data we collect during performance diagnostics in Munich. Treat them as guide rails, not verdicts. Testing conditions, surface, footwear and time of season all move the numbers.",
-      "servicesTitle": "Book the matching service",
-      "servicesBody": "Every calculator connects to a service we deliver in person — pick the one that fits your goal."
+      "howBody": "The values come from published testing literature on youth and adult football players, combined with the data we collect during performance diagnostics in Munich. Treat them as guide rails, not verdicts. Testing conditions, surface, footwear and time of season all move the numbers."
     },
     "categories": {
       "speed": "Speed & agility",
