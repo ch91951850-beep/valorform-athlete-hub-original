@@ -502,7 +502,7 @@
     "footballTraining": {
       "title": "Trening Piłkarski",
       "subtitle": "Specjalistyczny trening dla piłkarzy na każdym poziomie",
-      "whatIsIt": "Co jest?",
+      "whatIsIt": "Co to jest?",
       "whatIsItText": "Trening piłkarski to sportowo-specyficzne programowanie zaprojektowane w celu poprawy twoich osiągów na boisku. Są to specjalistyczne sesje celujące w dokładne wymagania fizyczne piłki nożnej – łączące szybkość, zwinność, siłę, kondycję i umiejętności techniczne. Każda sesja jest dostosowana do rozwoju konkretnych atrybutów potrzebnych do piłkarskiej doskonałości.",
       "whyImportant": "Dlaczego jest ważny?",
       "whyImportantText": "Ogólna kondycja nie wystarczy do piłkarskiej doskonałości. Sport wymaga unikalnych kombinacji eksplozywnej mocy, szybkich zmian kierunku, utrzymywanych wysiłków o wysokiej intensywności i technicznej precyzji pod zmęczeniem. Trening specyficzny dla sportu wypełnia lukę między byciem sprawnym a byciem gotowym na piłkę nożną.",
@@ -551,7 +551,7 @@
     }
   },
   "servicePages": {
-    "whatItIs": "Co jest",
+    "whatItIs": "Co to jest",
     "benefitsInSport": "Korzyści w sporcie",
     "performanceImpact": "Wpływ na wydaj­ność",
     "pricing": "Cennik",
