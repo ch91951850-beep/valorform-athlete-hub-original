@@ -118,7 +118,7 @@
     },
     "gymTraining": {
       "title": "Gym Training",
-      "description": "Strength and conditioning programs tailored to your goals and sport"
+      "description": "Customized strength and conditioning programming built around your unique biometric goals and sport."
     },
     "lactateTest": {
       "title": "Lactate Test",
@@ -126,7 +126,7 @@
     },
     "nutrition": {
       "title": "Nutrition",
-      "description": "Personalized meal plans optimized for performance and recovery"
+      "description": "Custom nutritional guidance featuring personalized meal plans optimized for performance and recovery."
     },
     "performanceDiagnostic": {
       "title": "Performance Diagnostic",
