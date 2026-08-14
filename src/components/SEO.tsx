@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import {
   SUPPORTED_LOCALES,
   currentLocalePrefix,
@@ -19,6 +20,7 @@ interface SEOProps {
 
 export const SEO = ({ title, description, path, ogType = "website", noindex = false, jsonLd }: SEOProps) => {
   const location = useLocation();
+  const { i18n } = useTranslation();
 
   useEffect(() => {
     document.title = title;
@@ -50,7 +52,11 @@ export const SEO = ({ title, description, path, ogType = "website", noindex = fa
     const activeLocale = currentLocalePrefix();
     // Canonical always points at a locale-prefixed URL; the unprefixed URL is
     // reserved for x-default (auto-detected language).
-    const canonicalLocale: SupportedLocale = activeLocale ?? "en";
+    // Fall back to the active i18n language when the URL carries no prefix
+    // (e.g. the auto-detected root URL) so canonicals stay per-locale.
+    const i18nLocale = (i18n.language || "en").split("-")[0] as SupportedLocale;
+    const canonicalLocale: SupportedLocale =
+      activeLocale ?? (SUPPORTED_LOCALES.includes(i18nLocale) ? i18nLocale : "en");
     const url = localeUrl(canonicalLocale, routePath);
 
     const setMeta = (attr: "name" | "property", key: string, value: string) => {
@@ -111,7 +117,7 @@ export const SEO = ({ title, description, path, ogType = "website", noindex = fa
     } else if (robots) {
       robots.remove();
     }
-  }, [title, description, jsonLd, ogType, noindex, path, location.pathname]);
+  }, [title, description, jsonLd, ogType, noindex, path, location.pathname, i18n.language]);
 
   return null;
 };
