@@ -99,6 +99,13 @@
       "point1": "Football players at any skill level wanting to improve",
       "point2": "Those focused on speed, agility, and tactical awareness",
       "point3": "Players seeking game intelligence and technical skills development"
+    },
+    "athleticTraining": {
+      "title": "Athletic Training",
+      "description": "Sport-agnostic speed, power, agility and conditioning.",
+      "point1": "Athletes from any sport wanting structured S&C",
+      "point2": "People who want to run faster, jump higher, move better",
+      "point3": "Solo, dual or trio sessions"
     }
   },
   "whatWeDo": {
