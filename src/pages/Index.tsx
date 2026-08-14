@@ -304,7 +304,7 @@ const Index = () => {
               {
                 key: "fitnessEnthusiast",
                 art: pathFitness,
-                color: "217 91% 55%",
+                color: "var(--path-fitness)",
                 to: "/categories/normal-people#pricing",
                 inPerson: false,
                 featured: false,
@@ -319,7 +319,7 @@ const Index = () => {
               {
                 key: "eliteAthletes",
                 art: pathElite,
-                color: "24 95% 53%",
+                color: "var(--path-elite)",
                 to: "/categories/elite-athletes#pricing",
                 inPerson: false,
                 featured: true,
@@ -334,7 +334,7 @@ const Index = () => {
               {
                 key: "footballTraining",
                 art: pathFootball,
-                color: "285 80% 52%",
+                color: "var(--svc-football)",
                 to: "/categories/football-training#pricing",
                 inPerson: true,
                 featured: false,
@@ -349,7 +349,7 @@ const Index = () => {
               {
                 key: "athleticTraining",
                 art: pathAthletic,
-                color: "95 85% 50%",
+                color: "var(--svc-athletic)",
                 to: "/categories/athletic-training#pricing",
                 inPerson: true,
                 featured: false,
