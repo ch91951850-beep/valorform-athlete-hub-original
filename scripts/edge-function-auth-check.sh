@@ -28,10 +28,12 @@ CONFIG="supabase/config.toml"
 PUBLIC_UNAUTHENTICATED=(
   "create-payment"            # public checkout entry — server-side price allowlist, no PII returned
   "send-order-confirmation"   # called from the payment-success page with a Stripe session id
+  "notify-admin-of-purchase"  # same capability model: needs a paid `cs_` session id, re-verified with Stripe, idempotent
+  "handle-email-unsubscribe"  # one-click unsubscribe; authenticated by the per-subscriber unsubscribe token in the link
 )
 
 # Accepted in-function verification signals for verify_jwt = false functions.
-AUTH_PATTERNS='getClaims|auth\.getUser|parseJwtClaims|constructEventAsync|stripe-signature|x-resend-webhook-secret|x-internal-replay-secret|WEBHOOK_SECRET|CRON_SECRET|timingSafeEqual'
+AUTH_PATTERNS='getClaims|auth\.getUser|parseJwtClaims|verifyWebhookRequest|constructEventAsync|stripe-signature|x-resend-webhook-secret|x-internal-replay-secret|WEBHOOK_SECRET|CRON_SECRET|timingSafeEqual|!== apiKey'
 
 verify_jwt_for() {
   # Prints "true" / "false"; defaults to Supabase's own default of true when
