@@ -171,80 +171,98 @@ const Index = () => {
           
           <div className="relative z-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-5">
 
-			{/* Our Mission Card */}
-            <Card className="group bg-gradient-to-br from-card via-card/80 to-primary/5 border-border/30 hover:border-primary/50 transition-all duration-500 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-1 overflow-hidden relative">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary/50 via-primary to-primary/50" />
-              <CardContent className="p-5 lg:p-4 xl:p-6 text-center relative z-10">
-                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-primary/30 to-primary/10 flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300 rotate-3 group-hover:rotate-0">
-                  <span className="text-4xl">🎯</span>
-                </div>
-                <h3 className="text-base lg:text-lg xl:text-xl font-bold mb-3 text-foreground text-center leading-tight [hyphens:none] [overflow-wrap:normal] [word-break:keep-all] group-hover:text-primary transition-colors">{t('whoWeAre.mission.title')}</h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  {t('whoWeAre.mission.text')}
-                </p>
-              </CardContent>
-            </Card>
-
-            {/* Expert Team Card */}
-            <Card className="group bg-gradient-to-br from-card via-card/80 to-amber-500/5 border-border/30 hover:border-amber-500/50 transition-all duration-500 hover:shadow-xl hover:shadow-amber-500/10 hover:-translate-y-1 overflow-hidden relative">
-              <div className="absolute inset-0 bg-gradient-to-br from-amber-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-500/50 via-amber-500 to-amber-500/50" />
-              <CardContent className="p-5 lg:p-4 xl:p-6 text-center relative z-10">
-                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-500/30 to-amber-500/10 flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300 -rotate-3 group-hover:rotate-0">
-                  <span className="text-4xl">🤝</span>
-                </div>
-                <h3 className="text-base lg:text-lg xl:text-xl font-bold mb-3 text-foreground text-center leading-tight [hyphens:none] [overflow-wrap:normal] [word-break:keep-all] group-hover:text-amber-500 transition-colors">{t('whoWeAre.team.title')}</h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  {t('whoWeAre.team.text')}
-                </p>
-              </CardContent>
-            </Card>
-
-            {/* Proven Results Card */}
-            <Card className="group bg-gradient-to-br from-card via-card/80 to-emerald-500/5 border-border/30 hover:border-emerald-500/50 transition-all duration-500 hover:shadow-xl hover:shadow-emerald-500/10 hover:-translate-y-1 overflow-hidden relative">
-              <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-500/50 via-emerald-500 to-emerald-500/50" />
-              <CardContent className="p-5 lg:p-4 xl:p-6 text-center relative z-10">
-                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-emerald-500/30 to-emerald-500/10 flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300 rotate-3 group-hover:rotate-0">
-                  <span className="text-4xl">🥇</span>
-                </div>
-                <h3 className="text-base lg:text-lg xl:text-xl font-bold mb-3 text-foreground text-center leading-tight [hyphens:none] [overflow-wrap:normal] [word-break:keep-all] group-hover:text-emerald-500 transition-colors">{t('whoWeAre.results.title')}</h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  {t('whoWeAre.results.text')}
-                </p>
-              </CardContent>
-            </Card>
-
-            {/* Science-Based Card */}
-            <Card className="group bg-gradient-to-br from-card via-card/80 to-blue-500/5 border-border/30 hover:border-blue-500/50 transition-all duration-500 hover:shadow-xl hover:shadow-blue-500/10 hover:-translate-y-1 overflow-hidden relative">
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500/50 via-blue-500 to-blue-500/50" />
-              <CardContent className="p-5 lg:p-4 xl:p-6 text-center relative z-10">
-                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-500/30 to-blue-500/10 flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300 -rotate-3 group-hover:rotate-0">
-                  <span className="text-4xl">🧬</span>
-                </div>
-                <h3 className="text-base lg:text-lg xl:text-xl font-bold mb-3 text-foreground text-center leading-tight [hyphens:none] [overflow-wrap:normal] [word-break:keep-all] group-hover:text-blue-500 transition-colors">{t('whoWeAre.science.title')}</h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  {t('whoWeAre.science.text')}
-                </p>
-              </CardContent>
-            </Card>
-
-            {/* Psychology Card */}
-            <Card className="group bg-gradient-to-br from-card via-card/80 to-purple-500/5 border-border/30 hover:border-purple-500/50 transition-all duration-500 hover:shadow-xl hover:shadow-purple-500/10 hover:-translate-y-1 overflow-hidden relative">
-              <div className="absolute inset-0 bg-gradient-to-br from-purple-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-purple-500/50 via-purple-500 to-purple-500/50" />
-              <CardContent className="p-5 lg:p-4 xl:p-6 text-center relative z-10">
-                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-purple-500/30 to-purple-500/10 flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300 rotate-3 group-hover:rotate-0">
-                  <span className="text-4xl">🧠</span>
-                </div>
-                <h3 className="text-base lg:text-lg xl:text-xl font-bold mb-3 text-foreground text-center leading-tight [hyphens:none] [overflow-wrap:normal] [word-break:keep-all] group-hover:text-purple-500 transition-colors">{t('whoWeAre.psychology.title')}</h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  {t('whoWeAre.psychology.text')}
-                </p>
-              </CardContent>
-            </Card>
+            {[
+              {
+                key: "mission",
+                icon: iconMission,
+                to: "/what-are-we-doing",
+                card: "to-primary/5 hover:border-primary/50 hover:shadow-primary/10",
+                glow: "from-primary/5",
+                bar: "from-primary/50 via-primary to-primary/50",
+                medallion: "from-primary/30 to-primary/10 rotate-3",
+                title: "group-hover:text-primary",
+                cta: "bg-primary text-primary-foreground",
+              },
+              {
+                key: "team",
+                icon: iconTeam,
+                to: "/what-are-we-doing",
+                card: "to-amber-500/5 hover:border-amber-500/50 hover:shadow-amber-500/10",
+                glow: "from-amber-500/5",
+                bar: "from-amber-500/50 via-amber-500 to-amber-500/50",
+                medallion: "from-amber-500/30 to-amber-500/10 -rotate-3",
+                title: "group-hover:text-amber-500",
+                cta: "bg-amber-500 text-background",
+              },
+              {
+                key: "results",
+                icon: iconResults,
+                to: "/case-studies",
+                card: "to-emerald-500/5 hover:border-emerald-500/50 hover:shadow-emerald-500/10",
+                glow: "from-emerald-500/5",
+                bar: "from-emerald-500/50 via-emerald-500 to-emerald-500/50",
+                medallion: "from-emerald-500/30 to-emerald-500/10 rotate-3",
+                title: "group-hover:text-emerald-500",
+                cta: "bg-emerald-500 text-background",
+              },
+              {
+                key: "science",
+                icon: iconScience,
+                to: "/services/performance-diagnostic",
+                card: "to-blue-500/5 hover:border-blue-500/50 hover:shadow-blue-500/10",
+                glow: "from-blue-500/5",
+                bar: "from-blue-500/50 via-blue-500 to-blue-500/50",
+                medallion: "from-blue-500/30 to-blue-500/10 -rotate-3",
+                title: "group-hover:text-blue-500",
+                cta: "bg-blue-500 text-background",
+              },
+              {
+                key: "psychology",
+                icon: iconPsychology,
+                to: "/services/psychology",
+                card: "to-purple-500/5 hover:border-purple-500/50 hover:shadow-purple-500/10",
+                glow: "from-purple-500/5",
+                bar: "from-purple-500/50 via-purple-500 to-purple-500/50",
+                medallion: "from-purple-500/30 to-purple-500/10 rotate-3",
+                title: "group-hover:text-purple-500",
+                cta: "bg-purple-500 text-background",
+              },
+            ].map((item) => (
+              <Card
+                key={item.key}
+                className={`group bg-gradient-to-br from-card via-card/80 ${item.card} border-border/30 transition-all duration-500 hover:shadow-xl hover:-translate-y-1 overflow-hidden relative`}
+              >
+                <div className={`absolute inset-0 bg-gradient-to-br ${item.glow} to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
+                <div className={`absolute top-0 left-0 w-full h-1 bg-gradient-to-r ${item.bar}`} />
+                <CardContent className="p-5 lg:p-4 xl:p-6 text-center relative z-10 flex flex-col h-full">
+                  <div className={`w-20 h-20 rounded-2xl bg-gradient-to-br ${item.medallion} flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:scale-110 group-hover:rotate-0 transition-transform duration-300`}>
+                    <img
+                      src={item.icon}
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                      decoding="async"
+                      width={512}
+                      height={512}
+                      className="w-12 h-12 object-contain [filter:brightness(0)_invert(1)]"
+                    />
+                  </div>
+                  <h3 className={`text-base lg:text-lg xl:text-xl font-bold mb-3 text-foreground text-center leading-tight [hyphens:none] [overflow-wrap:normal] [word-break:keep-all] ${item.title} transition-colors`}>
+                    {t(`whoWeAre.${item.key}.title`)}
+                  </h3>
+                  <p className="text-muted-foreground leading-relaxed mb-6">
+                    {t(`whoWeAre.${item.key}.text`)}
+                  </p>
+                  <Link
+                    to={item.to}
+                    className={`mt-auto inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-transform duration-300 group-hover:scale-[1.03] ${item.cta}`}
+                  >
+                    {t("goalSelector.cta")}
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </CardContent>
+              </Card>
+            ))}
           </div>
           <div className="mt-16 max-w-4xl mx-auto text-center px-2">
             <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-4 [hyphens:none] [-webkit-hyphens:none] [overflow-wrap:break-word]">{t('whoWeAre.aboutHeading')}</h3>
