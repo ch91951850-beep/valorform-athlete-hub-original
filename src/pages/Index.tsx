@@ -10,7 +10,11 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Link } from "react-router-dom";
-import { ArrowRight, Dumbbell, Trophy, Goal, Zap } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import pathFitness from "@/assets/icons/path-fitness.png";
+import pathElite from "@/assets/icons/path-elite.png";
+import pathFootball from "@/assets/icons/path-football.png";
+import pathAthletic from "@/assets/icons/path-athletic.png";
 const logo = "/logo.webp";
 const heroBg = "/hero-bg.webp";
 import { LazyHeroVideo } from "@/components/LazyHeroVideo";
@@ -288,7 +292,7 @@ const Index = () => {
             {([
               {
                 key: "fitnessEnthusiast",
-                Icon: Dumbbell,
+                art: pathFitness,
                 color: "217 91% 55%",
                 to: "/categories/normal-people#pricing",
                 inPerson: false,
@@ -303,7 +307,7 @@ const Index = () => {
               },
               {
                 key: "eliteAthletes",
-                Icon: Trophy,
+                art: pathElite,
                 color: "24 95% 53%",
                 to: "/categories/elite-athletes#pricing",
                 inPerson: false,
@@ -318,7 +322,7 @@ const Index = () => {
               },
               {
                 key: "footballTraining",
-                Icon: Goal,
+                art: pathFootball,
                 color: "285 80% 52%",
                 to: "/categories/football-training#pricing",
                 inPerson: true,
@@ -333,7 +337,7 @@ const Index = () => {
               },
               {
                 key: "athleticTraining",
-                Icon: Zap,
+                art: pathAthletic,
                 color: "95 85% 50%",
                 to: "/categories/athletic-training#pricing",
                 inPerson: true,
@@ -346,7 +350,7 @@ const Index = () => {
                   "Solo, dual, or trio sessions",
                 ],
               },
-            ] as const).map(({ key, Icon, color, to, inPerson, featured, title, description, points }) => (
+            ] as const).map(({ key, art, color, to, inPerson, featured, title, description, points }) => (
               <div
                 key={key}
                 className="group relative pt-6"
@@ -374,9 +378,15 @@ const Index = () => {
                       : "0 24px 50px -26px hsl(var(--path) / 0.5), inset 0 1px 0 hsl(0 0% 100% / 0.05)",
                   }}
                 >
-                  <Icon
-                    className="mx-auto mb-5 h-12 w-12 stroke-[1.25] text-foreground"
+                  <img
+                    src={art}
+                    alt=""
                     aria-hidden="true"
+                    loading="lazy"
+                    decoding="async"
+                    width={512}
+                    height={512}
+                    className="mx-auto mb-5 h-16 w-16 object-contain [filter:brightness(0)_invert(1)]"
                   />
 
                   <h3 className="text-2xl xl:text-3xl font-bold text-center text-foreground leading-tight mb-3 [hyphens:none] [overflow-wrap:break-word] [word-break:normal]">
