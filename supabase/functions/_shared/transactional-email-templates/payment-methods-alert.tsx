@@ -101,7 +101,7 @@ export const template = {
   },
   displayName: "Payment methods alert (admin)",
   mandatory: true,
-  to: "alertnotdelivered@valorform.com",
+  to: "failed@valorform.com",
   previewData: {
     mode: "live",
     disabled: [{ method: "PayPal", enabled: false, detail: "Not enabled — turn it on in Stripe Dashboard." }],
