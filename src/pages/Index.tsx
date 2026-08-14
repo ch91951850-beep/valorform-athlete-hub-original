@@ -24,6 +24,11 @@ import { AvailabilityBadges } from "@/components/AvailabilityBadges";
 import { GoalSelector } from "@/components/GoalSelector";
 import { Testimonials } from "@/components/Testimonials";
 import { SeoLongform } from "@/components/SeoLongform";
+import iconMission from "@/assets/icons/who-mission.png";
+import iconTeam from "@/assets/icons/who-team.png";
+import iconResults from "@/assets/icons/who-results.png";
+import iconScience from "@/assets/icons/who-science.png";
+import iconPsychology from "@/assets/icons/who-psychology.png";
 
 const Index = () => {
   const [questionnaireOpen, setQuestionnaireOpen] = useState(false);
