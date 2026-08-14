@@ -38,8 +38,13 @@ verify_jwt_for() {
   # the function has no config.toml entry.
   local fn="$1"
   local value
-  value=$(awk -v fn="[functions.$1]" '
-    $0 ~ /^[[:space:]]*\[functions\./ { in_fn = ($0 ~ fn); next }
+  value=$(awk -v fn="[functions.$fn]" '
+    /^[[:space:]]*\[functions\./ {
+      header = $0
+      gsub(/^[[:space:]]+|[[:space:]]+$/, "", header)
+      in_fn = (header == fn)
+      next
+    }
     in_fn && /verify_jwt/ { gsub(/[^a-z]/, "", $NF); print $NF; exit }
   ' "$CONFIG")
   echo "${value:-true}"
