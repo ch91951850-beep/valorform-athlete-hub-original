@@ -109,6 +109,36 @@ All colors MUST be HSL.
     hyphens: auto;
   }
 
+  /* Polish: the top navigation labels are long ("Obszary specjalizacji",
+     "Narzędzia i kalkulatory"). Keep them on one line with a smaller font
+     and tighter spacing instead of hyphenating/wrapping. */
+  html[lang="pl"] nav a,
+  html[lang="pl"] nav button,
+  html[lang="pl"] nav span {
+    -webkit-hyphens: none;
+    hyphens: none;
+    overflow-wrap: normal;
+    white-space: nowrap;
+  }
+  @media (min-width: 768px) {
+    html[lang="pl"] nav a,
+    html[lang="pl"] nav button {
+      font-size: 0.8125rem;
+      line-height: 1.1;
+    }
+    html[lang="pl"] nav .gap-8 { gap: 1rem; }
+    html[lang="pl"] nav a.px-4 { padding-left: 0.5rem; padding-right: 0.5rem; }
+  }
+  @media (min-width: 1280px) {
+    html[lang="pl"] nav a,
+    html[lang="pl"] nav button {
+      font-size: 0.875rem;
+    }
+    html[lang="pl"] nav .gap-8 { gap: 1.25rem; }
+  }
+
+
+
 
 
 
