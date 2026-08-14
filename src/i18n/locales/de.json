@@ -167,7 +167,8 @@
         "desc": "Präzise Sporternährung, abgestimmt auf Trainingsbelastung, Körperzusammensetzung und deine Leistungsziele."
       }
     },
-    "allServices": "Alle Leistungen"
+    "allServices": "Alle Leistungen",
+    "viewService": "Service ansehen"
   },
   "faq": {
     "title": "Häufige Fragen",
