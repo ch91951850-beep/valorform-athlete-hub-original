@@ -50,6 +50,20 @@ All colors MUST be HSL.
     --goal-foreground: 0 0% 10%;
     --goal-surface: 220 12% 14%;
 
+    /* Unified service card color system — each service keeps its own accent everywhere it appears */
+    --svc-athletic: 205 90% 55%;      /* Blue — speed, agility */
+    --svc-evaluation: 175 80% 45%;    /* Teal — assessment */
+    --svc-fat: 340 75% 60%;           /* Rose — body composition */
+    --svc-football: 142 70% 45%;      /* Green — pitch */
+    --svc-bodyweight: 230 70% 60%;    /* Indigo — calisthenics */
+    --svc-gym: 20 95% 55%;            /* Orange/Red — strength & power */
+    --svc-lactate: 0 75% 55%;         /* Crimson — blood/lactate */
+    --svc-nutrition: 45 90% 55%;      /* Gold — food/energy */
+    --svc-diagnostic: 285 75% 58%;    /* Purple — diagnostics */
+    --svc-psychology: 260 70% 60%;    /* Violet — mind */
+    --svc-vo2max: 195 90% 55%;        /* Sky/Cyan — oxygen */
+
+
     
     --sidebar-background: 0 0% 12%;
     --sidebar-foreground: 0 0% 95%;
