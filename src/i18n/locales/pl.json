@@ -99,6 +99,13 @@
       "point1": "Piłkarze na każdym poziomie umiejętności chcący się doskonalić",
       "point2": "Ci, którzy skupiają się na szybkości, zwinności i świadomości taktycznej",
       "point3": "Gracze szukający inteligencji gry i rozwoju umiejętności technicznych"
+    },
+    "athleticTraining": {
+      "title": "Trening atletyczny",
+      "description": "Niezależnie od dyscypliny: szybkość, moc, zwinność i wydolność.",
+      "point1": "Zawodnicy z każdej dyscypliny szukający uporządkowanego treningu siły i mocy",
+      "point2": "Osoby, które chcą biegać szybciej, skakać wyżej i poruszać się lepiej",
+      "point3": "Sesje solo, w duecie lub w trio"
     }
   },
   "whatWeDo": {

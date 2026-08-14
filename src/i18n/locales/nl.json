@@ -99,6 +99,13 @@
       "point1": "Voetballers op elk niveau die willen verbeteren",
       "point2": "Degenen gericht op snelheid, behendigheid en tactisch bewustzijn",
       "point3": "Spelers die spelintelligentie en technische vaardigheden willen ontwikkelen"
+    },
+    "athleticTraining": {
+      "title": "Atletiektraining",
+      "description": "Sportonafhankelijk: snelheid, kracht, wendbaarheid en conditie.",
+      "point1": "Sporters uit elke sport die gestructureerde kracht- en conditietraining willen",
+      "point2": "Iedereen die sneller wil lopen, hoger wil springen en beter wil bewegen",
+      "point3": "Sessies solo, duo of trio"
     }
   },
   "whatWeDo": {

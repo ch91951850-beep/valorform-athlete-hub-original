@@ -99,6 +99,13 @@
       "point1": "Fußballspieler auf jedem Niveau, die sich verbessern wollen",
       "point2": "Diejenigen, die auf Geschwindigkeit, Agilität und taktisches Bewusstsein fokussiert sind",
       "point3": "Spieler, die Spielintelligenz und technische Fähigkeiten entwickeln möchten"
+    },
+    "athleticTraining": {
+      "title": "Athletiktraining",
+      "description": "Sportartunabhängig: Schnelligkeit, Kraft, Agilität und Kondition.",
+      "point1": "Sportler aller Sportarten mit Bedarf an strukturiertem Athletiktraining",
+      "point2": "Alle, die schneller laufen, höher springen und sich besser bewegen wollen",
+      "point3": "Solo-, Dual- oder Trio-Einheiten"
     }
   },
   "whatWeDo": {
