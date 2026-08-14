@@ -456,7 +456,7 @@ const Index = () => {
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {([
-              { path: "/categories/athletic-training", art: svcAthletic, title: "Athletic Training", description: "Sport-agnostic performance training — speed, power, agility and conditioning. Solo, dual or trio.", color: "var(--svc-athletic)" },
+              { path: "/categories/athletic-training", art: svcAthletic, titleKey: "whatWeDo.athleticTraining.title", descKey: "whatWeDo.athleticTraining.description", color: "var(--svc-athletic)" },
               { path: "/services/evaluation", art: svcEvaluation, titleKey: "whatWeDo.evaluation.title", descKey: "whatWeDo.evaluation.description", color: "var(--svc-evaluation)" },
               { path: "/services/fat-analysis", art: svcFat, titleKey: "whatWeDo.fatAnalysis.title", descKey: "whatWeDo.fatAnalysis.description", color: "var(--svc-fat)" },
               { path: "/services/football-training", art: svcFootball, titleKey: "whatWeDo.footballTraining.title", descKey: "whatWeDo.footballTraining.description", color: "var(--svc-football)" },
@@ -475,7 +475,7 @@ const Index = () => {
                   <div
                     key={s.path}
                     className="group relative pt-5"
-                    style={{ ["--svc" as string]: s.color }}
+                    style={{ ["--svc" as string]: s.color, ["--card-accent" as string]: s.color }}
                   >
                     {/* folder tab */}
                     <span
@@ -486,13 +486,15 @@ const Index = () => {
                     <Link
                       to={s.path}
                       onClick={() => window.scrollTo(0, 0)}
-                      className="relative flex h-full flex-col rounded-2xl border-2 p-6 text-center transition-transform duration-300 group-hover:-translate-y-1"
-                      style={{
-                        borderColor: "hsl(var(--svc))",
-                        backgroundColor: "hsl(0 0% 11%)",
-                        boxShadow: "0 24px 50px -26px hsl(var(--svc) / 0.6), inset 0 1px 0 hsl(0 0% 100% / 0.05)",
-                      }}
+                      className="accent-card-link block h-full focus-visible:outline-none"
                     >
+                      <div
+                        className="accent-card relative flex h-full flex-col rounded-2xl border-2 p-6 text-center"
+                        style={{
+                          borderColor: "hsl(var(--svc))",
+                          backgroundColor: "hsl(0 0% 11%)",
+                        }}
+                      >
                       <span
                         className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-2xl border border-white/10"
                         style={{ backgroundColor: "hsl(0 0% 16%)" }}
@@ -509,20 +511,22 @@ const Index = () => {
                         />
                       </span>
                       <h3
-                        className="text-2xl font-bold mb-3 leading-tight [hyphens:none] [overflow-wrap:break-word] [word-break:normal]"
+                        className="accent-title text-2xl font-bold mb-3 leading-tight [hyphens:none] [overflow-wrap:break-word] [word-break:normal]"
                         style={{ color: "hsl(var(--svc))" }}
                       >
                         {s._name}
                       </h3>
                       <p className="text-sm text-muted-foreground mb-6 [hyphens:none]">{s._desc}</p>
                       <span
-                        className="mt-auto inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold transition-transform duration-300 group-hover:scale-[1.02]"
+                        className="accent-cta mt-auto inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold"
                         style={{ backgroundColor: "hsl(var(--svc))", color: "hsl(0 0% 8%)" }}
                       >
                         {t("whatWeDo.viewService", { defaultValue: "View Service" })}
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
                       </span>
+                      </div>
                     </Link>
+
                   </div>
                 );
               })}
