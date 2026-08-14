@@ -263,3 +263,71 @@ All colors MUST be HSL.
 
 /* Hidden GTM noscript iframe (replaces inline style for CSP compliance). */
 .gtm-noscript-frame { display: none; visibility: hidden; }
+
+/* ---------------------------------------------------------------
+   Accent cards — consistent, per-accent hover / active / focus glow.
+   Set --card-accent (HSL triplet) on the wrapper; every state derives
+   its glow from that single token so each colour behaves identically.
+---------------------------------------------------------------- */
+.accent-card {
+  --card-accent: var(--primary);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 18px 40px -28px hsl(var(--card-accent) / 0.45),
+    inset 0 1px 0 hsl(0 0% 100% / 0.05);
+}
+
+.accent-card-link:hover .accent-card,
+.accent-card-link:focus-visible .accent-card,
+.accent-card:hover {
+  transform: translateY(-4px);
+  border-color: hsl(var(--card-accent));
+  box-shadow: 0 0 0 1px hsl(var(--card-accent) / 0.75),
+    0 26px 60px -22px hsl(var(--card-accent) / 0.75),
+    0 0 34px -8px hsl(var(--card-accent) / 0.5),
+    inset 0 1px 0 hsl(0 0% 100% / 0.08);
+}
+
+.accent-card-link:focus-visible .accent-card {
+  outline: 2px solid hsl(var(--card-accent));
+  outline-offset: 3px;
+}
+
+.accent-card-link:active .accent-card,
+.accent-card:active {
+  transform: translateY(-1px) scale(0.995);
+  box-shadow: 0 0 0 2px hsl(var(--card-accent) / 0.9),
+    0 14px 34px -20px hsl(var(--card-accent) / 0.85),
+    inset 0 1px 0 hsl(0 0% 100% / 0.06);
+}
+
+/* Accent-coloured CTA pills inside the cards react to the same states. */
+.accent-cta {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+}
+.accent-card-link:hover .accent-cta,
+.accent-card-link:focus-visible .accent-cta {
+  transform: scale(1.03);
+  filter: brightness(1.08);
+  box-shadow: 0 0 20px -4px hsl(var(--card-accent) / 0.65);
+}
+.accent-card-link:active .accent-cta {
+  transform: scale(0.99);
+  filter: brightness(0.96);
+}
+
+/* Keep accent titles on their own colour instead of the global link hover. */
+.accent-card-link:hover .accent-title,
+.accent-card-link:hover .accent-cta {
+  color: inherit;
+  text-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accent-card,
+  .accent-cta,
+  .accent-card-link:hover .accent-card,
+  .accent-card-link:hover .accent-cta,
+  .accent-card-link:active .accent-card {
+    transform: none;
+  }
+}
