@@ -167,7 +167,8 @@
         "desc": "Precyzyjne żywienie sportowe dopasowane do obciążeń treningowych, składu ciała i celów wydolnościowych."
       }
     },
-    "allServices": "Wszystkie usługi"
+    "allServices": "Wszystkie usługi",
+    "viewService": "Zobacz usługę"
   },
   "faq": {
     "title": "Najczęstsze Pytania",

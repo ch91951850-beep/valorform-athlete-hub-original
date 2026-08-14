@@ -167,7 +167,8 @@
         "desc": "Precision sports nutrition aligned with your training load, body composition and performance goals."
       }
     },
-    "allServices": "All services"
+    "allServices": "All services",
+    "viewService": "View Service"
   },
   "faq": {
     "title": "FAQs",

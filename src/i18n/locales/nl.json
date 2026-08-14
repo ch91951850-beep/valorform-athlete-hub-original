@@ -167,7 +167,8 @@
         "desc": "Precieze sportvoeding afgestemd op je trainingsbelasting, lichaamssamenstelling en prestatiedoelen."
       }
     },
-    "allServices": "Alle diensten"
+    "allServices": "Alle diensten",
+    "viewService": "Bekijk dienst"
   },
   "faq": {
     "title": "Veelgestelde Vragen",
