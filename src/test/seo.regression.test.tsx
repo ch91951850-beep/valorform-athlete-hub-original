@@ -5,6 +5,12 @@ import { HelmetProvider } from "react-helmet-async";
 import { SEO } from "@/components/SEO";
 
 const SITE = "https://valorform.com";
+import i18nInstance from "@/i18n/config";
+// Locale-prefixed URLs: canonical/og:url are self-referential per locale.
+const localePrefix = () => {
+  const l = (i18nInstance.language || "en").split("-")[0];
+  return `/${l}`;
+};
 
 interface Case {
   path: string;
@@ -46,7 +52,7 @@ describe("SEO regression: per-page canonical + OpenGraph", () => {
       await waitFor(() => {
         const canonical = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
         expect(canonical, "canonical link should be present").not.toBeNull();
-        expect(canonical!.href).toBe(`${SITE}${c.path}`);
+        expect(canonical!.href).toBe(`${SITE}${localePrefix()}${c.path === "/" ? "" : c.path}`);
       });
 
       const ogUrl = document.head.querySelector('meta[property="og:url"]') as HTMLMetaElement | null;
@@ -57,7 +63,7 @@ describe("SEO regression: per-page canonical + OpenGraph", () => {
       const twTitle = document.head.querySelector('meta[name="twitter:title"]') as HTMLMetaElement | null;
       const desc = document.head.querySelector('meta[name="description"]') as HTMLMetaElement | null;
 
-      expect(ogUrl?.content).toBe(`${SITE}${c.path}`);
+      expect(ogUrl?.content).toBe(`${SITE}${localePrefix()}${c.path === "/" ? "" : c.path}`);
       expect(ogTitle?.content).toBe(c.title);
       expect(ogDesc?.content).toBe(c.description);
       expect(ogType?.content).toBe("website");

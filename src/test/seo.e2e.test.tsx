@@ -40,6 +40,12 @@ vi.mock("@/integrations/supabase/client", () => ({
 }));
 
 const SITE = "https://valorform.com";
+import i18nInstance from "@/i18n/config";
+// Locale-prefixed URLs: canonical/og:url are self-referential per locale.
+const localePrefix = () => {
+  const l = (i18nInstance.language || "en").split("-")[0];
+  return `/${l}`;
+};
 
 interface Case {
   label: string;
@@ -92,7 +98,7 @@ describe("E2E SEO head tags — Home, Reviews, View Plans", () => {
             'link[rel="canonical"]',
           ) as HTMLLinkElement | null;
           expect(canonical, "canonical link should be present").not.toBeNull();
-          expect(canonical!.href).toBe(`${SITE}${c.path}`);
+          expect(canonical!.href).toBe(`${SITE}${localePrefix()}${c.path === "/" ? "" : c.path}`);
         },
         { timeout: 4000 },
       );
@@ -105,7 +111,7 @@ describe("E2E SEO head tags — Home, Reviews, View Plans", () => {
       const twTitle = document.head.querySelector('meta[name="twitter:title"]') as HTMLMetaElement | null;
       const desc = document.head.querySelector('meta[name="description"]') as HTMLMetaElement | null;
 
-      expect(ogUrl?.content).toBe(`${SITE}${c.path}`);
+      expect(ogUrl?.content).toBe(`${SITE}${localePrefix()}${c.path === "/" ? "" : c.path}`);
       expect(ogTitle?.content).toContain(c.expectedTitleIncludes);
       expect(ogDesc?.content?.length ?? 0).toBeGreaterThan(20);
       expect(ogType?.content).toBeTruthy();
