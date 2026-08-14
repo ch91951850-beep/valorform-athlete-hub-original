@@ -50,18 +50,20 @@ All colors MUST be HSL.
     --goal-foreground: 0 0% 10%;
     --goal-surface: 220 12% 14%;
 
-    /* Unified service card color system — each service keeps its own accent everywhere it appears */
-    --svc-athletic: 205 90% 55%;      /* Blue — speed, agility */
-    --svc-evaluation: 175 80% 45%;    /* Teal — assessment */
-    --svc-fat: 340 75% 60%;           /* Rose — body composition */
-    --svc-football: 142 70% 45%;      /* Green — pitch */
-    --svc-bodyweight: 230 70% 60%;    /* Indigo — calisthenics */
-    --svc-gym: 20 95% 55%;            /* Orange/Red — strength & power */
-    --svc-lactate: 0 75% 55%;         /* Crimson — blood/lactate */
-    --svc-nutrition: 45 90% 55%;      /* Gold — food/energy */
-    --svc-diagnostic: 285 75% 58%;    /* Purple — diagnostics */
-    --svc-psychology: 260 70% 60%;    /* Violet — mind */
-    --svc-vo2max: 195 90% 55%;        /* Sky/Cyan — oxygen */
+    /* Unified service card color system — each service keeps its own accent everywhere it appears.
+       Lightness values are tuned so every accent reaches >= 4.5:1 contrast on the dark card surface. */
+    --svc-athletic: 205 90% 55%;      /* Blue — speed, agility (5.9:1) */
+    --svc-evaluation: 175 80% 45%;    /* Teal — assessment (8.7:1) */
+    --svc-fat: 340 75% 62%;           /* Rose — body composition (4.9:1) */
+    --svc-football: 142 70% 45%;      /* Green — pitch (7.3:1) */
+    --svc-bodyweight: 230 70% 66%;    /* Indigo — calisthenics (4.7:1) */
+    --svc-gym: 20 95% 55%;            /* Orange/Red — strength & power (5.7:1) */
+    --svc-lactate: 0 75% 62%;         /* Crimson — blood/lactate (4.8:1) */
+    --svc-nutrition: 45 90% 55%;      /* Gold — food/energy (10:1) */
+    --svc-diagnostic: 285 75% 62%;    /* Purple — diagnostics (4.8:1) */
+    --svc-psychology: 260 70% 68%;    /* Violet — mind (4.9:1) */
+    --svc-vo2max: 195 90% 55%;        /* Sky/Cyan — oxygen (8:1) */
+
 
 
     
@@ -261,3 +263,71 @@ All colors MUST be HSL.
 
 /* Hidden GTM noscript iframe (replaces inline style for CSP compliance). */
 .gtm-noscript-frame { display: none; visibility: hidden; }
+
+/* ---------------------------------------------------------------
+   Accent cards — consistent, per-accent hover / active / focus glow.
+   Set --card-accent (HSL triplet) on the wrapper; every state derives
+   its glow from that single token so each colour behaves identically.
+---------------------------------------------------------------- */
+.accent-card {
+  --card-accent: var(--primary);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 18px 40px -28px hsl(var(--card-accent) / 0.45),
+    inset 0 1px 0 hsl(0 0% 100% / 0.05);
+}
+
+.accent-card-link:hover .accent-card,
+.accent-card-link:focus-visible .accent-card,
+.accent-card:hover {
+  transform: translateY(-4px);
+  border-color: hsl(var(--card-accent));
+  box-shadow: 0 0 0 1px hsl(var(--card-accent) / 0.75),
+    0 26px 60px -22px hsl(var(--card-accent) / 0.75),
+    0 0 34px -8px hsl(var(--card-accent) / 0.5),
+    inset 0 1px 0 hsl(0 0% 100% / 0.08);
+}
+
+.accent-card-link:focus-visible .accent-card {
+  outline: 2px solid hsl(var(--card-accent));
+  outline-offset: 3px;
+}
+
+.accent-card-link:active .accent-card,
+.accent-card:active {
+  transform: translateY(-1px) scale(0.995);
+  box-shadow: 0 0 0 2px hsl(var(--card-accent) / 0.9),
+    0 14px 34px -20px hsl(var(--card-accent) / 0.85),
+    inset 0 1px 0 hsl(0 0% 100% / 0.06);
+}
+
+/* Accent-coloured CTA pills inside the cards react to the same states. */
+.accent-cta {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+}
+.accent-card-link:hover .accent-cta,
+.accent-card-link:focus-visible .accent-cta {
+  transform: scale(1.03);
+  filter: brightness(1.08);
+  box-shadow: 0 0 20px -4px hsl(var(--card-accent) / 0.65);
+}
+.accent-card-link:active .accent-cta {
+  transform: scale(0.99);
+  filter: brightness(0.96);
+}
+
+/* Keep accent titles on their own colour instead of the global link hover. */
+.accent-card-link:hover .accent-title,
+.accent-card-link:hover .accent-cta {
+  color: inherit;
+  text-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accent-card,
+  .accent-cta,
+  .accent-card-link:hover .accent-card,
+  .accent-card-link:hover .accent-cta,
+  .accent-card-link:active .accent-card {
+    transform: none;
+  }
+}

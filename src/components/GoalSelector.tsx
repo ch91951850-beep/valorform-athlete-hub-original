@@ -50,8 +50,8 @@ export function GoalSelector() {
             <Link
               key={to}
               to={to}
-              className="group relative block pt-5 focus-visible:outline-none"
-              style={{ ["--goal" as string]: color }}
+              className="accent-card-link group relative block pt-5 focus-visible:outline-none"
+              style={{ ["--goal" as string]: color, ["--card-accent" as string]: color }}
             >
               {/* colored folder shell */}
               <span
@@ -67,11 +67,9 @@ export function GoalSelector() {
               />
 
               <div
-                className="relative flex h-full min-h-[340px] flex-col items-center rounded-2xl border border-white/5 p-6 text-center transition-transform duration-300 group-hover:-translate-y-1 group-focus-visible:ring-2 group-focus-visible:ring-[hsl(var(--goal))]"
+                className="accent-card relative flex h-full min-h-[340px] flex-col items-center rounded-2xl border border-white/5 p-6 text-center"
                 style={{
                   backgroundColor: "hsl(var(--goal-surface))",
-                  boxShadow:
-                    "0 24px 50px -24px hsl(var(--goal) / 0.6), inset 0 1px 0 hsl(0 0% 100% / 0.06)",
                 }}
               >
                 <Icon
@@ -79,12 +77,12 @@ export function GoalSelector() {
                   aria-hidden="true"
                 />
 
-                <p className="mb-auto text-lg sm:text-xl font-bold leading-tight text-foreground text-balance [hyphens:none] [overflow-wrap:break-word] [word-break:normal]">
+                <p className="accent-title mb-auto text-lg sm:text-xl font-bold leading-tight text-foreground text-balance [hyphens:none] [overflow-wrap:break-word] [word-break:normal]">
                   {title}
                 </p>
 
                 <span
-                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold transition-transform duration-300 group-hover:scale-[1.03]"
+                  className="accent-cta mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold"
                   style={{
                     backgroundColor: "hsl(var(--goal))",
                     color: "hsl(var(--goal-foreground))",
@@ -94,6 +92,7 @@ export function GoalSelector() {
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </span>
               </div>
+
             </Link>
           ))}
         </div>
