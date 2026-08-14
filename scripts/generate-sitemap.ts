@@ -104,30 +104,34 @@ const entries: SitemapEntry[] = [
 ];
 
 /**
- * Locale-aware output: all four languages (DE / EN / PL / NL) are served from
- * the same URL through client-side i18n, so every entry carries a
- * self-referencing xhtml:link set. Self-referencing annotations are reciprocal
- * by definition, which keeps Search Console free of "missing return link"
- * errors while still telling Google the URL is language-agnostic.
+ * Locale-aware output: every route is emitted once per locale prefix
+ * (/en, /de, /pl, /nl) with a full reciprocal hreflang set. The unprefixed URL
+ * is the x-default (language auto-detection) and is not listed separately.
  */
-const HREFLANGS = ["en", "de", "pl", "nl", "x-default"];
+const LOCALES = ["en", "de", "pl", "nl"] as const;
+
+const localeUrl = (locale: string | null, path: string) =>
+  `${BASE_URL}${locale ? `/${locale}` : ""}${path === "/" ? "" : path}` || `${BASE_URL}/`;
 
 function generateSitemap(list: SitemapEntry[]) {
-  const urls = list.map((e) => {
-    const loc = `${BASE_URL}${e.path}`;
+  const urls = list.flatMap((e) =>
+    LOCALES.map((locale) => {
+    const loc = localeUrl(locale, e.path);
     return [
       `  <url>`,
       `    <loc>${loc}</loc>`,
-      ...HREFLANGS.map(
-        (l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${loc}" />`,
+      ...LOCALES.map(
+        (l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${localeUrl(l, e.path)}" />`,
       ),
+      `    <xhtml:link rel="alternate" hreflang="x-default" href="${localeUrl(null, e.path)}" />`,
       e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
       e.priority ? `    <priority>${e.priority}</priority>` : null,
       `  </url>`,
     ]
       .filter(Boolean)
       .join("\n");
-  });
+    }),
+  );
 
   return [
     `<?xml version="1.0" encoding="UTF-8"?>`,

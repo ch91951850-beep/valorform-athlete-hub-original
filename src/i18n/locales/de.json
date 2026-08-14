@@ -821,7 +821,16 @@
       ],
       "newToVo2": "Neu bei VO₂ max?",
       "readGuide": "Lesen Sie unseren vollständigen VO2-Max-Leitfaden — Cooper-Test, Berechnung & wie man den maximalen VO2-Wert verbessert"
-    }
+    },
+    "footballWhatItIs": "Zielgerichtetes Training mit Fokus auf fußballspezifische Übungen, taktisches Verständnis und die Verfeinerung technischer Fertigkeiten.",
+    "footballBenefits": "Beschleunigt die strategische Entscheidungsfindung und automatisiert Handlungsabläufe unter hohem Wettkampfdruck.",
+    "footballImpact": "Steigert die Effizienz auf dem Platz, die positionelle Intelligenz sowie die technische Präzision während des Spiels.",
+    "nutritionWhatItIs": "Maßgeschneiderte Ernährungsberatung mit personalisierten Ernährungsplänen, optimiert für Leistung und Regeneration.",
+    "nutritionBenefits": "Sorgt für konstant hohe Energielevels, schärft den mentalen Fokus und beugt einem Leistungsabfall während des Spiels vor.",
+    "nutritionImpact": "Beschleunigt die Regeneration des Muskelgewebes drastisch, reduziert Muskelkater und maximiert die tägliche Trainingskapazität.",
+    "gymWhatItIs": "Individuell angepasstes Kraft- und Konditionstraining, abgestimmt auf spezifische biometrische Ziele und die Sportart.",
+    "gymBenefits": "Maximiert die explosive Bewegungskraft, stärkt die Gelenke präventiv und senkt das Risiko akuter Verletzungen signifikant.",
+    "gymImpact": "Steigert die maximale Kraftentfaltung, verzögert die körperliche Ermüdung und optimiert die gesamte Bewegungsökonomie."
   },
   "common": {
     "month": "Monat",
@@ -1294,7 +1303,11 @@
       "name": "Firmenname",
       "address": "Adresse",
       "registration": "Registrierungsnummer",
-      "vat": "USt-IdNr"
+      "vat": "USt-IdNr",
+      "nameValue": "Philip Owczarek",
+      "addressValue": "München, Bayern, Deutschland",
+      "registrationValue": "Einzelunternehmen — München, Deutschland",
+      "vatValue": "Kleinunternehmer gemäß §19 UStG — keine Umsatzsteuer ausgewiesen"
     },
     "contact": {
       "title": "Kontaktdaten",
@@ -1305,7 +1318,9 @@
     "responsible": {
       "title": "Verantwortlich für den Inhalt",
       "name": "Name",
-      "position": "Position"
+      "position": "Position",
+      "nameValue": "Philip Owczarek",
+      "positionValue": "Inhaber & Cheftrainer"
     },
     "dispute": {
       "title": "Streitbeilegung",

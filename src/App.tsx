@@ -14,10 +14,10 @@ import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { AdminRoute } from "@/components/AdminRoute";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { RouteNoindex } from "@/components/RouteNoindex";
+import { currentLocalePrefix } from "@/lib/locale";
 // Index stays eager — it's the LCP route and must render immediately.
 import Index from "./pages/Index";
 import { CookieConsent } from "./components/CookieConsent";
-import { QATranslationsPanel } from "./components/QATranslationsPanel";
 import { usePurchaseNotifications } from "@/hooks/usePurchaseNotifications";
 import { useAnalytics } from "@/hooks/useAnalytics";
 
@@ -68,7 +68,6 @@ const AdminSecurityEvents = lazy(() => import("./pages/AdminSecurityEvents"));
 const Unsubscribe = lazy(() => import("./pages/Unsubscribe"));
 const ManageNewsletter = lazy(() => import("./pages/ManageNewsletter"));
 const AdminNewsletterLog = lazy(() => import("./pages/AdminNewsletterLog"));
-const QATranslationsReport = lazy(() => import("./pages/QATranslationsReport"));
 const LocalLanding = lazy(() => import("./pages/LocalLanding"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
@@ -94,6 +93,11 @@ const PurchaseNotificationBridge = () => {
   return null;
 };
 
+// Locale prefix (/en, /de, /pl, /nl) becomes the router basename so every
+// in-app link keeps the active locale and deep links stay valid.
+const localePrefix = currentLocalePrefix();
+const localeBasename = localePrefix ? `/${localePrefix}` : "/";
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <UserProfileProvider>
@@ -103,7 +107,7 @@ const App = () => (
           <Sonner />
           <SupportChat />
           <PurchaseNotificationBridge />
-          <BrowserRouter>
+          <BrowserRouter basename={localeBasename}>
             <ScrollToTopOnRouteChange />
             <RouteNoindex />
             <ErrorBoundary>
@@ -255,7 +259,6 @@ const App = () => (
                       </AdminRoute>
                     }
                   />
-                  <Route path="/qa-translations" element={<QATranslationsReport />} />
                   <Route
                     path="/leistungsdiagnostik-trudering"
                     element={<LocalLanding slug="leistungsdiagnostik-trudering" />}
@@ -300,7 +303,6 @@ const App = () => (
               </Suspense>
             </ErrorBoundary>
             <CookieConsent />
-            <QATranslationsPanel />
           </BrowserRouter>
         </TooltipProvider>
       </CartProvider>

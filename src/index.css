@@ -92,6 +92,25 @@ All colors MUST be HSL.
     hyphens: none;
   }
 
+  /* Polish: long inflected words were being clipped inside fixed-width cards
+     and headings. Scale type down slightly (PL only) and always allow a wrap. */
+  html[lang="pl"] h1 { font-size: clamp(1.6rem, 6.2vw, 3rem); line-height: 1.15; }
+  html[lang="pl"] h2 { font-size: clamp(1.25rem, 4.6vw, 2rem); line-height: 1.2; }
+  html[lang="pl"] h3 { font-size: clamp(1.05rem, 3.8vw, 1.35rem); line-height: 1.25; }
+  html[lang="pl"] body,
+  html[lang="pl"] p, html[lang="pl"] li, html[lang="pl"] a, html[lang="pl"] span {
+    font-size: 0.97em;
+  }
+  html[lang="pl"] h1, html[lang="pl"] h2, html[lang="pl"] h3,
+  html[lang="pl"] h4, html[lang="pl"] h5, html[lang="pl"] h6,
+  html[lang="pl"] p, html[lang="pl"] li, html[lang="pl"] a, html[lang="pl"] span {
+    overflow-wrap: anywhere;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+
+
+
 
   #root, main, section, article {
     max-width: 100%;

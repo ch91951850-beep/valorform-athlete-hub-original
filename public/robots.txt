@@ -22,6 +22,5 @@ Disallow: /verify-email
 Disallow: /reset-password
 Disallow: /login
 Disallow: /unsubscribe
-Disallow: /qa-translations
 
 Sitemap: https://valorform.com/sitemap.xml

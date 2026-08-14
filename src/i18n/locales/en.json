@@ -821,7 +821,16 @@
       ],
       "newToVo2": "New to VO₂ max?",
       "readGuide": "Read our full VO2 max guide — Cooper test, calculation & how to improve max VO2 levels"
-    }
+    },
+    "footballWhatItIs": "Targeted training focused on sport-specific drills, tactical awareness, and technical skill refinement.",
+    "footballBenefits": "Accelerates strategic decision-making and automates execution under high-pressure competitive conditions.",
+    "footballImpact": "Elevates on-field efficiency, positional intelligence, and technical precision during match play.",
+    "nutritionWhatItIs": "Custom nutritional guidance featuring personalized meal plans optimized for performance and recovery.",
+    "nutritionBenefits": "Fuels sustained energy levels, sharpens mental focus, and prevents mid-game physical burnout.",
+    "nutritionImpact": "Drastically accelerates muscle tissue repair, reduces soreness, and maximizes daily training capacity.",
+    "gymWhatItIs": "Customized strength and conditioning programming built around your unique biometric goals and sport.",
+    "gymBenefits": "Maximizes explosive movement power, bulletproofs joints, and significantly lowers acute injury risks.",
+    "gymImpact": "Boosts your raw power output, delays physical fatigue, and optimizes overall movement economy."
   },
   "common": {
     "month": "Month",
@@ -1294,7 +1303,11 @@
       "name": "Company Name",
       "address": "Address",
       "registration": "Registration Number",
-      "vat": "VAT Number"
+      "vat": "VAT Number",
+      "nameValue": "Philip Owczarek",
+      "addressValue": "Munich, Bavaria, Germany",
+      "registrationValue": "Sole proprietorship (Einzelunternehmen) — Munich, Germany",
+      "vatValue": "Small business (Kleinunternehmer) under §19 UStG — no VAT shown"
     },
     "contact": {
       "title": "Contact Details",
@@ -1305,7 +1318,9 @@
     "responsible": {
       "title": "Responsible for Content",
       "name": "Name",
-      "position": "Position"
+      "position": "Position",
+      "nameValue": "Philip Owczarek",
+      "positionValue": "Owner & Head Coach"
     },
     "dispute": {
       "title": "Dispute Resolution",

@@ -10,6 +10,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
+import { splitLocalePath } from "@/lib/locale";
 
 type Language = "en" | "de" | "pl" | "nl";
 
@@ -26,7 +27,20 @@ export const LanguageSwitcher = () => {
 
   const handleLanguageChange = (lang: Language) => {
     i18n.changeLanguage(lang);
+    try {
+      window.localStorage.setItem("i18nextLng", lang);
+    } catch {
+      /* storage blocked — i18next keeps the choice in memory */
+    }
     setIsOpen(false);
+
+    // Deep-link safe: keep the current page and swap only the locale prefix,
+    // e.g. /de/services/nutrition → /pl/services/nutrition.
+    const { path } = splitLocalePath(window.location.pathname);
+    const target = `/${lang}${path === "/" ? "" : path}${window.location.search}${window.location.hash}`;
+    if (target !== window.location.pathname + window.location.search + window.location.hash) {
+      window.location.assign(target);
+    }
   };
 
   const currentLang = languages.find((l) => l.code === i18n.language) || languages[0];

@@ -821,7 +821,16 @@
       ],
       "newToVo2": "Nieuw met VO₂ max?",
       "readGuide": "Lees onze volledige VO2 max-gids — Coopertest, berekening & hoe je je maximale VO2-waarde verbetert"
-    }
+    },
+    "footballWhatItIs": "Doelgerichte training gericht op voetbalspecifieke oefeningen, tactisch inzicht en het verfijnen van technische vaardigheden.",
+    "footballBenefits": "Versnelt de strategische besluitvorming en automatiseert de uitvoering onder hoge wedstrijddruk.",
+    "footballImpact": "Verhoogt de efficiëntie op het veld, het positionele inzicht en de technische precisie tijdens de wedstrijd.",
+    "nutritionWhatItIs": "Op maat gemaakt voedingsadvies met gepersonaliseerde maaltijdplannen, geoptimaliseerd voor prestatie en herstel.",
+    "nutritionBenefits": "Zorgt voor een constant energieniveau, scherpt de mentale focus aan en voorkomt een fysieke inzinking tijdens de wedstrijd.",
+    "nutritionImpact": "Versnelt het herstel van spierweefsel drastisch, vermindert spierpijn en maximaliseert de dagelijkse trainingscapaciteit.",
+    "gymWhatItIs": "Gepersonaliseerde kracht- en conditietraining, afgestemd op specifieke biometrische doelen en de sport.",
+    "gymBenefits": "Maximaliseert explosieve bewegingskracht, versterkt de gewrichten preventief en verlaagt het risico op acute blessures aanzienlijk.",
+    "gymImpact": "Verhoogt de maximale krachtafgifte, vertraagt fysieke vermoeidheid en optimaliseert de algehele bewegingseconomie."
   },
   "common": {
     "month": "Maand",
@@ -1257,7 +1266,11 @@
       "name": "Bedrijfsnaam",
       "address": "Adres",
       "registration": "Registratienummer",
-      "vat": "BTW-nummer"
+      "vat": "BTW-nummer",
+      "nameValue": "Philip Owczarek",
+      "addressValue": "München, Beieren, Duitsland",
+      "registrationValue": "Eenmanszaak (Einzelunternehmen) — München, Duitsland",
+      "vatValue": "Kleine onderneming (Kleinunternehmer) volgens §19 UStG — geen btw vermeld"
     },
     "contact": {
       "title": "Contactgegevens",
@@ -1268,7 +1281,9 @@
     "responsible": {
       "title": "Verantwoordelijk voor inhoud",
       "name": "Naam",
-      "position": "Functie"
+      "position": "Functie",
+      "nameValue": "Philip Owczarek",
+      "positionValue": "Eigenaar & hoofdcoach"
     },
     "dispute": {
       "title": "Geschillenbeslechting",
