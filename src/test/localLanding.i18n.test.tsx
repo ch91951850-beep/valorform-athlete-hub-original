@@ -138,7 +138,7 @@ describe("Local landing pages — per-locale rendering & SEO", () => {
         expect(head('meta[name="twitter:description"]')).toBe(expected().description);
         expect(
           document.head.querySelector('link[rel="canonical"]')?.getAttribute("href"),
-        ).toBe(`https://valorform.com/${slug}`);
+        ).toBe(`https://valorform.com/${(i18n.language || "en").split("-")[0]}/${slug}`);
       });
 
       if (lang !== "de") {
