@@ -456,27 +456,26 @@ const Index = () => {
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {([
-              { path: "/categories/athletic-training", art: svcAthletic, title: "Athletic Training", description: "Sport-agnostic performance training — speed, power, agility and conditioning. Solo, dual or trio." },
-              { path: "/services/evaluation", art: svcEvaluation, titleKey: "whatWeDo.evaluation.title", descKey: "whatWeDo.evaluation.description" },
-              { path: "/services/fat-analysis", art: svcFat, titleKey: "whatWeDo.fatAnalysis.title", descKey: "whatWeDo.fatAnalysis.description" },
-              { path: "/services/football-training", art: svcFootball, titleKey: "whatWeDo.footballTraining.title", descKey: "whatWeDo.footballTraining.description" },
-              { path: "/services/full-body-weight", art: svcBodyweight, titleKey: "whatWeDo.fullBodyWeight.title", descKey: "whatWeDo.fullBodyWeight.description" },
-              { path: "/services/gym-training", art: svcGym, titleKey: "whatWeDo.gymTraining.title", descKey: "whatWeDo.gymTraining.description" },
-              { path: "/services/lactate-test", art: svcLactate, titleKey: "whatWeDo.lactateTest.title", descKey: "whatWeDo.lactateTest.description" },
-              { path: "/services/nutrition", art: svcNutrition, titleKey: "whatWeDo.nutrition.title", descKey: "whatWeDo.nutrition.description" },
-              { path: "/services/performance-diagnostic", art: svcDiagnostic, titleKey: "whatWeDo.performanceDiagnostic.title", descKey: "whatWeDo.performanceDiagnostic.description" },
-              { path: "/services/psychology", art: svcPsychology, titleKey: "whatWeDo.psychology.title", descKey: "whatWeDo.psychology.description" },
-              { path: "/services/vo2-max", art: svcVo2Max, titleKey: "whatWeDo.vo2Max.title", descKey: "whatWeDo.vo2Max.description" },
-            ] as Array<{ path: string; art: string; title?: string; description?: string; titleKey?: string; descKey?: string }>)
+              { path: "/categories/athletic-training", art: svcAthletic, title: "Athletic Training", description: "Sport-agnostic performance training — speed, power, agility and conditioning. Solo, dual or trio.", color: "var(--svc-athletic)" },
+              { path: "/services/evaluation", art: svcEvaluation, titleKey: "whatWeDo.evaluation.title", descKey: "whatWeDo.evaluation.description", color: "var(--svc-evaluation)" },
+              { path: "/services/fat-analysis", art: svcFat, titleKey: "whatWeDo.fatAnalysis.title", descKey: "whatWeDo.fatAnalysis.description", color: "var(--svc-fat)" },
+              { path: "/services/football-training", art: svcFootball, titleKey: "whatWeDo.footballTraining.title", descKey: "whatWeDo.footballTraining.description", color: "var(--svc-football)" },
+              { path: "/services/full-body-weight", art: svcBodyweight, titleKey: "whatWeDo.fullBodyWeight.title", descKey: "whatWeDo.fullBodyWeight.description", color: "var(--svc-bodyweight)" },
+              { path: "/services/gym-training", art: svcGym, titleKey: "whatWeDo.gymTraining.title", descKey: "whatWeDo.gymTraining.description", color: "var(--svc-gym)" },
+              { path: "/services/lactate-test", art: svcLactate, titleKey: "whatWeDo.lactateTest.title", descKey: "whatWeDo.lactateTest.description", color: "var(--svc-lactate)" },
+              { path: "/services/nutrition", art: svcNutrition, titleKey: "whatWeDo.nutrition.title", descKey: "whatWeDo.nutrition.description", color: "var(--svc-nutrition)" },
+              { path: "/services/performance-diagnostic", art: svcDiagnostic, titleKey: "whatWeDo.performanceDiagnostic.title", descKey: "whatWeDo.performanceDiagnostic.description", color: "var(--svc-diagnostic)" },
+              { path: "/services/psychology", art: svcPsychology, titleKey: "whatWeDo.psychology.title", descKey: "whatWeDo.psychology.description", color: "var(--svc-psychology)" },
+              { path: "/services/vo2-max", art: svcVo2Max, titleKey: "whatWeDo.vo2Max.title", descKey: "whatWeDo.vo2Max.description", color: "var(--svc-vo2max)" },
+            ] as Array<{ path: string; art: string; color: string; title?: string; description?: string; titleKey?: string; descKey?: string }>)
               .map((s) => ({ ...s, _name: (s.title ?? t(s.titleKey!)) as string, _desc: (s.description ?? t(s.descKey!)) as string }))
               .sort((a, b) => a._name.localeCompare(b._name))
-              .map((s, i) => {
-                const color = ["205 90% 55%", "24 95% 53%", "142 70% 45%", "285 75% 58%"][i % 4];
+              .map((s) => {
                 return (
                   <div
                     key={s.path}
                     className="group relative pt-5"
-                    style={{ ["--svc" as string]: color }}
+                    style={{ ["--svc" as string]: s.color }}
                   >
                     {/* folder tab */}
                     <span
