@@ -507,7 +507,7 @@ const Index = () => {
                           decoding="async"
                           width={512}
                           height={512}
-                          className="h-14 w-14 object-contain [filter:brightness(0)_invert(1)]"
+                          className="h-16 w-16 object-contain [filter:brightness(0)_invert(1)_drop-shadow(0_1px_2px_rgba(0,0,0,0.6))]"
                         />
                       </span>
                       <h3
