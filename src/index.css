@@ -50,6 +50,11 @@ All colors MUST be HSL.
     --goal-foreground: 0 0% 10%;
     --goal-surface: 220 12% 14%;
 
+    /* Choose Your Path accents — non-service paths keep their own unique hues,
+       service-backed paths reuse the shared --svc-* tokens below. */
+    --path-fitness: 255 80% 64%;   /* Violet-blue — general fitness */
+    --path-elite: 24 95% 53%;      /* Brand orange — elite tier */
+
     /* Unified service card color system — each service keeps its own accent everywhere it appears.
        Lightness values are tuned so every accent reaches >= 4.5:1 contrast on the dark card surface. */
     --svc-athletic: 205 90% 55%;      /* Blue — speed, agility (5.9:1) */
