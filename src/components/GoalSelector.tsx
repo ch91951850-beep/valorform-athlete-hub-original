@@ -37,7 +37,7 @@ export function GoalSelector() {
       <div className="container mx-auto max-w-6xl">
         <h2
           id="goal-selector-heading"
-          className="text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-3 text-foreground break-words hyphens-auto"
+          className="text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-3 text-foreground [hyphens:none] [overflow-wrap:break-word]"
         >
           {t("goalSelector.heading")}
         </h2>
@@ -77,7 +77,7 @@ export function GoalSelector() {
                   />
                 </span>
 
-                <p className="mb-auto text-lg font-bold leading-snug text-foreground break-words hyphens-auto">
+                <p className="mb-auto text-base sm:text-lg font-bold leading-snug text-foreground text-balance [hyphens:none] [overflow-wrap:break-word] [word-break:normal]">
                   {title}
                 </p>
 

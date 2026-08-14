@@ -110,12 +110,15 @@ All colors MUST be HSL.
   html[lang="pl"] p, html[lang="pl"] li, html[lang="pl"] a, html[lang="pl"] span {
     font-size: 0.97em;
   }
+  /* Polish: never split words with a hyphen — wrap whole words instead. */
+  html[lang="pl"] body,
   html[lang="pl"] h1, html[lang="pl"] h2, html[lang="pl"] h3,
   html[lang="pl"] h4, html[lang="pl"] h5, html[lang="pl"] h6,
   html[lang="pl"] p, html[lang="pl"] li, html[lang="pl"] a, html[lang="pl"] span {
-    overflow-wrap: anywhere;
-    -webkit-hyphens: auto;
-    hyphens: auto;
+    overflow-wrap: break-word;
+    word-break: normal;
+    -webkit-hyphens: none;
+    hyphens: none;
   }
 
   /* Polish: the top navigation labels are long ("Obszary specjalizacji",
