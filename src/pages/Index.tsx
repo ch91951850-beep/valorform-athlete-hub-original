@@ -15,6 +15,17 @@ import pathFitness from "@/assets/icons/path-fitness.png";
 import pathElite from "@/assets/icons/path-elite.png";
 import pathFootball from "@/assets/icons/path-football.png";
 import pathAthletic from "@/assets/icons/path-athletic.png";
+import svcAthletic from "@/assets/icons/svc-athletic.png";
+import svcEvaluation from "@/assets/icons/svc-evaluation.png";
+import svcFat from "@/assets/icons/svc-fat.png";
+import svcFootball from "@/assets/icons/svc-football.png";
+import svcBodyweight from "@/assets/icons/svc-bodyweight.png";
+import svcGym from "@/assets/icons/svc-gym.png";
+import svcLactate from "@/assets/icons/svc-lactate.png";
+import svcNutrition from "@/assets/icons/svc-nutrition.png";
+import svcDiagnostic from "@/assets/icons/svc-diagnostic.png";
+import svcPsychology from "@/assets/icons/svc-psychology.png";
+import svcVo2Max from "@/assets/icons/svc-vo2max.png";
 const logo = "/logo.webp";
 const heroBg = "/hero-bg.webp";
 import { LazyHeroVideo } from "@/components/LazyHeroVideo";
@@ -443,36 +454,81 @@ const Index = () => {
             {t('whatWeDo.description')}
           </p>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {([
-              { path: "/categories/athletic-training", icon: "🏃", title: "Athletic Training", description: "Sport-agnostic performance training — speed, power, agility and conditioning. Solo, dual or trio." },
-              { path: "/services/evaluation", icon: "📋", titleKey: "whatWeDo.evaluation.title", descKey: "whatWeDo.evaluation.description" },
-              { path: "/services/fat-analysis", icon: "⚖️", titleKey: "whatWeDo.fatAnalysis.title", descKey: "whatWeDo.fatAnalysis.description" },
-              { path: "/services/football-training", icon: "⚽", titleKey: "whatWeDo.footballTraining.title", descKey: "whatWeDo.footballTraining.description" },
-              { path: "/services/full-body-weight", icon: "🩻", titleKey: "whatWeDo.fullBodyWeight.title", descKey: "whatWeDo.fullBodyWeight.description" },
-              { path: "/services/gym-training", icon: "🏋️", titleKey: "whatWeDo.gymTraining.title", descKey: "whatWeDo.gymTraining.description" },
-              { path: "/services/lactate-test", icon: "🩸", titleKey: "whatWeDo.lactateTest.title", descKey: "whatWeDo.lactateTest.description" },
-              { path: "/services/nutrition", icon: "🥚", titleKey: "whatWeDo.nutrition.title", descKey: "whatWeDo.nutrition.description" },
-              { path: "/services/performance-diagnostic", icon: "🫀", titleKey: "whatWeDo.performanceDiagnostic.title", descKey: "whatWeDo.performanceDiagnostic.description" },
-              { path: "/services/psychology", icon: "🧠", titleKey: "whatWeDo.psychology.title", descKey: "whatWeDo.psychology.description" },
-              { path: "/services/vo2-max", icon: "💨", titleKey: "whatWeDo.vo2Max.title", descKey: "whatWeDo.vo2Max.description" },
-            ] as Array<{ path: string; icon: string; title?: string; description?: string; titleKey?: string; descKey?: string }>)
+              { path: "/categories/athletic-training", art: svcAthletic, title: "Athletic Training", description: "Sport-agnostic performance training — speed, power, agility and conditioning. Solo, dual or trio." },
+              { path: "/services/evaluation", art: svcEvaluation, titleKey: "whatWeDo.evaluation.title", descKey: "whatWeDo.evaluation.description" },
+              { path: "/services/fat-analysis", art: svcFat, titleKey: "whatWeDo.fatAnalysis.title", descKey: "whatWeDo.fatAnalysis.description" },
+              { path: "/services/football-training", art: svcFootball, titleKey: "whatWeDo.footballTraining.title", descKey: "whatWeDo.footballTraining.description" },
+              { path: "/services/full-body-weight", art: svcBodyweight, titleKey: "whatWeDo.fullBodyWeight.title", descKey: "whatWeDo.fullBodyWeight.description" },
+              { path: "/services/gym-training", art: svcGym, titleKey: "whatWeDo.gymTraining.title", descKey: "whatWeDo.gymTraining.description" },
+              { path: "/services/lactate-test", art: svcLactate, titleKey: "whatWeDo.lactateTest.title", descKey: "whatWeDo.lactateTest.description" },
+              { path: "/services/nutrition", art: svcNutrition, titleKey: "whatWeDo.nutrition.title", descKey: "whatWeDo.nutrition.description" },
+              { path: "/services/performance-diagnostic", art: svcDiagnostic, titleKey: "whatWeDo.performanceDiagnostic.title", descKey: "whatWeDo.performanceDiagnostic.description" },
+              { path: "/services/psychology", art: svcPsychology, titleKey: "whatWeDo.psychology.title", descKey: "whatWeDo.psychology.description" },
+              { path: "/services/vo2-max", art: svcVo2Max, titleKey: "whatWeDo.vo2Max.title", descKey: "whatWeDo.vo2Max.description" },
+            ] as Array<{ path: string; art: string; title?: string; description?: string; titleKey?: string; descKey?: string }>)
               .map((s) => ({ ...s, _name: (s.title ?? t(s.titleKey!)) as string, _desc: (s.description ?? t(s.descKey!)) as string }))
               .sort((a, b) => a._name.localeCompare(b._name))
-              .map((s) => (
-                <Link key={s.path} to={s.path} onClick={() => window.scrollTo(0, 0)}>
-                  <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
-                    <CardContent className="p-6">
-                      <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4">
-                        <span className="text-2xl" aria-hidden="true">{s.icon}</span>
-                      </div>
-                      <h3 className="text-xl font-bold mb-3 text-foreground">{s._name}</h3>
-                      <p className="text-sm text-muted-foreground">{s._desc}</p>
-                    </CardContent>
-                  </Card>
-                </Link>
-              ))}
+              .map((s, i) => {
+                const color = ["205 90% 55%", "24 95% 53%", "142 70% 45%", "285 75% 58%"][i % 4];
+                return (
+                  <div
+                    key={s.path}
+                    className="group relative pt-5"
+                    style={{ ["--svc" as string]: color }}
+                  >
+                    {/* folder tab */}
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-6 top-0 h-8 w-2/5 rounded-t-xl border-2 border-b-0"
+                      style={{ borderColor: "hsl(var(--svc))", backgroundColor: "hsl(0 0% 11%)" }}
+                    />
+                    <Link
+                      to={s.path}
+                      onClick={() => window.scrollTo(0, 0)}
+                      className="relative flex h-full flex-col rounded-2xl border-2 p-6 text-center transition-transform duration-300 group-hover:-translate-y-1"
+                      style={{
+                        borderColor: "hsl(var(--svc))",
+                        backgroundColor: "hsl(0 0% 11%)",
+                        boxShadow: "0 24px 50px -26px hsl(var(--svc) / 0.6), inset 0 1px 0 hsl(0 0% 100% / 0.05)",
+                      }}
+                    >
+                      <span
+                        className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-2xl border border-white/10"
+                        style={{ backgroundColor: "hsl(0 0% 16%)" }}
+                      >
+                        <img
+                          src={s.art}
+                          alt=""
+                          aria-hidden="true"
+                          loading="lazy"
+                          decoding="async"
+                          width={512}
+                          height={512}
+                          className="h-14 w-14 object-contain [filter:brightness(0)_invert(1)]"
+                        />
+                      </span>
+                      <h3
+                        className="text-2xl font-bold mb-3 leading-tight [hyphens:none] [overflow-wrap:break-word] [word-break:normal]"
+                        style={{ color: "hsl(var(--svc))" }}
+                      >
+                        {s._name}
+                      </h3>
+                      <p className="text-sm text-muted-foreground mb-6 [hyphens:none]">{s._desc}</p>
+                      <span
+                        className="mt-auto inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold transition-transform duration-300 group-hover:scale-[1.02]"
+                        style={{ backgroundColor: "hsl(var(--svc))", color: "hsl(0 0% 8%)" }}
+                      >
+                        {t("whatWeDo.viewService", { defaultValue: "View Service" })}
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                    </Link>
+                  </div>
+                );
+              })}
           </div>
+
         </div>
       </section>
 
