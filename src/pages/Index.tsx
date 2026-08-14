@@ -10,6 +10,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 const logo = "/logo.webp";
 const heroBg = "/hero-bg.webp";
 import { LazyHeroVideo } from "@/components/LazyHeroVideo";
@@ -175,7 +176,7 @@ const Index = () => {
               {
                 key: "mission",
                 icon: iconMission,
-                to: "/what-are-we-doing",
+                to: "/areas-of-expertise",
                 card: "to-primary/5 hover:border-primary/50 hover:shadow-primary/10",
                 glow: "from-primary/5",
                 bar: "from-primary/50 via-primary to-primary/50",
@@ -186,7 +187,7 @@ const Index = () => {
               {
                 key: "team",
                 icon: iconTeam,
-                to: "/what-are-we-doing",
+                to: "/areas-of-expertise",
                 card: "to-amber-500/5 hover:border-amber-500/50 hover:shadow-amber-500/10",
                 glow: "from-amber-500/5",
                 bar: "from-amber-500/50 via-amber-500 to-amber-500/50",
@@ -197,7 +198,7 @@ const Index = () => {
               {
                 key: "results",
                 icon: iconResults,
-                to: "/case-studies",
+                to: "/reviews",
                 card: "to-emerald-500/5 hover:border-emerald-500/50 hover:shadow-emerald-500/10",
                 glow: "from-emerald-500/5",
                 bar: "from-emerald-500/50 via-emerald-500 to-emerald-500/50",
