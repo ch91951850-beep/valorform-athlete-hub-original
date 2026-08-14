@@ -50,39 +50,41 @@ export function GoalSelector() {
             <Link
               key={to}
               to={to}
-              className="group relative block pt-4 focus-visible:outline-none"
+              className="group relative block pt-5 focus-visible:outline-none"
               style={{ ["--goal" as string]: color }}
             >
+              {/* colored folder shell */}
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 bottom-0 translate-x-1.5 translate-y-1.5 rounded-2xl transition-transform duration-300 group-hover:translate-x-2 group-hover:translate-y-2"
+                style={{ backgroundColor: "hsl(var(--goal))" }}
+              />
               {/* folder tab */}
               <span
                 aria-hidden="true"
-                className="absolute left-0 top-0 h-6 w-1/2 rounded-t-xl transition-all duration-300 group-hover:w-[60%]"
+                className="absolute left-3 top-0 h-8 w-2/5 rounded-t-xl"
                 style={{ backgroundColor: "hsl(var(--goal))" }}
               />
+
               <div
-                className="relative flex h-full min-h-[340px] flex-col items-center rounded-xl rounded-tl-none border border-border/40 p-6 text-center shadow-lg transition-all duration-300 group-hover:-translate-y-1 group-focus-visible:ring-2 group-focus-visible:ring-[hsl(var(--goal))]"
+                className="relative flex h-full min-h-[340px] flex-col items-center rounded-2xl border border-white/5 p-6 text-center transition-transform duration-300 group-hover:-translate-y-1 group-focus-visible:ring-2 group-focus-visible:ring-[hsl(var(--goal))]"
                 style={{
                   backgroundColor: "hsl(var(--goal-surface))",
-                  boxShadow: "0 18px 40px -20px hsl(var(--goal) / 0.55)",
+                  boxShadow:
+                    "0 24px 50px -24px hsl(var(--goal) / 0.6), inset 0 1px 0 hsl(0 0% 100% / 0.06)",
                 }}
               >
-                <span
-                  className="mt-4 mb-8 inline-flex h-20 w-20 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-110"
-                  style={{ backgroundColor: "hsl(var(--goal) / 0.12)" }}
-                >
-                  <Icon
-                    className="h-10 w-10"
-                    style={{ color: "hsl(var(--goal))" }}
-                    aria-hidden="true"
-                  />
-                </span>
+                <Icon
+                  className="mt-2 mb-6 h-14 w-14 stroke-[1.25] text-foreground transition-transform duration-300 group-hover:scale-110"
+                  aria-hidden="true"
+                />
 
-                <p className="mb-auto text-base sm:text-lg font-bold leading-snug text-foreground text-balance [hyphens:none] [overflow-wrap:break-word] [word-break:normal]">
+                <p className="mb-auto text-lg sm:text-xl font-bold leading-tight text-foreground text-balance [hyphens:none] [overflow-wrap:break-word] [word-break:normal]">
                   {title}
                 </p>
 
                 <span
-                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-transform duration-300 group-hover:scale-[1.03]"
+                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold transition-transform duration-300 group-hover:scale-[1.03]"
                   style={{
                     backgroundColor: "hsl(var(--goal))",
                     color: "hsl(var(--goal-foreground))",
@@ -95,6 +97,7 @@ export function GoalSelector() {
             </Link>
           ))}
         </div>
+
       </div>
     </section>
   );
