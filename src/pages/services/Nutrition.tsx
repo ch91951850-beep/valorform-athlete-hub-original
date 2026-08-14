@@ -93,7 +93,7 @@ const Nutrition = () => {
                   <h2 className="text-2xl font-bold text-foreground">{t("servicePages.whatItIs")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  {t("whatWeDo.nutrition.description")}
+                  {t("servicePages.nutritionWhatItIs")}
                 </p>
               </div>
               
@@ -103,7 +103,7 @@ const Nutrition = () => {
                   <h2 className="text-2xl font-bold text-foreground">{t("servicePages.benefitsInSport")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  {t("whatWeDo.nutrition.description")}
+                  {t("servicePages.nutritionBenefits")}
                 </p>
               </div>
               
@@ -115,7 +115,7 @@ const Nutrition = () => {
                   <h2 className="text-2xl font-bold text-foreground">{t("servicePages.performanceImpact")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  {t("whatWeDo.nutrition.description")}
+                  {t("servicePages.nutritionImpact")}
                 </p>
               </div>
             </CardContent>

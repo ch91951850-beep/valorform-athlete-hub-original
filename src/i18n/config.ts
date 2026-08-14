@@ -10,15 +10,27 @@ import nl from './locales/nl.json';
 // Supported languages
 const supportedLanguages = ['en', 'de', 'pl', 'nl'];
 
-// Lock locale from ?lng= query param BEFORE init so bookmarkable URLs work.
+// Lock locale from the URL BEFORE init.
+// 1) /en, /de, /pl, /nl path prefixes (canonical, indexable localized routes)
+// 2) legacy ?lng= query param (kept working for old bookmarks/links)
 if (typeof window !== 'undefined') {
   try {
+    const prefix = /^\/([a-z]{2})(\/|$)/i.exec(window.location.pathname)?.[1]?.toLowerCase();
+    if (prefix && supportedLanguages.includes(prefix)) {
+      window.localStorage.setItem('i18nextLng', prefix);
+    }
+
     const qp = new URLSearchParams(window.location.search).get('lng');
     if (qp && supportedLanguages.includes(qp)) {
-      window.localStorage.setItem('i18nextLng', qp);
       const url = new URL(window.location.href);
       url.searchParams.delete('lng');
-      window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+      const rest = /^\/([a-z]{2})(\/|$)/i.test(url.pathname) &&
+        supportedLanguages.includes(url.pathname.split('/')[1])
+        ? '/' + url.pathname.split('/').slice(2).join('/')
+        : url.pathname;
+      window.localStorage.setItem('i18nextLng', qp);
+      // Redirect legacy ?lng= links to the clean localized path.
+      window.location.replace(`/${qp}${rest === '/' ? '' : rest}${url.search}${url.hash}`);
     }
   } catch { /* ignore */ }
 }

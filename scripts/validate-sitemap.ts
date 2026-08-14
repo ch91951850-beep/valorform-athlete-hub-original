@@ -58,9 +58,14 @@ for (const block of blocks) {
   for (const required of REQUIRED_HREFLANGS) {
     if (!langs.includes(required)) fail(`${loc} is missing hreflang="${required}"`);
   }
+  // Locale-prefixed scheme: alternates point at the sibling locale URLs and the
+  // entry must annotate itself (self-reference) to stay reciprocal.
+  const path = loc.replace(new RegExp(`^${BASE_URL}(/(en|de|pl|nl))?`), "") || "";
   for (const [, lang, href] of alts) {
-    if (href !== loc) fail(`${loc} has a non-reciprocal hreflang="${lang}" pointing at ${href}`);
+    const expected = lang === "x-default" ? `${BASE_URL}${path}` : `${BASE_URL}/${lang}${path}`;
+    if (href !== expected) fail(`${loc} has hreflang="${lang}" pointing at ${href} (expected ${expected})`);
   }
+  if (!alts.some(([, , href]) => href === loc)) fail(`${loc} does not self-reference in its hreflang set`);
 }
 
 // --- robots ----------------------------------------------------------------

@@ -1,5 +1,13 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import {
+  SUPPORTED_LOCALES,
+  currentLocalePrefix,
+  localeUrl,
+  splitLocalePath,
+  type SupportedLocale,
+} from "@/lib/locale";
 
 interface SEOProps {
   title: string;
@@ -12,6 +20,7 @@ interface SEOProps {
 
 export const SEO = ({ title, description, path, ogType = "website", noindex = false, jsonLd }: SEOProps) => {
   const location = useLocation();
+  const { i18n } = useTranslation();
 
   useEffect(() => {
     document.title = title;
@@ -36,9 +45,19 @@ export const SEO = ({ title, description, path, ogType = "website", noindex = fa
       script.innerHTML = JSON.stringify(jsonLd);
       document.head.appendChild(script);
     }
-    const SITE = "https://valorform.com";
-    const routePath = path ?? location.pathname;
-    const url = `${SITE}${routePath}`;
+    // Route path without any locale prefix — the router basename already
+    // strips it from location.pathname, but `path` props may include it.
+    const rawPath = path ?? location.pathname;
+    const routePath = splitLocalePath(rawPath).path;
+    const activeLocale = currentLocalePrefix();
+    // Canonical always points at a locale-prefixed URL; the unprefixed URL is
+    // reserved for x-default (auto-detected language).
+    // Fall back to the active i18n language when the URL carries no prefix
+    // (e.g. the auto-detected root URL) so canonicals stay per-locale.
+    const i18nLocale = (i18n.language || "en").split("-")[0] as SupportedLocale;
+    const canonicalLocale: SupportedLocale =
+      activeLocale ?? (SUPPORTED_LOCALES.includes(i18nLocale) ? i18nLocale : "en");
+    const url = localeUrl(canonicalLocale, routePath);
 
     const setMeta = (attr: "name" | "property", key: string, value: string) => {
       let el = document.head.querySelector(`meta[${attr}="${key}"]`);
@@ -59,14 +78,32 @@ export const SEO = ({ title, description, path, ogType = "website", noindex = fa
     }
     canonical.setAttribute("href", url);
 
+    // Reciprocal hreflang set: one per locale + x-default on the unprefixed URL.
+    document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((n) => n.remove());
+    if (!noindex) {
+      const alternates: [string, string][] = [
+        ...SUPPORTED_LOCALES.map((l) => [l, localeUrl(l, routePath)] as [string, string]),
+        ["x-default", localeUrl(null, routePath)],
+      ];
+      for (const [lang, href] of alternates) {
+        const link = document.createElement("link");
+        link.setAttribute("rel", "alternate");
+        link.setAttribute("hreflang", lang);
+        link.setAttribute("href", href);
+        document.head.appendChild(link);
+      }
+    }
+
     setMeta("property", "og:type", ogType);
     setMeta("property", "og:url", url);
+    setMeta("property", "og:locale", canonicalLocale);
     setMeta("property", "og:title", title);
     setMeta("property", "og:description", description);
     setMeta("property", "og:site_name", "Valorform");
     setMeta("name", "twitter:card", "summary_large_image");
     setMeta("name", "twitter:title", title);
     setMeta("name", "twitter:description", description);
+
 
 
     let robots = document.querySelector('meta[name="robots"]');
@@ -80,7 +117,7 @@ export const SEO = ({ title, description, path, ogType = "website", noindex = fa
     } else if (robots) {
       robots.remove();
     }
-  }, [title, description, jsonLd, ogType, noindex, path, location.pathname]);
+  }, [title, description, jsonLd, ogType, noindex, path, location.pathname, i18n.language]);
 
   return null;
 };

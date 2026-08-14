@@ -117,9 +117,9 @@ export const Navigation = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-3 group shrink-0 min-w-0">
-            <img src={logo} alt="Valorform Logo" width={48} height={48} fetchPriority="high" decoding="async" className="h-12 w-12 rounded-lg shrink-0" />
-            <span className="text-2xl font-bold text-primary transition-colors whitespace-nowrap">
+          <Link to="/" className="flex items-center gap-2 sm:gap-3 group min-w-0 shrink">
+            <img src={logo} alt="Valorform Logo" width={48} height={48} fetchPriority="high" decoding="async" className="h-9 w-9 sm:h-12 sm:w-12 rounded-lg shrink-0" />
+            <span className="text-lg sm:text-2xl font-bold text-primary transition-colors whitespace-nowrap truncate">
               Valorform
             </span>
           </Link>
@@ -228,10 +228,10 @@ export const Navigation = () => {
           </div>
 
           {/* User Actions */}
-          <div className="flex items-center gap-1 sm:gap-2 md:gap-3 shrink-0">
+          <div className="flex items-center gap-0.5 sm:gap-2 md:gap-3 shrink-0">
             <SearchDialog />
             <LanguageSwitcher />
-            <div className="hidden sm:block"><CurrencySelector /></div>
+            <div className="hidden md:block"><CurrencySelector /></div>
             <CartDrawer />
             
             {user ? (
@@ -282,7 +282,7 @@ export const Navigation = () => {
             <Button
               variant="ghost"
               size="icon"
-              className="md:hidden text-primary hover:text-primary/80 hover:bg-primary/10 shrink-0"
+              className="md:hidden text-primary hover:text-primary/80 hover:bg-primary/10 shrink-0 h-11 w-11"
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}

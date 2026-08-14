@@ -310,8 +310,14 @@ function escapeHtml(v: string) {
   return v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-function rewriteHead(html: string, route: Route): string {
-  const url = `${SITE}${route.path}`;
+const LOCALES = ["en", "de", "pl", "nl"] as const;
+const localeHref = (locale: string | null, path: string) =>
+  `${SITE}${locale ? `/${locale}` : ""}${path === "/" ? "" : path}`;
+
+function rewriteHead(html: string, route: Route, locale: string | null): string {
+  // Canonical always points at a locale-prefixed URL; the unprefixed URL is the
+  // x-default entry point that auto-detects the visitor's language.
+  const url = localeHref(locale ?? "en", route.path);
   let out = html;
 
   // <title>
@@ -328,11 +334,10 @@ function rewriteHead(html: string, route: Route): string {
   // (Helmet emits them per-route at runtime), so we add them here for the static HTML.
   const injected =
     `\n    <link rel="canonical" href="${url}" />\n` +
-    // Self-referencing hreflang set. All four languages are served from the same
-    // URL (client-side i18n), so each URL annotates itself for "en" and "x-default".
-    // Self-referencing annotations are reciprocal by definition — no missing return links.
-    `    <link rel="alternate" hreflang="en" href="${url}" />\n` +
-    `    <link rel="alternate" hreflang="x-default" href="${url}" />\n` +
+    // Reciprocal hreflang set across the real localized routes (/en, /de, /pl, /nl),
+    // with the unprefixed URL as x-default.
+    LOCALES.map((l) => `    <link rel="alternate" hreflang="${l}" href="${localeHref(l, route.path)}" />\n`).join("") +
+    `    <link rel="alternate" hreflang="x-default" href="${localeHref(null, route.path)}" />\n` +
     `    <meta property="og:url" content="${url}" />\n` +
     `    <meta property="og:title" content="${escapeAttr(route.title)}" />\n` +
     `    <meta property="og:description" content="${escapeAttr(route.description)}" />\n` +
@@ -422,11 +427,16 @@ function main() {
 
   let written = 0;
   for (const route of ROUTES) {
-    const html = rewriteSeoFallback(rewriteHead(template, route), route);
-    const outPath = join(DIST, route.path.replace(/^\//, ""), "index.html");
-    ensureDir(outPath);
-    writeFileSync(outPath, html, "utf8");
-    written++;
+    // Unprefixed (x-default) + the English locale route get static HTML.
+    // /de, /pl and /nl are served by the SPA fallback and rendered client-side
+    // in the right language, so we never ship English copy under those prefixes.
+    for (const prefix of ["", "/en"]) {
+      const html = rewriteSeoFallback(rewriteHead(template, route, prefix ? "en" : null), route);
+      const outPath = join(DIST, `${prefix}${route.path}`.replace(/^\//, ""), "index.html");
+      ensureDir(outPath);
+      writeFileSync(outPath, html, "utf8");
+      written++;
+    }
   }
   console.log(`[prerender] wrote ${written} route HTML files.`);
 }

@@ -30,16 +30,16 @@ const Imprint = () => {
                 <div>
                   <h2 className="text-2xl font-bold mb-3 text-primary">{t("imprint.companyInfo.title")}</h2>
                   <p className="text-muted-foreground mb-2">
-                    <strong className="text-foreground">{t("imprint.companyInfo.name")}:</strong> Philip Owczarek
+                    <strong className="text-foreground">{t("imprint.companyInfo.name")}:</strong> {t("imprint.companyInfo.nameValue")}
                   </p>
                   <p className="text-muted-foreground mb-2">
-                    <strong className="text-foreground">{t("imprint.companyInfo.address")}:</strong> Munich, Bavaria, Germany
+                    <strong className="text-foreground">{t("imprint.companyInfo.address")}:</strong> {t("imprint.companyInfo.addressValue")}
                   </p>
                   <p className="text-muted-foreground mb-2">
-                    <strong className="text-foreground">{t("imprint.companyInfo.registration")}:</strong> Sole proprietorship (Einzelunternehmen) — Munich, Germany
+                    <strong className="text-foreground">{t("imprint.companyInfo.registration")}:</strong> {t("imprint.companyInfo.registrationValue")}
                   </p>
                   <p className="text-muted-foreground mb-2">
-                    <strong className="text-foreground">{t("imprint.companyInfo.vat")}:</strong> Small business (Kleinunternehmer) per §19 UStG — no VAT shown
+                    <strong className="text-foreground">{t("imprint.companyInfo.vat")}:</strong> {t("imprint.companyInfo.vatValue")}
                   </p>
                 </div>
 
@@ -59,10 +59,10 @@ const Imprint = () => {
                 <div>
                   <h2 className="text-2xl font-bold mb-3 text-primary">{t("imprint.responsible.title")}</h2>
                   <p className="text-muted-foreground">
-                    <strong className="text-foreground">{t("imprint.responsible.name")}:</strong> Philip Owczarek
+                    <strong className="text-foreground">{t("imprint.responsible.name")}:</strong> {t("imprint.responsible.nameValue")}
                   </p>
                   <p className="text-muted-foreground">
-                    <strong className="text-foreground">{t("imprint.responsible.position")}:</strong> Owner & Head Coach
+                    <strong className="text-foreground">{t("imprint.responsible.position")}:</strong> {t("imprint.responsible.positionValue")}
                   </p>
                 </div>
 

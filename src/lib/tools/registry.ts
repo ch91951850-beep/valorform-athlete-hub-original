@@ -62,7 +62,7 @@ export const TOOLS: ToolDef[] = [
     slug: "protein-calculator",
     category: "nutrition",
     icon: "🥩",
-    relatedServices: ["nutrition", "fat-analysis"],
+    relatedServices: ["nutrition", "fat-analysis", "gym-training"],
     relatedPosts: ["nutrition-for-endurance"],
     fields: [
       { key: "age", type: "number", unit: "yrs", min: 10, max: 80, defaultValue: 22 },
@@ -94,7 +94,7 @@ export const TOOLS: ToolDef[] = [
     slug: "hydration-calculator",
     category: "nutrition",
     icon: "💧",
-    relatedServices: ["nutrition", "performance-diagnostic"],
+    relatedServices: ["nutrition", "performance-diagnostic", "football-training"],
     relatedPosts: ["nutrition-for-endurance"],
     fields: [
       { key: "weight", type: "number", unit: "kg", min: 30, max: 160, defaultValue: 72 },
@@ -125,7 +125,7 @@ export const TOOLS: ToolDef[] = [
     slug: "sprint-speed-calculator",
     category: "performance",
     icon: "⚡",
-    relatedServices: ["football-training", "performance-diagnostic"],
+    relatedServices: ["football-training", "performance-diagnostic", "gym-training"],
     relatedPosts: ["improve-vo2max"],
     fields: [
       { key: "t5", type: "number", unit: "s", min: 0, max: 5, step: 0.01, defaultValue: 1.05 },
@@ -157,7 +157,7 @@ export const TOOLS: ToolDef[] = [
     slug: "training-load-calculator",
     category: "performance",
     icon: "📈",
-    relatedServices: ["performance-diagnostic", "psychology", "gym-training"],
+    relatedServices: ["performance-diagnostic", "psychology", "gym-training", "football-training"],
     relatedPosts: ["lactate-threshold-training"],
     fields: [
       { key: "duration", type: "number", unit: "min", min: 5, max: 300, defaultValue: 90 },
@@ -183,7 +183,7 @@ export const TOOLS: ToolDef[] = [
     slug: "calorie-macro-calculator",
     category: "nutrition",
     icon: "🍽️",
-    relatedServices: ["nutrition", "fat-analysis"],
+    relatedServices: ["nutrition", "fat-analysis", "psychology"],
     relatedPosts: ["nutrition-for-endurance"],
     fields: [
       { key: "age", type: "number", unit: "yrs", min: 10, max: 80, defaultValue: 22 },
@@ -221,7 +221,7 @@ export const TOOLS: ToolDef[] = [
     slug: "bmi-calculator",
     category: "body",
     icon: "⚖️",
-    relatedServices: ["fat-analysis", "evaluation", "nutrition"],
+    relatedServices: ["fat-analysis", "evaluation", "nutrition", "full-body-weight"],
     relatedPosts: ["nutrition-for-endurance"],
     fields: [
       { key: "weight", type: "number", unit: "kg", min: 30, max: 200, defaultValue: 72 },
@@ -245,7 +245,7 @@ export const TOOLS: ToolDef[] = [
     slug: "body-fat-calculator",
     category: "body",
     icon: "📏",
-    relatedServices: ["fat-analysis", "nutrition"],
+    relatedServices: ["fat-analysis", "nutrition", "full-body-weight", "evaluation"],
     relatedPosts: ["nutrition-for-endurance"],
     fields: [
       { key: "gender", type: "select", options: ["male", "female"], defaultValue: "male" },
@@ -281,7 +281,7 @@ export const TOOLS: ToolDef[] = [
     slug: "vo2-max-calculator",
     category: "performance",
     icon: "🫁",
-    relatedServices: ["performance-diagnostic", "vo2-max", "football-training"],
+    relatedServices: ["performance-diagnostic", "vo2-max", "football-training", "lactate-test"],
     relatedPosts: ["improve-vo2max"],
     fields: [
       { key: "age", type: "number", unit: "yrs", min: 10, max: 80, defaultValue: 22 },
@@ -310,7 +310,7 @@ export const TOOLS: ToolDef[] = [
     slug: "heart-rate-zones-calculator",
     category: "performance",
     icon: "❤️",
-    relatedServices: ["lactate-test", "performance-diagnostic", "gym-training"],
+    relatedServices: ["lactate-test", "performance-diagnostic", "gym-training", "vo2-max"],
     relatedPosts: ["lactate-threshold-training"],
     fields: [
       { key: "age", type: "number", unit: "yrs", min: 10, max: 80, defaultValue: 22 },
@@ -338,7 +338,7 @@ export const TOOLS: ToolDef[] = [
     slug: "one-rep-max-calculator",
     category: "performance",
     icon: "🏋️",
-    relatedServices: ["gym-training", "full-body-weight", "performance-diagnostic"],
+    relatedServices: ["gym-training", "full-body-weight", "performance-diagnostic", "evaluation"],
     relatedPosts: ["improve-vo2max"],
     fields: [
       { key: "weightLifted", type: "number", unit: "kg", min: 10, max: 400, step: 0.5, defaultValue: 80 },

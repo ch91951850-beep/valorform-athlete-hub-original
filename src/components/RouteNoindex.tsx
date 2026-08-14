@@ -14,7 +14,6 @@ const NOINDEX_PREFIXES = [
   "/dashboard",
   "/settings",
   "/admin",
-  "/qa-translations",
 ];
 
 export const RouteNoindex = () => {
