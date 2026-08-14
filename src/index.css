@@ -50,18 +50,20 @@ All colors MUST be HSL.
     --goal-foreground: 0 0% 10%;
     --goal-surface: 220 12% 14%;
 
-    /* Unified service card color system — each service keeps its own accent everywhere it appears */
-    --svc-athletic: 205 90% 55%;      /* Blue — speed, agility */
-    --svc-evaluation: 175 80% 45%;    /* Teal — assessment */
-    --svc-fat: 340 75% 60%;           /* Rose — body composition */
-    --svc-football: 142 70% 45%;      /* Green — pitch */
-    --svc-bodyweight: 230 70% 60%;    /* Indigo — calisthenics */
-    --svc-gym: 20 95% 55%;            /* Orange/Red — strength & power */
-    --svc-lactate: 0 75% 55%;         /* Crimson — blood/lactate */
-    --svc-nutrition: 45 90% 55%;      /* Gold — food/energy */
-    --svc-diagnostic: 285 75% 58%;    /* Purple — diagnostics */
-    --svc-psychology: 260 70% 60%;    /* Violet — mind */
-    --svc-vo2max: 195 90% 55%;        /* Sky/Cyan — oxygen */
+    /* Unified service card color system — each service keeps its own accent everywhere it appears.
+       Lightness values are tuned so every accent reaches >= 4.5:1 contrast on the dark card surface. */
+    --svc-athletic: 205 90% 55%;      /* Blue — speed, agility (5.9:1) */
+    --svc-evaluation: 175 80% 45%;    /* Teal — assessment (8.7:1) */
+    --svc-fat: 340 75% 62%;           /* Rose — body composition (4.9:1) */
+    --svc-football: 142 70% 45%;      /* Green — pitch (7.3:1) */
+    --svc-bodyweight: 230 70% 66%;    /* Indigo — calisthenics (4.7:1) */
+    --svc-gym: 20 95% 55%;            /* Orange/Red — strength & power (5.7:1) */
+    --svc-lactate: 0 75% 62%;         /* Crimson — blood/lactate (4.8:1) */
+    --svc-nutrition: 45 90% 55%;      /* Gold — food/energy (10:1) */
+    --svc-diagnostic: 285 75% 62%;    /* Purple — diagnostics (4.8:1) */
+    --svc-psychology: 260 70% 68%;    /* Violet — mind (4.9:1) */
+    --svc-vo2max: 195 90% 55%;        /* Sky/Cyan — oxygen (8:1) */
+
 
 
     
