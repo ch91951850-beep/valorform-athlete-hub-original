@@ -284,156 +284,142 @@ const Index = () => {
             {t('choosePath.description')}
           </p>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {/* Fitness Enthusiast */}
-            <Card className="bg-card/50 border-border/30 hover:border-border transition-all duration-300">
-              <CardContent className="p-8 flex flex-col h-full">
-                <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6">
-                  <span className="text-4xl">💪</span>
-                </div>
-                <h3 className="text-3xl font-bold text-center mb-4 text-foreground">
-                  {t('choosePath.fitnessEnthusiast.title')}
-                </h3>
-                <p className="text-center text-muted-foreground mb-8">
-                  {t('choosePath.fitnessEnthusiast.description')}
-                </p>
-                
-                <div className="mb-8 flex-grow">
-                  <h4 className="text-sm font-bold text-muted-foreground mb-4">{t('choosePath.whoThisIsFor')}</h4>
-                  <ul className="space-y-3 text-sm text-muted-foreground">
-                    <li className="flex items-start">
-                      <span className="text-primary mr-2">•</span>
-                      <span>{t('choosePath.fitnessEnthusiast.point1')}</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-primary mr-2">•</span>
-                      <span>{t('choosePath.fitnessEnthusiast.point2')}</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-primary mr-2">•</span>
-                      <span>{t('choosePath.fitnessEnthusiast.point3')}</span>
-                    </li>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
+            {([
+              {
+                key: "fitnessEnthusiast",
+                Icon: Dumbbell,
+                color: "217 91% 55%",
+                to: "/categories/normal-people#pricing",
+                inPerson: false,
+                featured: false,
+                title: t("choosePath.fitnessEnthusiast.title"),
+                description: t("choosePath.fitnessEnthusiast.description"),
+                points: [
+                  t("choosePath.fitnessEnthusiast.point1"),
+                  t("choosePath.fitnessEnthusiast.point2"),
+                  t("choosePath.fitnessEnthusiast.point3"),
+                ],
+              },
+              {
+                key: "eliteAthletes",
+                Icon: Trophy,
+                color: "24 95% 53%",
+                to: "/categories/elite-athletes#pricing",
+                inPerson: false,
+                featured: true,
+                title: t("choosePath.eliteAthletes.title"),
+                description: t("choosePath.eliteAthletes.description"),
+                points: [
+                  t("choosePath.eliteAthletes.point1"),
+                  t("choosePath.eliteAthletes.point2"),
+                  t("choosePath.eliteAthletes.point3"),
+                ],
+              },
+              {
+                key: "footballTraining",
+                Icon: Goal,
+                color: "285 80% 52%",
+                to: "/categories/football-training#pricing",
+                inPerson: true,
+                featured: false,
+                title: t("choosePath.footballTraining.title"),
+                description: t("choosePath.footballTraining.description"),
+                points: [
+                  t("choosePath.footballTraining.point1"),
+                  t("choosePath.footballTraining.point2"),
+                  t("choosePath.footballTraining.point3"),
+                ],
+              },
+              {
+                key: "athleticTraining",
+                Icon: Zap,
+                color: "95 85% 50%",
+                to: "/categories/athletic-training#pricing",
+                inPerson: true,
+                featured: false,
+                title: "Athletic Training",
+                description: "Sport-agnostic speed, power, agility and conditioning.",
+                points: [
+                  "Athletes from any sport wanting structured S&C",
+                  "People who want to run faster, jump higher, move better",
+                  "Solo, dual, or trio sessions",
+                ],
+              },
+            ] as const).map(({ key, Icon, color, to, inPerson, featured, title, description, points }) => (
+              <div
+                key={key}
+                className="group relative pt-6"
+                style={{ ["--path" as string]: color }}
+              >
+                {/* colored folder shell */}
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 bottom-0 translate-x-2 translate-y-2 rounded-2xl transition-transform duration-300 group-hover:translate-x-2.5 group-hover:translate-y-2.5"
+                  style={{ backgroundColor: "hsl(var(--path))" }}
+                />
+                {/* folder tab */}
+                <span
+                  aria-hidden="true"
+                  className="absolute left-4 top-0 h-9 w-2/5 rounded-t-xl"
+                  style={{ backgroundColor: "hsl(var(--path))" }}
+                />
+
+                <div
+                  className="relative flex h-full flex-col rounded-2xl border border-white/5 p-6 transition-transform duration-300 group-hover:-translate-y-1"
+                  style={{
+                    backgroundColor: "hsl(0 0% 11%)",
+                    boxShadow: featured
+                      ? "0 0 60px -10px hsl(var(--path) / 0.55), inset 0 0 80px -30px hsl(var(--path) / 0.75)"
+                      : "0 24px 50px -26px hsl(var(--path) / 0.5), inset 0 1px 0 hsl(0 0% 100% / 0.05)",
+                  }}
+                >
+                  <Icon
+                    className="mx-auto mb-5 h-12 w-12 stroke-[1.25] text-foreground"
+                    aria-hidden="true"
+                  />
+
+                  <h3 className="text-2xl xl:text-3xl font-bold text-center text-foreground leading-tight mb-3 [hyphens:none] [overflow-wrap:break-word] [word-break:normal]">
+                    {title}
+                  </h3>
+
+                  {inPerson && (
+                    <div className="flex justify-center mb-3">
+                      <AvailabilityBadges inPerson />
+                    </div>
+                  )}
+
+                  <p className="text-center text-sm text-muted-foreground mb-6 [hyphens:none]">
+                    {description}
+                  </p>
+
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">
+                    {t("choosePath.whoThisIsFor")}
+                  </h4>
+                  <ul className="space-y-2.5 text-sm text-muted-foreground mb-8 flex-grow">
+                    {points.map((point) => (
+                      <li key={point} className="flex items-start [hyphens:none]">
+                        <span className="mr-2 leading-6" style={{ color: "hsl(var(--path))" }}>
+                          •
+                        </span>
+                        <span>{point}</span>
+                      </li>
+                    ))}
                   </ul>
-                </div>
 
-                <Link to="/categories/normal-people#pricing" className="mt-auto">
-                  <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
-                    {t('choosePath.viewPlans')}
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-
-            {/* Elite Athletes */}
-            <Card className="bg-card/50 border-primary hover:border-primary transition-all duration-300">
-              <CardContent className="p-8 flex flex-col h-full">
-                <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6">
-                  <span className="text-4xl">🏆</span>
+                  <Link
+                    to={to}
+                    className="mt-auto inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold transition-transform duration-300 group-hover:scale-[1.02]"
+                    style={{ backgroundColor: "hsl(var(--path))", color: "hsl(0 0% 8%)" }}
+                  >
+                    {t("choosePath.viewPlans")}
+                    {featured && <ArrowRight className="h-4 w-4" aria-hidden="true" />}
+                  </Link>
                 </div>
-                <h3 className="text-3xl font-bold text-center mb-4 text-foreground">
-                  {t('choosePath.eliteAthletes.title')}
-                </h3>
-                <p className="text-center text-muted-foreground mb-8">
-                  {t('choosePath.eliteAthletes.description')}
-                </p>
-                
-                <div className="mb-8 flex-grow">
-                  <h4 className="text-sm font-bold text-muted-foreground mb-4">{t('choosePath.whoThisIsFor')}</h4>
-                  <ul className="space-y-3 text-sm text-muted-foreground">
-                    <li className="flex items-start">
-                      <span className="text-primary mr-2">•</span>
-                      <span>{t('choosePath.eliteAthletes.point1')}</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-primary mr-2">•</span>
-                      <span>{t('choosePath.eliteAthletes.point2')}</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-primary mr-2">•</span>
-                      <span>{t('choosePath.eliteAthletes.point3')}</span>
-                    </li>
-                  </ul>
-                </div>
-
-                <Link to="/categories/elite-athletes#pricing" className="mt-auto">
-                  <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
-                    {t('choosePath.viewPlans')}
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-
-            {/* Football Training */}
-            <Card className="bg-card/50 border-border/30 hover:border-border transition-all duration-300">
-              <CardContent className="p-8 flex flex-col h-full">
-                <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6">
-                  <span className="text-4xl">⚽</span>
-                </div>
-                <h3 className="text-3xl font-bold text-center mb-4 text-foreground">
-                  {t('choosePath.footballTraining.title')}
-                </h3>
-                <div className="flex justify-center mb-3">
-                  <AvailabilityBadges inPerson />
-                </div>
-                <p className="text-center text-muted-foreground mb-8">
-                  {t('choosePath.footballTraining.description')}
-                </p>
-                
-                <div className="mb-8 flex-grow">
-                  <h4 className="text-sm font-bold text-muted-foreground mb-4">{t('choosePath.whoThisIsFor')}</h4>
-                  <ul className="space-y-3 text-sm text-muted-foreground">
-                    <li className="flex items-start">
-                      <span className="text-primary mr-2">•</span>
-                      <span>{t('choosePath.footballTraining.point1')}</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-primary mr-2">•</span>
-                      <span>{t('choosePath.footballTraining.point2')}</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-primary mr-2">•</span>
-                      <span>{t('choosePath.footballTraining.point3')}</span>
-                    </li>
-                  </ul>
-                </div>
-
-                <Link to="/categories/football-training#pricing" className="mt-auto">
-                  <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
-                    {t('choosePath.viewPlans')}
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-
-            {/* Athletic Training */}
-            <Card className="bg-card/50 border-border/30 hover:border-border transition-all duration-300">
-              <CardContent className="p-8 flex flex-col h-full">
-                <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-6">
-                  <span className="text-4xl">🏃</span>
-                </div>
-                <h3 className="text-3xl font-bold text-center mb-4 text-foreground">Athletic Training</h3>
-                <div className="flex justify-center mb-3">
-                  <AvailabilityBadges inPerson />
-                </div>
-                <p className="text-center text-muted-foreground mb-8">
-                  Sport-agnostic speed, power, agility and conditioning.
-                </p>
-                <div className="mb-8 flex-grow">
-                  <h4 className="text-sm font-bold text-muted-foreground mb-4">{t('choosePath.whoThisIsFor')}</h4>
-                  <ul className="space-y-3 text-sm text-muted-foreground">
-                    <li className="flex items-start"><span className="text-primary mr-2">•</span><span>Athletes from any sport wanting structured S&amp;C</span></li>
-                    <li className="flex items-start"><span className="text-primary mr-2">•</span><span>People who want to run faster, jump higher, move better</span></li>
-                    <li className="flex items-start"><span className="text-primary mr-2">•</span><span>Solo, dual, or trio sessions</span></li>
-                  </ul>
-                </div>
-                <Link to="/categories/athletic-training#pricing" className="mt-auto">
-                  <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
-                    {t('choosePath.viewPlans')}
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
+              </div>
+            ))}
           </div>
+
         </div>
       </section>
 
