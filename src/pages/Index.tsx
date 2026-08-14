@@ -353,12 +353,12 @@ const Index = () => {
                 to: "/categories/athletic-training#pricing",
                 inPerson: true,
                 featured: false,
-                title: "Athletic Training",
-                description: "Sport-agnostic speed, power, agility and conditioning.",
+                title: t("choosePath.athleticTraining.title"),
+                description: t("choosePath.athleticTraining.description"),
                 points: [
-                  "Athletes from any sport wanting structured S&C",
-                  "People who want to run faster, jump higher, move better",
-                  "Solo, dual, or trio sessions",
+                  t("choosePath.athleticTraining.point1"),
+                  t("choosePath.athleticTraining.point2"),
+                  t("choosePath.athleticTraining.point3"),
                 ],
               },
             ] as const).map(({ key, art, color, to, inPerson, featured, title, description, points }) => (
