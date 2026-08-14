@@ -101,7 +101,7 @@ const FootballTraining = () => {
                   <h2 className="text-2xl font-bold text-foreground">{t("servicePages.whatItIs")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  {t("whatWeDo.footballTraining.description")}
+                  {t("servicePages.footballWhatItIs")}
                 </p>
               </div>
               
@@ -111,7 +111,7 @@ const FootballTraining = () => {
                   <h2 className="text-2xl font-bold text-foreground">{t("servicePages.benefitsInSport")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  {t("whatWeDo.footballTraining.description")}
+                  {t("servicePages.footballBenefits")}
                 </p>
               </div>
               
@@ -123,7 +123,7 @@ const FootballTraining = () => {
                   <h2 className="text-2xl font-bold text-foreground">{t("servicePages.performanceImpact")}</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  {t("whatWeDo.footballTraining.description")}
+                  {t("servicePages.footballImpact")}
                 </p>
               </div>
             </CardContent>
