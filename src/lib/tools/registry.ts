@@ -62,7 +62,7 @@ export const TOOLS: ToolDef[] = [
     slug: "protein-calculator",
     category: "nutrition",
     icon: "🥩",
-    relatedServices: ["nutrition", "fat-analysis"],
+    relatedServices: ["nutrition", "fat-analysis", "gym-training"],
     relatedPosts: ["nutrition-for-endurance"],
     fields: [
       { key: "age", type: "number", unit: "yrs", min: 10, max: 80, defaultValue: 22 },
@@ -183,7 +183,7 @@ export const TOOLS: ToolDef[] = [
     slug: "calorie-macro-calculator",
     category: "nutrition",
     icon: "🍽️",
-    relatedServices: ["nutrition", "fat-analysis"],
+    relatedServices: ["nutrition", "fat-analysis", "psychology"],
     relatedPosts: ["nutrition-for-endurance"],
     fields: [
       { key: "age", type: "number", unit: "yrs", min: 10, max: 80, defaultValue: 22 },
