@@ -10,25 +10,25 @@ export function GoalSelector() {
       icon: Zap,
       title: t("goalSelector.goal1"),
       to: "/services/football-training",
-      color: "var(--goal-1)",
+      color: "var(--svc-football)",
     },
     {
       icon: Activity,
       title: t("goalSelector.goal2"),
       to: "/categories/athletic-training",
-      color: "var(--goal-2)",
+      color: "var(--svc-athletic)",
     },
     {
       icon: LineChart,
       title: t("goalSelector.goal3"),
       to: "/services/gym-training",
-      color: "var(--goal-3)",
+      color: "var(--svc-gym)",
     },
     {
       icon: Apple,
       title: t("goalSelector.goal4"),
       to: "/services/nutrition",
-      color: "var(--goal-4)",
+      color: "var(--svc-nutrition)",
     },
   ] as const;
 
