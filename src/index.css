@@ -97,20 +97,27 @@ All colors MUST be HSL.
     @apply bg-background text-foreground font-roboto;
     font-size: 16px;
     line-height: 1.5;
-    /* Prevent long German/Dutch compound words from overflowing on mobile. */
+    /* Never split words mid-word: only break at explicit soft hyphens. */
     overflow-wrap: break-word;
     word-wrap: break-word;
-    -webkit-hyphens: auto;
-    hyphens: auto;
+    -webkit-hyphens: manual;
+    hyphens: manual;
   }
 
   /* Safety net: headings and paragraphs should never blow out the viewport
-     on narrow screens because of long localized words. */
+     on narrow screens — they wrap at word boundaries, never mid-word. */
   h1, h2, h3, h4, h5, h6, p, li, a, span {
     overflow-wrap: break-word;
     word-break: normal;
-    -webkit-hyphens: auto;
-    hyphens: auto;
+    -webkit-hyphens: manual;
+    hyphens: manual;
+  }
+
+  /* Mobile: scale headings down so long localized words fit whole. */
+  @media (max-width: 767px) {
+    h1 { font-size: clamp(1.55rem, 6.2vw, 2.25rem) !important; line-height: 1.15; }
+    h2 { font-size: clamp(1.25rem, 5vw, 1.85rem) !important; line-height: 1.2; }
+    h3 { font-size: clamp(1.05rem, 4.2vw, 1.4rem) !important; line-height: 1.25; }
   }
 
   /* Dutch: never break words with a hyphen — wrap whole words instead. */
@@ -121,6 +128,7 @@ All colors MUST be HSL.
     -webkit-hyphens: none;
     hyphens: none;
   }
+
 
   /* Polish: long inflected words were being clipped inside fixed-width cards
      and headings. Scale type down slightly (PL only) and always allow a wrap. */
