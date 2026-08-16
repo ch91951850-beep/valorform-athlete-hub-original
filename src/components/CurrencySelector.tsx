@@ -9,16 +9,16 @@ import { Button } from "@/components/ui/button";
 
 const CURRENCY_KEY_PREFIX = "preferred_currency_";
 
-export type CurrencyOverride = "GBP" | "USD" | "EUR" | "CHF";
+export type CurrencyOverride = "GBP" | "USD" | "EUR" | "CHF" | "PLN";
 
-interface CurrencyConfig {
+export interface CurrencyConfig {
   code: CurrencyOverride;
   symbol: string;
   label: string;
 }
 
 // Per-locale selectable currencies. Default (i18n currency.code) is always EUR now.
-const LOCALE_CURRENCIES: Record<string, CurrencyConfig[]> = {
+export const LOCALE_CURRENCIES: Record<string, CurrencyConfig[]> = {
   en: [
     { code: "EUR", symbol: "€", label: "EUR (€)" },
     { code: "GBP", symbol: "£", label: "GBP (£)" },
@@ -28,12 +28,21 @@ const LOCALE_CURRENCIES: Record<string, CurrencyConfig[]> = {
     { code: "EUR", symbol: "€", label: "EUR (€)" },
     { code: "CHF", symbol: "CHF", label: "CHF (Fr.)" },
   ],
+  pl: [
+    { code: "PLN", symbol: "zł", label: "PLN (zł)" },
+    { code: "EUR", symbol: "€", label: "EUR (€)" },
+  ],
+  nl: [
+    { code: "EUR", symbol: "€", label: "EUR (€)" },
+    { code: "USD", symbol: "$", label: "USD ($)" },
+  ],
 };
 
-const getLocaleKey = (lang: string): string => {
+export const getLocaleKey = (lang: string): string => {
   const base = (lang || "en").split("-")[0].toLowerCase();
   return LOCALE_CURRENCIES[base] ? base : "";
 };
+
 
 export const getCurrencyOverride = (lang?: string): CurrencyOverride | null => {
   if (typeof window === "undefined") return null;

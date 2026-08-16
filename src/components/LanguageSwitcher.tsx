@@ -11,6 +11,13 @@ import {
 } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
 import { splitLocalePath } from "@/lib/locale";
+import { ChevronLeft } from "lucide-react";
+import {
+  LOCALE_CURRENCIES,
+  setCurrencyOverride,
+  type CurrencyOverride,
+} from "@/components/CurrencySelector";
+
 
 type Language = "en" | "de" | "pl" | "nl";
 
@@ -24,15 +31,15 @@ const languages = [
 export const LanguageSwitcher = () => {
   const { i18n } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
+  const [pendingLang, setPendingLang] = useState<Language | null>(null);
 
-  const handleLanguageChange = (lang: Language) => {
+  const applyLanguage = (lang: Language) => {
     i18n.changeLanguage(lang);
     try {
       window.localStorage.setItem("i18nextLng", lang);
     } catch {
       /* storage blocked — i18next keeps the choice in memory */
     }
-    setIsOpen(false);
 
     // Deep-link safe: keep the current page and swap only the locale prefix,
     // e.g. /de/services/nutrition → /pl/services/nutrition.
@@ -40,13 +47,58 @@ export const LanguageSwitcher = () => {
     const target = `/${lang}${path === "/" ? "" : path}${window.location.search}${window.location.hash}`;
     if (target !== window.location.pathname + window.location.search + window.location.hash) {
       window.location.assign(target);
+    } else {
+      window.dispatchEvent(new Event("currency-change"));
     }
   };
 
+  const handleLanguageChange = (lang: Language) => {
+    const options = LOCALE_CURRENCIES[lang] || [];
+    if (options.length > 1) {
+      // Step 2: ask which currency prices should be shown & charged in.
+      setPendingLang(lang);
+      return;
+    }
+    setIsOpen(false);
+    applyLanguage(lang);
+  };
+
+  const handleCurrencyChange = (code: CurrencyOverride) => {
+    if (!pendingLang) return;
+    setCurrencyOverride(pendingLang, code);
+    setIsOpen(false);
+    const lang = pendingLang;
+    setPendingLang(null);
+    applyLanguage(lang);
+  };
+
   const currentLang = languages.find((l) => l.code === i18n.language) || languages[0];
+  const pendingCurrencies = pendingLang ? LOCALE_CURRENCIES[pendingLang] || [] : [];
+
+  const langButton = (code: Language, flag: string, label: string) => (
+    <button
+      onClick={() => handleLanguageChange(code)}
+      className={`flex items-center justify-center p-2 rounded-lg transition-all hover:bg-primary/10 ${
+        i18n.language === code ? "ring-2 ring-primary bg-primary/5" : ""
+      }`}
+      aria-label={label}
+    >
+      <img
+        src={flag}
+        alt={label}
+        className="h-5 w-5 md:h-6 md:w-6 rounded-full object-cover shadow-sm"
+      />
+    </button>
+  );
 
   return (
-    <Popover open={isOpen} onOpenChange={setIsOpen}>
+    <Popover
+      open={isOpen}
+      onOpenChange={(open) => {
+        setIsOpen(open);
+        if (!open) setPendingLang(null);
+      }}
+    >
       <PopoverTrigger asChild>
         <Button
           variant="ghost"
@@ -62,63 +114,37 @@ export const LanguageSwitcher = () => {
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-auto p-2" align="end">
-        <div className="grid grid-cols-2 gap-2">
-          {/* Top-left: English, Top-right: Polish */}
-          <button
-            onClick={() => handleLanguageChange("en")}
-            className={`flex items-center justify-center p-2 rounded-lg transition-all hover:bg-primary/10 ${
-              i18n.language === "en" ? "ring-2 ring-primary bg-primary/5" : ""
-            }`}
-            aria-label="English"
-          >
-            <img
-              src={flagEn}
-              alt="English"
-              className="h-5 w-5 md:h-6 md:w-6 rounded-full object-cover shadow-sm"
-            />
-          </button>
-          <button
-            onClick={() => handleLanguageChange("pl")}
-            className={`flex items-center justify-center p-2 rounded-lg transition-all hover:bg-primary/10 ${
-              i18n.language === "pl" ? "ring-2 ring-primary bg-primary/5" : ""
-            }`}
-            aria-label="Polski"
-          >
-            <img
-              src={flagPl}
-              alt="Polish"
-              className="h-5 w-5 md:h-6 md:w-6 rounded-full object-cover shadow-sm"
-            />
-          </button>
-          {/* Bottom-left: German, Bottom-right: Dutch */}
-          <button
-            onClick={() => handleLanguageChange("de")}
-            className={`flex items-center justify-center p-2 rounded-lg transition-all hover:bg-primary/10 ${
-              i18n.language === "de" ? "ring-2 ring-primary bg-primary/5" : ""
-            }`}
-            aria-label="Deutsch"
-          >
-            <img
-              src={flagDe}
-              alt="German"
-              className="h-5 w-5 md:h-6 md:w-6 rounded-full object-cover shadow-sm"
-            />
-          </button>
-          <button
-            onClick={() => handleLanguageChange("nl")}
-            className={`flex items-center justify-center p-2 rounded-lg transition-all hover:bg-primary/10 ${
-              i18n.language === "nl" ? "ring-2 ring-primary bg-primary/5" : ""
-            }`}
-            aria-label="Nederlands"
-          >
-            <img
-              src={flagNl}
-              alt="Dutch"
-              className="h-5 w-5 md:h-6 md:w-6 rounded-full object-cover shadow-sm"
-            />
-          </button>
-        </div>
+        {pendingLang ? (
+          <div className="flex flex-col gap-1 min-w-[10rem]">
+            <button
+              onClick={() => setPendingLang(null)}
+              className="flex items-center gap-1 px-2 pb-1 text-xs text-muted-foreground hover:text-foreground"
+            >
+              <ChevronLeft className="h-3 w-3" /> {languages.find((l) => l.code === pendingLang)?.name}
+            </button>
+            {pendingCurrencies.map((c) => (
+              <button
+                key={c.code}
+                onClick={() => handleCurrencyChange(c.code)}
+                className="flex items-center gap-2 px-3 py-2 rounded-lg transition-all hover:bg-primary/10 text-sm font-medium text-foreground"
+              >
+                <span className="font-bold text-base">{c.symbol}</span>
+                <span>{c.label}</span>
+              </button>
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 gap-2">
+            {/* Top-left: English, Top-right: Polish */}
+            {langButton("en", flagEn, "English")}
+            {langButton("pl", flagPl, "Polski")}
+            {/* Bottom-left: German, Bottom-right: Dutch */}
+            {langButton("de", flagDe, "Deutsch")}
+            {langButton("nl", flagNl, "Nederlands")}
+          </div>
+        )}
       </PopoverContent>
     </Popover>
   );
 };
+
