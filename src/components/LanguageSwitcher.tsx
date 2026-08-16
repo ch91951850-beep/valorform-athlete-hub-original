@@ -11,6 +11,13 @@ import {
 } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
 import { splitLocalePath } from "@/lib/locale";
+import { ChevronLeft } from "lucide-react";
+import {
+  LOCALE_CURRENCIES,
+  setCurrencyOverride,
+  type CurrencyOverride,
+} from "@/components/CurrencySelector";
+
 
 type Language = "en" | "de" | "pl" | "nl";
 
