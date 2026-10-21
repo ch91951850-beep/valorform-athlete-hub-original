@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Content-Security-Policy delivered as a meta tag so it applies on every host,
+         including Lovable hosting where custom response headers can't be configured.
+         Note: frame-ancestors / X-Frame-Options can only be sent as response headers. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: data:; connect-src 'self' ws: wss: https://*.supabase.co https://www.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://api.stripe.com https://analytics.google.com https://stats.g.doubleclick.net https://api.exchangerate-api.com; frame-src https://js.stripe.com https://hooks.stripe.com https://www.googletagmanager.com https://www.google.com https://maps.google.com https://www.openstreetmap.org; upgrade-insecure-requests" />
+    <!-- Google Tag Manager — mobile: interaction-only; desktop: idle + interaction. Protects mobile LCP/TBT. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      (function(){
+        var loaded = false;
+        var isMobile = (window.matchMedia && window.matchMedia('(max-width: 767px)').matches) || window.innerWidth < 768;
+        function loadGTM(){
+          if (loaded) return; loaded = true;
+          window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+          var f = document.getElementsByTagName('script')[0];
+          var j = document.createElement('script');
+          j.async = true;
+          j.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MX2R52WX';
+          f.parentNode.insertBefore(j, f);
+        }
+        function scheduleIdle(){
+          if ('requestIdleCallback' in window) {
+            window.requestIdleCallback(loadGTM, { timeout: 6000 });
+          } else {
+            setTimeout(loadGTM, 4000);
+          }
+        }
+        // Desktop: schedule idle load so tracking fires without waiting on a click.
+        // Mobile: NEVER schedule — GTM only loads on the first real interaction.
+        if (!isMobile) {
+          if (document.readyState === 'complete') scheduleIdle();
+          else window.addEventListener('load', scheduleIdle, { once: true });
+        }
+        ['pointerdown','keydown','touchstart','scroll'].forEach(function(ev){
+          window.addEventListener(ev, loadGTM, { once: true, passive: true });
+        });
+      })();
+    </script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Google Analytics 4 (GA4) — delayed-load on idle (desktop) or first interaction (mobile). SPA page_view tracking is handled in src/hooks/useAnalytics.ts. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ window.dataLayer.push(arguments); }
+      window.gtag = gtag;
+      (function(){
+        var GA_ID = 'G-6C5H7XZV44';
+        window.__GA_ID__ = GA_ID;
+        var loaded = false;
+        var isMobile = (window.matchMedia && window.matchMedia('(max-width: 767px)').matches) || window.innerWidth < 768;
+        function loadGA(){
+          if (loaded) return; loaded = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+          document.head.appendChild(s);
+          gtag('js', new Date());
+          // send_page_view:false — SPA route changes call gtag('config', ...) with page_path via useAnalytics.
+          gtag('config', GA_ID, { send_page_view: false, anonymize_ip: true });
+          // Fire the initial page_view for the landing route now that GA is ready.
+          gtag('event', 'page_view', {
+            page_path: location.pathname + location.search,
+            page_location: location.href,
+            page_title: document.title
+          });
+          window.dispatchEvent(new Event('ga:ready'));
+        }
+        window.__loadGA__ = loadGA;
+        if (!isMobile) {
+          var schedule = function(){
+            if ('requestIdleCallback' in window) window.requestIdleCallback(loadGA, { timeout: 6000 });
+            else setTimeout(loadGA, 4000);
+          };
+          if (document.readyState === 'complete') schedule();
+          else window.addEventListener('load', schedule, { once: true });
+        }
+        ['pointerdown','keydown','touchstart','scroll'].forEach(function(ev){
+          window.addEventListener(ev, loadGA, { once: true, passive: true });
+        });
+      })();
+    </script>
+    <!-- End GA4 -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+    <link rel="icon" href="/icon-512.png" type="image/png" sizes="512x512">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Preload hero LCP image (responsive: mobile vs desktop WebP) -->
+    <link rel="preload" as="image" href="/hero-bg-mobile.webp" type="image/webp" media="(max-width: 767px)" fetchpriority="high">
+    <link rel="preload" as="image" href="/hero-bg.webp" type="image/webp" media="(min-width: 768px)" fetchpriority="high">
+    <!-- Fonts: mobile uses SYSTEM FONTS ONLY (no Google Fonts request ever). Desktop lazily injects Roboto on idle or first interaction so it's fully out of the LCP/FCP critical path. -->
+    <script>
+      (function () {
+        var isMobile = (window.matchMedia && window.matchMedia('(max-width: 767px)').matches) || window.innerWidth < 768;
+        if (isMobile) return; // mobile: never load Roboto — kill the render-blocking font request entirely
+        var injected = false;
+        function injectRoboto() {
+          if (injected) return; injected = true;
+          var pc1 = document.createElement('link'); pc1.rel = 'preconnect'; pc1.href = 'https://fonts.googleapis.com'; document.head.appendChild(pc1);
+          var pc2 = document.createElement('link'); pc2.rel = 'preconnect'; pc2.href = 'https://fonts.gstatic.com'; pc2.crossOrigin = ''; document.head.appendChild(pc2);
+          var l = document.createElement('link'); l.rel = 'stylesheet';
+          l.href = 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap';
+          document.head.appendChild(l);
+        }
+        if ('requestIdleCallback' in window) window.requestIdleCallback(injectRoboto, { timeout: 4000 });
+        else setTimeout(injectRoboto, 2500);
+        ['pointerdown','keydown','touchstart','scroll'].forEach(function (ev) {
+          window.addEventListener(ev, injectRoboto, { once: true, passive: true });
+        });
+      })();
+    </script>
+
+
+    <title>Body Fat Analysis Munich | Valorform</title>
+    <meta name="description" content="Precise body fat analysis in Munich — skinfold, bioimpedance and full body composition reporting." />
+    <meta name="keywords" content="personal training Munich, Personal Trainer München, Leistungsdiagnostik München, Laktattest, VO2 max test Munich, lactaattest, badanie mleczanu, testy VO2 max, trening personalny, performance coaching Munich, football training Munich, athletic training Munich, body composition analysis, sports nutrition, science-based training, Valorform" />
+    <meta name="author" content="Valorform" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="geo.region" content="DE-BY" />
+    <meta name="geo.placename" content="Munich" />
+
+    <!-- canonical/og:url/og:title/og:description intentionally omitted here — each route emits its own via react-helmet-async (src/components/SEO.tsx). Site-wide og:* fallback kept below for non-JS social crawlers. -->
+    <!-- hreflang is emitted per-route (self-referencing + x-default) by scripts/prerender-routes.ts.
+         A site-wide annotation pointing every URL at "/" produced non-reciprocal
+         "missing return link" errors in Search Console, so it is deliberately not set here. -->
+
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Valorform" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:locale:alternate" content="nl_NL" />
+    <meta property="og:locale:alternate" content="pl_PL" />
+    <meta property="og:image" content="https://valorform.com/icon-512.png" />
+
+    <meta data-rh="true" name="twitter:card" content="summary_large_image" />
+    <meta data-rh="true" name="twitter:title" content="Valorform | Science-Based Performance Training" />
+    <meta data-rh="true" name="twitter:description" content="Personalized sports coaching, personal training, lactate & VO2 max testing, and body composition analysis built on science." />
+    <meta data-rh="true" name="twitter:image" content="https://valorform.com/icon-512.png" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": "https://valorform.com/#organization",
+      "name": "Valorform",
+      "url": "https://valorform.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://valorform.com/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "image": "https://valorform.com/icon-512.png",
+      "sameAs": [
+        "https://www.facebook.com/profile.php?id=61581275374488",
+        "https://www.tiktok.com/@valorform",
+        "https://www.instagram.com/valorform"
+      ]
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["LocalBusiness", "ExerciseGym"],
+      "@id": "https://valorform.com/#business",
+      "name": "Valorform",
+      "url": "https://valorform.com/",
+      "logo": "https://valorform.com/icon-512.png",
+      "image": "https://valorform.com/icon-512.png",
+      "description": "Science-based sports performance coaching, athletic testing and personal training in Munich. Lactate & VO2 max testing, body composition analysis and personalized sports nutrition.",
+      "priceRange": "€€",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Ingeborg-Bachmann-Str.",
+        "addressLocality": "Munich",
+        "addressRegion": "Bavaria",
+        "postalCode": "81829",
+        "addressCountry": "DE"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 48.1974,
+        "longitude": 11.6503
+      },
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=Valorform+Munich",
+      "telephone": "+49 1781705249",
+      "areaServed": [
+        { "@type": "City", "name": "Munich" },
+        { "@type": "City", "name": "München" },
+        { "@type": "Country", "name": "Germany" }
+      ],
+      "openingHoursSpecification": [
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "07:00", "closes": "21:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday"], "opens": "08:00", "closes": "16:00" }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/valorform_performance/",
+        "https://www.youtube.com/@Valorform",
+        "https://www.tiktok.com/@valorform_performance"
+      ],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5.0",
+        "reviewCount": "27"
+      },
+      "review": [
+        {
+          "@type": "Review",
+          "author": { "@type": "Person", "name": "Lukas M." },
+          "reviewRating": { "@type": "Rating", "ratingValue": "5" },
+          "reviewBody": "The lactate and VO2 max testing gave me data I never had before — my running pace finally has a science-based plan behind it."
+        },
+        {
+          "@type": "Review",
+          "author": { "@type": "Person", "name": "Anna K." },
+          "reviewRating": { "@type": "Rating", "ratingValue": "5" },
+          "reviewBody": "Personal training in Munich that actually feels personal. Body composition tracking and nutrition guidance made a real difference."
+        },
+        {
+          "@type": "Review",
+          "author": { "@type": "Person", "name": "Marco S." },
+          "reviewRating": { "@type": "Rating", "ratingValue": "5" },
+          "reviewBody": "Football-specific conditioning and performance diagnostics took my game to another level. Highly recommend Valorform."
+        }
+      ]
+    }
+    </script>
+
+    <!-- Product rich-snippet schema for three core Munich offerings -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "VO2 Max Testing Munich",
+      "description": "Science-backed athletic oxygen consumption analysis with personalised training zones — laboratory-grade VO2 max testing in Munich.",
+      "brand": { "@type": "Brand", "name": "Valorform" },
+      "image": "https://valorform.com/icon-512.png",
+      "url": "https://valo

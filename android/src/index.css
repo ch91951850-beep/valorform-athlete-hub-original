@@ -1,0 +1,346 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 10%;
+    --foreground: 0 0% 95%;
+
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 24 95% 53%;
+    --primary-foreground: 0 0% 10%;
+
+    --secondary: 0 0% 20%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 0 0% 18%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 24 95% 53%;
+    --accent-foreground: 0 0% 10%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 25%;
+    --input: 0 0% 20%;
+    --ring: 24 95% 53%;
+
+    --radius: 0.5rem;
+
+    --hero-gradient: linear-gradient(135deg, hsl(0 0% 8%) 0%, hsl(0 0% 15%) 100%);
+    --card-gradient: linear-gradient(180deg, hsl(0 0% 12%) 0%, hsl(0 0% 10%) 100%);
+    --accent-glow: 0 0 40px hsl(24 95% 53% / 0.3);
+
+    /* Goal selector folder-tab accents */
+    --goal-1: 205 90% 55%;
+    --goal-2: 24 95% 53%;
+    --goal-3: 285 75% 55%;
+    --goal-4: 84 75% 50%;
+    --goal-foreground: 0 0% 10%;
+    --goal-surface: 220 12% 14%;
+
+    /* Choose Your Path accents — non-service paths keep their own unique hues,
+       service-backed paths reuse the shared --svc-* tokens below. */
+    --path-fitness: 255 80% 64%;   /* Violet-blue — general fitness */
+    --path-elite: 24 95% 53%;      /* Brand orange — elite tier */
+
+    /* Unified service card color system — each service keeps its own accent everywhere it appears.
+       Lightness values are tuned so every accent reaches >= 4.5:1 contrast on the dark card surface. */
+    --svc-athletic: 205 90% 55%;      /* Blue — speed, agility (5.9:1) */
+    --svc-evaluation: 175 80% 45%;    /* Teal — assessment (8.7:1) */
+    --svc-fat: 340 75% 62%;           /* Rose — body composition (4.9:1) */
+    --svc-football: 142 70% 45%;      /* Green — pitch (7.3:1) */
+    --svc-bodyweight: 230 70% 66%;    /* Indigo — calisthenics (4.7:1) */
+    --svc-gym: 20 95% 55%;            /* Orange/Red — strength & power (5.7:1) */
+    --svc-lactate: 0 75% 62%;         /* Crimson — blood/lactate (4.8:1) */
+    --svc-nutrition: 45 90% 55%;      /* Gold — food/energy (10:1) */
+    --svc-diagnostic: 285 75% 62%;    /* Purple — diagnostics (4.8:1) */
+    --svc-psychology: 260 70% 68%;    /* Violet — mind (4.9:1) */
+    --svc-vo2max: 195 90% 55%;        /* Sky/Cyan — oxygen (8:1) */
+
+
+
+    
+    --sidebar-background: 0 0% 12%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 24 95% 53%;
+    --sidebar-primary-foreground: 0 0% 10%;
+    --sidebar-accent: 0 0% 18%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 0 0% 25%;
+    --sidebar-ring: 24 95% 53%;
+  }
+
+  .dark {
+    --background: 0 0% 10%;
+    --foreground: 0 0% 95%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-roboto;
+    font-size: 16px;
+    line-height: 1.5;
+    /* Never split words mid-word: only break at explicit soft hyphens. */
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    -webkit-hyphens: manual;
+    hyphens: manual;
+  }
+
+  /* Safety net: headings and paragraphs should never blow out the viewport
+     on narrow screens — they wrap at word boundaries, never mid-word. */
+  h1, h2, h3, h4, h5, h6, p, li, a, span {
+    overflow-wrap: break-word;
+    word-break: normal;
+    -webkit-hyphens: manual;
+    hyphens: manual;
+  }
+
+  /* Mobile: scale headings down so long localized words fit whole. */
+  @media (max-width: 767px) {
+    h1 { font-size: clamp(1.55rem, 6.2vw, 2.25rem) !important; line-height: 1.15; }
+    h2 { font-size: clamp(1.25rem, 5vw, 1.85rem) !important; line-height: 1.2; }
+    h3 { font-size: clamp(1.05rem, 4.2vw, 1.4rem) !important; line-height: 1.25; }
+  }
+
+  /* Dutch: never break words with a hyphen — wrap whole words instead. */
+  html[lang="nl"] body,
+  html[lang="nl"] h1, html[lang="nl"] h2, html[lang="nl"] h3,
+  html[lang="nl"] h4, html[lang="nl"] h5, html[lang="nl"] h6,
+  html[lang="nl"] p, html[lang="nl"] li, html[lang="nl"] a, html[lang="nl"] span {
+    -webkit-hyphens: none;
+    hyphens: none;
+  }
+
+
+  /* Polish: long inflected words were being clipped inside fixed-width cards
+     and headings. Scale type down slightly (PL only) and always allow a wrap. */
+  html[lang="pl"] h1 { font-size: clamp(1.6rem, 6.2vw, 3rem); line-height: 1.15; }
+  html[lang="pl"] h2 { font-size: clamp(1.25rem, 4.6vw, 2rem); line-height: 1.2; }
+  html[lang="pl"] h3 { font-size: clamp(1.05rem, 3.8vw, 1.35rem); line-height: 1.25; }
+  html[lang="pl"] body,
+  html[lang="pl"] p, html[lang="pl"] li, html[lang="pl"] a, html[lang="pl"] span {
+    font-size: 0.97em;
+  }
+  /* Polish: never split words with a hyphen — wrap whole words instead. */
+  html[lang="pl"] body,
+  html[lang="pl"] h1, html[lang="pl"] h2, html[lang="pl"] h3,
+  html[lang="pl"] h4, html[lang="pl"] h5, html[lang="pl"] h6,
+  html[lang="pl"] p, html[lang="pl"] li, html[lang="pl"] a, html[lang="pl"] span {
+    overflow-wrap: break-word;
+    word-break: normal;
+    -webkit-hyphens: none;
+    hyphens: none;
+  }
+
+  /* Polish: the top navigation labels are long ("Obszary specjalizacji",
+     "Narzędzia i kalkulatory"). Keep them on one line with a smaller font
+     and tighter spacing instead of hyphenating/wrapping. */
+  html[lang="pl"] nav a,
+  html[lang="pl"] nav button,
+  html[lang="pl"] nav span {
+    -webkit-hyphens: none;
+    hyphens: none;
+    overflow-wrap: normal;
+    white-space: nowrap;
+  }
+  @media (min-width: 768px) {
+    html[lang="pl"] nav a,
+    html[lang="pl"] nav button {
+      font-size: 0.8125rem;
+      line-height: 1.1;
+    }
+    html[lang="pl"] nav .gap-8 { gap: 1rem; }
+    html[lang="pl"] nav a.px-4 { padding-left: 0.5rem; padding-right: 0.5rem; }
+  }
+  @media (min-width: 1280px) {
+    html[lang="pl"] nav a,
+    html[lang="pl"] nav button {
+      font-size: 0.875rem;
+    }
+    html[lang="pl"] nav .gap-8 { gap: 1.25rem; }
+  }
+
+
+
+
+
+
+  #root, main, section, article {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+}
+
+/* Coming Soon button shimmer animation */
+@keyframes coming-soon-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes coming-soon-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.03); opacity: 0.92; }
+}
+.coming-soon-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(110deg, hsl(var(--muted)) 0%, hsl(var(--primary) / 0.35) 40%, hsl(var(--primary) / 0.6) 50%, hsl(var(--primary) / 0.35) 60%, hsl(var(--muted)) 100%);
+  background-size: 200% 100%;
+  animation: coming-soon-shimmer 2.4s linear infinite, coming-soon-pulse 2.4s ease-in-out infinite;
+  color: hsl(var(--primary-foreground));
+  cursor: not-allowed;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+}
+.coming-soon-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, hsl(var(--primary-foreground) / 0.25) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: coming-soon-shimmer 1.6s linear infinite;
+  pointer-events: none;
+}
+
+/* Emoji visibility & style — boosts contrast and adds a subtle glow */
+@layer utilities {
+  .emoji,
+  [data-emoji] {
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Twemoji Mozilla", sans-serif;
+    font-size: 1.15em;
+    line-height: 1;
+    display: inline-block;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 4px hsl(var(--primary) / 0.25)) saturate(1.25) contrast(1.1);
+    transition: transform 0.2s ease, filter 0.2s ease;
+  }
+  .emoji:hover,
+  [data-emoji]:hover {
+    transform: scale(1.15);
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 8px hsl(var(--primary) / 0.6)) saturate(1.4) contrast(1.15);
+  }
+}
+
+/* Auto-style any emoji character on the page (best-effort, no JS) */
+.emoji-auto {
+  font-variant-emoji: emoji;
+}
+
+/* Global hover highlight — applies to interactive elements site-wide */
+@layer utilities {
+  a,
+  button,
+  [role="button"],
+  summary,
+  label[for],
+  .hover-highlight {
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  a:hover,
+  button:not(:disabled):hover,
+  [role="button"]:not([aria-disabled="true"]):hover,
+  summary:hover,
+  label[for]:hover,
+  .hover-highlight:hover {
+    color: hsl(var(--primary));
+    text-shadow: 0 0 8px hsl(var(--primary) / 0.35);
+  }
+
+  /* Cards, list items, and generic content blocks get a soft outline glow on hover */
+  article:hover,
+  li:hover > .hover-card-effect,
+  .card-hover,
+  [data-hover-card="true"]:hover {
+    box-shadow: 0 0 0 1px hsl(var(--primary) / 0.4), 0 8px 24px -8px hsl(var(--primary) / 0.35);
+    border-color: hsl(var(--primary) / 0.5);
+  }
+}
+
+
+/* Hidden GTM noscript iframe (replaces inline style for CSP compliance). */
+.gtm-noscript-frame { display: none; visibility: hidden; }
+
+/* ---------------------------------------------------------------
+   Accent cards — consistent, per-accent hover / active / focus glow.
+   Set --card-accent (HSL triplet) on the wrapper; every state derives
+   its glow from that single token so each colour behaves identically.
+---------------------------------------------------------------- */
+.accent-card {
+  --card-accent: var(--primary);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 18px 40px -28px hsl(var(--card-accent) / 0.45),
+    inset 0 1px 0 hsl(0 0% 100% / 0.05);
+}
+
+.accent-card-link:hover .accent-card,
+.accent-card-link:focus-visible .accent-card,
+.accent-card:hover {
+  transform: translateY(-4px);
+  border-color: hsl(var(--card-accent));
+  box-shadow: 0 0 0 1px hsl(var(--card-accent) / 0.75),
+    0 26px 60px -22px hsl(var(--card-accent) / 0.75),
+    0 0 34px -8px hsl(var(--card-accent) / 0.5),
+    inset 0 1px 0 hsl(0 0% 100% / 0.08);
+}
+
+.accent-card-link:focus-visible .accent-card {
+  outline: 2px solid hsl(var(--card-accent));
+  outline-offset: 3px;
+}
+
+.accent-card-link:active .accent-card,
+.accent-card:active {
+  transform: translateY(-1px) scale(0.995);
+  box-shadow: 0 0 0 2px hsl(var(--card-accent) / 0.9),
+    0 14px 34px -20px hsl(var(--card-accent) / 0.85),
+    inset 0 1px 0 hsl(0 0% 100% / 0.06);
+}
+
+/* Accent-coloured CTA pills inside the cards react to the same states. */
+.accent-cta {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+}
+.accent-card-link:hover .accent-cta,
+.accent-card-link:focus-visible .accent-cta {
+  transform: scale(1.03);
+  filter: brightness(1.08);
+  box-shadow: 0 0 20px -4px hsl(var(--card-accent) / 0.65);
+}
+.accent-card-link:active .accent-cta {
+  transform: scale(0.99);
+  filter: brightness(0.96);
+}
+
+/* Keep accent titles on their own colour instead of the global link hover. */
+.accent-card-link:hover .accent-title,
+.accent-card-link:hover .accent-cta {
+  color: inherit;
+  text-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accent-card,
+  .accent-cta,
+  .accent-card-link:hover .accent-card,
+  .accent-card-link:hover .accent-cta,
+  .accent-card-link:active .accent-card {
+    transform: none;
+  }
+}

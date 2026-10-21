@@ -1,0 +1,52 @@
+project_id = "xlsfqlezabkohyqoutac"
+
+[functions]
+  [functions.auth-email-hook]
+    verify_jwt = false
+  [functions.create-payment]
+    verify_jwt = false
+  [functions.handle-email-suppression]
+    verify_jwt = false
+  [functions.handle-email-unsubscribe]
+    verify_jwt = false
+  [functions.preview-transactional-email]
+    verify_jwt = false
+  [functions.process-email-queue]
+    verify_jwt = true
+  [functions.send-booking-confirmation]
+    verify_jwt = true
+  [functions.send-booking-notification]
+    verify_jwt = true
+  [functions.send-newsletter-confirmation]
+    verify_jwt = true
+  [functions.send-order-confirmation]
+    verify_jwt = false
+  [functions.send-refund-notification]
+    verify_jwt = true
+  [functions.send-transactional-email]
+    verify_jwt = true
+  [functions.stripe-webhook]
+    verify_jwt = false
+  [functions.resend-webhook]
+    verify_jwt = false
+  [functions.stripe-webhook-replay]
+    verify_jwt = true
+  [functions.support-chat]
+    verify_jwt = true
+  [functions.customer-portal]
+    verify_jwt = true
+  [functions.list-my-payment-failures]
+    verify_jwt = true
+  [functions.reprocess-latest-webhook]
+    verify_jwt = true
+  [functions.stripe-portal-health]
+    verify_jwt = true
+  [functions.stripe-payment-methods-check]
+    verify_jwt = true
+  [functions.plan-switch-smoke-test]
+    verify_jwt = true
+  [functions.payment-methods-daily-check]
+    verify_jwt = false
+  [functions.notify-admin-of-purchase]
+    verify_jwt = false
+

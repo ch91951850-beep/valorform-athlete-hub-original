@@ -1,0 +1,3009 @@
+{
+  "nav": {
+    "home": "Home",
+    "whoAreWe": "Who are we",
+    "whatAreWeDoing": "Areas of Expertise",
+    "caseStudy": "Case Study",
+    "viewPlans": "View Plans",
+    "viewAllPlans": "View All Plans",
+    "newsletter": "Newsletter",
+    "fitnessEnthusiasts": "Fitness Enthusiasts",
+    "eliteAthletes": "Elite Athletes",
+    "footballTraining": "Football Individual Coaching",
+    "user": "User",
+    "dashboard": "Dashboard",
+    "settings": "Settings",
+    "myAccount": "My Account",
+    "tools": "Tools & Calculators",
+    "primaryServices": "Primary services",
+    "allServices": "All services",
+    "personalTraining": "Personal Training",
+    "sportsNutrition": "Sports Nutrition",
+    "athleticTraining": "Athletic Training"
+  },
+  "services": {
+    "athleticTraining": "Athletic Individual Coaching",
+    "fatAnalysis": "Fat Analysis",
+    "footballTraining": "Football Individual Coaching",
+    "fullBodyWeight": "Full Body Weight",
+    "gymTraining": "Gym Training",
+    "lactateTest": "Lactate Test",
+    "nutrition": "Nutrition",
+    "performanceDiagnostic": "Performance Diagnostic",
+    "psychology": "Psychology",
+    "vo2Max": "VO2 Max",
+    "evaluation": "Performance Assessment"
+  },
+  "hero": {
+    "title": "Science-Backed Personal Training",
+    "subtitle": "and Performance Coaching",
+    "cta": "Get Started"
+  },
+  "whoWeAre": {
+    "title": "Who We Are",
+    "description": "Valorform is a performance-driven training company dedicated to helping individuals and athletes reach their full potential through science-backed methods and personalized programs.",
+    "mission": {
+      "title": "Our Mission",
+      "text": "To empower every individual with the tools and knowledge to transform their physical performance. We exist to cut through noise and deliver results that actually last."
+    },
+    "team": {
+      "title": "Expert Team",
+      "text": "Our coaches bring years of experience in sports science, nutrition, and elite athletic training. Experience-driven coaching with zero ego and zero shortcuts."
+    },
+    "results": {
+      "title": "Proven Results",
+      "text": "Hundreds of clients have achieved their fitness goals through our structured programs. Sustainable systems create repeatable results."
+    },
+    "science": {
+      "title": "Science-Based",
+      "text": "Every program is built on the latest research in sports science and performance optimization. Decisions based on data, not opinions."
+    },
+    "psychology": {
+      "title": "Psychology",
+      "text": "Mental performance coaching to build confidence, focus, and a winning mindset. We build habits that survive real life and make you disciplined."
+    },
+    "aboutHeading": "About Valorform — Munich, Germany",
+    "aboutBody": "Valorform is a sports-science athletic performance training and testing clinic based in Munich, Germany. We provide premium performance diagnostics, VO2 Max testing, lactate threshold analysis, body composition tracking, and custom sports nutrition coaching for everyday athletes and competitive players. Our Munich studio combines laboratory-grade assessment protocols with personalised 1:1 coaching so every training block is measurable, periodised, and rebuilt against retested biomarkers rather than guesswork. Whether you are an amateur returning to sport, a competitive footballer preparing for the season, a runner chasing a personal best, or a busy professional who wants real results without wasted hours in the gym, our coaches build a science-first pathway from your first evaluation through peak performance. Sessions run in-person across Munich and fully online worldwide, delivered in English, German, Polish, and Dutch. Every plan integrates physiological data — aerobic capacity, lactate thresholds, resting metabolic rate, body composition — with strength and conditioning, sport-specific technical work, nutrition programming, and sports psychology support. Book a Valorform assessment today and train on evidence, not assumptions, with a team that treats your progress like the performance project it deserves to be."
+  },
+  "goalSelector": {
+    "heading": "What is your primary performance goal?",
+    "subheading": "Pick a path — we route you to the right Munich-based program.",
+    "cta": "Explore",
+    "goal1": "I want to get faster & more agile on the football field",
+    "goal2": "I want to unlock my endurance thresholds & metabolic data",
+    "goal3": "I need data-driven body analysis & personal coaching",
+    "goal4": "I want to optimize my athletic fueling & dietary strategies"
+  },
+  "choosePath": {
+    "title": "Choose Your Path",
+    "description": "Select the program that matches your commitment level",
+    "whoThisIsFor": "WHO THIS IS FOR:",
+    "viewPlans": "View Plans",
+    "fitnessEnthusiast": {
+      "title": "Fitness Enthusiast",
+      "description": "For those ready to improve their health and fitness with flexible, science-backed programs",
+      "point1": "People seeking lifestyle improvements and sustainable habits",
+      "point2": "Those balancing fitness with work and personal commitments",
+      "point3": "Individuals wanting expert guidance without elite-level intensity"
+    },
+    "eliteAthletes": {
+      "title": "Elite Athletes",
+      "description": "For dedicated competitors pursuing peak performance and measurable results",
+      "point1": "Competitive athletes at amateur or professional levels",
+      "point2": "Individuals committed to rigorous training and detailed tracking",
+      "point3": "Those seeking comprehensive performance optimization across all areas"
+    },
+    "footballTraining": {
+      "title": "Football Training",
+      "description": "For football players looking to elevate their game with specialized training",
+      "point1": "Football players at any skill level wanting to improve",
+      "point2": "Those focused on speed, agility, and tactical awareness",
+      "point3": "Players seeking game intelligence and technical skills development"
+    },
+    "athleticTraining": {
+      "title": "Athletic Training",
+      "description": "Sport-agnostic speed, power, agility and conditioning.",
+      "point1": "Athletes from any sport wanting structured S&C",
+      "point2": "People who want to run faster, jump higher, move better",
+      "point3": "Solo, dual or trio sessions"
+    }
+  },
+  "whatWeDo": {
+    "title": "Areas of Expertise",
+    "description": "Comprehensive training solutions combining cutting-edge sports science with personalized coaching",
+    "fatAnalysis": {
+      "title": "Fat Analysis",
+      "description": "A quick body composition check that splits your weight into muscle, fat and water. Perfect if you want body recomposition: less fat, more muscle, same strong you."
+    },
+    "footballTraining": {
+      "title": "Football Training",
+      "description": "Sport-specific drills, tactics, and technical skill development"
+    },
+    "fullBodyWeight": {
+      "title": "Full Body Weight",
+      "description": "Tracks body mass for training adjustments"
+    },
+    "gymTraining": {
+      "title": "Gym Training",
+      "description": "Strength and conditioning programs tailored to your goals and sport"
+    },
+    "lactateTest": {
+      "title": "Lactate Test",
+      "description": "A short step test with small blood samples from your finger. It shows the pace you can hold for a long time, so every run and ride has the right intensity."
+    },
+    "nutrition": {
+      "title": "Nutrition",
+      "description": "Personalized meal plans optimized for performance and recovery"
+    },
+    "performanceDiagnostic": {
+      "title": "Performance Diagnostic",
+      "description": "Comprehensive assessment of your physical capabilities and performance metrics"
+    },
+    "psychology": {
+      "title": "Psychology",
+      "description": "Practical mental coaching for training and match day. You learn simple routines that keep you calm, focused and confident when it matters."
+    },
+    "vo2Max": {
+      "title": "VO2 Max",
+      "description": "A simple treadmill or bike test in Munich East that shows how much oxygen your body can use. It tells us how fit you really are, and where to train to get fitter."
+    },
+    "evaluation": {
+      "title": "Performance Assessment",
+      "description": "Training and performance assessment, movement screening, goals/needs analysis and individual recommendations"
+    },
+    "h1": "Our Areas of Expertise",
+    "athleticTraining": {
+      "title": "Athletic Training",
+      "description": "Sport-agnostic performance training — speed, power, agility and conditioning. Solo, dual or trio."
+    },
+    "pillars": {
+      "personal": {
+        "title": "Personal Training & Physiology",
+        "desc": "One-on-one personal training in Munich grounded in physiology, biomechanics and progressive overload."
+      },
+      "athletic": {
+        "title": "Athletic Performance & Testing",
+        "desc": "Lactate threshold, VO₂ max and body composition testing turned into measurable performance gains."
+      },
+      "football": {
+        "title": "Elite Football Training",
+        "desc": "Football-specific conditioning, speed, agility and position-based coaching for serious players."
+      },
+      "nutrition": {
+        "title": "Sports Nutrition Advice",
+        "desc": "Precision sports nutrition aligned with your training load, body composition and performance goals."
+      }
+    },
+    "allServices": "All services",
+    "viewService": "View Service"
+  },
+  "faq": {
+    "title": "FAQs",
+    "description": "Everything you need to know about our programs",
+    "q1": {
+      "question": "What makes Valorform different from other training programs?",
+      "answer": "We combine evidence-based sports science with personalized coaching. Every program is data-driven and tailored to your specific goals, whether you're an elite athlete or fitness enthusiast. Our multi-disciplinary approach covers training, nutrition, and psychology."
+    },
+    "q2": {
+      "question": "How do I know which program is right for me?",
+      "answer": "Start with our 'Get Started' questionnaire which will assess your goals, current fitness level, and commitment. Fitness Enthusiasts typically train 3-5 times per week with flexible scheduling, while Elite Athletes follow structured 5-7 day programs with detailed tracking."
+    },
+    "q3": {
+      "question": "What's included in the 3-pack programs?",
+      "answer": "The 3-pack combines Training/Gym sessions, Nutrition planning, and Psychology coaching. This comprehensive approach addresses all aspects of performance - physical training, fueling your body correctly, and developing the right mindset for success."
+    },
+    "q4": {
+      "question": "Can I switch between programs?",
+      "answer": "Yes! You can upgrade or adjust your program at any time. If you start as a Fitness Enthusiast and want to increase intensity, transitioning to Elite Athlete programs is seamless. Contact us to discuss your progression."
+    },
+    "q5": {
+      "question": "Do you offer team training?",
+      "answer": "Absolutely. We provide specialized team training for football/soccer clubs and sports teams. Programs include tactical training, conditioning, and team psychology sessions. Contact us for custom team packages."
+    },
+    "q6": {
+      "question": "How often will I meet with my coach?",
+      "answer": "This depends on your package. 1-pack programs typically include monthly check-ins, 2-packs include bi-monthly sessions, and 3-packs offer the most comprehensive support with multiple touchpoints per month across different disciplines."
+    },
+    "q7": {
+      "question": "What testing services do you provide?",
+      "answer": "We offer comprehensive testing including: Fat Analysis (Free), Full Body Weight tracking (£20), Lactate Testing (£100), VO2 Max Testing (£100), and a Lactate + VO2 Max combo package (£150, saving £50). We also offer Evaluation sessions (£20). These assessments provide data to optimize your training and track progress."
+    },
+    "q8": {
+      "question": "Are sessions available online or in-person?",
+      "answer": "We offer both! Many clients prefer hybrid models - in-person training sessions combined with online nutrition and psychology consultations. You'll discuss your preferences during the initial assessment."
+    }
+  },
+  "contact": {
+    "title": "Contact Us"
+  },
+  "footer": {
+    "tagline": "Built on Science. Driven by You",
+    "description": "Elite training programs combining sports science with personalized coaching for peak performance.",
+    "quickLinks": "Quick Links",
+    "home": "Home",
+    "fitnessEnthusiastPlans": "Fitness Enthusiast Plans",
+    "eliteAthletePlans": "Elite Athlete Plans",
+    "caseStudy": "Case Study",
+    "athleticTraining": "Athletic Training",
+    "followUs": "Follow Us",
+    "copyright": "© {{year}} Valorform. All rights reserved.",
+    "localOffersTitle": "Local offerings — Munich East",
+    "localOffersAria": "Local offerings",
+    "services": "Services",
+    "reviewCta": "Are you an athlete training with us? Leave a data-driven review here.",
+    "footerServices": {
+      "personalTraining": "Personal Training",
+      "sportsNutrition": "Sports Nutrition",
+      "athleticPerformance": "Athletic Performance",
+      "footballTraining": "Football Training",
+      "lactateVO2": "Lactate & VO₂ Max Testing",
+      "bodyComposition": "Body Composition Analysis"
+    },
+    "localOffers": {
+      "trudering": "Performance Diagnostics Trudering",
+      "vo2Riem": "VO2 Max Test Riem",
+      "trainerEast": "Personal Trainer Munich East",
+      "trainerMunich": "Personal Trainer Munich",
+      "personalMunich": "Personal Training Munich",
+      "nutritionMunich": "Sports Nutrition Munich",
+      "athleticMunich": "Athletic Training Munich",
+      "footballMunich": "Football Training Munich"
+    },
+    "address": {
+      "line1": "Ingeborg-Bachmann-Str.",
+      "line2": "81829 Munich, Germany"
+    },
+    "toolsHeading": "Free tools & calculators"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "cartEmpty": "Your cart is empty",
+    "viewPlans": "View Plans",
+    "orderSummary": "Order Summary",
+    "total": "Total",
+    "yourDetails": "Your Details",
+    "emailAddress": "Email Address",
+    "emailPlaceholder": "your@email.com",
+    "emailHelp": "We'll send your confirmation and training details to this email.",
+    "securePayment": "Secure payment powered by Stripe",
+    "stripeRedirect": "You'll be redirected to Stripe's secure payment page to complete your purchase.",
+    "proceedToPayment": "Proceed to Payment",
+    "processing": "Processing...",
+    "validEmail": "Please enter a valid email",
+    "redirecting": "Redirecting to payment",
+    "newTabOpened": "A new tab has been opened for secure payment.",
+    "checkoutFailed": "Checkout failed",
+    "tryAgain": "Please try again later.",
+    "serviceLocation": "Service location",
+    "serviceLocationHelp": "Choose where your in-person sessions take place.",
+    "locationOnline": "Online (delivered remotely)",
+    "locationOnlineNote": "Monthly plans are delivered online.",
+    "locationMunich": "Munich and surrounding area",
+    "selectLocation": "Select a location"
+  },
+  "reviews": {
+    "title": "Case Studies",
+    "subtitle": "Real transformations. Real athletes. Real results.",
+    "programDuration": "Program Duration",
+    "athletesTransformed": "Athletes Transformed",
+    "goalAchievementRate": "Goal Achievement Rate",
+    "fasterProgress": "Faster Progress"
+  },
+  "viewPlans": {
+    "title": "Choose Your Plan",
+    "subtitle": "Select the program that matches your goals and commitment level",
+    "fitnessEnthusiast": "Fitness Enthusiast",
+    "fitnessSubtitle": "Build a healthier, stronger you",
+    "eliteAthletes": "Elite Athletes",
+    "eliteSubtitle": "Maximum performance optimization",
+    "eliteTraining": "Elite Training Plan (1 In-Person Session/Component/Week)",
+    "premiumElite": "Premium Elite Plans (2 In-Person Sessions/Component/Week)",
+    "footballTraining": "Football Individual Coaching",
+    "footballSubtitle": "Sport-specific 45-min sessions — Munich in-person",
+    "soloAthlete": "Solo Athlete Pack",
+    "dualAthlete": "Dual Athlete Pack",
+    "trioGroup": "Trio Group Pack",
+    "strikerPro": "Striker Pro Pack",
+    "teamTraining": "Team Training",
+    "teamSubtitle": "Custom programs for clubs and organizations",
+    "customPackages": "Custom packages available for teams of any size",
+    "requestQuote": "Request Team Quote",
+    "testingServices": "Testing & Diagnostic Services",
+    "testingSubtitle": "Data-driven insights for optimal performance",
+    "mostPopular": "Most Popular",
+    "viewDetails": "View Details",
+    "pack": "Pack",
+    "packs": "Packs",
+    "perAnalysis": "per analysis",
+    "strikerMastery": "Striker Mastery System",
+    "eliteNo9": "Elite No. 9 Blueprint",
+    "premium": "Premium",
+    "perMonth": "/month",
+    "fullPeriodization": "Full periodization",
+    "weeklyVideoBreakdown": "Weekly video breakdown (short clips)",
+    "roleSpecificCombo": "Role-specific gym + pitch combo",
+    "weakFootDev": "Weak foot development",
+    "biweeklyTesting": "Bi-weekly performance testing",
+    "fullCustomPeriodization": "Full custom periodization",
+    "fullMatchAnalysis": "Full match video analysis every week",
+    "gymPitchTesting": "Gym + pitch testing",
+    "nutritionGuidance": "Nutrition guidance",
+    "psychRoutines": "Psychological performance routines",
+    "unlimitedFeedback": "Unlimited coach feedback",
+    "tacticalIdentity": "Tactical identity building",
+    "uponRequest": "Upon Request",
+    "duration": {
+      "1month": "1 Month",
+      "3months": "3 Months",
+      "6months": "6 Months",
+      "12months": "12 Months"
+    },
+    "comparison": {
+      "title": "Plan Comparison",
+      "feature": "Feature",
+      "weeklyCheckups": "Monthly Check-ups",
+      "progressNotes": "Progress Notes",
+      "loadModifications": "Load Modifications",
+      "inPersonSessions": "In-Person Sessions",
+      "nutritionGuidance": "Nutrition Guidance",
+      "psychologySupport": "Psychology Support",
+      "videoAnalysis": "Video Analysis",
+      "startingPrice": "Starting Price",
+      "perComponent": "/component/week"
+    },
+    "whatsIncluded": {
+      "title": "What's Included in Each Pack",
+      "pack1": "1 Pack",
+      "pack2": "2 Packs",
+      "pack3": "3 Packs (Complete)",
+      "performanceDiagnostic": "Performance Diagnostic",
+      "trainingProgram": "Training Program",
+      "everythingIn1": "Everything in 1 Pack",
+      "nutritionGuidance": "Nutrition Guidance",
+      "everythingIn2": "Everything in 2 Packs",
+      "psychologySupport": "Psychology Support",
+      "completeTracking": "Complete Tracking"
+    },
+    "assessmentsTesting": "Assessments & Testing",
+    "assessmentsTestingSubtitle": "Individual assessments and lab-grade performance tests.",
+    "athleticIndividualCoaching": "Athletic Individual Coaching",
+    "athleticIndividualCoachingSubtitle": "Sport-agnostic athletic performance — speed, power, agility, conditioning.",
+    "coachingIntro": "Choose the coaching option that best fits your goals. Football and Athletic Individual Coaching take place in Munich (in-person). Fitness Enthusiast and Elite Athlete programmes are available in-person in Munich or fully online worldwide.",
+    "athleticSolo": "Solo Athlete",
+    "athleticDual": "Dual Force (2 athletes)",
+    "athleticTrio": "Elite Trio (3 athletes)",
+    "fitnessEliteWho": "Who it's for: fitness enthusiasts building sustainable habits and elite athletes targeting peak performance — flexible 1:1 coaching, online or in Munich.",
+    "teamWho": "Who it's for: clubs, academies, and organisations needing custom team performance programmes.",
+    "singleSession": "Single Session",
+    "footballAudience": {
+      "solo": "For 1 player — fully personalised coaching and fastest progress.",
+      "dual": "For 2 players of similar age and skill — train with a partner and save.",
+      "trio": "For 3 players — small-group intensity with maximum savings.",
+      "striker": "For strikers/forwards — finishing, movement, and goal-scoring focus."
+    },
+    "athleticAudience": {
+      "solo": "For one athlete — 1:1 sport-agnostic athletic development.",
+      "dual": "For 2 athletes training together — same age and similar level.",
+      "trio": "For small groups of 3 — shared intensity, individual feedback."
+    },
+    "assessments": {
+      "bodyComp": {
+        "name": "Body Composition Analysis",
+        "audience": "Anyone wanting an accurate baseline of body composition."
+      },
+      "evaluation": {
+        "name": "Performance Assessment",
+        "audience": "First-time clients — sets training direction and goals."
+      },
+      "fatAnalysis": {
+        "name": "Fat Analysis + Report",
+        "audience": "Clients tracking body-fat changes with a written report."
+      },
+      "fullEval": {
+        "name": "Full Athletic Evaluation (60 min)",
+        "audience": "Athletes wanting a complete movement + performance screen."
+      },
+      "lactateVo2": {
+        "name": "Lactate + VO₂ Max Test",
+        "audience": "Endurance athletes seeking lab-grade training zones."
+      },
+      "lactate": {
+        "name": "Lactate Test",
+        "audience": "Runners/cyclists who want a lactate-threshold profile."
+      },
+      "perfDiag": {
+        "name": "Performance Diagnostic",
+        "audience": "Athletes identifying limiting factors and next steps."
+      }
+    },
+    "packLabels": {
+      "session_one": "1 Session",
+      "sessions_5": "5 Sessions",
+      "sessions_10": "10 Sessions",
+      "sessions_20": "20 Sessions",
+      "pack_5": "5 Pack",
+      "pack_10": "10 Pack",
+      "pack_20": "20 Pack"
+    }
+  },
+  "categories": {
+    "fitnessEnthusiasts": {
+      "title": "Fitness Enthusiasts",
+      "whoAreYou": "Who are you?",
+      "whoAreYouText": "You're someone who wants to improve your health and fitness, but you're balancing it with other life priorities. You're willing to make positive changes, but you need a program that fits realistically into your busy schedule. You might have work commitments, family responsibilities, or other factors that mean training can't be your number one focus—and that's completely okay.",
+      "whatThisMeans": "What this means",
+      "whatThisMeansText": "Our programs for fitness enthusiasts are designed to be effective without being overwhelming. We focus on sustainable habits, realistic training frequencies, and flexible nutrition that fits your lifestyle. You'll still get science-based programming and expert guidance, but adapted to your available time and commitment level.",
+      "yourBenefits": "Your benefits",
+      "yourBenefitsText": "You'll improve your fitness, feel better, look better, and build healthy habits that last—all without sacrificing the other important things in your life. Our approach is about progress, not perfection, making fitness a positive addition to your life rather than an overwhelming obligation.",
+      "periodizedPlans": "Periodized Monthly Plans",
+      "periodizedPlansDesc": "Comprehensive monthly programs with continuous support and professional guidance. All plans include monthly 30-minute check-ups where we review your progress, send detailed notes, and modify training loads and/or diet based on your development. Long-term plans include monthly in-person sessions for enhanced performance optimization.",
+      "training": "Training",
+      "trainingDesc": "Focused training with monthly progress reviews and load adjustments for consistent improvement.",
+      "trainingPlusOne": "Training + One More",
+      "trainingPlusOneDesc": "Combine training with either Nutrition or Psychology for enhanced performance development.",
+      "completePackage": "Complete Package",
+      "completePackageDesc": "Total development: Training, Nutrition, and Psychology for maximum results.",
+      "weeklyCheckups": "Monthly 30-min check-ups",
+      "loadAdjustments": "Training load adjustments",
+      "dualTracking": "Dual progress tracking",
+      "completeTracking": "Complete tracking",
+      "inPerson6mo": "6mo: 1 in-person/month",
+      "inPerson12mo": "12mo: 2 in-person/month",
+      "selectPlan": "Select Plan",
+      "inPersonBenefits": "In-Person Training upon request",
+      "inPersonBenefitsDesc": "Long-term commitment plans include regular in-person sessions where you can use the time for:",
+      "techniqueChecks": "Technique checks and form corrections",
+      "performanceTesting": "Performance testing and assessments",
+      "motivation": "Motivation and goal-setting sessions",
+      "eliteFeedback": "Elite-level feedback and expert insights",
+      "contactUs": "Contact Us",
+      "unsureContact": "If unsure, contact us to get details about the varieties we offer."
+    },
+    "eliteAthletes": {
+      "title": "Elite Athletes",
+      "whoAreYou": "Who are you?",
+      "whoAreYouText": "You're a competitive athlete—whether at an amateur, semi-professional, or professional level—who is fully committed to reaching peak performance. Training isn't just part of your routine; it's a priority. You have clear goals, whether that's breaking records, earning a contract, or dominating in your sport.",
+      "whatThisMeans": "What this means",
+      "whatThisMeansText": "Our elite programs demand more but deliver more. You'll work with structured periodization, detailed tracking, and regular in-person sessions. We optimize every variable—training, nutrition, recovery, and mindset—to ensure you're performing at your absolute best.",
+      "yourBenefits": "Your benefits",
+      "yourBenefitsText": "You'll gain a competitive edge through data-driven training, expert coaching, and comprehensive support. Every aspect of your performance is analyzed and optimized, giving you the tools and knowledge to outperform your competition.",
+      "eliteTrainingTitle": "Elite Training Plans - 1 In-Person Session Per Week",
+      "eliteTrainingDesc": "Professional elite training with 1 in-person session per week per component. Save up to 20% when you commit to longer durations. All plans include monthly 30-minute check-ups, detailed progress notes, and continuous program adjustments based on your development.",
+      "premiumEliteTitle": "Premium Elite Plans - 2 In-Person Sessions Per Component",
+      "premiumEliteDesc": "Maximum intensity training with 2 in-person sessions per week per component. Ideal for athletes pursuing peak performance with accelerated development timelines. Save up to 20% with upfront commitment.",
+      "singleComponent": "Single Component",
+      "singleComponentDesc": "Choose Training, Nutrition, or Psychology. Elite-level focused development with 1 in-person session per week and comprehensive monthly support.",
+      "twoComponents": "Two Components",
+      "twoComponentsDesc": "Combine any two: Training, Nutrition, or Psychology. 2 in-person sessions per week for comprehensive dual-focused development.",
+      "completePackage": "Complete Package",
+      "completePackageDesc": "Total elite development: Training, Nutrition, and Psychology. 3 in-person sessions per week for maximum competitive advantage.",
+      "completeElitePackage": "Complete Elite Package",
+      "completeElitePackageDesc": "Maximum elite development across all three components. 6 in-person sessions per week for unparalleled transformation and peak performance.",
+      "premiumSingleDesc": "Choose Training, Nutrition, or Psychology. 2 in-person sessions per week for accelerated progress and intensive development.",
+      "premiumTwoDesc": "Combine any two components with 2 in-person sessions per week each. Total of 4 weekly sessions for elite dual-focused transformation.",
+      "selectPlan": "Select Plan",
+      "inPersonSession": "in-person session/week",
+      "inPersonSessions": "in-person sessions/week",
+      "weeklyCheckups": "Monthly 30-min check-ups",
+      "detailedNotes": "Detailed progress notes",
+      "continuousAdjustments": "Continuous adjustments",
+      "dualTracking": "Dual progress tracking",
+      "integratedAdjustments": "Integrated adjustments",
+      "holisticTracking": "Complete holistic tracking",
+      "fullIntegration": "Full integration across all areas",
+      "intensiveMonitoring": "Intensive progress monitoring",
+      "rapidAdjustments": "Rapid adjustments",
+      "dualIntensiveTracking": "Dual intensive tracking",
+      "synchronizedProgramming": "Synchronized programming",
+      "completeIntensiveMonitoring": "Complete intensive monitoring",
+      "fullHolisticIntegration": "Full holistic integration",
+      "off10": "10% off",
+      "off15": "15% off",
+      "off20": "20% off",
+      "contactUs": "Contact Us",
+      "unsureContact": "If unsure, contact us to get details about the varieties we offer.",
+      "inPersonTotal2": "2 in-person sessions/week",
+      "inPersonTotal4": "4 in-person sessions/week total",
+      "inPersonTotal6": "6 in-person sessions/week total",
+      "addToCart": "Add to Cart"
+    },
+    "footballTraining": {
+      "title": "Football Training",
+      "subtitle": "Specialized training for football players at every level",
+      "whatIsIt": "What is it?",
+      "whatIsItText": "Football Training is sport-specific programming designed to enhance your performance on the pitch. These are specialized sessions that target the exact physical demands of football—combining speed, agility, power, conditioning, and technical skills. Each session is tailored to develop the specific attributes needed for football excellence.",
+      "whyImportant": "Why is it important?",
+      "whyImportantText": "General fitness isn't enough for football excellence. The sport requires unique combinations of explosive power, rapid direction changes, sustained high-intensity efforts, and technical precision under fatigue. Sport-specific training bridges the gap between being fit and being football-ready.",
+      "whatIsItFor": "What is it for?",
+      "whatIsItForText": "This training is for players who want to maximize their on-field performance. Whether you're aiming to increase your speed, improve your endurance, sharpen your skills, or develop tactical intelligence, these programs are designed to make you a more complete and competitive footballer.",
+      "pricingTitle": "Pricing & Training Plans",
+      "soloAthleteTitle": "Solo Athlete Pack",
+      "soloAthleteDesc": "Training will focus on what the athlete prefers, combined with my professional suggestions which the athlete can incorporate as well. Each session is tailored to your individual goals and development needs.",
+      "dualForceTitle": "Dual Force Pack",
+      "dualForceSubtitle": "For 2 Athletes Training Together",
+      "dualForceDesc": "Train with a partner and save! Both athletes receive the same quality training, focusing on what they prefer plus my professional suggestions. Perfect for friends, teammates, or siblings looking to improve together.",
+      "dualForceReq": "Requirements: Both athletes must be almost the same age (can vary by one year) and at the same skill level.",
+      "eliteTrioTitle": "Elite Trio Pack",
+      "eliteTrioSubtitle": "For 3 Athletes Training Together",
+      "eliteTrioDesc": "Maximum savings with trio training! All three athletes receive premium quality training, focusing on their preferences plus my professional suggestions. Ideal for small groups of friends or teammates committed to improving together.",
+      "eliteTrioReq": "Requirements: All 3 athletes must be almost the same age (can vary by one year) and at the same skill level.",
+      "strikerSpecialTitle": "Striker Special",
+      "strikerSpecialDesc": "Specialized training designed specifically for strikers focusing on finishing, positioning, movement, and goal-scoring instincts.",
+      "eliteTraining": "Elite Training",
+      "saveVsSolo": "Save {{amount}} vs Solo",
+      "perHour": "per hour",
+      "periodizedPlans": "Periodized Monthly Plans",
+      "periodizedPlansDesc": "Comprehensive monthly programs with continuous support and professional guidance. All plans include monthly 30-minute check-ups where we review your progress, send detailed notes, and modify training loads based on your development. Long-term plans include monthly in-person sessions for enhanced performance optimization.",
+      "footballTrainingPack": "Football Training",
+      "footballTrainingPackDesc": "Focused football-specific training with monthly progress reviews and tactical adjustments.",
+      "footballPlusOne": "Football + One More",
+      "footballPlusOneDesc": "Combine football training with either Gym or Nutrition for enhanced performance development.",
+      "completePackage": "Complete Package",
+      "completePackageDesc": "Total athlete development: Football, Gym, and Nutrition for maximum performance gains.",
+      "weeklyCheckups": "Monthly 30-min check-ups",
+      "loadAdjustments": "Training load adjustments",
+      "dualTracking": "Dual progress tracking",
+      "completeTracking": "Complete tracking",
+      "inPerson6mo": "6mo: 1 in-person/month",
+      "inPerson12mo": "12mo: 2 in-person/month",
+      "selectPlan": "Select Plan",
+      "viewAllPricing": "View All Pricing & Packs",
+      "inPersonBenefits": "In-Person Training upon request",
+      "inPersonBenefitsDesc": "Long-term commitment plans include regular in-person sessions where you can use the time for:",
+      "techniqueChecks": "Technique checks and form corrections",
+      "performanceTesting": "Performance testing and assessments",
+      "motivation": "Motivation and goal-setting sessions",
+      "eliteFeedback": "Elite-level feedback and tactical insights",
+      "contactUs": "Contact Us",
+      "unsureContact": "If unsure, contact us to get details about the varieties we offer."
+    }
+  },
+  "servicePages": {
+    "whatItIs": "What It Is",
+    "benefitsInSport": "Benefits in Sport",
+    "performanceImpact": "Performance Impact",
+    "pricing": "Pricing",
+    "addToCart": "Add to Cart",
+    "wantRegularTracking": "Want regular body composition tracking?",
+    "viewOurPrograms": "View our programs",
+    "periodizedPlans": "Periodized Monthly Plans",
+    "readyToBuild": "Ready to build strength?",
+    "getStartedNow": "Get started now",
+    "perSession": "per session",
+    "perTest": "per test",
+    "free": "FREE",
+    "lactateVo2Combo": "Lactate Test + VO2 Max Combo",
+    "comboDescription": "Get both tests together and save",
+    "saveAmount": "Save {{amount}}",
+    "addComboToCart": "Add Combo to Cart",
+    "seriousAboutPerformance": "Serious about performance?",
+    "includeInPlan": "Include in your monthly plan for comprehensive development",
+    "getBestValue": "Get the best value with our comprehensive monthly programs",
+    "gymTraining": {
+      "faqTitle": "Gym Training FAQ",
+      "faqs": [
+        {
+          "q": "What makes Valorform's personal training in Munich science-based?",
+          "a": "Every plan starts with objective data — movement screen, body composition and optionally VO2 max or lactate testing. We then build periodised strength and conditioning blocks around your real numbers, and retest every 8–12 weeks so progress is measurable, not assumed."
+        },
+        {
+          "q": "How many sessions per week do I need to see results?",
+          "a": "Most fitness enthusiasts see clear progress with 2 sessions per week combined with 1–2 self-guided workouts. Competitive athletes typically train 3–5 times per week, mixing strength, conditioning and sport-specific work. We tailor volume to your recovery capacity and goals."
+        },
+        {
+          "q": "Can I do personal training with Valorform online?",
+          "a": "Yes. We deliver 1:1 coaching in-person at our Munich studio and fully online worldwide, with live video sessions, form checks and periodised programmes delivered through your phone."
+        }
+      ],
+      "priceNotFound": "Price not found"
+    },
+    "gymPlusOne": "Gym + One More",
+    "completePackage": "Complete Package",
+    "inPersonBenefits": "In-Person Training upon request",
+    "techniqueCheck": "Technique Check:",
+    "techniqueCheckDesc": "Hands-on form corrections and movement optimization",
+    "performanceTesting": "Performance Testing:",
+    "performanceTestingDesc": "Strength assessments and progress benchmarks",
+    "motivation": "Motivation:",
+    "motivationDesc": "Personal accountability and goal reinforcement",
+    "eliteFeedback": "Elite Feedback:",
+    "eliteFeedbackDesc": "Real-time coaching insights you can't get remotely",
+    "fullBodyWeightBenefits": "Helps monitor growth, strength gains, and balance between muscle and fat.",
+    "fullBodyWeightImpact": "Provides a baseline for adjusting training loads, nutrition, and conditioning programs.",
+    "lactateBenefits": "The test finds the exact point where your body starts to tire quickly. Knowing that point means you train at the right speed instead of always going too hard.",
+    "lactateImpact": "You last longer in games and long runs, fade less in the final minutes, and recover faster. Your Leistungsdiagnostik in Munich-Trudering gives you the numbers to prove it.",
+    "fatBenefits": "Extra body fat slows you down and costs energy. We measure muscle and fat separately, so you see real progress that the bathroom scale hides.",
+    "fatImpact": "Better body composition means quicker sprints, easier endurance and fewer injuries. We repeat the check every few weeks so your nutrition and training stay on track.",
+    "psychologyBenefits": "You learn to handle nerves, stay focused for the full 90 minutes, and bounce back after mistakes. Simple tools, used before and during training.",
+    "psychologyImpact": "Clearer decisions under pressure, steadier confidence, and more consistent performance in training and on match day.",
+    "performanceBenefits": "Develops physical capabilities needed for competitive performance across all aspects of your sport.",
+    "performanceImpactDesc": "Increases acceleration, top speed, endurance, and overall athletic output.",
+    "vo2Benefits": "Your VO2 max is the best single number for endurance. A VO2max test in Munich East shows how strong your engine is today, so you stop guessing and start training with clear targets.",
+    "vo2Impact": "You get personal heart-rate zones. Easy days stay easy, hard days count, and you recover better between sessions. Most clients feel the difference within six to eight weeks.",
+    "evaluationDescription": "A thorough initial assessment that evaluates your current fitness level, movement quality, physical strengths and weaknesses, and overall readiness for training. This evaluation forms the foundation for creating a personalized program tailored to your goals.",
+    "evaluationBenefits": "Identifies muscle imbalances, mobility restrictions, and areas of weakness before they lead to injury. Establishes a clear baseline so progress can be measured objectively over time. Helps match you with the right training intensity and program structure.",
+    "evaluationImpact": "A proper evaluation ensures your training plan is built on accurate data rather than guesswork. This leads to faster progress, fewer injuries, and a program that evolves with your development.",
+    "evaluation": {
+      "faqTitle": "Performance Evaluation FAQ",
+      "faqs": [
+        {
+          "q": "What is a sports performance evaluation?",
+          "a": "It's a structured baseline assessment — health intake, movement screen, body composition and key strength or conditioning benchmarks — used to build a training plan on real data instead of guesswork."
+        },
+        {
+          "q": "Who is the performance evaluation for?",
+          "a": "Anyone starting a new training block: fitness enthusiasts wanting a clear starting point, footballers preparing for a season, or competitive athletes needing objective baselines before periodized coaching."
+        },
+        {
+          "q": "How long does the evaluation take and what do I get?",
+          "a": "The session lasts roughly 60 minutes in our Munich studio. You leave with a written report covering movement quality, body composition, baseline metrics and a prioritized next-step plan matched to your goals."
+        },
+        {
+          "q": "How often should I redo the evaluation?",
+          "a": "Every 3–4 months, or at the start of a new training phase. Retesting the same metrics is the only way to prove your training block worked and to recalibrate the next one."
+        }
+      ]
+    },
+    "fatAnalysis": {
+      "faqTitle": "Body Fat Analysis FAQ — Measurement, Ranges & Tracking",
+      "faqs": [
+        {
+          "q": "How is body fat percentage measured accurately?",
+          "a": "The most accurate field methods combine multi-site skinfold calipers with bioelectrical impedance analysis (BIA) and circumference measurements. In our Munich body fat analysis we cross-reference all three, then apply population-specific equations (Jackson-Pollock 7-site for athletes) to deliver a result within ±2% of DEXA gold-standard readings."
+        },
+        {
+          "q": "What is a healthy body fat percentage for men and women?",
+          "a": "For men, essential fat sits at 2–5%, athletes 6–13%, fitness range 14–17%, and average 18–24%. For women, essential fat is 10–13%, athletes 14–20%, fitness 21–24%, and average 25–31%. Endurance and physique athletes often target the lower end of the athlete range during competition phases."
+        },
+        {
+          "q": "How often should I retest my body composition?",
+          "a": "For active clients pursuing fat loss or lean-mass gain, retest every 4–6 weeks. This interval is long enough to show measurable change but short enough to course-correct nutrition and training before plateaus set in. Always measure at the same time of day, in the same hydration state, for reliable trend data."
+        }
+      ]
+    },
+    "footballTraining": {
+      "faqTitle": "Football Training FAQ",
+      "faqs": [
+        {
+          "q": "Who is Valorform's football individual coaching in Munich designed for?",
+          "a": "We coach amateur and semi-professional footballers of every age — from youth players building fundamentals to adult amateurs preparing for the Kreisliga or Bezirksliga season. Sessions run 1:1 (Solo), 1:2 (Dual), 1:3 (Trio) or as Striker-Pro packages depending on your focus and budget."
+        },
+        {
+          "q": "What does a typical football individual coaching session include?",
+          "a": "Each 45-minute session combines technical work (ball control, passing, finishing), position-specific tactical drills, plus speed, agility and repeat-sprint conditioning. Every training block is periodised around your match schedule and rebuilt against retested physical benchmarks so progress is measurable, not guessed."
+        },
+        {
+          "q": "How often should I train to actually improve as a footballer?",
+          "a": "For visible technical and athletic gains we recommend 1–2 individual sessions per week on top of your team training. That volume is enough to fix habits, build sport-specific speed and raise match fitness without overloading your legs before weekend games."
+        },
+        {
+          "q": "Can football coaching help me get scouted or move up a league?",
+          "a": "Yes — many of our amateur players use targeted 1:1 blocks to sharpen a specific weakness (finishing, first touch, sprint speed) before trials. We film sessions, benchmark your metrics against league averages and build a highlight-ready skill profile you can show scouts."
+        },
+        {
+          "q": "Do you combine football coaching with performance testing?",
+          "a": "Absolutely. Most players pair coaching with a VO2 max and lactate test so we can build their aerobic base for 90-minute matches, plus fat analysis to manage weight and power-to-mass ratio across the season. It turns training from generic to fully data-driven."
+        }
+      ],
+      "priceNotFound": "Price not found",
+      "addedToCart": "Football {{name}} added to cart!",
+      "sessionsHeading": "Football Training Sessions",
+      "sessionsDescription": "Personalized 1-on-1 football coaching tailored to your goals. Training focuses on what you want to improve, combined with my professional suggestions to maximize your development. Available as solo sessions or train with a partner/group for better value.",
+      "perSession": "/session",
+      "addToCart": "Add to Cart",
+      "viewAllPricing": "View All Pricing & Packs",
+      "needTeamPlans": "Need Team Training Plans?",
+      "viewTeamOptions": "View team options",
+      "notSureWhich": "Not sure which program is right for you?",
+      "takeQuestionnaire": "Take our questionnaire",
+      "soloAthlete": "Solo Athlete",
+      "dualForce": "Dual Force (2)",
+      "eliteTrio": "Elite Trio (3)",
+      "strikerSpecial": "Striker Special"
+    },
+    "fullBodyWeight": {
+      "faqTitle": "Full Body Weight FAQ — Assessment, Accuracy & Healthy Ranges",
+      "faqs": [
+        {
+          "q": "What is a full body weight assessment?",
+          "a": "A full body weight assessment measures total body weight plus body composition — fat mass, lean mass, hydration and metabolic baseline — so you know exactly what the number on the scale really means."
+        },
+        {
+          "q": "How accurate is your body weight test?",
+          "a": "We use medical-grade calibrated scales and bioelectrical impedance cross-checked with circumference data. Results are repeatable within ±0.1 kg for weight and within ±2% for body-fat estimates compared with DEXA."
+        },
+        {
+          "q": "What is a healthy body weight range?",
+          "a": "Healthy ranges depend on height, age, sex, muscle mass and sport. For adults, BMI 18.5–24.9 is a general guide, but athletes often sit higher because of extra lean mass. We interpret your numbers in context, not in isolation."
+        },
+        {
+          "q": "How often should I retest my body weight?",
+          "a": "For general tracking, every 4–6 weeks is ideal. During a targeted fat-loss or muscle-gain phase, every 2–4 weeks gives meaningful trend data without over-reacting to normal daily fluctuations."
+        },
+        {
+          "q": "Should I prepare before a body weight test?",
+          "a": "Yes. Avoid heavy meals, alcohol and intense exercise for 12–24 hours beforehand, use the bathroom, and test at the same time of day each visit. Consistent preparation makes trend comparisons reliable."
+        }
+      ]
+    },
+    "lactateTest": {
+      "faqTitle": "Lactate Test FAQ",
+      "faqs": [
+        {
+          "q": "What does a lactate threshold test tell me?",
+          "a": "It reveals two critical training zones: your aerobic threshold (LT1, the pace you can hold for hours) and your anaerobic threshold (LT2, the pace beyond which lactate accumulates fast). Both are essential to build endurance without overtraining — especially for runners, cyclists and footballers in Munich."
+        },
+        {
+          "q": "How is the lactate test performed at Valorform Munich?",
+          "a": "You perform a graded step protocol on a treadmill or ergometer. Every 3–4 minutes we take a tiny fingertip blood sample to measure lactate. We plot the curve, identify LT1 and LT2, and give you personalised heart-rate and pace zones based on real physiology, not formulas."
+        },
+        {
+          "q": "How often should I retest my lactate threshold?",
+          "a": "Every 8–12 weeks. Thresholds shift as you train, so retesting keeps your zones accurate and lets you objectively measure whether your training block worked. Combine with a VO2 max retest for a full aerobic snapshot."
+        }
+      ]
+    },
+    "nutrition": {
+      "faqTitle": "Nutrition Coaching FAQ",
+      "faqs": [
+        {
+          "q": "How does sports nutrition coaching at Valorform Munich work?",
+          "a": "We start with a full intake — training load, body composition, food preferences, medical history — then build a periodised nutrition plan aligned with your training blocks. Coaching is 1:1 in Munich or online, with weekly check-ins and monthly recalibration."
+        },
+        {
+          "q": "Can nutrition coaching help me lose fat without losing performance?",
+          "a": "Yes. We combine mild caloric deficits with adequate protein (typically 1.8–2.2 g/kg) and periodised carbohydrate intake around training sessions, so you preserve muscle mass and aerobic performance while dropping body fat."
+        },
+        {
+          "q": "Do you combine nutrition coaching with body composition and VO2 max testing?",
+          "a": "Absolutely. Nutrition works best with objective feedback — we recommend combining ongoing coaching with quarterly body composition retests and, for endurance athletes, a VO2 max or lactate retest to confirm your fuelling supports the training."
+        }
+      ],
+      "priceNotFound": "Price not found"
+    },
+    "performanceDiagnostic": {
+      "faqTitle": "Performance Diagnostic FAQ",
+      "faqs": [
+        {
+          "q": "What is a full performance diagnostic?",
+          "a": "A complete sports performance workup — VO2 max, lactate thresholds, strength, power and speed benchmarks — combined into one report with training zones and a periodized plan tailored to your sport."
+        },
+        {
+          "q": "Who benefits from a performance diagnostic in Munich?",
+          "a": "Endurance athletes, footballers, triathletes and serious fitness enthusiasts who want objective data driving their training instead of generic templates or watch-based estimates."
+        },
+        {
+          "q": "How is a diagnostic different from a single test like VO2 max or lactate?",
+          "a": "A single test answers one question. A full diagnostic combines aerobic, metabolic and neuromuscular testing so we can see how your engine, strength and speed interact — and prescribe zones that respect all three."
+        },
+        {
+          "q": "How often should I retest?",
+          "a": "Every 8–12 weeks between training blocks. Retesting the same protocol confirms whether the plan worked and gives us the data to recalibrate the next block on facts, not feelings."
+        }
+      ]
+    },
+    "psychology": {
+      "faqTitle": "Sport Psychology FAQ",
+      "faqs": [
+        {
+          "q": "What is sport psychology coaching?",
+          "a": "Structured 1:1 coaching that trains mental skills — focus, confidence, arousal control, self-talk and pre-competition routines — the same way physical qualities are trained: assessed, practiced and reviewed."
+        },
+        {
+          "q": "Who benefits from sport psychology?",
+          "a": "Anyone whose performance is capped by nerves, inconsistency or motivation dips: competitive athletes on match day, fitness enthusiasts stuck in a plateau, or footballers preparing for high-pressure trials and games."
+        },
+        {
+          "q": "How is sport psychology delivered at Valorform?",
+          "a": "Sessions run 1:1 in our Munich studio or via secure video worldwide. Each block includes an intake, a mental-skills plan, weekly practice tasks and monthly reviews to track measurable change."
+        },
+        {
+          "q": "How many sessions do I need to see results?",
+          "a": "Most clients notice sharper focus and calmer pre-performance routines within 4–6 weekly sessions. Deeper work on confidence, identity or recovery from setbacks typically runs 8–12 weeks."
+        }
+      ]
+    },
+    "vo2Max": {
+      "faqTitle": "VO2 Max FAQ — Calculating & Determining Max VO2 Levels",
+      "faqs": [
+        {
+          "q": "How do you determine VO2 max?",
+          "a": "The gold-standard way to determine VO2 max is a graded exercise test on a treadmill or bike with a metabolic cart that samples breath-by-breath oxygen consumption until VO2 plateaus. That is exactly what our Munich VO2 max test measures."
+        },
+        {
+          "q": "How do you calculate VO2 max from the Cooper test?",
+          "a": "The Cooper 12-minute run estimates VO2 max with the formula: VO2 max (ml/kg/min) = (distance in metres − 504.9) / 44.73. Example: 2 800 m in 12 minutes gives ≈ 51.3 ml/kg/min."
+        },
+        {
+          "q": "What is a good VO2 max score by age?",
+          "a": "Untrained adults typically score 30–40 ml/kg/min (men) and 25–35 (women). Trained recreational athletes reach 45–55. Elite endurance athletes exceed 70 ml/kg/min."
+        },
+        {
+          "q": "How long does a VO2 max test take?",
+          "a": "Plan for 45–60 minutes: 10 min briefing and warm-up, 8–15 min graded test, then debrief with your personalised training zones."
+        },
+        {
+          "q": "Can I improve my VO2 max?",
+          "a": "Yes. A mix of long zone-2 sessions and short 3–5 min intervals at 90–95% HRmax typically raises VO2 max by 10–20% in 8–12 weeks for untrained individuals, and 3–8% for trained athletes."
+        }
+      ],
+      "newToVo2": "New to VO₂ max?",
+      "readGuide": "Read our full VO2 max guide — Cooper test, calculation & how to improve max VO2 levels"
+    },
+    "footballWhatItIs": "Targeted training focused on sport-specific drills, tactical awareness, and technical skill refinement.",
+    "footballBenefits": "Accelerates strategic decision-making and automates execution under high-pressure competitive conditions.",
+    "footballImpact": "Elevates on-field efficiency, positional intelligence, and technical precision during match play.",
+    "nutritionWhatItIs": "Custom nutritional guidance featuring personalized meal plans optimized for performance and recovery.",
+    "nutritionBenefits": "Fuels sustained energy levels, sharpens mental focus, and prevents mid-game physical burnout.",
+    "nutritionImpact": "Drastically accelerates muscle tissue repair, reduces soreness, and maximizes daily training capacity.",
+    "gymWhatItIs": "Customized strength and conditioning programming built around your unique biometric goals and sport.",
+    "gymBenefits": "Maximizes explosive movement power, bulletproofs joints, and significantly lowers acute injury risks.",
+    "gymImpact": "Boosts your raw power output, delays physical fatigue, and optimizes overall movement economy."
+  },
+  "common": {
+    "month": "Month",
+    "months": "Months",
+    "1month": "1 Month",
+    "3months": "3 Months",
+    "6months": "6 Months",
+    "12months": "12 Months",
+    "addedToCart": "Added to cart!",
+    "hasBeenAdded": "has been added to your cart.",
+    "addToCart": "Add to Cart",
+    "comingSoon": "Coming Soon",
+    "1session": "1 Session",
+    "5pack": "5 Pack",
+    "10pack": "10 Pack",
+    "20pack": "20 Pack"
+  },
+  "cart": {
+    "title": "Shopping Cart",
+    "empty": "Your cart is empty",
+    "quantity": "Quantity",
+    "clearCart": "Clear Cart",
+    "continueToCheckout": "Continue to Checkout"
+  },
+  "dialogs": {
+    "selectDuration": "Select your preferred duration:",
+    "addToCart": "Add to Cart",
+    "whatsIncluded": "What's Included:"
+  },
+  "caseStudy": {
+    "elenaName": "Elena Rodriguez",
+    "elenaRole": "Amateur Footballer",
+    "elenaAchievement": "Secured semi-pro contract",
+    "elenaDuration": "10 months",
+    "elenaQuote": "The psychology coaching was a game-changer. I learned to handle pressure situations and perform consistently. The holistic approach prepared me to take my game to the next level.",
+    "elenaMetric": "Contract",
+    "davidName": "David Chen",
+    "davidRole": "Fitness Enthusiast",
+    "davidAchievement": "Completed first triathlon",
+    "davidDuration": "9 months",
+    "davidQuote": "From someone who couldn't run 5km to completing a triathlon. The periodized training and constant support from the team made an impossible goal achievable. Forever grateful.",
+    "davidMetric": "Triathlon",
+    "annaName": "Anna Weber",
+    "annaRole": "Team Captain",
+    "annaAchievement": "Led team to championship",
+    "annaDuration": "Season",
+    "annaQuote": "Brought my entire team for training. The improvement in individual performance and team chemistry was remarkable. We went from mid-table to champions in one season.",
+    "annaMetric": "Championship",
+    "tomName": "Tom Richards",
+    "tomRole": "Weekend Warrior",
+    "tomAchievement": "Injury-free for 2 years",
+    "tomDuration": "6 months",
+    "tomQuote": "After years of recurring injuries, the biomechanics analysis and corrective training finally solved my problems. I can now train consistently without setbacks.",
+    "tomMetric": "Injury Free",
+    "sophieName": "Sophie Martinez",
+    "sophieRole": "Gym Beginner",
+    "sophieAchievement": "Built sustainable habits",
+    "sophieDuration": "8 months",
+    "sophieQuote": "The nutrition guidance and psychology support helped me build a healthy relationship with exercise. I've never felt stronger or more confident in my body.",
+    "sophieMetric": "Consistency"
+  },
+  "auth": {
+    "login": "Login",
+    "signUp": "Sign Up",
+    "logout": "Logout",
+    "logoutSuccess": "Logged out successfully",
+    "logoutFailed": "Failed to log out",
+    "welcomeBack": "Welcome Back",
+    "createAccount": "Create Account",
+    "email": "Email",
+    "password": "Password",
+    "name": "Name",
+    "username": "Username",
+    "usernamePlaceholder": "Choose a username",
+    "usernameHelp": "3-30 characters. Letters, numbers, dots, hyphens and underscores only.",
+    "namePlaceholder": "Your full name",
+    "emailOrUsername": "Email or Username",
+    "emailOrUsernamePlaceholder": "Enter your email or username",
+    "enterEmailOrUsername": "Please enter your email address or username.",
+    "invalidUsername": "Invalid username",
+    "usernameTaken": "Username taken",
+    "usernameTakenDesc": "This username is already in use. Please choose another.",
+    "emailNotConfirmed": "Please verify your email before logging in. Check your inbox for the verification link.",
+    "forgotPassword": "Forgot Password?",
+    "resetPassword": "Reset Password",
+    "sendResetLink": "Send Reset Link",
+    "backToLogin": "Back to Login",
+    "loggingIn": "Logging in...",
+    "creatingAccount": "Creating account...",
+    "sending": "Sending...",
+    "updating": "Updating...",
+    "passwordMinLength": "Must be at least 6 characters",
+    "passwordsMustMatch": "Passwords must match",
+    "loginSuccess": "Login successful!",
+    "welcomeBackMsg": "Welcome back!",
+    "accountCreated": "Account created!",
+    "checkEmail": "Check your email to verify your account.",
+    "resetEmailSent": "Password reset email sent!",
+    "checkEmailReset": "Please check your email for instructions to reset your password.",
+    "loginFailed": "Login failed",
+    "signupFailed": "Signup failed",
+    "resetFailed": "Password reset failed",
+    "invalidCredentials": "Invalid email/username or password. Please try again.",
+    "emailExists": "An account with this email already exists. Please login instead.",
+    "invalidEmail": "Invalid email",
+    "invalidPassword": "Invalid password",
+    "invalidName": "Invalid name",
+    "rememberMe": "Remember me",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "orContinueWith": "or continue with",
+    "continueWithGoogle": "Continue with Google",
+    "verifyingEmail": "Verifying your email...",
+    "emailVerified": "Email Verified!",
+    "verificationFailed": "Verification Failed",
+    "checkYourEmail": "Check Your Email",
+    "pleaseWait": "Please wait while we verify your email...",
+    "emailVerifiedDesc": "Your email has been verified. You can now access all features.",
+    "verificationEmailSent": "We've sent a verification email to your inbox. Click the link to verify your account.",
+    "didntReceiveEmail": "Didn't receive the email? Check your spam folder or try again.",
+    "continueToApp": "Continue to App",
+    "resendVerificationEmail": "Resend Verification Email",
+    "verificationEmailResent": "Verification email sent! Check your inbox.",
+    "resendFailed": "Failed to resend verification email. Please try again.",
+    "noEmailFound": "No email address found. Please sign up again.",
+    "setNewPassword": "Set New Password",
+    "updatePassword": "Update Password",
+    "passwordResetSuccess": "Password Reset Successful",
+    "passwordResetSuccessDesc": "Your password has been updated. You will be redirected shortly.",
+    "redirecting": "Redirecting...",
+    "invalidResetLink": "Invalid Reset Link",
+    "invalidResetLinkDesc": "This password reset link is invalid or has expired. Please request a new one.",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "signupSuccess": "Account created successfully!",
+    "resetPasswordDesc": "Enter your new password below",
+    "resetSuccess": "Password has been reset successfully!",
+    "resetLinkSent": "Reset link has been sent to your email.",
+    "userAlreadyExists": "A user with this email already exists"
+  },
+  "settings": {
+    "title": "Profile Settings",
+    "profileInfo": "Profile Information",
+    "profileInfoDesc": "Update your personal information and profile picture",
+    "clickToUpload": "Click to upload a new avatar",
+    "maxFileSize": "Max file size: 5MB (JPG, PNG, GIF)",
+    "fullName": "Full Name",
+    "enterFullName": "Enter your full name",
+    "email": "Email",
+    "emailCannotChange": "Email cannot be changed",
+    "saveChanges": "Save Changes",
+    "changePassword": "Change Password",
+    "changePasswordDesc": "Update your password to keep your account secure",
+    "newPassword": "New Password",
+    "enterNewPassword": "Enter new password",
+    "confirmPassword": "Confirm Password",
+    "confirmNewPassword": "Confirm new password",
+    "updatePassword": "Update Password",
+    "profileUpdated": "Profile updated successfully!",
+    "profileUpdateFailed": "Failed to update profile. Please try again.",
+    "avatarUpdated": "Avatar updated successfully!",
+    "avatarUploadFailed": "Failed to upload avatar. Please try again.",
+    "invalidFileType": "Please select an image file",
+    "fileTooLarge": "File size must be less than 5MB",
+    "passwordsDoNotMatch": "Passwords do not match",
+    "passwordTooShort": "Password must be at least 6 characters",
+    "passwordChanged": "Password changed successfully!",
+    "passwordChangeFailed": "Failed to change password. Please try again.",
+    "emailPreferences": "Email Preferences",
+    "emailPreferencesDesc": "Manage your email notification settings",
+    "emailNotifications": "Email Notifications",
+    "emailNotificationsDesc": "Receive important updates about your account",
+    "marketingEmails": "Marketing Emails",
+    "marketingEmailsDesc": "Receive promotions and special offers",
+    "progressUpdates": "Progress Updates",
+    "progressUpdatesDesc": "Receive weekly progress summaries"
+  },
+  "cookies": {
+    "consentTitle": "We use cookies",
+    "consentDescription": "We use cookies to enhance your browsing experience, serve personalized content, and analyze our traffic.",
+    "learnMore": "Read our cookie policy",
+    "acceptAll": "Accept All",
+    "acceptEssential": "Essential Only",
+    "customize": "Customize",
+    "savePreferences": "Save Preferences",
+    "essential": "Essential Cookies",
+    "analytics": "Analytics Cookies",
+    "marketing": "Marketing Cookies",
+    "required": "Required",
+    "title": "Cookie Policy",
+    "description": "This Cookie Policy explains how Valorform uses cookies and similar technologies.",
+    "whatAreCookies": "What Are Cookies",
+    "whatAreCookiesText": "Cookies are small text files that are placed on your device when you visit our website. They help us provide you with a better experience.",
+    "howWeUse": "How We Use Cookies",
+    "howWeUseText": "We use cookies for various purposes including remembering your preferences, analyzing site traffic, and personalizing content.",
+    "essentialCookies": "Essential Cookies",
+    "essentialCookiesText": "These cookies are necessary for the website to function properly. They enable basic functions like page navigation and access to secure areas.",
+    "analyticsCookies": "Analytics Cookies",
+    "analyticsCookiesText": "These cookies help us understand how visitors interact with our website by collecting and reporting information anonymously.",
+    "marketingCookies": "Marketing Cookies",
+    "marketingCookiesText": "These cookies are used to track visitors across websites. The intention is to display ads that are relevant and engaging.",
+    "managePreferences": "Manage Cookie Preferences",
+    "managePreferencesText": "You can change your cookie preferences at any time by clicking the button below.",
+    "updatePreferences": "Update Preferences",
+    "preferencesSaved": "Cookie preferences saved",
+    "youSelected": "You have selected",
+    "types": {
+      "title": "Types of Cookies We Use",
+      "necessary": {
+        "title": "Necessary Cookies",
+        "text": "These cookies are essential for the website to function properly. They enable basic features like page navigation, access to secure areas, and shopping cart functionality."
+      },
+      "performance": {
+        "title": "Performance Cookies",
+        "text": "These cookies help us understand how visitors interact with our website by collecting anonymous information about pages visited, time spent on pages, and any error messages received."
+      },
+      "functionality": {
+        "title": "Functionality Cookies",
+        "text": "These cookies allow our website to remember choices you make (such as language preference) and provide enhanced, personalized features."
+      },
+      "marketing": {
+        "title": "Marketing Cookies",
+        "text": "These cookies track your browsing habits to deliver targeted advertising that is relevant to you and your interests."
+      }
+    },
+    "managing": {
+      "title": "Managing Your Cookie Preferences",
+      "text": "You can choose your cookie preferences at any time using the options below. Please note that blocking some types of cookies may impact your experience on our website."
+    },
+    "choices": {
+      "title": "Your Cookie Choices",
+      "acceptAll": "Accept All Cookies",
+      "necessaryOnly": "Necessary Cookies Only",
+      "rejectAll": "Reject All Cookies"
+    }
+  },
+  "welcomePopup": {
+    "welcome": "Welcome to Valorform!",
+    "readyToTransform": "Ready to transform your performance?",
+    "quote": "Champions aren't built in a day, but every day builds a champion."
+  },
+  "questionnaire": {
+    "findPerfectPlan": "Find Your Perfect Plan",
+    "commitmentLevel": "What's your commitment level?",
+    "fullyCommitted": "Fully committed - training is my priority",
+    "balanced": "Willing to change but need balance with life",
+    "mainGoals": "What are your main goals?",
+    "elitePerformance": "All-sport (excluding Football/Soccer)",
+    "eliteFitness": "Elite Fitness",
+    "generalFitness": "General fitness and health",
+    "footballSpecific": "Football/Soccer-specific Training",
+    "trySessions": "Just want to try individual sessions first",
+    "trainingExperience": "What's your training experience?",
+    "beginner": "Beginner - just starting out",
+    "intermediate": "Intermediate - some experience",
+    "advanced": "Advanced - experienced athlete",
+    "back": "Back",
+    "next": "Next",
+    "seeRecommendation": "See Recommendation"
+  },
+  "teamTraining": {
+    "title": "Team Training Request",
+    "nameLabel": "Name",
+    "namePlaceholder": "Your name",
+    "emailLabel": "Email",
+    "emailPlaceholder": "your.email@example.com",
+    "currentLevel": "Current Team Level",
+    "selectLevel": "Select team level",
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced",
+    "elite": "Elite",
+    "numberOfPlayers": "Number of Players",
+    "numberOfPlayersPlaceholder": "e.g., 15",
+    "trainingPeriod": "Training Period",
+    "selectPeriod": "Select period",
+    "1month": "1 Month",
+    "3months": "3 Months",
+    "6months": "6 Months",
+    "12months": "12 Months",
+    "components": "Components to Include",
+    "componentsPlaceholder": "e.g., Football Training, Gym Training, Nutrition, Psychology",
+    "goals": "Training Goals",
+    "goalsPlaceholder": "What do you hope to achieve from the periodized training plan?",
+    "cancel": "Cancel",
+    "submitRequest": "Submit Request",
+    "requestSent": "Request Sent",
+    "requestSentDesc": "Your team training request has been submitted. We'll contact you soon!"
+  },
+  "paymentSuccess": {
+    "title": "Payment Successful!",
+    "thankYou": "Thank you for your purchase. Your training plan has been confirmed",
+    "emailSent": "and a confirmation email has been sent.",
+    "teamContact": "Our team will be in touch within 24 hours to schedule your first session and discuss your training goals.",
+    "returnHome": "Return to Home",
+    "viewMorePlans": "View More Plans",
+    "confirmationSent": "Confirmation email sent!",
+    "downloadReceipt": "Download Receipt",
+    "orderSummary": "Order Summary"
+  },
+  "contactForm": {
+    "name": "Name",
+    "email": "Email",
+    "interestedIn": "I am interested in",
+    "selectCategory": "Select category",
+    "football": "Football Training",
+    "fitness": "Fitness Enthusiast",
+    "elite": "Elite Athlete",
+    "language": "Language",
+    "selectLanguage": "Select language",
+    "english": "English",
+    "german": "German",
+    "trainingType": "Training Type",
+    "selectTrainingType": "Select training type",
+    "personal": "Personal Training",
+    "team": "Team Training",
+    "currentFrequency": "Current Training Frequency",
+    "desiredFrequency": "Desired Training Frequency",
+    "timesWeek": "Times/week",
+    "perWeek": "/week",
+    "whatImprove": "What do you need to improve?",
+    "whatImprovePlaceholder": "Describe the areas you want to focus on...",
+    "whyImprove": "Why do you want to improve?",
+    "whyImprovePlaceholder": "Share your motivation and goals...",
+    "subject": "Reason for Contact (Email Subject)",
+    "subjectPlaceholder": "This will be the email subject",
+    "message": "Message",
+    "messagePlaceholder": "Any additional information...",
+    "submit": "Submit",
+    "formSubmitted": "Form submitted!",
+    "emailClientOpen": "Your email client should open shortly.",
+    "error": "Error",
+    "noLinksAllowed": "Links are not allowed in the contact form.",
+    "addDetails": "Add training details (optional)",
+    "hideDetails": "Hide training details",
+    "optional": "optional",
+    "step1Hint": "Just 4 quick fields — add training details only if you want a faster, more precise reply."
+  },
+  "newsletter": {
+    "title": "Newsletter",
+    "subscribe": "Subscribe",
+    "subscribing": "Subscribing...",
+    "thankYou": "Thank you for subscribing!",
+    "dailyTips": "You'll receive daily tips on psychology, nutrition, fitness, and football training.",
+    "enterEmail": "Enter your email",
+    "getTips": "Get daily tips on psychology, nutrition, fitness & football training.",
+    "alreadySubscribed": "Already subscribed",
+    "alreadySubscribedDesc": "This email is already subscribed to our newsletter.",
+    "invalidEmail": "Invalid email",
+    "invalidEmailFormat": "Invalid email format",
+    "pleaseValidEmail": "Please enter a valid email address.",
+    "subscriptionFailed": "Subscription failed",
+    "somethingWrong": "Something went wrong. Please try again.",
+    "successSubscribed": "Successfully subscribed!",
+    "checkInbox": "Check your inbox for a confirmation email.",
+    "topics": {
+      "chooseTopics": "Choose your topics",
+      "atLeastOne": "Select at least one topic",
+      "nutrition": "Nutrition",
+      "performance": "Performance",
+      "psychology": "Psychology",
+      "topicsHelp": "You'll receive one tip per day, rotating through the topics you selected."
+    }
+  },
+  "supportChat": {
+    "title": "AI Support",
+    "alwaysOnline": "Always Online",
+    "welcome": "Hi, I'm Valorform's AI assistant. Tell me what you need — plans, pricing, bookings, account, payments — and I'll get you the answer.",
+    "askAnything": "Type your question…",
+    "poweredBy": "Valorform AI • For anything I can't solve: support@valorform.com",
+    "quickQuestions": "Quick questions:",
+    "plans": "Plans",
+    "pricing": "Pricing",
+    "football": "Football",
+    "whatPlansOffer": "What plans do you offer?",
+    "howMuchCost": "How much does it cost?",
+    "tellFootball": "Tell me about football training",
+    "pricingResponse": "We offer various pricing plans:\n\n**Fitness Enthusiast Plans:**\n- 1 Month: £65-£130\n- 3 Months: £175-£370\n- 6 Months: £320-£680\n- 12 Months: £620-£1,200\n\n**Football Training:**\n- Solo Session: £35\n- Monthly Plans: various\n\n**Elite Athlete Plans:**\n- From £150/month\n\n**Individual Services:**\n- Fat Analysis: Free\n- Evaluation: £20\n- Lactate Test: £100\n- VO2 Max Test: £100\n- Lactate + VO2 Max Combo: £150\n- Performance Training: £25\n\nWould you like more details about a specific plan?",
+    "plansResponse": "We have three main training categories:\n\n**1. Fitness Enthusiast** - For those willing to improve but not fully committed. Choose 1-3 packs (Training, Nutrition, Psychology)\n\n**2. Elite Athlete** - For fully committed individuals wanting detailed changes and maximum results\n\n**3. Football Training** - Sport-specific training with 45-minute sessions, choose 1-8 focus areas (Speed, Agility, Conditioning, Power, Skills, Tactics, Game Intelligence, Mobility)\n\n**4. Team Training** - Group sessions for teams\n\nWhich category interests you most?",
+    "servicesResponse": "Our comprehensive services include:\n\n**Testing & Analysis:**\n- Performance Diagnostics - Scientific testing\n- Fat Analysis - Body fat % measurement\n- Lactate Test - Anaerobic threshold measurement\n- VO2 Max Test - Aerobic capacity assessment\n\n**Training:**\n- Gym Training - Strength and hypertrophy\n- Football Training - Sport-specific sessions\n- Private Training - 1-on-1 coaching\n- Team Training - Group sessions\n\n**Support Services:**\n- Nutrition - Personalized meal plans\n- Psychology - Mental performance support\n\nWhat service interests you?",
+    "footballResponse": "Our Football Training is designed specifically for football players:\n\n- **Duration:** 45-minute sessions\n- **Frequency:** Once per week per pack\n- **Focus Areas:** Choose 1-8 areas including Speed, Agility, Conditioning, Power, Skills, Tactics, Game Intelligence, and Mobility\n- **Pricing:** From £80 (1 pack) to £528 (8 packs) per month\n\nEach pack represents 1 session that must be used within a month. All training is tailored to enhance your on-field performance.\n\nInterested in football training?",
+    "eliteResponse": "Elite Athlete plans are for fully committed individuals who want:\n\n- Detailed performance analysis\n- Customized training programs\n- Advanced nutrition planning\n- Mental performance coaching\n- Regular progress tracking\n- Priority support\n\nThese plans are highly personalized based on your specific goals, sport, and commitment level. Would you like to discuss your specific needs?",
+    "fitnessResponse": "Fitness Enthusiast plans are perfect for those starting their journey or wanting structured training:\n\n**Choose Your Packs:**\n- 1-Pack: Training OR Nutrition OR Psychology\n- 2-Pack: Any two of the above\n- 3-Pack: All three combined\n\n**Durations:** 1, 3, 6, or 12 months\n\nThis flexible approach lets you focus on what matters most to you while maintaining affordability. Ready to get started?",
+    "contactResponse": "For personalized assistance, please visit our Contact Us section at the bottom of any page. We have dedicated forms for:\n\n- Fitness Enthusiasts\n- Elite Athletes\n- Footballers\n\nYou can also reach us at: inquiry@valorform.com\n\nWould you like me to help you with anything else before contacting us directly?",
+    "howItWorksResponse": "Getting started is easy:\n\n1. **Choose Your Plan** - Browse our Fitness Enthusiast, Elite Athlete, or Football Training options\n2. **Select Options** - Pick your training focus areas and duration\n3. **Add to Cart** - Review your selection\n4. **Complete Purchase** - Use our secure payment options\n5. **Get Started** - We'll contact you to schedule your first session\n\nNeed help choosing the right plan? I can guide you through it!",
+    "defaultResponse": "Here's what I can do right now:\n\n• Recommend a plan based on your goal\n• Explain pricing, sessions and policies\n• Walk you through booking, payment or your account\n\nTell me a bit more and I'll take it from there. For account-specific issues, email support@valorform.com."
+  },
+  "dashboard": {
+    "title": "My Dashboard",
+    "welcomeBack": "Welcome back, {{name}}!",
+    "memberSince": "Member since {{date}}",
+    "currentPlan": "Current Plan",
+    "nextSession": "Next Session",
+    "sessionsProgress": "Sessions Progress",
+    "upcomingSessions": "Upcoming Sessions",
+    "recentProgress": "Recent Progress",
+    "myDocuments": "My Documents",
+    "quickActions": "Quick Actions",
+    "gymTraining": "Gym Training",
+    "nutritionConsultation": "Nutrition Consultation",
+    "psychologySession": "Psychology Session",
+    "strength": "Strength",
+    "endurance": "Endurance",
+    "bodyFat": "Body Fat %",
+    "bookNewSession": "Book New Session",
+    "viewFullReport": "View Full Progress Report",
+    "trainingPlanPDF": "Training Plan PDF",
+    "nutritionGuidelines": "Nutrition Guidelines",
+    "progressReports": "Progress Reports",
+    "exerciseLibrary": "Exercise Library",
+    "upgradePlan": "Upgrade Plan",
+    "contactCoach": "Contact Coach",
+    "browseServices": "Browse Services"
+  },
+  "terms": {
+    "title": "Terms and Conditions",
+    "acceptance": {
+      "title": "1. Acceptance of Terms",
+      "text": "By accessing and using Valorform's services, you accept and agree to be bound by the terms and provisions of this agreement."
+    },
+    "services": {
+      "title": "2. Training Services",
+      "text1": "Our training programs are designed to improve athletic performance and fitness levels. All programs are personalized based on scientific assessment and individual needs.",
+      "text2": "Participants must complete a health questionnaire before starting any training program. Medical clearance may be required in certain circumstances."
+    },
+    "payment": {
+      "title": "3. Payment Terms",
+      "text1": "All payments must be made in advance through our accepted payment methods: Credit Card, Debit Card, Wise, Revolut, Bank Transfer, Google Pay, or Apple Pay.",
+      "text2": "Monthly subscriptions are non-refundable. Unused sessions within a billing period do not carry over to the next period."
+    },
+    "cancellation": {
+      "title": "4. Cancellation Policy",
+      "text1": "Individual sessions must be cancelled at least 24 hours in advance to avoid charges. Monthly plans require 30 days notice for cancellation.",
+      "text2": "If an athlete arrives more than 10 minutes late for practice, the session will be cancelled. Any lateness will result in the late minutes being deducted from the session time."
+    },
+    "liability": {
+      "title": "5. Liability Waiver",
+      "text": "Participants acknowledge that physical training involves inherent risks. Valorform and its trainers are not liable for injuries that may occur during training sessions, provided that proper safety protocols have been followed."
+    },
+    "dataProtection": {
+      "title": "6. Data Protection",
+      "text1": "We collect and process personal data in accordance with GDPR and applicable data protection laws. Your data is used solely for:",
+      "item1": "Providing and improving our training services",
+      "item2": "Communicating about your training program",
+      "item3": "Processing payments and managing subscriptions",
+      "item4": "Sending important service updates and notifications",
+      "text2": "Your personal data is stored securely and never shared with third parties without your explicit consent, except as required by law."
+    },
+    "rights": {
+      "title": "7. Your Rights",
+      "text": "You have the right to access, correct, or delete your personal data at any time. You may also request data portability or withdraw consent for data processing. Contact us at info@valorform.com to exercise these rights."
+    },
+    "ip": {
+      "title": "8. Intellectual Property",
+      "text": "All training programs, materials, and content provided by Valorform are protected by copyright and may not be reproduced or distributed without written permission."
+    },
+    "changes": {
+      "title": "9. Changes to Terms",
+      "text": "We reserve the right to modify these terms at any time. Users will be notified of significant changes via email. Continued use of our services after changes constitutes acceptance of the new terms."
+    },
+    "contact": {
+      "title": "10. Contact",
+      "text": "For questions about these terms, please contact us at contact@valorform.com"
+    }
+  },
+  "imprint": {
+    "title": "Imprint",
+    "companyInfo": {
+      "title": "Company Information",
+      "name": "Company Name",
+      "address": "Address",
+      "registration": "Registration Number",
+      "vat": "VAT Number",
+      "nameValue": "Philip Owczarek",
+      "addressValue": "Adalbert-Stifter-Str. 13, 85540 Haar, Bavaria, Germany",
+      "registrationValue": "Sole proprietorship (Einzelunternehmen) — Munich, Germany",
+      "vatValue": "Small business (Kleinunternehmer) under §19 UStG — no VAT shown"
+    },
+    "contact": {
+      "title": "Contact Details",
+      "email": "Email",
+      "phone": "Phone",
+      "website": "Website"
+    },
+    "responsible": {
+      "title": "Responsible for Content",
+      "name": "Name",
+      "position": "Position",
+      "nameValue": "Philip Owczarek",
+      "positionValue": "Owner & Head Coach"
+    },
+    "dispute": {
+      "title": "Dispute Resolution",
+      "text1": "The European Commission provides a platform for online dispute resolution (ODR):",
+      "text2": "We are not willing or obliged to participate in dispute resolution proceedings before a consumer arbitration board."
+    }
+  },
+  "booking": {
+    "title": "Book a Session",
+    "description": "Choose your session type, date, and a time that works for you",
+    "bookSession": "Book Session",
+    "sessionType": "Session Type",
+    "selectType": "Select session type",
+    "selectDate": "Select Date",
+    "pickDate": "Pick a date",
+    "selectTime": "Select Time",
+    "pickTime": "Pick a time",
+    "notes": "Additional Notes",
+    "notesPlaceholder": "Any special requirements or notes...",
+    "cancel": "Cancel",
+    "confirmBooking": "Confirm Booking",
+    "booking": "Booking...",
+    "bookingSuccess": "Session booked successfully!",
+    "bookingFailed": "Failed to book session. Please try again.",
+    "fillAllFields": "Please fill in all required fields",
+    "loginRequired": "Please log in to book a session",
+    "gymTraining": "Gym Training",
+    "nutritionConsultation": "Nutrition Consultation",
+    "psychologySession": "Psychology Session",
+    "performanceDiagnostic": "Performance Diagnostic",
+    "footballTraining": "Football Training",
+    "lactateTest": "Lactate Test",
+    "vo2Max": "VO2 Max Test",
+    "myBookings": "My Bookings",
+    "noBookings": "You don't have any bookings yet",
+    "pending": "Pending",
+    "confirmed": "Confirmed",
+    "cancelled": "Cancelled",
+    "completed": "Completed",
+    "cancelSuccess": "Booking cancelled successfully",
+    "cancelConfirmTitle": "Cancel Booking?",
+    "cancelConfirmDesc": "Are you sure you want to cancel this booking? This action cannot be undone.",
+    "confirmCancel": "Yes, Cancel",
+    "pastSessions": "Past Sessions"
+  },
+  "admin": {
+    "title": "Admin Dashboard",
+    "accessDenied": "Access Denied",
+    "noPermission": "You don't have permission to access this page.",
+    "totalBookings": "Total Bookings",
+    "searchBookings": "Search by name or session type...",
+    "filterByStatus": "Filter by status",
+    "allStatuses": "All Statuses",
+    "allBookings": "All Bookings",
+    "noBookingsFound": "No bookings found",
+    "client": "Client",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "currency": {
+    "symbol": "£",
+    "code": "GBP"
+  },
+  "planFeatures": {
+    "fitness": {
+      "weeklyCheckups": "Monthly 30-minute check-ups",
+      "progressNotes": "Progress notes and tracking",
+      "loadDietMods": "Load and diet modifications",
+      "personalizedProgram": "Personalized training program",
+      "trainingNutritionOrPsych": "Training + Nutrition OR Psychology",
+      "dualTracking": "Dual progress tracking",
+      "trainingNutritionPsych": "Training + Nutrition + Psychology",
+      "completeHolistic": "Complete holistic development"
+    },
+    "elite": {
+      "weeklyCheckups": "Monthly 30-minute check-ups",
+      "detailedNotes": "Detailed progress notes",
+      "loadDietMods": "Load and diet modifications",
+      "eliteFeedback": "Elite-level feedback",
+      "oneInPerson": "1 in-person session per component per week",
+      "twoInPerson": "2 in-person sessions per component per week",
+      "premiumSupport": "Premium support"
+    },
+    "football": {
+      "fullPeriodization": "Full periodization",
+      "weeklyVideoBreakdown": "Weekly video breakdown (short clips)",
+      "roleSpecificCombo": "Role-specific gym + pitch combo",
+      "weakFootDev": "Weak foot development",
+      "biweeklyTesting": "Bi-weekly performance testing",
+      "customPeriodization": "Full custom periodization",
+      "fullMatchAnalysis": "Full match video analysis every week",
+      "gymPitchTesting": "Gym + pitch testing",
+      "nutritionGuidance": "Nutrition guidance",
+      "psychPerformance": "Psychological performance routines",
+      "unlimitedFeedback": "Unlimited coach feedback",
+      "tacticalIdentity": "Tactical identity building",
+      "45minSessions": "45-minute sessions",
+      "onePerWeek": "1 session per week",
+      "individualCoaching": "Individual coaching",
+      "personalizedDrills": "Personalized drills",
+      "trainerSuggestions": "Trainer suggestions included",
+      "twoAthletes": "Training for 2 athletes",
+      "sameAge": "Athletes must be same age (±1 year)",
+      "similarSkill": "Similar skill level required",
+      "saveVsSolo": "Save vs solo training",
+      "threeAthletes": "Training for 3 athletes",
+      "maxSavings": "Maximum savings",
+      "strikerFocused": "Striker-focused training",
+      "finishingDrills": "Finishing drills",
+      "movementPatterns": "Movement patterns",
+      "goalScoringTech": "Goal-scoring techniques"
+    },
+    "default": {
+      "personalizedProgram": "Personalized program",
+      "expertGuidance": "Expert guidance",
+      "progressTracking": "Progress tracking"
+    }
+  },
+  "search": {
+    "placeholder": "Search everything...",
+    "noResults": "No results found.",
+    "pages": "Pages",
+    "categories": "Categories",
+    "services": "Services",
+    "account": "Account"
+  },
+  "categoryPricing": {
+    "pricing": "Pricing",
+    "addToCart": "Add to cart",
+    "saveVsSolo": "Save {{amount}} vs Solo",
+    "perSession": "per session",
+    "twoPerSession": "2 athletes per session",
+    "threePerSession": "3 athletes per session",
+    "haveQuestions": "Have questions?",
+    "notSureWhichPack": "Not sure which pack fits? Drop us a message and we'll guide you."
+  },
+  "availability": {
+    "inPersonMunich": "Munich & surrounding areas · In-person",
+    "online": "Online available"
+  },
+  "serviceIncludes": {
+    "title": "What's included",
+    "body-composition": {
+      "heading": "Body Composition Analysis",
+      "bullets": [
+        "Accurate body composition assessment",
+        "Fat mass and lean mass evaluation",
+        "Progress tracking baseline",
+        "Professional measurement report"
+      ]
+    },
+    "evaluation": {
+      "heading": "Performance Assessment",
+      "bullets": [
+        "Training and performance assessment",
+        "Movement screening",
+        "Goal and needs analysis",
+        "Individual recommendations"
+      ]
+    },
+    "fat-analysis": {
+      "heading": "Fat Analysis + Report",
+      "bullets": [
+        "Detailed body fat assessment",
+        "Comprehensive results report",
+        "Key improvement areas identified",
+        "Actionable recommendations"
+      ]
+    },
+    "full-body-weight": {
+      "heading": "Full Body Weight Analysis",
+      "bullets": [
+        "Body Weight",
+        "Body Fat Percentage",
+        "Muscle Mass",
+        "Lean Body Mass",
+        "Body Water Percentage",
+        "Bone Mass",
+        "Basal Metabolic Rate (BMR)",
+        "Visceral Fat Level",
+        "Body Mass Index (BMI)"
+      ]
+    },
+    "lactate-vo2": {
+      "heading": "Lactate + VO₂ Max Test",
+      "bullets": [
+        "Laboratory-grade endurance testing",
+        "Lactate threshold determination",
+        "VO₂ max assessment",
+        "Personalized training zone recommendations"
+      ]
+    },
+    "lactate-test": {
+      "heading": "Lactate Test",
+      "bullets": [
+        "Lactate threshold analysis",
+        "Individual training zones",
+        "Endurance performance insights",
+        "Data-driven training recommendations"
+      ]
+    },
+    "vo2-max": {
+      "heading": "VO₂ Max Test",
+      "bullets": [
+        "Maximal oxygen uptake measurement",
+        "Aerobic capacity benchmarking",
+        "Training intensity zone mapping",
+        "Personalized endurance recommendations"
+      ]
+    },
+    "performance-diagnostic": {
+      "heading": "Performance Diagnostic",
+      "bullets": [
+        "Athletic performance screening",
+        "Identification of limiting factors",
+        "Individual development roadmap",
+        "Immediate coaching recommendations"
+      ]
+    },
+    "football-training": {
+      "heading": "Football / Soccer Training",
+      "bullets": [
+        "Technical skill development",
+        "Passing, shooting, and ball control",
+        "Position-specific training",
+        "Decision-making under pressure",
+        "Match-relevant drills",
+        "Individual performance feedback"
+      ]
+    },
+    "athletic-training": {
+      "heading": "Athletic Training",
+      "bullets": [
+        "Sport-specific athletic development",
+        "Speed, acceleration, and agility training",
+        "Power and explosive performance development",
+        "Strength and conditioning",
+        "Injury risk reduction strategies",
+        "Individualized coaching and programming"
+      ]
+    },
+    "team-training": {
+      "heading": "Team Training",
+      "bullets": [
+        "Customized team performance programs",
+        "Speed, agility, and conditioning development",
+        "Position-specific athletic preparation",
+        "Pre-season and in-season training",
+        "Performance testing and monitoring",
+        "Flexible solutions for clubs and organizations"
+      ]
+    }
+  },
+  "athleticCategory": {
+    "whatItIs": "What it is",
+    "whatItIsText": "Sport-agnostic athletic performance training built around speed, power, agility and conditioning. Sessions blend gym-based strength work with on-track sprint mechanics and movement quality drills. Athletic training also involves assessing the athlete's movement patterns and running technique to identify inefficiencies and unlock cleaner, faster, more durable performance.",
+    "whyItMatters": "Why it matters",
+    "whyItMattersText": "Whether you compete in any sport or want to move better and run faster, athletic training builds the physical foundation that lets technique and tactics actually transfer.",
+    "whoItsFor": "Who it's for",
+    "whoItsForText": "Athletes from any discipline — runners, basketballers, tennis players, combat athletes — looking for structured S&C work, plus motivated amateurs who want to train like one.",
+    "soloDesc": "1-on-1 athletic performance coaching.",
+    "dualForceTitle": "Dual Force",
+    "dualForceDesc": "Train with a partner — split the price-per-person, keep the focus.",
+    "eliteTrioTitle": "Elite Trio",
+    "eliteTrioDesc": "Small-group athletic training with maximum coach attention."
+  },
+  "seo": {
+    "viewPlans": {
+      "title": "Plans & Pricing — Coaching in Munich | Valorform",
+      "description": "Compare Valorform coaching plans: Football & Athletic Individual Coaching in Munich, plus Fitness Enthusiast and Elite Athlete packs with in-person and online options."
+    },
+    "vo2max": {
+      "title": "VO2 Max Test — Aerobic Capacity Assessment | Valorform",
+      "description": "Measure your VO2 max and aerobic capacity with precision testing in Munich. Personalised endurance insights for athletes and fitness enthusiasts."
+    },
+    "lactate": {
+      "title": "Lactate Test — Threshold & Training Zones | Valorform",
+      "description": "Identify your lactate threshold and personalised training zones with sports-science testing in Munich."
+    },
+    "perfDiag": {
+      "title": "Performance Diagnostic — Athletic Profiling | Valorform",
+      "description": "Comprehensive athletic performance diagnostic covering strength, power and conditioning markers, available in Munich."
+    },
+    "perfAssess": {
+      "title": "Performance Assessment Munich | Valorform",
+      "description": "Full performance assessment covering movement quality, strength and conditioning baselines for athletes and active adults."
+    },
+    "fatAnalysis": {
+      "title": "Body Fat Analysis — Skinfold & Composition | Valorform",
+      "description": "Accurate skinfold body fat analysis with composition breakdown to guide nutrition and training."
+    },
+    "fullBody": {
+      "title": "Full Body Weight Analysis | Valorform",
+      "description": "Detailed body composition analysis covering weight, body fat, muscle mass, BMI and more."
+    },
+    "evaluation": {
+      "title": "Initial Evaluation — Goals & Baseline | Valorform",
+      "description": "Structured initial evaluation to align goals, screen movement and define training direction."
+    },
+    "areasOfExpertise": {
+      "title": "Areas of Expertise | Performance Training & Sports Science",
+      "description": "Explore our core areas of expertise: science-backed personal training, athletic performance coaching, elite football training, and precision sports nutrition."
+    },
+    "football": {
+      "title": "Football Coaching Munich — Solo & Group | Valorform",
+      "description": "Science-based football coaching in Munich. Striker, dual, solo and small-group sessions for amateurs and elite."
+    },
+    "gym": {
+      "title": "Strength & Gym Training Munich | Valorform",
+      "description": "Personalised gym and strength programmes in Munich or online for fitness enthusiasts and athletes."
+    },
+    "nutrition": {
+      "title": "Sports Nutrition Coaching Munich | Valorform",
+      "description": "1:1 sports nutrition coaching in Munich or online — fuelling, body composition and recovery plans."
+    },
+    "psychology": {
+      "title": "Sports Psychology Session Munich — €45 | Valorform",
+      "description": "1:1 sports psychology in Munich or online for focus, motivation and competition mindset. €45."
+    }
+  },
+  "seoLongform": {
+    "home": {
+      "title": "Science-based performance training in Munich",
+      "intro": "Valorform combines sports science, laboratory-grade testing and one-to-one coaching to help athletes, fitness enthusiasts and football players in Munich train smarter, recover better and reach measurable results.",
+      "sections": [
+        {
+          "h": "Personalized coaching, backed by data",
+          "p": "Every Valorform programme starts with a full evaluation of your training history, recovery capacity and current physical baseline. From there we combine lactate threshold testing, VO2 max measurement and body composition analysis to build a plan that fits your goals, your schedule and the sport you love. Whether you want to run your first half marathon, come back from an injury or hit a new personal best in the gym, the training decisions are made with real data — not guesses. Weekly check-ins keep the plan aligned with how your body is actually responding, so you always know why you are doing what you are doing."
+        },
+        {
+          "h": "Munich-based, internationally minded",
+          "p": "We work with clients across Munich and the wider Bavaria region, and remotely with athletes in Germany, the Netherlands, Poland and beyond. On-site sessions take place in professional gyms and outdoor performance environments in Munich; remote coaching is delivered through the Valorform member dashboard, with video review, structured plans and direct chat access to your coach. Our multilingual team supports English, German, Dutch and Polish, so you can train in the language you think in."
+        },
+        {
+          "h": "Health, performance and longevity",
+          "p": "Sports performance and long-term health are two sides of the same coin. Valorform integrates strength work, endurance, mobility, sleep and nutrition into a single system rather than treating them as separate services. The goal is not just a faster 5K or a heavier squat — it is a body that stays strong, mobile and metabolically healthy for decades. That is why every plan includes recurring reassessments: to make sure progress is real, sustainable, and protecting your joints, tendons and cardiovascular system."
+        },
+        {
+          "h": "How to get started",
+          "p": "The fastest way to see what Valorform can do for you is to book an evaluation session or a lactate/VO2 max test. From there we discuss what you want to achieve, review the data, and design the next 4 to 12 weeks of training. Prefer to explore first? Read our Areas of Expertise page, browse the individual services, or send us a message from the contact section — we usually respond within one working day."
+        }
+      ]
+    },
+    "expertise": {
+      "title": "What Valorform actually does",
+      "intro": "Ten focused services, one unified system. Every area of expertise below can be booked as a stand-alone session or bundled into a periodized monthly plan.",
+      "sections": [
+        {
+          "h": "Testing and diagnostics",
+          "p": "Lactate threshold testing, VO2 max testing, body composition analysis, fat analysis and full-body weight evaluation give you the objective picture of where your body stands today. These are not one-off marketing gimmicks — they are the foundation for every training decision that follows. Re-testing at set intervals shows exactly how your training is working and where the next adjustment needs to happen."
+        },
+        {
+          "h": "Coaching and training",
+          "p": "Gym training, football training, athletic performance coaching and sports psychology sessions turn the data into weekly action. Programmes are periodized in monthly blocks with progressive overload, deload weeks, and clear performance targets. Football training is delivered in solo, dual, trio and small-group formats, always 45 minutes, once a week, with strict punctuality rules so every session delivers full value."
+        },
+        {
+          "h": "Nutrition and recovery",
+          "p": "Sports nutrition plans are designed around your training load, body composition goals and daily life — not around trends. We work with real food, honest macronutrient targets, and clear hydration and supplementation guidance. Recovery is planned as deliberately as training: sleep, mobility work and stress management are all tracked so improvements do not stall from under-recovery."
+        },
+        {
+          "h": "Built for every level",
+          "p": "Valorform serves two clearly defined client groups: Fitness Enthusiasts, who want structured general fitness, weight management and long-term health, and Elite Athletes, who compete and need peak performance. Every plan, price and service is transparent, and every session is bookable directly through the member dashboard."
+        }
+      ]
+    },
+    "gymTraining": {
+      "title": "Gym training in Munich, personalized",
+      "intro": "Valorform's gym training is one-to-one strength and conditioning built around your evaluation results — not a generic template.",
+      "sections": [
+        {
+          "h": "Programmes that progress with you",
+          "p": "Each block is periodized around your goals: hypertrophy, maximal strength, athletic power, fat loss or return-to-training after injury. Sessions typically run 45 to 60 minutes and cover warm-up, main lifts, accessory work and mobility. Loads, sets and rest intervals are logged every session so progress is measurable, not felt."
+        },
+        {
+          "h": "Technique first, always",
+          "p": "Squat, hinge, press and pull are coached carefully before load is added. Video feedback and cue-based coaching make sure your technique is safe, transferable and efficient. This is especially important for clients returning from injury or coming back to structured training after a long break."
+        },
+        {
+          "h": "Integrated with testing and nutrition",
+          "p": "Gym training does not sit in isolation. Lactate and VO2 max data inform how much conditioning we add. Body composition results inform how nutrition supports your programme. This integrated approach is what separates a Valorform plan from a generic personal-training session at a commercial gym."
+        },
+        {
+          "h": "Monthly plans and packs",
+          "p": "Choose a 1-pack, 2-pack or 3-pack monthly plan depending on how often you want to train, or book individual sessions. Every plan is transparent, cancellable, and includes at least one monthly performance check-in so we know the programme is still doing its job."
+        }
+      ]
+    },
+    "footballCategory": {
+      "title": "Football training built on sports science",
+      "intro": "Whether you play amateur league football in Munich or want to push toward semi-pro level, Valorform's football training combines technical work, athletic conditioning and performance testing in one system.",
+      "sections": [
+        {
+          "h": "Solo, dual, trio and small-group formats",
+          "p": "Sessions are 45 minutes, once per week, and offered as solo, dual, trio, or Striker Pro / Premium formats. Small numbers mean every player gets real coaching time on ball work, positional play and physical output. Clients arriving more than 10 minutes late forfeit the session — the policy is what keeps every session at full quality."
+        },
+        {
+          "h": "Conditioning that transfers to the pitch",
+          "p": "Football-specific conditioning uses lactate and VO2 max data to build repeatable sprint capacity, aerobic base and recovery between efforts. Strength work targets the muscles and joints that keep players fast, explosive and injury-resilient — hips, hamstrings, calves and core."
+        },
+        {
+          "h": "Technical detail with real feedback",
+          "p": "First touch, passing under pressure, finishing patterns and 1-vs-1 defending are worked in structured drills with immediate coaching feedback. Progress is tracked so players see week-over-week improvement in specific skills, not just vague 'training hard'."
+        },
+        {
+          "h": "Fair, transparent pricing",
+          "p": "Football training is priced clearly for solo, dual, trio, Striker Pro and Premium monthly tiers. Team training is available on request via a custom quote — see the contact form to describe your team's needs and receive a tailored proposal."
+        }
+      ]
+    }
+  },
+  "servicePillars": {
+    "athletic": {
+      "heading": "Athletic Performance Training — Our Process",
+      "sub": "Individualized athletic performance training in Munich — from initial consultation to continuous monitoring, built around your sport and goals.",
+      "srOnly": "Our athletic performance training in Munich helps football players and athletes improve speed, strength, endurance, agility, explosive power and running technique through individualized coaching. Every training program combines strength and conditioning, endurance conditioning, sprint training, agility development and movement coaching to maximize athletic performance while reducing injury risk.",
+      "items": [
+        {
+          "label": "Step 1",
+          "title": "Initial Performance Consultation",
+          "body": "We discuss your sport, goals, training history and current challenges to understand exactly where you want to improve."
+        },
+        {
+          "label": "Step 2",
+          "title": "Individual Training Design",
+          "body": "Your training program is built specifically around your needs, combining strength, speed, endurance, power, agility and running mechanics in the right proportions."
+        },
+        {
+          "label": "Step 3",
+          "title": "Progressive Coaching",
+          "body": "Training progresses as your performance improves, ensuring every session continues to challenge you while reducing injury risk."
+        },
+        {
+          "label": "Step 4",
+          "title": "Continuous Performance Monitoring",
+          "body": "Your development is regularly monitored so training can be adjusted whenever necessary to maximize long-term progress."
+        }
+      ]
+    },
+    "football": {
+      "heading": "The 4 Pillars of Football Individual Coaching",
+      "sub": "Football individual coaching in Munich built around technique, speed, tactics and game intelligence — the four pillars amateur and semi-pro players need to dominate their league and level up every season.",
+      "items": [
+        {
+          "label": "Pillar 1",
+          "title": "Technique & Ball Mastery",
+          "body": "First touch, passing, dribbling and finishing drills refined with video feedback so every touch on the pitch is cleaner, faster and more decisive."
+        },
+        {
+          "label": "Pillar 2",
+          "title": "Speed, Agility & Repeat Sprints",
+          "body": "Acceleration mechanics, change-of-direction and repeat-sprint conditioning built on sport-science protocols to win the duels that decide matches."
+        },
+        {
+          "label": "Pillar 3",
+          "title": "Position-Specific Tactics",
+          "body": "Striker, midfielder or defender — every session drills the movements, decisions and finishing patterns your position demands in a real 11-v-11 game."
+        },
+        {
+          "label": "Pillar 4",
+          "title": "Game Intelligence & Mindset",
+          "body": "Scanning, decision-making and pressure-management work that turns technical ability into confident, composed match performances week after week."
+        }
+      ]
+    },
+    "evaluation": {
+      "heading": "Performance Assessment — Our Process",
+      "sub": "Objective athletic performance assessment in Munich — testing, analysis and individualized recommendations in a single session.",
+      "srOnly": "Our athletic performance assessment in Munich evaluates speed, strength, agility, endurance, power and movement quality through objective performance testing. Every assessment includes a detailed results consultation and individualized recommendations to help athletes improve performance efficiently.",
+      "items": [
+        {
+          "label": "Step 1",
+          "title": "Performance Testing",
+          "body": "We assess speed, agility, strength, power, endurance and movement quality using objective testing methods."
+        },
+        {
+          "label": "Step 2",
+          "title": "Performance Analysis",
+          "body": "All results are analyzed to identify strengths, weaknesses and performance-limiting factors."
+        },
+        {
+          "label": "Step 3",
+          "title": "Results Consultation",
+          "body": "Every assessment concludes with a detailed discussion explaining your results and answering your questions."
+        },
+        {
+          "label": "Step 4",
+          "title": "Individual Recommendations",
+          "body": "You receive practical recommendations to guide future training and athletic development."
+        }
+      ]
+    },
+    "fatAnalysis": {
+      "heading": "Body Composition Analysis — Our Process",
+      "sub": "Precise body composition analysis in Munich — from full-metric measurement to long-term progress monitoring.",
+      "srOnly": "Our body composition analysis in Munich measures body fat percentage, muscle mass, skeletal muscle, visceral fat, body water, bone mass, BMI, metabolic age, protein percentage and physique rating. These objective measurements help athletes optimize nutrition, monitor development and improve long-term athletic performance.",
+      "items": [
+        {
+          "label": "Step 1",
+          "title": "Comprehensive Measurement",
+          "body": "We analyze body weight, body fat percentage, muscle mass, skeletal muscle, body water, visceral fat, subcutaneous fat, bone mass, protein percentage, BMI, metabolic age and physique rating."
+        },
+        {
+          "label": "Step 2",
+          "title": "Data Interpretation",
+          "body": "Every measurement is explained so you understand what the numbers actually mean for your athletic performance."
+        },
+        {
+          "label": "Step 3",
+          "title": "Individual Recommendations",
+          "body": "Based on your results, we provide practical recommendations regarding nutrition, training and body composition goals."
+        },
+        {
+          "label": "Step 4",
+          "title": "Progress Monitoring",
+          "body": "Regular reassessments allow objective tracking of physical development over time."
+        }
+      ]
+    },
+    "fullBodyWeight": {
+      "heading": "Your Full Body Weight Assessment: What To Expect",
+      "sub": "Full body weight testing in Munich goes far beyond the bathroom scale — we measure body composition, track trends and turn every number into a clear fitness plan.",
+      "items": [
+        {
+          "label": "Step 1",
+          "title": "Intake & Goal Setting",
+          "body": "We review your health history, training load and body-composition goals so the session is focused on the numbers that matter most to you."
+        },
+        {
+          "label": "Step 2",
+          "title": "Precision Weigh-In & Body Composition",
+          "body": "Medical-grade scales and bioelectrical impedance capture total body weight, fat mass, lean mass, hydration status and metabolic baseline in one quick scan."
+        },
+        {
+          "label": "Step 3",
+          "title": "Report & Action Plan",
+          "body": "You leave with a clear breakdown of your full body weight profile, trend targets and a nutrition or training plan to move each metric in the right direction."
+        }
+      ]
+    },
+    "gymTraining": {
+      "heading": "Athletic Strength & Gym Training — Our Process",
+      "sub": "Individualized athletic gym training in Munich — built around movement quality, strength and long-term athletic development.",
+      "srOnly": "Our athletic gym training in Munich focuses on strength and conditioning, explosive power, injury prevention, mobility and athletic development. Individualized gym programs help football players and athletes improve sprint performance, acceleration, jumping ability, change of direction and overall sports performance.",
+      "items": [
+        {
+          "label": "Step 1",
+          "title": "Movement Evaluation",
+          "body": "We identify movement limitations, weaknesses and performance priorities before training begins."
+        },
+        {
+          "label": "Step 2",
+          "title": "Individual Strength Program",
+          "body": "Every gym program is tailored to your sport, age, experience and performance goals."
+        },
+        {
+          "label": "Step 3",
+          "title": "Performance-Focused Training",
+          "body": "Training emphasizes strength, power, mobility, injury resilience and movement efficiency."
+        },
+        {
+          "label": "Step 4",
+          "title": "Progressive Overload",
+          "body": "Programs are continuously adjusted to ensure long-term improvement and consistent athletic development."
+        }
+      ]
+    },
+    "lactateTest": {
+      "heading": "Your Lactate Threshold Test: What To Expect",
+      "sub": "Lactate testing in Munich turns training zones from guesswork into science — with protocol-specific data for runners, cyclists, footballers and triathletes.",
+      "items": [
+        {
+          "label": "Step 1",
+          "title": "Intake & Protocol Selection",
+          "body": "We review your sport, training history and goals, then choose the right graded protocol on treadmill or cycle ergometer to match your event demands."
+        },
+        {
+          "label": "Step 2",
+          "title": "Graded Step Test",
+          "body": "Workload increases every 3–4 minutes while we monitor heart rate, RPE and pace or power output under standardized lab conditions."
+        },
+        {
+          "label": "Step 3",
+          "title": "Fingertip Blood Sampling",
+          "body": "Tiny capillary blood samples at the end of each stage give us the full lactate curve so we can pinpoint LT1 (aerobic) and LT2 (anaerobic) thresholds."
+        },
+        {
+          "label": "Step 4",
+          "title": "Personalized Training Zones",
+          "body": "You leave with heart-rate, pace and power zones based on your real physiology — plus a clear plan to raise both thresholds in the next training block."
+        }
+      ]
+    },
+    "nutrition": {
+      "heading": "Performance Nutrition — Our Process",
+      "sub": "Individualized sports nutrition coaching in Munich — practical strategies that fit your training, recovery and competition schedule.",
+      "srOnly": "Our sports nutrition coaching in Munich helps athletes improve recovery, performance and long-term development through individualized nutrition strategies. We focus on energy availability, hydration, protein intake, carbohydrate fueling, recovery nutrition and healthy body composition to maximize athletic performance.",
+      "items": [
+        {
+          "label": "Step 1",
+          "title": "Nutrition Assessment",
+          "body": "We evaluate your eating habits, training demands and performance goals."
+        },
+        {
+          "label": "Step 2",
+          "title": "Individual Nutrition Strategy",
+          "body": "Recommendations are tailored to your energy needs, recovery requirements and competition schedule."
+        },
+        {
+          "label": "Step 3",
+          "title": "Practical Implementation",
+          "body": "Simple, realistic nutrition strategies make healthy eating sustainable without unnecessary restrictions."
+        },
+        {
+          "label": "Step 4",
+          "title": "Ongoing Support",
+          "body": "Nutrition plans evolve alongside your training and athletic development."
+        }
+      ]
+    },
+    "performanceDiagnostic": {
+      "heading": "Performance Diagnostics — Our Process",
+      "sub": "Laboratory-grade performance diagnostics in Munich — VO₂max and lactate testing translated into an actionable endurance training plan.",
+      "srOnly": "Our performance diagnostics in Munich include laboratory-grade VO₂max testing and lactate testing to determine endurance capacity and individualized training zones. Every performance diagnostic concludes with a detailed consultation explaining your results and how to apply them to future endurance training and athletic development.",
+      "items": [
+        {
+          "label": "Step 1",
+          "title": "Laboratory Performance Testing",
+          "body": "VO₂max and lactate diagnostics measure your physiological performance capacity under controlled conditions."
+        },
+        {
+          "label": "Step 2",
+          "title": "Scientific Data Analysis",
+          "body": "Your results are evaluated to determine endurance capacity and individualized training zones."
+        },
+        {
+          "label": "Step 3",
+          "title": "Results Consultation",
+          "body": "Every diagnostic session includes a detailed explanation of your results and what they mean for your training."
+        },
+        {
+          "label": "Step 4",
+          "title": "Individual Training Recommendations",
+          "body": "The diagnostic findings are translated into practical recommendations to maximize training efficiency and long-term performance."
+        }
+      ]
+    },
+    "psychology": {
+      "heading": "The 4 Pillars of Sport Psychology Coaching",
+      "sub": "Sport psychology in Munich built on assessment, mental skills, competition routines and reflection — the mental side of performance, coached like the physical side.",
+      "items": [
+        {
+          "label": "Step 1",
+          "title": "Mindset Intake & Profiling",
+          "body": "We map your sport, pressures, past setbacks and current mental patterns so coaching targets the specific blockers holding your performance back."
+        },
+        {
+          "label": "Step 2",
+          "title": "Mental Skills Training",
+          "body": "Focus, visualization, arousal control and self-talk are trained like physical skills — with practical drills you use in training and on match day."
+        },
+        {
+          "label": "Step 3",
+          "title": "Pre-Competition Routines",
+          "body": "We build repeatable routines for warm-up, focus cues and pressure moments so you show up composed and consistent when it counts most."
+        },
+        {
+          "label": "Step 4",
+          "title": "Reflection & Progress Tracking",
+          "body": "Session logs and monthly reviews turn subjective mindset work into measurable change — confidence, consistency and mental recovery you can see."
+        }
+      ]
+    }
+  },
+  "categoryPages": {
+    "athleticTraining": {
+      "seoTitle": "Athletic Training — Speed, Power & Conditioning | Valorform",
+      "seoDescription": "Sport-agnostic athletic performance training: speed, power, agility and conditioning. Solo, Dual or Trio packs from 1 to 20 sessions.",
+      "toastAddedTitle": "Added to cart!",
+      "toastAddedDescription": "{{name}} ({{duration}}) has been added to your cart."
+    },
+    "eliteAthletes": {
+      "seoTitle": "Elite Athletes — Peak Performance Coaching | Valorform",
+      "seoDescription": "Elite-level performance coaching for competitive athletes. Lactate, VO2 max, periodized programming and full diagnostic support.",
+      "imageAlt1": "Elite Athlete Training",
+      "imageAlt2": "Elite Performance",
+      "toastAddedTitle": "Added to cart!",
+      "toastAddedDescription": "{{name}} ({{duration}}) has been added to your cart.",
+      "toastErrorTitle": "Error",
+      "toastErrorDescription": "Price not found. Please try again."
+    },
+    "footballTraining": {
+      "seoTitle": "Football Training — Solo, Dual, Trio & Striker Pro | Valorform",
+      "seoDescription": "Football-specific training: technique, tactics, conditioning and finishing. Solo, Dual Force, Elite Trio and Striker Pro packs from 1 to 20 sessions.",
+      "imageAlt": "Football Training",
+      "toastAddedTitle": "Added to cart!",
+      "toastAddedDescription": "{{name}} ({{duration}}) has been added to your cart."
+    },
+    "normalPeople": {
+      "seoTitle": "Fitness Coaching Munich — Everyday Athletes | Valorform",
+      "seoDescription": "Sustainable, science-based training for fitness enthusiasts. 1/2/3-pack programmes with check-ins, nutrition and progressive load.",
+      "imageAlt": "Fitness training session"
+    }
+  },
+  "authPages": {
+    "login": {
+      "validation": {
+        "emailInvalid": "Please enter a valid email address",
+        "emailMaxLength": "Email must be less than 254 characters",
+        "passwordMinLength": "Password must be at least 6 characters",
+        "passwordMaxLength": "Password must be less than 72 characters",
+        "nameRequired": "Name is required",
+        "nameMaxLength": "Name must be less than 100 characters",
+        "usernameMinLength": "Username must be at least 3 characters",
+        "usernameMaxLength": "Username must be less than 30 characters",
+        "usernameInvalidChars": "Username can only contain letters, numbers, dots, hyphens and underscores"
+      },
+      "genericErrorTitle": "Error"
+    },
+    "resetPassword": {
+      "validation": {
+        "passwordMinLength": "Password must be at least 6 characters",
+        "passwordMaxLength": "Password must be less than 72 characters"
+      }
+    },
+    "verifyEmail": {}
+  },
+  "viewPlansPage": {
+    "oneTime": "One-time"
+  },
+  "reviewsAndFaq": {
+    "reviews": {
+      "seoTitle": "Reviews & Client Case Studies | Valorform",
+      "seoDescription": "Real results from Valorform clients — amateur athletes who improved performance with science-based coaching, lactate testing and structured training.",
+      "previousCaseStudy": "Previous case study",
+      "nextCaseStudy": "Next case study",
+      "pagination": "Case study pagination",
+      "goToCaseStudy": "Go to case study {{n}}",
+      "improvements": {
+        "elena": "Semi-Pro",
+        "david": "1st",
+        "anna": "#1",
+        "tom": "2yrs",
+        "sophie": "100%"
+      }
+    },
+    "reviewRedirect": {
+      "seoTitle": "Leave a Review | Valorform",
+      "seoDescription": "Share your data-driven training experience with Valorform on Google Reviews.",
+      "heading": "Opening Google Reviews…",
+      "redirectText": "If you are not redirected automatically,",
+      "linkText": "click here to leave your Valorform review"
+    },
+    "serviceFaq": {
+      "defaultTitle": "Frequently Asked Questions"
+    },
+    "serviceIncludes": {},
+    "testimonials": {
+      "title": "Real breakthroughs from real athletes",
+      "subtitle": "Personal training in Munich, lactate threshold testing for runners, youth football coaching in Munich — here's what our clients say.",
+      "starsAriaLabel": "5 out of 5 stars",
+      "items": [
+        {
+          "name": "Lukas M.",
+          "sport": "High School Football Player",
+          "headline": "Cut my 40-yard dash by 0.4 seconds",
+          "quote": "Data-backed football training in Munich changed how I read the game. Speed, agility and lactate testing gave me a real plan."
+        },
+        {
+          "name": "Anna K.",
+          "sport": "Marathon Runner",
+          "headline": "Hit a sub-3:30 marathon with science-based pacing",
+          "quote": "Lactate threshold testing for runners is a game changer — every training zone finally makes sense."
+        },
+        {
+          "name": "Marco S.",
+          "sport": "Fitness Enthusiast",
+          "headline": "Lost 9 kg and gained measurable strength",
+          "quote": "Personal training near me that actually tracks body composition and adjusts the plan monthly."
+        },
+        {
+          "name": "Sofia R.",
+          "sport": "Triathlete",
+          "headline": "VO₂ max up 11% in one season",
+          "quote": "Lactate and VO2 max testing for runners and cyclists, plus nutrition coaching — finally a coach who proves what works."
+        }
+      ]
+    }
+  },
+  "evaluationAddOn": {
+    "badge": "Add-on",
+    "title": "Evaluation",
+    "description": "Full 60-minute athletic evaluation — movement screen, baseline metrics, and a personalised action plan. Pairs with any plan.",
+    "add": "Add"
+  },
+  "exploreServices": {
+    "heading": "Explore Our Munich Services",
+    "nutrition": "Sports Nutrition Coaching Munich",
+    "vo2": "Science-Backed VO2 Max & Lactate Testing",
+    "gym": "Athletic Performance Personal Training",
+    "lactate": "Lactate Threshold Analysis Munich",
+    "football": "Football Individual Coaching Munich",
+    "evaluation": "Performance Assessment Munich",
+    "fat": "Body Composition Analysis Munich",
+    "psychology": "Sports Psychology Coaching Munich",
+    "localHeader": "Local landing pages:",
+    "aria": "Explore our services",
+    "ariaNav": "Contextual service links"
+  },
+  "qaMode": {
+    "button": "QA Mode"
+  },
+  "testingDay": {
+    "heading": "Your Testing Day: What To Expect",
+    "subtitle": "Lactate threshold testing for runners and cyclists, VO₂ max diagnostics and athletic performance coaching — here's exactly how your testing day flows.",
+    "step1Label": "Step 1",
+    "step1Title": "Physiological Baseline Assessment",
+    "step1Body": "Setting up equipment, calibrating sensors and tracking body metrics (HR, weight, composition).",
+    "step2Label": "Step 2",
+    "step2Title": "Graded Exercise Threshold Protocol",
+    "step2Body": "The active running or cycling test to measure real-time lactate accumulation and VO₂ data.",
+    "step3Label": "Step 3",
+    "step3Title": "Performance Data Consultation",
+    "step3Body": "Sitting down to interpret your personalized metabolic charts and training zones, plus next steps."
+  },
+  "localLanding": {
+    "breadcrumbHome": "Home",
+    "breadcrumbAria": "Breadcrumb",
+    "ctaConsult": "Request a free intro call",
+    "ctaVo2": "Book a VO2 max test",
+    "ctaLactate": "Book a lactate test",
+    "faqTitle": "Frequently asked questions",
+    "moreLocal": "More local offerings:",
+    "pages": {
+      "truderingDiagnostics": {
+        "neighborhood": "Trudering",
+        "title": "Performance Diagnostics Trudering — VO2 Max & Lactate | Valorform",
+        "description": "Sports science performance diagnostics in Munich-Trudering: VO2 max, lactate step test and body composition for amateur athletes, runners and footballers.",
+        "h1": "Performance Diagnostics Trudering — Sports Science for Amateurs & Athletes",
+        "intro": "Right next to Trudering in Munich East, Valorform offers lab-based performance diagnostics for ambitious recreational athletes, runners, footballers and endurance athletes. You train on real physiological data instead of guesswork.",
+        "faq1q": "How far is Valorform from Trudering?",
+        "faq1a": "Our studio is at Ingeborg-Bachmann-Strasse, 81829 Munich, in Munich East and only minutes from Trudering, Riem and Waldtrudering.",
+        "faq2q": "Who is performance diagnostics in Trudering for?",
+        "faq2a": "For runners, amateur footballers, triathletes and any recreational athlete who wants to train on real data — beginners included.",
+        "faq3q": "What does a VO2 max test cost at Valorform?",
+        "faq3a": "A single VO2 max test is €149 and a lactate step test €129. The combined diagnostic is €229, including full analysis and training zones."
+      },
+      "vo2Riem": {
+        "neighborhood": "Riem",
+        "title": "VO2 Max Test Riem — Endurance Diagnostics for Runners | Valorform",
+        "description": "VO2 max test in Munich-Riem: measure your maximal oxygen uptake, define training zones and improve endurance scientifically.",
+        "h1": "VO2 Max Test Riem — Measure Your Maximal Oxygen Uptake Scientifically",
+        "intro": "In Munich-Riem many runners train in Riemer Park and ambitious amateur athletes compete for the clubs around Messestadt. A VO2 max test at Valorform turns that training into a data-driven plan.",
+        "faq1q": "Where exactly does the VO2 max test in Riem take place?",
+        "faq1a": "In our studio at Ingeborg-Bachmann-Strasse, 81829 Munich — only minutes from Messestadt Riem and Riemer Park.",
+        "faq2q": "How often should I retest my VO2 max?",
+        "faq2a": "We recommend a retest every 8–12 weeks so progress stays measurable and your training zones stay current.",
+        "faq3q": "What is a good VO2 max for an amateur runner?",
+        "faq3a": "Untrained men typically sit at 30–40 ml/kg/min and women at 25–35. Ambitious amateurs reach 45–55, elite endurance athletes above 70."
+      },
+      "trainerEast": {
+        "neighborhood": "Munich East",
+        "title": "Personal Trainer Munich East — Science-Based Coaching | Valorform",
+        "description": "Personal training in Munich East: 1:1 coaching, periodised training plans and performance diagnostics for amateur athletes, runners and footballers.",
+        "h1": "Personal Trainer Munich East — Data-Driven 1:1 Coaching",
+        "intro": "Valorform is your personal trainer in Munich East. We combine sports science diagnostics with periodised 1:1 coaching — measurable progress instead of template plans.",
+        "faq1q": "Where do you train with Valorform in Munich East?",
+        "faq1a": "In our studio at Ingeborg-Bachmann-Strasse, 81829 Munich, outdoors in the parks of Munich East, or online via video coaching.",
+        "faq2q": "What does personal training cost at Valorform?",
+        "faq2a": "Personal training starts at €75 per session, plus periodised monthly packages and elite packages with diagnostics included.",
+        "faq3q": "Can I start as a complete beginner?",
+        "faq3a": "Yes. Every plan is tailored to your current fitness level, your experience and your goals."
+      }
+    },
+    "servicesTitle": "Our main services in {{location}}",
+    "servicesIntro": "Athletic training, football training and sports nutrition — delivered in {{location}} and everywhere within a 20 km radius of Munich East. Searching for “personal trainer near me” or “football training {{location}}”? You are in the right place.",
+    "servicesCta": "View service",
+    "svcAthletic": "Athletic training in {{location}}: endurance, strength, speed and running technique built on tested VO2 max and lactate zones.",
+    "svcFootball": "Football training in {{location}}: sprint, agility, finishing and repeated-sprint endurance for amateur and ambitious players.",
+    "svcNutrition": "Sports nutrition in {{location}}: fuelling, body recomposition and recovery plans matched to your training load.",
+    "radiusNote": "In-person coaching across Munich East and the surrounding communities within roughly 20 km — including Trudering, Riem, Haar, Vaterstetten, Ottobrunn, Kirchheim and Poing."
+  },
+  "blog": {
+    "metaTitle": "Training & Nutrition Resources | Valorform Munich",
+    "metaDescription": "Evidence-based guides on VO2 max, lactate threshold training and sports nutrition from Valorform's performance coaches in Munich.",
+    "heading": "Resources & Training Guides",
+    "intro": "Practical, evidence-based articles on performance diagnostics, endurance training and sports nutrition — written by the coaches who run the tests.",
+    "categoriesTitle": "Categories",
+    "allArticles": "All articles",
+    "popularTitle": "Popular articles",
+    "servicesTitle": "Related services",
+    "readMore": "Read the guide",
+    "readingTime": "{{minutes}} min read",
+    "shareTitle": "Share this article",
+    "shareOn": "Share on {{network}}",
+    "relatedTitle": "Related articles",
+    "recommendedTitle": "Recommended resources",
+    "navLabel": "Resources",
+    "categories": {
+      "performance": "Performance",
+      "diagnostics": "Diagnostics",
+      "nutrition": "Nutrition",
+      "general": "General"
+    }
+  },
+  "tools": {
+    "yourData": "Your data",
+    "yourResult": "Your result",
+    "howItWorks": "How this calculator works",
+    "ctaTitle": "Turn numbers into a training plan",
+    "ctaBody": "A calculator gives you a starting point. A test gives you the truth. Book a Valorform assessment in Munich or online and get a plan built on your own data.",
+    "ctaPrimary": "See training plans",
+    "ctaSecondary": "Talk to a coach",
+    "relatedServices": "Related services",
+    "relatedArticles": "Related articles",
+    "otherTools": "Other tools",
+    "allArticles": "All articles",
+    "categories": {
+      "nutrition": "Nutrition tools",
+      "performance": "Performance tools",
+      "body": "Body composition tools"
+    },
+    "fields": {
+      "age": "Age",
+      "gender": "Gender",
+      "weight": "Bodyweight",
+      "sessions": "Training sessions",
+      "goal": "Goal",
+      "temperature": "Temperature",
+      "duration": "Session duration",
+      "rpe": "Session RPE",
+      "weeklySessions": "Sessions per week",
+      "t5": "5 m time",
+      "t10": "10 m time",
+      "t20": "20 m time",
+      "t30": "30 m time",
+      "t40": "40 m time",
+      "height": "Height",
+      "waist": "Waist circumference",
+      "neck": "Neck circumference",
+      "hip": "Hip circumference (women)",
+      "restingHr": "Resting heart rate",
+      "cooperDistance": "Cooper test distance (12 min)",
+      "weightLifted": "Weight lifted",
+      "reps": "Repetitions completed"
+    },
+    "options": {
+      "male": "Male",
+      "female": "Female",
+      "maintain": "Maintain",
+      "gain": "Build muscle",
+      "lose": "Lose fat"
+    },
+    "results": {
+      "dailyProtein": "Daily protein",
+      "perKg": "Per kilo of bodyweight",
+      "perMeal": "Per meal (4 meals)",
+      "postTraining": "After training",
+      "dailyFluid": "Daily fluid",
+      "duringTraining": "During training",
+      "sodium": "Sodium",
+      "perQuarter": "Per 15 minutes",
+      "avgSpeed": "Average speed over 40 m",
+      "topSpeed": "Top speed (30-40 m)",
+      "accelSpeed": "Acceleration speed (0-10 m)",
+      "accelIndex": "Acceleration index",
+      "sessionLoad": "Session load",
+      "weeklyLoad": "Weekly load",
+      "monotony": "Monotony",
+      "recoveryHours": "Recovery window",
+      "maintenanceKcal": "Maintenance calories",
+      "targetKcal": "Target calories",
+      "proteinG": "Protein",
+      "carbsG": "Carbohydrates",
+      "fatG": "Fat",
+      "bmi": "BMI",
+      "healthyMin": "Healthy weight from",
+      "healthyMax": "Healthy weight to",
+      "bodyFat": "Body fat",
+      "fatMass": "Fat mass",
+      "leanMass": "Lean mass",
+      "vo2max": "Estimated VO2 max",
+      "vo2Cooper": "From Cooper test",
+      "vo2Hr": "From heart rate",
+      "estMaxHr": "Estimated max heart rate",
+      "zone1": "Zone 1 — recovery",
+      "zone2": "Zone 2 — aerobic base",
+      "zone3": "Zone 3 — tempo",
+      "zone4": "Zone 4 — threshold",
+      "zone5": "Zone 5 — VO2 max",
+      "oneRm": "Estimated 1RM",
+      "load90": "90% — strength work",
+      "load80": "80% — hypertrophy",
+      "load70": "70% — speed strength"
+    },
+    "serviceNames": {
+      "nutrition": "Sports Nutrition",
+      "fat-analysis": "Body Composition Analysis",
+      "performance-diagnostic": "Performance Diagnostics",
+      "football-training": "Football Individual Training",
+      "gym-training": "Gym & Strength Training",
+      "vo2-max": "VO2 Max Test",
+      "lactate-test": "Lactate Threshold Test",
+      "evaluation": "Performance Evaluation",
+      "full-body-weight": "Full Body Weight Training",
+      "psychology": "Sport Psychology"
+    },
+    "hub": {
+      "heading": "Tools & Resources",
+      "metaTitle": "Free Football & Athletic Training Calculators | Valorform",
+      "metaDescription": "Free calculators for football and athletic performance: protein, hydration, sprint speed and training load. Built by Valorform's coaches in Munich.",
+      "intro": "Free calculators for football players, athletes and coaches. Each one uses the same numbers we use in our assessments in Munich. Enter your data, read the result, then see what it means for your training.",
+      "whyTitle": "Why we built these tools",
+      "whyBody": "Most athletes train on guesses. A guess about protein. A guess about how hard a session really was. These tools replace the guess with a number. They are not a lab test, and they are not medical advice. They give you a sensible starting point and a way to track change. If you want the real numbers, book an assessment and we will measure them properly."
+    },
+    "items": {
+      "protein-calculator": {
+        "name": "Protein Calculator",
+        "tagline": "Find your daily protein target and how to split it across the day.",
+        "metaTitle": "Protein Calculator for Football Players | Valorform",
+        "metaDescription": "Work out your daily protein target from bodyweight, training load and goal. Free calculator with meal-by-meal guidance from Valorform's coaches.",
+        "h1": "Protein Calculator for Athletes",
+        "intro": "Enter your bodyweight, training frequency and goal. You get a daily protein target, a per-meal split and a post-training amount.",
+        "explanation": "Protein needs scale with bodyweight, not with plate size. Research on trained athletes lands between 1.6 and 2.2 grams per kilo per day. We use 1.6 g/kg to hold your current shape, 2.0 g/kg to build muscle and 2.2 g/kg when you are losing fat, because protein protects muscle in a calorie deficit. Athletes training five or more times a week get a small bump. So do athletes over 40, who need more protein to trigger the same muscle response.\n\nSpread it out. Four servings of 0.4 g/kg beat one large evening meal. Aim for a serving within two hours of training. Whole foods first: milk, eggs, meat, fish, tofu, beans and lentils all work. A shake is a convenience, not a requirement.",
+        "advice": {
+          "maintain": "This target keeps your current muscle mass while you train. Hit it on rest days too — recovery does not take days off.",
+          "gain": "To build muscle you also need a small calorie surplus and progressive strength work. Protein alone will not add mass.",
+          "lose": "A higher protein intake protects muscle while you lose fat. Keep strength training and drop calories slowly, not sharply."
+        },
+        "faq": [
+          {
+            "q": "How much protein does a football player need per day?",
+            "a": "Most football players do well on 1.6 to 2.2 grams per kilo of bodyweight per day. A 70 kg player lands between 112 and 154 grams. The higher end applies when you are cutting body fat or training six times a week."
+          },
+          {
+            "q": "Is too much protein bad for you?",
+            "a": "For healthy athletes, intakes up to around 2.5 g/kg show no harm in the research. Very high intakes mostly crowd out carbohydrate, which is the fuel your matches depend on. If you have kidney problems, speak to a doctor first."
+          },
+          {
+            "q": "Do I need a protein shake?",
+            "a": "No. A shake is convenient after training or on a busy school day. The same protein from milk, eggs, chicken, fish or lentils works just as well."
+          },
+          {
+            "q": "When should I eat protein around training?",
+            "a": "Within about two hours of finishing. Around 0.4 g per kilo of bodyweight in that meal is enough to switch on recovery."
+          }
+        ]
+      },
+      "hydration-calculator": {
+        "name": "Daily Hydration Calculator",
+        "tagline": "Daily fluid target plus what to drink during training and matches.",
+        "metaTitle": "Hydration Calculator for Athletes | Valorform",
+        "metaDescription": "Calculate your daily fluid needs from bodyweight, temperature and training duration. Includes sodium guidance for football training and matches.",
+        "h1": "Daily Hydration Calculator",
+        "intro": "Enter your bodyweight, the temperature and how long you train. You get a daily fluid target, a during-session amount and a sodium guide.",
+        "explanation": "Baseline needs sit around 35 ml per kilo of bodyweight per day. Training adds roughly 600 ml per hour of sweat loss, and heat pushes that higher. This calculator adds 40 ml for every degree above 20°C.\n\nLosing 2% of bodyweight in fluid measurably slows sprint speed and blurs decision-making late in a match. That is only 1.4 litres for a 70 kg player. Drink to a plan, not to thirst. Take 150 to 250 ml every 15 minutes during hard sessions.\n\nSodium matters as much as water. Sweat carries 500 to 1500 mg of sodium per litre. Plain water alone in the heat can leave you low on salt and still cramping. Use an electrolyte drink for sessions over 60 minutes or anything played in real heat.",
+        "advice": {
+          "hot": "In heat, start the session already topped up, drink at every break and add electrolytes. Weigh yourself before and after to check your real sweat rate.",
+          "cold": "Cold weather blunts thirst but you still sweat under kit. Keep sipping even when you do not feel like it.",
+          "normal": "Spread your intake across the day. Pale straw-coloured urine is a good practical check."
+        },
+        "faq": [
+          {
+            "q": "How much should a footballer drink on match day?",
+            "a": "Start hydrated, take 150 to 250 ml every 15 minutes of play where possible, and replace 150% of any weight lost afterwards. A 1 kg loss means about 1.5 litres over the following hours."
+          },
+          {
+            "q": "Do I need electrolytes or is water enough?",
+            "a": "Water is fine for easy sessions under an hour. Beyond that, or in the heat, add sodium. Cramping late in matches is often a sodium and fatigue problem, not a water problem."
+          },
+          {
+            "q": "Can I drink too much?",
+            "a": "Yes. Drinking far more than you sweat dilutes blood sodium and is dangerous. Use the calculated target as a ceiling, not a minimum to beat."
+          },
+          {
+            "q": "How do I measure my own sweat rate?",
+            "a": "Weigh yourself naked before and after a session, and note what you drank. Weight lost plus fluid drunk equals sweat loss for that session."
+          }
+        ]
+      },
+      "sprint-speed-calculator": {
+        "name": "Sprint Speed Calculator",
+        "tagline": "Turn 5-40 m split times into speed, top speed and an acceleration profile.",
+        "metaTitle": "Sprint Speed Calculator (5-40 m Splits) | Valorform",
+        "metaDescription": "Enter your 5, 10, 20, 30 and 40 m sprint times to get average speed, top speed and your acceleration profile, with training advice for football.",
+        "h1": "Sprint Speed & Acceleration Calculator",
+        "intro": "Enter your split times over 5, 10, 20, 30 and 40 metres. You get average speed, estimated top speed and whether you are acceleration or speed dominant.",
+        "explanation": "Football is played in short bursts. Most sprints in a match are under 20 metres, so acceleration matters more than pure top speed for the majority of players. This tool splits the two.\n\nAverage speed comes from your full 40 m time. Top speed is estimated from the flying 30-40 m segment, where you are no longer accelerating hard. The acceleration index compares your 0-10 m speed with your top speed. A high index means you get going quickly but stop gaining. A low index means you have a strong top end but a slow first step.\n\nAcceleration responds to strength, especially heavy squats, hip thrusts and sled pushes, plus short 10-20 m starts. Top speed responds to sprinting at full effort with full recovery. Both need quality, not volume: five to eight sprints with three minutes rest beats twenty tired ones.",
+        "advice": {
+          "accelDominant": "You start well but your top end lags. Add maximum-velocity sprints of 30-40 m with full recovery, and work on stride mechanics.",
+          "speedDominant": "You have a strong top speed but a slow first step. Prioritise heavy strength work and 10 m starts from a static position.",
+          "balanced": "Your acceleration and top speed are well matched. Keep both in the week and add change-of-direction work for match transfer."
+        },
+        "faq": [
+          {
+            "q": "What is a good 10 m sprint time in football?",
+            "a": "Senior male academy players typically run 1.65 to 1.85 seconds over 10 m from a static start. Youth players are slower and improve with maturity and training. Compare yourself with your own previous test first."
+          },
+          {
+            "q": "How do I get faster in football?",
+            "a": "Two things: get stronger, and sprint at genuine maximum speed each week. Strength drives the first three steps. Full-effort sprinting with long rest drives top speed. Neither improves during tired conditioning drills."
+          },
+          {
+            "q": "Are hand-timed sprints accurate?",
+            "a": "Hand timing typically reads 0.2 to 0.3 seconds faster than electronic gates. Use the same method every time so you at least compare like with like."
+          },
+          {
+            "q": "How often should I sprint train?",
+            "a": "Twice a week is enough for most players, kept short and fresh, and placed away from heavy match days."
+          }
+        ]
+      },
+      "training-load-calculator": {
+        "name": "Training Load Calculator",
+        "tagline": "Session RPE load, weekly load and how long to recover.",
+        "metaTitle": "Training Load Calculator (Session RPE) | Valorform",
+        "metaDescription": "Calculate session and weekly training load from duration and RPE. Understand monotony, recovery needs and injury risk with Valorform's free tool.",
+        "h1": "Training Load Calculator",
+        "intro": "Enter session duration, how hard it felt on a 1-10 scale and how often you train. You get your session load, weekly load and a recovery window.",
+        "explanation": "Session RPE load is simply duration in minutes multiplied by your rated effort from 1 to 10. It is the most widely used load measure in team sport because it needs no equipment and tracks well against GPS data.\n\nA 90 minute session at RPE 7 gives 630 arbitrary units. Weekly load is the sum across sessions. What matters is not one big number but how the number changes. Sharp weekly jumps, usually more than about 30%, are consistently linked with higher soft-tissue injury rates.\n\nMonotony describes how similar your days are. Hard, hard, hard is worse than hard, easy, hard even at the same total. Plan easy days on purpose. Rate the session 30 minutes after it ends, not during it, or fatigue distorts the score.",
+        "advice": {
+          "high": "This is a hard session. Give it a full 48 hours before the next high-intensity day, and prioritise sleep, food and fluid tonight.",
+          "moderate": "A solid session. A normal 24 hour turnaround is fine if you eat and sleep well.",
+          "low": "A light session. This is the kind of day that lets your hard days stay hard — keep some of them in the week."
+        },
+        "faq": [
+          {
+            "q": "What is session RPE?",
+            "a": "Rate of perceived exertion on a 1-10 scale for the whole session, multiplied by the duration in minutes. It gives one number describing how demanding the session was."
+          },
+          {
+            "q": "What is a safe weekly increase in training load?",
+            "a": "Most practitioners keep weekly increases under roughly 10-30%. Large sudden jumps, especially after a break, are the pattern most often linked with injury."
+          },
+          {
+            "q": "What does monotony mean?",
+            "a": "It is how similar your daily loads are across the week. High monotony with high load is the combination associated with illness and overreaching. Build in genuinely easy days."
+          },
+          {
+            "q": "When should I rate a session?",
+            "a": "About 30 minutes after finishing. Rating during the session tracks the hardest moment rather than the whole thing."
+          }
+        ]
+      },
+      "calorie-macro-calculator": {
+        "name": "Calorie & Macro Calculator",
+        "tagline": "Daily calories plus a protein, carbohydrate and fat split for your goal.",
+        "metaTitle": "Calorie and Macro Calculator for Athletes | Valorform",
+        "metaDescription": "Work out your daily calories and macros from bodyweight, height, age and training load. Built for football and athletic training.",
+        "h1": "Calorie & Macro Calculator",
+        "intro": "Enter your body data, how often you train and your goal. You get maintenance calories, a target intake and a macro split.",
+        "explanation": "Maintenance calories come from the Mifflin-St Jeor equation multiplied by an activity factor that grows with your weekly session count. Training four or more times a week moves that factor sharply upward.\n\nProtein is set per kilo of bodyweight, fat covers hormone health, and carbohydrate fills the rest. For football players carbohydrate is the fuel that keeps sprint quality alive in the last twenty minutes, so it should not be the first thing you cut.",
+        "advice": {
+          "maintain": "Keep intake steady and judge progress by performance and weekly weight trend, not single days.",
+          "gain": "A surplus of roughly 350 kcal supports lean gain without unnecessary fat. Pair it with progressive strength work.",
+          "lose": "A deficit of around 450 kcal is enough. Keep protein high and carbohydrate around training so speed and power hold up."
+        },
+        "faq": [
+          {
+            "q": "How accurate are calculated calories?",
+            "a": "They are a starting point within about 10%. Track two weeks of weight and performance, then adjust by 200 kcal at a time."
+          },
+          {
+            "q": "Should I eat the same every day?",
+            "a": "Match intake to load. Eat more carbohydrate on match and hard training days, slightly less on rest days."
+          },
+          {
+            "q": "Do I need to count forever?",
+            "a": "No. Count long enough to learn what your portions look like, then move to structure and habits."
+          }
+        ]
+      },
+      "bmi-calculator": {
+        "name": "BMI Calculator",
+        "tagline": "Body mass index plus the healthy weight range for your height.",
+        "metaTitle": "BMI Calculator for Athletes | Valorform Munich",
+        "metaDescription": "Calculate your BMI and healthy weight range, and see why athletes need body composition data instead of BMI alone.",
+        "h1": "BMI Calculator",
+        "intro": "Enter height and bodyweight. You get your BMI and the weight range that sits in the healthy band for your height.",
+        "explanation": "BMI is a screening number, not a diagnosis. It divides weight by height squared and knows nothing about how much of that weight is muscle.\n\nMuscular football players often land in the overweight band while carrying low body fat. That is why we pair BMI with a body composition measurement before making any nutrition decision.",
+        "advice": {
+          "normal": "You sit in the healthy band. Use body composition testing to check muscle and fat distribution.",
+          "high": "A higher BMI can mean extra muscle or extra fat. Measure body composition before changing anything.",
+          "low": "A low BMI in an athlete often means under-fuelling. Check intake against training load first."
+        },
+        "faq": [
+          {
+            "q": "Is BMI useful for footballers?",
+            "a": "Only as a rough screen. Two players with the same BMI can differ by ten percentage points of body fat."
+          },
+          {
+            "q": "What should I use instead?",
+            "a": "Body composition analysis: fat mass, lean mass and circumference tracking over time."
+          },
+          {
+            "q": "How often should I measure?",
+            "a": "Every eight to twelve weeks, under the same conditions, is enough to see a real trend."
+          }
+        ]
+      },
+      "body-fat-calculator": {
+        "name": "Body Fat Calculator",
+        "tagline": "Estimate body fat percentage, fat mass and lean mass from tape measurements.",
+        "metaTitle": "Body Fat Percentage Calculator | Valorform Munich",
+        "metaDescription": "Estimate body fat percentage, fat mass and lean mass using the US Navy circumference method. Free calculator for athletes.",
+        "h1": "Body Fat Calculator",
+        "intro": "Measure your waist, neck and height with a tape. Women also add hip circumference. You get an estimated body fat percentage and the split between fat and lean mass.",
+        "explanation": "This uses the US Navy circumference formula. It is accurate to roughly three percentage points against laboratory methods, which is enough to track direction over time.\n\nLean mass is the number that matters most for athletes. If body fat drops while lean mass holds, the plan is working. If both drop, you are under-fuelling and performance will follow.",
+        "advice": {
+          "normal": "You are in a typical athletic range. Keep tracking lean mass, not just the percentage.",
+          "high": "Focus on a small calorie deficit and high protein while keeping training quality. Slow loss protects muscle.",
+          "low": "Very low body fat can affect hormones, recovery and injury risk. Confirm with a proper assessment before going lower."
+        },
+        "faq": [
+          {
+            "q": "How accurate is the tape method?",
+            "a": "Within about three percentage points, and very consistent if you always measure at the same spot at the same time of day."
+          },
+          {
+            "q": "Where do I measure the waist?",
+            "a": "At the narrowest point for women and at navel height for men, relaxed and without pulling the tape tight."
+          },
+          {
+            "q": "What body fat should a footballer have?",
+            "a": "Most male outfield players sit between 8 and 14%, women between 16 and 24%, but individual ranges differ."
+          }
+        ]
+      },
+      "vo2-max-calculator": {
+        "name": "VO2 Max Calculator",
+        "tagline": "Estimate VO2 max from a Cooper test and your resting heart rate.",
+        "metaTitle": "VO2 Max Calculator — Cooper Test Estimate | Valorform",
+        "metaDescription": "Estimate your VO2 max from a 12-minute Cooper test and resting heart rate, and compare it with laboratory testing in Munich.",
+        "h1": "VO2 Max Calculator",
+        "intro": "Run as far as you can in 12 minutes, enter the distance, your age and your resting heart rate. You get two independent VO2 max estimates and their average.",
+        "explanation": "The Cooper estimate comes from your 12-minute distance. The heart rate estimate uses the ratio between maximum and resting heart rate. Two methods that disagree usually mean the test was paced badly or resting heart rate was measured after coffee or a bad night.\n\nAn estimate tells you roughly where you stand. A laboratory spiroergometry test tells you your true maximum, your thresholds and the exact heart rate zones to train in. Use the calculator to track change, use the lab test to set the plan.",
+        "advice": {
+          "high": "Strong aerobic base. Progress now comes from threshold and VO2 max intervals, not more easy volume.",
+          "normal": "Solid mid-range. Add one threshold session and one interval session per week and retest in eight weeks.",
+          "low": "Build easy aerobic volume first. Most of the early gain comes from consistent zone 2 work."
+        },
+        "faq": [
+          {
+            "q": "How do I run a Cooper test properly?",
+            "a": "Warm up, run on a track or flat loop, keep an even pace and record total distance after exactly 12 minutes."
+          },
+          {
+            "q": "How accurate is the estimate?",
+            "a": "Within roughly 10 to 15% of a laboratory value, and reliable for tracking your own progress."
+          },
+          {
+            "q": "Why book a laboratory VO2 max test?",
+            "a": "Because it measures gas exchange directly and gives thresholds and training zones an estimate cannot provide."
+          }
+        ]
+      },
+      "heart-rate-zones-calculator": {
+        "name": "Heart Rate Zone Calculator",
+        "tagline": "Five training zones calculated from your age and resting heart rate.",
+        "metaTitle": "Heart Rate Zone Calculator (Karvonen) | Valorform",
+        "metaDescription": "Calculate your five heart rate training zones with the Karvonen heart rate reserve method. Free tool for football and endurance athletes.",
+        "h1": "Heart Rate Zone Calculator",
+        "intro": "Enter your age and resting heart rate. You get five training zones based on heart rate reserve, which is more individual than a simple percentage of maximum.",
+        "explanation": "The Karvonen method works from heart rate reserve — the gap between resting and maximum heart rate. That makes the zones fit your current fitness rather than a generic table.\n\nMost of your week should sit in zones 1 and 2. Zone 4 threshold work and zone 5 intervals are powerful, but two hard sessions a week is usually the ceiling before recovery starts to suffer.",
+        "advice": {
+          "high": "A low resting heart rate suggests good aerobic conditioning. Keep polarising: mostly easy, occasionally very hard.",
+          "normal": "Typical range. Build zone 2 volume and add one threshold session per week.",
+          "low": "A high resting heart rate can mean fatigue, illness or stress. Retest on a calm morning before trusting the zones."
+        },
+        "faq": [
+          {
+            "q": "Should I use estimated or measured max heart rate?",
+            "a": "Measured is better. A laboratory test or a supervised max test gives far more accurate zones than an age formula."
+          },
+          {
+            "q": "How much time in zone 2?",
+            "a": "Roughly 70 to 80% of weekly training time for most athletes, including football players in pre-season."
+          },
+          {
+            "q": "Why does my watch show different zones?",
+            "a": "Most watches use a percentage of estimated maximum rather than heart rate reserve, so the bands shift."
+          }
+        ]
+      },
+      "one-rep-max-calculator": {
+        "name": "One Rep Max Calculator",
+        "tagline": "Estimate your 1RM and the training loads for strength, hypertrophy and speed.",
+        "metaTitle": "1RM Calculator with Training Loads | Valorform",
+        "metaDescription": "Estimate your one rep max from a submaximal set and get exact loads for strength, hypertrophy and speed strength work.",
+        "h1": "One Rep Max Calculator",
+        "intro": "Enter the weight you lifted and how many clean repetitions you completed. You get an estimated one rep max plus the loads for 90, 80 and 70% of it.",
+        "explanation": "The estimate uses the Epley formula. It is most accurate between two and eight repetitions; above ten reps the number drifts because endurance starts to dominate.\n\nUse the percentage loads to plan blocks. Maximal strength lives near 90%, hypertrophy around 80%, and speed strength around 70% where bar speed stays high. Recalculate every four to six weeks rather than testing a true max often.",
+        "advice": {
+          "high": "A low rep set gives the most accurate estimate. Use it to set your next strength block.",
+          "normal": "Three to eight reps is the sweet spot for estimation. These loads are reliable for planning.",
+          "low": "Above ten reps the estimate overshoots. Retest with a heavier set of three to five reps."
+        },
+        "faq": [
+          {
+            "q": "Is estimating safer than testing a true 1RM?",
+            "a": "Yes, especially for youth players. A submaximal set carries far less technical and injury risk."
+          },
+          {
+            "q": "How often should I recalculate?",
+            "a": "Every four to six weeks, or whenever your working sets feel clearly easier."
+          },
+          {
+            "q": "Does it work for every lift?",
+            "a": "It works well for squat, bench, deadlift and press. It is less reliable for explosive lifts like the power clean."
+          }
+        ]
+      }
+    },
+    "relatedToolsTitle": "Free calculators for this service",
+    "relatedToolsBody": "Run the numbers yourself before your first session.",
+    "seeAll": "See all tools & calculators"
+  },
+  "htmlSitemap": {
+    "title": "Sitemap — All Pages | Valorform Munich",
+    "description": "Browse every page on Valorform: football and athletic training programmes, personal training, nutrition coaching, performance diagnostics, calculators, guides and Munich locations.",
+    "heading": "Sitemap",
+    "h1": "Sitemap — every page on Valorform",
+    "intro": "A complete index of our football training, athletic training, personal training and nutrition coaching pages, plus calculators, guides and Munich locations.",
+    "groups": {
+      "main": "Main pages",
+      "programmes": "Programmes",
+      "services": "Services",
+      "tools": "Tools & calculators",
+      "guides": "Guides & articles",
+      "local": "Munich & local",
+      "legal": "Company & legal"
+    },
+    "labels": {
+      "home": "Home — Personal Training & Performance Coaching Munich",
+      "expertise": "Services & Areas of Expertise",
+      "plans": "Coaching Plans & Pricing",
+      "reviews": "Client Case Studies & Reviews",
+      "blog": "Resources — Training & Nutrition Knowledge Center",
+      "catFootball": "Football Training Plans",
+      "catAthletic": "Athletic Training Plans",
+      "catFitness": "Fitness Enthusiast Plans",
+      "catElite": "Elite Athlete Plans",
+      "progFitness": "Fitness Enthusiasts Programme",
+      "progElite": "Elite Athlete Programme",
+      "guideVo2": "VO2 Max — The Complete Guide",
+      "postVo2": "How to Improve Your VO2 Max",
+      "postLactate": "Lactate Threshold Training: LT1 and LT2",
+      "postNutrition": "Sports Nutrition for Endurance Athletes",
+      "localMunich": "Personal Trainer Munich",
+      "localTrudering": "Performance Diagnostics Trudering",
+      "localRiem": "VO2 Max Test Riem",
+      "localEast": "Personal Trainer Munich East",
+      "imprint": "Imprint",
+      "terms": "Terms and Conditions",
+      "cookies": "Cookie Policy",
+      "toolsHub": "Tools & Calculators"
+    }
+  },
+  "benchmarks": {
+    "hub": {
+      "metaTitle": "Football & Athletic Performance Benchmarks by Age | Valorform",
+      "metaDescription": "Free performance standards for football and athletic training: sprint, VO2 max, jump, strength and body-composition norms by age group and playing position.",
+      "heading": "Benchmarks & performance standards",
+      "intro": "Numbers only help when you know what a good number looks like. These tables show what players hit at each level, from developing youth players to elite squads, so you can see where you stand today and what the next step looks like.",
+      "whyTitle": "Why benchmarks matter",
+      "whyBody": "A test score on its own says very little. The same 30 m sprint time can be strong for a U14 player and slow for a senior winger. Benchmarks turn a raw number into a decision: keep the plan, change the plan, or focus on a different quality for the next block.",
+      "howTitle": "How we built these tables",
+      "howBody": "The values come from published testing literature on youth and adult football players, combined with the data we collect during performance diagnostics in Munich. Treat them as guide rails, not verdicts. Testing conditions, surface, footwear and time of season all move the numbers."
+    },
+    "categories": {
+      "speed": "Speed & agility",
+      "endurance": "Endurance",
+      "power": "Power",
+      "strength": "Strength",
+      "body": "Body composition"
+    },
+    "levels": {
+      "developing": "Developing",
+      "club": "Club level",
+      "regional": "Regional",
+      "elite": "Elite"
+    },
+    "groups": {
+      "u12": "U12",
+      "u14": "U14",
+      "u16": "U16",
+      "u18": "U18",
+      "senior": "Senior"
+    },
+    "positions": {
+      "goalkeeper": "Goalkeeper",
+      "centreBack": "Centre-back",
+      "fullBack": "Full-back",
+      "midfielder": "Midfielder",
+      "winger": "Winger",
+      "striker": "Striker"
+    },
+    "tables": {
+      "byAge": "Standards by age group",
+      "byPosition": "Standards by playing position"
+    },
+    "labels": {
+      "group": "Age group",
+      "position": "Position",
+      "unit": "Unit",
+      "higherBetter": "Higher is better",
+      "lowerBetter": "Lower is better",
+      "methodTitle": "How the test is done",
+      "improveTitle": "How to improve your score",
+      "faqTitle": "Frequently asked questions",
+      "relatedTools": "Related calculators",
+      "relatedServices": "Related services",
+      "relatedArticles": "Related reading",
+      "backToHub": "All benchmarks",
+      "toTools": "Try the free calculators",
+      "ctaTitle": "Want your own numbers?",
+      "ctaBody": "A performance diagnostic in Munich gives you every value on this page measured under controlled conditions, plus a training plan built on the result.",
+      "ctaButton": "Book a performance diagnostic"
+    },
+    "relatedTitle": "Compare yourself: performance standards",
+    "relatedBody": "See how your results line up against players of the same age and position.",
+    "seeAll": "See all benchmarks",
+    "items": {
+      "10m-sprint-standards": {
+        "name": "10 m sprint standards",
+        "tagline": "What a good result looks like for the 10 m sprint, by age group.",
+        "metaTitle": "10 m sprint standards by Age & Level | Valorform",
+        "metaDescription": "Compare your result for the 10 m sprint against developing, club, regional and elite standards. Free reference table plus how to improve.",
+        "intro": "This page shows what the 10 m sprint looks like at four levels of play. Find your age group, read across, and you have an honest picture of where you stand. Use the \"how to improve\" section below to turn that picture into a plan.",
+        "method": "Two timing gates, 10 m apart, on a dry pitch or indoor track. Start from a standing split stance 30 cm behind the first gate, no rocking, no run-up. Three attempts with full recovery, best time counts.",
+        "improve": "The first ten metres are a strength problem before they are a technique problem. Push horizontally: heavy sled pushes, split squats and hip-thrust work build the force you need. Then add short accelerations of 6 to 15 m at full effort, fully recovered, twice a week.",
+        "faq": [
+          {
+            "q": "How accurate are these standards?",
+            "a": "They are guide rails drawn from published testing research and our own diagnostics in Munich. Expect a spread of a few percent between testing setups, so always compare a result with your own previous result measured the same way."
+          },
+          {
+            "q": "How often should I retest?",
+            "a": "Every six to eight weeks. Acceleration responds quickly to training but also drops quickly during heavy match periods."
+          },
+          {
+            "q": "What if I am below the standard for my age?",
+            "a": "That is information, not a verdict. Youth athletes mature at different rates, and one weak quality rarely limits a career. Train the quality deliberately for eight to twelve weeks and retest before drawing conclusions."
+          }
+        ]
+      },
+      "30m-sprint-standards": {
+        "name": "30 m sprint standards",
+        "tagline": "What a good result looks like for the 30 m sprint, by age group and playing position.",
+        "metaTitle": "30 m sprint standards by Age & Level | Valorform",
+        "metaDescription": "Compare your result for the 30 m sprint against developing, club, regional and elite standards for every playing position. Free reference table plus how to improve.",
+        "intro": "This page shows what the 30 m sprint looks like at four levels of play. Find your age group, read across, and you have an honest picture of where you stand. Use the \"how to improve\" section below to turn that picture into a plan.",
+        "method": "Timing gates at 0 and 30 m, standing start, football boots on grass or trainers indoors. Run three times with three to four minutes rest. Record the best time and, if you can, the 10 m split as well.",
+        "improve": "Between 20 and 30 m you are no longer accelerating, you are holding top speed. That needs actual maximum-velocity running: flying sprints of 20 to 30 m after a build-up, once or twice a week, always fresh and never at the end of a hard session.",
+        "faq": [
+          {
+            "q": "How accurate are these standards?",
+            "a": "They are guide rails drawn from published testing research and our own diagnostics in Munich. Expect a spread of a few percent between testing setups, so always compare a result with your own previous result measured the same way."
+          },
+          {
+            "q": "How often should I retest?",
+            "a": "Three to four times per season is enough: pre-season, mid-season and after each speed block."
+          },
+          {
+            "q": "What if I am below the standard for my age?",
+            "a": "That is information, not a verdict. Youth athletes mature at different rates, and one weak quality rarely limits a career. Train the quality deliberately for eight to twelve weeks and retest before drawing conclusions."
+          }
+        ]
+      },
+      "505-agility-standards": {
+        "name": "505 agility test standards",
+        "tagline": "What a good result looks like for the 505 change-of-direction test, by age group.",
+        "metaTitle": "505 agility test standards by Age & Level | Valorform",
+        "metaDescription": "Compare your result for the 505 change-of-direction test against developing, club, regional and elite standards. Free reference table plus how to improve.",
+        "intro": "This page shows what the 505 change-of-direction test looks like at four levels of play. Find your age group, read across, and you have an honest picture of where you stand. Use the \"how to improve\" section below to turn that picture into a plan.",
+        "method": "Sprint 10 m into the gate, turn 180 degrees on a marked line 5 m further, and sprint back through the gate. Only the 5 m in and 5 m out are timed. Test both legs; a difference above five percent is worth looking at.",
+        "improve": "A fast turn needs braking strength and a low body position. Train eccentric work such as slow-lowering split squats and Nordic curls, then practise decelerating from full speed into a planted turn. Quality over volume: six to ten good turns per leg beats thirty sloppy ones.",
+        "faq": [
+          {
+            "q": "How accurate are these standards?",
+            "a": "They are guide rails drawn from published testing research and our own diagnostics in Munich. Expect a spread of a few percent between testing setups, so always compare a result with your own previous result measured the same way."
+          },
+          {
+            "q": "How often should I retest?",
+            "a": "Every eight weeks, and always after returning from an ankle or knee injury."
+          },
+          {
+            "q": "What if I am below the standard for my age?",
+            "a": "That is information, not a verdict. Youth athletes mature at different rates, and one weak quality rarely limits a career. Train the quality deliberately for eight to twelve weeks and retest before drawing conclusions."
+          }
+        ]
+      },
+      "vo2max-standards": {
+        "name": "VO2 max standards for footballers",
+        "tagline": "What a good result looks like for VO2 max, by age group and playing position.",
+        "metaTitle": "VO2 max standards for footballers by Age & Level | Valorform",
+        "metaDescription": "Compare your result for VO2 max against developing, club, regional and elite standards for every playing position. Free reference table plus how to improve.",
+        "intro": "This page shows what VO2 max looks like at four levels of play. Find your age group, read across, and you have an honest picture of where you stand. Use the \"how to improve\" section below to turn that picture into a plan.",
+        "method": "Measured directly with a mask and gas analysis on a treadmill ramp protocol, or estimated from a field test. Direct measurement is the reference; field estimates carry an error of roughly three to five points.",
+        "improve": "Two levers move this number: large volumes of easy aerobic work and short, hard intervals close to maximum. A practical week is one long easy run, one session of four-minute intervals at around ninety percent of maximum heart rate, and the rest of your football load unchanged.",
+        "faq": [
+          {
+            "q": "How accurate are these standards?",
+            "a": "They are guide rails drawn from published testing research and our own diagnostics in Munich. Expect a spread of a few percent between testing setups, so always compare a result with your own previous result measured the same way."
+          },
+          {
+            "q": "How often should I retest?",
+            "a": "Twice a season is plenty: once in pre-season and once mid-season to check the endurance block worked."
+          },
+          {
+            "q": "What if I am below the standard for my age?",
+            "a": "That is information, not a verdict. Youth athletes mature at different rates, and one weak quality rarely limits a career. Train the quality deliberately for eight to twelve weeks and retest before drawing conclusions."
+          }
+        ]
+      },
+      "yo-yo-test-standards": {
+        "name": "Yo-Yo intermittent recovery test standards",
+        "tagline": "What a good result looks like for the Yo-Yo IR1 test, by age group.",
+        "metaTitle": "Yo-Yo intermittent recovery test standards by Age & Level | Valorform",
+        "metaDescription": "Compare your result for the Yo-Yo IR1 test against developing, club, regional and elite standards. Free reference table plus how to improve.",
+        "intro": "This page shows what the Yo-Yo IR1 test looks like at four levels of play. Find your age group, read across, and you have an honest picture of where you stand. Use the \"how to improve\" section below to turn that picture into a plan.",
+        "method": "Shuttle runs of 2 x 20 m at rising speeds set by an audio signal, with ten seconds of active recovery between shuttles. The test ends after two failures to reach the line in time. The score is the total distance covered.",
+        "improve": "This test rewards repeated high-intensity efforts, so train them. Small-sided games with short rest, plus intervals of fifteen seconds hard and fifteen seconds easy, build exactly the quality the test measures. Add one longer aerobic session per week as the base underneath it.",
+        "faq": [
+          {
+            "q": "How accurate are these standards?",
+            "a": "They are guide rails drawn from published testing research and our own diagnostics in Munich. Expect a spread of a few percent between testing setups, so always compare a result with your own previous result measured the same way."
+          },
+          {
+            "q": "How often should I retest?",
+            "a": "Three times a season works well: start of pre-season, end of pre-season, and mid-season."
+          },
+          {
+            "q": "What if I am below the standard for my age?",
+            "a": "That is information, not a verdict. Youth athletes mature at different rates, and one weak quality rarely limits a career. Train the quality deliberately for eight to twelve weeks and retest before drawing conclusions."
+          }
+        ]
+      },
+      "lactate-threshold-standards": {
+        "name": "Lactate threshold speed standards",
+        "tagline": "What a good result looks like for lactate threshold running speed, by age group.",
+        "metaTitle": "Lactate threshold speed standards by Age & Level | Valorform",
+        "metaDescription": "Compare your result for lactate threshold running speed against developing, club, regional and elite standards. Free reference table plus how to improve.",
+        "intro": "This page shows what lactate threshold running speed looks like at four levels of play. Find your age group, read across, and you have an honest picture of where you stand. Use the \"how to improve\" section below to turn that picture into a plan.",
+        "method": "A step test on a treadmill or track: three-minute stages with rising speed, a small blood sample from the earlobe or fingertip after each stage. The speed at a blood lactate of 4 mmol/l is reported here.",
+        "improve": "Threshold speed rises with steady work just below the threshold. Two sessions a week do the job: twenty to forty minutes of continuous running at a pace you could hold for an hour, or the same total time broken into blocks of eight to twelve minutes.",
+        "faq": [
+          {
+            "q": "How accurate are these standards?",
+            "a": "They are guide rails drawn from published testing research and our own diagnostics in Munich. Expect a spread of a few percent between testing setups, so always compare a result with your own previous result measured the same way."
+          },
+          {
+            "q": "How often should I retest?",
+            "a": "Every ten to twelve weeks, because threshold adaptations build slowly."
+          },
+          {
+            "q": "What if I am below the standard for my age?",
+            "a": "That is information, not a verdict. Youth athletes mature at different rates, and one weak quality rarely limits a career. Train the quality deliberately for eight to twelve weeks and retest before drawing conclusions."
+          }
+        ]
+      },
+      "vertical-jump-standards": {
+        "name": "Vertical jump standards",
+        "tagline": "What a good result looks like for the countermovement jump, by age group and playing position.",
+        "metaTitle": "Vertical jump standards by Age & Level | Valorform",
+        "metaDescription": "Compare your result for the countermovement jump against developing, club, regional and elite standards for every playing position. Free reference table plus how to improve.",
+        "intro": "This page shows what the countermovement jump looks like at four levels of play. Find your age group, read across, and you have an honest picture of where you stand. Use the \"how to improve\" section below to turn that picture into a plan.",
+        "method": "Countermovement jump with hands on the hips, measured on a jump mat or with a phone app using flight time. Three attempts, best result counts. Keep the same measuring method every time you retest.",
+        "improve": "Jump height follows leg strength and rate of force development. Squat and trap-bar deadlift for strength twice a week, then add low-volume plyometrics: three sets of five jumps, fully recovered, with an emphasis on landing quietly and pushing hard on the way up.",
+        "faq": [
+          {
+            "q": "How accurate are these standards?",
+            "a": "They are guide rails drawn from published testing research and our own diagnostics in Munich. Expect a spread of a few percent between testing setups, so always compare a result with your own previous result measured the same way."
+          },
+          {
+            "q": "How often should I retest?",
+            "a": "Monthly. Jump height is also a useful daily readiness check when you have a jump mat available."
+          },
+          {
+            "q": "What if I am below the standard for my age?",
+            "a": "That is information, not a verdict. Youth athletes mature at different rates, and one weak quality rarely limits a career. Train the quality deliberately for eight to twelve weeks and retest before drawing conclusions."
+          }
+        ]
+      },
+      "broad-jump-standards": {
+        "name": "Standing broad jump standards",
+        "tagline": "What a good result looks like for the standing broad jump, by age group.",
+        "metaTitle": "Standing broad jump standards by Age & Level | Valorform",
+        "metaDescription": "Compare your result for the standing broad jump against developing, club, regional and elite standards. Free reference table plus how to improve.",
+        "intro": "This page shows what the standing broad jump looks like at four levels of play. Find your age group, read across, and you have an honest picture of where you stand. Use the \"how to improve\" section below to turn that picture into a plan.",
+        "method": "Stand behind a line with feet shoulder-width apart, swing the arms and jump forward as far as possible, landing on both feet without falling backwards. Measure from the line to the nearest heel. Three attempts, best result counts.",
+        "improve": "This is horizontal power, the same quality that drives acceleration. Train hip hinges, sled pushes and bounding over 15 to 20 m. Two short sessions per week of six to eight quality jumps is enough to move the number over a block.",
+        "faq": [
+          {
+            "q": "How accurate are these standards?",
+            "a": "They are guide rails drawn from published testing research and our own diagnostics in Munich. Expect a spread of a few percent between testing setups, so always compare a result with your own previous result measured the same way."
+          },
+          {
+            "q": "How often should I retest?",
+            "a": "Every six to eight weeks. It needs no equipment, so it is easy to repeat at the club."
+          },
+          {
+            "q": "What if I am below the standard for my age?",
+            "a": "That is information, not a verdict. Youth athletes mature at different rates, and one weak quality rarely limits a career. Train the quality deliberately for eight to twelve weeks and retest before drawing conclusions."
+          }
+        ]
+      },
+      "squat-strength-standards": {
+        "name": "Back squat strength standards",
+        "tagline": "What a good result looks like for relative back squat strength, by age group.",
+        "metaTitle": "Back squat strength standards by Age & Level | Valorform",
+        "metaDescription": "Compare your result for relative back squat strength against developing, club, regional and elite standards. Free reference table plus how to improve.",
+        "intro": "This page shows what relative back squat strength looks like at four levels of play. Find your age group, read across, and you have an honest picture of where you stand. Use the \"how to improve\" section below to turn that picture into a plan.",
+        "method": "Values are one-rep maximum divided by body weight. Youth players should estimate the maximum from a set of three to five clean repetitions rather than testing a true single. Depth to at least parallel, with a spotter or safety bars.",
+        "improve": "Strength grows with consistent, unspectacular work: two sessions a week, three to five sets of three to six repetitions, adding a little weight when all reps move well. Technique and full recovery matter more than chasing a new maximum every month.",
+        "faq": [
+          {
+            "q": "How accurate are these standards?",
+            "a": "They are guide rails drawn from published testing research and our own diagnostics in Munich. Expect a spread of a few percent between testing setups, so always compare a result with your own previous result measured the same way."
+          },
+          {
+            "q": "How often should I retest?",
+            "a": "Every eight to twelve weeks, at the end of a strength block."
+          },
+          {
+            "q": "What if I am below the standard for my age?",
+            "a": "That is information, not a verdict. Youth athletes mature at different rates, and one weak quality rarely limits a career. Train the quality deliberately for eight to twelve weeks and retest before drawing conclusions."
+          }
+        ]
+      },
+      "bench-press-standards": {
+        "name": "Bench press strength standards",
+        "tagline": "What a good result looks like for relative bench press strength, by age group.",
+        "metaTitle": "Bench press strength standards by Age & Level | Valorform",
+        "metaDescription": "Compare your result for relative bench press strength against developing, club, regional and elite standards. Free reference table plus how to improve.",
+        "intro": "This page shows what relative bench press strength looks like at four levels of play. Find your age group, read across, and you have an honest picture of where you stand. Use the \"how to improve\" section below to turn that picture into a plan.",
+        "method": "One-rep maximum divided by body weight, bar touching the chest, feet flat, no bouncing. As with the squat, youth players estimate from a set of three to five repetitions instead of a true single.",
+        "improve": "Upper-body strength supports duels, throw-ins and landing control, so it belongs in the plan even for footballers. Two pressing sessions a week, balanced with the same volume of rowing and pulling work to keep the shoulders healthy.",
+        "faq": [
+          {
+            "q": "How accurate are these standards?",
+            "a": "They are guide rails drawn from published testing research and our own diagnostics in Munich. Expect a spread of a few percent between testing setups, so always compare a result with your own previous result measured the same way."
+          },
+          {
+            "q": "How often should I retest?",
+            "a": "Every eight to twelve weeks, in the same session block as your squat retest."
+          },
+          {
+            "q": "What if I am below the standard for my age?",
+            "a": "That is information, not a verdict. Youth athletes mature at different rates, and one weak quality rarely limits a career. Train the quality deliberately for eight to twelve weeks and retest before drawing conclusions."
+          }
+        ]
+      },
+      "body-fat-standards": {
+        "name": "Body fat percentage standards",
+        "tagline": "What a good result looks like for body fat percentage, by age group.",
+        "metaTitle": "Body fat percentage standards by Age & Level | Valorform",
+        "metaDescription": "Compare your result for body fat percentage against developing, club, regional and elite standards. Free reference table plus how to improve.",
+        "intro": "This page shows what body fat percentage looks like at four levels of play. Find your age group, read across, and you have an honest picture of where you stand. Use the \"how to improve\" section below to turn that picture into a plan.",
+        "method": "Measured by skinfold calipers at the same sites by the same tester, or by bioelectrical impedance under standard conditions: morning, fasted, well hydrated. The trend across measurements matters far more than any single value.",
+        "improve": "Body composition changes through food, not through extra running on top of a full football week. Keep protein high, build meals around whole foods, and aim for a small, sustainable energy deficit if you need to lose fat. Growing youth players should focus on eating enough, not on cutting.",
+        "faq": [
+          {
+            "q": "How accurate are these standards?",
+            "a": "They are guide rails drawn from published testing research and our own diagnostics in Munich. Expect a spread of a few percent between testing setups, so always compare a result with your own previous result measured the same way."
+          },
+          {
+            "q": "How often should I retest?",
+            "a": "Every four to six weeks, always with the same method and at the same time of day."
+          },
+          {
+            "q": "What if I am below the standard for my age?",
+            "a": "That is information, not a verdict. Youth athletes mature at different rates, and one weak quality rarely limits a career. Train the quality deliberately for eight to twelve weeks and retest before drawing conclusions."
+          }
+        ]
+      }
+    }
+  }
+}

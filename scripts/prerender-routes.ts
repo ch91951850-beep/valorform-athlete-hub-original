@@ -315,9 +315,8 @@ const localeHref = (locale: string | null, path: string) =>
   `${SITE}${locale ? `/${locale}` : ""}${path === "/" ? "" : path}`;
 
 function rewriteHead(html: string, route: Route, locale: string | null): string {
-  // Canonical always points at a locale-prefixed URL; the unprefixed URL is the
-  // x-default entry point that auto-detects the visitor's language.
-  const url = localeHref(locale ?? "en", route.path);
+  // Canonical points to its own URL (unprefixed for root, locale-prefixed for /en).
+  const url = localeHref(locale, route.path);
   let out = html;
 
   // <title>

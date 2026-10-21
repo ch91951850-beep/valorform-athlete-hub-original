@@ -55,6 +55,7 @@
     X-Frame-Options = "SAMEORIGIN"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(self)"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
     # Clickjacking protection (modern equivalent of X-Frame-Options: SAMEORIGIN)
     # plus a Content-Security-Policy scoped to the third parties the app actually
     # uses: GTM/GA4, Google Fonts, Stripe, and the Lovable Cloud backend.

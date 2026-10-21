@@ -1,0 +1,21 @@
+# Valorform is a React single-page application. Apache must serve the app shell
+# for locale-prefixed URLs such as /pl, /de/services/vo2-max and /nl/checkout;
+# React Router then renders the requested page in the selected language.
+Options -MultiViews
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Keep real assets, generated route files and directories untouched.
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Fall back to the SPA entry point for every client-side route.
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# Avoid an Apache-generated 404 if mod_rewrite is unavailable but the host
+# permits ErrorDocument fallbacks.
+ErrorDocument 404 /index.html

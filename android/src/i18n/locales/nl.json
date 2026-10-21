@@ -1,0 +1,3009 @@
+{
+  "nav": {
+    "home": "Startpagina",
+    "whoAreWe": "Wie zijn wij",
+    "whatAreWeDoing": "Onze Expertise",
+    "caseStudy": "Praktijkvoorbeeld",
+    "viewPlans": "Bekijk plannen",
+    "viewAllPlans": "Bekijk alle plannen",
+    "newsletter": "Nieuwsbrief",
+    "fitnessEnthusiasts": "Fitness enthousiasten",
+    "eliteAthletes": "Elite sporters",
+    "footballTraining": "Voetbal­training",
+    "user": "Gebruiker",
+    "dashboard": "Dashboard",
+    "settings": "Instellingen",
+    "myAccount": "Mijn account",
+    "tools": "Tools & calculators",
+    "primaryServices": "Belangrijkste diensten",
+    "allServices": "Alle diensten",
+    "personalTraining": "Personal training",
+    "sportsNutrition": "Sportvoeding",
+    "athleticTraining": "Atletiektraining"
+  },
+  "services": {
+    "athleticTraining": "Atletiektraining",
+    "fatAnalysis": "Vetanalyse",
+    "footballTraining": "Voetbal­training",
+    "fullBodyWeight": "Lichaams­gewicht",
+    "gymTraining": "Gym training",
+    "lactateTest": "Lactaattest",
+    "nutrition": "Voeding",
+    "performanceDiagnostic": "Prestatie­diagnostiek",
+    "psychology": "Psycho­logie",
+    "vo2Max": "VO2 Max",
+    "evaluation": "Evaluatie"
+  },
+  "hero": {
+    "title": "Wetenschappelijk onderbouwde personal training",
+    "subtitle": "en performance coaching",
+    "cta": "Begin nu"
+  },
+  "whoWeAre": {
+    "title": "Wie Wij Zijn",
+    "description": "Valorform is een prestatiegericht trainingsbedrijf dat zich toelegt op het helpen van individuen en atleten om hun volledige potentieel te bereiken door wetenschappelijk onderbouwde methoden en gepersonaliseerde programma's.",
+    "mission": {
+      "title": "Onze Missie",
+      "text": "Elk individu de tools en kennis geven om hun fysieke prestaties te transformeren. Wij bestaan om door de ruis heen te snijden en resultaten te leveren die echt blijven."
+    },
+    "team": {
+      "title": "Expertteam",
+      "text": "Onze coaches brengen jarenlange ervaring in sportwetenschappen, voeding en elite atletische training. Ervaringsgerichte coaching zonder ego en zonder shortcuts."
+    },
+    "results": {
+      "title": "Bewezen Resultaten",
+      "text": "Honderden klanten hebben hun fitnessdoelen bereikt door onze gestructureerde programma's. Duurzame systemen creëren herhaalbare resultaten."
+    },
+    "science": {
+      "title": "Wetenschappelijk Onderbouwd",
+      "text": "Elk programma is gebouwd op het laatste onderzoek in sportwetenschappen en prestatieoptimalisatie. Beslissingen gebaseerd op data, niet op meningen."
+    },
+    "psychology": {
+      "title": "Psycho­logie",
+      "text": "Mentale prestatiecoaching om vertrouwen, focus en een winnende mindset op te bouwen. Wij bouwen gewoontes die het echte leven overleven en je gedisciplineerd maken."
+    },
+    "aboutHeading": "Over Valorform — München, Duitsland",
+    "aboutBody": "Valorform is een op sportwetenschap gebaseerde kliniek voor atletische prestatietraining en testing, gevestigd in München, Duitsland. We bieden premium prestatiediagnostiek, VO2 Max-tests, lactaatdrempelanalyse, lichaamssamenstellingsmetingen en op maat gemaakte sportvoedingscoaching voor recreatieve atleten en competitieve spelers. Onze studio in München combineert laboratoriumtestprotocollen met persoonlijke 1-op-1-coaching, zodat elke trainingsblok meetbaar, geperiodiseerd en aangepast wordt op basis van hertestde biomarkers in plaats van giswerk. Of je nu een amateur bent die terugkeert naar de sport, een voetballer die zich voorbereidt op het seizoen, een hardloper die een persoonlijk record najaagt of een drukke professional die echte resultaten wil zonder verloren uren in de sportschool — onze coaches bouwen een wetenschappelijk onderbouwd pad van je eerste evaluatie tot topprestatie. Sessies vinden persoonlijk plaats in München en volledig online wereldwijd, in het Nederlands, Engels, Duits en Pools. Elk plan combineert fysiologische data — aerobe capaciteit, lactaatdrempels, ruststofwisseling, lichaamssamenstelling — met kracht- en conditietraining, sportspecifieke techniek, voedingsprogrammering en sportpsychologische ondersteuning. Boek vandaag een Valorform-assessment en train op basis van bewijs, niet op aannames, met een team dat je voortgang behandelt als het prestatieproject dat het verdient te zijn."
+  },
+  "goalSelector": {
+    "heading": "Wat is jouw belangrijkste prestatiedoel?",
+    "subheading": "Kies een pad — wij verwijzen je naar het juiste programma in München.",
+    "cta": "Ontdek",
+    "goal1": "Ik wil sneller en wendbaarder worden op het voetbalveld",
+    "goal2": "Ik wil mijn uithoudingsdrempels en metabole data ontgrendelen",
+    "goal3": "Ik heb data-gestuurde lichaamsanalyse en persoonlijke coaching nodig",
+    "goal4": "Ik wil mijn atletische voeding en dieetstrategie optimaliseren"
+  },
+  "choosePath": {
+    "title": "Kies Jouw Pad",
+    "description": "Selecteer het programma dat past bij jouw toewijdingsniveau",
+    "whoThisIsFor": "VOOR WIE IS DIT:",
+    "viewPlans": "Bekijk plannen",
+    "fitnessEnthusiast": {
+      "title": "Fitness Enthousiasteling",
+      "description": "Voor degenen die klaar zijn om hun gezondheid en fitness te verbeteren met flexibele, wetenschappelijk onderbouwde programma's",
+      "point1": "Mensen die levensstijlverbeteringen en duurzame gewoontes zoeken",
+      "point2": "Degenen die fitness balanceren met werk en persoonlijke verplichtingen",
+      "point3": "Individuen die deskundige begeleiding willen zonder elite-niveau intensiteit"
+    },
+    "eliteAthletes": {
+      "title": "Elite Sporters",
+      "description": "Voor toegewijde competitiesporters die streven naar topprestaties en meetbare resultaten",
+      "point1": "Competitieve atleten op amateur- of professioneel niveau",
+      "point2": "Individuen toegewijd aan rigoureuze training en gedetailleerde tracking",
+      "point3": "Degenen die uitgebreide prestatieoptimalisatie zoeken op alle gebieden"
+    },
+    "footballTraining": {
+      "title": "Voetbal­training",
+      "description": "Voor voetballers die hun spel willen verbeteren met gespecialiseerde training",
+      "point1": "Voetballers op elk niveau die willen verbeteren",
+      "point2": "Degenen gericht op snelheid, behendigheid en tactisch bewustzijn",
+      "point3": "Spelers die spelintelligentie en technische vaardigheden willen ontwikkelen"
+    },
+    "athleticTraining": {
+      "title": "Atletiektraining",
+      "description": "Sportonafhankelijk: snelheid, kracht, wendbaarheid en conditie.",
+      "point1": "Sporters uit elke sport die gestructureerde kracht- en conditietraining willen",
+      "point2": "Iedereen die sneller wil lopen, hoger wil springen en beter wil bewegen",
+      "point3": "Sessies solo, duo of trio"
+    }
+  },
+  "whatWeDo": {
+    "title": "Wat Doen Wij",
+    "description": "Uitgebreide trainingsoplossingen die geavanceerde sportwetenschappen combineren met gepersonaliseerde coaching",
+    "fatAnalysis": {
+      "title": "Vetanalyse",
+      "description": "Een snelle lichaamsanalyse. Je gewicht wordt opgesplitst in spieren, vet en vocht. Ideaal voor minder vet en meer spieren."
+    },
+    "footballTraining": {
+      "title": "Voetbal­training",
+      "description": "Sportspecifieke oefeningen, tactiek en technische vaardigheidsontwikkeling"
+    },
+    "fullBodyWeight": {
+      "title": "Lichaams­gewicht",
+      "description": "Volgt lichaamsmassa voor trainingsaanpassingen"
+    },
+    "gymTraining": {
+      "title": "Sportschooltraining",
+      "description": "Kracht- en conditioneringsprogramma's afgestemd op jouw doelen en sport"
+    },
+    "lactateTest": {
+      "title": "Lactaattest",
+      "description": "Een korte staptest met kleine bloeddruppels uit je vinger. Hij toont het tempo dat je lang volhoudt, zodat elke training de juiste intensiteit heeft."
+    },
+    "nutrition": {
+      "title": "Voeding",
+      "description": "Gepersonaliseerde maaltijdplannen geoptimaliseerd voor prestatie en herstel"
+    },
+    "performanceDiagnostic": {
+      "title": "Prestatie­diagnostiek",
+      "description": "Uitgebreide beoordeling van je fysieke capaciteiten en prestatiegegevens"
+    },
+    "psychology": {
+      "title": "Psycho­logie",
+      "description": "Praktische mentale coaching voor training en wedstrijd. Je leert simpele routines die je rustig, scherp en zelfverzekerd houden."
+    },
+    "vo2Max": {
+      "title": "VO2 Max",
+      "description": "Een eenvoudige test op de loopband of fiets in Oost-München. Hij laat zien hoeveel zuurstof je lichaam kan gebruiken, dus hoe fit je echt bent."
+    },
+    "evaluation": {
+      "title": "Evaluatie",
+      "description": "Uitgebreide initiële beoordeling van je fitness- en prestatieniveau"
+    },
+    "h1": "Onze expertisegebieden",
+    "athleticTraining": {
+      "title": "Atletische training",
+      "description": "Sportonafhankelijke prestatietraining — snelheid, kracht, wendbaarheid en conditie. Solo, duo of trio."
+    },
+    "pillars": {
+      "personal": {
+        "title": "Personal training & fysiologie",
+        "desc": "Een-op-een personal training in München op basis van fysiologie, biomechanica en progressieve belasting."
+      },
+      "athletic": {
+        "title": "Atletische prestaties & testen",
+        "desc": "Lactaatdrempel, VO₂ max en lichaamssamenstelling omgezet in meetbare prestatiewinst."
+      },
+      "football": {
+        "title": "Elite voetbaltraining",
+        "desc": "Voetbalspecifieke conditie, snelheid, wendbaarheid en positiegerichte coaching voor serieuze spelers."
+      },
+      "nutrition": {
+        "title": "Sportvoedingsadvies",
+        "desc": "Precieze sportvoeding afgestemd op je trainingsbelasting, lichaamssamenstelling en prestatiedoelen."
+      }
+    },
+    "allServices": "Alle diensten",
+    "viewService": "Bekijk dienst"
+  },
+  "faq": {
+    "title": "Veelgestelde Vragen",
+    "description": "Alles wat je moet weten over onze programma's",
+    "q1": {
+      "question": "Wat maakt Valorform anders dan andere trainingsprogramma's?",
+      "answer": "Wij combineren evidence-based sportwetenschappen met gepersonaliseerde coaching. Elk programma is datagedreven en afgestemd op jouw specifieke doelen, of je nu een elite atleet of fitness enthousiasteling bent. Onze multidisciplinaire aanpak omvat training, voeding en psychologie."
+    },
+    "q2": {
+      "question": "Hoe weet ik welk programma geschikt voor mij is?",
+      "answer": "Begin met onze 'Begin nu' vragenlijst die je doelen, huidige fitnessniveau en toewijding beoordeelt. Fitness enthousiastelingen trainen doorgaans 3-5 keer per week met flexibele planning, terwijl elite atleten gestructureerde 5-7 dagen programma's volgen met gedetailleerde tracking."
+    },
+    "q3": {
+      "question": "Wat zit er in de 3-pack programma's?",
+      "answer": "Het 3-pack combineert Training/Gym sessies, Voedingsplanning en Psycho­logie coaching. Deze uitgebreide aanpak behandelt alle aspecten van prestatie - fysieke training, je lichaam correct voeden en de juiste mindset ontwikkelen voor succes."
+    },
+    "q4": {
+      "question": "Kan ik wisselen tussen programma's?",
+      "answer": "Ja! Je kunt je programma op elk moment upgraden of aanpassen. Als je begint als fitness enthousiasteling en de intensiteit wilt verhogen, is de overgang naar elite atleet programma's naadloos. Neem contact met ons op om je progressie te bespreken."
+    },
+    "q5": {
+      "question": "Bieden jullie teamtraining aan?",
+      "answer": "Absoluut. Wij bieden gespecialiseerde teamtraining voor voetbalclubs en sportteams. Programma's omvatten tactische training, conditietraining en team psychologie sessies. Neem contact met ons op voor aangepaste teampakketten."
+    },
+    "q6": {
+      "question": "Hoe vaak zal ik mijn coach ontmoeten?",
+      "answer": "Dit hangt af van je pakket. 1-pack programma's bevatten doorgaans maandelijkse check-ins, 2-packs bevatten tweemaandelijkse sessies, en 3-packs bieden de meest uitgebreide ondersteuning met meerdere contactmomenten per maand over verschillende disciplines."
+    },
+    "q7": {
+      "question": "Welke testdiensten bieden jullie aan?",
+      "answer": "Wij bieden uitgebreide tests aan, waaronder: Vetanalyse (gratis), Lichaams­gewicht tracking (€25), Lactaattest (€120), VO2 Max Test (€120) en een Lactaat + VO2 Max combipakket (€180, €60 besparing). We bieden ook evaluatiesessies (€25) aan. Deze beoordelingen leveren data om je training te optimaliseren."
+    },
+    "q8": {
+      "question": "Zijn sessies online of persoonlijk beschikbaar?",
+      "answer": "Wij bieden beide! Veel klanten geven de voorkeur aan hybride modellen - persoonlijke trainingssessies gecombineerd met online voedings- en psychologie consultaties. Je bespreekt je voorkeuren tijdens de eerste beoordeling."
+    }
+  },
+  "contact": {
+    "title": "Neem Contact Op"
+  },
+  "footer": {
+    "tagline": "Gebouwd op wetenschap. Aangedreven door jou",
+    "description": "Elite trainingsprogramma's die sportwetenschappen combineren met gepersonaliseerde coaching voor topprestaties.",
+    "quickLinks": "Snelle Links",
+    "home": "Startpagina",
+    "fitnessEnthusiastPlans": "Fitness Enthousiasteling Plannen",
+    "eliteAthletePlans": "Elite Atleet Plannen",
+    "caseStudy": "Praktijkvoorbeeld",
+    "athleticTraining": "Atletiektraining",
+    "followUs": "Volg Ons",
+    "copyright": "© {{year}} Valorform. Alle rechten voorbehouden.",
+    "localOffersTitle": "Lokaal aanbod — München Oost",
+    "localOffersAria": "Lokaal aanbod",
+    "services": "Diensten",
+    "reviewCta": "Train je als atleet bij ons? Laat hier een datagedreven review achter.",
+    "footerServices": {
+      "personalTraining": "Personal training",
+      "sportsNutrition": "Sportvoeding",
+      "athleticPerformance": "Atletische prestaties",
+      "footballTraining": "Voetbaltraining",
+      "lactateVO2": "Lactaat- & VO₂max-test",
+      "bodyComposition": "Lichaamssamenstellings­analyse"
+    },
+    "localOffers": {
+      "trudering": "Prestatiediagnostiek Trudering",
+      "vo2Riem": "VO2max-test Riem",
+      "trainerEast": "Personal trainer München Oost",
+      "trainerMunich": "Personal trainer München",
+      "personalMunich": "Personal training München",
+      "nutritionMunich": "Sportvoeding München",
+      "athleticMunich": "Atletiektraining München",
+      "footballMunich": "Voetbaltraining München"
+    },
+    "address": {
+      "line1": "Ingeborg-Bachmann-Str.",
+      "line2": "81829 München, Duitsland"
+    },
+    "toolsHeading": "Gratis tools & calculators"
+  },
+  "checkout": {
+    "title": "Afrekenen",
+    "cartEmpty": "Je winkelwagen is leeg",
+    "viewPlans": "Bekijk plannen",
+    "orderSummary": "Besteloverzicht",
+    "total": "Totaal",
+    "yourDetails": "Jouw gegevens",
+    "emailAddress": "E-mailadres",
+    "emailPlaceholder": "jouw@email.nl",
+    "emailHelp": "We sturen je bevestiging en trainingsdetails naar dit e-mailadres.",
+    "securePayment": "Veilige betaling via Stripe",
+    "stripeRedirect": "Je wordt doorgestuurd naar de beveiligde betaalpagina van Stripe.",
+    "proceedToPayment": "Doorgaan naar betaling",
+    "processing": "Verwerken...",
+    "validEmail": "Voer een geldig e-mailadres in",
+    "redirecting": "Doorsturen naar betaling",
+    "newTabOpened": "Er is een nieuw tabblad geopend voor veilige betaling.",
+    "checkoutFailed": "Afrekenen mislukt",
+    "tryAgain": "Probeer het later opnieuw.",
+    "serviceLocation": "Servicelocatie",
+    "serviceLocationHelp": "Kies waar je sessies op locatie plaatsvinden.",
+    "locationOnline": "Online (op afstand)",
+    "locationOnlineNote": "Maandplannen worden online gegeven.",
+    "locationMunich": "München en omgeving",
+    "selectLocation": "Kies een locatie"
+  },
+  "reviews": {
+    "title": "Praktijkvoorbeelden",
+    "subtitle": "Echte transformaties. Echte atleten. Echte resultaten.",
+    "programDuration": "Programma duur",
+    "athletesTransformed": "Getransformeerde atleten",
+    "goalAchievementRate": "Doelbereiking percentage",
+    "fasterProgress": "Snellere vooruitgang"
+  },
+  "viewPlans": {
+    "title": "Kies Jouw Plan",
+    "subtitle": "Selecteer het programma dat past bij je doelen en toewijdingsniveau",
+    "fitnessEnthusiast": "Fitness Enthousiasteling",
+    "fitnessSubtitle": "Bouw een gezonder, sterker jij",
+    "eliteAthletes": "Elite Sporters",
+    "eliteSubtitle": "Maximale prestatieoptimalisatie",
+    "eliteTraining": "Elite Trainingsplan (1 Persoonlijke Sessie/Component/Week)",
+    "premiumElite": "Premium Elite Plannen (2 Persoonlijke Sessies/Component/Week)",
+    "footballTraining": "Voetbal­training",
+    "footballSubtitle": "Sportspecifieke trainingsprogramma's (45min sessies)",
+    "soloAthlete": "Solo Atleet Pakket",
+    "dualAthlete": "Duo Atleet Pakket",
+    "trioGroup": "Trio Groep Pakket",
+    "strikerPro": "Striker Pro Pakket",
+    "teamTraining": "Teamtraining",
+    "teamSubtitle": "Aangepaste programma's voor clubs en organisaties",
+    "customPackages": "Aangepaste pakketten beschikbaar voor teams van elke grootte",
+    "requestQuote": "Vraag Team Offerte Aan",
+    "testingServices": "Test- & Diagnostische Diensten",
+    "testingSubtitle": "Datagedreven inzichten voor optimale prestaties",
+    "mostPopular": "Meest Populair",
+    "viewDetails": "Bekijk Details",
+    "pack": "Pakket",
+    "packs": "Pakketten",
+    "perAnalysis": "per analyse",
+    "strikerMastery": "Spits Meestersysteem",
+    "eliteNo9": "Elite Nr. 9 Blueprint",
+    "premium": "Premium",
+    "perMonth": "/maand",
+    "fullPeriodization": "Volledige periodisering",
+    "weeklyVideoBreakdown": "Wekelijkse video-analyse (korte clips)",
+    "roleSpecificCombo": "Rolspecifieke gym + veld combinatie",
+    "weakFootDev": "Ontwikkeling zwakke voet",
+    "biweeklyTesting": "Tweewekelijkse prestatietests",
+    "fullCustomPeriodization": "Volledig aangepaste periodisering",
+    "fullMatchAnalysis": "Volledige wedstrijdanalyse elke week",
+    "gymPitchTesting": "Gym + veld testen",
+    "nutritionGuidance": "Voedingsadvies",
+    "psychRoutines": "Psychologische prestatie-routines",
+    "unlimitedFeedback": "Onbeperkte coach feedback",
+    "tacticalIdentity": "Tactische identiteitsontwikkeling",
+    "uponRequest": "Op aanvraag",
+    "duration": {
+      "1month": "1 Maand",
+      "3months": "3 Maanden",
+      "6months": "6 Maanden",
+      "12months": "12 Maanden"
+    },
+    "comparison": {
+      "title": "Plan Vergelijking",
+      "feature": "Functie",
+      "weeklyCheckups": "Maandelijkse check-ups",
+      "progressNotes": "Voortgangsnotities",
+      "loadModifications": "Belastingsaanpassingen",
+      "inPersonSessions": "Persoonlijke sessies",
+      "nutritionGuidance": "Voedingsadvies",
+      "psychologySupport": "Psychologische ondersteuning",
+      "videoAnalysis": "Video-analyse",
+      "startingPrice": "Startprijs",
+      "perComponent": "/onderdeel/week"
+    },
+    "whatsIncluded": {
+      "title": "Wat zit in elk pakket",
+      "pack1": "1 Pakket",
+      "pack2": "2 Pakketten",
+      "pack3": "3 Pakketten (Compleet)",
+      "performanceDiagnostic": "Prestatie­diagnostiek",
+      "trainingProgram": "Trainingsprogramma",
+      "everythingIn1": "Alles uit 1 Pakket",
+      "nutritionGuidance": "Voedingsadvies",
+      "everythingIn2": "Alles uit 2 Pakketten",
+      "psychologySupport": "Psychologische ondersteuning",
+      "completeTracking": "Volledige tracking"
+    },
+    "assessmentsTesting": "Assessments & Testen",
+    "assessmentsTestingSubtitle": "Individuele beoordelingen en prestatietests van laboratoriumkwaliteit.",
+    "athleticIndividualCoaching": "Atletiek Individuele Coaching",
+    "athleticIndividualCoachingSubtitle": "Sport-agnostische atletische prestaties — snelheid, kracht, behendigheid, conditie.",
+    "coachingIntro": "Kies de coachingoptie die het beste bij jouw doelen past. Voetbal- en Atletiek Individuele Coaching vinden plaats in München (persoonlijk). Programma's voor Fitness Enthousiastelingen en Elite Sporters zijn beschikbaar in München of volledig online wereldwijd.",
+    "athleticSolo": "Solo Sporter",
+    "athleticDual": "Dual Force (2 sporters)",
+    "athleticTrio": "Elite Trio (3 sporters)",
+    "fitnessEliteWho": "Voor wie: fitness enthousiastelingen die duurzame gewoonten opbouwen en elite sporters die topprestaties nastreven — flexibele 1:1-coaching, online of in München.",
+    "teamWho": "Voor wie: clubs, academies en organisaties die maatwerk team-prestatieprogramma's nodig hebben.",
+    "singleSession": "Eenmalige sessie",
+    "footballAudience": {
+      "solo": "Voor 1 speler — volledig persoonlijke coaching en de snelste vooruitgang.",
+      "dual": "Voor 2 spelers van vergelijkbare leeftijd en niveau — train samen en bespaar.",
+      "trio": "Voor 3 spelers — kleine groep, maximale intensiteit en besparing.",
+      "striker": "Voor spitsen — focus op afronding, beweging en doelpunten maken."
+    },
+    "athleticAudience": {
+      "solo": "Voor één sporter — 1-op-1 sport-agnostische atletische ontwikkeling.",
+      "dual": "Voor 2 sporters die samen trainen — vergelijkbare leeftijd en niveau.",
+      "trio": "Voor kleine groepen van 3 — gedeelde intensiteit, individuele feedback."
+    },
+    "assessments": {
+      "bodyComp": {
+        "name": "Lichaamssamenstellingsanalyse",
+        "audience": "Voor iedereen die een nauwkeurige nulmeting van de lichaamssamenstelling wil."
+      },
+      "evaluation": {
+        "name": "Prestatie-evaluatie",
+        "audience": "Nieuwe klanten — bepaalt trainingsrichting en doelen."
+      },
+      "fatAnalysis": {
+        "name": "Vetanalyse + Rapport",
+        "audience": "Klanten die veranderingen in lichaamsvet volgen met een schriftelijk rapport."
+      },
+      "fullEval": {
+        "name": "Volledige Atletische Evaluatie (60 min)",
+        "audience": "Sporters die een complete bewegings- en prestatiescreening willen."
+      },
+      "lactateVo2": {
+        "name": "Lactaat- + VO₂-max-test",
+        "audience": "Duursporters die trainingszones op laboratoriumniveau zoeken."
+      },
+      "lactate": {
+        "name": "Lactaattest",
+        "audience": "Lopers/wielrenners die een lactaatdrempelprofiel willen."
+      },
+      "perfDiag": {
+        "name": "Prestatie­diagnostiek",
+        "audience": "Sporters die beperkende factoren en vervolgstappen identificeren."
+      }
+    },
+    "packLabels": {
+      "session_one": "1 Sessie",
+      "sessions_5": "5 Sessies",
+      "sessions_10": "10 Sessies",
+      "sessions_20": "20 Sessies",
+      "pack_5": "5-pakket",
+      "pack_10": "10-pakket",
+      "pack_20": "20-pakket"
+    }
+  },
+  "categories": {
+    "fitnessEnthusiasts": {
+      "title": "Fitness Enthousiastelingen",
+      "whoAreYou": "Wie ben jij?",
+      "whoAreYouText": "Je bent iemand die zijn gezondheid en fitness wil verbeteren, maar het balanceert met andere levensprioriteiten. Je bent bereid positieve veranderingen aan te brengen, maar je hebt een programma nodig dat realistisch in je drukke schema past.",
+      "whatThisMeans": "Wat dit betekent",
+      "whatThisMeansText": "Onze programma's voor fitness enthousiastelingen zijn ontworpen om effectief te zijn zonder overweldigend te zijn. We richten ons op duurzame gewoontes, realistische trainingsfrequenties en flexibele voeding die past bij jouw levensstijl.",
+      "yourBenefits": "Jouw voordelen",
+      "yourBenefitsText": "Je zult je fitness verbeteren, je beter voelen, er beter uitzien en gezonde gewoontes opbouwen die blijven - allemaal zonder de andere belangrijke dingen in je leven op te offeren.",
+      "periodizedPlans": "Geperiodiseerde Maandplannen",
+      "periodizedPlansDesc": "Uitgebreide maandelijkse programma's met continue ondersteuning en professionele begeleiding.",
+      "training": "Training",
+      "trainingDesc": "Gerichte training met maandelijkse voortgangsbeoordelingen en belastingsaanpassingen.",
+      "trainingPlusOne": "Training + Één",
+      "trainingPlusOneDesc": "Combineer training met Voeding of Psycho­logie voor verbeterde prestatieontwikkeling.",
+      "completePackage": "Compleet Pakket",
+      "completePackageDesc": "Totale ontwikkeling: Training, Voeding en Psycho­logie voor maximale resultaten.",
+      "weeklyCheckups": "Maandelijkse 30-min check-ups",
+      "loadAdjustments": "Trainingsbelasting aanpassingen",
+      "dualTracking": "Dubbele voortgang tracking",
+      "completeTracking": "Volledige opvolging",
+      "inPerson6mo": "6mnd: 1 persoonlijk/maand",
+      "inPerson12mo": "12mnd: 2 persoonlijk/maand",
+      "selectPlan": "Selecteer Plan",
+      "inPersonBenefits": "Persoonlijke training op aanvraag",
+      "inPersonBenefitsDesc": "Langetermijn plannen omvatten regelmatige persoonlijke sessies die je kunt gebruiken voor:",
+      "techniqueChecks": "Techniek checks en vorm correcties",
+      "performanceTesting": "Prestatie testen en beoordelingen",
+      "motivation": "Motivatie en doelstellingssessies",
+      "eliteFeedback": "Elite-niveau feedback en expert inzichten",
+      "contactUs": "Neem Contact Op",
+      "unsureContact": "Niet zeker? Neem contact met ons op voor details over de variëteiten die wij aanbieden."
+    },
+    "eliteAthletes": {
+      "title": "Elite Sporters",
+      "whoAreYou": "Wie ben jij?",
+      "whoAreYouText": "Je bent een competitieve atleet - of het nu op amateur-, semi-professioneel of professioneel niveau is - die volledig toegewijd is aan het bereiken van topprestaties.",
+      "whatThisMeans": "Wat dit betekent",
+      "whatThisMeansText": "Onze elite programma's vragen meer maar leveren ook meer. Je werkt met gestructureerde periodisering, gedetailleerde tracking en regelmatige persoonlijke sessies.",
+      "yourBenefits": "Jouw voordelen",
+      "yourBenefitsText": "Je krijgt een concurrentievoordeel door datagedreven training, expert coaching en uitgebreide ondersteuning.",
+      "eliteTrainingTitle": "Elite Trainingsplannen - 1 Persoonlijke Sessie/Week",
+      "eliteTrainingDesc": "Professionele elite training met 1 persoonlijke sessie per week per component. Bespaar tot 20% bij langere looptijden.",
+      "premiumEliteTitle": "Premium Elite Plannen - 2 Persoonlijke Sessies/Component",
+      "premiumEliteDesc": "Training met maximale intensiteit met 2 persoonlijke sessies per week per component.",
+      "singleComponent": "Enkel Component",
+      "singleComponentDesc": "Kies Training, Voeding of Psycho­logie. Elite-niveau gerichte ontwikkeling met 1 persoonlijke sessie per week en uitgebreide maandelijkse ondersteuning.",
+      "twoComponents": "Twee Componenten",
+      "twoComponentsDesc": "Combineer twee: Training, Voeding of Psycho­logie. 2 persoonlijke sessies per week voor uitgebreide dubbele ontwikkeling.",
+      "completePackage": "Compleet Pakket",
+      "completePackageDesc": "Totale elite ontwikkeling: Training, Voeding en Psycho­logie. 3 persoonlijke sessies per week voor maximaal concurrentievoordeel.",
+      "completeElitePackage": "Compleet Elite Pakket",
+      "completeElitePackageDesc": "Maximale elite ontwikkeling in alle drie componenten. 6 persoonlijke sessies per week voor ongeëvenaarde transformatie en topprestaties.",
+      "premiumSingleDesc": "Kies Training, Voeding of Psycho­logie. 2 persoonlijke sessies per week voor versnelde vooruitgang en intensieve ontwikkeling.",
+      "premiumTwoDesc": "Combineer twee componenten met elk 2 persoonlijke sessies per week. Totaal 4 wekelijkse sessies voor elite dubbele transformatie.",
+      "selectPlan": "Selecteer Plan",
+      "inPersonSession": "persoonlijke sessie/week",
+      "inPersonSessions": "persoonlijke sessies/week",
+      "weeklyCheckups": "Maandelijkse 30-min check-ups",
+      "detailedNotes": "Gedetailleerde voortgangsnotities",
+      "continuousAdjustments": "Continue aanpassingen",
+      "dualTracking": "Dubbele voortgang tracking",
+      "integratedAdjustments": "Geïntegreerde aanpassingen",
+      "holisticTracking": "Complete holistische tracking",
+      "fullIntegration": "Volledige integratie over alle gebieden",
+      "intensiveMonitoring": "Intensieve voortgangsmonitoring",
+      "rapidAdjustments": "Snelle aanpassingen",
+      "dualIntensiveTracking": "Dubbele intensieve tracking",
+      "synchronizedProgramming": "Gesynchroniseerde programmering",
+      "completeIntensiveMonitoring": "Complete intensieve monitoring",
+      "fullHolisticIntegration": "Volledige holistische integratie",
+      "off10": "10% korting",
+      "off15": "15% korting",
+      "off20": "20% korting",
+      "contactUs": "Neem Contact Op",
+      "unsureContact": "Niet zeker? Neem contact met ons op voor details over de variëteiten die wij aanbieden.",
+      "inPersonTotal2": "2 persoonlijke sessies/week",
+      "inPersonTotal4": "4 persoonlijke sessies/week totaal",
+      "inPersonTotal6": "6 persoonlijke sessies/week totaal",
+      "addToCart": "Toevoegen aan winkelwagen"
+    },
+    "footballTraining": {
+      "title": "Voetbal­training",
+      "subtitle": "Gespecialiseerde training voor voetballers op elk niveau",
+      "whatIsIt": "Wat is het?",
+      "whatIsItText": "Voetbal­training is sportspecifieke programmering ontworpen om je prestaties op het veld te verbeteren. Dit zijn gespecialiseerde sessies die gericht zijn op de exacte fysieke eisen van voetbal – snelheid, behendigheid, kracht, conditie en technische vaardigheden combinerend. Elke sessie is afgestemd op het ontwikkelen van de specifieke eigenschappen die nodig zijn voor voetbal excellentie.",
+      "whyImportant": "Waarom is het belangrijk?",
+      "whyImportantText": "Algemene fitness is niet genoeg voor voetbal excellentie. De sport vereist unieke combinaties van explosieve kracht, snelle richtingsveranderingen, aanhoudende hoge-intensiteit inspanningen en technische precisie onder vermoeidheid. Sportspecifieke training overbrugt de kloof tussen fit zijn en voetbalklaar zijn.",
+      "whatIsItFor": "Waar is het voor?",
+      "whatIsItForText": "Deze training is voor spelers die hun prestaties op het veld willen maximaliseren. Of je nu je snelheid wilt verhogen, je uithoudingsvermogen wilt verbeteren, je vaardigheden wilt aanscherpen of tactische intelligentie wilt ontwikkelen – deze programma's zijn ontworpen om je een completer en competitiever voetballer te maken.",
+      "pricingTitle": "Prijzen & Trainingsplannen",
+      "soloAthleteTitle": "Solo Atleet Pakket",
+      "soloAthleteDesc": "Training richt zich op wat de atleet prefereert, gecombineerd met mijn professionele suggesties die de atleet ook kan integreren. Elke sessie is afgestemd op jouw individuele doelen en ontwikkelingsbehoeften.",
+      "dualForceTitle": "Dual Force Pakket",
+      "dualForceSubtitle": "Voor 2 Samen Trainende Atleten",
+      "dualForceDesc": "Train met een partner en bespaar! Beide atleten ontvangen dezelfde kwaliteitstraining, gericht op hun voorkeuren plus mijn professionele suggesties. Perfect voor vrienden, teamgenoten of broers/zussen die samen willen verbeteren.",
+      "dualForceReq": "Vereisten: Beide atleten moeten bijna dezelfde leeftijd hebben (maximaal één jaar verschil) en op hetzelfde vaardigheidsniveau zitten.",
+      "eliteTrioTitle": "Elite Trio Pakket",
+      "eliteTrioSubtitle": "Voor 3 Samen Trainende Atleten",
+      "eliteTrioDesc": "Maximale besparing met trio training! Alle drie atleten ontvangen premium kwaliteitstraining, gericht op hun voorkeuren plus mijn professionele suggesties. Ideaal voor kleine groepen vrienden of teamgenoten die zich samen willen verbeteren.",
+      "eliteTrioReq": "Vereisten: Alle 3 atleten moeten bijna dezelfde leeftijd hebben (maximaal één jaar verschil) en op hetzelfde vaardigheidsniveau zitten.",
+      "strikerSpecialTitle": "Spits Speciaal",
+      "strikerSpecialDesc": "Gespecialiseerde training speciaal ontworpen voor spitsen, gericht op afwerking, positionering, loopacties en doelinstinct.",
+      "eliteTraining": "Elite Training",
+      "saveVsSolo": "Bespaar {{amount}} vs Solo",
+      "perHour": "per uur",
+      "periodizedPlans": "Geperiodiseerde Maandplannen",
+      "periodizedPlansDesc": "Uitgebreide maandelijkse programma's met continue ondersteuning en professionele begeleiding. Alle plannen bevatten maandelijkse 30-minuten check-ups waarbij we je voortgang bespreken, gedetailleerde notities sturen en trainingsbelastingen aanpassen op basis van je ontwikkeling. Langetermijn plannen omvatten maandelijkse persoonlijke sessies voor verbeterde prestatieoptimalisatie.",
+      "footballTrainingPack": "Voetbal­training",
+      "footballTrainingPackDesc": "Gerichte voetbalspecifieke training met maandelijkse voortgangsbeoordelingen en tactische aanpassingen.",
+      "footballPlusOne": "Voetbal + Één",
+      "footballPlusOneDesc": "Combineer voetbaltraining met gym of voeding voor verbeterde prestatieontwikkeling.",
+      "completePackage": "Compleet Pakket",
+      "completePackageDesc": "Totale atleet ontwikkeling: Voetbal, Gym en Voeding voor maximale prestatiewinst.",
+      "weeklyCheckups": "Maandelijkse 30-min check-ups",
+      "loadAdjustments": "Trainingsbelasting aanpassingen",
+      "dualTracking": "Dubbele voortgang tracking",
+      "completeTracking": "Volledige opvolging",
+      "inPerson6mo": "6mnd: 1 persoonlijk/maand",
+      "inPerson12mo": "12mnd: 2 persoonlijk/maand",
+      "selectPlan": "Selecteer Plan",
+      "viewAllPricing": "Bekijk Alle Prijzen & Pakketten",
+      "inPersonBenefits": "Persoonlijke training op aanvraag",
+      "inPersonBenefitsDesc": "Langetermijn plannen omvatten regelmatige persoonlijke sessies die je kunt gebruiken voor:",
+      "techniqueChecks": "Techniek checks en vorm correcties",
+      "performanceTesting": "Prestatie testen en beoordelingen",
+      "motivation": "Motivatie en doelstellingssessies",
+      "eliteFeedback": "Elite-niveau feedback en tactische inzichten",
+      "contactUs": "Neem Contact Op",
+      "unsureContact": "Niet zeker? Neem contact met ons op voor details over de variëteiten die wij aanbieden."
+    }
+  },
+  "servicePages": {
+    "whatItIs": "Wat het is",
+    "benefitsInSport": "Voordelen in Sport",
+    "performanceImpact": "Prestatie Impact",
+    "pricing": "Prijzen",
+    "addToCart": "Toevoegen aan winkelwagen",
+    "wantRegularTracking": "Wil je regelmatige lichaamssamenstelling tracking?",
+    "viewOurPrograms": "Bekijk onze programma's",
+    "periodizedPlans": "Geperiodiseerde Maandplannen",
+    "readyToBuild": "Klaar om kracht op te bouwen?",
+    "getStartedNow": "Begin nu",
+    "perSession": "per sessie",
+    "perTest": "per test",
+    "free": "GRATIS",
+    "lactateVo2Combo": "Lactaattest + VO2 Max Combi",
+    "comboDescription": "Boek beide tests samen en bespaar",
+    "saveAmount": "Bespaar {{amount}}",
+    "addComboToCart": "Combi toevoegen aan winkelwagen",
+    "seriousAboutPerformance": "Serieus over prestaties?",
+    "includeInPlan": "Opnemen in je maandplan voor uitgebreide ontwikkeling",
+    "getBestValue": "Krijg de beste waarde met onze uitgebreide maandprogramma's",
+    "gymTraining": {
+      "faqTitle": "Veelgestelde vragen over krachttraining",
+      "faqs": [
+        {
+          "q": "Wat maakt de personal training van Valorform in München wetenschappelijk onderbouwd?",
+          "a": "Elk plan begint met objectieve data — bewegingsscreening, lichaamssamenstelling en optioneel een VO2 max- of lactaattest. Vervolgens bouwen we periodiseerde kracht- en conditieblokken rond je echte cijfers en testen we elke 8–12 weken opnieuw, zodat vooruitgang meetbaar is, niet aangenomen."
+        },
+        {
+          "q": "Hoeveel sessies per week heb ik nodig voor resultaten?",
+          "a": "De meeste fitnessliefhebbers zien duidelijke vooruitgang met 2 sessies per week gecombineerd met 1–2 zelfstandige trainingen. Wedstrijdatleten trainen doorgaans 3–5 keer per week, met een mix van kracht, conditie en sportspecifiek werk. We stemmen het volume af op je herstelvermogen en doelen."
+        },
+        {
+          "q": "Kan ik online personal training bij Valorform doen?",
+          "a": "Ja. We bieden 1:1-coaching persoonlijk in onze studio in München en volledig online wereldwijd, met live videosessies, techniekcontroles en periodiseerde programma's rechtstreeks op je telefoon."
+        }
+      ],
+      "priceNotFound": "Prijs niet gevonden"
+    },
+    "gymPlusOne": "Gym + één extra",
+    "completePackage": "Compleet Pakket",
+    "inPersonBenefits": "Persoonlijke training op aanvraag",
+    "techniqueCheck": "Techniek Check:",
+    "techniqueCheckDesc": "Praktische vormcorrecties en bewegingsoptimalisatie",
+    "performanceTesting": "Prestatietesten:",
+    "performanceTestingDesc": "Krachtbeoordelingen en voortgangsbenchmarks",
+    "motivation": "Motivatie:",
+    "motivationDesc": "Persoonlijke verantwoordelijkheid en doelversterking",
+    "eliteFeedback": "Elite feedback:",
+    "eliteFeedbackDesc": "Realtime coachinginzichten die je op afstand niet krijgt",
+    "fullBodyWeightBenefits": "Helpt bij het monitoren van groei, krachtwinst en balans tussen spier en vet.",
+    "fullBodyWeightImpact": "Biedt een basis voor het aanpassen van trainingsbelastingen, voeding en conditioneringsprogramma's.",
+    "lactateBenefits": "De test vindt het punt waarop je snel moe wordt. Als je dat kent, train je op het juiste tempo in plaats van altijd te hard.",
+    "lactateImpact": "Je houdt het langer vol, zakt niet in op het eind en herstelt sneller. De prestatiediagnostiek in München-Trudering geeft je die cijfers.",
+    "fatBenefits": "Te veel vet remt je af en kost energie. We meten spieren en vet apart, zodat je vooruitgang ziet die de weegschaal verbergt.",
+    "fatImpact": "Een betere lichaamssamenstelling betekent snellere sprints, makkelijker uithoudingsvermogen en minder blessures. We meten regelmatig opnieuw.",
+    "psychologyBenefits": "Je leert omgaan met zenuwen, 90 minuten scherp blijven en snel terugkomen na een fout. Simpele tools voor elke dag.",
+    "psychologyImpact": "Helderdere keuzes onder druk, stabieler zelfvertrouwen en constantere prestaties in training en wedstrijd.",
+    "performanceBenefits": "Ontwikkelt fysieke capaciteiten die nodig zijn voor competitieve prestaties in alle aspecten van je sport.",
+    "performanceImpactDesc": "Verhoogt acceleratie, topsnelheid, uithoudingsvermogen en algehele atletische output.",
+    "vo2Benefits": "Je VO2max is het beste cijfer voor uithoudingsvermogen. Een VO2max test in Oost-München laat zien hoe sterk je motor nu is. Geen gok meer, maar heldere doelen.",
+    "vo2Impact": "Je krijgt persoonlijke hartslagzones. Rustige dagen blijven rustig, zware dagen tellen echt, en je herstelt beter. Meestal voel je het verschil na zes tot acht weken.",
+    "evaluationDescription": "Een grondige initiële beoordeling die je huidige fitnessniveau, bewegingskwaliteit, fysieke sterke en zwakke punten en algehele trainingsgereedheid evalueert. Deze evaluatie vormt de basis voor het creëren van een gepersonaliseerd programma afgestemd op jouw doelen.",
+    "evaluationBenefits": "Identificeert spieronevenwichtigheden, mobiliteitsbeperkingen en zwakke punten voordat ze tot blessures leiden. Stelt een duidelijke basislijn vast zodat vooruitgang objectief gemeten kan worden. Helpt bij het matchen van de juiste trainingsintensiteit en programmastructuur.",
+    "evaluationImpact": "Een goede evaluatie zorgt ervoor dat je trainingsplan is gebaseerd op nauwkeurige gegevens in plaats van giswerk. Dit leidt tot snellere vooruitgang, minder blessures en een programma dat meegroeit met je ontwikkeling.",
+    "evaluation": {
+      "faqTitle": "Veelgestelde vragen over prestatie-evaluatie",
+      "faqs": [
+        {
+          "q": "Wat is een sportieve prestatie-evaluatie?",
+          "a": "Het is een gestructureerde nulmeting — gezondheidsintake, bewegingsscreening, lichaamssamenstelling en belangrijke kracht- of conditie-benchmarks — waarmee een trainingsplan wordt opgebouwd op basis van echte data in plaats van giswerk."
+        },
+        {
+          "q": "Voor wie is de prestatie-evaluatie bedoeld?",
+          "a": "Voor iedereen die aan een nieuw trainingsblok begint: fitnessliefhebbers die een duidelijk startpunt willen, voetballers die zich op een seizoen voorbereiden, of wedstrijdatleten die objectieve uitgangswaarden nodig hebben vóór periodisering."
+        },
+        {
+          "q": "Hoe lang duurt de evaluatie en wat krijg ik?",
+          "a": "De sessie duurt ongeveer 60 minuten in onze studio in München. Je krijgt een schriftelijk rapport met bewegingskwaliteit, lichaamssamenstelling, basiswaarden en een geprioriteerd stappenplan afgestemd op je doelen."
+        },
+        {
+          "q": "Hoe vaak moet ik de evaluatie herhalen?",
+          "a": "Elke 3–4 maanden, of aan het begin van een nieuwe trainingsfase. Alleen door dezelfde waarden opnieuw te testen, bewijs je of je trainingsblok werkte en kalibreer je het volgende."
+        }
+      ]
+    },
+    "fatAnalysis": {
+      "faqTitle": "Vetpercentage-analyse FAQ — meting, richtwaarden & opvolging",
+      "faqs": [
+        {
+          "q": "Hoe wordt het lichaamsvetpercentage nauwkeurig gemeten?",
+          "a": "De nauwkeurigste veldmethoden combineren huidplooimetingen op meerdere plaatsen met bio-elektrische impedantieanalyse (BIA) en omtrekmetingen. Bij onze vetpercentage-analyse in München vergelijken we alle drie de methoden en passen we populatiespecifieke formules toe (Jackson-Pollock 7-punts voor atleten) om een resultaat binnen ±2% van de DEXA-gouden standaard te leveren."
+        },
+        {
+          "q": "Wat is een gezond vetpercentage voor mannen en vrouwen?",
+          "a": "Bij mannen ligt essentieel vet op 2–5%, atleten 6–13%, fitnessrange 14–17% en gemiddeld 18–24%. Bij vrouwen ligt essentieel vet op 10–13%, atletes 14–20%, fitnessrange 21–24% en gemiddeld 25–31%. Duur- en physique-atleten mikken tijdens wedstrijdfases vaak op de onderkant van de atletenrange."
+        },
+        {
+          "q": "Hoe vaak moet ik mijn lichaamssamenstelling opnieuw testen?",
+          "a": "Voor actieve klanten die vet willen verliezen of spiermassa willen opbouwen, raden we elke 4–6 weken een hertest aan. Dit interval is lang genoeg om meetbare verandering te tonen, maar kort genoeg om voeding en training bij te sturen voordat een plateau optreedt. Meet altijd op hetzelfde tijdstip en in dezelfde hydratatietoestand voor betrouwbare trenddata."
+        }
+      ]
+    },
+    "footballTraining": {
+      "faqTitle": "Veelgestelde vragen over voetbaltraining",
+      "faqs": [
+        {
+          "q": "Voor wie is de individuele voetbalcoaching van Valorform in München bedoeld?",
+          "a": "Wij trainen amateur- en semi-professionele voetballers van alle leeftijden — van jeugdspelers die basisvaardigheden opbouwen tot volwassen amateurs die zich voorbereiden op het seizoen in de Kreisliga of Bezirksliga. Sessies lopen 1:1 (Solo), 1:2 (Dual), 1:3 (Trio) of als Striker-Pro-pakketten, afhankelijk van je focus en budget."
+        },
+        {
+          "q": "Wat omvat een typische individuele voetbaltrainingssessie?",
+          "a": "Elke sessie van 45 minuten combineert technisch werk (balcontrole, passen, afwerking), positiespecifieke tactische oefeningen, plus snelheid, wendbaarheid en herhaalde sprintconditie. Elk trainingsblok wordt gepland rond je wedstrijdschema en herzien op basis van opnieuw geteste fysieke benchmarks, zodat vooruitgang meetbaar is, niet gegokt."
+        },
+        {
+          "q": "Hoe vaak moet ik trainen om echt beter te worden als voetballer?",
+          "a": "Voor zichtbare technische en atletische vooruitgang raden we 1–2 individuele sessies per week aan naast je teamtraining. Dat volume is genoeg om gewoontes bij te schaven, sportspecifieke snelheid op te bouwen en de wedstrijdfitheid te verhogen zonder de benen te overbelasten voor weekendwedstrijden."
+        },
+        {
+          "q": "Kan voetbalcoaching me helpen gescout te worden of naar een hogere liga te stijgen?",
+          "a": "Ja — veel van onze amateurspelers gebruiken gerichte 1:1-blokken om een specifieke zwakte (afwerking, eerste aanname, sprintsnelheid) te verbeteren vóór proeftrainingen. We filmen sessies, vergelijken je waarden met ligagemiddelden en bouwen een presentabel vaardighedenprofiel dat je aan scouts kunt tonen."
+        },
+        {
+          "q": "Combineren jullie voetbalcoaching met prestatietesten?",
+          "a": "Absoluut. De meeste spelers combineren coaching met een VO2 max- en lactaattest om hun aerobe basis op te bouwen voor wedstrijden van 90 minuten, plus een vetanalyse om gewicht en de kracht-gewichtverhouding tijdens het seizoen te beheren. Zo wordt training van generiek naar volledig datagedreven."
+        }
+      ],
+      "priceNotFound": "Prijs niet gevonden",
+      "addedToCart": "Voetbal {{name}} toegevoegd aan winkelwagen!",
+      "sessionsHeading": "Voetbal­trainingssessies",
+      "sessionsDescription": "Persoonlijke 1-op-1 voetbalcoaching afgestemd op jouw doelen. De training richt zich op wat jij wilt verbeteren, gecombineerd met onze professionele adviezen om je ontwikkeling te maximaliseren. Beschikbaar als individuele sessies of train met een partner/groep voor meer waarde.",
+      "perSession": "/sessie",
+      "addToCart": "Toevoegen aan winkelwagen",
+      "viewAllPricing": "Bekijk alle prijzen & pakketten",
+      "needTeamPlans": "Trainingsplannen voor teams nodig?",
+      "viewTeamOptions": "Bekijk teamopties",
+      "notSureWhich": "Niet zeker welk programma bij jou past?",
+      "takeQuestionnaire": "Doe onze vragenlijst",
+      "soloAthlete": "Solo-atleet",
+      "dualForce": "Dual Force (2)",
+      "eliteTrio": "Elite Trio (3)",
+      "strikerSpecial": "Striker Special"
+    },
+    "fullBodyWeight": {
+      "faqTitle": "Lichaams­gewicht FAQ — meting, nauwkeurigheid & gezonde bereiken",
+      "faqs": [
+        {
+          "q": "Wat is een volledige lichaamsgewichtmeting?",
+          "a": "Een volledige lichaamsgewichtmeting meet het totale lichaamsgewicht plus lichaamssamenstelling — vetmassa, vetvrije massa, hydratatie en metabole basiswaarden — zodat je precies weet wat het getal op de weegschaal echt betekent."
+        },
+        {
+          "q": "Hoe nauwkeurig is jullie lichaamsgewichttest?",
+          "a": "We gebruiken medisch gekalibreerde weegschalen en bio-elektrische impedantie, gecontroleerd met omtrekgegevens. Resultaten zijn herhaalbaar binnen ±0,1 kg voor gewicht en binnen ±2% voor vetpercentageschattingen vergeleken met DEXA."
+        },
+        {
+          "q": "Wat is een gezond lichaamsgewichtbereik?",
+          "a": "Gezonde bereiken hangen af van lengte, leeftijd, geslacht, spiermassa en sport. Voor volwassenen geldt een BMI van 18,5–24,9 als algemene richtlijn, maar atleten zitten vaak hoger door extra vetvrije massa. We interpreteren je waarden in context, niet geïsoleerd."
+        },
+        {
+          "q": "Hoe vaak moet ik mijn lichaamsgewicht opnieuw testen?",
+          "a": "Voor algemene opvolging is elke 4–6 weken ideaal. Tijdens een gerichte vetverlies- of spieropbouwfase geeft elke 2–4 weken zinvolle trenddata zonder overmatig te reageren op normale dagelijkse schommelingen."
+        },
+        {
+          "q": "Moet ik me voorbereiden op een lichaamsgewichttest?",
+          "a": "Ja. Vermijd 12–24 uur van tevoren zware maaltijden, alcohol en intensieve inspanning, ga naar het toilet en test elke keer op hetzelfde tijdstip. Consistente voorbereiding maakt trendvergelijkingen betrouwbaar."
+        }
+      ]
+    },
+    "lactateTest": {
+      "faqTitle": "Veelgestelde vragen over de lactaattest",
+      "faqs": [
+        {
+          "q": "Wat vertelt een lactaatdrempeltest mij?",
+          "a": "Het onthult twee cruciale trainingszones: je aerobe drempel (LT1, het tempo dat je uren kunt volhouden) en je anaerobe drempel (LT2, het tempo waarboven lactaat snel ophoopt). Beide zijn essentieel om uithoudingsvermogen op te bouwen zonder overtraining — vooral voor lopers, wielrenners en voetballers in München."
+        },
+        {
+          "q": "Hoe wordt de lactaattest bij Valorform München uitgevoerd?",
+          "a": "Je doorloopt een stapsgewijs protocol op een loopband of ergometer. Elke 3–4 minuten nemen we een kleine vingertopbloedmonster om lactaat te meten. We tekenen de curve, bepalen LT1 en LT2, en geven je gepersonaliseerde hartslag- en tempozones op basis van echte fysiologie, niet formules."
+        },
+        {
+          "q": "Hoe vaak moet ik mijn lactaatdrempel opnieuw testen?",
+          "a": "Elke 8–12 weken. Drempels verschuiven naarmate je traint, dus door opnieuw te testen blijven je zones nauwkeurig en kun je objectief meten of je trainingsblok heeft gewerkt. Combineer met een nieuwe VO2 max-test voor een volledig aeroob beeld."
+        }
+      ]
+    },
+    "nutrition": {
+      "faqTitle": "Veelgestelde vragen over voedingscoaching",
+      "faqs": [
+        {
+          "q": "Hoe werkt sportvoedingscoaching bij Valorform München?",
+          "a": "We beginnen met een volledige intake — trainingsbelasting, lichaamssamenstelling, voedingsvoorkeuren, medische voorgeschiedenis — en bouwen vervolgens een periodiseerd voedingsplan afgestemd op je trainingsblokken. Coaching is 1:1 in München of online, met wekelijkse check-ins en maandelijkse bijstelling."
+        },
+        {
+          "q": "Kan voedingscoaching me helpen vet te verliezen zonder prestatieverlies?",
+          "a": "Ja. We combineren een mild calorietekort met voldoende eiwit (doorgaans 1,8–2,2 g/kg) en periodiseerde koolhydraatinname rond trainingssessies, zodat je spiermassa en aerobe prestaties behoudt terwijl je lichaamsvet vermindert."
+        },
+        {
+          "q": "Combineren jullie voedingscoaching met tests voor lichaamssamenstelling en VO2 max?",
+          "a": "Absoluut. Voeding werkt het best met objectieve feedback — we raden aan om doorlopende coaching te combineren met driemaandelijkse hertests van lichaamssamenstelling en, voor duursporters, een nieuwe VO2 max- of lactaattest om te bevestigen dat je voeding de training ondersteunt."
+        }
+      ],
+      "priceNotFound": "Prijs niet gevonden"
+    },
+    "performanceDiagnostic": {
+      "faqTitle": "Veelgestelde vragen over prestatiediagnostiek",
+      "faqs": [
+        {
+          "q": "Wat is een volledige prestatiediagnostiek?",
+          "a": "Een complete sportieve prestatietest — VO2 max, lactaatdrempels, kracht-, vermogens- en snelheidsbenchmarks — gecombineerd in één rapport met trainingszones en een periodiseerd plan afgestemd op jouw sport."
+        },
+        {
+          "q": "Wie heeft baat bij een prestatiediagnostiek in München?",
+          "a": "Duursporters, voetballers, triatleten en serieuze fitnessliefhebbers die objectieve data hun training willen laten sturen in plaats van generieke sjablonen of horlogeschattingen."
+        },
+        {
+          "q": "Wat is het verschil tussen een diagnostiek en een enkele test zoals VO2 max of lactaat?",
+          "a": "Een enkele test beantwoordt één vraag. Een volledige diagnostiek combineert aerobe, metabole en neuromusculaire testen zodat we kunnen zien hoe je motor, kracht en snelheid samenwerken — en zones kunnen voorschrijven die met alle drie rekening houden."
+        },
+        {
+          "q": "Hoe vaak moet ik opnieuw testen?",
+          "a": "Elke 8–12 weken tussen trainingsblokken. Door hetzelfde protocol opnieuw te testen, bevestig je of het plan werkte en krijgen we data om het volgende blok te kalibreren op basis van feiten, niet gevoelens."
+        }
+      ]
+    },
+    "psychology": {
+      "faqTitle": "Veelgestelde vragen over sportpsychologie",
+      "faqs": [
+        {
+          "q": "Wat is sportpsychologie-coaching?",
+          "a": "Gestructureerde 1:1-coaching die mentale vaardigheden traint — focus, zelfvertrouwen, spanningsregulatie, zelfspraak en routines vóór wedstrijden — op dezelfde manier als fysieke kwaliteiten worden getraind: beoordeeld, geoefend en geëvalueerd."
+        },
+        {
+          "q": "Wie heeft baat bij sportpsychologie?",
+          "a": "Iedereen wiens prestaties beperkt worden door zenuwen, inconsistentie of motivatiedips: wedstrijdatleten op speeldag, fitnessliefhebbers die vastzitten op een plateau, of voetballers die zich voorbereiden op proeftrainingen en wedstrijden onder hoge druk."
+        },
+        {
+          "q": "Hoe wordt sportpsychologie bij Valorform aangeboden?",
+          "a": "Sessies vinden 1:1 plaats in onze studio in München of wereldwijd via beveiligde video. Elk blok omvat een intake, een plan voor mentale vaardigheden, wekelijkse oefentaken en maandelijkse evaluaties om meetbare verandering te volgen."
+        },
+        {
+          "q": "Hoeveel sessies heb ik nodig om resultaten te zien?",
+          "a": "De meeste klanten merken binnen 4–6 wekelijkse sessies een scherpere focus en rustigere routines vóór de wedstrijd. Dieper werk aan zelfvertrouwen, identiteit of herstel van tegenslagen duurt doorgaans 8–12 weken."
+        }
+      ]
+    },
+    "vo2Max": {
+      "faqTitle": "VO2 Max FAQ — berekenen en bepalen van maximale VO2-waarden",
+      "faqs": [
+        {
+          "q": "Hoe bepaal je VO2 max?",
+          "a": "De gouden standaard om VO2 max te bepalen is een stapsgewijze inspanningstest op een loopband of fiets met een metabole kar die ademhaling-voor-ademhaling zuurstofverbruik meet totdat VO2 een plateau bereikt. Precies dat meet onze VO2 max-test in München."
+        },
+        {
+          "q": "Hoe bereken je VO2 max op basis van de Coopertest?",
+          "a": "De 12-minuten Cooperloop schat VO2 max met de formule: VO2 max (ml/kg/min) = (afstand in meters − 504,9) / 44,73. Voorbeeld: 2.800 m in 12 minuten geeft ≈ 51,3 ml/kg/min."
+        },
+        {
+          "q": "Wat is een goede VO2 max-score per leeftijd?",
+          "a": "Ongetrainde volwassenen scoren doorgaans 30–40 ml/kg/min (mannen) en 25–35 (vrouwen). Getrainde recreatieve atleten bereiken 45–55. Elite duursporters overschrijden 70 ml/kg/min."
+        },
+        {
+          "q": "Hoe lang duurt een VO2 max-test?",
+          "a": "Reken op 45–60 minuten: 10 min uitleg en warming-up, 8–15 min stapsgewijze test, daarna een terugkoppeling met je persoonlijke trainingszones."
+        },
+        {
+          "q": "Kan ik mijn VO2 max verbeteren?",
+          "a": "Ja. Een mix van lange zone-2-sessies en korte intervallen van 3–5 minuten op 90–95% HFmax verhoogt VO2 max doorgaans met 10–20% in 8–12 weken bij ongetrainde personen, en met 3–8% bij getrainde atleten."
+        }
+      ],
+      "newToVo2": "Nieuw met VO₂ max?",
+      "readGuide": "Lees onze volledige VO2 max-gids — Coopertest, berekening & hoe je je maximale VO2-waarde verbetert"
+    },
+    "footballWhatItIs": "Doelgerichte training gericht op voetbalspecifieke oefeningen, tactisch inzicht en het verfijnen van technische vaardigheden.",
+    "footballBenefits": "Versnelt de strategische besluitvorming en automatiseert de uitvoering onder hoge wedstrijddruk.",
+    "footballImpact": "Verhoogt de efficiëntie op het veld, het positionele inzicht en de technische precisie tijdens de wedstrijd.",
+    "nutritionWhatItIs": "Op maat gemaakt voedingsadvies met gepersonaliseerde maaltijdplannen, geoptimaliseerd voor prestatie en herstel.",
+    "nutritionBenefits": "Zorgt voor een constant energieniveau, scherpt de mentale focus aan en voorkomt een fysieke inzinking tijdens de wedstrijd.",
+    "nutritionImpact": "Versnelt het herstel van spierweefsel drastisch, vermindert spierpijn en maximaliseert de dagelijkse trainingscapaciteit.",
+    "gymWhatItIs": "Gepersonaliseerde kracht- en conditietraining, afgestemd op specifieke biometrische doelen en de sport.",
+    "gymBenefits": "Maximaliseert explosieve bewegingskracht, versterkt de gewrichten preventief en verlaagt het risico op acute blessures aanzienlijk.",
+    "gymImpact": "Verhoogt de maximale krachtafgifte, vertraagt fysieke vermoeidheid en optimaliseert de algehele bewegingseconomie."
+  },
+  "common": {
+    "month": "Maand",
+    "months": "Maanden",
+    "1month": "1 Maand",
+    "3months": "3 Maanden",
+    "6months": "6 Maanden",
+    "12months": "12 Maanden",
+    "addedToCart": "Toegevoegd aan winkelwagen!",
+    "hasBeenAdded": "is toegevoegd aan je winkelwagen.",
+    "addToCart": "Aan winkelwagen toevoegen",
+    "comingSoon": "Binnenkort beschikbaar",
+    "1session": "1 Sessie",
+    "5pack": "5-Pack",
+    "10pack": "10-Pack",
+    "20pack": "20-Pack"
+  },
+  "cart": {
+    "title": "Winkelwagen",
+    "empty": "Je winkelwagen is leeg",
+    "quantity": "Aantal",
+    "clearCart": "Winkelwagen legen",
+    "continueToCheckout": "Doorgaan naar afrekenen"
+  },
+  "dialogs": {
+    "selectDuration": "Selecteer je voorkeursduur:",
+    "addToCart": "Toevoegen aan winkelwagen",
+    "whatsIncluded": "Wat is inbegrepen:"
+  },
+  "caseStudy": {
+    "elenaName": "Elena Rodriguez",
+    "elenaRole": "Amateur voetballer",
+    "elenaAchievement": "Semi-professioneel contract bemachtigd",
+    "elenaDuration": "10 maanden",
+    "elenaQuote": "De psychologische coaching was een doorbraak. Ik leerde omgaan met druk en consistent presteren. De holistische aanpak heeft me voorbereid om mijn spel naar een hoger niveau te tillen.",
+    "elenaMetric": "Contract",
+    "davidName": "David Chen",
+    "davidRole": "Fitness enthousiasteling",
+    "davidAchievement": "Eerste triathlon voltooid",
+    "davidDuration": "9 maanden",
+    "davidQuote": "Van iemand die geen 5 km kon lopen naar het voltooien van een triathlon. De geperiodiseerde training en constante steun van het team maakten een onmogelijk doel haalbaar. Voor altijd dankbaar.",
+    "davidMetric": "Triathlon",
+    "annaName": "Anna Weber",
+    "annaRole": "Teamkapitein",
+    "annaAchievement": "Team naar kampioenschap geleid",
+    "annaDuration": "Seizoen",
+    "annaQuote": "Bracht mijn hele team mee voor training. De verbetering in individuele prestatie en teamchemie was opmerkelijk. We gingen in één seizoen van middenmoter naar kampioen.",
+    "annaMetric": "Kampioenschap",
+    "tomName": "Tom Richards",
+    "tomRole": "Weekendsporter",
+    "tomAchievement": "2 jaar blessurevrij",
+    "tomDuration": "6 maanden",
+    "tomQuote": "Na jaren van terugkerende blessures heeft de biomechanica-analyse en correctief trainen eindelijk mijn problemen opgelost. Ik kan nu consistent trainen zonder tegenslagen.",
+    "tomMetric": "Blessurevrij",
+    "sophieName": "Sophie Martinez",
+    "sophieRole": "Gym beginner",
+    "sophieAchievement": "Duurzame gewoontes opgebouwd",
+    "sophieDuration": "8 maanden",
+    "sophieQuote": "De voedingsbegeleiding en psychologische ondersteuning hebben me geholpen een gezonde relatie met sporten op te bouwen. Ik heb me nog nooit zo sterk of zelfverzekerd gevoeld.",
+    "sophieMetric": "Consistentie"
+  },
+  "auth": {
+    "login": "Inloggen",
+    "signUp": "Registreren",
+    "welcomeBack": "Welkom terug",
+    "createAccount": "Account aanmaken",
+    "email": "E-mail",
+    "password": "Wachtwoord",
+    "name": "Naam",
+    "username": "Gebruikersnaam",
+    "usernamePlaceholder": "Kies een gebruikersnaam",
+    "usernameHelp": "3–30 tekens. Alleen letters, cijfers, punten, streepjes en underscores.",
+    "namePlaceholder": "Je volledige naam",
+    "emailOrUsername": "E-mail of gebruikersnaam",
+    "emailOrUsernamePlaceholder": "Voer je e-mail of gebruikersnaam in",
+    "enterEmailOrUsername": "Voer je e-mailadres of gebruikersnaam in.",
+    "invalidUsername": "Ongeldige gebruikersnaam",
+    "usernameTaken": "Gebruikersnaam bezet",
+    "usernameTakenDesc": "Deze gebruikersnaam is al in gebruik. Kies een andere.",
+    "emailNotConfirmed": "Verifieer je e-mail voordat je inlogt. Controleer je inbox.",
+    "forgotPassword": "Wachtwoord vergeten?",
+    "resetPassword": "Wachtwoord resetten",
+    "sendResetLink": "Reset link versturen",
+    "backToLogin": "Terug naar inloggen",
+    "loggingIn": "Inloggen...",
+    "creatingAccount": "Account aanmaken...",
+    "sending": "Versturen...",
+    "passwordMinLength": "Min. lengte",
+    "loginSuccess": "Inloggen gelukt!",
+    "welcomeBackMsg": "Welkom terug!",
+    "accountCreated": "Account aangemaakt!",
+    "checkEmail": "Controleer je e-mail om je account te verifiëren.",
+    "resetEmailSent": "Wachtwoord reset e-mail verzonden!",
+    "checkEmailReset": "Controleer je e-mail voor instructies om je wachtwoord te resetten.",
+    "loginFailed": "Inloggen mislukt",
+    "signupFailed": "Registratie mislukt",
+    "invalidCredentials": "Ongeldige e-mail/gebruikersnaam of wachtwoord. Probeer opnieuw.",
+    "emailExists": "Een account met dit e-mailadres bestaat al. Log in.",
+    "invalidEmail": "Ongeldige e-mail",
+    "invalidPassword": "Ongeldig wachtwoord",
+    "invalidName": "Ongeldige naam",
+    "rememberMe": "Onthoud mij",
+    "showPassword": "Wachtwoord tonen",
+    "hidePassword": "Wachtwoord verbergen",
+    "orContinueWith": "Doorgaan met",
+    "continueWithGoogle": "Doorgaan met Google",
+    "verifyingEmail": "E-mail verifiëren...",
+    "emailVerified": "E-mail geverifieerd!",
+    "verificationFailed": "Verificatie mislukt",
+    "checkYourEmail": "Controleer je e-mail",
+    "pleaseWait": "Even geduld, we verifiëren je e-mail...",
+    "emailVerifiedDesc": "Je e-mail is geverifieerd. Je hebt nu toegang tot alle functies.",
+    "verificationEmailSent": "We hebben een verificatie-e-mail naar je inbox gestuurd. Klik op de link om je account te verifiëren.",
+    "didntReceiveEmail": "Geen e-mail ontvangen? Controleer je spam-map of probeer opnieuw.",
+    "continueToApp": "Ga naar de app",
+    "resendVerificationEmail": "Verificatie-e-mail opnieuw versturen",
+    "verificationEmailResent": "Verificatie-e-mail verzonden! Controleer je inbox.",
+    "resendFailed": "Verificatie-e-mail kon niet opnieuw worden verzonden. Probeer opnieuw.",
+    "noEmailFound": "Geen e-mailadres gevonden. Registreer opnieuw.",
+    "logout": "Uitloggen",
+    "logoutSuccess": "Succesvol uitgelogd",
+    "logoutFailed": "Uitloggen mislukt",
+    "updating": "Bijwerken...",
+    "passwordsMustMatch": "Wachtwoorden moeten overeenkomen",
+    "resetFailed": "Wachtwoord resetten mislukt",
+    "setNewPassword": "Nieuw wachtwoord instellen",
+    "updatePassword": "Wachtwoord bijwerken",
+    "passwordResetSuccess": "Wachtwoord succesvol gereset",
+    "passwordResetSuccessDesc": "Je wachtwoord is bijgewerkt. Je wordt zo doorgestuurd.",
+    "redirecting": "Doorsturen...",
+    "invalidResetLink": "Ongeldige reset link",
+    "invalidResetLinkDesc": "Deze reset link is ongeldig of verlopen. Vraag een nieuwe aan.",
+    "noAccount": "Geen account?",
+    "haveAccount": "Heb je al een account?",
+    "signupSuccess": "Account succesvol aangemaakt!",
+    "resetPasswordDesc": "Voer hieronder je nieuwe wachtwoord in",
+    "resetSuccess": "Wachtwoord succesvol gereset!",
+    "resetLinkSent": "Resetlink is naar je e-mail verzonden.",
+    "userAlreadyExists": "Een gebruiker met dit e-mailadres bestaat al"
+  },
+  "cookies": {
+    "consentTitle": "Wij gebruiken cookies",
+    "consentDescription": "Wij gebruiken cookies om uw browse-ervaring te verbeteren, gepersonaliseerde inhoud te bieden en ons verkeer te analyseren.",
+    "learnMore": "Lees ons cookiebeleid",
+    "acceptAll": "Alles accepteren",
+    "acceptEssential": "Alleen essentieel",
+    "customize": "Aanpassen",
+    "savePreferences": "Voorkeuren opslaan",
+    "essential": "Essentiële cookies",
+    "analytics": "Analytische cookies",
+    "marketing": "Marketing cookies",
+    "required": "Vereist",
+    "title": "Cookiebeleid",
+    "description": "Dit cookiebeleid legt uit hoe Valorform cookies en vergelijkbare technologieën gebruikt.",
+    "whatAreCookies": "Wat zijn cookies",
+    "whatAreCookiesText": "Cookies zijn kleine tekstbestanden die op uw apparaat worden geplaatst wanneer u onze website bezoekt.",
+    "howWeUse": "Hoe wij cookies gebruiken",
+    "howWeUseText": "Wij gebruiken cookies voor verschillende doeleinden, waaronder het onthouden van uw voorkeuren en het analyseren van websiteverkeer.",
+    "essentialCookies": "Essentiële cookies",
+    "essentialCookiesText": "Deze cookies zijn noodzakelijk voor het goed functioneren van de website.",
+    "analyticsCookies": "Analytische cookies",
+    "analyticsCookiesText": "Deze cookies helpen ons te begrijpen hoe bezoekers onze website gebruiken.",
+    "marketingCookies": "Marketing cookies",
+    "marketingCookiesText": "Deze cookies worden gebruikt om bezoekers over websites te volgen.",
+    "managePreferences": "Cookievoorkeuren beheren",
+    "managePreferencesText": "U kunt uw cookievoorkeuren op elk moment wijzigen.",
+    "updatePreferences": "Voorkeuren bijwerken",
+    "preferencesSaved": "Cookie-voorkeuren opgeslagen",
+    "youSelected": "U heeft geselecteerd",
+    "types": {
+      "title": "Soorten cookies die we gebruiken",
+      "necessary": {
+        "title": "Noodzakelijke cookies",
+        "text": "Deze cookies zijn essentieel voor het goed functioneren van de website. Ze maken basisfuncties mogelijk zoals paginanavigatie, toegang tot beveiligde gebieden en winkelwagenfunctionaliteit."
+      },
+      "performance": {
+        "title": "Prestatiecookies",
+        "text": "Deze cookies helpen ons te begrijpen hoe bezoekers met onze website omgaan door anonieme informatie te verzamelen over bezochte pagina's, tijd besteed op pagina's en ontvangen foutmeldingen."
+      },
+      "functionality": {
+        "title": "Functionaliteitscookies",
+        "text": "Deze cookies stellen onze website in staat om keuzes die u maakt (zoals taalvoorkeur) te onthouden en verbeterde, gepersonaliseerde functies te bieden."
+      },
+      "marketing": {
+        "title": "Marketingcookies",
+        "text": "Deze cookies volgen uw surfgedrag om gerichte advertenties te leveren die relevant zijn voor u en uw interesses."
+      }
+    },
+    "managing": {
+      "title": "Beheer van uw cookie-voorkeuren",
+      "text": "U kunt uw cookie-voorkeuren op elk moment kiezen via de onderstaande opties. Houd er rekening mee dat het blokkeren van sommige soorten cookies uw ervaring op onze website kan beïnvloeden."
+    },
+    "choices": {
+      "title": "Uw cookie-keuzes",
+      "acceptAll": "Alle cookies accepteren",
+      "necessaryOnly": "Alleen noodzakelijke cookies",
+      "rejectAll": "Alle cookies weigeren"
+    }
+  },
+  "welcomePopup": {
+    "welcome": "Welkom bij Valorform!",
+    "readyToTransform": "Klaar om je prestaties te transformeren?",
+    "quote": "Kampioenen worden niet in een dag gemaakt, maar elke dag maakt een kampioen."
+  },
+  "questionnaire": {
+    "findPerfectPlan": "Vind jouw perfecte plan",
+    "commitmentLevel": "Wat is jouw toewijdingsniveau?",
+    "fullyCommitted": "Volledig toegewijd - training is mijn prioriteit",
+    "balanced": "Bereid om te veranderen, maar balans in het leven nodig",
+    "mainGoals": "Wat zijn je belangrijkste doelen?",
+    "elitePerformance": "Alle sporten (behalve voetbal)",
+    "eliteFitness": "Elite fitness",
+    "generalFitness": "Algemene fitness en gezondheid",
+    "footballSpecific": "Voetbalspecifieke training",
+    "trySessions": "Wil eerst alleen individuele sessies proberen",
+    "trainingExperience": "Wat is je trainingservaring?",
+    "beginner": "Beginner - net begonnen",
+    "intermediate": "Gemiddeld - enige ervaring",
+    "advanced": "Gevorderd - ervaren atleet",
+    "back": "Terug",
+    "next": "Volgende",
+    "seeRecommendation": "Bekijk aanbeveling"
+  },
+  "teamTraining": {
+    "title": "Teamtraining Aanvraag",
+    "nameLabel": "Naam",
+    "namePlaceholder": "Jouw naam",
+    "emailLabel": "E-mail",
+    "emailPlaceholder": "jouw.email@voorbeeld.com",
+    "currentLevel": "Huidig teamniveau",
+    "selectLevel": "Selecteer niveau",
+    "beginner": "Beginner",
+    "intermediate": "Gemiddeld",
+    "advanced": "Gevorderd",
+    "elite": "Elite",
+    "numberOfPlayers": "Aantal spelers",
+    "numberOfPlayersPlaceholder": "bijv. 15",
+    "trainingPeriod": "Trainingsperiode",
+    "selectPeriod": "Selecteer periode",
+    "1month": "1 Maand",
+    "3months": "3 Maanden",
+    "6months": "6 Maanden",
+    "12months": "12 Maanden",
+    "components": "Op te nemen componenten",
+    "componentsPlaceholder": "bijv. Voetbal­training, Krachttraining, Voeding, Psycho­logie",
+    "goals": "Trainingsdoelen",
+    "goalsPlaceholder": "Wat hoop je te bereiken met het geperiodiseerde trainingsplan?",
+    "cancel": "Annuleren",
+    "submitRequest": "Aanvraag versturen",
+    "requestSent": "Aanvraag verzonden",
+    "requestSentDesc": "Je teamtraining aanvraag is ingediend. We nemen binnenkort contact met je op!"
+  },
+  "paymentSuccess": {
+    "title": "Betaling geslaagd!",
+    "thankYou": "Bedankt voor je aankoop. Je trainingsplan is bevestigd",
+    "emailSent": "en een bevestigingsmail is verzonden.",
+    "teamContact": "Ons team neemt binnen 24 uur contact met je op om je eerste sessie te plannen en je trainingsdoelen te bespreken.",
+    "returnHome": "Terug naar de startpagina",
+    "viewMorePlans": "Bekijk meer plannen",
+    "confirmationSent": "Bevestigingsmail verzonden!",
+    "downloadReceipt": "Bon downloaden",
+    "orderSummary": "Besteloverzicht"
+  },
+  "newsletter": {
+    "title": "Nieuwsbrief",
+    "subscribe": "Abonneren",
+    "subscribing": "Abonneren...",
+    "thankYou": "Bedankt voor je inschrijving!",
+    "dailyTips": "Je ontvangt dagelijkse tips over psychologie, voeding, fitness en voetbaltraining.",
+    "enterEmail": "Voer je e-mail in",
+    "getTips": "Ontvang dagelijkse tips over psychologie, voeding, fitness & voetbaltraining.",
+    "alreadySubscribed": "Al ingeschreven",
+    "alreadySubscribedDesc": "Dit e-mailadres is al ingeschreven voor onze nieuwsbrief.",
+    "invalidEmail": "Ongeldige e-mail",
+    "invalidEmailFormat": "Ongeldig e-mailformaat",
+    "pleaseValidEmail": "Voer een geldig e-mailadres in.",
+    "subscriptionFailed": "Inschrijving mislukt",
+    "somethingWrong": "Er is iets misgegaan. Probeer het opnieuw.",
+    "successSubscribed": "Succesvol ingeschreven!",
+    "checkInbox": "Controleer je inbox voor een bevestigingsmail.",
+    "topics": {
+      "chooseTopics": "Kies je onderwerpen",
+      "atLeastOne": "Kies minstens één onderwerp",
+      "nutrition": "Voeding",
+      "performance": "Prestatie",
+      "psychology": "Psychologie",
+      "topicsHelp": "Je ontvangt dagelijks één tip, afwisselend uit je gekozen onderwerpen."
+    }
+  },
+  "contactForm": {
+    "name": "Naam",
+    "email": "E-mail",
+    "interestedIn": "Ik ben geïnteresseerd in",
+    "selectCategory": "Selecteer categorie",
+    "football": "Voetbal­training",
+    "fitness": "Fitness Enthousiasteling",
+    "elite": "Elite Atleet",
+    "language": "Taal",
+    "selectLanguage": "Selecteer taal",
+    "english": "Engels",
+    "german": "Duits",
+    "trainingType": "Type Training",
+    "selectTrainingType": "Selecteer type training",
+    "personal": "Persoonlijke Training",
+    "team": "Teamtraining",
+    "currentFrequency": "Huidige Trainingsfrequentie",
+    "desiredFrequency": "Gewenste Trainingsfrequentie",
+    "timesWeek": "Keer/week",
+    "perWeek": "/week",
+    "whatImprove": "Wat wil je verbeteren?",
+    "whatImprovePlaceholder": "Beschrijf de gebieden waar je je op wilt richten...",
+    "whyImprove": "Waarom wil je verbeteren?",
+    "whyImprovePlaceholder": "Deel je motivatie en doelen...",
+    "subject": "Reden voor Contact (E-mail onderwerp)",
+    "subjectPlaceholder": "Dit wordt het e-mail onderwerp",
+    "message": "Bericht",
+    "messagePlaceholder": "Eventuele aanvullende informatie...",
+    "submit": "Verzenden",
+    "formSubmitted": "Formulier verzonden!",
+    "emailClientOpen": "Je e-mailprogramma zou binnenkort moeten openen.",
+    "error": "Fout",
+    "noLinksAllowed": "Links zijn niet toegestaan in het contactformulier.",
+    "addDetails": "Trainingsdetails toevoegen (optioneel)",
+    "hideDetails": "Trainingsdetails verbergen",
+    "optional": "optioneel",
+    "step1Hint": "Slechts 4 korte velden — voeg trainingsdetails toe als je een sneller, preciezer antwoord wilt."
+  },
+  "supportChat": {
+    "title": "AI Ondersteuning",
+    "alwaysOnline": "Altijd Online",
+    "welcome": "Hoi, ik ben de AI-assistent van Valorform. Vertel me wat je nodig hebt – plannen, prijzen, boekingen, account, betalingen – en ik geef je het antwoord.",
+    "askAnything": "Typ je vraag…",
+    "poweredBy": "Valorform AI • Wat ik niet kan oplossen: support@valorform.com",
+    "quickQuestions": "Snelle vragen:",
+    "plans": "Plannen",
+    "pricing": "Prijzen",
+    "football": "Voetbal",
+    "whatPlansOffer": "Welke plannen bieden jullie aan?",
+    "howMuchCost": "Hoeveel kost het?",
+    "tellFootball": "Vertel me over voetbaltraining",
+    "pricingResponse": "We bieden verschillende prijsplannen aan:\n\n**Fitness Enthousiasteling Plannen:**\n- 1 Maand: €77–€154\n- 3 Maanden: €208–€440\n- 6 Maanden: €380–€808\n- 12 Maanden: €737–€1.426\n\n**Voetbal­training:**\n- Enkele sessie: €42\n- Maandplannen: divers\n\n**Elite Atleet Plannen:**\n- Vanaf €178/maand\n\n**Individuele diensten:**\n- Vetanalyse: Gratis\n- Evaluatie: €24\n- Lactaattest: €119\n- VO2 Max Test: €119\n- Lactaat + VO2 Max Combo: €178\n- Prestatietraining: €30\n\nWil je meer details over een specifiek plan?",
+    "plansResponse": "We hebben drie hoofdcategorieën:\n\n**1. Fitness Enthousiasteling** – Voor wie zich wil verbeteren maar niet volledig toegewijd is. Kies 1–3 pakketten (Training, Voeding, Psycho­logie)\n\n**2. Elite Atleet** – Voor volledig toegewijde personen die gedetailleerde veranderingen en maximale resultaten willen\n\n**3. Voetbal­training** – Sportspecifieke training met 45-minuten sessies, kies 1–8 focusgebieden (Snelheid, Behendigheid, Conditie, Kracht, Vaardigheden, Tactiek, Spelintelligentie, Mobiliteit)\n\n**4. Teamtraining** – Groepssessies voor teams\n\nWelke categorie interesseert je het meest?",
+    "servicesResponse": "Onze uitgebreide diensten omvatten:\n\n**Testen & Analyse:**\n- Prestatie­diagnostiek – Wetenschappelijke tests\n- Vetanalyse – Lichaamsvetpercentage meting\n- Lactaattest – Anaerobe drempelmeting\n- VO2 Max Test – Aerobe capaciteitsbeoordeling\n\n**Training:**\n- Gym Training – Kracht en hypertrofie\n- Voetbal­training – Sportspecifieke sessies\n- Privétraining – 1-op-1 coaching\n- Teamtraining – Groepssessies\n\n**Ondersteunende diensten:**\n- Voeding – Gepersonaliseerde maaltijdplannen\n- Psycho­logie – Mentale prestatieondersteuning\n\nWelke dienst interesseert je?",
+    "footballResponse": "Onze voetbaltraining is speciaal ontworpen voor voetballers:\n\n- **Duur:** 45-minuten sessies\n- **Frequentie:** Eenmaal per week per pakket\n- **Focusgebieden:** Kies 1–8 gebieden: Snelheid, Behendigheid, Conditie, Kracht, Vaardigheden, Tactiek, Spelintelligentie en Mobiliteit\n- **Prijzen:** Vanaf €95 (1 pakket) tot €628 (8 pakketten) per maand\n\nElk pakket staat voor 1 sessie die binnen een maand moet worden gebruikt. Alle training is afgestemd op je prestaties op het veld.\n\nGeïnteresseerd in voetbaltraining?",
+    "eliteResponse": "Elite Atleet plannen zijn voor volledig toegewijde personen die het volgende willen:\n\n- Gedetailleerde prestatieanalyse\n- Op maat gemaakte trainingsprogramma's\n- Geavanceerde voedingsplanning\n- Mentale prestatiecoaching\n- Regelmatige voortgangsregistratie\n- Prioriteitsondersteuning\n\nDeze plannen zijn sterk gepersonaliseerd op basis van je specifieke doelen, sport en toewijdingsniveau. Wil je je specifieke behoeften bespreken?",
+    "fitnessResponse": "Fitness Enthousiasteling plannen zijn perfect voor beginners of iedereen die gestructureerde training wil:\n\n**Kies je pakketten:**\n- 1-Pakket: Training OF Voeding OF Psycho­logie\n- 2-Pakket: Twee van bovenstaande\n- 3-Pakket: Alle drie gecombineerd\n\n**Duur:** 1, 3, 6 of 12 maanden\n\nDeze flexibele aanpak laat je focussen op wat het belangrijkst is terwijl het betaalbaar blijft. Klaar om te beginnen?",
+    "contactResponse": "Voor persoonlijke hulp bezoek onze Contactpagina onderaan elke pagina. We hebben speciale formulieren voor:\n\n- Fitness Enthousiastelingen\n- Elite Atleten\n- Voetballers\n\nJe kunt ons ook bereiken op: inquiry@valorform.com\n\nKan ik je nog ergens anders mee helpen voordat je ons direct contacteert?",
+    "howItWorksResponse": "Beginnen is eenvoudig:\n\n1. **Kies je plan** – Bekijk onze Fitness Enthousiasteling-, Elite Atleet- of Voetbal­trainingsopties\n2. **Selecteer opties** – Kies je trainingsfocusgebieden en duur\n3. **Voeg toe aan winkelwagen** – Bekijk je selectie\n4. **Voltooi aankoop** – Gebruik onze veilige betalingsopties\n5. **Ga van start** – We nemen contact met je op om je eerste sessie te plannen\n\nHulp nodig bij het kiezen van het juiste plan? Ik kan je begeleiden!",
+    "defaultResponse": "Dit kan ik meteen voor je doen:\n\n• Een plan aanraden op basis van je doel\n• Prijzen, sessies en regels uitleggen\n• Je door boeking, betaling of account loodsen\n\nGeef me wat meer details, dan pak ik het op. Voor accountzaken: support@valorform.com."
+  },
+  "dashboard": {
+    "title": "Mijn Dashboard",
+    "welcomeBack": "Welkom terug, {{name}}!",
+    "memberSince": "Lid sinds {{date}}",
+    "currentPlan": "Huidig Plan",
+    "nextSession": "Volgende Sessie",
+    "sessionsProgress": "Sessie Voortgang",
+    "upcomingSessions": "Aankomende Sessies",
+    "recentProgress": "Recente Voortgang",
+    "myDocuments": "Mijn Documenten",
+    "quickActions": "Snelle Acties",
+    "gymTraining": "Sportschooltraining",
+    "nutritionConsultation": "Voedingsconsult",
+    "psychologySession": "Psycho­logie Sessie",
+    "strength": "Kracht",
+    "endurance": "Uithoudingsvermogen",
+    "bodyFat": "Lichaamsvet %",
+    "bookNewSession": "Nieuwe Sessie Boeken",
+    "viewFullReport": "Volledig Rapport Bekijken",
+    "trainingPlanPDF": "Trainingsplan PDF",
+    "nutritionGuidelines": "Voedingsrichtlijnen",
+    "progressReports": "Voortgangsrapporten",
+    "exerciseLibrary": "Oefenbibliotheek",
+    "upgradePlan": "Plan Upgraden",
+    "contactCoach": "Neem Contact op met Coach",
+    "browseServices": "Diensten Bekijken"
+  },
+  "terms": {
+    "title": "Algemene Voorwaarden",
+    "acceptance": {
+      "title": "1. Aanvaarding van Voorwaarden",
+      "text": "Door toegang te krijgen tot en gebruik te maken van de diensten van Valorform, accepteert u de voorwaarden en bepalingen van deze overeenkomst."
+    },
+    "services": {
+      "title": "2. Trainingsdiensten",
+      "text1": "Onze trainingsprogramma's zijn ontworpen om atletische prestaties en fitnessniveaus te verbeteren. Alle programma's worden gepersonaliseerd op basis van wetenschappelijke beoordeling en individuele behoeften.",
+      "text2": "Deelnemers moeten een gezondheidsvragenlijst invullen voordat ze aan een trainingsprogramma beginnen. In bepaalde omstandigheden kan medische goedkeuring vereist zijn."
+    },
+    "payment": {
+      "title": "3. Betalingsvoorwaarden",
+      "text1": "Alle betalingen moeten vooraf worden gedaan via onze geaccepteerde betaalmethoden: Creditcard, Debitcard, Wise, Revolut, Bankoverschrijving, Google Pay of Apple Pay.",
+      "text2": "Maandelijkse abonnementen zijn niet restitueerbaar. Ongebruikte sessies binnen een factureringsperiode worden niet overgedragen naar de volgende periode."
+    },
+    "cancellation": {
+      "title": "4. Annuleringsbeleid",
+      "text1": "Individuele sessies moeten minimaal 24 uur van tevoren worden geannuleerd om kosten te vermijden. Maandplannen vereisen 30 dagen opzegtermijn.",
+      "text2": "Als een atleet meer dan 10 minuten te laat komt voor de training, wordt de sessie geannuleerd. Elke vertraging wordt afgetrokken van de resterende sessietijd."
+    },
+    "liability": {
+      "title": "5. Aansprakelijkheidsverklaring",
+      "text": "Deelnemers erkennen dat fysieke training inherente risico's met zich meebrengt. Valorform en zijn trainers zijn niet aansprakelijk voor verwondingen die kunnen optreden tijdens trainingssessies, mits de juiste veiligheidsprotocollen zijn gevolgd."
+    },
+    "dataProtection": {
+      "title": "6. Gegevensbescherming",
+      "text1": "Wij verzamelen en verwerken persoonsgegevens in overeenstemming met de AVG en toepasselijke gegevensbeschermingswetten. Uw gegevens worden uitsluitend gebruikt voor:",
+      "item1": "Het leveren en verbeteren van onze trainingsdiensten",
+      "item2": "Communicatie over uw trainingsprogramma",
+      "item3": "Betalingsverwerking en abonnementsbeheer",
+      "item4": "Het verzenden van belangrijke service-updates en meldingen",
+      "text2": "Uw persoonlijke gegevens worden veilig opgeslagen en worden nooit gedeeld met derden zonder uw uitdrukkelijke toestemming, behalve wanneer wettelijk vereist."
+    },
+    "rights": {
+      "title": "7. Uw Rechten",
+      "text": "U heeft het recht om uw persoonsgegevens op elk moment in te zien, te laten corrigeren of te laten verwijderen. U kunt ook gegevensoverdraagbaarheid aanvragen of uw toestemming voor gegevensverwerking intrekken. Neem contact met ons op via info@valorform.com om deze rechten uit te oefenen."
+    },
+    "ip": {
+      "title": "8. Intellectueel Eigendom",
+      "text": "Alle trainingsprogramma's, materialen en inhoud die door Valorform worden verstrekt, zijn auteursrechtelijk beschermd en mogen niet worden gereproduceerd of verspreid zonder schriftelijke toestemming."
+    },
+    "changes": {
+      "title": "9. Wijzigingen in Voorwaarden",
+      "text": "Wij behouden ons het recht voor om deze voorwaarden op elk moment te wijzigen. Gebruikers worden per e-mail op de hoogte gesteld van belangrijke wijzigingen. Voortgezet gebruik van onze diensten na wijzigingen betekent aanvaarding van de nieuwe voorwaarden."
+    },
+    "contact": {
+      "title": "10. Contact",
+      "text": "Voor vragen over deze voorwaarden kunt u contact met ons opnemen via info@valorform.com"
+    }
+  },
+  "imprint": {
+    "title": "Colofon",
+    "companyInfo": {
+      "title": "Bedrijfsinformatie",
+      "name": "Bedrijfsnaam",
+      "address": "Adres",
+      "registration": "Registratienummer",
+      "vat": "BTW-nummer",
+      "nameValue": "Philip Owczarek",
+      "addressValue": "Adalbert Stifterstr. 13, 85540 Haar, Beieren, Duitsland",
+      "registrationValue": "Eenmanszaak (Einzelunternehmen) — München, Duitsland",
+      "vatValue": "Kleine onderneming (Kleinunternehmer) volgens §19 UStG — geen btw vermeld"
+    },
+    "contact": {
+      "title": "Contactgegevens",
+      "email": "E-mail",
+      "phone": "Telefoon",
+      "website": "Website"
+    },
+    "responsible": {
+      "title": "Verantwoordelijk voor inhoud",
+      "name": "Naam",
+      "position": "Functie",
+      "nameValue": "Philip Owczarek",
+      "positionValue": "Eigenaar & hoofdcoach"
+    },
+    "dispute": {
+      "title": "Geschillenbeslechting",
+      "text1": "De Europese Commissie biedt een platform voor online geschillenbeslechting (ODR):",
+      "text2": "Wij zijn niet bereid of verplicht om deel te nemen aan geschillenbeslechtingsprocedures voor een consumentenarbitragecommissie."
+    }
+  },
+  "settings": {
+    "title": "Profielinstellingen",
+    "profileInfo": "Profielinformatie",
+    "profileInfoDesc": "Werk je persoonlijke gegevens en profielfoto bij",
+    "clickToUpload": "Klik om een nieuwe avatar te uploaden",
+    "maxFileSize": "Max. bestandsgrootte: 5MB (JPG, PNG, GIF)",
+    "fullName": "Volledige naam",
+    "enterFullName": "Voer je volledige naam in",
+    "email": "E-mail",
+    "emailCannotChange": "E-mail kan niet worden gewijzigd",
+    "saveChanges": "Wijzigingen opslaan",
+    "changePassword": "Wachtwoord wijzigen",
+    "changePasswordDesc": "Werk je wachtwoord bij om je account te beveiligen",
+    "newPassword": "Nieuw wachtwoord",
+    "enterNewPassword": "Voer nieuw wachtwoord in",
+    "confirmPassword": "Bevestig wachtwoord",
+    "confirmNewPassword": "Bevestig nieuw wachtwoord",
+    "updatePassword": "Wachtwoord bijwerken",
+    "profileUpdated": "Profiel succesvol bijgewerkt!",
+    "profileUpdateFailed": "Profiel bijwerken mislukt. Probeer opnieuw.",
+    "avatarUpdated": "Avatar succesvol bijgewerkt!",
+    "avatarUploadFailed": "Avatar uploaden mislukt. Probeer opnieuw.",
+    "invalidFileType": "Selecteer een afbeeldingsbestand",
+    "fileTooLarge": "Bestandsgrootte moet kleiner zijn dan 5MB",
+    "passwordsDoNotMatch": "Wachtwoorden komen niet overeen",
+    "passwordTooShort": "Wachtwoord moet minimaal 6 tekens bevatten",
+    "passwordChanged": "Wachtwoord succesvol gewijzigd!",
+    "passwordChangeFailed": "Wachtwoord wijzigen mislukt. Probeer opnieuw.",
+    "emailPreferences": "E-mailvoorkeuren",
+    "emailPreferencesDesc": "Beheer je e-mailmeldingsinstellingen",
+    "emailNotifications": "E-mailmeldingen",
+    "emailNotificationsDesc": "Ontvang belangrijke updates over je account",
+    "marketingEmails": "Marketing e-mails",
+    "marketingEmailsDesc": "Ontvang promoties en speciale aanbiedingen",
+    "progressUpdates": "Voortgangsupdates",
+    "progressUpdatesDesc": "Ontvang wekelijkse voortgangssamenvattingen"
+  },
+  "booking": {
+    "title": "Sessie boeken",
+    "description": "Kies je sessietype, datum en een tijd die bij je past",
+    "bookSession": "Sessie boeken",
+    "sessionType": "Sessietype",
+    "selectType": "Selecteer sessietype",
+    "selectDate": "Selecteer datum",
+    "pickDate": "Kies een datum",
+    "selectTime": "Selecteer tijd",
+    "pickTime": "Kies een tijd",
+    "notes": "Extra opmerkingen",
+    "notesPlaceholder": "Speciale vereisten of opmerkingen...",
+    "cancel": "Annuleren",
+    "confirmBooking": "Boeking bevestigen",
+    "booking": "Boeken...",
+    "bookingSuccess": "Sessie succesvol geboekt!",
+    "bookingFailed": "Sessie boeken mislukt. Probeer opnieuw.",
+    "fillAllFields": "Vul alle verplichte velden in",
+    "loginRequired": "Log in om een sessie te boeken",
+    "gymTraining": "Gym training",
+    "nutritionConsultation": "Voedingsconsult",
+    "psychologySession": "Psycho­logie sessie",
+    "performanceDiagnostic": "Prestatie­diagnostiek",
+    "footballTraining": "Voetbal­training",
+    "lactateTest": "Lactaattest",
+    "vo2Max": "VO2 Max test",
+    "myBookings": "Mijn boekingen",
+    "noBookings": "Je hebt nog geen boekingen",
+    "pending": "In afwachting",
+    "confirmed": "Bevestigd",
+    "cancelled": "Geannuleerd",
+    "completed": "Voltooid",
+    "cancelSuccess": "Boeking succesvol geannuleerd",
+    "cancelConfirmTitle": "Boeking annuleren?",
+    "cancelConfirmDesc": "Weet je zeker dat je deze boeking wilt annuleren? Dit kan niet ongedaan worden gemaakt.",
+    "confirmCancel": "Ja, annuleren",
+    "pastSessions": "Eerdere sessies"
+  },
+  "admin": {
+    "title": "Beheerdersdashboard",
+    "accessDenied": "Toegang geweigerd",
+    "noPermission": "Je hebt geen toestemming voor deze pagina.",
+    "totalBookings": "Totaal boekingen",
+    "searchBookings": "Zoeken op naam of sessietype...",
+    "filterByStatus": "Filteren op status",
+    "allStatuses": "Alle statussen",
+    "allBookings": "Alle boekingen",
+    "noBookingsFound": "Geen boekingen gevonden",
+    "client": "Klant",
+    "status": "Status",
+    "actions": "Acties"
+  },
+  "currency": {
+    "symbol": "€",
+    "code": "EUR"
+  },
+  "planFeatures": {
+    "fitness": {
+      "weeklyCheckups": "Maandelijkse 30-minuten check-ups",
+      "progressNotes": "Voortgangsnotities en tracking",
+      "loadDietMods": "Belasting- en dieetaanpassingen",
+      "personalizedProgram": "Gepersonaliseerd trainingsprogramma",
+      "trainingNutritionOrPsych": "Training + Voeding OF Psycho­logie",
+      "dualTracking": "Dubbele voortgangsregistratie",
+      "trainingNutritionPsych": "Training + Voeding + Psycho­logie",
+      "completeHolistic": "Complete holistische ontwikkeling"
+    },
+    "elite": {
+      "weeklyCheckups": "Maandelijkse 30-minuten check-ups",
+      "detailedNotes": "Gedetailleerde voortgangsnotities",
+      "loadDietMods": "Belasting- en dieetaanpassingen",
+      "eliteFeedback": "Elite-niveau feedback",
+      "oneInPerson": "1 persoonlijke sessie per component per week",
+      "twoInPerson": "2 persoonlijke sessies per component per week",
+      "premiumSupport": "Premium ondersteuning"
+    },
+    "football": {
+      "fullPeriodization": "Volledige periodisering",
+      "weeklyVideoBreakdown": "Wekelijkse video-analyse (korte clips)",
+      "roleSpecificCombo": "Positiespecifieke gym- + veldcombinatie",
+      "weakFootDev": "Ontwikkeling zwakkere voet",
+      "biweeklyTesting": "Tweewekelijkse prestatietests",
+      "customPeriodization": "Volledig aangepaste periodisering",
+      "fullMatchAnalysis": "Wekelijkse volledige wedstrijdanalyse",
+      "gymPitchTesting": "Gym- + veldtests",
+      "nutritionGuidance": "Voedingsbegeleiding",
+      "psychPerformance": "Psychologische prestatie-routines",
+      "unlimitedFeedback": "Onbeperkte trainerfeedback",
+      "tacticalIdentity": "Tactische identiteitsopbouw",
+      "45minSessions": "45-minuten sessies",
+      "onePerWeek": "1 sessie per week",
+      "individualCoaching": "Individuele coaching",
+      "personalizedDrills": "Gepersonaliseerde oefeningen",
+      "trainerSuggestions": "Trainersuggesties inbegrepen",
+      "twoAthletes": "Training voor 2 atleten",
+      "sameAge": "Atleten moeten dezelfde leeftijd hebben (±1 jaar)",
+      "similarSkill": "Vergelijkbaar vaardigheidsniveau vereist",
+      "saveVsSolo": "Bespaar t.o.v. solo training",
+      "threeAthletes": "Training voor 3 atleten",
+      "maxSavings": "Maximale besparing",
+      "strikerFocused": "Spitsgerichte training",
+      "finishingDrills": "Afwerkingsoefeningen",
+      "movementPatterns": "Bewegingspatronen",
+      "goalScoringTech": "Doelpunttechnieken"
+    },
+    "default": {
+      "personalizedProgram": "Gepersonaliseerd programma",
+      "expertGuidance": "Deskundige begeleiding",
+      "progressTracking": "Voortgangsregistratie"
+    }
+  },
+  "search": {
+    "placeholder": "Alles doorzoeken...",
+    "noResults": "Geen resultaten gevonden.",
+    "pages": "Pagina's",
+    "categories": "Categorieën",
+    "services": "Diensten",
+    "account": "Account"
+  },
+  "categoryPricing": {
+    "pricing": "Prijzen",
+    "addToCart": "In winkelwagen",
+    "saveVsSolo": "Bespaar {{amount}} t.o.v. Solo",
+    "perSession": "per sessie",
+    "twoPerSession": "2 sporters per sessie",
+    "threePerSession": "3 sporters per sessie",
+    "haveQuestions": "Vragen?",
+    "notSureWhichPack": "Weet je niet welk pakket past? Stuur ons een bericht en we helpen je verder."
+  },
+  "availability": {
+    "inPersonMunich": "München & omgeving · Op locatie",
+    "online": "Online beschikbaar"
+  },
+  "serviceIncludes": {
+    "title": "Wat is inbegrepen",
+    "body-composition": {
+      "heading": "Lichaamssamenstellingsanalyse",
+      "bullets": [
+        "Nauwkeurige beoordeling van lichaamssamenstelling",
+        "Evaluatie van vet- en spiermassa",
+        "Nulmeting voor voortgangsregistratie",
+        "Professioneel meetrapport"
+      ]
+    },
+    "evaluation": {
+      "heading": "Prestatie-evaluatie",
+      "bullets": [
+        "Trainings- en prestatiebeoordeling",
+        "Bewegingsscreening",
+        "Doel- en behoefteanalyse",
+        "Individuele aanbevelingen"
+      ]
+    },
+    "fat-analysis": {
+      "heading": "Vetanalyse + Rapport",
+      "bullets": [
+        "Gedetailleerde vetmassabeoordeling",
+        "Uitgebreid resultatenrapport",
+        "Belangrijkste verbeterpunten geïdentificeerd",
+        "Concrete aanbevelingen"
+      ]
+    },
+    "full-body-weight": {
+      "heading": "Volledige Lichaams­gewichtanalyse",
+      "bullets": [
+        "Lichaams­gewicht",
+        "Lichaamsvetpercentage",
+        "Spiermassa",
+        "Vetvrije massa",
+        "Lichaamswaterpercentage",
+        "Botmassa",
+        "Basaal metabolisme (BMR)",
+        "Visceraal vetniveau",
+        "Body Mass Index (BMI)"
+      ]
+    },
+    "lactate-vo2": {
+      "heading": "Lactaat- + VO₂-max-test",
+      "bullets": [
+        "Uithoudingstesten op laboratoriumniveau",
+        "Bepaling van de lactaatdrempel",
+        "VO₂-max-meting",
+        "Persoonlijke trainingszone-aanbevelingen"
+      ]
+    },
+    "lactate-test": {
+      "heading": "Lactaattest",
+      "bullets": [
+        "Lactaatdrempel-analyse",
+        "Individuele trainingszones",
+        "Inzichten in uithoudingsvermogen",
+        "Datagedreven trainingsadvies"
+      ]
+    },
+    "vo2-max": {
+      "heading": "VO₂-max-test",
+      "bullets": [
+        "Meting van de maximale zuurstofopname",
+        "Benchmark van aerobe capaciteit",
+        "Bepaling van trainingsintensiteitszones",
+        "Persoonlijk uithoudingsadvies"
+      ]
+    },
+    "performance-diagnostic": {
+      "heading": "Prestatie­diagnostiek",
+      "bullets": [
+        "Athletische prestatie-screening",
+        "Identificatie van beperkende factoren",
+        "Individuele ontwikkelingsroute",
+        "Direct toepasbare coaching-aanbevelingen"
+      ]
+    },
+    "football-training": {
+      "heading": "Voetbal­training",
+      "bullets": [
+        "Ontwikkeling van technische vaardigheden",
+        "Passen, schieten en balcontrole",
+        "Positie-specifieke training",
+        "Beslissingen nemen onder druk",
+        "Wedstrijdgerichte oefeningen",
+        "Individuele prestatiefeedback"
+      ]
+    },
+    "athletic-training": {
+      "heading": "Atletiektraining",
+      "bullets": [
+        "Sport-specifieke atletische ontwikkeling",
+        "Snelheid-, versnellings- en wendbaarheidstraining",
+        "Kracht- en explosiviteitsontwikkeling",
+        "Kracht en conditie",
+        "Strategieën voor blessurepreventie",
+        "Persoonlijke coaching en programmering"
+      ]
+    },
+    "team-training": {
+      "heading": "Teamtraining",
+      "bullets": [
+        "Op maat gemaakte teamprestatieprogramma's",
+        "Snelheid, wendbaarheid en conditie",
+        "Positie-specifieke atletische voorbereiding",
+        "Voor- en in-seizoenstraining",
+        "Prestatietests en monitoring",
+        "Flexibele oplossingen voor clubs en organisaties"
+      ]
+    }
+  },
+  "athleticCategory": {
+    "whatItIs": "Wat het is",
+    "whatItIsText": "Sport-agnostische atletische prestatietraining gericht op snelheid, kracht, wendbaarheid en conditie. Sessies combineren krachtwerk in de sportschool met sprintmechanica op de baan en bewegingskwaliteitsoefeningen. Atletiektraining beoordeelt ook bewegingspatronen en looptechniek om inefficiënties te identificeren en zuiverdere, snellere en duurzamere prestaties te ontsluiten.",
+    "whyItMatters": "Waarom het belangrijk is",
+    "whyItMattersText": "Of je nu een sport beoefent of gewoon beter wilt bewegen en sneller wilt lopen — atletiektraining bouwt de fysieke basis waardoor techniek en tactiek echt tot hun recht komen.",
+    "whoItsFor": "Voor wie het is",
+    "whoItsForText": "Sporters uit elke discipline — lopers, basketballers, tennissers, vechtsporters — die gestructureerd kracht- en conditiewerk zoeken, en gemotiveerde amateurs die als een sporter willen trainen.",
+    "soloDesc": "1-op-1 atletische prestatiecoaching.",
+    "dualForceTitle": "Dual Force",
+    "dualForceDesc": "Train met een partner — verdeel de prijs per persoon, behoud de focus.",
+    "eliteTrioTitle": "Elite Trio",
+    "eliteTrioDesc": "Atletiektraining in kleine groep met maximale aandacht van de coach."
+  },
+  "seo": {
+    "viewPlans": {
+      "title": "Pakketten & prijzen — Coaching in München | Valorform",
+      "description": "Vergelijk Valorform coachingpakketten: Voetbal- en atletische individuele coaching in München, plus fitness- en elite-atletenpakketten — fysiek en online."
+    },
+    "vo2max": {
+      "title": "VO2max-test — Beoordeling van aerobe capaciteit | Valorform",
+      "description": "Meet je VO2max en aerobe capaciteit met precisietests in München. Persoonlijke uithoudingsinzichten voor atleten en fitnessliefhebbers."
+    },
+    "lactate": {
+      "title": "Lactaattest — Drempel & trainingszones | Valorform",
+      "description": "Bepaal je lactaatdrempel en persoonlijke trainingszones met sportwetenschappelijke testen in München."
+    },
+    "perfDiag": {
+      "title": "Prestatie­diagnostiek — Atletische profilering | Valorform",
+      "description": "Uitgebreide prestatiediagnostiek voor kracht, power en conditiemarkers, beschikbaar in München."
+    },
+    "perfAssess": {
+      "title": "Prestatie­beoordeling München | Valorform",
+      "description": "Volledige prestatiebeoordeling van bewegingskwaliteit, kracht en conditie voor atleten en actieve volwassenen."
+    },
+    "fatAnalysis": {
+      "title": "Vetpercentageanalyse — Huidplooien & samenstelling | Valorform",
+      "description": "Nauwkeurige huidplooi-vetmeting met lichaamssamenstelling als basis voor voeding en training."
+    },
+    "fullBody": {
+      "title": "Volledige lichaamsgewichtsanalyse | Valorform",
+      "description": "Gedetailleerde lichaamssamenstellingsanalyse: gewicht, vetpercentage, spiermassa, BMI en meer."
+    },
+    "evaluation": {
+      "title": "Intakegesprek — Doelen & uitgangspositie | Valorform",
+      "description": "Gestructureerde intake om doelen af te stemmen, beweging te screenen en de trainingsrichting te bepalen."
+    },
+    "areasOfExpertise": {
+      "title": "Expertisegebieden | Prestatietraining & Sportwetenschap",
+      "description": "Onze kernexpertise: wetenschappelijk onderbouwde personal training, atletische prestatiecoaching, elite voetbaltraining en precieze sportvoeding."
+    },
+    "football": {
+      "title": "Voetbal­training München — solo & groep | Valorform",
+      "description": "Wetenschappelijk voetbalcoaching in München. Spits-, duo-, solo- en kleine groepstrainingen voor amateurs en topsporters."
+    },
+    "gym": {
+      "title": "Kracht- & gymtraining München | Valorform",
+      "description": "Persoonlijke gym- en krachttrainingsprogramma's in München of online voor fitnessliefhebbers en atleten."
+    },
+    "nutrition": {
+      "title": "Sport­voedingscoaching München | Valorform",
+      "description": "1-op-1 sportvoedingscoaching in München of online — voeding, lichaamssamenstelling en herstel."
+    },
+    "psychology": {
+      "title": "Sport­psychologie sessie München — €45 | Valorform",
+      "description": "1-op-1 sportpsychologie in München of online voor focus, motivatie en wedstrijdmentaliteit. €45."
+    }
+  },
+  "seoLongform": {
+    "home": {
+      "title": "Wetenschappelijk onderbouwde performance-training in München",
+      "intro": "Valorform combineert sportwetenschap, laboratoriumtesten en één-op-één coaching om atleten, fitnessliefhebbers en voetballers in München slimmer te laten trainen, beter te laten herstellen en meetbare resultaten te behalen.",
+      "sections": [
+        {
+          "h": "Persoonlijke coaching op basis van data",
+          "p": "Elk Valorform-programma begint met een volledige evaluatie van je trainingsgeschiedenis, herstelcapaciteit en huidige fysieke basis. Vervolgens combineren we lactaattesten, VO2 max-metingen en lichaamssamenstellingsanalyse tot een plan dat past bij jouw doelen, agenda en sport. Of je nu je eerste halve marathon wilt lopen, terugkomt van een blessure of een nieuw PR in de gym wilt neerzetten — trainingskeuzes worden gemaakt op basis van echte data, niet gokwerk. Wekelijkse check-ins houden het plan afgestemd op hoe je lichaam werkelijk reageert."
+        },
+        {
+          "h": "Gevestigd in München, internationaal georiënteerd",
+          "p": "We werken met klanten in München en de bredere regio Beieren, en op afstand met sporters in Duitsland, Nederland, Polen en daarbuiten. On-site sessies vinden plaats in professionele sportscholen en outdoor performance-omgevingen in München; remote coaching loopt via het Valorform member-dashboard, met video-review, gestructureerde plannen en directe chat met je coach. Ons meertalige team bedient Engels, Duits, Nederlands en Pools."
+        },
+        {
+          "h": "Gezondheid, prestatie en levensduur",
+          "p": "Sportprestatie en langetermijngezondheid horen bij elkaar. Valorform integreert kracht, uithoudingsvermogen, mobiliteit, slaap en voeding in één systeem in plaats van ze als losse diensten te behandelen. Het doel is niet alleen een snellere 5K of zwaardere squat — het is een lichaam dat decennia sterk, mobiel en metabool gezond blijft. Daarom bevat elk plan terugkerende herbeoordelingen."
+        },
+        {
+          "h": "Hoe je start",
+          "p": "De snelste manier om te zien wat Valorform voor jou kan doen is een evaluatiesessie of een lactaat-/VO2 max-test boeken. Daarna bespreken we je doelen, analyseren we de data en ontwerpen we de komende 4 tot 12 weken training. Liever eerst rondkijken? Lees onze Expertisegebieden-pagina, bekijk de individuele diensten of stuur een bericht via het contactformulier — meestal reageren we binnen één werkdag."
+        }
+      ]
+    },
+    "expertise": {
+      "title": "Wat Valorform echt doet",
+      "intro": "Tien gerichte diensten, één samenhangend systeem. Elk expertisegebied hieronder is los te boeken of te bundelen in een geperiodiseerd maandplan.",
+      "sections": [
+        {
+          "h": "Testen en diagnostiek",
+          "p": "Lactaatdrempeltest, VO2 max-test, lichaamssamenstellingsanalyse, vetanalyse en volledige gewichtsevaluatie geven het objectieve beeld van waar je lichaam nu staat. Geen marketingtrucs — het fundament voor elke trainingsbeslissing die volgt. Hertesten op vaste intervallen laat zien hoe je training werkt en waar de volgende aanpassing nodig is."
+        },
+        {
+          "h": "Coaching en training",
+          "p": "Gymtraining, voetbaltraining, atletisch performance-coaching en sportpsychologie zetten data om in wekelijkse actie. Programma's zijn geperiodiseerd in maandblokken met progressieve belasting, deload-weken en heldere prestatiedoelen. Voetbal­training wordt aangeboden in solo-, duo-, trio- en kleine-groepsformaten, altijd 45 minuten, één keer per week, met strikte punctualiteitsregels."
+        },
+        {
+          "h": "Voeding en herstel",
+          "p": "Sport­voedingsplannen worden ontworpen rond je trainingslast, doelen voor lichaamssamenstelling en dagelijks leven — niet rond trends. We werken met echte voeding, eerlijke macrodoelen en heldere hydratatie- en supplementadviezen. Herstel wordt net zo bewust gepland als training zelf."
+        },
+        {
+          "h": "Voor elk niveau",
+          "p": "Valorform bedient twee duidelijk gedefinieerde klantgroepen: Fitness-liefhebbers die gestructureerde algemene fitness, gewichtsbeheer en langetermijngezondheid zoeken, en Elite-atleten die competitie draaien en piekprestatie nodig hebben. Elk plan, elke prijs en elke sessie is transparant en direct boekbaar via het member-dashboard."
+        }
+      ]
+    },
+    "gymTraining": {
+      "title": "Gymtraining in München, gepersonaliseerd",
+      "intro": "Valorforms gymtraining is één-op-één kracht- en conditietraining, gebouwd rond je evaluatieresultaten — geen generiek sjabloon.",
+      "sections": [
+        {
+          "h": "Programma's die met je meegroeien",
+          "p": "Elk blok is geperiodiseerd rond jouw doelen: hypertrofie, maximale kracht, atletische power, vetverlies of terugkeer na blessure. Sessies duren doorgaans 45 tot 60 minuten en omvatten warming-up, hoofdlifts, accessorisch werk en mobiliteit. Belasting, sets en rustintervallen worden elke sessie vastgelegd, zodat vooruitgang meetbaar is."
+        },
+        {
+          "h": "Techniek eerst, altijd",
+          "p": "Squat, hinge, press en pull worden zorgvuldig gecoacht voordat gewicht wordt toegevoegd. Videofeedback en cue-based coaching maken je techniek veilig, overdraagbaar en efficiënt — vooral belangrijk na blessures of een lange trainingspauze."
+        },
+        {
+          "h": "Geïntegreerd met testen en voeding",
+          "p": "Gymtraining staat niet op zichzelf. Lactaat- en VO2 max-data bepalen hoeveel conditie we toevoegen. Lichaamssamenstellingsresultaten bepalen hoe voeding je programma ondersteunt. Deze geïntegreerde aanpak onderscheidt Valorform van een generieke PT-sessie in een commerciële sportschool."
+        },
+        {
+          "h": "Maandplannen en pakketten",
+          "p": "Kies een 1-, 2- of 3-pack maandplan afhankelijk van hoe vaak je wilt trainen, of boek losse sessies. Elk plan is transparant, opzegbaar en bevat minstens één maandelijkse performance-check-in."
+        }
+      ]
+    },
+    "footballCategory": {
+      "title": "Voetbal­training gebouwd op sportwetenschap",
+      "intro": "Of je nu amateurcompetitie speelt in München of richting semi-prof-niveau wilt duwen — Valorforms voetbaltraining combineert techniek, atletische conditie en prestatietesten in één systeem.",
+      "sections": [
+        {
+          "h": "Solo-, duo-, trio- en kleine-groepsformaten",
+          "p": "Sessies duren 45 minuten, één keer per week, en worden aangeboden als solo, duo, trio of Striker Pro / Premium-format. Kleine aantallen betekenen echte coaching-tijd voor balwerk, positiespel en fysieke output. Klanten die meer dan 10 minuten te laat komen verliezen de sessie — dit beleid bewaakt de kwaliteit."
+        },
+        {
+          "h": "Conditionering die overdraagt naar het veld",
+          "p": "Voetbalspecifieke conditie gebruikt lactaat- en VO2 max-data om herhaalbare sprintcapaciteit, aerobe basis en herstel tussen inspanningen op te bouwen. Krachttraining richt zich op de spieren en gewrichten die spelers snel, explosief en blessurebestendig houden — heupen, hamstrings, kuiten en core."
+        },
+        {
+          "h": "Technisch detail met echte feedback",
+          "p": "Eerste balcontact, passen onder druk, afwerkpatronen en 1-tegen-1 verdedigen worden geoefend in gestructureerde drills met directe coaching-feedback. Vooruitgang wordt gemeten zodat spelers week-op-week verbetering zien in specifieke vaardigheden."
+        },
+        {
+          "h": "Eerlijke, transparante prijzen",
+          "p": "Voetbal­training is helder geprijsd voor solo, duo, trio, Striker Pro en Premium maandniveaus. Teamtraining is op aanvraag beschikbaar via een op maat gemaakte offerte — beschrijf de behoeften van je team via het contactformulier."
+        }
+      ]
+    }
+  },
+  "servicePillars": {
+    "athletic": {
+      "heading": "Atletische Prestatietraining — Ons proces",
+      "sub": "Individuele atletische prestatietraining in München — van eerste consult tot continue monitoring, gebouwd rond jouw sport en doelen.",
+      "srOnly": "Onze atletische prestatietraining in München helpt voetballers en atleten om snelheid, kracht, uithoudingsvermogen, wendbaarheid, explosieve kracht en looptechniek te verbeteren via individuele coaching. Elk trainingsprogramma combineert kracht- en conditietraining, uithoudingstraining, sprinttraining, wendbaarheid en bewegingscoaching om atletische prestaties te maximaliseren en blessurerisico te verlagen.",
+      "items": [
+        {
+          "label": "Stap 1",
+          "title": "Eerste prestatieconsult",
+          "body": "We bespreken je sport, doelen, trainingsverleden en huidige uitdagingen om precies te begrijpen waar je wilt verbeteren."
+        },
+        {
+          "label": "Stap 2",
+          "title": "Individueel trainingsontwerp",
+          "body": "Je trainingsprogramma is specifiek gebouwd rond jouw behoeften en combineert kracht, snelheid, uithoudingsvermogen, power, wendbaarheid en loopmechanica in de juiste verhoudingen."
+        },
+        {
+          "label": "Stap 3",
+          "title": "Progressieve coaching",
+          "body": "De training ontwikkelt zich mee met jouw prestaties, zodat elke sessie je blijft uitdagen terwijl het blessurerisico afneemt."
+        },
+        {
+          "label": "Stap 4",
+          "title": "Continue prestatiemonitoring",
+          "body": "Je ontwikkeling wordt regelmatig gemonitord zodat de training kan worden aangepast wanneer nodig voor maximale lange-termijn vooruitgang."
+        }
+      ]
+    },
+    "football": {
+      "heading": "De 4 pijlers van individuele voetbalcoaching",
+      "sub": "Individuele voetbalcoaching in München opgebouwd rond techniek, snelheid, tactiek en spelinzicht — de vier pijlers die amateur- en semi-profspelers nodig hebben om hun competitie te domineren en elk seizoen een niveau hoger te komen.",
+      "items": [
+        {
+          "label": "Pijler 1",
+          "title": "Techniek & Balbeheersing",
+          "body": "Aannemen, passen, dribbelen en afronden verfijnd met video-analyse zodat elke balcontact op het veld schoner, sneller en beslissender is."
+        },
+        {
+          "label": "Pijler 2",
+          "title": "Snelheid, wendbaarheid & herhaalde sprints",
+          "body": "Versnellingsmechaniek, richtingveranderingen en herhaalde sprintconditie op basis van sportwetenschappelijke protocollen om de duels te winnen die wedstrijden bepalen."
+        },
+        {
+          "label": "Pijler 3",
+          "title": "Positiespecifieke tactiek",
+          "body": "Spits, middenvelder of verdediger — elke sessie oefent de loopacties, beslissingen en afrondpatronen die jouw positie vraagt in een echte 11 tegen 11 wedstrijd."
+        },
+        {
+          "label": "Pijler 4",
+          "title": "Spelinzicht & Mentaliteit",
+          "body": "Scannen, beslissen en omgaan met druk — werk dat technische kwaliteit omzet in zelfverzekerde, kalme wedstrijdprestaties week na week."
+        }
+      ]
+    },
+    "evaluation": {
+      "heading": "Prestatieanalyse — Ons proces",
+      "sub": "Objectieve atletische prestatieanalyse in München — testen, analyse en individuele aanbevelingen in één sessie.",
+      "srOnly": "Onze atletische prestatieanalyse in München beoordeelt snelheid, kracht, wendbaarheid, uithoudingsvermogen, power en bewegingskwaliteit via objectieve prestatietesten. Elke analyse bevat een gedetailleerd resultatengesprek en individuele aanbevelingen om atleten efficiënt te helpen verbeteren.",
+      "items": [
+        {
+          "label": "Stap 1",
+          "title": "Prestatietesten",
+          "body": "We meten snelheid, wendbaarheid, kracht, power, uithoudingsvermogen en bewegingskwaliteit met objectieve testmethoden."
+        },
+        {
+          "label": "Stap 2",
+          "title": "Prestatieanalyse",
+          "body": "Alle resultaten worden geanalyseerd om sterke punten, zwaktes en prestatiebeperkende factoren te identificeren."
+        },
+        {
+          "label": "Stap 3",
+          "title": "Resultatenconsult",
+          "body": "Elke analyse eindigt met een uitgebreid gesprek dat je resultaten uitlegt en al je vragen beantwoordt."
+        },
+        {
+          "label": "Stap 4",
+          "title": "Individuele aanbevelingen",
+          "body": "Je krijgt praktische aanbevelingen die toekomstige training en atletische ontwikkeling sturen."
+        }
+      ]
+    },
+    "fatAnalysis": {
+      "heading": "Lichaamssamenstellingsanalyse — Ons proces",
+      "sub": "Precieze lichaamssamenstellingsanalyse in München — van volledige meting tot lange-termijn voortgangsmonitoring.",
+      "srOnly": "Onze lichaamssamenstellingsanalyse in München meet vetpercentage, spiermassa, skeletspieren, visceraal vet, lichaamswater, botmassa, BMI, metabole leeftijd, eiwitpercentage en physique rating. Deze objectieve metingen helpen atleten voeding te optimaliseren, ontwikkeling te monitoren en lange-termijn prestaties te verbeteren.",
+      "items": [
+        {
+          "label": "Stap 1",
+          "title": "Uitgebreide meting",
+          "body": "We analyseren lichaamsgewicht, vetpercentage, spiermassa, skeletspieren, lichaamswater, visceraal vet, onderhuids vet, botmassa, eiwitpercentage, BMI, metabole leeftijd en physique rating."
+        },
+        {
+          "label": "Stap 2",
+          "title": "Data-interpretatie",
+          "body": "Elke meting wordt uitgelegd zodat je begrijpt wat de getallen echt betekenen voor je atletische prestaties."
+        },
+        {
+          "label": "Stap 3",
+          "title": "Individuele aanbevelingen",
+          "body": "Op basis van je resultaten geven we praktische aanbevelingen over voeding, training en lichaamssamenstellingsdoelen."
+        },
+        {
+          "label": "Stap 4",
+          "title": "Voortgangsmonitoring",
+          "body": "Regelmatige hermetingen maken objectieve tracking van fysieke ontwikkeling over tijd mogelijk."
+        }
+      ]
+    },
+    "fullBodyWeight": {
+      "heading": "Jouw volledige lichaamsgewicht-analyse: Wat te verwachten",
+      "sub": "Volledige lichaamsgewicht-analyse in München gaat veel verder dan de badkamerweegschaal — we meten lichaamssamenstelling, volgen trends en zetten elk getal om in een helder fitnessplan.",
+      "items": [
+        {
+          "label": "Stap 1",
+          "title": "Intake & Doelen",
+          "body": "We bespreken je gezondheidsverleden, trainingsbelasting en lichaamssamenstellingsdoelen zodat de sessie zich richt op de getallen die er voor jou het meest toe doen."
+        },
+        {
+          "label": "Stap 2",
+          "title": "Precisieweging & Lichaamssamenstelling",
+          "body": "Medische weegschalen en bio-elektrische impedantie meten totaalgewicht, vetmassa, vetvrije massa, hydratatiestatus en metabole basis in één snelle scan."
+        },
+        {
+          "label": "Stap 3",
+          "title": "Rapport & Actieplan",
+          "body": "Je vertrekt met een helder overzicht van je volledige lichaamsgewicht-profiel, trenddoelen en een voedings- of trainingsplan om elke waarde in de juiste richting te bewegen."
+        }
+      ]
+    },
+    "gymTraining": {
+      "heading": "Atletische kracht- & gymtraining — Ons proces",
+      "sub": "Individuele atletische gymtraining in München — gebouwd rond bewegingskwaliteit, kracht en lange-termijn atletische ontwikkeling.",
+      "srOnly": "Onze atletische gymtraining in München richt zich op kracht en conditie, explosieve power, blessurepreventie, mobiliteit en atletische ontwikkeling. Individuele gymprogramma's helpen voetballers en atleten om sprintprestaties, versnelling, sprongkracht, richtingveranderingen en algehele sportprestaties te verbeteren.",
+      "items": [
+        {
+          "label": "Stap 1",
+          "title": "Bewegingsevaluatie",
+          "body": "We identificeren bewegingsbeperkingen, zwaktes en prestatieprioriteiten voordat de training begint."
+        },
+        {
+          "label": "Stap 2",
+          "title": "Individueel krachtprogramma",
+          "body": "Elk gymprogramma is afgestemd op je sport, leeftijd, ervaring en prestatiedoelen."
+        },
+        {
+          "label": "Stap 3",
+          "title": "Prestatiegerichte training",
+          "body": "De training benadrukt kracht, power, mobiliteit, blessurebestendigheid en bewegingsefficiëntie."
+        },
+        {
+          "label": "Stap 4",
+          "title": "Progressieve overload",
+          "body": "Programma's worden continu aangepast om lange-termijn verbetering en consistente atletische ontwikkeling te garanderen."
+        }
+      ]
+    },
+    "lactateTest": {
+      "heading": "Jouw lactaatdrempeltest: Wat te verwachten",
+      "sub": "Lactaattesten in München veranderen trainingszones van giswerk naar wetenschap — met protocolspecifieke data voor lopers, wielrenners, voetballers en triatleten.",
+      "items": [
+        {
+          "label": "Stap 1",
+          "title": "Intake & Protocolkeuze",
+          "body": "We bespreken je sport, trainingsverleden en doelen en kiezen dan het juiste getrapte protocol op loopband of fietsergometer dat past bij de eisen van je wedstrijd."
+        },
+        {
+          "label": "Stap 2",
+          "title": "Getrapte staptest",
+          "body": "De belasting stijgt elke 3–4 minuten terwijl we hartslag, RPE en tempo of vermogen monitoren onder gestandaardiseerde labcondities."
+        },
+        {
+          "label": "Stap 3",
+          "title": "Vingertop bloedafname",
+          "body": "Kleine capillaire bloedmonsters aan het einde van elke fase geven de volledige lactaatcurve zodat we LT1 (aeroob) en LT2 (anaeroob) drempels precies bepalen."
+        },
+        {
+          "label": "Stap 4",
+          "title": "Gepersonaliseerde trainingszones",
+          "body": "Je vertrekt met hartslag-, tempo- en vermogenszones gebaseerd op jouw echte fysiologie — plus een helder plan om beide drempels in het volgende trainingsblok te verhogen."
+        }
+      ]
+    },
+    "nutrition": {
+      "heading": "Sport­voeding — Ons proces",
+      "sub": "Individuele sportvoedingscoaching in München — praktische strategieën die passen bij je training, herstel en wedstrijdplanning.",
+      "srOnly": "Onze sportvoedingscoaching in München helpt atleten om herstel, prestaties en lange-termijn ontwikkeling te verbeteren via individuele voedingsstrategieën. We richten ons op energiebeschikbaarheid, hydratatie, eiwitinname, koolhydraten, hersteldvoeding en gezonde lichaamssamenstelling om prestaties te maximaliseren.",
+      "items": [
+        {
+          "label": "Stap 1",
+          "title": "Voedingsanalyse",
+          "body": "We beoordelen je eetgewoonten, trainingsbelasting en prestatiedoelen."
+        },
+        {
+          "label": "Stap 2",
+          "title": "Individuele voedingsstrategie",
+          "body": "Aanbevelingen worden afgestemd op je energiebehoefte, herstelbehoefte en wedstrijdplanning."
+        },
+        {
+          "label": "Stap 3",
+          "title": "Praktische uitvoering",
+          "body": "Eenvoudige, realistische voedingsstrategieën maken gezond eten duurzaam zonder onnodige beperkingen."
+        },
+        {
+          "label": "Stap 4",
+          "title": "Doorlopende begeleiding",
+          "body": "Voedingsplannen evolueren samen met je training en atletische ontwikkeling."
+        }
+      ]
+    },
+    "performanceDiagnostic": {
+      "heading": "Prestatie­diagnostiek — Ons proces",
+      "sub": "Prestatie­diagnostiek op labniveau in München — VO₂max- en lactaattesten vertaald naar een uitvoerbaar duurtrainingsplan.",
+      "srOnly": "Onze prestatiediagnostiek in München omvat VO₂max- en lactaattesten op labniveau om uithoudingscapaciteit en individuele trainingszones te bepalen. Elke diagnostiek eindigt met een uitgebreid consult dat je resultaten uitlegt en hoe je ze toepast in toekomstige duurtraining en atletische ontwikkeling.",
+      "items": [
+        {
+          "label": "Stap 1",
+          "title": "Laboratorium-prestatietesten",
+          "body": "VO₂max- en lactaatdiagnostiek meten je fysiologische prestatiecapaciteit onder gecontroleerde omstandigheden."
+        },
+        {
+          "label": "Stap 2",
+          "title": "Wetenschappelijke data-analyse",
+          "body": "Je resultaten worden geëvalueerd om uithoudingscapaciteit en individuele trainingszones te bepalen."
+        },
+        {
+          "label": "Stap 3",
+          "title": "Resultatenconsult",
+          "body": "Elke diagnostieksessie bevat een gedetailleerde uitleg van je resultaten en wat ze voor je training betekenen."
+        },
+        {
+          "label": "Stap 4",
+          "title": "Individuele trainingsaanbevelingen",
+          "body": "De diagnostiek-bevindingen worden vertaald naar praktische aanbevelingen om trainingsefficiëntie en lange-termijn prestaties te maximaliseren."
+        }
+      ]
+    },
+    "psychology": {
+      "heading": "De 4 pijlers van sportpsychologie-coaching",
+      "sub": "Sport­psychologie in München gebouwd op assessment, mentale vaardigheden, wedstrijdroutines en reflectie — de mentale kant van prestatie, gecoacht als de fysieke.",
+      "items": [
+        {
+          "label": "Stap 1",
+          "title": "Mindset-intake & Profiling",
+          "body": "We brengen je sport, druk, eerdere tegenslagen en huidige mentale patronen in kaart zodat coaching zich richt op de specifieke blokkades die je prestaties tegenhouden."
+        },
+        {
+          "label": "Stap 2",
+          "title": "Mentale vaardighedentraining",
+          "body": "Focus, visualisatie, arousal-controle en zelfspraak worden getraind als fysieke vaardigheden — met praktische oefeningen die je op training en wedstrijddag gebruikt."
+        },
+        {
+          "label": "Stap 3",
+          "title": "Wedstrijdroutines",
+          "body": "We bouwen herhaalbare routines voor warming-up, focus-cues en drukmomenten zodat je op kritieke momenten kalm en consistent presteert."
+        },
+        {
+          "label": "Stap 4",
+          "title": "Reflectie & Voortgang volgen",
+          "body": "Sessieverslagen en maandelijkse reviews maken van subjectief mentaal werk meetbare verandering — vertrouwen, consistentie en mentaal herstel dat je kunt zien."
+        }
+      ]
+    }
+  },
+  "categoryPages": {
+    "athleticTraining": {
+      "seoTitle": "Atletische Training — Snelheid, Kracht & Conditie | Valorform",
+      "seoDescription": "Sportonafhankelijke atletische prestatietraining: snelheid, kracht, behendigheid en conditie. Solo-, Dual- of Trio-pakketten van 1 tot 20 sessies.",
+      "toastAddedTitle": "Toegevoegd aan winkelwagen!",
+      "toastAddedDescription": "{{name}} ({{duration}}) is toegevoegd aan je winkelwagen."
+    },
+    "eliteAthletes": {
+      "seoTitle": "Elite-atleten — Coaching voor Topprestaties | Valorform",
+      "seoDescription": "Coaching op elite-niveau voor competitieve atleten. Lactaat, VO2max, periodisering en volledige diagnostische ondersteuning.",
+      "imageAlt1": "Training elite-atleet",
+      "imageAlt2": "Elite prestatie",
+      "toastAddedTitle": "Toegevoegd aan winkelwagen!",
+      "toastAddedDescription": "{{name}} ({{duration}}) is toegevoegd aan je winkelwagen.",
+      "toastErrorTitle": "Fout",
+      "toastErrorDescription": "Prijs niet gevonden. Probeer het opnieuw."
+    },
+    "footballTraining": {
+      "seoTitle": "Voetbal­training — Solo, Dual, Trio & Striker Pro | Valorform",
+      "seoDescription": "Voetbalspecifieke training: techniek, tactiek, conditie en afwerking. Solo-, Dual Force-, Elite Trio- en Striker Pro-pakketten van 1 tot 20 sessies.",
+      "imageAlt": "Voetbal­training",
+      "toastAddedTitle": "Toegevoegd aan winkelwagen!",
+      "toastAddedDescription": "{{name}} ({{duration}}) is toegevoegd aan je winkelwagen."
+    },
+    "normalPeople": {
+      "seoTitle": "Fitnesscoaching München — Voor Iedere Sporter | Valorform",
+      "seoDescription": "Duurzame, wetenschappelijk onderbouwde training voor fitnessliefhebbers. 1/2/3-pakketten met check-ins, voeding en progressieve belasting.",
+      "imageAlt": "Fitnesstrainingssessie"
+    }
+  },
+  "authPages": {
+    "login": {
+      "validation": {
+        "emailInvalid": "Voer een geldig e-mailadres in",
+        "emailMaxLength": "E-mail mag maximaal 254 tekens bevatten",
+        "passwordMinLength": "Wachtwoord moet minstens 6 tekens bevatten",
+        "passwordMaxLength": "Wachtwoord mag maximaal 72 tekens bevatten",
+        "nameRequired": "Naam is verplicht",
+        "nameMaxLength": "Naam mag maximaal 100 tekens bevatten",
+        "usernameMinLength": "Gebruikersnaam moet minstens 3 tekens bevatten",
+        "usernameMaxLength": "Gebruikersnaam mag maximaal 30 tekens bevatten",
+        "usernameInvalidChars": "Gebruikersnaam mag alleen letters, cijfers, punten, koppeltekens en underscores bevatten"
+      },
+      "genericErrorTitle": "Fout"
+    },
+    "resetPassword": {
+      "validation": {
+        "passwordMinLength": "Wachtwoord moet minstens 6 tekens bevatten",
+        "passwordMaxLength": "Wachtwoord mag maximaal 72 tekens bevatten"
+      }
+    },
+    "verifyEmail": {}
+  },
+  "viewPlansPage": {
+    "oneTime": "Eenmalig"
+  },
+  "reviewsAndFaq": {
+    "reviews": {
+      "seoTitle": "Reviews & Klantcasestudy's | Valorform",
+      "seoDescription": "Echte resultaten van Valorform-klanten — amateursporters die hun prestaties verbeterden met wetenschappelijk onderbouwde coaching, lactaattests en gestructureerde training.",
+      "previousCaseStudy": "Vorige casestudy",
+      "nextCaseStudy": "Volgende casestudy",
+      "pagination": "Casestudy-navigatie",
+      "goToCaseStudy": "Ga naar casestudy {{n}}",
+      "improvements": {
+        "elena": "Semi-prof",
+        "david": "1e",
+        "anna": "#1",
+        "tom": "2 jaar",
+        "sophie": "100%"
+      }
+    },
+    "reviewRedirect": {
+      "seoTitle": "Laat een review achter | Valorform",
+      "seoDescription": "Deel je datagedreven trainingservaring met Valorform op Google Reviews.",
+      "heading": "Google Reviews wordt geopend…",
+      "redirectText": "Als je niet automatisch wordt doorgestuurd,",
+      "linkText": "klik hier om je Valorform-review achter te laten"
+    },
+    "serviceFaq": {
+      "defaultTitle": "Veelgestelde vragen"
+    },
+    "serviceIncludes": {},
+    "testimonials": {
+      "title": "Echte doorbraken van echte sporters",
+      "subtitle": "Personal training in München, lactaatdrempeltests voor hardlopers, jeugdvoetbaltraining in München — dit zeggen onze klanten.",
+      "starsAriaLabel": "5 van de 5 sterren",
+      "items": [
+        {
+          "name": "Lukas M.",
+          "sport": "American football-speler (middelbare school)",
+          "headline": "40-yard sprint 0,4 seconden sneller",
+          "quote": "Datagedreven American football-training in München veranderde hoe ik het spel lees. Snelheid, behendigheid en lactaattests gaven me een echt plan."
+        },
+        {
+          "name": "Anna K.",
+          "sport": "Marathonloper",
+          "headline": "Marathon onder de 3:30 dankzij wetenschappelijk onderbouwd tempo",
+          "quote": "Lactaatdrempeltests voor hardlopers zijn een gamechanger — elke trainingszone is eindelijk logisch."
+        },
+        {
+          "name": "Marco S.",
+          "sport": "Fitnessliefhebber",
+          "headline": "9 kg afgevallen en meetbaar sterker geworden",
+          "quote": "Personal training in de buurt die daadwerkelijk lichaamssamenstelling volgt en het plan maandelijks aanpast."
+        },
+        {
+          "name": "Sofia R.",
+          "sport": "Triatlete",
+          "headline": "VO₂max in één seizoen met 11% gestegen",
+          "quote": "Lactaat- en VO2max-tests voor hardlopers en wielrenners, plus voedingscoaching — eindelijk een coach die bewijst wat werkt."
+        }
+      ]
+    }
+  },
+  "evaluationAddOn": {
+    "badge": "Add-on",
+    "title": "Evaluatie",
+    "description": "Volledige 60 minuten atletische evaluatie — bewegingsscreening, basismetingen en een persoonlijk actieplan. Combineert met elk plan.",
+    "add": "Toevoegen"
+  },
+  "exploreServices": {
+    "heading": "Ontdek onze Services in München",
+    "nutrition": "Sportvoedingscoaching München",
+    "vo2": "Wetenschappelijke VO2max- & lactaattest",
+    "gym": "Atletische personal training",
+    "lactate": "Lactaatdrempelanalyse München",
+    "football": "Individuele voetbaltraining München",
+    "evaluation": "Prestatiebeoordeling München",
+    "fat": "Lichaamssamenstellingsanalyse München",
+    "psychology": "Sportpsychologiecoaching München",
+    "localHeader": "Lokale landingspagina's:",
+    "aria": "Ontdek onze diensten",
+    "ariaNav": "Contextuele servicelinks"
+  },
+  "qaMode": {
+    "button": "QA-modus"
+  },
+  "testingDay": {
+    "heading": "Jouw testdag: wat je kunt verwachten",
+    "subtitle": "Lactaatdrempeltesten voor hardlopers en fietsers, VO₂max-diagnostiek en atletische prestatiecoaching — zo verloopt jouw testdag precies.",
+    "step1Label": "Stap 1",
+    "step1Title": "Fysiologische nulmeting",
+    "step1Body": "Apparatuur opstellen, sensoren kalibreren en lichaamswaarden meten (HR, gewicht, samenstelling).",
+    "step2Label": "Stap 2",
+    "step2Title": "Getrapt drempelprotocol",
+    "step2Body": "De actieve loop- of fietstest die realtime lactaatophoping en VO₂-data meet.",
+    "step3Label": "Stap 3",
+    "step3Title": "Prestatiedata-consult",
+    "step3Body": "Samen je persoonlijke metabole grafieken, trainingszones en de volgende stappen doornemen."
+  },
+  "localLanding": {
+    "breadcrumbHome": "Home",
+    "breadcrumbAria": "Kruimelpad",
+    "ctaConsult": "Vraag een gratis kennismaking aan",
+    "ctaVo2": "Boek een VO2max-test",
+    "ctaLactate": "Boek een lactaattest",
+    "faqTitle": "Veelgestelde vragen",
+    "moreLocal": "Meer lokaal aanbod:",
+    "pages": {
+      "truderingDiagnostics": {
+        "neighborhood": "Trudering",
+        "title": "Prestatiediagnostiek Trudering — VO2max & lactaat | Valorform",
+        "description": "Sportwetenschappelijke prestatiediagnostiek in München-Trudering: VO2max, lactaattest en lichaamsanalyse voor amateurs, hardlopers en voetballers.",
+        "h1": "Prestatiediagnostiek Trudering — sportwetenschap voor amateurs en atleten",
+        "intro": "Vlak bij Trudering in München-Oost biedt Valorform labgebaseerde prestatiediagnostiek voor ambitieuze recreanten, hardlopers, voetballers en duursporters. Je traint op echte fysiologische data in plaats van op gevoel.",
+        "faq1q": "Hoe ver ligt Valorform van Trudering?",
+        "faq1a": "Onze studio staat aan de Ingeborg-Bachmann-Strasse, 81829 München, in München-Oost en op enkele minuten van Trudering en Riem.",
+        "faq2q": "Voor wie is prestatiediagnostiek in Trudering bedoeld?",
+        "faq2a": "Voor hardlopers, amateurvoetballers, triatleten en iedere sporter die op basis van echte data wil trainen — ook beginners.",
+        "faq3q": "Wat kost een VO2max-test bij Valorform?",
+        "faq3a": "Een losse VO2max-test kost € 149 en een lactaattest € 129. De combinatie kost € 229, inclusief analyse en trainingszones."
+      },
+      "vo2Riem": {
+        "neighborhood": "Riem",
+        "title": "VO2max-test Riem — duurdiagnostiek voor hardlopers | Valorform",
+        "description": "VO2max-test in München-Riem: meet je maximale zuurstofopname, bepaal je trainingszones en verbeter je uithoudingsvermogen wetenschappelijk.",
+        "h1": "VO2max-test Riem — meet je maximale zuurstofopname wetenschappelijk",
+        "intro": "In München-Riem trainen veel hardlopers in het Riemer Park en spelen ambitieuze amateurs bij de clubs rond Messestadt. Een VO2max-test bij Valorform maakt van die training een datagedreven plan.",
+        "faq1q": "Waar vindt de VO2max-test in Riem plaats?",
+        "faq1a": "In onze studio aan de Ingeborg-Bachmann-Strasse, 81829 München — enkele minuten van Messestadt Riem en het Riemer Park.",
+        "faq2q": "Hoe vaak moet ik mijn VO2max opnieuw laten testen?",
+        "faq2a": "Wij adviseren een hertest elke 8–12 weken, zodat vooruitgang meetbaar blijft en je zones actueel zijn.",
+        "faq3q": "Wat is een goede VO2max voor een amateurhardloper?",
+        "faq3a": "Ongetrainde mannen zitten op 30–40 ml/kg/min en vrouwen op 25–35. Ambitieuze amateurs halen 45–55, topduursporters boven 70."
+      },
+      "trainerEast": {
+        "neighborhood": "München Oost",
+        "title": "Personal trainer München Oost — wetenschappelijke coaching | Valorform",
+        "description": "Personal training in München-Oost: 1-op-1 coaching, geperiodiseerde trainingsplannen en prestatiediagnostiek voor amateurs, hardlopers en voetballers.",
+        "h1": "Personal trainer München Oost — datagedreven 1-op-1 coaching",
+        "intro": "Valorform is jouw personal trainer in München-Oost. Wij combineren sportwetenschappelijke diagnostiek met geperiodiseerde 1-op-1 coaching — meetbare vooruitgang in plaats van standaardschema's.",
+        "faq1q": "Waar train je met Valorform in München-Oost?",
+        "faq1a": "In onze studio aan de Ingeborg-Bachmann-Strasse, 81829 München, buiten in de parken van München-Oost of online via videocoaching.",
+        "faq2q": "Wat kost personal training bij Valorform?",
+        "faq2a": "Personal training start vanaf € 75 per sessie, met daarnaast geperiodiseerde maandpakketten en elite-pakketten inclusief diagnostiek.",
+        "faq3q": "Kan ik als beginner meteen starten?",
+        "faq3a": "Ja. Elk plan wordt afgestemd op jouw huidige niveau, ervaring en doelen."
+      }
+    },
+    "servicesTitle": "Onze belangrijkste diensten in {{location}}",
+    "servicesIntro": "Atletiektraining, voetbaltraining en sportvoeding — in {{location}} en overal binnen een straal van 20 km rond Oost-München. Zoek je “personal trainer bij mij in de buurt” of “voetbaltraining {{location}}”? Dan ben je hier goed.",
+    "servicesCta": "Bekijk dienst",
+    "svcAthletic": "Atletiektraining in {{location}}: uithoudingsvermogen, kracht, snelheid en looptechniek op basis van geteste VO2max- en lactaatzones.",
+    "svcFootball": "Voetbaltraining in {{location}}: sprint, wendbaarheid, afwerking en herhaald sprintvermogen voor amateurs en ambitieuze spelers.",
+    "svcNutrition": "Sportvoeding in {{location}}: energie-inname, lichaamsrecompositie en herstel afgestemd op je trainingsbelasting.",
+    "radiusNote": "Persoonlijke coaching in Oost-München en de omliggende gemeenten binnen ongeveer 20 km — waaronder Trudering, Riem, Haar, Vaterstetten, Ottobrunn, Kirchheim en Poing."
+  },
+  "blog": {
+    "metaTitle": "Trainings- en voedingsgidsen | Valorform München",
+    "metaDescription": "Wetenschappelijk onderbouwde gidsen over VO2max, lactaatdrempeltraining en sportvoeding van de coaches van Valorform in München.",
+    "heading": "Gidsen & trainingskennis",
+    "intro": "Praktische, wetenschappelijk onderbouwde artikelen over prestatiediagnostiek, duurtraining en sportvoeding — geschreven door de coaches die de tests uitvoeren.",
+    "categoriesTitle": "Categorieën",
+    "allArticles": "Alle artikelen",
+    "popularTitle": "Populaire artikelen",
+    "servicesTitle": "Gerelateerde diensten",
+    "readMore": "Lees de gids",
+    "readingTime": "{{minutes}} min leestijd",
+    "shareTitle": "Deel dit artikel",
+    "shareOn": "Deel op {{network}}",
+    "relatedTitle": "Gerelateerde artikelen",
+    "recommendedTitle": "Aanbevolen bronnen",
+    "navLabel": "Gidsen",
+    "categories": {
+      "performance": "Prestatie",
+      "diagnostics": "Diagnostiek",
+      "nutrition": "Voeding",
+      "general": "Algemeen"
+    }
+  },
+  "tools": {
+    "yourData": "Jouw gegevens",
+    "yourResult": "Jouw resultaat",
+    "howItWorks": "Hoe deze calculator werkt",
+    "ctaTitle": "Maak van cijfers een trainingsplan",
+    "ctaBody": "Een calculator geeft een startpunt. Een test geeft de waarheid. Boek een Valorform-analyse in München of online en krijg een plan op basis van je eigen data.",
+    "ctaPrimary": "Bekijk trainingsplannen",
+    "ctaSecondary": "Praat met een coach",
+    "relatedServices": "Gerelateerde diensten",
+    "relatedArticles": "Gerelateerde artikelen",
+    "otherTools": "Andere tools",
+    "allArticles": "Alle artikelen",
+    "categories": {
+      "nutrition": "Voedingstools",
+      "performance": "Prestatietools",
+      "body": "Lichaamssamenstelling"
+    },
+    "fields": {
+      "age": "Leeftijd",
+      "gender": "Geslacht",
+      "weight": "Lichaamsgewicht",
+      "sessions": "Trainingen",
+      "goal": "Doel",
+      "temperature": "Temperatuur",
+      "duration": "Duur van de sessie",
+      "rpe": "RPE van de sessie",
+      "weeklySessions": "Trainingen per week",
+      "t5": "Tijd op 5 m",
+      "t10": "Tijd op 10 m",
+      "t20": "Tijd op 20 m",
+      "t30": "Tijd op 30 m",
+      "t40": "Tijd op 40 m",
+      "height": "Lengte",
+      "waist": "Tailleomtrek",
+      "neck": "Nekomtrek",
+      "hip": "Heupomtrek (vrouwen)",
+      "restingHr": "Rusthartslag",
+      "cooperDistance": "Cooper-testafstand (12 min)",
+      "weightLifted": "Getild gewicht",
+      "reps": "Herhalingen"
+    },
+    "options": {
+      "male": "Man",
+      "female": "Vrouw",
+      "maintain": "Behouden",
+      "gain": "Spieren opbouwen",
+      "lose": "Vet verliezen"
+    },
+    "results": {
+      "dailyProtein": "Eiwit per dag",
+      "perKg": "Per kilo lichaamsgewicht",
+      "perMeal": "Per maaltijd (4 maaltijden)",
+      "postTraining": "Na de training",
+      "dailyFluid": "Vocht per dag",
+      "duringTraining": "Tijdens de training",
+      "sodium": "Natrium",
+      "perQuarter": "Per 15 minuten",
+      "avgSpeed": "Gemiddelde snelheid over 40 m",
+      "topSpeed": "Topsnelheid (30-40 m)",
+      "accelSpeed": "Versnelling (0-10 m)",
+      "accelIndex": "Versnellingsindex",
+      "sessionLoad": "Belasting van de sessie",
+      "weeklyLoad": "Weekbelasting",
+      "monotony": "Monotonie",
+      "recoveryHours": "Hersteltijd",
+      "maintenanceKcal": "Onderhoudscalorieën",
+      "targetKcal": "Doelcalorieën",
+      "proteinG": "Eiwit",
+      "carbsG": "Koolhydraten",
+      "fatG": "Vet",
+      "bmi": "BMI",
+      "healthyMin": "Gezond gewicht vanaf",
+      "healthyMax": "Gezond gewicht tot",
+      "bodyFat": "Lichaamsvet",
+      "fatMass": "Vetmassa",
+      "leanMass": "Vetvrije massa",
+      "vo2max": "Geschatte VO2 max",
+      "vo2Cooper": "Uit Cooper-test",
+      "vo2Hr": "Uit hartslag",
+      "estMaxHr": "Geschatte maximale hartslag",
+      "zone1": "Zone 1 — herstel",
+      "zone2": "Zone 2 — aerobe basis",
+      "zone3": "Zone 3 — tempo",
+      "zone4": "Zone 4 — drempel",
+      "zone5": "Zone 5 — VO2 max",
+      "oneRm": "Geschatte 1RM",
+      "load90": "90% — krachtwerk",
+      "load80": "80% — hypertrofie",
+      "load70": "70% — snelkracht"
+    },
+    "serviceNames": {
+      "nutrition": "Sportvoeding",
+      "fat-analysis": "Lichaamssamenstellingsanalyse",
+      "performance-diagnostic": "Prestatiediagnostiek",
+      "football-training": "Individuele voetbaltraining",
+      "gym-training": "Kracht- en gymtraining",
+      "vo2-max": "VO2 max-test",
+      "lactate-test": "Lactaatdrempeltest",
+      "evaluation": "Prestatie-evaluatie",
+      "full-body-weight": "Full body krachttraining",
+      "psychology": "Sportpsychologie"
+    },
+    "hub": {
+      "heading": "Tools & Bronnen",
+      "metaTitle": "Gratis calculators voor voetbal en atletiektraining | Valorform",
+      "metaDescription": "Gratis calculators voor voetbal en atletiek: eiwit, hydratatie, sprintsnelheid en trainingsbelasting. Gemaakt door de coaches van Valorform in München.",
+      "intro": "Gratis calculators voor voetballers, atleten en coaches. Elke tool gebruikt dezelfde cijfers als onze analyses in München. Vul je gegevens in, lees het resultaat en zie wat het betekent voor je training.",
+      "whyTitle": "Waarom we deze tools maakten",
+      "whyBody": "De meeste atleten trainen op gevoel. Gevoel bij eiwit. Gevoel bij hoe zwaar een sessie echt was. Deze tools vervangen het gevoel door een getal. Ze zijn geen labtest en geen medisch advies. Ze geven een verstandig startpunt en een manier om verandering te volgen. Wil je de echte waarden, boek dan een analyse — dan meten we ze goed."
+    },
+    "items": {
+      "protein-calculator": {
+        "name": "Eiwitcalculator",
+        "tagline": "Bepaal je dagelijkse eiwitdoel en de verdeling over de dag.",
+        "metaTitle": "Eiwitcalculator voor voetballers | Valorform",
+        "metaDescription": "Bereken je dagelijkse eiwitbehoefte op basis van gewicht, trainingsbelasting en doel. Gratis calculator met verdeling per maaltijd.",
+        "h1": "Eiwitcalculator voor atleten",
+        "intro": "Vul je gewicht, trainingsfrequentie en doel in. Je krijgt een dagdoel, een verdeling per maaltijd en een hoeveelheid na de training.",
+        "explanation": "Eiwitbehoefte schaalt met lichaamsgewicht, niet met bordgrootte. Onderzoek bij getrainde atleten komt uit tussen 1,6 en 2,2 gram per kilo per dag. Wij gebruiken 1,6 g/kg om te behouden, 2,0 g/kg om spieren op te bouwen en 2,2 g/kg tijdens vetverlies, omdat eiwit spieren beschermt in een calorietekort. Wie vijf keer per week of vaker traint, krijgt een kleine opslag. Atleten boven de 40 ook.\n\nVerdeel het. Vier porties van 0,4 g/kg werken beter dan één grote avondmaaltijd. Neem een portie binnen twee uur na de training. Eerst echte voeding: melk, eieren, vlees, vis, tofu, bonen en linzen. Een shake is gemak, geen verplichting.",
+        "advice": {
+          "maintain": "Dit doel houdt je spiermassa in stand tijdens het trainen. Haal het ook op rustdagen — herstel neemt geen vrij.",
+          "gain": "Voor spieropbouw heb je ook een klein calorieoverschot en progressieve krachttraining nodig. Eiwit alleen is niet genoeg.",
+          "lose": "Meer eiwit beschermt spieren tijdens vetverlies. Blijf krachttrainen en verlaag calorieën geleidelijk."
+        },
+        "faq": [
+          {
+            "q": "Hoeveel eiwit heeft een voetballer per dag nodig?",
+            "a": "De meeste voetballers doen het goed op 1,6 tot 2,2 gram per kilo lichaamsgewicht per dag. Een speler van 70 kg zit tussen 112 en 154 gram."
+          },
+          {
+            "q": "Is te veel eiwit schadelijk?",
+            "a": "Bij gezonde atleten laat onderzoek tot ongeveer 2,5 g/kg geen schade zien. Heel hoge innames verdringen vooral koolhydraten, je wedstrijdbrandstof. Bij nierproblemen eerst een arts raadplegen."
+          },
+          {
+            "q": "Heb ik een eiwitshake nodig?",
+            "a": "Nee. Een shake is handig na de training of op een drukke dag. Melk, eieren, kip, vis of linzen doen hetzelfde."
+          },
+          {
+            "q": "Wanneer moet ik eiwit eten rond de training?",
+            "a": "Binnen ongeveer twee uur na afloop. Zo'n 0,4 g per kilo lichaamsgewicht in die maaltijd is genoeg om herstel op gang te brengen."
+          }
+        ]
+      },
+      "hydration-calculator": {
+        "name": "Hydratatiecalculator",
+        "tagline": "Dagelijkse vochtbehoefte plus drinkplan voor training en wedstrijd.",
+        "metaTitle": "Hydratatiecalculator voor atleten | Valorform",
+        "metaDescription": "Bereken je dagelijkse vochtbehoefte op basis van gewicht, temperatuur en trainingsduur, inclusief natriumadvies voor voetbal.",
+        "h1": "Dagelijkse hydratatiecalculator",
+        "intro": "Vul gewicht, temperatuur en trainingsduur in. Je krijgt een dagdoel, een hoeveelheid tijdens de sessie en een natriumadvies.",
+        "explanation": "De basisbehoefte ligt rond 35 ml per kilo lichaamsgewicht per dag. Training voegt ongeveer 600 ml per uur zweetverlies toe en hitte verhoogt dat verder. Deze calculator telt 40 ml op per graad boven 20°C.\n\nTwee procent gewichtsverlies door vocht vertraagt meetbaar je sprintsnelheid en vertroebelt beslissingen laat in de wedstrijd. Voor 70 kg is dat maar 1,4 liter. Drink volgens plan, niet op dorst. Neem 150 tot 250 ml per 15 minuten tijdens zware sessies.\n\nNatrium telt net zo zwaar als water. Zweet bevat 500 tot 1500 mg natrium per liter. Alleen water in de hitte kan leiden tot zouttekort en toch kramp. Gebruik een elektrolytendrank bij sessies boven 60 minuten of in echte hitte.",
+        "advice": {
+          "hot": "Start in de hitte al goed gehydrateerd, drink bij elke onderbreking en voeg elektrolyten toe. Weeg je voor en na om je echte zweetverlies te kennen.",
+          "cold": "Kou dempt dorst, maar onder je kleding zweet je nog steeds. Blijf drinken.",
+          "normal": "Verdeel je inname over de dag. Lichtgele urine is een goede praktische check."
+        },
+        "faq": [
+          {
+            "q": "Hoeveel moet een voetballer drinken op wedstrijddag?",
+            "a": "Start gehydrateerd, drink waar mogelijk 150 tot 250 ml per 15 minuten spel en vul daarna 150% van het verloren gewicht aan. 1 kg verlies is ongeveer 1,5 liter."
+          },
+          {
+            "q": "Heb ik elektrolyten nodig of is water genoeg?",
+            "a": "Water volstaat bij rustige sessies onder een uur. Daarboven of in de hitte voeg je natrium toe. Late kramp is vaak een zout- en vermoeidheidsprobleem."
+          },
+          {
+            "q": "Kan ik te veel drinken?",
+            "a": "Ja. Veel meer drinken dan je zweet verdunt het natrium in je bloed en is gevaarlijk. Gebruik het doel als bovengrens."
+          },
+          {
+            "q": "Hoe meet ik mijn eigen zweetverlies?",
+            "a": "Weeg jezelf zonder kleding voor en na een sessie en noteer wat je dronk. Gewichtsverlies plus gedronken vocht is je zweetverlies."
+          }
+        ]
+      },
+      "sprint-speed-calculator": {
+        "name": "Sprintsnelheidcalculator",
+        "tagline": "Zet 5-40 m tussentijden om in snelheid, topsnelheid en profiel.",
+        "metaTitle": "Sprintcalculator (5-40 m tussentijden) | Valorform",
+        "metaDescription": "Vul je tijden op 5, 10, 20, 30 en 40 m in voor gemiddelde snelheid, topsnelheid en je versnellingsprofiel voor voetbal.",
+        "h1": "Sprint- en versnellingscalculator",
+        "intro": "Vul je tussentijden op 5, 10, 20, 30 en 40 meter in. Je krijgt gemiddelde snelheid, geschatte topsnelheid en je profiel.",
+        "explanation": "Voetbal bestaat uit korte versnellingen. De meeste sprints in een wedstrijd zijn korter dan 20 meter, dus versnelling telt voor de meeste spelers zwaarder dan pure topsnelheid. Deze tool scheidt beide.\n\nGemiddelde snelheid komt uit je volledige 40 m tijd. Topsnelheid wordt geschat uit het vliegende deel van 30 naar 40 meter. De versnellingsindex vergelijkt je snelheid over 0-10 m met je topsnelheid. Een hoge index betekent een snelle start met weinig eindsnelheid. Een lage index betekent een sterk einde met een trage eerste stap.\n\nVersnelling reageert op kracht: zware squats, hip thrusts, sledepushes en korte starts over 10 tot 20 meter. Topsnelheid reageert op volledige sprints met volledige rust. Kwaliteit gaat boven volume: vijf tot acht sprints met drie minuten rust verslaan twintig vermoeide herhalingen.",
+        "advice": {
+          "accelDominant": "Je start goed, maar je eindsnelheid blijft achter. Voeg maximale sprints van 30-40 m met volledige rust toe en werk aan looptechniek.",
+          "speedDominant": "Je hebt een sterke topsnelheid maar een trage eerste stap. Zet in op zware krachttraining en starts over 10 m vanuit stilstand.",
+          "balanced": "Versnelling en topsnelheid zijn goed in balans. Houd beide in de week en voeg richtingsveranderingen toe."
+        },
+        "faq": [
+          {
+            "q": "Wat is een goede 10 m sprinttijd in het voetbal?",
+            "a": "Mannelijke academiespelers op seniorenniveau lopen meestal 1,65 tot 1,85 seconden over 10 m vanuit stilstand. Jongere spelers zijn trager en verbeteren met rijping en training."
+          },
+          {
+            "q": "Hoe word ik sneller in het voetbal?",
+            "a": "Twee dingen: word sterker en sprint elke week echt maximaal. Kracht stuurt de eerste drie passen, volle sprints met lange rust sturen topsnelheid."
+          },
+          {
+            "q": "Zijn handgeklokte tijden nauwkeurig?",
+            "a": "Handklokken leest doorgaans 0,2 tot 0,3 seconde sneller dan fotocellen. Gebruik altijd dezelfde methode."
+          },
+          {
+            "q": "Hoe vaak moet ik sprinttraining doen?",
+            "a": "Twee keer per week is voor de meeste spelers genoeg — kort, fris en niet vlak bij zware wedstrijddagen."
+          }
+        ]
+      },
+      "training-load-calculator": {
+        "name": "Trainingsbelastingcalculator",
+        "tagline": "Sessiebelasting, weekbelasting en hoe lang je moet herstellen.",
+        "metaTitle": "Trainingsbelastingcalculator (session RPE) | Valorform",
+        "metaDescription": "Bereken sessie- en weekbelasting uit duur en RPE. Begrijp monotonie, herstelbehoefte en blessurerisico met deze gratis tool.",
+        "h1": "Trainingsbelastingcalculator",
+        "intro": "Vul de duur in, hoe zwaar het voelde op een schaal van 1 tot 10 en hoe vaak je traint. Je krijgt sessiebelasting, weekbelasting en hersteltijd.",
+        "explanation": "Session RPE-belasting is simpelweg de duur in minuten maal je ervaren inspanning van 1 tot 10. Het is de meest gebruikte maat in teamsport omdat er geen apparatuur voor nodig is en het goed samenloopt met GPS-data.\n\nEen sessie van 90 minuten op RPE 7 geeft 630 arbitraire eenheden. Weekbelasting is de som. Niet één groot getal telt, maar hoe het getal verandert. Sprongen van meer dan ongeveer 30% per week hangen samen met meer spierblessures.\n\nMonotonie beschrijft hoe gelijk je dagen zijn. Zwaar, zwaar, zwaar is slechter dan zwaar, licht, zwaar bij dezelfde som. Plan lichte dagen bewust in. Beoordeel de sessie 30 minuten na afloop, niet tijdens.",
+        "advice": {
+          "high": "Dit was een zware sessie. Neem volledige 48 uur tot de volgende intensieve dag en let vandaag op slaap, eten en drinken.",
+          "moderate": "Een degelijke sessie. 24 uur is prima als je goed eet en slaapt.",
+          "low": "Een lichte sessie. Juist zulke dagen houden je zware dagen zwaar."
+        },
+        "faq": [
+          {
+            "q": "Wat is session RPE?",
+            "a": "De ervaren inspanning van de hele sessie op een schaal van 1 tot 10, vermenigvuldigd met de duur in minuten. Eén getal voor de belasting."
+          },
+          {
+            "q": "Hoeveel mag de weekbelasting stijgen?",
+            "a": "In de praktijk blijft de stijging onder ongeveer 10-30%. Grote plotselinge sprongen, zeker na een pauze, zijn het patroon dat met blessures samenhangt."
+          },
+          {
+            "q": "Wat betekent monotonie?",
+            "a": "Hoe gelijk je dagelijkse belasting over de week is. Hoge monotonie bij hoge belasting hangt samen met ziekte en overbelasting."
+          },
+          {
+            "q": "Wanneer beoordeel ik een sessie?",
+            "a": "Ongeveer 30 minuten na afloop. Beoordelen tijdens de sessie weerspiegelt alleen het zwaarste moment."
+          }
+        ]
+      },
+      "calorie-macro-calculator": {
+        "name": "Calorie- en macrocalculator",
+        "tagline": "Dagelijkse calorieën plus verdeling over eiwit, koolhydraten en vet voor jouw doel.",
+        "metaTitle": "Calorie- en macrocalculator voor sporters | Valorform",
+        "metaDescription": "Bereken je dagelijkse calorieën en macro's op basis van gewicht, lengte, leeftijd en trainingsbelasting.",
+        "h1": "Calorie- en macrocalculator",
+        "intro": "Vul je lichaamsgegevens, trainingsfrequentie en doel in. Je krijgt onderhoudscalorieën, een doelinname en een macroverdeling.",
+        "explanation": "Onderhoudscalorieën komen uit de Mifflin-St Jeor-formule, vermenigvuldigd met een activiteitsfactor die stijgt met het aantal sessies per week. Vanaf vier sessies per week loopt die factor duidelijk op.\n\nEiwit stellen we in per kilo lichaamsgewicht, vet beschermt je hormoonhuishouding en koolhydraten vullen de rest. Bij voetballers houden koolhydraten de sprintkwaliteit in de laatste twintig minuten overeind, dus schrap ze niet als eerste.",
+        "advice": {
+          "maintain": "Houd je inname stabiel en beoordeel voortgang op prestatie en weektrend, niet op losse dagen.",
+          "gain": "Een overschot van ongeveer 350 kcal ondersteunt spiergroei zonder onnodig vet. Combineer het met progressieve krachttraining.",
+          "lose": "Een tekort van rond 450 kcal is genoeg. Houd eiwit hoog en koolhydraten rond je training."
+        },
+        "faq": [
+          {
+            "q": "Hoe nauwkeurig zijn berekende calorieën?",
+            "a": "Het is een startpunt met circa 10% marge. Volg twee weken gewicht en prestatie en pas dan met 200 kcal aan."
+          },
+          {
+            "q": "Moet ik elke dag hetzelfde eten?",
+            "a": "Stem inname af op belasting: meer koolhydraten op wedstrijd- en zware trainingsdagen, iets minder op rustdagen."
+          },
+          {
+            "q": "Moet ik altijd blijven tellen?",
+            "a": "Nee. Tel lang genoeg om je porties te leren kennen en werk daarna met structuur en gewoontes."
+          }
+        ]
+      },
+      "bmi-calculator": {
+        "name": "BMI-calculator",
+        "tagline": "Body-mass-index plus het gezonde gewichtsbereik voor jouw lengte.",
+        "metaTitle": "BMI-calculator voor sporters | Valorform München",
+        "metaDescription": "Bereken je BMI en gezonde gewichtsbereik en lees waarom sporters lichaamssamenstelling nodig hebben in plaats van alleen BMI.",
+        "h1": "BMI-calculator",
+        "intro": "Vul lengte en gewicht in. Je krijgt je BMI en het gewichtsbereik dat voor jouw lengte in de gezonde band valt.",
+        "explanation": "BMI is een screeningsgetal, geen diagnose. Het deelt gewicht door lengte in het kwadraat en weet niets over hoeveel daarvan spiermassa is.\n\nGespierde voetballers belanden vaak in de categorie overgewicht terwijl hun vetpercentage laag is. Daarom combineren we BMI altijd met een meting van de lichaamssamenstelling.",
+        "advice": {
+          "normal": "Je zit in de gezonde band. Controleer met lichaamssamenstelling hoe spier en vet verdeeld zijn.",
+          "high": "Een hogere BMI kan extra spier of extra vet betekenen. Meet eerst je lichaamssamenstelling.",
+          "low": "Een lage BMI bij sporters wijst vaak op te weinig energie-inname. Toets die eerst aan je belasting."
+        },
+        "faq": [
+          {
+            "q": "Is BMI nuttig voor voetballers?",
+            "a": "Alleen als ruwe indicatie. Twee spelers met dezelfde BMI kunnen tien procentpunt in vetpercentage verschillen."
+          },
+          {
+            "q": "Wat kan ik beter gebruiken?",
+            "a": "Analyse van de lichaamssamenstelling: vetmassa, vetvrije massa en omtrekken in de tijd."
+          },
+          {
+            "q": "Hoe vaak meten?",
+            "a": "Elke acht tot twaalf weken onder dezelfde omstandigheden is genoeg voor een echte trend."
+          }
+        ]
+      },
+      "body-fat-calculator": {
+        "name": "Vetpercentage-calculator",
+        "tagline": "Schat vetpercentage, vetmassa en vetvrije massa op basis van omtrekmetingen.",
+        "metaTitle": "Vetpercentage-calculator | Valorform München",
+        "metaDescription": "Schat vetpercentage, vetmassa en vetvrije massa met de omtrekmethode van de US Navy. Gratis calculator voor sporters.",
+        "h1": "Vetpercentage-calculator",
+        "intro": "Meet taille, nek en lengte met een meetlint. Vrouwen voegen de heupomtrek toe. Je krijgt een geschat vetpercentage en de verdeling tussen vet en vetvrije massa.",
+        "explanation": "De calculator gebruikt de omtrekformule van de US Navy. De afwijking ten opzichte van laboratoriummethoden is ongeveer drie procentpunt, genoeg om de richting te volgen.\n\nVoor sporters telt vooral de vetvrije massa. Daalt het vetpercentage terwijl de vetvrije massa gelijk blijft, dan werkt het plan. Dalen ze allebei, dan eet je te weinig.",
+        "advice": {
+          "normal": "Je zit in een normaal sportief bereik. Blijf vetvrije massa volgen, niet alleen het percentage.",
+          "high": "Werk met een klein calorietekort en veel eiwit terwijl de trainingskwaliteit gelijk blijft.",
+          "low": "Een zeer laag vetpercentage beïnvloedt hormonen, herstel en blessurerisico. Laat dit beoordelen voordat je verder zakt."
+        },
+        "faq": [
+          {
+            "q": "Hoe nauwkeurig is de meetlintmethode?",
+            "a": "Circa drie procentpunt, maar zeer consistent als je steeds op dezelfde plek en hetzelfde tijdstip meet."
+          },
+          {
+            "q": "Waar meet ik de taille?",
+            "a": "Vrouwen op het smalste punt, mannen ter hoogte van de navel, ontspannen en zonder het lint strak te trekken."
+          },
+          {
+            "q": "Welk vetpercentage hebben voetballers?",
+            "a": "Mannelijke veldspelers zitten meestal tussen 8 en 14%, vrouwen tussen 16 en 24%, met individuele verschillen."
+          }
+        ]
+      },
+      "vo2-max-calculator": {
+        "name": "VO2 max-calculator",
+        "tagline": "Schat je VO2 max uit een Cooper-test en je rusthartslag.",
+        "metaTitle": "VO2 max-calculator — Cooper-testschatting | Valorform",
+        "metaDescription": "Schat je VO2 max uit een 12 minuten durende Cooper-test en je rusthartslag en vergelijk met labtesten in München.",
+        "h1": "VO2 max-calculator",
+        "intro": "Loop 12 minuten zo ver mogelijk, vul afstand, leeftijd en rusthartslag in. Je krijgt twee onafhankelijke VO2 max-schattingen en het gemiddelde.",
+        "explanation": "De Cooper-schatting komt uit je afstand in 12 minuten, de hartslagschatting uit de verhouding tussen maximale en rusthartslag. Grote verschillen betekenen meestal een slecht ingedeeld tempo of een slecht gemeten rusthartslag.\n\nEen schatting geeft de orde van grootte. Een spiro-ergometrie in het lab geeft je echte maximum, je drempels en exacte trainingszones. Gebruik de calculator voor de trend en de labtest voor je plan.",
+        "advice": {
+          "high": "Sterke aerobe basis. Vooruitgang komt nu uit drempel- en VO2 max-intervallen, niet uit meer rustig volume.",
+          "normal": "Degelijk middengebied. Voeg wekelijks één drempel- en één intervaltraining toe en hertest na acht weken.",
+          "low": "Bouw eerst rustig aeroob volume op. De eerste winst komt vooral uit consistente zone 2."
+        },
+        "faq": [
+          {
+            "q": "Hoe voer ik een Cooper-test goed uit?",
+            "a": "Warm op, loop op een baan of vlakke ronde, houd gelijkmatig tempo en noteer de afstand na exact 12 minuten."
+          },
+          {
+            "q": "Hoe nauwkeurig is de schatting?",
+            "a": "Ongeveer 10 tot 15% afwijking van een labwaarde, maar betrouwbaar om je eigen progressie te volgen."
+          },
+          {
+            "q": "Waarom een VO2 max-test in het lab?",
+            "a": "Omdat die gasuitwisseling direct meet en drempels en trainingszones geeft die een schatting niet kan leveren."
+          }
+        ]
+      },
+      "heart-rate-zones-calculator": {
+        "name": "Hartslagzone-calculator",
+        "tagline": "Vijf trainingszones berekend uit je leeftijd en rusthartslag.",
+        "metaTitle": "Hartslagzone-calculator (Karvonen) | Valorform",
+        "metaDescription": "Bereken je vijf hartslagzones met de Karvonen-methode op basis van hartslagreserve. Gratis tool voor voetballers en duursporters.",
+        "h1": "Hartslagzone-calculator",
+        "intro": "Vul je leeftijd en rusthartslag in. Je krijgt vijf trainingszones op basis van hartslagreserve, individueler dan een simpel percentage van je maximum.",
+        "explanation": "De Karvonen-methode rekent met hartslagreserve: het verschil tussen rust- en maximale hartslag. Daardoor passen de zones bij jouw huidige conditie in plaats van bij een algemene tabel.\n\nHet grootste deel van je week hoort in zone 1 en 2. Drempelwerk in zone 4 en intervallen in zone 5 zijn krachtig, maar twee zware sessies per week is meestal het plafond.",
+        "advice": {
+          "high": "Een lage rusthartslag wijst op een goede aerobe basis. Blijf polariseren: vooral rustig, af en toe zeer hard.",
+          "normal": "Normaal bereik. Bouw zone 2-volume op en voeg wekelijks één drempeltraining toe.",
+          "low": "Een hoge rusthartslag kan duiden op vermoeidheid, ziekte of stress. Meet opnieuw op een rustige ochtend."
+        },
+        "faq": [
+          {
+            "q": "Geschatte of gemeten maximale hartslag?",
+            "a": "Gemeten is beter. Een labtest of begeleide maximaaltest geeft veel nauwkeurigere zones dan een leeftijdsformule."
+          },
+          {
+            "q": "Hoeveel tijd in zone 2?",
+            "a": "Voor de meeste sporters 70 tot 80% van de wekelijkse trainingstijd, ook voor voetballers in de voorbereiding."
+          },
+          {
+            "q": "Waarom toont mijn horloge andere zones?",
+            "a": "De meeste horloges gebruiken een percentage van het geschatte maximum in plaats van hartslagreserve."
+          }
+        ]
+      },
+      "one-rep-max-calculator": {
+        "name": "1RM-calculator",
+        "tagline": "Schat je one rep max en de trainingsbelastingen voor kracht, hypertrofie en snelheid.",
+        "metaTitle": "1RM-calculator met trainingsbelastingen | Valorform",
+        "metaDescription": "Schat je one rep max uit een submaximale set en krijg exacte belastingen voor kracht, hypertrofie en snelkracht.",
+        "h1": "1RM-calculator",
+        "intro": "Vul het getilde gewicht in en het aantal schone herhalingen. Je krijgt een geschatte one rep max plus de belastingen op 90, 80 en 70 procent.",
+        "explanation": "De schatting gebruikt de Epley-formule. Die is het nauwkeurigst tussen twee en acht herhalingen; boven de tien herhalingen schuift het getal weg omdat uithoudingsvermogen gaat domineren.\n\nGebruik de percentages om blokken te plannen: maximaalkracht rond 90%, hypertrofie rond 80%, snelkracht rond 70% waar de stangsnelheid hoog blijft. Herbereken elke vier tot zes weken in plaats van vaak een echte max te testen.",
+        "advice": {
+          "high": "Een set met weinig herhalingen geeft de nauwkeurigste schatting. Plan daarmee je volgende krachtblok.",
+          "normal": "Drie tot acht herhalingen is ideaal voor de schatting. Deze belastingen zijn betrouwbaar om mee te plannen.",
+          "low": "Boven tien herhalingen overschat de formule. Test opnieuw met een zware set van drie tot vijf herhalingen."
+        },
+        "faq": [
+          {
+            "q": "Is schatten veiliger dan een echte 1RM-test?",
+            "a": "Ja, zeker bij jeugdspelers. Een submaximale set geeft veel minder technisch en blessurerisico."
+          },
+          {
+            "q": "Hoe vaak herberekenen?",
+            "a": "Elke vier tot zes weken, of zodra je werksets duidelijk lichter voelen."
+          },
+          {
+            "q": "Werkt het voor elke oefening?",
+            "a": "Goed voor squat, bankdrukken, deadlift en press. Minder betrouwbaar voor explosieve lifts zoals de power clean."
+          }
+        ]
+      }
+    },
+    "relatedToolsTitle": "Gratis calculators bij deze dienst",
+    "relatedToolsBody": "Reken je waarden zelf door vóór je eerste sessie.",
+    "seeAll": "Bekijk alle tools & calculators"
+  },
+  "htmlSitemap": {
+    "title": "Sitemap — alle pagina's | Valorform München",
+    "description": "Bekijk alle pagina's van Valorform: voetbal- en atletische training, personal training, voedingscoaching, prestatiediagnostiek, calculators, gidsen en locaties in München.",
+    "heading": "Sitemap",
+    "h1": "Sitemap — alle pagina's van Valorform",
+    "intro": "Een volledig overzicht van onze pagina's over voetbaltraining, atletische training, personal training en voedingscoaching, plus calculators, gidsen en locaties in München.",
+    "groups": {
+      "main": "Hoofdpagina's",
+      "programmes": "Programma's",
+      "services": "Diensten",
+      "tools": "Tools & calculators",
+      "guides": "Gidsen & artikelen",
+      "local": "München & omgeving",
+      "legal": "Bedrijf & juridisch"
+    },
+    "labels": {
+      "home": "Home — personal training & performance coaching München",
+      "expertise": "Diensten & expertisegebieden",
+      "plans": "Coachingpakketten & prijzen",
+      "reviews": "Casestudy's & klantreviews",
+      "blog": "Kennisbank — training & voeding",
+      "catFootball": "Voetbaltrainingspakketten",
+      "catAthletic": "Atletische trainingspakketten",
+      "catFitness": "Pakketten voor fitnessliefhebbers",
+      "catElite": "Pakketten voor topsporters",
+      "progFitness": "Programma voor fitnessliefhebbers",
+      "progElite": "Programma voor topsporters",
+      "guideVo2": "VO2 max — de complete gids",
+      "postVo2": "Zo verbeter je je VO2 max",
+      "postLactate": "Lactaatdrempeltraining: LT1 en LT2",
+      "postNutrition": "Sportvoeding voor duursporters",
+      "localMunich": "Personal trainer München",
+      "localTrudering": "Prestatiediagnostiek Trudering",
+      "localRiem": "VO2 max-test Riem",
+      "localEast": "Personal trainer München Oost",
+      "imprint": "Colofon",
+      "terms": "Algemene voorwaarden",
+      "cookies": "Cookiebeleid",
+      "toolsHub": "Tools & calculators"
+    }
+  },
+  "benchmarks": {
+    "hub": {
+      "metaTitle": "Prestatienormen voor voetbal en atletische training | Valorform",
+      "metaDescription": "Gratis prestatienormen voor voetbal en atletische training: sprint, VO2max, sprongkracht, kracht en lichaamssamenstelling per leeftijdsgroep en positie.",
+      "heading": "Normwaarden & prestatiestandaarden",
+      "intro": "Cijfers helpen pas als je weet wat een goed cijfer is. Deze tabellen laten zien welke waarden spelers op elk niveau halen, van jeugd in ontwikkeling tot eliteselecties. Zo zie je waar je nu staat en wat de volgende stap is.",
+      "whyTitle": "Waarom normwaarden belangrijk zijn",
+      "whyBody": "Een testuitslag op zichzelf zegt weinig. Dezelfde 30 m-tijd is sterk voor een O14-speler en traag voor een senior buitenspeler. Normwaarden maken van een getal een beslissing: plan houden, plan wijzigen of in het volgende blok aan een andere eigenschap werken.",
+      "howTitle": "Hoe deze tabellen tot stand kwamen",
+      "howBody": "De waarden komen uit gepubliceerd testonderzoek bij jeugd- en seniorenvoetballers, aangevuld met de data uit onze prestatiediagnostiek in München. Zie ze als richtlijn, niet als oordeel. Testomstandigheden, ondergrond, schoeisel en het moment in het seizoen verschuiven de cijfers."
+    },
+    "categories": {
+      "speed": "Snelheid & wendbaarheid",
+      "endurance": "Uithoudingsvermogen",
+      "power": "Explosiviteit",
+      "strength": "Kracht",
+      "body": "Lichaamssamenstelling"
+    },
+    "levels": {
+      "developing": "In ontwikkeling",
+      "club": "Clubniveau",
+      "regional": "Regionaal",
+      "elite": "Elite"
+    },
+    "groups": {
+      "u12": "O12",
+      "u14": "O14",
+      "u16": "O16",
+      "u18": "O18",
+      "senior": "Senioren"
+    },
+    "positions": {
+      "goalkeeper": "Keeper",
+      "centreBack": "Centrale verdediger",
+      "fullBack": "Vleugelverdediger",
+      "midfielder": "Middenvelder",
+      "winger": "Buitenspeler",
+      "striker": "Spits"
+    },
+    "tables": {
+      "byAge": "Normwaarden per leeftijdsgroep",
+      "byPosition": "Normwaarden per positie"
+    },
+    "labels": {
+      "group": "Leeftijdsgroep",
+      "position": "Positie",
+      "unit": "Eenheid",
+      "higherBetter": "Hoger is beter",
+      "lowerBetter": "Lager is beter",
+      "methodTitle": "Zo verloopt de test",
+      "improveTitle": "Zo verbeter je je score",
+      "faqTitle": "Veelgestelde vragen",
+      "relatedTools": "Bijbehorende rekentools",
+      "relatedServices": "Bijbehorende diensten",
+      "relatedArticles": "Verder lezen",
+      "backToHub": "Alle normwaarden",
+      "toTools": "Probeer de gratis rekentools",
+      "ctaTitle": "Wil je je eigen cijfers?",
+      "ctaBody": "Een prestatiediagnostiek in München meet elke waarde op deze pagina onder gecontroleerde omstandigheden, met een trainingsplan op basis van het resultaat.",
+      "ctaButton": "Prestatiediagnostiek boeken"
+    },
+    "relatedTitle": "Vergelijk jezelf: prestatiestandaarden",
+    "relatedBody": "Bekijk hoe jouw resultaten zich verhouden tot spelers van dezelfde leeftijd en positie.",
+    "seeAll": "Bekijk alle normwaarden",
+    "items": {
+      "10m-sprint-standards": {
+        "name": "10 m sprint normwaarden",
+        "tagline": "Hoe een goed resultaat voor de 10 m sprint eruitziet, per leeftijdsgroep.",
+        "metaTitle": "10 m sprint normwaarden per leeftijd en niveau | Valorform",
+        "metaDescription": "Vergelijk je resultaat voor de 10 m sprint met normen voor ontwikkeling, clubniveau, regionaal en elite. Gratis tabel plus tips om te verbeteren.",
+        "intro": "Deze pagina laat zien hoe de 10 m sprint eruitziet op vier speelniveaus. Zoek je leeftijdsgroep, lees de rij en je hebt een eerlijk beeld van waar je staat. Het onderdeel over verbeteren maakt daar een plan van.",
+        "method": "Twee tijdpoortjes op 10 m afstand, op een droog veld of binnenbaan. Start staand, 30 cm achter het eerste poortje, zonder wiegen of aanloop. Drie pogingen met volledig herstel, de beste tijd telt.",
+        "improve": "De eerste tien meter zijn eerst een krachtprobleem en pas daarna een techniekprobleem. Werk horizontaal: zware slededuws, split squats en hip thrusts bouwen de kracht op. Voeg korte versnellingen van 6 tot 15 m toe op volle intensiteit, volledig hersteld, twee keer per week.",
+        "faq": [
+          {
+            "q": "Hoe nauwkeurig zijn deze normen?",
+            "a": "Het zijn richtlijnen uit gepubliceerd testonderzoek en onze eigen diagnostiek in München. Tussen testopstellingen zit enkele procenten verschil, dus vergelijk altijd met je eigen eerdere meting volgens dezelfde methode."
+          },
+          {
+            "q": "Hoe vaak moet ik hertesten?",
+            "a": "Elke zes tot acht weken. Acceleratie reageert snel op training, maar zakt net zo snel tijdens drukke wedstrijdperiodes."
+          },
+          {
+            "q": "Wat als ik onder de norm voor mijn leeftijd zit?",
+            "a": "Dat is informatie, geen oordeel. Jeugdspelers rijpen in verschillend tempo en één zwakkere eigenschap bepaalt zelden een carrière. Train die eigenschap acht tot twaalf weken gericht en hertest voordat je conclusies trekt."
+          }
+        ]
+      },
+      "30m-sprint-standards": {
+        "name": "30 m sprint normwaarden",
+        "tagline": "Hoe een goed resultaat voor de 30 m sprint eruitziet, per leeftijdsgroep en positie.",
+        "metaTitle": "30 m sprint normwaarden per leeftijd en niveau | Valorform",
+        "metaDescription": "Vergelijk je resultaat voor de 30 m sprint met normen voor ontwikkeling, clubniveau, regionaal en elite per positie. Gratis tabel plus tips om te verbeteren.",
+        "intro": "Deze pagina laat zien hoe de 30 m sprint eruitziet op vier speelniveaus. Zoek je leeftijdsgroep, lees de rij en je hebt een eerlijk beeld van waar je staat. Het onderdeel over verbeteren maakt daar een plan van.",
+        "method": "Tijdpoortjes op 0 en 30 m, staande start, voetbalschoenen op gras of zaalschoenen binnen. Drie keer lopen met drie tot vier minuten rust. Noteer de beste tijd en zo mogelijk ook de 10 m-tussentijd.",
+        "improve": "Tussen 20 en 30 m versnel je niet meer, dan houd je topsnelheid vast. Daarvoor is echt maximaalsnelheidswerk nodig: vliegende sprints van 20 tot 30 m na een aanloop, een tot twee keer per week, altijd fris en nooit aan het eind van een zware training.",
+        "faq": [
+          {
+            "q": "Hoe nauwkeurig zijn deze normen?",
+            "a": "Het zijn richtlijnen uit gepubliceerd testonderzoek en onze eigen diagnostiek in München. Tussen testopstellingen zit enkele procenten verschil, dus vergelijk altijd met je eigen eerdere meting volgens dezelfde methode."
+          },
+          {
+            "q": "Hoe vaak moet ik hertesten?",
+            "a": "Drie tot vier keer per seizoen is genoeg: voorbereiding, midden in het seizoen en na elk snelheidsblok."
+          },
+          {
+            "q": "Wat als ik onder de norm voor mijn leeftijd zit?",
+            "a": "Dat is informatie, geen oordeel. Jeugdspelers rijpen in verschillend tempo en één zwakkere eigenschap bepaalt zelden een carrière. Train die eigenschap acht tot twaalf weken gericht en hertest voordat je conclusies trekt."
+          }
+        ]
+      },
+      "505-agility-standards": {
+        "name": "505 wendbaarheidstest normwaarden",
+        "tagline": "Hoe een goed resultaat voor de 505 richtingsveranderingstest eruitziet, per leeftijdsgroep.",
+        "metaTitle": "505 wendbaarheidstest normwaarden per leeftijd en niveau | Valorform",
+        "metaDescription": "Vergelijk je resultaat voor de 505 richtingsveranderingstest met normen voor ontwikkeling, clubniveau, regionaal en elite. Gratis tabel plus tips om te verbeteren.",
+        "intro": "Deze pagina laat zien hoe de 505 richtingsveranderingstest eruitziet op vier speelniveaus. Zoek je leeftijdsgroep, lees de rij en je hebt een eerlijk beeld van waar je staat. Het onderdeel over verbeteren maakt daar een plan van.",
+        "method": "Sprint 10 m tot het poortje, draai na nog eens 5 m 180 graden op een lijn en sprint terug door het poortje. Alleen de 5 m heen en 5 m terug worden geklokt. Test beide benen; een verschil boven vijf procent verdient aandacht.",
+        "improve": "Een snelle draai vraagt remkracht en een lage lichaamspositie. Train excentrisch met langzaam zakkende split squats en Nordic curls, en oefen daarna afremmen vanuit volle snelheid naar een geplante draai. Kwaliteit boven volume: zes tot tien goede draaien per been is beter dan dertig slordige.",
+        "faq": [
+          {
+            "q": "Hoe nauwkeurig zijn deze normen?",
+            "a": "Het zijn richtlijnen uit gepubliceerd testonderzoek en onze eigen diagnostiek in München. Tussen testopstellingen zit enkele procenten verschil, dus vergelijk altijd met je eigen eerdere meting volgens dezelfde methode."
+          },
+          {
+            "q": "Hoe vaak moet ik hertesten?",
+            "a": "Elke acht weken, en altijd na terugkeer van een enkel- of knieblessure."
+          },
+          {
+            "q": "Wat als ik onder de norm voor mijn leeftijd zit?",
+            "a": "Dat is informatie, geen oordeel. Jeugdspelers rijpen in verschillend tempo en één zwakkere eigenschap bepaalt zelden een carrière. Train die eigenschap acht tot twaalf weken gericht en hertest voordat je conclusies trekt."
+          }
+        ]
+      },
+      "vo2max-standards": {
+        "name": "VO2max normwaarden voor voetballers",
+        "tagline": "Hoe een goed resultaat voor VO2max eruitziet, per leeftijdsgroep en positie.",
+        "metaTitle": "VO2max normwaarden voor voetballers per leeftijd en niveau | Valorform",
+        "metaDescription": "Vergelijk je resultaat voor VO2max met normen voor ontwikkeling, clubniveau, regionaal en elite per positie. Gratis tabel plus tips om te verbeteren.",
+        "intro": "Deze pagina laat zien hoe VO2max eruitziet op vier speelniveaus. Zoek je leeftijdsgroep, lees de rij en je hebt een eerlijk beeld van waar je staat. Het onderdeel over verbeteren maakt daar een plan van.",
+        "method": "Direct gemeten met masker en gasanalyse via een oplopend loopbandprotocol, of geschat uit een veldtest. Directe meting is de referentie; veldschattingen hebben een foutmarge van ongeveer drie tot vijf punten.",
+        "improve": "Twee knoppen bewegen dit getal: veel rustig aeroob volume en korte, harde intervallen dicht bij maximaal. Een werkbare week is één lange rustige duurloop, één sessie met intervallen van vier minuten op ongeveer negentig procent van de maximale hartslag, en de rest van je voetbalbelasting ongewijzigd.",
+        "faq": [
+          {
+            "q": "Hoe nauwkeurig zijn deze normen?",
+            "a": "Het zijn richtlijnen uit gepubliceerd testonderzoek en onze eigen diagnostiek in München. Tussen testopstellingen zit enkele procenten verschil, dus vergelijk altijd met je eigen eerdere meting volgens dezelfde methode."
+          },
+          {
+            "q": "Hoe vaak moet ik hertesten?",
+            "a": "Twee keer per seizoen is ruim voldoende: in de voorbereiding en halverwege het seizoen om het duurblok te controleren."
+          },
+          {
+            "q": "Wat als ik onder de norm voor mijn leeftijd zit?",
+            "a": "Dat is informatie, geen oordeel. Jeugdspelers rijpen in verschillend tempo en één zwakkere eigenschap bepaalt zelden een carrière. Train die eigenschap acht tot twaalf weken gericht en hertest voordat je conclusies trekt."
+          }
+        ]
+      },
+      "yo-yo-test-standards": {
+        "name": "Yo-Yo test normwaarden",
+        "tagline": "Hoe een goed resultaat voor de Yo-Yo IR1-test eruitziet, per leeftijdsgroep.",
+        "metaTitle": "Yo-Yo test normwaarden per leeftijd en niveau | Valorform",
+        "metaDescription": "Vergelijk je resultaat voor de Yo-Yo IR1-test met normen voor ontwikkeling, clubniveau, regionaal en elite. Gratis tabel plus tips om te verbeteren.",
+        "intro": "Deze pagina laat zien hoe de Yo-Yo IR1-test eruitziet op vier speelniveaus. Zoek je leeftijdsgroep, lees de rij en je hebt een eerlijk beeld van waar je staat. Het onderdeel over verbeteren maakt daar een plan van.",
+        "method": "Shuttleloopjes van 2 x 20 m op oplopende snelheid volgens een geluidssignaal, met tien seconden actief herstel ertussen. De test stopt na twee keer de lijn niet halen. De score is de totaal afgelegde afstand.",
+        "improve": "Deze test beloont herhaalde hoge intensiteit, dus train dat ook. Partijvormen op klein veld met korte rust plus intervallen van vijftien seconden hard en vijftien seconden rustig ontwikkelen precies die eigenschap. Eén langere aerobe sessie per week vormt de basis eronder.",
+        "faq": [
+          {
+            "q": "Hoe nauwkeurig zijn deze normen?",
+            "a": "Het zijn richtlijnen uit gepubliceerd testonderzoek en onze eigen diagnostiek in München. Tussen testopstellingen zit enkele procenten verschil, dus vergelijk altijd met je eigen eerdere meting volgens dezelfde methode."
+          },
+          {
+            "q": "Hoe vaak moet ik hertesten?",
+            "a": "Drie keer per seizoen werkt goed: begin voorbereiding, eind voorbereiding en halverwege het seizoen."
+          },
+          {
+            "q": "Wat als ik onder de norm voor mijn leeftijd zit?",
+            "a": "Dat is informatie, geen oordeel. Jeugdspelers rijpen in verschillend tempo en één zwakkere eigenschap bepaalt zelden een carrière. Train die eigenschap acht tot twaalf weken gericht en hertest voordat je conclusies trekt."
+          }
+        ]
+      },
+      "lactate-threshold-standards": {
+        "name": "Lactaatdrempel normwaarden",
+        "tagline": "Hoe een goed resultaat voor de loopsnelheid op de lactaatdrempel eruitziet, per leeftijdsgroep.",
+        "metaTitle": "Lactaatdrempel normwaarden per leeftijd en niveau | Valorform",
+        "metaDescription": "Vergelijk je resultaat voor de loopsnelheid op de lactaatdrempel met normen voor ontwikkeling, clubniveau, regionaal en elite. Gratis tabel plus tips om te verbeteren.",
+        "intro": "Deze pagina laat zien hoe de loopsnelheid op de lactaatdrempel eruitziet op vier speelniveaus. Zoek je leeftijdsgroep, lees de rij en je hebt een eerlijk beeld van waar je staat. Het onderdeel over verbeteren maakt daar een plan van.",
+        "method": "Een staptest op loopband of baan: fasen van drie minuten met oplopende snelheid en na elke fase een kleine bloedafname uit oorlel of vingertop. Weergegeven is de snelheid bij een lactaatwaarde van 4 mmol/l.",
+        "improve": "Drempelsnelheid stijgt door rustig werk net onder de drempel. Twee sessies per week volstaan: twintig tot veertig minuten doorlopen op een tempo dat je een uur volhoudt, of dezelfde tijd verdeeld in blokken van acht tot twaalf minuten.",
+        "faq": [
+          {
+            "q": "Hoe nauwkeurig zijn deze normen?",
+            "a": "Het zijn richtlijnen uit gepubliceerd testonderzoek en onze eigen diagnostiek in München. Tussen testopstellingen zit enkele procenten verschil, dus vergelijk altijd met je eigen eerdere meting volgens dezelfde methode."
+          },
+          {
+            "q": "Hoe vaak moet ik hertesten?",
+            "a": "Elke tien tot twaalf weken, omdat drempelaanpassingen langzaam opbouwen."
+          },
+          {
+            "q": "Wat als ik onder de norm voor mijn leeftijd zit?",
+            "a": "Dat is informatie, geen oordeel. Jeugdspelers rijpen in verschillend tempo en één zwakkere eigenschap bepaalt zelden een carrière. Train die eigenschap acht tot twaalf weken gericht en hertest voordat je conclusies trekt."
+          }
+        ]
+      },
+      "vertical-jump-standards": {
+        "name": "Verticale sprong normwaarden",
+        "tagline": "Hoe een goed resultaat voor de countermovement jump eruitziet, per leeftijdsgroep en positie.",
+        "metaTitle": "Verticale sprong normwaarden per leeftijd en niveau | Valorform",
+        "metaDescription": "Vergelijk je resultaat voor de countermovement jump met normen voor ontwikkeling, clubniveau, regionaal en elite per positie. Gratis tabel plus tips om te verbeteren.",
+        "intro": "Deze pagina laat zien hoe de countermovement jump eruitziet op vier speelniveaus. Zoek je leeftijdsgroep, lees de rij en je hebt een eerlijk beeld van waar je staat. Het onderdeel over verbeteren maakt daar een plan van.",
+        "method": "Countermovement jump met de handen in de zij, gemeten op een sprongmat of met een app via de vluchttijd. Drie pogingen, de beste telt. Gebruik bij elke hertest dezelfde meetmethode.",
+        "improve": "Spronghoogte volgt beenkracht en krachtontwikkelingssnelheid. Twee keer per week squat en trap-bar deadlift voor kracht, aangevuld met plyometrie in laag volume: drie series van vijf sprongen, volledig hersteld, met nadruk op stil landen en hard afzetten.",
+        "faq": [
+          {
+            "q": "Hoe nauwkeurig zijn deze normen?",
+            "a": "Het zijn richtlijnen uit gepubliceerd testonderzoek en onze eigen diagnostiek in München. Tussen testopstellingen zit enkele procenten verschil, dus vergelijk altijd met je eigen eerdere meting volgens dezelfde methode."
+          },
+          {
+            "q": "Hoe vaak moet ik hertesten?",
+            "a": "Maandelijks. Spronghoogte is met een sprongmat ook een bruikbare dagelijkse readiness-check."
+          },
+          {
+            "q": "Wat als ik onder de norm voor mijn leeftijd zit?",
+            "a": "Dat is informatie, geen oordeel. Jeugdspelers rijpen in verschillend tempo en één zwakkere eigenschap bepaalt zelden een carrière. Train die eigenschap acht tot twaalf weken gericht en hertest voordat je conclusies trekt."
+          }
+        ]
+      },
+      "broad-jump-standards": {
+        "name": "Verspringen vanuit stand normwaarden",
+        "tagline": "Hoe een goed resultaat voor het verspringen vanuit stand eruitziet, per leeftijdsgroep.",
+        "metaTitle": "Verspringen vanuit stand normwaarden per leeftijd en niveau | Valorform",
+        "metaDescription": "Vergelijk je resultaat voor het verspringen vanuit stand met normen voor ontwikkeling, clubniveau, regionaal en elite. Gratis tabel plus tips om te verbeteren.",
+        "intro": "Deze pagina laat zien hoe het verspringen vanuit stand eruitziet op vier speelniveaus. Zoek je leeftijdsgroep, lees de rij en je hebt een eerlijk beeld van waar je staat. Het onderdeel over verbeteren maakt daar een plan van.",
+        "method": "Sta achter een lijn met de voeten op schouderbreedte, zwaai de armen en spring zo ver mogelijk naar voren, landend op beide voeten zonder achterover te vallen. Meet van de lijn tot de dichtstbijzijnde hiel. Drie pogingen, beste telt.",
+        "improve": "Dit is horizontale explosiviteit, dezelfde eigenschap die acceleratie aandrijft. Train hip hinges, slededuws en bounding over 15 tot 20 m. Twee korte sessies per week met zes tot acht kwaliteitssprongen volstaan om het getal binnen een blok te verbeteren.",
+        "faq": [
+          {
+            "q": "Hoe nauwkeurig zijn deze normen?",
+            "a": "Het zijn richtlijnen uit gepubliceerd testonderzoek en onze eigen diagnostiek in München. Tussen testopstellingen zit enkele procenten verschil, dus vergelijk altijd met je eigen eerdere meting volgens dezelfde methode."
+          },
+          {
+            "q": "Hoe vaak moet ik hertesten?",
+            "a": "Elke zes tot acht weken. Er is geen materiaal nodig, dus makkelijk te herhalen bij de club."
+          },
+          {
+            "q": "Wat als ik onder de norm voor mijn leeftijd zit?",
+            "a": "Dat is informatie, geen oordeel. Jeugdspelers rijpen in verschillend tempo en één zwakkere eigenschap bepaalt zelden een carrière. Train die eigenschap acht tot twaalf weken gericht en hertest voordat je conclusies trekt."
+          }
+        ]
+      },
+      "squat-strength-standards": {
+        "name": "Squat krachtnormwaarden",
+        "tagline": "Hoe een goed resultaat voor relatieve squatkracht eruitziet, per leeftijdsgroep.",
+        "metaTitle": "Squat krachtnormwaarden per leeftijd en niveau | Valorform",
+        "metaDescription": "Vergelijk je resultaat voor relatieve squatkracht met normen voor ontwikkeling, clubniveau, regionaal en elite. Gratis tabel plus tips om te verbeteren.",
+        "intro": "Deze pagina laat zien hoe relatieve squatkracht eruitziet op vier speelniveaus. Zoek je leeftijdsgroep, lees de rij en je hebt een eerlijk beeld van waar je staat. Het onderdeel over verbeteren maakt daar een plan van.",
+        "method": "De waarden zijn het één-herhalingsmaximum gedeeld door het lichaamsgewicht. Jeugdspelers schatten het maximum beter uit een set van drie tot vijf schone herhalingen dan met een echte maximaalpoging. Diepte minimaal tot parallel, met spotter of veiligheidsbeugels.",
+        "improve": "Kracht groeit door consistent, onspectaculair werk: twee sessies per week, drie tot vijf series van drie tot zes herhalingen, met kleine gewichtsverhogingen als alle herhalingen goed lopen. Techniek en volledig herstel wegen zwaarder dan elke maand een nieuw maximum jagen.",
+        "faq": [
+          {
+            "q": "Hoe nauwkeurig zijn deze normen?",
+            "a": "Het zijn richtlijnen uit gepubliceerd testonderzoek en onze eigen diagnostiek in München. Tussen testopstellingen zit enkele procenten verschil, dus vergelijk altijd met je eigen eerdere meting volgens dezelfde methode."
+          },
+          {
+            "q": "Hoe vaak moet ik hertesten?",
+            "a": "Elke acht tot twaalf weken, aan het eind van een krachtblok."
+          },
+          {
+            "q": "Wat als ik onder de norm voor mijn leeftijd zit?",
+            "a": "Dat is informatie, geen oordeel. Jeugdspelers rijpen in verschillend tempo en één zwakkere eigenschap bepaalt zelden een carrière. Train die eigenschap acht tot twaalf weken gericht en hertest voordat je conclusies trekt."
+          }
+        ]
+      },
+      "bench-press-standards": {
+        "name": "Bankdrukken krachtnormwaarden",
+        "tagline": "Hoe een goed resultaat voor relatieve bankdrukkracht eruitziet, per leeftijdsgroep.",
+        "metaTitle": "Bankdrukken krachtnormwaarden per leeftijd en niveau | Valorform",
+        "metaDescription": "Vergelijk je resultaat voor relatieve bankdrukkracht met normen voor ontwikkeling, clubniveau, regionaal en elite. Gratis tabel plus tips om te verbeteren.",
+        "intro": "Deze pagina laat zien hoe relatieve bankdrukkracht eruitziet op vier speelniveaus. Zoek je leeftijdsgroep, lees de rij en je hebt een eerlijk beeld van waar je staat. Het onderdeel over verbeteren maakt daar een plan van.",
+        "method": "Één-herhalingsmaximum gedeeld door lichaamsgewicht, stang raakt de borst, voeten plat, niet stuiteren. Net als bij de squat schatten jeugdspelers uit een set van drie tot vijf herhalingen.",
+        "improve": "Bovenlichaamskracht helpt bij duels, ingooien en landingscontrole en hoort dus ook bij voetballers in het plan. Twee duwsessies per week, gebalanceerd met evenveel roei- en trekwerk om de schouders gezond te houden.",
+        "faq": [
+          {
+            "q": "Hoe nauwkeurig zijn deze normen?",
+            "a": "Het zijn richtlijnen uit gepubliceerd testonderzoek en onze eigen diagnostiek in München. Tussen testopstellingen zit enkele procenten verschil, dus vergelijk altijd met je eigen eerdere meting volgens dezelfde methode."
+          },
+          {
+            "q": "Hoe vaak moet ik hertesten?",
+            "a": "Elke acht tot twaalf weken, in hetzelfde testblok als je squat-hertest."
+          },
+          {
+            "q": "Wat als ik onder de norm voor mijn leeftijd zit?",
+            "a": "Dat is informatie, geen oordeel. Jeugdspelers rijpen in verschillend tempo en één zwakkere eigenschap bepaalt zelden een carrière. Train die eigenschap acht tot twaalf weken gericht en hertest voordat je conclusies trekt."
+          }
+        ]
+      },
+      "body-fat-standards": {
+        "name": "Vetpercentage normwaarden",
+        "tagline": "Hoe een goed resultaat voor het vetpercentage eruitziet, per leeftijdsgroep.",
+        "metaTitle": "Vetpercentage normwaarden per leeftijd en niveau | Valorform",
+        "metaDescription": "Vergelijk je resultaat voor het vetpercentage met normen voor ontwikkeling, clubniveau, regionaal en elite. Gratis tabel plus tips om te verbeteren.",
+        "intro": "Deze pagina laat zien hoe het vetpercentage eruitziet op vier speelniveaus. Zoek je leeftijdsgroep, lees de rij en je hebt een eerlijk beeld van waar je staat. Het onderdeel over verbeteren maakt daar een plan van.",
+        "method": "Gemeten met een huidplooimeter op dezelfde plekken door dezelfde tester, of met bio-impedantie onder standaardcondities: 's ochtends, nuchter, goed gehydrateerd. De trend over meerdere metingen telt veel zwaarder dan één losse waarde.",
+        "improve": "Lichaamssamenstelling verandert via voeding, niet via extra hardlopen bovenop een volle voetbalweek. Houd de eiwitinname hoog, bouw maaltijden rond onbewerkte producten en werk zo nodig met een klein, vol te houden energietekort. Groeiende jeugdspelers richten zich op genoeg eten, niet op afvallen.",
+        "faq": [
+          {
+            "q": "Hoe nauwkeurig zijn deze normen?",
+            "a": "Het zijn richtlijnen uit gepubliceerd testonderzoek en onze eigen diagnostiek in München. Tussen testopstellingen zit enkele procenten verschil, dus vergelijk altijd met je eigen eerdere meting volgens dezelfde methode."
+          },
+          {
+            "q": "Hoe vaak moet ik hertesten?",
+            "a": "Elke vier tot zes weken, steeds met dezelfde methode en op hetzelfde tijdstip."
+          },
+          {
+            "q": "Wat als ik onder de norm voor mijn leeftijd zit?",
+            "a": "Dat is informatie, geen oordeel. Jeugdspelers rijpen in verschillend tempo en één zwakkere eigenschap bepaalt zelden een carrière. Train die eigenschap acht tot twaalf weken gericht en hertest voordat je conclusies trekt."
+          }
+        ]
+      }
+    }
+  }
+}
