@@ -23,13 +23,6 @@
   status = 301
   force = true
 
-# --- Trailing slash normalization (strip trailing slash) ----------------------
-[[redirects]]
-  from = "https://valorform.com/*/"
-  to = "https://valorform.com/:splat"
-  status = 301
-  force = true
-
 # --- SPA fallback -------------------------------------------------------------
 # React Router owns client-side routing. Any path that doesn't match a real
 # file in dist/ (including the per-route prerendered index.html files

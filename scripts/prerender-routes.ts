@@ -312,7 +312,7 @@ function escapeHtml(v: string) {
 
 const LOCALES = ["en", "de", "pl", "nl"] as const;
 const localeHref = (locale: string | null, path: string) =>
-  `${SITE}${locale ? `/${locale}` : ""}${path === "/" ? "" : path}`;
+  `${SITE}${locale ? `/${locale}` : ""}${path === "/" ? "" : `${path.replace(/\/+$/, "")}/`}`;
 
 function rewriteHead(html: string, route: Route, locale: string | null): string {
   // Canonical points to its own URL (unprefixed for root, locale-prefixed for /en).

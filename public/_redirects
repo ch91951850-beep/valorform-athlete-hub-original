@@ -2,8 +2,5 @@
 # www → apex canonical
 https://www.valorform.com/*   https://valorform.com/:splat   301!
 
-# Strip trailing slash for canonical uniformity
-https://valorform.com/*/   https://valorform.com/:splat   301!
-
 # SPA fallback — React Router handles unknown paths.
 /*    /index.html   200
