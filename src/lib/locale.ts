@@ -26,7 +26,7 @@ export function splitLocalePath(pathname: string): { locale: SupportedLocale | n
 
 /** Builds an absolute, locale-prefixed URL for canonical / hreflang tags. */
 export function localeUrl(locale: SupportedLocale | null, path: string): string {
-  const clean = path === "/" ? "" : `${path.replace(/\/+$/, "")}/`;
+  const clean = path === "/" ? "" : path.replace(/\/+$/, "");
   return `${SITE_URL}${locale ? `/${locale}` : ""}${clean}` || `${SITE_URL}/`;
 }
 
