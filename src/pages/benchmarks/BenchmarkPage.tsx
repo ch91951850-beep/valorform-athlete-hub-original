@@ -34,6 +34,8 @@ export default function BenchmarkPage() {
       description: t(`${base}.metaDescription`),
       url: `${SITE}${path}`,
       creator: { "@type": "Organization", name: "Valorform", url: SITE },
+      license: "https://creativecommons.org/licenses/by/4.0/",
+      isAccessibleForFree: true,
       variableMeasured: bench.tables.map((tb) => ({
         "@type": "PropertyValue",
         name: t(`benchmarks.tables.${tb.key}`),

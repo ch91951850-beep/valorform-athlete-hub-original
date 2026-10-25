@@ -25,6 +25,8 @@ export default function BenchmarksHub() {
         name: t(`benchmarks.items.${b.slug}.name`),
         description: t(`benchmarks.items.${b.slug}.tagline`),
         url: `${SITE}/benchmarks/${b.slug}`,
+        license: "https://creativecommons.org/licenses/by/4.0/",
+        isAccessibleForFree: true,
       })),
     },
     {
