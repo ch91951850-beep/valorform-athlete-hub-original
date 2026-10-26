@@ -74,7 +74,7 @@ export const Footer = () => {
               {t('footer.address.line1')}<br />{t('footer.address.line2')}
             </p>
             <iframe
-              title="Valorform location — Ingeborg-Bachmann-Str., Munich"
+              title="Valorform location — Adalbert-Stifter-Str. 13, Haar-Ottendichl"
               src="https://www.openstreetmap.org/export/embed.html?bbox=11.6520%2C48.1300%2C11.7020%2C48.1560&layer=mapnik&marker=48.1430%2C11.6770"
               width="100%"
               height="180"
@@ -83,7 +83,7 @@ export const Footer = () => {
               referrerPolicy="no-referrer-when-downgrade"
             />
             <a
-              href="https://www.google.com/maps/search/?api=1&query=Ingeborg-Bachmann-Str.%2C%2081829%20M%C3%BCnchen"
+              href="https://www.google.com/maps/search/?api=1&query=Adalbert-Stifter-Str.%2013%2C%2085540%20Haar-Ottendichl"
               target="_blank"
               rel="noopener noreferrer"
               className="block text-xs text-muted-foreground hover:text-primary transition-colors mt-2 text-center md:text-right"

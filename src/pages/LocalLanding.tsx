@@ -115,7 +115,7 @@ export default function LocalLanding({ slug }: { slug: LocalSlug }) {
           "@type": "PostalAddress",
           streetAddress: "Adalbert-Stifter-Str. 13",
           addressLocality: "Munich",
-          postalCode: "81829",
+          postalCode: "85540",
           addressCountry: "DE",
         },
       },
