@@ -75,7 +75,7 @@ export const Footer = () => {
             </p>
             <iframe
               title="Valorform location — Adalbert-Stifter-Str. 13, Haar-Ottendichl"
-              src="https://www.openstreetmap.org/export/embed.html?bbox=11.6520%2C48.1300%2C11.7020%2C48.1560&layer=mapnik&marker=48.1430%2C11.6770"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=11.6920%2C48.1030%2C11.7420%2C48.1290&layer=mapnik&marker=48.1160%2C11.7170"
               width="100%"
               height="180"
               style={{ border: 0, marginTop: "0.75rem", borderRadius: "0.5rem" }}

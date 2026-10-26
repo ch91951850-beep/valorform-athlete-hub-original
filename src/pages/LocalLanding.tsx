@@ -114,7 +114,7 @@ export default function LocalLanding({ slug }: { slug: LocalSlug }) {
         address: {
           "@type": "PostalAddress",
           streetAddress: "Adalbert-Stifter-Str. 13",
-          addressLocality: "Munich",
+          addressLocality: "Haar-Ottendichl",
           postalCode: "85540",
           addressCountry: "DE",
         },
