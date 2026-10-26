@@ -250,8 +250,8 @@
       "footballMunich": "Voetbaltraining München"
     },
     "address": {
-      "line1": "Ingeborg-Bachmann-Str.",
-      "line2": "81829 München, Duitsland"
+      "line1": "Adalbert-Stifter-Str. 13",
+      "line2": "85540 Haar-Ottendichl, Duitsland"
     },
     "toolsHeading": "Gratis tools & calculators"
   },
@@ -1171,7 +1171,7 @@
     "alwaysOnline": "Altijd Online",
     "welcome": "Hoi, ik ben de AI-assistent van Valorform. Vertel me wat je nodig hebt – plannen, prijzen, boekingen, account, betalingen – en ik geef je het antwoord.",
     "askAnything": "Typ je vraag…",
-    "poweredBy": "Valorform AI • Wat ik niet kan oplossen: support@valorform.com",
+    "poweredBy": "Valorform AI • Wat ik niet kan oplossen: inquiry@valorform.com",
     "quickQuestions": "Snelle vragen:",
     "plans": "Plannen",
     "pricing": "Prijzen",
@@ -1187,7 +1187,7 @@
     "fitnessResponse": "Fitness Enthousiasteling plannen zijn perfect voor beginners of iedereen die gestructureerde training wil:\n\n**Kies je pakketten:**\n- 1-Pakket: Training OF Voeding OF Psycho­logie\n- 2-Pakket: Twee van bovenstaande\n- 3-Pakket: Alle drie gecombineerd\n\n**Duur:** 1, 3, 6 of 12 maanden\n\nDeze flexibele aanpak laat je focussen op wat het belangrijkst is terwijl het betaalbaar blijft. Klaar om te beginnen?",
     "contactResponse": "Voor persoonlijke hulp bezoek onze Contactpagina onderaan elke pagina. We hebben speciale formulieren voor:\n\n- Fitness Enthousiastelingen\n- Elite Atleten\n- Voetballers\n\nJe kunt ons ook bereiken op: inquiry@valorform.com\n\nKan ik je nog ergens anders mee helpen voordat je ons direct contacteert?",
     "howItWorksResponse": "Beginnen is eenvoudig:\n\n1. **Kies je plan** – Bekijk onze Fitness Enthousiasteling-, Elite Atleet- of Voetbal­trainingsopties\n2. **Selecteer opties** – Kies je trainingsfocusgebieden en duur\n3. **Voeg toe aan winkelwagen** – Bekijk je selectie\n4. **Voltooi aankoop** – Gebruik onze veilige betalingsopties\n5. **Ga van start** – We nemen contact met je op om je eerste sessie te plannen\n\nHulp nodig bij het kiezen van het juiste plan? Ik kan je begeleiden!",
-    "defaultResponse": "Dit kan ik meteen voor je doen:\n\n• Een plan aanraden op basis van je doel\n• Prijzen, sessies en regels uitleggen\n• Je door boeking, betaling of account loodsen\n\nGeef me wat meer details, dan pak ik het op. Voor accountzaken: support@valorform.com."
+    "defaultResponse": "Dit kan ik meteen voor je doen:\n\n• Een plan aanraden op basis van je doel\n• Prijzen, sessies en regels uitleggen\n• Je door boeking, betaling of account loodsen\n\nGeef me wat meer details, dan pak ik het op. Voor accountzaken: inquiry@valorform.com."
   },
   "dashboard": {
     "title": "Mijn Dashboard",
@@ -1252,7 +1252,7 @@
     },
     "rights": {
       "title": "7. Uw Rechten",
-      "text": "U heeft het recht om uw persoonsgegevens op elk moment in te zien, te laten corrigeren of te laten verwijderen. U kunt ook gegevensoverdraagbaarheid aanvragen of uw toestemming voor gegevensverwerking intrekken. Neem contact met ons op via info@valorform.com om deze rechten uit te oefenen."
+      "text": "U heeft het recht om uw persoonsgegevens op elk moment in te zien, te laten corrigeren of te laten verwijderen. U kunt ook gegevensoverdraagbaarheid aanvragen of uw toestemming voor gegevensverwerking intrekken. Neem contact met ons op via inquiry@valorform.com om deze rechten uit te oefenen."
     },
     "ip": {
       "title": "8. Intellectueel Eigendom",
@@ -1264,7 +1264,7 @@
     },
     "contact": {
       "title": "10. Contact",
-      "text": "Voor vragen over deze voorwaarden kunt u contact met ons opnemen via info@valorform.com"
+      "text": "Voor vragen over deze voorwaarden kunt u contact met ons opnemen via inquiry@valorform.com"
     }
   },
   "imprint": {
@@ -1276,7 +1276,7 @@
       "registration": "Registratienummer",
       "vat": "BTW-nummer",
       "nameValue": "Philip Owczarek",
-      "addressValue": "Adalbert Stifterstr. 13, 85540 Haar, Beieren, Duitsland",
+      "addressValue": "Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, Germany",
       "registrationValue": "Eenmanszaak (Einzelunternehmen) — München, Duitsland",
       "vatValue": "Kleine onderneming (Kleinunternehmer) volgens §19 UStG — geen btw vermeld"
     },
@@ -2169,7 +2169,7 @@
         "h1": "Prestatiediagnostiek Trudering — sportwetenschap voor amateurs en atleten",
         "intro": "Vlak bij Trudering in München-Oost biedt Valorform labgebaseerde prestatiediagnostiek voor ambitieuze recreanten, hardlopers, voetballers en duursporters. Je traint op echte fysiologische data in plaats van op gevoel.",
         "faq1q": "Hoe ver ligt Valorform van Trudering?",
-        "faq1a": "Onze studio staat aan de Ingeborg-Bachmann-Strasse, 81829 München, in München-Oost en op enkele minuten van Trudering en Riem.",
+        "faq1a": "Onze studio staat aan de Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, in München-Oost en op enkele minuten van Trudering en Riem.",
         "faq2q": "Voor wie is prestatiediagnostiek in Trudering bedoeld?",
         "faq2a": "Voor hardlopers, amateurvoetballers, triatleten en iedere sporter die op basis van echte data wil trainen — ook beginners.",
         "faq3q": "Wat kost een VO2max-test bij Valorform?",
@@ -2182,7 +2182,7 @@
         "h1": "VO2max-test Riem — meet je maximale zuurstofopname wetenschappelijk",
         "intro": "In München-Riem trainen veel hardlopers in het Riemer Park en spelen ambitieuze amateurs bij de clubs rond Messestadt. Een VO2max-test bij Valorform maakt van die training een datagedreven plan.",
         "faq1q": "Waar vindt de VO2max-test in Riem plaats?",
-        "faq1a": "In onze studio aan de Ingeborg-Bachmann-Strasse, 81829 München — enkele minuten van Messestadt Riem en het Riemer Park.",
+        "faq1a": "In onze studio aan de Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl — enkele minuten van Messestadt Riem en het Riemer Park.",
         "faq2q": "Hoe vaak moet ik mijn VO2max opnieuw laten testen?",
         "faq2a": "Wij adviseren een hertest elke 8–12 weken, zodat vooruitgang meetbaar blijft en je zones actueel zijn.",
         "faq3q": "Wat is een goede VO2max voor een amateurhardloper?",
@@ -2195,7 +2195,7 @@
         "h1": "Personal trainer München Oost — datagedreven 1-op-1 coaching",
         "intro": "Valorform is jouw personal trainer in München-Oost. Wij combineren sportwetenschappelijke diagnostiek met geperiodiseerde 1-op-1 coaching — meetbare vooruitgang in plaats van standaardschema's.",
         "faq1q": "Waar train je met Valorform in München-Oost?",
-        "faq1a": "In onze studio aan de Ingeborg-Bachmann-Strasse, 81829 München, buiten in de parken van München-Oost of online via videocoaching.",
+        "faq1a": "In onze studio aan de Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, buiten in de parken van München-Oost of online via videocoaching.",
         "faq2q": "Wat kost personal training bij Valorform?",
         "faq2a": "Personal training start vanaf € 75 per sessie, met daarnaast geperiodiseerde maandpakketten en elite-pakketten inclusief diagnostiek.",
         "faq3q": "Kan ik als beginner meteen starten?",

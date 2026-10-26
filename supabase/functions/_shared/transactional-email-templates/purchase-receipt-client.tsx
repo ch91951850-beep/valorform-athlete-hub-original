@@ -316,8 +316,8 @@ const Email = ({
             </Text>
             <Text style={{ ...footerMeta, marginTop: "4px" }}>
               Questions? Write to{" "}
-              <Link href="mailto:support@valorform.com" style={{ color: C.accent, fontWeight: 600 }}>
-                support@valorform.com
+              <Link href="mailto:inquiry@valorform.com" style={{ color: C.accent, fontWeight: 600 }}>
+                inquiry@valorform.com
               </Link>
             </Text>
           </Section>

@@ -113,9 +113,9 @@ export default function LocalLanding({ slug }: { slug: LocalSlug }) {
         url: "https://valorform.com/",
         address: {
           "@type": "PostalAddress",
-          streetAddress: "Ingeborg-Bachmann-Str.",
-          addressLocality: "Munich",
-          postalCode: "81829",
+          streetAddress: "Adalbert-Stifter-Str. 13",
+          addressLocality: "Haar-Ottendichl",
+          postalCode: "85540",
           addressCountry: "DE",
         },
       },
