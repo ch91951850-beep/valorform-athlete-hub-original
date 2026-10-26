@@ -57,7 +57,7 @@ export const ContactForm = ({ showCategorySelection = false }: ContactFormProps)
       `\nMessage:\n${messageValue}`,
     ].filter(Boolean);
 
-    const mailtoLink = `mailto:support@valorform.com?subject=${encodeURIComponent(
+    const mailtoLink = `mailto:inquiry@valorform.com?subject=${encodeURIComponent(
       `Contact request — ${name}`,
     )}&body=${encodeURIComponent(lines.join("\n"))}`;
     window.location.href = mailtoLink;

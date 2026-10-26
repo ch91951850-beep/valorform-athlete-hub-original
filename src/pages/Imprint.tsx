@@ -47,7 +47,7 @@ const Imprint = () => {
                 <div>
                   <h2 className="text-2xl font-bold mb-3 text-primary">{t("imprint.contact.title")}</h2>
                   <p className="text-muted-foreground mb-2">
-                    <strong className="text-foreground">{t("imprint.contact.email")}:</strong> info@valorform.com
+                    <strong className="text-foreground">{t("imprint.contact.email")}:</strong> inquiry@valorform.com
                   </p>
                   <p className="text-muted-foreground mb-2">
                     <strong className="text-foreground">{t("imprint.contact.phone")}:</strong>{" "}

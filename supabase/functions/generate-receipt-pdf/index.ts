@@ -178,7 +178,7 @@ Deno.serve(async (req) => {
     page.drawLine({ start: { x: 40, y: 90 }, end: { x: 555, y: 90 }, thickness: 0.5, color: rgb(0.85, 0.85, 0.87) })
     page.drawText('Thank you for trusting Valorform with your training.',
       { x: 40, y: 70, size: 10, font: fontBold, color: text })
-    page.drawText('Questions? Write to support@valorform.com',
+    page.drawText('Questions? Write to inquiry@valorform.com',
       { x: 40, y: 56, size: 9, font, color: muted })
     page.drawText(`Quote receipt #${displayId} in any correspondence.`,
       { x: 40, y: 42, size: 9, font, color: muted })

@@ -64,7 +64,7 @@ var get_contact_info_default = defineTool3({
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: () => {
     const info = {
-      support_email: "support@valorform.com",
+      support_email: "inquiry@valorform.com",
       website: "https://valorform.com",
       contact_form: "https://valorform.com/#contact",
       languages: ["en", "de", "nl", "pl"],

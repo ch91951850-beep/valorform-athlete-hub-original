@@ -37,7 +37,7 @@ const Email = ({ customerName, planName = 'Your plan', expiresOn, renewUrl = 'ht
             <Link href={renewUrl} style={btn}>Renew now</Link>
           </Section>
           <Text style={{ color: '#6b7280', fontSize: '13px' }}>
-            ´Questions? Write to support@valorform.com and we'll assist´.
+            ´Questions? Write to inquiry@valorform.com and we'll assist´.
           </Text>
         </Container>
       </Body>

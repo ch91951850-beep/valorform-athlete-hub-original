@@ -250,8 +250,8 @@
       "footballMunich": "Football Training Munich"
     },
     "address": {
-      "line1": "Ingeborg-Bachmann-Str.",
-      "line2": "81829 Munich, Germany"
+      "line1": "Adalbert-Stifter-Str. 13",
+      "line2": "85540 Haar-Ottendichl, Germany"
     },
     "toolsHeading": "Free tools & calculators"
   },
@@ -1208,7 +1208,7 @@
     "alwaysOnline": "Always Online",
     "welcome": "Hi, I'm Valorform's AI assistant. Tell me what you need — plans, pricing, bookings, account, payments — and I'll get you the answer.",
     "askAnything": "Type your question…",
-    "poweredBy": "Valorform AI • For anything I can't solve: support@valorform.com",
+    "poweredBy": "Valorform AI • For anything I can't solve: inquiry@valorform.com",
     "quickQuestions": "Quick questions:",
     "plans": "Plans",
     "pricing": "Pricing",
@@ -1224,7 +1224,7 @@
     "fitnessResponse": "Fitness Enthusiast plans are perfect for those starting their journey or wanting structured training:\n\n**Choose Your Packs:**\n- 1-Pack: Training OR Nutrition OR Psychology\n- 2-Pack: Any two of the above\n- 3-Pack: All three combined\n\n**Durations:** 1, 3, 6, or 12 months\n\nThis flexible approach lets you focus on what matters most to you while maintaining affordability. Ready to get started?",
     "contactResponse": "For personalized assistance, please visit our Contact Us section at the bottom of any page. We have dedicated forms for:\n\n- Fitness Enthusiasts\n- Elite Athletes\n- Footballers\n\nYou can also reach us at: inquiry@valorform.com\n\nWould you like me to help you with anything else before contacting us directly?",
     "howItWorksResponse": "Getting started is easy:\n\n1. **Choose Your Plan** - Browse our Fitness Enthusiast, Elite Athlete, or Football Training options\n2. **Select Options** - Pick your training focus areas and duration\n3. **Add to Cart** - Review your selection\n4. **Complete Purchase** - Use our secure payment options\n5. **Get Started** - We'll contact you to schedule your first session\n\nNeed help choosing the right plan? I can guide you through it!",
-    "defaultResponse": "Here's what I can do right now:\n\n• Recommend a plan based on your goal\n• Explain pricing, sessions and policies\n• Walk you through booking, payment or your account\n\nTell me a bit more and I'll take it from there. For account-specific issues, email support@valorform.com."
+    "defaultResponse": "Here's what I can do right now:\n\n• Recommend a plan based on your goal\n• Explain pricing, sessions and policies\n• Walk you through booking, payment or your account\n\nTell me a bit more and I'll take it from there. For account-specific issues, email inquiry@valorform.com."
   },
   "dashboard": {
     "title": "My Dashboard",
@@ -1289,7 +1289,7 @@
     },
     "rights": {
       "title": "7. Your Rights",
-      "text": "You have the right to access, correct, or delete your personal data at any time. You may also request data portability or withdraw consent for data processing. Contact us at info@valorform.com to exercise these rights."
+      "text": "You have the right to access, correct, or delete your personal data at any time. You may also request data portability or withdraw consent for data processing. Contact us at inquiry@valorform.com to exercise these rights."
     },
     "ip": {
       "title": "8. Intellectual Property",
@@ -1301,7 +1301,7 @@
     },
     "contact": {
       "title": "10. Contact",
-      "text": "For questions about these terms, please contact us at contact@valorform.com"
+      "text": "For questions about these terms, please contact us at inquiry@valorform.com"
     }
   },
   "imprint": {
@@ -1313,7 +1313,7 @@
       "registration": "Registration Number",
       "vat": "VAT Number",
       "nameValue": "Philip Owczarek",
-      "addressValue": "Adalbert-Stifter-Str. 13, 85540 Haar, Bavaria, Germany",
+      "addressValue": "Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, Germany",
       "registrationValue": "Sole proprietorship (Einzelunternehmen) — Munich, Germany",
       "vatValue": "Small business (Kleinunternehmer) under §19 UStG — no VAT shown"
     },
@@ -2169,7 +2169,7 @@
         "h1": "Performance Diagnostics Trudering — Sports Science for Amateurs & Athletes",
         "intro": "Right next to Trudering in Munich East, Valorform offers lab-based performance diagnostics for ambitious recreational athletes, runners, footballers and endurance athletes. You train on real physiological data instead of guesswork.",
         "faq1q": "How far is Valorform from Trudering?",
-        "faq1a": "Our studio is at Ingeborg-Bachmann-Strasse, 81829 Munich, in Munich East and only minutes from Trudering, Riem and Waldtrudering.",
+        "faq1a": "Our studio is at Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, in Munich East and only minutes from Trudering, Riem and Waldtrudering.",
         "faq2q": "Who is performance diagnostics in Trudering for?",
         "faq2a": "For runners, amateur footballers, triathletes and any recreational athlete who wants to train on real data — beginners included.",
         "faq3q": "What does a VO2 max test cost at Valorform?",
@@ -2182,7 +2182,7 @@
         "h1": "VO2 Max Test Riem — Measure Your Maximal Oxygen Uptake Scientifically",
         "intro": "In Munich-Riem many runners train in Riemer Park and ambitious amateur athletes compete for the clubs around Messestadt. A VO2 max test at Valorform turns that training into a data-driven plan.",
         "faq1q": "Where exactly does the VO2 max test in Riem take place?",
-        "faq1a": "In our studio at Ingeborg-Bachmann-Strasse, 81829 Munich — only minutes from Messestadt Riem and Riemer Park.",
+        "faq1a": "In our studio at Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl — only minutes from Messestadt Riem and Riemer Park.",
         "faq2q": "How often should I retest my VO2 max?",
         "faq2a": "We recommend a retest every 8–12 weeks so progress stays measurable and your training zones stay current.",
         "faq3q": "What is a good VO2 max for an amateur runner?",
@@ -2195,7 +2195,7 @@
         "h1": "Personal Trainer Munich East — Data-Driven 1:1 Coaching",
         "intro": "Valorform is your personal trainer in Munich East. We combine sports science diagnostics with periodised 1:1 coaching — measurable progress instead of template plans.",
         "faq1q": "Where do you train with Valorform in Munich East?",
-        "faq1a": "In our studio at Ingeborg-Bachmann-Strasse, 81829 Munich, outdoors in the parks of Munich East, or online via video coaching.",
+        "faq1a": "In our studio at Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, outdoors in the parks of Munich East, or online via video coaching.",
         "faq2q": "What does personal training cost at Valorform?",
         "faq2a": "Personal training starts at €75 per session, plus periodised monthly packages and elite packages with diagnostics included.",
         "faq3q": "Can I start as a complete beginner?",

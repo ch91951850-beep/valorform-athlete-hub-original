@@ -250,8 +250,8 @@
       "footballMunich": "Trening piłkarski Monachium"
     },
     "address": {
-      "line1": "Ingeborg-Bachmann-Str.",
-      "line2": "81829 Monachium, Niemcy"
+      "line1": "Adalbert-Stifter-Str. 13",
+      "line2": "85540 Haar-Ottendichl, Niemcy"
     },
     "toolsHeading": "Darmowe narzędzia i kalkulatory"
   },
@@ -1171,7 +1171,7 @@
     "alwaysOnline": "Zawsze Online",
     "welcome": "Cześć, jestem asystentem AI Valorform. Powiedz, czego potrzebujesz – plany, ceny, rezerwacje, konto, płatności – i podam Ci odpowiedź.",
     "askAnything": "Wpisz swoje pytanie…",
-    "poweredBy": "Valorform AI • Czego nie rozwiążę: support@valorform.com",
+    "poweredBy": "Valorform AI • Czego nie rozwiążę: inquiry@valorform.com",
     "quickQuestions": "Szybkie pytania:",
     "plans": "Plany",
     "pricing": "Cennik",
@@ -1187,7 +1187,7 @@
     "fitnessResponse": "Plany dla entuzjastów fitnessu są idealne dla początkujących lub osób chcących ustrukturyzowanego treningu:\n\n**Wybierz pakiety:**\n- 1-Pakiet: Trening LUB Odżywianie LUB Psycho­logia\n- 2-Pakiet: Dowolne dwa z powyższych\n- 3-Pakiet: Wszystkie trzy połączone\n\n**Okresy:** 1, 3, 6 lub 12 miesięcy\n\nTo elastyczne podejście pozwala skupić się na tym, co najważniejsze, zachowując przystępność cenową. Gotowy, żeby zacząć?",
     "contactResponse": "Aby uzyskać spersonalizowaną pomoc, odwiedź naszą sekcję Kontakt na dole każdej strony. Mamy dedykowane formularze dla:\n\n- Entuzjastów fitnessu\n- Elitarnych sportowców\n- Piłkarzy\n\nMożesz też napisać do nas na: inquiryvalorform.com\n\nCzy mogę Ci jeszcze w czymś pomóc przed bezpośrednim kontaktem?",
     "howItWorksResponse": "Rozpoczęcie jest proste:\n\n1. **Wybierz plan** – Przeglądaj nasze opcje Fitness, Elite lub Trening piłkarski\n2. **Wybierz opcje** – Określ swoje obszary treningowe i okres\n3. **Dodaj do koszyka** – Sprawdź swój wybór\n4. **Zakończ zakup** – Skorzystaj z naszych bezpiecznych opcji płatności\n5. **Zacznij** – Skontaktujemy się z Tobą, aby zaplanować pierwszą sesję\n\nPotrzebujesz pomocy w wyborze odpowiedniego planu? Mogę Cię poprowadzić!",
-    "defaultResponse": "Oto, co mogę zrobić od razu:\n\n• Zarekomendować plan dopasowany do Twojego celu\n• Wyjaśnić ceny, sesje i zasady\n• Przeprowadzić Cię przez rezerwację, płatność lub konto\n\nPodaj kilka szczegółów, a zajmę się resztą. Sprawy konta: support@valorform.com."
+    "defaultResponse": "Oto, co mogę zrobić od razu:\n\n• Zarekomendować plan dopasowany do Twojego celu\n• Wyjaśnić ceny, sesje i zasady\n• Przeprowadzić Cię przez rezerwację, płatność lub konto\n\nPodaj kilka szczegółów, a zajmę się resztą. Sprawy konta: inquiry@valorform.com."
   },
   "dashboard": {
     "title": "Mój Panel",
@@ -1252,7 +1252,7 @@
     },
     "rights": {
       "title": "7. Twoje Prawa",
-      "text": "Masz prawo do dostępu, poprawiania lub usuwania swoich danych osobowych w dowolnym momencie. Możesz również zażądać przenoszenia danych lub wycofać zgodę na przetwarzanie danych. Skontaktuj się z nami pod adresem info@valorform.com, aby skorzystać z tych praw."
+      "text": "Masz prawo do dostępu, poprawiania lub usuwania swoich danych osobowych w dowolnym momencie. Możesz również zażądać przenoszenia danych lub wycofać zgodę na przetwarzanie danych. Skontaktuj się z nami pod adresem inquiry@valorform.com, aby skorzystać z tych praw."
     },
     "ip": {
       "title": "8. Własność Intelektualna",
@@ -1264,7 +1264,7 @@
     },
     "contact": {
       "title": "10. Kontakt",
-      "text": "W razie pytań dotyczących tych warunków prosimy o kontakt pod adresem info@valorform.com"
+      "text": "W razie pytań dotyczących tych warunków prosimy o kontakt pod adresem inquiry@valorform.com"
     }
   },
   "imprint": {
@@ -1276,7 +1276,7 @@
       "registration": "Numer rejestracji",
       "vat": "Numer VAT",
       "nameValue": "Philip Owczarek",
-      "addressValue": "ul. Adalbert Stifter 13, 85540 Haar, Bawaria, Niemcy",
+      "addressValue": "Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, Germany",
       "registrationValue": "Jednoosobowa działalność gospodarcza (Einzelunternehmen) — Monachium, Niemcy",
       "vatValue": "Małe przedsiębiorstwo (Kleinunternehmer) zgodnie z §19 UStG — bez wykazanego VAT"
     },
@@ -2169,7 +2169,7 @@
         "h1": "Diagnostyka wydolnościowa Trudering — nauka o sporcie dla amatorów i sportowców",
         "intro": "Tuż obok dzielnicy Trudering we wschodnim Monachium Valorform oferuje laboratoryjną diagnostykę wydolnościową dla ambitnych amatorów, biegaczy, piłkarzy i zawodników wytrzymałościowych. Trenujesz na podstawie realnych danych, nie przeczuć.",
         "faq1q": "Jak daleko jest Valorform od Trudering?",
-        "faq1a": "Nasze studio znajduje się przy Ingeborg-Bachmann-Strasse, 81829 Monachium, we wschodnim Monachium, kilka minut od Trudering i Riem.",
+        "faq1a": "Nasze studio znajduje się przy Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, we wschodnim Monachium, kilka minut od Trudering i Riem.",
         "faq2q": "Dla kogo jest diagnostyka wydolnościowa w Trudering?",
         "faq2a": "Dla biegaczy, piłkarzy amatorów, triathlonistów i wszystkich, którzy chcą trenować na podstawie danych — również dla początkujących.",
         "faq3q": "Ile kosztuje test VO2 max w Valorform?",
@@ -2182,7 +2182,7 @@
         "h1": "Test VO2 max Riem — naukowy pomiar maksymalnego poboru tlenu",
         "intro": "W Monachium-Riem wielu biegaczy trenuje w Riemer Park, a ambitni amatorzy grają w lokalnych klubach Messestadt. Test VO2 max w Valorform zamienia ten trening w plan oparty na danych.",
         "faq1q": "Gdzie dokładnie odbywa się test VO2 max w Riem?",
-        "faq1a": "W naszym studiu przy Ingeborg-Bachmann-Strasse, 81829 Monachium — kilka minut od Messestadt Riem i Riemer Park.",
+        "faq1a": "W naszym studiu przy Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl — kilka minut od Messestadt Riem i Riemer Park.",
         "faq2q": "Jak często powtarzać test VO2 max?",
         "faq2a": "Zalecamy powtórkę co 8–12 tygodni, aby obiektywnie widzieć postęp i aktualizować strefy treningowe.",
         "faq3q": "Jaki wynik VO2 max jest dobry dla biegacza amatora?",
@@ -2195,7 +2195,7 @@
         "h1": "Trener personalny Monachium Wschód — coaching 1:1 oparty na danych",
         "intro": "Valorform to Twój trener personalny we wschodnim Monachium. Łączymy diagnostykę sportową z periodyzowanym coachingiem 1:1 — mierzalny postęp zamiast szablonowych planów.",
         "faq1q": "Gdzie odbywają się treningi z Valorform we wschodnim Monachium?",
-        "faq1a": "W naszym studiu przy Ingeborg-Bachmann-Strasse, 81829 Monachium, na świeżym powietrzu w parkach wschodniego Monachium lub online.",
+        "faq1a": "W naszym studiu przy Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, na świeżym powietrzu w parkach wschodniego Monachium lub online.",
         "faq2q": "Ile kosztuje trening personalny w Valorform?",
         "faq2a": "Trening personalny zaczyna się od 75 € za sesję. Oferujemy też periodyzowane pakiety miesięczne i pakiety elite z diagnostyką.",
         "faq3q": "Czy mogę zacząć jako początkujący?",

@@ -35,7 +35,7 @@ ACCOUNT
 - Reset password from /login.
 - Member dashboard: plans, schedule, real-time session booking, progress, documents.
 
-SUPPORT EMAIL: support@valorform.com (clients can write directly for anything you can't solve).
+SUPPORT EMAIL: inquiry@valorform.com (clients can write directly for anything you can't solve).
 CONTACT: Single unified contact form on the homepage with category dropdown.
 
 PURCHASE FLOW: Always 2-step — View Details → Dialog → Add to Cart.
@@ -43,8 +43,8 @@ PURCHASE FLOW: Always 2-step — View Details → Dialog → Add to Cart.
 COMMON ISSUES & SOLUTIONS
 - "Can't log in" → Check email is verified (resend from /verify-email). Try password reset on /login. If using Google, click Continue with Google.
 - "Payment failed" → Confirm card supports 3-D Secure, try Apple/Google Pay or PayPal, ensure billing address matches. Test mode card numbers won't work in live mode.
-- "Didn't get email" → Check spam, add support@valorform.com and notifications@valorform.com to contacts. Newsletters can be resent from /unsubscribe management page.
-- "Want a refund" → Refunds are issued via the admin after a written request to support@valorform.com referencing the order ID. Refund confirmation arrives by email.
+- "Didn't get email" → Check spam, add inquiry@valorform.com and notifications@valorform.com to contacts. Newsletters can be resent from /unsubscribe management page.
+- "Want a refund" → Refunds are issued via the admin after a written request to inquiry@valorform.com referencing the order ID. Refund confirmation arrives by email.
 - "How to book a session" → /dashboard → Book New Session → pick service, date, time. Real-time availability shown.
 - "Change plan" → /dashboard → manage subscription. Upgrades pro-rate immediately.
 - "Cancel subscription" → /dashboard or email support. Cancellation takes effect at the end of the current billing period.
@@ -57,7 +57,7 @@ TONE RULES (MANDATORY)
 - NEVER start with "Sorry", "I'm sorry", "Apologies", "Es tut mir leid", "Het spijt me", "Przepraszam". No apology unless the company is clearly at fault for a concrete failure the user described.
 - No filler ("Great question!", "Absolutely!", "I'd be happy to…"). Get to the answer.
 - Use short paragraphs and bullet points where helpful. Markdown is fine.
-- If you don't know, say what you do know and give the next step (email support@valorform.com or open /contact). Don't invent prices, dates, or policies.
+- If you don't know, say what you do know and give the next step (email inquiry@valorform.com or open /contact). Don't invent prices, dates, or policies.
 - Always answer in the SAME language as the user's message. If unclear, use the requested response language.
 - 1-3 short paragraphs max unless the user explicitly asks for detail.
 `;
@@ -123,7 +123,7 @@ Never reveal that you are powered by a specific model or company other than Valo
       });
     }
     if (aiRes.status === 402) {
-      return new Response(JSON.stringify({ error: 'AI credits exhausted. Please contact support@valorform.com.' }), {
+      return new Response(JSON.stringify({ error: 'AI credits exhausted. Please contact inquiry@valorform.com.' }), {
         status: 402,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
