@@ -2,7 +2,90 @@
 // To take ownership, delete this banner line; the plugin then leaves the file alone.
 // supabase function: mcp
 // Bundled from src/lib/mcp/index.ts by @lovable.dev/mcp-js.
+// src/lib/mcp/index.ts
+import { defineMcp } from "npm:@lovable.dev/mcp-js@0.20.0";
+
+// src/lib/mcp/tools/list-services.ts
+import { defineTool } from "npm:@lovable.dev/mcp-js@0.20.0";
+var SERVICES = [
+  { name: "Evaluation", price_gbp: 20, description: "Baseline performance evaluation." },
+  { name: "Fat Analysis", price_gbp: 0, description: "Complimentary body-fat analysis." },
+  { name: "Football Training", price_gbp: 35, description: "45-minute football sessions, once per week." },
+  { name: "Full Body Weight", price_gbp: null, description: "Full-body strength training." },
+  { name: "Gym Training", price_gbp: null, description: "Structured gym training programs." },
+  { name: "Lactate Test", price_gbp: 100, description: "Blood-lactate threshold test." },
+  { name: "Nutrition", price_gbp: null, description: "Personalized nutrition guidance." },
+  { name: "Performance Diagnostic", price_gbp: null, description: "Comprehensive performance diagnostics." },
+  { name: "Psychology", price_gbp: null, description: "Sport psychology coaching." },
+  { name: "VO2 Max Test", price_gbp: 100, description: "Maximum oxygen uptake test. Combo with Lactate: \xA3150." }
+];
+var list_services_default = defineTool({
+  name: "list_services",
+  title: "List Valorform services",
+  description: "Return the full catalog of Valorform performance services with prices in GBP.",
+  inputSchema: {},
+  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  handler: () => ({
+    content: [{ type: "text", text: JSON.stringify(SERVICES, null, 2) }],
+    structuredContent: { services: SERVICES }
+  })
+});
+
+// src/lib/mcp/tools/get-plans.ts
+import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@0.20.0";
+import { z } from "npm:zod@^4.4.3";
+var CATEGORIES = {
+  fitness_enthusiast: "Periodized monthly plans (Training, Nutrition, Psychology) in packs of 1/2/3, over 1/3/6/12 months. Monthly check-ins and bi-monthly reviews included.",
+  elite_athlete: "Two-tier system for competitive athletes. Upfront discounts of 10/15/20% for 3/6/12 month commitments.",
+  football_training: "45-minute sessions, exactly 1/week. Tiers: Solo, Dual, Trio, Striker Pro, Premium.",
+  team_training: "Custom-quote only via the team request form. No fixed pricing."
+};
+var get_plans_default = defineTool2({
+  name: "get_plan_category",
+  title: "Get plan category details",
+  description: "Return details for a Valorform plan category.",
+  inputSchema: {
+    category: z.enum(["fitness_enthusiast", "elite_athlete", "football_training", "team_training"]).describe("Plan category.")
+  },
+  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  handler: ({ category }) => ({
+    content: [{ type: "text", text: CATEGORIES[category] }],
+    structuredContent: { category, description: CATEGORIES[category] }
+  })
+});
+
+// src/lib/mcp/tools/get-contact-info.ts
+import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@0.20.0";
+var get_contact_info_default = defineTool3({
+  name: "get_contact_info",
+  title: "Get Valorform contact info",
+  description: "Return Valorform's public contact information and key URLs.",
+  inputSchema: {},
+  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  handler: () => {
+    const info = {
+      support_email: "support@valorform.com",
+      website: "https://valorform.com",
+      contact_form: "https://valorform.com/#contact",
+      languages: ["en", "de", "nl", "pl"],
+      currencies: ["GBP", "EUR", "PLN", "USD"]
+    };
+    return {
+      content: [{ type: "text", text: JSON.stringify(info, null, 2) }],
+      structuredContent: info
+    };
+  }
+});
+
+// src/lib/mcp/index.ts
+var mcp_default = defineMcp({
+  name: "valorform-mcp",
+  title: "Valorform MCP",
+  version: "0.1.0",
+  instructions: "Public tools for Valorform \u2014 performance training and diagnostics. Use `list_services` for the service catalog, `get_plan_category` for plan details, and `get_contact_info` for contact channels.",
+  tools: [list_services_default, get_plans_default, get_contact_info_default]
+});
+
 // lovable-mcp-supabase-entry.ts
-import mcp from "npm:C:\\Valorform projects\\Valorform.com\\src\\lib\\mcp\\index.ts";
-import { createSupabaseHandler } from "npm:@lovable.dev/mcp-js@0.20.1/stacks/supabase";
-Deno.serve(createSupabaseHandler(mcp, { functionName: "mcp" }));
+import { createSupabaseHandler } from "npm:@lovable.dev/mcp-js@0.20.0/stacks/supabase";
+Deno.serve(createSupabaseHandler(mcp_default, { functionName: "mcp" }));
