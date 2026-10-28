@@ -46,7 +46,7 @@ export function LazyHeroVideo() {
           src="/hero-bg.webp"
           alt="Athlete training at Valorform performance studio in Munich — science-based coaching, VO2 max and lactate testing"
           fetchPriority="high"
-          decoding="async"
+          decoding="sync"
           width={1600}
           height={900}
           className="absolute inset-0 w-full h-full object-cover z-0"

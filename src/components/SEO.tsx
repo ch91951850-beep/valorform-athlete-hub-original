@@ -50,13 +50,8 @@ export const SEO = ({ title, description, path, ogType = "website", noindex = fa
     const rawPath = path ?? location.pathname;
     const routePath = splitLocalePath(rawPath).path;
     const activeLocale = currentLocalePrefix();
-    // Canonical always points at a locale-prefixed URL; the unprefixed URL is
-    // reserved for x-default (auto-detected language).
-    // Fall back to the active i18n language when the URL carries no prefix
-    // (e.g. the auto-detected root URL) so canonicals stay per-locale.
-    const i18nLocale = (i18n.language || "en").split("-")[0] as SupportedLocale;
-    const canonicalLocale: SupportedLocale =
-      activeLocale ?? (SUPPORTED_LOCALES.includes(i18nLocale) ? i18nLocale : "en");
+    // Self-referential canonical: strictly points to the current URL's locale (or unprefixed root).
+    const canonicalLocale: SupportedLocale | null = activeLocale;
     const url = localeUrl(canonicalLocale, routePath);
 
     const setMeta = (attr: "name" | "property", key: string, value: string) => {
@@ -96,7 +91,7 @@ export const SEO = ({ title, description, path, ogType = "website", noindex = fa
 
     setMeta("property", "og:type", ogType);
     setMeta("property", "og:url", url);
-    setMeta("property", "og:locale", canonicalLocale);
+    setMeta("property", "og:locale", activeLocale === "en" ? "en_US" : activeLocale === "pl" ? "pl_PL" : activeLocale === "nl" ? "nl_NL" : "de_DE");
     setMeta("property", "og:title", title);
     setMeta("property", "og:description", description);
     setMeta("property", "og:site_name", "Valorform");

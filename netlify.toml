@@ -38,7 +38,7 @@
 [[redirects]]
   from = "/*"
   to = "/index.html"
-  status = 200
+  status = 404
 
 # --- Caching ------------------------------------------------------------------
 # Vite fingerprints everything under /assets/, so it's safe to cache forever.
