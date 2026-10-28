@@ -43,6 +43,12 @@
 # --- Caching ------------------------------------------------------------------
 # Vite fingerprints everything under /assets/, so it's safe to cache forever.
 [[headers]]
+  for = "/ai-catalog.json"
+  [headers.values]
+    Content-Type = "application/json; charset=utf-8"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
@@ -69,10 +75,8 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(self)"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
-    # Clickjacking protection (modern equivalent of X-Frame-Options: SAMEORIGIN)
-    # plus a Content-Security-Policy scoped to the third parties the app actually
-    # uses: GTM/GA4, Google Fonts, Stripe, and the Lovable Cloud backend.
-    Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://www.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://api.stripe.com https://analytics.google.com https://stats.g.doubleclick.net https://api.exchangerate-api.com; frame-src https://js.stripe.com https://hooks.stripe.com https://www.googletagmanager.com https://www.google.com https://maps.google.com https://www.openstreetmap.org; upgrade-insecure-requests"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://www.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://api.stripe.com https://analytics.google.com https://stats.g.doubleclick.net https://api.exchangerate-api.com; frame-src https://js.stripe.com https://hooks.stripe.com https://www.googletagmanager.com https://www.google.com https://maps.google.com https://www.openstreetmap.org; require-trusted-types-for 'script'; upgrade-insecure-requests"
 
 # NOTE: a catch-all "https://valorform.com*" -> "https://valorform.com" 301 used to
 # live here. With force = true it redirected EVERY deep URL to the homepage, which

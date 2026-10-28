@@ -1,11 +1,4 @@
 ## Security response headers — served on EVERY routing path.
-##
-## `/*` matches every request path (including SPA deep links such as
-## /imprint, /terms, /cookies, /services/*, /tools/*), not just the
-## index file, so crawlers see X-Frame-Options and Content-Security-Policy
-## on all HTML documents.
-##
-## Keep this in sync with netlify.toml -> [[headers]] for "/*".
 
 /*
   X-Frame-Options: SAMEORIGIN
@@ -14,9 +7,16 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(self), interest-cohort=()
   Cross-Origin-Opener-Policy: same-origin
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://www.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://api.stripe.com https://analytics.google.com https://stats.g.doubleclick.net https://api.exchangerate-api.com; frame-src https://js.stripe.com https://hooks.stripe.com https://www.googletagmanager.com https://www.google.com https://maps.google.com https://www.openstreetmap.org; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://www.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://api.stripe.com https://analytics.google.com https://stats.g.doubleclick.net https://api.exchangerate-api.com; frame-src https://js.stripe.com https://hooks.stripe.com https://www.googletagmanager.com https://www.google.com https://maps.google.com https://www.openstreetmap.org; require-trusted-types-for 'script'; upgrade-insecure-requests
+
+/ai-catalog.json
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=3600
 
 /assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.{webp,png,jpg,jpeg,svg,mp4,ico,woff2}
   Cache-Control: public, max-age=31536000, immutable
 
 /*.html
