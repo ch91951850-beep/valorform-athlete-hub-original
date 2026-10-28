@@ -208,7 +208,7 @@ const Index = () => {
                 bar: "from-amber-500/80 via-amber-500 to-amber-500/80",
                 medallion: "from-amber-500/60 to-amber-500/25 -rotate-3",
                 title: "group-hover:text-amber-500",
-                cta: "bg-amber-500 text-background",
+                cta: "bg-secondary text-foreground font-bold hover:bg-primary hover:text-primary-foreground",
               },
               {
                 key: "results",
@@ -219,7 +219,7 @@ const Index = () => {
                 bar: "from-emerald-500/80 via-emerald-500 to-emerald-500/80",
                 medallion: "from-emerald-500/60 to-emerald-500/25 rotate-3",
                 title: "group-hover:text-emerald-500",
-                cta: "bg-emerald-500 text-background",
+                cta: "bg-secondary text-foreground font-bold hover:bg-primary hover:text-primary-foreground",
               },
               {
                 key: "science",
@@ -230,7 +230,7 @@ const Index = () => {
                 bar: "from-blue-500/80 via-blue-500 to-blue-500/80",
                 medallion: "from-blue-500/60 to-blue-500/25 -rotate-3",
                 title: "group-hover:text-blue-500",
-                cta: "bg-blue-500 text-background",
+                cta: "bg-secondary text-foreground font-bold hover:bg-primary hover:text-primary-foreground",
               },
               {
                 key: "psychology",
@@ -241,7 +241,7 @@ const Index = () => {
                 bar: "from-purple-500/80 via-purple-500 to-purple-500/80",
                 medallion: "from-purple-500/60 to-purple-500/25 rotate-3",
                 title: "group-hover:text-purple-500",
-                cta: "bg-purple-500 text-background",
+                cta: "bg-secondary text-foreground font-bold hover:bg-primary hover:text-primary-foreground",
               },
             ].map((item) => (
               <Card
@@ -258,8 +258,8 @@ const Index = () => {
                       aria-hidden="true"
                       loading="lazy"
                       decoding="async"
-                      width={512}
-                      height={512}
+                      width={48}
+                      height={48}
                       className="w-12 h-12 object-contain [filter:brightness(0)_invert(1)]"
                     />
                   </div>
@@ -395,8 +395,8 @@ const Index = () => {
                     aria-hidden="true"
                     loading="lazy"
                     decoding="async"
-                    width={512}
-                    height={512}
+                    width={64}
+                    height={64}
                     className="mx-auto mb-5 h-16 w-16 object-contain [filter:brightness(0)_invert(1)]"
                   />
 
@@ -505,8 +505,8 @@ const Index = () => {
                           aria-hidden="true"
                           loading="lazy"
                           decoding="async"
-                          width={512}
-                          height={512}
+                          width={64}
+                          height={64}
                           className="h-16 w-16 object-contain [filter:brightness(0)_invert(1)_drop-shadow(0_1px_2px_rgba(0,0,0,0.6))]"
                         />
                       </span>
