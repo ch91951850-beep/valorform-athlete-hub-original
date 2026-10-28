@@ -430,8 +430,8 @@ const Index = () => {
 
                   <Link
                     to={to}
-                    className="mt-auto inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold transition-transform duration-300 group-hover:scale-[1.02]"
-                    style={{ backgroundColor: "hsl(var(--path))", color: "hsl(0 0% 8%)" }}
+                    className="mt-auto inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-black transition-transform duration-300 group-hover:scale-[1.02]"
+                    style={{ backgroundColor: "hsl(var(--path))", color: "#000000" }}
                   >
                     {t("choosePath.viewPlans")}
                     {featured && <ArrowRight className="h-4 w-4" aria-hidden="true" />}

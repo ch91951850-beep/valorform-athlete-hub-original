@@ -47,6 +47,12 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# Static images, media, fonts, and favicons cached forever.
+[[headers]]
+  for = "/*.{webp,png,jpg,jpeg,svg,mp4,ico,woff2}"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
 # HTML must always revalidate so prerender output and og:* updates go live
 # immediately and don't get pinned by an intermediate cache.
 [[headers]]
