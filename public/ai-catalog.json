@@ -1,32 +1,29 @@
 {
-  "@context": "https://schema.org",
-  "@type": "DataCatalog",
+  "schemaVersion": "1.0.0",
   "name": "Valorform AI Agent Catalog",
-  "description": "Catalog of services, coaching plans, and performance testing data for Valorform Munich.",
-  "url": "https://valorform.com",
-  "dataset": [
+  "description": "Agent discoverability catalog for Valorform Munich services, coaching plans, and performance testing.",
+  "resources": [
     {
-      "@type": "Dataset",
       "name": "Services & Areas of Expertise",
       "url": "https://valorform.com/areas-of-expertise",
+      "type": "text/html",
       "description": "Science-based personal training, VO2 max testing, lactate threshold testing, and sports nutrition in Munich."
     },
     {
-      "@type": "Dataset",
       "name": "Coaching Plans & Pricing",
       "url": "https://valorform.com/view-plans",
+      "type": "text/html",
       "description": "Periodized coaching programs for fitness enthusiasts and elite athletes."
     },
     {
-      "@type": "Dataset",
       "name": "Client Case Studies",
       "url": "https://valorform.com/reviews",
       "description": "Real performance transformations and reviews from amateur athletes in Munich."
     },
     {
-      "@type": "Dataset",
       "name": "Sitemap",
       "url": "https://valorform.com/sitemap.xml",
+      "type": "application/xml",
       "description": "Complete XML sitemap of all indexable pages on valorform.com"
     }
   ]
