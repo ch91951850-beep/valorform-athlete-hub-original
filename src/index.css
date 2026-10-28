@@ -24,7 +24,7 @@ All colors MUST be HSL.
     --secondary-foreground: 0 0% 98%;
 
     --muted: 0 0% 18%;
-    --muted-foreground: 0 0% 78%;
+    --muted-foreground: 0 0% 86%;
 
     --accent: 24 95% 53%;
     --accent-foreground: 0 0% 10%;
@@ -114,7 +114,7 @@ All colors MUST be HSL.
   }
 
   /* Ensure text links are explicitly distinguishable (underlined) to satisfy accessibility audits */
-  p a:not([class]), li a:not([class]), td a:not([class]), dd a:not([class]) {
+  p a, li a, td a, dd a, a.text-primary, article a {
     text-decoration: underline;
     text-underline-offset: 3px;
     text-decoration-thickness: 1.5px;

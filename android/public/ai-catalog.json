@@ -1,30 +1,17 @@
 {
-  "schemaVersion": "1.0.0",
-  "name": "Valorform AI Agent Catalog",
-  "description": "Agent discoverability catalog for Valorform Munich services, coaching plans, and performance testing.",
-  "resources": [
-    {
-      "name": "Services & Areas of Expertise",
-      "url": "https://valorform.com/areas-of-expertise",
-      "type": "text/html",
-      "description": "Science-based personal training, VO2 max testing, lactate threshold testing, and sports nutrition in Munich."
-    },
-    {
-      "name": "Coaching Plans & Pricing",
-      "url": "https://valorform.com/view-plans",
-      "type": "text/html",
-      "description": "Periodized coaching programs for fitness enthusiasts and elite athletes."
-    },
-    {
-      "name": "Client Case Studies",
-      "url": "https://valorform.com/reviews",
-      "description": "Real performance transformations and reviews from amateur athletes in Munich."
-    },
-    {
-      "name": "Sitemap",
-      "url": "https://valorform.com/sitemap.xml",
-      "type": "application/xml",
-      "description": "Complete XML sitemap of all indexable pages on valorform.com"
-    }
-  ]
+  "schema_version": "v1",
+  "name_for_human": "Valorform",
+  "name_for_model": "valorform_munich",
+  "description_for_human": "Science-based personal training, VO2 max testing, lactate threshold testing, and sports performance coaching in Munich.",
+  "description_for_model": "Valorform provides science-based personal training, VO2 max testing, lactate threshold testing, body composition analysis, football coaching, and sports nutrition in Munich and online. Endpoints cover services, coaching plans, reviews, and sitemap.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "json",
+    "url": "https://valorform.com/sitemap.xml"
+  },
+  "logo_url": "https://valorform.com/icon-512.png",
+  "contact_email": "support@valorform.com",
+  "legal_info_url": "https://valorform.com/imprint"
 }
