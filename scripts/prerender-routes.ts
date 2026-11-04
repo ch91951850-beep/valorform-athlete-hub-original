@@ -411,7 +411,7 @@ function rewriteSeoFallback(html: string, route: Route): string {
     `      <h1>${escapeHtml(route.h1)}</h1>\n` +
     `      <p>${escapeHtml(route.body)}</p>\n` +
     sectionsMarkup(route) +
-    `      <img src="/logo.webp" alt="Valorform logo — science-based personal training and performance coaching in Munich" width="120" height="120" />\n` +
+    `      <img src="/logo.webp" alt="Valorform logo — science-based personal training and performance coaching in Munich" width="120" height="120" style="object-fit:contain;mix-blend-mode:screen;" />\n` +
     `      <nav aria-label="Site links"><ul>\n        ${linkItems}\n      </ul></nav>\n` +
     `    </div>`;
   return html.replace(/<div id="seo-fallback"[\s\S]*?<\/div>/i, block);

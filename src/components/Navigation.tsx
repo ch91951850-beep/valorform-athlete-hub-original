@@ -118,7 +118,7 @@ export const Navigation = () => {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 sm:gap-3 group min-w-0 shrink">
-            <img src={logo} alt="Valorform Logo" width={48} height={48} fetchPriority="high" decoding="async" className="h-9 w-9 sm:h-12 sm:w-12 rounded-lg shrink-0" />
+            <img src={logo} alt="Valorform Logo" width={48} height={48} fetchPriority="high" decoding="async" className="h-9 w-9 sm:h-12 sm:w-12 shrink-0 object-contain mix-blend-screen bg-transparent" />
             <span className="text-lg sm:text-2xl font-bold text-primary transition-colors whitespace-nowrap truncate">
               Valorform
             </span>
