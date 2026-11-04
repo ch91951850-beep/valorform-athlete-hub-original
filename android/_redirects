@@ -1,1 +1,6 @@
-/*    /index.html   200
+# Fallback for Netlify if netlify.toml is ever bypassed.
+# www → apex canonical
+https://www.valorform.com/*   https://valorform.com/:splat   301!
+
+# SPA fallback — React Router handles unknown paths.
+/*    /index.html   404

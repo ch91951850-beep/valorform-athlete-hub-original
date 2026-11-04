@@ -3,4 +3,4 @@
 https://www.valorform.com/*   https://valorform.com/:splat   301!
 
 # SPA fallback — React Router handles unknown paths.
-/*    /index.html   200
+/*    /index.html   404
