@@ -1,7 +1,7 @@
 import { Youtube, Instagram, Facebook } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-const logo = "/logo.webp";
+const logo = "/logo.webp?v=3";
 
 export const Footer = () => {
   const { t } = useTranslation();
