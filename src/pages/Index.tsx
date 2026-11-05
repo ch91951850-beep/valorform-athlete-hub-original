@@ -26,7 +26,7 @@ import svcNutrition from "@/assets/icons/svc-nutrition.png";
 import svcDiagnostic from "@/assets/icons/svc-diagnostic.png";
 import svcPsychology from "@/assets/icons/svc-psychology.png";
 import svcVo2Max from "@/assets/icons/svc-vo2max.png";
-const logo = "/logo.webp";
+const logo = "/logo.webp?v=3";
 const heroBg = "/hero-bg.webp";
 import { LazyHeroVideo } from "@/components/LazyHeroVideo";
 
