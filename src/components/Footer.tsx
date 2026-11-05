@@ -13,9 +13,7 @@ export const Footer = () => {
           {/* Brand */}
           <div className="flex flex-col items-center md:items-start">
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-1.5 rounded-xl bg-[#0b0b0b] border border-white/15 shadow-md inline-flex items-center justify-center">
-                <img src={logo} alt="Valorform logo — science-based personal training in Munich" width={36} height={36} className="h-9 w-9 object-contain" loading="lazy" decoding="async" />
-              </div>
+              <img src={logo} alt="Valorform logo — science-based personal training in Munich" width={40} height={40} className="h-10 w-10 object-contain mix-blend-screen bg-transparent" loading="lazy" decoding="async" />
               <span className="text-xl font-bold text-foreground">VALORFORM</span>
             </div>
             <p className="text-sm text-muted-foreground mb-2 text-center md:text-left">
