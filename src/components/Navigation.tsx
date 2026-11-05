@@ -118,14 +118,14 @@ export const Navigation = () => {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 sm:gap-3 group min-w-0 shrink">
-            <img src={logo} alt="Valorform Logo" width={48} height={48} fetchPriority="high" decoding="async" className="h-9 w-9 sm:h-12 sm:w-12 shrink-0 object-contain mix-blend-screen bg-transparent" />
+            <img src={logo} alt="Valorform Logo" width={48} height={48} fetchPriority="high" decoding="async" className="h-9 w-9 sm:h-12 sm:w-12 shrink-0 block object-contain mix-blend-screen bg-transparent" />
             <span className="text-lg sm:text-2xl font-bold text-primary transition-colors whitespace-nowrap truncate">
               Valorform
             </span>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden xl:flex items-center gap-8">
             <NavigationMenu>
               <NavigationMenuList>
                 <NavigationMenuItem>
@@ -231,7 +231,7 @@ export const Navigation = () => {
           <div className="flex items-center gap-0.5 sm:gap-2 md:gap-3 shrink-0">
             <SearchDialog />
             <LanguageSwitcher />
-            <div className="hidden md:block"><CurrencySelector /></div>
+            <div className="hidden xl:block"><CurrencySelector /></div>
             <CartDrawer />
             
             {user ? (
@@ -282,7 +282,7 @@ export const Navigation = () => {
             <Button
               variant="ghost"
               size="icon"
-              className="md:hidden text-primary hover:text-primary/80 hover:bg-primary/10 shrink-0 h-11 w-11"
+              className="xl:hidden text-primary hover:text-primary/80 hover:bg-primary/10 shrink-0 h-11 w-11"
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -294,7 +294,7 @@ export const Navigation = () => {
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-border overflow-y-auto overscroll-contain" style={{ maxHeight: "calc(100vh - 5rem)" }}>
+          <div className="xl:hidden border-t border-border overflow-y-auto overscroll-contain" style={{ maxHeight: "calc(100vh - 5rem)" }}>
             <div className="flex flex-col gap-2 py-4">
               <Link to="/" className={`px-4 py-2 rounded-md transition-colors ${isActive("/") ? "bg-primary/15 text-primary font-semibold border-l-4 border-primary" : "text-foreground hover:bg-muted"}`} aria-current={isActive("/") ? "page" : undefined}>
                 {t('nav.home')}
