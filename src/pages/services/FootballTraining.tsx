@@ -64,10 +64,10 @@ const FootballTraining = () => {
   };
 
   const sessionTypes = [
-    { name: t("servicePages.footballTraining.soloAthlete"), gbp: 65, key: "solo-session" },
-    { name: t("servicePages.footballTraining.dualForce"), gbp: 95, key: "dual-force-session" },
-    { name: t("servicePages.footballTraining.eliteTrio"), gbp: 120, key: "elite-trio-session" },
-    { name: t("servicePages.footballTraining.strikerSpecial"), gbp: 85, key: "striker-session" },
+    { name: t("servicePages.footballTraining.soloAthlete"), gbp: 65, key: "solo" },
+    { name: t("servicePages.footballTraining.dualForce"), gbp: 95, key: "dual" },
+    { name: t("servicePages.footballTraining.eliteTrio"), gbp: 120, key: "trio" },
+    { name: t("servicePages.footballTraining.strikerSpecial"), gbp: 85, key: "striker" },
   ];
 
   return (
