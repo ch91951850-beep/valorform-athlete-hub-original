@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
+import { hasAnalyticsConsent } from "@/lib/analyticsConsent";
 
 declare global {
   interface Window {
@@ -26,7 +27,7 @@ export const useAnalytics = () => {
     const isInitial = lastPath.current === null;
     lastPath.current = path;
     // Skip the initial mount — index.html fires the first page_view once GA loads.
-    if (isInitial) return;
+    if (isInitial || !hasAnalyticsConsent(localStorage)) return;
 
     const gaId = window.__GA_ID__ || "G-6C5H7XZV44";
     if (typeof window.gtag !== "function") return;

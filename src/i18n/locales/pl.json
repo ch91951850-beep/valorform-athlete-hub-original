@@ -1005,6 +1005,8 @@
     "marketingCookiesText": "Te cookies służą do śledzenia użytkowników na różnych stronach.",
     "managePreferences": "Zarządzaj preferencjami cookies",
     "managePreferencesText": "Możesz zmienić swoje preferencje ciasteczek w dowolnym momencie.",
+    "geoLocaleTitle": "Wybór języka na podstawie kraju",
+    "geoLocaleText": "Po otwarciu adresu URL bez prefiksu językowego Twój adres IP zostanie wysłany do ipapi.co w celu ustalenia kraju i wyboru języka. Jawnie wybrane adresy URL języków mają zawsze pierwszeństwo.",
     "updatePreferences": "Aktualizuj preferencje",
     "preferencesSaved": "Preferencje cookies zapisane",
     "youSelected": "Wybrałeś/aś",
@@ -1276,7 +1278,7 @@
       "registration": "Numer rejestracji",
       "vat": "Numer VAT",
       "nameValue": "Philip Owczarek",
-      "addressValue": "Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, Germany",
+      "addressValue": "Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, Niemcy",
       "registrationValue": "Jednoosobowa działalność gospodarcza (Einzelunternehmen) — Monachium, Niemcy",
       "vatValue": "Małe przedsiębiorstwo (Kleinunternehmer) zgodnie z §19 UStG — bez wykazanego VAT"
     },

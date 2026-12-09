@@ -1005,6 +1005,8 @@
     "marketingCookiesText": "Deze cookies worden gebruikt om bezoekers over websites te volgen.",
     "managePreferences": "Cookievoorkeuren beheren",
     "managePreferencesText": "U kunt uw cookievoorkeuren op elk moment wijzigen.",
+    "geoLocaleTitle": "Taalkeuze op basis van land",
+    "geoLocaleText": "Wanneer u een URL zonder taalprefix opent, wordt uw IP-adres naar ipapi.co verzonden om uw land vast te stellen en een taal te kiezen. Expliciete taal-URL's hebben altijd voorrang.",
     "updatePreferences": "Voorkeuren bijwerken",
     "preferencesSaved": "Cookie-voorkeuren opgeslagen",
     "youSelected": "U heeft geselecteerd",
@@ -1276,7 +1278,7 @@
       "registration": "Registratienummer",
       "vat": "BTW-nummer",
       "nameValue": "Philip Owczarek",
-      "addressValue": "Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, Germany",
+      "addressValue": "Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, Duitsland",
       "registrationValue": "Eenmanszaak (Einzelunternehmen) — München, Duitsland",
       "vatValue": "Kleine onderneming (Kleinunternehmer) volgens §19 UStG — geen btw vermeld"
     },

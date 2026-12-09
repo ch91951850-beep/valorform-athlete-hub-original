@@ -1042,6 +1042,8 @@
     "marketingCookiesText": "These cookies are used to track visitors across websites. The intention is to display ads that are relevant and engaging.",
     "managePreferences": "Manage Cookie Preferences",
     "managePreferencesText": "You can change your cookie preferences at any time by clicking the button below.",
+    "geoLocaleTitle": "Country-based language selection",
+    "geoLocaleText": "When you open a URL without a language prefix, your IP address is sent to ipapi.co to determine your country and choose a language. Explicit language URLs always take priority.",
     "updatePreferences": "Update Preferences",
     "preferencesSaved": "Cookie preferences saved",
     "youSelected": "You have selected",

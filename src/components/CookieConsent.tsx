@@ -41,6 +41,7 @@ export const CookieConsent = () => {
 
   const savePreferences = (prefs: CookiePreferences) => {
     localStorage.setItem(COOKIE_CONSENT_KEY, JSON.stringify(prefs));
+    window.dispatchEvent(new CustomEvent("valorform:consent-change", { detail: prefs }));
     handleClose();
   };
 

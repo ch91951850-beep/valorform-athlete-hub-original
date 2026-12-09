@@ -6,20 +6,45 @@
     <!-- Content-Security-Policy delivered as a meta tag so it applies on every host,
          including Lovable hosting where custom response headers can't be configured.
          Note: frame-ancestors / X-Frame-Options can only be sent as response headers. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: data:; connect-src 'self' ws: wss: https://*.supabase.co https://www.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://api.stripe.com https://analytics.google.com https://stats.g.doubleclick.net https://api.exchangerate-api.com; frame-src https://js.stripe.com https://hooks.stripe.com https://www.googletagmanager.com https://www.google.com https://maps.google.com https://www.openstreetmap.org; upgrade-insecure-requests" />
-    <!-- Google Tag Manager — mobile: interaction-only; desktop: idle + interaction. Protects mobile LCP/TBT. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: data:; connect-src 'self' ws: wss: https://*.supabase.co https://ipapi.co https://www.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://api.stripe.com https://analytics.google.com https://stats.g.doubleclick.net https://api.exchangerate-api.com; frame-src https://js.stripe.com https://hooks.stripe.com https://www.googletagmanager.com https://www.google.com https://maps.google.com https://www.openstreetmap.org; upgrade-insecure-requests" />
+    <script>
+      window.__valorformScriptURL__ = function(value) {
+        var url = new URL(value, window.location.origin);
+        if (url.origin !== 'https://www.googletagmanager.com' ||
+            (url.pathname !== '/gtm.js' && url.pathname !== '/gtag/js')) {
+          throw new TypeError('Blocked unapproved script URL: ' + url.href);
+        }
+        if (!window.trustedTypes) return url.href;
+        if (!window.__valorformTrustedTypesPolicy__) {
+          window.__valorformTrustedTypesPolicy__ = window.trustedTypes.createPolicy(
+            'valorform-script-loader',
+            {
+              createScriptURL: function(input) {
+                var candidate = new URL(input, window.location.origin);
+                if (candidate.origin !== 'https://www.googletagmanager.com' ||
+                    (candidate.pathname !== '/gtm.js' && candidate.pathname !== '/gtag/js')) {
+                  throw new TypeError('Blocked unapproved script URL: ' + candidate.href);
+                }
+                return candidate.href;
+              }
+            }
+          );
+        }
+        return window.__valorformTrustedTypesPolicy__.createScriptURL(url.href);
+      };
+    </script>
+    <!-- Google Tag Manager loads only after marketing consent. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       (function(){
         var loaded = false;
-        var isMobile = (window.matchMedia && window.matchMedia('(max-width: 767px)').matches) || window.innerWidth < 768;
         function loadGTM(){
           if (loaded) return; loaded = true;
           window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
           var f = document.getElementsByTagName('script')[0];
           var j = document.createElement('script');
           j.async = true;
-          j.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MX2R52WX';
+          j.src = window.__valorformScriptURL__('https://www.googletagmanager.com/gtm.js?id=GTM-MX2R52WX');
           f.parentNode.insertBefore(j, f);
         }
         function scheduleIdle(){
@@ -29,20 +54,27 @@
             setTimeout(loadGTM, 4000);
           }
         }
-        // Desktop: schedule idle load so tracking fires without waiting on a click.
-        // Mobile: NEVER schedule — GTM only loads on the first real interaction.
-        if (!isMobile) {
+        function readConsent(){
+          try {
+            return JSON.parse(localStorage.getItem('valorform_cookie_consent') || '{}');
+          } catch (error) {
+            console.warn('[consent] Unable to read stored cookie preferences.', error);
+            return {};
+          }
+        }
+        function onConsentChange(event){
+          if (event.detail && event.detail.marketing === true) loadGTM();
+        }
+        window.addEventListener('valorform:consent-change', onConsentChange);
+        if (readConsent().marketing === true) {
           if (document.readyState === 'complete') scheduleIdle();
           else window.addEventListener('load', scheduleIdle, { once: true });
         }
-        ['pointerdown','keydown','touchstart','scroll'].forEach(function(ev){
-          window.addEventListener(ev, loadGTM, { once: true, passive: true });
-        });
       })();
     </script>
     <!-- End Google Tag Manager -->
 
-    <!-- Google Analytics 4 (GA4) — delayed-load on idle (desktop) or first interaction (mobile). SPA page_view tracking is handled in src/hooks/useAnalytics.ts. -->
+    <!-- Google Analytics 4 (GA4) loads only after analytics consent. SPA page_view tracking is handled in src/hooks/useAnalytics.ts. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){ window.dataLayer.push(arguments); }
@@ -50,13 +82,19 @@
       (function(){
         var GA_ID = 'G-6C5H7XZV44';
         window.__GA_ID__ = GA_ID;
+        var consentDefaults = {
+          analytics_storage: 'denied',
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied'
+        };
+        gtag('consent', 'default', consentDefaults);
         var loaded = false;
-        var isMobile = (window.matchMedia && window.matchMedia('(max-width: 767px)').matches) || window.innerWidth < 768;
         function loadGA(){
           if (loaded) return; loaded = true;
           var s = document.createElement('script');
           s.async = true;
-          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+          s.src = window.__valorformScriptURL__('https://www.googletagmanager.com/gtag/js?id=' + GA_ID);
           document.head.appendChild(s);
           gtag('js', new Date());
           // send_page_view:false — SPA route changes call gtag('config', ...) with page_path via useAnalytics.
@@ -70,7 +108,31 @@
           window.dispatchEvent(new Event('ga:ready'));
         }
         window.__loadGA__ = loadGA;
-        if (!isMobile) {
+        function readConsent(){
+          try {
+            return JSON.parse(localStorage.getItem('valorform_cookie_consent') || '{}');
+          } catch (error) {
+            console.warn('[consent] Unable to read stored cookie preferences.', error);
+            return {};
+          }
+        }
+        function updateGoogleConsent(preferences){
+          gtag('consent', 'update', {
+            analytics_storage: preferences.analytics === true ? 'granted' : 'denied',
+            ad_storage: preferences.marketing === true ? 'granted' : 'denied',
+            ad_user_data: preferences.marketing === true ? 'granted' : 'denied',
+            ad_personalization: preferences.marketing === true ? 'granted' : 'denied'
+          });
+        }
+        function onConsentChange(event){
+          var preferences = event.detail || {};
+          updateGoogleConsent(preferences);
+          if (preferences.analytics === true) loadGA();
+        }
+        window.addEventListener('valorform:consent-change', onConsentChange);
+        var savedConsent = readConsent();
+        updateGoogleConsent(savedConsent);
+        if (savedConsent.analytics === true) {
           var schedule = function(){
             if ('requestIdleCallback' in window) window.requestIdleCallback(loadGA, { timeout: 6000 });
             else setTimeout(loadGA, 4000);
@@ -78,9 +140,6 @@
           if (document.readyState === 'complete') schedule();
           else window.addEventListener('load', schedule, { once: true });
         }
-        ['pointerdown','keydown','touchstart','scroll'].forEach(function(ev){
-          window.addEventListener(ev, loadGA, { once: true, passive: true });
-        });
       })();
     </script>
     <!-- End GA4 -->
@@ -355,10 +414,6 @@
   </head>
 
   <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MX2R52WX"
-    height="0" width="0" class="gtm-noscript-frame" aria-hidden="true"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
 
     <!-- Instant LCP paint: shows hero image immediately, before React bundle parses.
          React later renders its own identical <img> (same URL = cache hit, no re-download). -->

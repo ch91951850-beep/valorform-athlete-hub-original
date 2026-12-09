@@ -1,42 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://valorform.com/en</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/en" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/de" />
-    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/pl" />
-    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/nl" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com" />
+    <loc>https://valorform.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/en/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/de/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/pl/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/nl/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/" />
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://valorform.com/de</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/en" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/de" />
-    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/pl" />
-    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/nl" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com" />
+    <loc>https://valorform.com/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/en/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/de/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/pl/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/nl/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/" />
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://valorform.com/pl</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/en" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/de" />
-    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/pl" />
-    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/nl" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com" />
+    <loc>https://valorform.com/pl/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/en/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/de/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/pl/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/nl/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/" />
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://valorform.com/nl</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/en" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/de" />
-    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/pl" />
-    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/nl" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com" />
+    <loc>https://valorform.com/nl/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/en/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/de/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/pl/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/nl/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/" />
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>

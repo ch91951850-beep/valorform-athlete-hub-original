@@ -1042,6 +1042,8 @@
     "marketingCookiesText": "Diese Cookies werden verwendet, um Besucher über Websites hinweg zu verfolgen.",
     "managePreferences": "Cookie-Einstellungen verwalten",
     "managePreferencesText": "Sie können Ihre Cookie-Einstellungen jederzeit ändern.",
+    "geoLocaleTitle": "Sprachauswahl nach Land",
+    "geoLocaleText": "Wenn Sie eine URL ohne Sprachpräfix öffnen, wird Ihre IP-Adresse an ipapi.co übermittelt, um Ihr Land zu ermitteln und eine Sprache auszuwählen. Ausdrücklich aufgerufene Sprach-URLs haben immer Vorrang.",
     "updatePreferences": "Einstellungen aktualisieren",
     "preferencesSaved": "Cookie-Einstellungen gespeichert",
     "youSelected": "Sie haben ausgewählt",
@@ -1313,7 +1315,7 @@
       "registration": "Registrierungsnummer",
       "vat": "USt-IdNr",
       "nameValue": "Philip Owczarek",
-      "addressValue": "Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, Germany",
+      "addressValue": "Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, Deutschland",
       "registrationValue": "Einzelunternehmen — München, Deutschland",
       "vatValue": "Kleinunternehmer gemäß §19 UStG — keine Umsatzsteuer ausgewiesen"
     },

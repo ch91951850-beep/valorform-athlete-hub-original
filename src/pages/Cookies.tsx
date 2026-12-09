@@ -83,6 +83,15 @@ const Cookies = () => {
                     {t("cookies.managing.text")}
                   </p>
                 </div>
+                <div>
+                  <h2 className="text-2xl font-bold mb-4 text-primary">{t("cookies.geoLocaleTitle")}</h2>
+                  <p className="text-muted-foreground leading-relaxed">
+                    {t("cookies.geoLocaleText")}{" "}
+                    <a href="https://ipapi.co/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                      ipapi.co
+                    </a>
+                  </p>
+                </div>
               </div>
             </CardContent>
           </Card>

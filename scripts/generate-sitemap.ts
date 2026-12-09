@@ -111,7 +111,9 @@ const entries: SitemapEntry[] = [
 const LOCALES = ["en", "de", "pl", "nl"] as const;
 
 const localeUrl = (locale: string | null, path: string) =>
-  `${BASE_URL}${locale ? `/${locale}` : ""}${path === "/" ? "" : path.replace(/\/+$/, "")}` || `${BASE_URL}/`;
+  locale && path === "/"
+    ? `${BASE_URL}/${locale}/`
+    : `${BASE_URL}${locale ? `/${locale}` : ""}${path === "/" ? "/" : path.replace(/\/+$/, "")}`;
 
 function generateSitemap(list: SitemapEntry[]) {
   const urls = list.flatMap((e) =>
