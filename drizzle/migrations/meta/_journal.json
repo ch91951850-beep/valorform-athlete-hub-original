@@ -15,6 +15,13 @@
       "when": 1796991174473,
       "tag": "0001_harden_roles_bookings_newsletter_queue",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796996752633,
+      "tag": "0002_newsletter_server_owned_tokens",
+      "breakpoints": true
     }
   ]
 }

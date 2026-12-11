@@ -15,6 +15,8 @@ interface Message {
   id: number;
   text: string;
   sender: "user" | "support";
+  // Proof issued by the backend that this reply is its own; sent back as context.
+  sig?: string;
   timestamp: Date;
 }
 
@@ -62,10 +64,14 @@ export const SupportChat = () => {
   const sendToAI = async (history: Message[]) => {
     const payload = {
       lang: sessionLang || i18n.language || "en",
-      messages: history.map((m) => ({
-        role: m.sender === "user" ? "user" : "assistant",
-        content: m.text,
-      })),
+      // Only the visitor's own messages and replies the backend signed are sent.
+      messages: history
+        .filter((m) => m.sender === "user" || !!m.sig)
+        .map((m) => ({
+          role: m.sender === "user" ? "user" : "assistant",
+          content: m.text,
+          ...(m.sig ? { sig: m.sig } : {}),
+        })),
     };
 
     const { data, error } = await supabase.functions.invoke("support-chat", {
@@ -74,7 +80,7 @@ export const SupportChat = () => {
 
     if (error) throw error;
     if (data?.error) throw new Error(data.error);
-    return (data?.reply as string) || "";
+    return { reply: (data?.reply as string) || "", sig: data?.sig as string | undefined };
   };
 
   const handleSendMessage = async (text?: string) => {
@@ -93,13 +99,14 @@ export const SupportChat = () => {
     setIsTyping(true);
 
     try {
-      const reply = await sendToAI(next);
+      const { reply, sig } = await sendToAI(next);
       setMessages((prev) => [
         ...prev,
         {
           id: Date.now() + 1,
           text: reply || tt("supportChat.defaultResponse"),
           sender: "support",
+          sig: reply ? sig : undefined,
           timestamp: new Date(),
         },
       ]);

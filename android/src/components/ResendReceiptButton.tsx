@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Mail, Download, Loader2 } from "lucide-react";
+import { asPdfBlob, deliverFile } from "@/lib/downloadFile";
 
 interface Props {
   purchaseId?: string;
@@ -39,9 +40,7 @@ export const ResendReceiptButton = ({ purchaseId, stripeSessionId, className }: 
     try {
       const { data, error } = await supabase.functions.invoke("generate-invoice-pdf", { body });
       if (error) throw error;
-      const url = (data as { url?: string })?.url;
-      if (!url) throw new Error("no url");
-      window.open(url, "_blank", "noopener");
+      await deliverFile(asPdfBlob(data), "Valorform-Invoice.pdf");
     } catch (e) {
       console.error(e);
       toast.error("Could not generate invoice PDF.");

@@ -1,6 +1,6 @@
 // generate-invoice-pdf
 // Generates a branded PDF invoice for a purchase, uploads to the private
-// 'invoices' bucket, and returns a 7-day signed URL.
+// 'invoices' bucket, and returns a 7-day signed URL to backend callers (the file itself to browser sessions).
 // Callable by:
 //   - service_role (other edge functions, e.g. stripe-webhook)
 //   - the owner of the purchase (matched on user_email = auth.user.email)
@@ -26,10 +26,10 @@ const corsFor = (origin: string | null) => ({
 })
 
 // Links the backend puts into the customer's own emails stay valid for 7 days.
-// Links requested from a signed-in browser session (owner or admin) expire
-// after 5 minutes, so they stop working soon after access is removed.
+// A signed-in browser session (owner or admin) never receives a link: it gets
+// the file itself in the response, so access is checked on every download and
+// nothing keeps working after access is removed.
 const EMAIL_LINK_TTL = 7 * 24 * 3600
-const SESSION_LINK_TTL = 5 * 60
 
 function isServiceRole(req: Request): boolean {
   const token = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '')
@@ -206,7 +206,18 @@ Deno.serve(async (req) => {
     }
 
     // Signed URL
-    const { data: signed, error: signErr } = await admin.storage.from('invoices').createSignedUrl(path, viaBackend ? EMAIL_LINK_TTL : SESSION_LINK_TTL)
+    if (!viaBackend) {
+      return new Response(bytes, {
+        headers: {
+          ...cors,
+          'Content-Type': 'application/pdf',
+          'Content-Disposition': `attachment; filename="${invoiceNumber}.pdf"`,
+          'Cache-Control': 'no-store',
+        },
+      })
+    }
+
+    const { data: signed, error: signErr } = await admin.storage.from('invoices').createSignedUrl(path, EMAIL_LINK_TTL)
     if (signErr || !signed) {
       return new Response(JSON.stringify({ error: 'Signing failed' }), {
         status: 500, headers: { ...cors, 'Content-Type': 'application/json' },

@@ -7,7 +7,9 @@
 - `session_bookings.status` is guarded by the `enforce_booking_status` trigger: clients create `pending` and may only set `cancelled`; confirming is admin/backend only, and an admin is treated as a client on their own booking.
 - Redirect URLs and CORS origins in checkout/billing functions come from `resolveAllowedOrigin` in `supabase/functions/_shared/allowed-origin.ts`; never use `endsWith`/suffix checks on an Origin. Why: look-alike hosts passed the suffix check.
 - `create-payment` rejects out-of-range quantities instead of clamping; its limits mirror the cart limits in `src/contexts/CartContext.tsx`. Duplicate price lines are merged before the limit, plan-vs-one-time comes from the Stripe price (not the request's `mode`), and `stripe-webhook` takes receipt quantities from Stripe's line items. Why: split lines and a claimed mode bypassed the limits.
-- Signed links to private files requested from a browser session are short-lived; only links the backend emails to the customer may be long-lived.
+- Private files (receipts, invoices) requested from a browser session are returned as the file itself, never as a signed link; only links the backend emails to the customer are signed and long-lived. Why: a link kept working after an admin's access was removed.
+- `support-chat` decides message roles itself: assistant turns are used only when they carry the reply signature it issued for that user; language comes from a fixed list. Why: callers injected assistant messages.
+- `newsletter_subscribers` inserts from the browser get a database-generated `manage_token` (trigger `trg_newsletter_force_server_values`); never let a caller choose it.
 - Admin test emails go to the signed-in admin's own account address only.
 - `has_role` answers only for the caller's own id (or backend calls with no end user); do not use it to look up other users' roles.
 - Newsletter sign-ups are double opt-in: public inserts must be `is_confirmed = false`; confirmation happens through `newsletter-manage` with the emailed token.

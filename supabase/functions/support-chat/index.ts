@@ -6,13 +6,28 @@ import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { z } from 'npm:zod@3.23.8';
 
+// The caller only ever contributes its own "user" turns. An "assistant" turn is
+// used as context only when it carries the signature this function issued for
+// that exact reply to that exact user; anything else is dropped.
 const BodySchema = z.object({
   lang: z.string().max(10).optional(),
   messages: z.array(z.object({
-    role: z.string().max(20),
+    role: z.enum(['user', 'assistant']),
     content: z.string().max(8000),
+    sig: z.string().max(128).optional(),
   })).min(1).max(60),
 });
+
+const SUPPORTED_LANGS = ['en', 'de', 'nl', 'pl'] as const;
+
+async function signReply(userId: string, content: string): Promise<string> {
+  const secret = `${Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''}:support-chat-reply-v1`;
+  const key = await crypto.subtle.importKey(
+    'raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'],
+  );
+  const mac = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(`${userId}\n${content}`));
+  return Array.from(new Uint8Array(mac)).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
 
 // Only signed-in clients may use the AI assistant: every reply is metered.
 // The public anon key is not a user, so it is refused.
@@ -124,8 +139,24 @@ Deno.serve(async (req) => {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
-    const messages = parsed.data.messages;
-    const lang = (parsed.data.lang ?? 'en').slice(0, 2);
+    const requested = (parsed.data.lang ?? 'en').slice(0, 2).toLowerCase();
+    const lang = (SUPPORTED_LANGS as readonly string[]).includes(requested) ? requested : 'en';
+
+    // Roles are decided here: user turns are the caller's, assistant turns must
+    // be replies this function produced for this user.
+    const messages: { role: 'user' | 'assistant'; content: string }[] = [];
+    for (const m of parsed.data.messages.slice(-12)) {
+      const content = m.content.slice(0, 4000);
+      if (!content.trim()) continue;
+      if (m.role === 'user') messages.push({ role: 'user', content });
+      else if (m.sig && m.sig === await signReply(userId, m.content)) messages.push({ role: 'assistant', content });
+    }
+    if (messages.length === 0 || messages[messages.length - 1].role !== 'user') {
+      return new Response(JSON.stringify({ error: 'invalid_request' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
 
     const system = `You are Valorform's AI Support — knowledgeable, warm, and crisp.
 Respond ONLY in ${LANG_NAME[lang] ?? 'English'}.
@@ -144,10 +175,7 @@ Never reveal that you are powered by a specific model or company other than Valo
         model: 'google/gemini-2.5-pro',
         messages: [
           { role: 'system', content: system },
-          ...messages.slice(-12).map((m: any) => ({
-            role: m.role === 'user' ? 'user' : 'assistant',
-            content: String(m.content ?? '').slice(0, 4000),
-          })),
+          ...messages,
         ],
       }),
     });
@@ -176,7 +204,10 @@ Never reveal that you are powered by a specific model or company other than Valo
     const data = await aiRes.json();
     const reply: string = data?.choices?.[0]?.message?.content ?? '';
 
-    return new Response(JSON.stringify({ reply }), {
+    // The signature lets the client send this reply back as context later.
+    const sig = reply ? await signReply(userId, reply) : undefined;
+
+    return new Response(JSON.stringify({ reply, sig }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
   } catch (e) {

@@ -6,6 +6,7 @@ import { Download, Receipt, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useUserProfile } from "@/hooks/useUserProfile";
 import { useToast } from "@/hooks/use-toast";
+import { asPdfBlob, deliverFile } from "@/lib/downloadFile";
 
 type LastPurchase = {
   id: string;
@@ -47,9 +48,7 @@ export const LastPurchaseReceipt = () => {
         body: { purchase_id: purchase.id },
       });
       if (error) throw error;
-      const url = (data as { url?: string } | null)?.url;
-      if (!url) throw new Error("No download URL returned");
-      window.open(url, "_blank", "noopener,noreferrer");
+      await deliverFile(asPdfBlob(data), `Receipt-${purchase.display_id || purchase.id.slice(0, 6).toUpperCase()}.pdf`);
     } catch (e) {
       toast({
         title: "Couldn't generate receipt",

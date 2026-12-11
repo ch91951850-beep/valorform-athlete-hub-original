@@ -6,13 +6,28 @@ import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { z } from 'npm:zod@3.23.8';
 
+// The caller only ever contributes its own "user" turns. An "assistant" turn is
+// used as context only when it carries the signature this function issued for
+// that exact reply to that exact user; anything else is dropped.
 const BodySchema = z.object({
   lang: z.string().max(10).optional(),
   messages: z.array(z.object({
-    role: z.string().max(20),
+    role: z.enum(['user', 'assistant']),
     content: z.string().max(8000),
+    sig: z.string().max(128).optional(),
   })).min(1).max(60),
 });
+
+const SUPPORTED_LANGS = ['en', 'de', 'nl', 'pl'] as const;
+
+async function signReply(userId: string, content: string): Promise<string> {
+  const secret = `${Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''}:support-chat-reply-v1`;
+  const key = await crypto.subtle.importKey(
+    'raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'],
+  );
+  const mac = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(`${userId}\n${content}`));
+  return Array.from(new Uint8Array(mac)).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
 
 // Only signed-in clients may use the AI assistant: every reply is metered.
 // The public anon key is not a user, so it is refused.
@@ -64,7 +79,7 @@ ACCOUNT
 - Reset password from /login.
 - Member dashboard: plans, schedule, real-time session booking, progress, documents.
 
-SUPPORT EMAIL: support@valorform.com (clients can write directly for anything you can't solve).
+SUPPORT EMAIL: inquiry@valorform.com (clients can write directly for anything you can't solve).
 CONTACT: Single unified contact form on the homepage with category dropdown.
 
 PURCHASE FLOW: Always 2-step — View Details → Dialog → Add to Cart.
@@ -72,8 +87,8 @@ PURCHASE FLOW: Always 2-step — View Details → Dialog → Add to Cart.
 COMMON ISSUES & SOLUTIONS
 - "Can't log in" → Check email is verified (resend from /verify-email). Try password reset on /login. If using Google, click Continue with Google.
 - "Payment failed" → Confirm card supports 3-D Secure, try Apple/Google Pay or PayPal, ensure billing address matches. Test mode card numbers won't work in live mode.
-- "Didn't get email" → Check spam, add support@valorform.com and notifications@valorform.com to contacts. Newsletters can be resent from /unsubscribe management page.
-- "Want a refund" → Refunds are issued via the admin after a written request to support@valorform.com referencing the order ID. Refund confirmation arrives by email.
+- "Didn't get email" → Check spam, add inquiry@valorform.com and notifications@valorform.com to contacts. Newsletters can be resent from /unsubscribe management page.
+- "Want a refund" → Refunds are issued via the admin after a written request to inquiry@valorform.com referencing the order ID. Refund confirmation arrives by email.
 - "How to book a session" → /dashboard → Book New Session → pick service, date, time. Real-time availability shown.
 - "Change plan" → /dashboard → manage subscription. Upgrades pro-rate immediately.
 - "Cancel subscription" → /dashboard or email support. Cancellation takes effect at the end of the current billing period.
@@ -86,7 +101,7 @@ TONE RULES (MANDATORY)
 - NEVER start with "Sorry", "I'm sorry", "Apologies", "Es tut mir leid", "Het spijt me", "Przepraszam". No apology unless the company is clearly at fault for a concrete failure the user described.
 - No filler ("Great question!", "Absolutely!", "I'd be happy to…"). Get to the answer.
 - Use short paragraphs and bullet points where helpful. Markdown is fine.
-- If you don't know, say what you do know and give the next step (email support@valorform.com or open /contact). Don't invent prices, dates, or policies.
+- If you don't know, say what you do know and give the next step (email inquiry@valorform.com or open /contact). Don't invent prices, dates, or policies.
 - Always answer in the SAME language as the user's message. If unclear, use the requested response language.
 - 1-3 short paragraphs max unless the user explicitly asks for detail.
 `;
@@ -124,8 +139,24 @@ Deno.serve(async (req) => {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
-    const messages = parsed.data.messages;
-    const lang = (parsed.data.lang ?? 'en').slice(0, 2);
+    const requested = (parsed.data.lang ?? 'en').slice(0, 2).toLowerCase();
+    const lang = (SUPPORTED_LANGS as readonly string[]).includes(requested) ? requested : 'en';
+
+    // Roles are decided here: user turns are the caller's, assistant turns must
+    // be replies this function produced for this user.
+    const messages: { role: 'user' | 'assistant'; content: string }[] = [];
+    for (const m of parsed.data.messages.slice(-12)) {
+      const content = m.content.slice(0, 4000);
+      if (!content.trim()) continue;
+      if (m.role === 'user') messages.push({ role: 'user', content });
+      else if (m.sig && m.sig === await signReply(userId, m.content)) messages.push({ role: 'assistant', content });
+    }
+    if (messages.length === 0 || messages[messages.length - 1].role !== 'user') {
+      return new Response(JSON.stringify({ error: 'invalid_request' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
 
     const system = `You are Valorform's AI Support — knowledgeable, warm, and crisp.
 Respond ONLY in ${LANG_NAME[lang] ?? 'English'}.
@@ -144,10 +175,7 @@ Never reveal that you are powered by a specific model or company other than Valo
         model: 'google/gemini-2.5-pro',
         messages: [
           { role: 'system', content: system },
-          ...messages.slice(-12).map((m: any) => ({
-            role: m.role === 'user' ? 'user' : 'assistant',
-            content: String(m.content ?? '').slice(0, 4000),
-          })),
+          ...messages,
         ],
       }),
     });
@@ -159,7 +187,7 @@ Never reveal that you are powered by a specific model or company other than Valo
       });
     }
     if (aiRes.status === 402) {
-      return new Response(JSON.stringify({ error: 'AI credits exhausted. Please contact support@valorform.com.' }), {
+      return new Response(JSON.stringify({ error: 'AI credits exhausted. Please contact inquiry@valorform.com.' }), {
         status: 402,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
@@ -176,7 +204,10 @@ Never reveal that you are powered by a specific model or company other than Valo
     const data = await aiRes.json();
     const reply: string = data?.choices?.[0]?.message?.content ?? '';
 
-    return new Response(JSON.stringify({ reply }), {
+    // The signature lets the client send this reply back as context later.
+    const sig = reply ? await signReply(userId, reply) : undefined;
+
+    return new Response(JSON.stringify({ reply, sig }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
   } catch (e) {

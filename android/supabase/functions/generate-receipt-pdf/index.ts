@@ -1,6 +1,6 @@
 // generate-receipt-pdf
 // Generates a dedicated branded "Thank-You Receipt" PDF for a purchase,
-// uploads to the private 'invoices' bucket, and returns a 7-day signed URL.
+// uploads to the private 'invoices' bucket, and returns a 7-day signed URL to backend callers (the file itself to browser sessions).
 // Distinct from generate-invoice-pdf: bigger "Thank You" hero, prominent
 // purchase ID (6-char alphanumeric), client + admin contact info, no VAT/legal
 // header — it's a customer-facing receipt rather than a formal invoice.
@@ -24,10 +24,10 @@ const corsFor = (origin: string | null) => ({
 })
 
 // Links the backend puts into the customer's own emails stay valid for 7 days.
-// Links requested from a signed-in browser session (owner or admin) expire
-// after 5 minutes, so they stop working soon after access is removed.
+// A signed-in browser session (owner or admin) never receives a link: it gets
+// the file itself in the response, so access is checked on every download and
+// nothing keeps working after access is removed.
 const EMAIL_LINK_TTL = 7 * 24 * 3600
-const SESSION_LINK_TTL = 5 * 60
 
 function isServiceRole(req: Request): boolean {
   const token = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '')
@@ -183,7 +183,7 @@ Deno.serve(async (req) => {
     page.drawLine({ start: { x: 40, y: 90 }, end: { x: 555, y: 90 }, thickness: 0.5, color: rgb(0.85, 0.85, 0.87) })
     page.drawText('Thank you for trusting Valorform with your training.',
       { x: 40, y: 70, size: 10, font: fontBold, color: text })
-    page.drawText('Questions? Write to support@valorform.com',
+    page.drawText('Questions? Write to inquiry@valorform.com',
       { x: 40, y: 56, size: 9, font, color: muted })
     page.drawText(`Quote receipt #${displayId} in any correspondence.`,
       { x: 40, y: 42, size: 9, font, color: muted })
@@ -204,7 +204,18 @@ Deno.serve(async (req) => {
       await admin.from('purchases').update({ receipt_pdf_path: path }).eq('id', purchase.id)
     }
 
-    const { data: signed, error: signErr } = await admin.storage.from('invoices').createSignedUrl(path, viaBackend ? EMAIL_LINK_TTL : SESSION_LINK_TTL)
+    if (!viaBackend) {
+      return new Response(bytes, {
+        headers: {
+          ...cors,
+          'Content-Type': 'application/pdf',
+          'Content-Disposition': `attachment; filename="${fileName}"`,
+          'Cache-Control': 'no-store',
+        },
+      })
+    }
+
+    const { data: signed, error: signErr } = await admin.storage.from('invoices').createSignedUrl(path, EMAIL_LINK_TTL)
     if (signErr || !signed) {
       return new Response(JSON.stringify({ error: 'Signing failed' }),
         { status: 500, headers: { ...cors, 'Content-Type': 'application/json' } })

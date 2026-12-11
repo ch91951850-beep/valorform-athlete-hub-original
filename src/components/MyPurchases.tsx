@@ -7,6 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useUserProfile } from "@/hooks/useUserProfile";
 import { ResendReceiptButton } from "@/components/ResendReceiptButton";
 import { useToast } from "@/hooks/use-toast";
+import { asPdfBlob, deliverFile } from "@/lib/downloadFile";
 
 type Purchase = {
   id: string;
@@ -47,9 +48,8 @@ export const MyPurchases = () => {
         body: { purchase_id: id },
       });
       if (error) throw error;
-      const url = (data as { url?: string } | null)?.url;
-      if (!url) throw new Error("No download URL returned");
-      window.open(url, "_blank", "noopener,noreferrer");
+      const row = rows.find((r) => r.id === id);
+      await deliverFile(asPdfBlob(data), `Receipt-${row?.display_id || id.slice(0, 6).toUpperCase()}.pdf`);
     } catch (e) {
       toast({
         title: "Couldn't generate receipt",
