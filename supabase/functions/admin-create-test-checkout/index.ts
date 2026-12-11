@@ -4,6 +4,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0?target=denonext";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
+import { DEFAULT_ORIGIN, resolveAllowedOrigin } from "../_shared/allowed-origin.ts";
 
 const ADMIN_EMAIL = "admin@valorform.com";
 
@@ -16,9 +17,7 @@ const ALLOWED_ORIGINS = [
   "http://localhost:3000",
 ];
 const cors = (origin: string | null) => {
-  const ok = origin && (ALLOWED_ORIGINS.includes(origin)
-    || origin.endsWith(".lovableproject.com")
-    || origin.endsWith(".lovable.app"));
+  const ok = !!resolveAllowedOrigin(origin);
   return {
     "Access-Control-Allow-Origin": ok ? origin : ALLOWED_ORIGINS[0],
     "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -76,7 +75,7 @@ serve(async (req) => {
 
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-09-30.clover" });
 
-    const origin = req.headers.get("origin") || ALLOWED_ORIGINS[0];
+    const origin = resolveAllowedOrigin(req.headers.get("origin")) ?? DEFAULT_ORIGIN;
     const stamp = Date.now();
     const selfTestRunId = body.retryRunId && /^selftest_[A-Za-z0-9_-]{8,80}$/.test(body.retryRunId)
       ? body.retryRunId

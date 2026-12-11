@@ -1201,6 +1201,12 @@
       "performance": "Performance",
       "psychology": "Psychology",
       "topicsHelp": "You'll receive one tip per day, rotating through the topics you selected."
+    },
+    "confirm": {
+      "pending": "Your email address isn't confirmed yet. Confirm it to keep receiving your daily tips.",
+      "button": "Confirm my subscription",
+      "title": "Subscription confirmed",
+      "desc": "Thank you. Your daily tips will keep arriving."
     }
   },
   "supportChat": {

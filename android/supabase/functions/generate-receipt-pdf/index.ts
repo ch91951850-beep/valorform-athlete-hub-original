@@ -23,7 +23,11 @@ const corsFor = (origin: string | null) => ({
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 })
 
-const SIGNED_URL_TTL = 7 * 24 * 3600
+// Links the backend puts into the customer's own emails stay valid for 7 days.
+// Links requested from a signed-in browser session (owner or admin) expire
+// after 5 minutes, so they stop working soon after access is removed.
+const EMAIL_LINK_TTL = 7 * 24 * 3600
+const SESSION_LINK_TTL = 5 * 60
 
 function isServiceRole(req: Request): boolean {
   const token = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '')
@@ -63,7 +67,8 @@ Deno.serve(async (req) => {
     }
 
     // Authorize: service_role | owner | admin
-    if (!isServiceRole(req)) {
+    const viaBackend = isServiceRole(req)
+    if (!viaBackend) {
       const authHeader = req.headers.get('Authorization') || ''
       const userClient = createClient(supabaseUrl, anonKey, { global: { headers: { Authorization: authHeader } } })
       const { data: { user } } = await userClient.auth.getUser()
@@ -199,7 +204,7 @@ Deno.serve(async (req) => {
       await admin.from('purchases').update({ receipt_pdf_path: path }).eq('id', purchase.id)
     }
 
-    const { data: signed, error: signErr } = await admin.storage.from('invoices').createSignedUrl(path, SIGNED_URL_TTL)
+    const { data: signed, error: signErr } = await admin.storage.from('invoices').createSignedUrl(path, viaBackend ? EMAIL_LINK_TTL : SESSION_LINK_TTL)
     if (signErr || !signed) {
       return new Response(JSON.stringify({ error: 'Signing failed' }),
         { status: 500, headers: { ...cors, 'Content-Type': 'application/json' } })

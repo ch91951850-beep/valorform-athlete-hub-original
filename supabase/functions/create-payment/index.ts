@@ -7,6 +7,7 @@ import Stripe from "https://esm.sh/stripe@18.5.0?target=denonext";
 import { findComingSoonItems } from "../_shared/coming-soon.ts";
 import { findDisallowedPriceIds } from "../_shared/price-allowlist.ts";
 import { logSecurityEvent } from "../_shared/security-log.ts";
+import { DEFAULT_ORIGIN, resolveAllowedOrigin } from "../_shared/allowed-origin.ts";
 
 const ALLOWED_ORIGINS = [
   "https://xlsfqlezabkohyqoutac.lovableproject.com",
@@ -18,11 +19,7 @@ const ALLOWED_ORIGINS = [
 ];
 
 const getCorsHeaders = (origin: string | null) => {
-  const ok =
-    origin &&
-    (ALLOWED_ORIGINS.includes(origin) ||
-      origin.endsWith(".lovableproject.com") ||
-      origin.endsWith(".lovable.app"));
+  const ok = !!resolveAllowedOrigin(origin);
   return {
     "Access-Control-Allow-Origin": ok ? origin : ALLOWED_ORIGINS[0],
     "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -34,6 +31,9 @@ const maskEmail = (e: string) => (e?.includes("@") ? e.replace(/(.{2})(.*)(@.*)/
 const log = (s: string, d?: unknown) => console.log(`[CREATE-PAYMENT] ${s}${d ? ` ${JSON.stringify(d)}` : ""}`);
 const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 const ADMIN_EMAIL = "admin@valorform.com";
+// Keep in sync with the cart limits in src/contexts/CartContext.tsx.
+const MAX_ONE_TIME_QTY = 10;
+const MAX_SUBSCRIPTION_QTY = 1;
 
 interface ItemIn {
   priceId: string;
@@ -175,8 +175,18 @@ serve(async (req) => {
     const subs: ItemIn[] = [];
     for (const item of items) {
       if (!item.priceId || typeof item.priceId !== "string") throw new Error("Invalid price ID");
-      item.quantity = Math.min(Math.max(1, Number(item.quantity) || 1), 100);
-      const mode = item.mode || "payment";
+      const mode = item.mode === "subscription" ? "subscription" : "payment";
+      // Quantities are never clamped silently: anything outside what the cart
+      // can produce is rejected. A plan (subscription) is always bought once.
+      const qty = item.quantity === undefined || item.quantity === null ? 1 : item.quantity;
+      const maxQty = mode === "subscription" ? MAX_SUBSCRIPTION_QTY : MAX_ONE_TIME_QTY;
+      if (typeof qty !== "number" || !Number.isInteger(qty) || qty < 1 || qty > maxQty) {
+        return new Response(
+          JSON.stringify({ error: "Invalid quantity." }),
+          { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        );
+      }
+      item.quantity = qty;
       if (mode === "subscription") subs.push(item);
       else oneTime.push(item);
     }
@@ -187,13 +197,7 @@ serve(async (req) => {
 
     // Validate origin against allowlist before injecting it into success/cancel URLs
     // (prevents open-redirect via spoofed Origin header).
-    const rawOrigin = req.headers.get("origin");
-    const isAllowedOrigin = !!rawOrigin && (
-      ALLOWED_ORIGINS.includes(rawOrigin) ||
-      rawOrigin.endsWith(".lovableproject.com") ||
-      rawOrigin.endsWith(".lovable.app")
-    );
-    const origin = isAllowedOrigin ? rawOrigin! : "https://valorform.com";
+    const origin = resolveAllowedOrigin(req.headers.get("origin")) ?? DEFAULT_ORIGIN;
     const urls: { url: string; mode: "payment" | "subscription" }[] = [];
     const baseKey = clientIdempotencyKey || (await makeIdemKey("checkout", { items, email, t: Math.floor(Date.now() / 60000) }));
 

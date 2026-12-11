@@ -3,6 +3,8 @@
 // GET  ?token=xxx           -> { email, topics, unsubscribed }
 // POST { token, topics? }   -> updates topic selection (1..3 of allowed values)
 // POST { token, unsubscribe:true } -> marks the subscription as unsubscribed
+// POST { token, confirm:true } -> confirms the address (double opt-in); the
+//   token is only ever delivered to that mailbox, so holding it proves ownership
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const ALLOWED = ["nutrition", "performance", "psychology"] as const;
@@ -31,7 +33,7 @@ Deno.serve(async (req) => {
   );
 
   let token = url.searchParams.get("token");
-  let body: { token?: string; topics?: unknown; unsubscribe?: boolean } = {};
+  let body: { token?: string; topics?: unknown; unsubscribe?: boolean; confirm?: boolean } = {};
   if (req.method === "POST") {
     try { body = await req.json(); } catch { /* keep default */ }
     if (!token && typeof body.token === "string") token = body.token;
@@ -40,7 +42,7 @@ Deno.serve(async (req) => {
 
   const { data: sub, error: lookupErr } = await sb
     .from("newsletter_subscribers")
-    .select("id,email,topics,unsubscribed_at,manage_token")
+    .select("id,email,topics,unsubscribed_at,manage_token,is_confirmed")
     .eq("manage_token", token)
     .maybeSingle();
   if (lookupErr) return json({ error: "lookup_failed" }, 500);
@@ -50,10 +52,21 @@ Deno.serve(async (req) => {
     return json({
       email: sub.email, topics: sub.topics ?? [],
       unsubscribed: !!sub.unsubscribed_at,
+      confirmed: !!sub.is_confirmed,
     });
   }
 
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+
+  if (body.confirm === true) {
+    if (!sub.is_confirmed) {
+      const { error } = await sb.from("newsletter_subscribers")
+        .update({ is_confirmed: true })
+        .eq("id", sub.id);
+      if (error) return json({ error: "update_failed" }, 500);
+    }
+    return json({ ok: true, confirmed: true });
+  }
 
   if (body.unsubscribe === true) {
     const { error } = await sb.from("newsletter_subscribers")

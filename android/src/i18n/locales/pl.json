@@ -1126,6 +1126,12 @@
       "performance": "Wydolność",
       "psychology": "Psychologia",
       "topicsHelp": "Codziennie otrzymasz jedną wskazówkę, rotacyjnie z wybranych tematów."
+    },
+    "confirm": {
+      "pending": "Twój adres e-mail nie został jeszcze potwierdzony. Potwierdź go, aby nadal otrzymywać codzienne wskazówki.",
+      "button": "Potwierdź subskrypcję",
+      "title": "Subskrypcja potwierdzona",
+      "desc": "Dziękujemy. Codzienne wskazówki będą nadal do Ciebie docierać."
     }
   },
   "contactForm": {

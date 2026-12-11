@@ -149,7 +149,7 @@ Deno.serve(async (req) => {
 
     await admin.from('purchases').update({ last_receipt_resent_at: new Date().toISOString() }).eq('id', purchase.id)
 
-    return new Response(JSON.stringify({ ok: true, invoiceUrl }),
+    return new Response(JSON.stringify({ ok: true }),
       { headers: { ...cors, 'Content-Type': 'application/json' } })
   } catch (e) {
     console.error('resend-purchase-confirmation error', e)

@@ -4,7 +4,14 @@
 - Never log email addresses, tokens or other personal data in edge functions; log template names and ids instead.
 - Functions that email a client take a record id (e.g. `bookingId`) and resolve the recipient server-side; never accept a recipient address from the request.
 - Username sign-in goes through the `login-with-username` function; `get_email_by_username` is not callable from the browser. Why: it leaked account emails.
-- `session_bookings.status` is guarded by the `enforce_booking_status` trigger: clients create `pending` and may only set `cancelled`; confirming is admin/backend only.
+- `session_bookings.status` is guarded by the `enforce_booking_status` trigger: clients create `pending` and may only set `cancelled`; confirming is admin/backend only, and an admin is treated as a client on their own booking.
+- Redirect URLs and CORS origins in checkout/billing functions come from `resolveAllowedOrigin` in `supabase/functions/_shared/allowed-origin.ts`; never use `endsWith`/suffix checks on an Origin. Why: look-alike hosts passed the suffix check.
+- `create-payment` rejects out-of-range quantities instead of clamping; its limits mirror the cart limits in `src/contexts/CartContext.tsx`.
+- Signed links to private files requested from a browser session are short-lived; only links the backend emails to the customer may be long-lived.
+- Admin test emails go to the signed-in admin's own account address only.
+- `has_role` answers only for the caller's own id (or backend calls with no end user); do not use it to look up other users' roles.
+- Newsletter sign-ups are double opt-in: public inserts must be `is_confirmed = false`; confirmation happens through `newsletter-manage` with the emailed token.
+- Queue/cron helper functions in the database are not executable by `anon` or `authenticated`.
 - `android/` holds a mirror of `src/` and `supabase/functions/`; apply every change to both copies.
 - Keep `android/index.html` synchronized with the root entry; both prebuild hooks validate entry completeness to catch truncated exports before Vite.
 - Public checkout must never attach existing Stripe customers from submitted emails; isolate session retry keys by email and security version so guest requests cannot reuse legacy customer-bound sessions.

@@ -8,6 +8,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0?target=denonext";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
+import { DEFAULT_ORIGIN, resolveAllowedOrigin } from "../_shared/allowed-origin.ts";
 
 const ALLOWED_ORIGINS = [
   "https://xlsfqlezabkohyqoutac.lovableproject.com",
@@ -18,10 +19,7 @@ const ALLOWED_ORIGINS = [
   "http://localhost:3000",
 ];
 
-const isAllowedOrigin = (origin: string) =>
-  ALLOWED_ORIGINS.includes(origin) ||
-  origin.endsWith(".lovableproject.com") ||
-  origin.endsWith(".lovable.app");
+const isAllowedOrigin = (origin: string) => !!resolveAllowedOrigin(origin);
 
 /** Only allow return URLs on our own origins; otherwise fall back to the default. */
 const safeReturnUrl = (candidate: string | undefined, fallback: string) => {
@@ -36,9 +34,7 @@ const safeReturnUrl = (candidate: string | undefined, fallback: string) => {
 };
 
 const corsFor = (origin: string | null) => {
-  const ok = origin && (ALLOWED_ORIGINS.includes(origin)
-    || origin.endsWith(".lovableproject.com")
-    || origin.endsWith(".lovable.app"));
+  const ok = !!resolveAllowedOrigin(origin);
   return {
     "Access-Control-Allow-Origin": ok ? origin : ALLOWED_ORIGINS[0],
     "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -97,7 +93,7 @@ serve(async (req) => {
     log("customer found", { customerId });
 
     const reqOrigin = req.headers.get("origin");
-    const origin = (reqOrigin && isAllowedOrigin(reqOrigin)) ? reqOrigin : ALLOWED_ORIGINS[2];
+    const origin = resolveAllowedOrigin(reqOrigin) ?? DEFAULT_ORIGIN;
     const defaultReturn = `${origin}/dashboard`;
     // Open-redirect guard: only accept a caller-supplied returnUrl on an allowed origin.
     const returnUrl = safeReturnUrl(body.returnUrl, defaultReturn);

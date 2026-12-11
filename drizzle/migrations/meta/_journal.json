@@ -8,6 +8,13 @@
       "when": 1796987438832,
       "tag": "0000_lock_booking_status_and_username_lookup",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796991174473,
+      "tag": "0001_harden_roles_bookings_newsletter_queue",
+      "breakpoints": true
     }
   ]
 }

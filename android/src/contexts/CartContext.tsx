@@ -25,10 +25,19 @@ interface CartContextType {
 
 const CART_STORAGE_KEY = 'valorform_cart';
 
+// Keep in sync with the checkout limits in supabase/functions/create-payment.
+const MAX_ONE_TIME_QTY = 10;
+const MAX_SUBSCRIPTION_QTY = 1;
+const maxQtyFor = (item: Pick<CartItem, 'mode'>) =>
+  item.mode === 'subscription' ? MAX_SUBSCRIPTION_QTY : MAX_ONE_TIME_QTY;
+const clampQty = (item: CartItem, qty: number) =>
+  Math.min(Math.max(1, Math.floor(Number(qty)) || 1), maxQtyFor(item));
+
 const loadCart = (): CartItem[] => {
   try {
     const stored = localStorage.getItem(CART_STORAGE_KEY);
-    return stored ? JSON.parse(stored) : [];
+    const parsed: CartItem[] = stored ? JSON.parse(stored) : [];
+    return Array.isArray(parsed) ? parsed.map(i => ({ ...i, quantity: clampQty(i, i.quantity) })) : [];
   } catch {
     return [];
   }
@@ -68,11 +77,11 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
         const updated = [...prev];
         updated[existingIndex] = {
           ...updated[existingIndex],
-          quantity: updated[existingIndex].quantity + item.quantity
+          quantity: clampQty(updated[existingIndex], updated[existingIndex].quantity + item.quantity)
         };
         return updated;
       }
-      return [...prev, item];
+      return [...prev, { ...item, quantity: clampQty(item, item.quantity) }];
     });
   };
 

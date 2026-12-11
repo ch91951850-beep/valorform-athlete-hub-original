@@ -1163,6 +1163,12 @@
       "performance": "Leistung",
       "psychology": "Psychologie",
       "topicsHelp": "Du erhältst täglich einen Tipp – im Wechsel zwischen deinen gewählten Themen."
+    },
+    "confirm": {
+      "pending": "Deine E-Mail-Adresse ist noch nicht bestätigt. Bestätige sie, damit du deine täglichen Tipps weiterhin erhältst.",
+      "button": "Anmeldung bestätigen",
+      "title": "Anmeldung bestätigt",
+      "desc": "Danke. Deine täglichen Tipps kommen weiterhin an."
     }
   },
   "contactForm": {

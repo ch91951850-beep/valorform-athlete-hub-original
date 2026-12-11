@@ -1128,6 +1128,12 @@
       "performance": "Prestatie",
       "psychology": "Psychologie",
       "topicsHelp": "Je ontvangt dagelijks één tip, afwisselend uit je gekozen onderwerpen."
+    },
+    "confirm": {
+      "pending": "Je e-mailadres is nog niet bevestigd. Bevestig het om je dagelijkse tips te blijven ontvangen.",
+      "button": "Inschrijving bevestigen",
+      "title": "Inschrijving bevestigd",
+      "desc": "Bedankt. Je dagelijkse tips blijven binnenkomen."
     }
   },
   "contactForm": {

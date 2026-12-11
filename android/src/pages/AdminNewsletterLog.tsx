@@ -47,7 +47,6 @@ const AdminNewsletterLog = () => {
   const [to, setTo] = useState<string>(iso(today));
 
   // Test-send panel state
-  const [testEmail, setTestEmail] = useState("");
   const [testLang, setTestLang] = useState<"en" | "de" | "pl" | "nl">("en");
   const [testTopics, setTestTopics] = useState("nutrition,performance,psychology");
   const [sending, setSending] = useState(false);
@@ -93,16 +92,11 @@ const AdminNewsletterLog = () => {
   };
 
   const runTestSend = async () => {
-    if (!testEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(testEmail)) {
-      toast.error("Enter a valid email");
-      return;
-    }
     setSending(true);
     const { data, error } = await supabase.functions.invoke("send-newsletter-confirmation", {
       body: {
-        email: testEmail,
+        // The server always sends the test to the signed-in admin's own address.
         testSend: true,
-        testTo: testEmail,
         language: testLang,
         topics: testTopics.split(",").map((s) => s.trim()).filter(Boolean),
       },
@@ -223,8 +217,7 @@ const AdminNewsletterLog = () => {
                 </div>
                 <div>
                   <Label className="text-xs">Send test to</Label>
-                  <Input type="email" value={testEmail} placeholder="you@example.com"
-                    onChange={(e) => setTestEmail(e.target.value)} />
+                  <p className="text-sm text-muted-foreground pt-2">Your own sign-in email</p>
                 </div>
               </div>
               <div className="flex gap-2 flex-wrap">

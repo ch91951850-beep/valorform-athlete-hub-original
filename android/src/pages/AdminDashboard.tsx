@@ -205,7 +205,12 @@ const AdminDashboard = () => {
       toast.success(`Booking ${newStatus} successfully`);
     } catch (error) {
       console.error("Error updating booking:", error);
-      toast.error("Failed to update booking");
+      const msg = (error as { message?: string } | null)?.message ?? "";
+      toast.error(
+        msg.includes("own booking")
+          ? "You can't confirm your own booking. Another admin has to do it."
+          : "Failed to update booking",
+      );
     } finally {
       setUpdating(null);
     }

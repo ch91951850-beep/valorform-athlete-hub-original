@@ -57,6 +57,13 @@ const FIRST_TIP_HINT: Record<Lang, string> = {
   pl: "Pierwsza wskazówka dotrze osobnym e-mailem.",
 };
 
+const CONFIRM_TEXT: Record<Lang, { line: string; button: string }> = {
+  en: { line: "Please confirm your email address to keep receiving your daily tips.", button: "Confirm my subscription" },
+  de: { line: "Bitte bestätige deine E-Mail-Adresse, damit du deine täglichen Tipps weiterhin erhältst.", button: "Anmeldung bestätigen" },
+  nl: { line: "Bevestig je e-mailadres om je dagelijkse tips te blijven ontvangen.", button: "Inschrijving bevestigen" },
+  pl: { line: "Potwierdź swój adres e-mail, aby nadal otrzymywać codzienne wskazówki.", button: "Potwierdź subskrypcję" },
+};
+
 async function resendSend(to: string, subject: string, html: string) {
   const res = await fetch(RESEND_GATEWAY_URL, {
     method: "POST",
@@ -77,8 +84,11 @@ async function resendSend(to: string, subject: string, html: string) {
   return { ok: true, status: res.status, messageId, error: null as string | null };
 }
 
-function buildWelcomeHtml(lang: Lang, selectedTopics: Topic[], manageLink: string, unsubLink: string): string {
+function buildWelcomeHtml(lang: Lang, selectedTopics: Topic[], manageLink: string, unsubLink: string, confirmLink?: string): string {
   const t = newsletter[lang];
+  const confirmHtml = confirmLink
+    ? `<p>${CONFIRM_TEXT[lang].line}</p><p style="text-align:center;margin:24px 0"><a href="${confirmLink}" style="background:#ea580c;color:#fff;text-decoration:none;font-weight:bold;padding:12px 24px;border-radius:8px;display:inline-block">${CONFIRM_TEXT[lang].button}</a></p>`
+    : "";
   const topicListHtml = selectedTopics.length
     ? `<p><strong>${YOU_SELECTED[lang]}</strong></p><ul>${
         selectedTopics.map((topic) =>
@@ -97,6 +107,7 @@ function buildWelcomeHtml(lang: Lang, selectedTopics: Topic[], manageLink: strin
     <div class="header"><h1>${t.heading} 🏆</h1></div>
     <div class="content">
       <p>${t.hi}</p><p>${t.thanks}</p>
+      ${confirmHtml}
       ${topicListHtml}
       <p>${t.cadence}</p>
       <p>${t.closing}<br><span class="highlight">${t.team}</span></p>
@@ -129,23 +140,24 @@ const handler = async (req: Request): Promise<Response> => {
       lang, rawTopics,
       `${BASE_URL}/manage-newsletter?token=PREVIEW`,
       `${BASE_URL}/manage-newsletter?token=PREVIEW&action=unsubscribe`,
+      `${BASE_URL}/manage-newsletter?token=PREVIEW&action=confirm`,
     );
     return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8" } });
   }
 
   try {
     const body = await req.json() as {
-      email: string; language?: string; topics?: string[];
-      testSend?: boolean; testTo?: string;
+      email?: string; language?: string; topics?: string[];
+      testSend?: boolean;
     };
-    const { email, language, topics, testSend, testTo } = body;
+    const { email, language, topics, testSend } = body;
 
-    if (!email || typeof email !== "string" || email.length > 254 || !emailRegex.test(email)) {
+    if (testSend !== true && (!email || typeof email !== "string" || email.length > 254 || !emailRegex.test(email))) {
       return new Response(JSON.stringify({ error: "Invalid email format" }), {
         status: 400, headers: { "Content-Type": "application/json", ...corsHeaders },
       });
     }
-    const sanitizedEmail = email.trim().toLowerCase();
+    const sanitizedEmail = typeof email === "string" ? email.trim().toLowerCase() : "";
 
     const admin = createClient(
       Deno.env.get("SUPABASE_URL")!,
@@ -154,7 +166,8 @@ const handler = async (req: Request): Promise<Response> => {
 
     // ------- Admin test-send mode -------
     // Requires a bearer token belonging to an authenticated admin.
-    // Renders the exact welcome + first-tip and sends them to `testTo`
+    // Renders the exact welcome + first-tip and sends them only to the signed-in
+    // admin's own account address; the request cannot choose a recipient.
     // without touching newsletter_subscribers.
     if (testSend === true) {
       const authHeader = req.headers.get("Authorization") ?? "";
@@ -176,14 +189,19 @@ const handler = async (req: Request): Promise<Response> => {
           status: 403, headers: { "Content-Type": "application/json", ...corsHeaders },
         });
       }
-      const recipient = (testTo && emailRegex.test(testTo) ? testTo : sanitizedEmail).trim().toLowerCase();
+      const recipient = (authData.user.email ?? "").trim().toLowerCase();
+      if (!recipient || !emailRegex.test(recipient)) {
+        return new Response(JSON.stringify({ error: "no_account_email" }), {
+          status: 400, headers: { "Content-Type": "application/json", ...corsHeaders },
+        });
+      }
       const lang = normalizeLang(language);
       const t = newsletter[lang];
       const selectedTopics: Topic[] = (Array.isArray(topics) ? topics : ["nutrition","performance","psychology"])
         .filter((x): x is Topic => TOPICS.includes(x as Topic));
       const manageLink = `${BASE_URL}/manage-newsletter?token=TEST`;
       const unsubLink  = `${BASE_URL}/manage-newsletter?token=TEST&action=unsubscribe`;
-      const welcomeHtml = buildWelcomeHtml(lang, selectedTopics, manageLink, unsubLink);
+      const welcomeHtml = buildWelcomeHtml(lang, selectedTopics, manageLink, unsubLink, `${BASE_URL}/manage-newsletter?token=TEST&action=confirm`);
       const r1 = await resendSend(recipient, `[TEST] ${t.subject} 🏆`, welcomeHtml);
       let r2: Awaited<ReturnType<typeof resendSend>> = { ok: true, status: 0, messageId: null, error: null };
       if (selectedTopics.length > 0) {
@@ -193,7 +211,7 @@ const handler = async (req: Request): Promise<Response> => {
           buildTipHtml(firstTopic, tip, unsubLink, manageLink));
       }
       return new Response(JSON.stringify({
-        testSend: true, recipient, lang, topics: selectedTopics,
+        testSend: true, lang, topics: selectedTopics,
         welcome: r1, firstTip: r2,
       }), { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } });
     }
@@ -242,7 +260,9 @@ const handler = async (req: Request): Promise<Response> => {
     console.log("[NEWSLETTER] Confirmation to:", maskEmail(sanitizedEmail), "lang:", lang, "topics:", selectedTopics);
 
     // 1) Welcome / confirmation email
-    const welcomeHtml = buildWelcomeHtml(lang, selectedTopics, manageLink, unsubLink);
+    // Double opt-in: daily tips continue only after this link is opened.
+    const confirmLink = manageToken ? `${BASE_URL}/manage-newsletter?token=${manageToken}&action=confirm` : undefined;
+    const welcomeHtml = buildWelcomeHtml(lang, selectedTopics, manageLink, unsubLink, confirmLink);
     const r1 = await resendSend(sanitizedEmail, `${t.subject} 🏆`, welcomeHtml);
     await admin.from("newsletter_send_log").insert({
       subscriber_id: subRow.id, email: sanitizedEmail,

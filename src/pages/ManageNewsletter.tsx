@@ -18,7 +18,7 @@ const HEADERS = {
 const ALL: ("nutrition" | "performance" | "psychology")[] = ["nutrition", "performance", "psychology"];
 type Topic = (typeof ALL)[number];
 
-type Loaded = { email: string; topics: Topic[]; unsubscribed: boolean };
+type Loaded = { email: string; topics: Topic[]; unsubscribed: boolean; confirmed: boolean };
 
 const ManageNewsletter = () => {
   const { t } = useTranslation();
@@ -31,7 +31,7 @@ const ManageNewsletter = () => {
     | { kind: "invalid" }
     | { kind: "loaded"; data: Loaded }
     | { kind: "saving"; data: Loaded }
-    | { kind: "done"; data: Loaded; unsubscribed: boolean }
+    | { kind: "done"; data: Loaded; unsubscribed: boolean; confirmed?: boolean }
     | { kind: "error"; msg: string }
   >({ kind: "loading" });
 
@@ -42,7 +42,7 @@ const ManageNewsletter = () => {
         const res = await fetch(`${FN_URL}?token=${encodeURIComponent(token)}`, { headers: HEADERS });
         const data = await res.json();
         if (!res.ok) return setState({ kind: "invalid" });
-        setState({ kind: "loaded", data: { email: data.email, topics: data.topics ?? [], unsubscribed: !!data.unsubscribed } });
+        setState({ kind: "loaded", data: { email: data.email, topics: data.topics ?? [], unsubscribed: !!data.unsubscribed, confirmed: data.confirmed !== false } });
       } catch {
         setState({ kind: "error", msg: "Could not reach the server." });
       }
@@ -53,6 +53,10 @@ const ManageNewsletter = () => {
   useEffect(() => {
     if (initialAction === "unsubscribe" && state.kind === "loaded" && !state.data.unsubscribed) {
       void unsubscribe();
+    }
+    // Deep link `?action=confirm` (from the welcome email) confirms the address.
+    if (initialAction === "confirm" && state.kind === "loaded" && !state.data.confirmed) {
+      void confirmSubscription();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.kind]);
@@ -79,6 +83,22 @@ const ManageNewsletter = () => {
       const data = await res.json();
       if (!res.ok) throw new Error(data?.error ?? "save_failed");
       setState({ kind: "done", data: { ...state.data, unsubscribed: false }, unsubscribed: false });
+    } catch (e) {
+      setState({ kind: "error", msg: (e as Error).message });
+    }
+  };
+
+  const confirmSubscription = async () => {
+    if (state.kind !== "loaded") return;
+    setState({ kind: "saving", data: state.data });
+    try {
+      const res = await fetch(FN_URL, {
+        method: "POST", headers: HEADERS,
+        body: JSON.stringify({ token, confirm: true }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.error ?? "confirm_failed");
+      setState({ kind: "done", data: { ...state.data, confirmed: true }, unsubscribed: false, confirmed: true });
     } catch (e) {
       setState({ kind: "error", msg: (e as Error).message });
     }
@@ -121,6 +141,14 @@ const ManageNewsletter = () => {
                     <h1 className="text-2xl font-bold text-foreground">Manage your newsletter</h1>
                     <p className="text-sm text-muted-foreground mt-1">{state.data.email}</p>
                   </div>
+                  {!state.data.confirmed && !state.data.unsubscribed && (
+                    <div className="mb-4 rounded-md border border-primary/40 bg-primary/10 p-3 text-sm text-foreground text-center">
+                      <p className="mb-3">{t("newsletter.confirm.pending")}</p>
+                      <Button onClick={confirmSubscription} disabled={state.kind === "saving"} size="sm">
+                        {t("newsletter.confirm.button")}
+                      </Button>
+                    </div>
+                  )}
                   {state.data.unsubscribed && (
                     <div className="mb-4 rounded-md border border-border bg-muted/40 p-3 text-sm text-muted-foreground text-center">
                       You are currently unsubscribed. Re-select topics and Save to opt back in.
@@ -159,10 +187,12 @@ const ManageNewsletter = () => {
                 <div className="text-center">
                   <CheckCircle2 className="w-12 h-12 mx-auto text-green-500 mb-4" />
                   <h1 className="text-2xl font-bold text-foreground mb-2">
-                    {state.unsubscribed ? "You've been unsubscribed" : "Preferences saved"}
+                    {state.confirmed ? t("newsletter.confirm.title") : state.unsubscribed ? "You've been unsubscribed" : "Preferences saved"}
                   </h1>
                   <p className="text-muted-foreground">
-                    {state.unsubscribed
+                    {state.confirmed
+                      ? t("newsletter.confirm.desc")
+                      : state.unsubscribed
                       ? "You will no longer receive the daily newsletter."
                       : "Your new topic selection takes effect for the next daily email."}
                   </p>
