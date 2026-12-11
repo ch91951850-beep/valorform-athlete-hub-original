@@ -12,6 +12,8 @@ describe("SEO JSON-LD and Trusted Types", () => {
 
   it("injects JSON-LD without using the innerHTML sink", async () => {
     const innerHTMLSetter = vi.spyOn(Element.prototype, "innerHTML", "set");
+    // Firefox also treats assigning text to a <script> as a blocked sink.
+    const textSetter = vi.spyOn(Node.prototype, "textContent", "set");
     const jsonLd = { "@context": "https://schema.org", "@type": "LocalBusiness" };
 
     render(
@@ -27,5 +29,7 @@ describe("SEO JSON-LD and Trusted Types", () => {
       expect(script?.textContent).toBe(JSON.stringify(jsonLd));
     });
     expect(innerHTMLSetter).not.toHaveBeenCalled();
+    const scriptTextWrites = textSetter.mock.instances.filter((node) => node instanceof HTMLScriptElement);
+    expect(scriptTextWrites).toHaveLength(0);
   });
 });

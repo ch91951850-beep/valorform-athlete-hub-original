@@ -42,7 +42,8 @@ export const SEO = ({ title, description, path, ogType = "website", noindex = fa
       const script = document.createElement("script");
       script.id = "json-ld-schema";
       script.type = "application/ld+json";
-      script.textContent = JSON.stringify(jsonLd);
+      // A text node is not a Trusted Types sink for a non-executable data block.
+      script.appendChild(document.createTextNode(JSON.stringify(jsonLd)));
       document.head.appendChild(script);
     }
     // Route path without any locale prefix — the router basename already

@@ -8,6 +8,40 @@
          Note: frame-ancestors / X-Frame-Options can only be sent as response headers. -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: data:; connect-src 'self' ws: wss: https://*.supabase.co https://ipapi.co https://www.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://api.stripe.com https://analytics.google.com https://stats.g.doubleclick.net https://api.exchangerate-api.com; frame-src https://js.stripe.com https://hooks.stripe.com https://www.googletagmanager.com https://www.google.com https://maps.google.com https://www.openstreetmap.org; upgrade-insecure-requests" />
     <script>
+      /* Some hosts and browser caches still deliver an older "require-trusted-types-for"
+         header. Firefox 148+ and Chromium then block ordinary page rendering and the
+         whole site falls back to the error screen. This default policy keeps the page
+         working there; it is never called when that header is absent. */
+      (function () {
+        try {
+          var tt = window.trustedTypes;
+          if (!tt || !tt.createPolicy || tt.defaultPolicy) return;
+          var allowedScriptHosts = [
+            'https://www.googletagmanager.com',
+            'https://www.google-analytics.com',
+            'https://js.stripe.com'
+          ];
+          tt.createPolicy('default', {
+            createHTML: function (input) { return input; },
+            // Only pure data (JSON-LD for search engines) may be written into a script tag.
+            createScript: function (input) {
+              try { JSON.parse(input); return input; } catch (e) { return null; }
+            },
+            createScriptURL: function (input) {
+              var url = new URL(input, window.location.href);
+              if (url.protocol === 'blob:' || url.origin === window.location.origin ||
+                  allowedScriptHosts.indexOf(url.origin) !== -1) {
+                return url.href;
+              }
+              return null;
+            }
+          });
+        } catch (error) {
+          console.warn('[trusted-types] Default policy unavailable.', error);
+        }
+      })();
+    </script>
+    <script>
       window.__valorformScriptURL__ = function(value) {
         var url = new URL(value, window.location.origin);
         if (url.origin !== 'https://www.googletagmanager.com' ||

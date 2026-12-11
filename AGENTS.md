@@ -17,3 +17,4 @@
 - Public checkout must never attach existing Stripe customers from submitted emails; isolate session retry keys by email and security version so guest requests cannot reuse legacy customer-bound sessions.
 - Capture auth return URLs before SDK initialization; verification supports signup/email token hashes and SDK sessions, validates with getUser, and preserves fresh sessions before navigating. Why: one-use links and remember-me cleanup otherwise race and sign users out.
 - Auth return pages must not run geographic locale redirects; construct signup/resend return URLs with the current locale. Why: redirects can replay consumed tokens and interrupt verification.
+- Do not send `require-trusted-types-for` in any header config (`_headers`, `netlify.toml`, meta CSP); the default Trusted Types policy at the top of `index.html` must stay first. Why: React and third-party libraries assign HTML strings, and enforcement crashed every page in Firefox 148+.
