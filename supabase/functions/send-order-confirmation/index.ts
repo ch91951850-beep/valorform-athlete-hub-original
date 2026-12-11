@@ -131,7 +131,9 @@ const handler = async (req: Request): Promise<Response> => {
 
     logStep("Sending to", { maskedEmail: maskEmail(sanitizedEmail) });
 
-    const formattedDate = orderDate || new Date().toLocaleDateString(dateLocale(lang), {
+    const formattedDate = (typeof orderDate === 'string' && orderDate.trim())
+      ? escapeHtml(orderDate.trim().slice(0, 60))
+      : new Date().toLocaleDateString(dateLocale(lang), {
       day: 'numeric',
       month: 'long',
       year: 'numeric'
@@ -240,7 +242,7 @@ const handler = async (req: Request): Promise<Response> => {
             </div>
             <div style="background:#fff;padding:30px;border-radius:0 0 12px 12px;">
               <p><strong>Customer:</strong> ${sanitizedName || 'N/A'}</p>
-              <p><strong>Email:</strong> ${sanitizedEmail}</p>
+              <p><strong>Email:</strong> ${escapeHtml(sanitizedEmail)}</p>
               <p><strong>Date:</strong> ${formattedDate}</p>
               <table style="width:100%;border-collapse:collapse;margin:20px 0;">
                 <thead>

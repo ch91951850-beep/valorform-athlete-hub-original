@@ -188,16 +188,8 @@ const AdminDashboard = () => {
           // Send confirmation email
           try {
             await supabase.functions.invoke("send-booking-confirmation", {
-              body: {
-                bookingId: booking.id,
-                userEmail: booking.user_email || "",
-                userName: userData?.full_name || booking.user_name || "Customer",
-                sessionType: booking.session_type,
-                sessionDate: booking.session_date,
-                sessionTime: booking.session_time,
-                notes: booking.notes,
-                language: (booking as { language?: string }).language || "en",
-              },
+              // The server looks up the recipient and details from the booking.
+              body: { bookingId: booking.id },
             });
             console.log("Confirmation email sent");
           } catch (emailError) {

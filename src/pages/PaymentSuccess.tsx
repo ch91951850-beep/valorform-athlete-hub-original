@@ -43,12 +43,18 @@ const PaymentSuccess = () => {
       day: 'numeric', month: 'long', year: 'numeric'
     });
 
+    // Cart values come from browser storage, so they are escaped before being
+    // written into the receipt document.
+    const esc = (v: unknown) => String(v ?? '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
     const itemRows = orderItems.map(item => `
       <tr>
-        <td style="padding: 12px; border-bottom: 1px solid #e5e7eb;">${item.name}</td>
-        <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: center;">${item.duration || '-'}</td>
-        <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: center;">${item.quantity}</td>
-        <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: right;">${item.price}</td>
+        <td style="padding: 12px; border-bottom: 1px solid #e5e7eb;">${esc(item.name)}</td>
+        <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: center;">${esc(item.duration || '-')}</td>
+        <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: center;">${esc(item.quantity)}</td>
+        <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: right;">${esc(item.price)}</td>
       </tr>
     `).join('');
 
@@ -88,7 +94,7 @@ const PaymentSuccess = () => {
           </div>
           <div>
             <label>Email</label>
-            <p>${orderEmail}</p>
+            <p>${esc(orderEmail)}</p>
           </div>
           <div>
             <label>Status</label>
@@ -108,7 +114,7 @@ const PaymentSuccess = () => {
             ${itemRows}
           </tbody>
         </table>
-        <div class="total">Total: ${orderTotal}</div>
+        <div class="total">Total: ${esc(orderTotal)}</div>
         <div class="footer">
           <p>Valorform © ${new Date().getFullYear()} • All rights reserved</p>
           <p>This is your official payment receipt. Please save for your records.</p>

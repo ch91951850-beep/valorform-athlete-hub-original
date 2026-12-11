@@ -69,14 +69,14 @@ export const PlanSwitchSmokeTestButton = () => {
       </CardHeader>
       <CardContent className="space-y-3">
         <p className="text-sm text-muted-foreground">
-          Switches a live subscription through every pack tier and asserts:
+          Switches your own subscription (the one bought with your admin email) through every pack tier and asserts:
           subscription ID unchanged (billing history preserved), no new invoice
           created (no immediate proration), and current period end unchanged
           (applies at next renewal). Original plan is restored at the end.
         </p>
         <div className="flex flex-wrap gap-2">
           <Input
-            placeholder="sub_... (optional — defaults to latest active)"
+            placeholder="sub_... (optional — must be your own subscription)"
             value={subId}
             onChange={e => setSubId(e.target.value)}
             className="max-w-md font-mono text-xs"

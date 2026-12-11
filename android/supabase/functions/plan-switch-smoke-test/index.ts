@@ -64,20 +64,38 @@ serve(async (req) => {
     const body = (await req.json().catch(() => ({}))) as { subscriptionId?: string };
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
 
-    // Resolve a target subscription:
-    //   - explicit subscriptionId from body, OR
-    //   - the most recent active subscription on the account
+    // The test may only touch a subscription owned by the signed-in admin's own
+    // Stripe customer (matched by the verified account email). A subscription ID
+    // from the request is accepted only if it belongs to that customer, so a
+    // real client's billing can never be changed through this endpoint.
+    const adminEmail = userData.user.email?.toLowerCase();
+    if (!adminEmail) {
+      return new Response(JSON.stringify({ error: "Admin account has no email" }), { status: 403, headers: { ...cors, "Content-Type": "application/json" } });
+    }
+    const ownCustomers = await stripe.customers.list({ email: adminEmail, limit: 20 });
+    const ownCustomerIds = new Set(ownCustomers.data.map((c) => c.id));
+
     let sub: Stripe.Subscription | null = null;
-    if (body.subscriptionId) {
-      sub = await stripe.subscriptions.retrieve(body.subscriptionId);
+    if (body.subscriptionId !== undefined) {
+      if (typeof body.subscriptionId !== "string" || !/^sub_[A-Za-z0-9]{6,64}$/.test(body.subscriptionId)) {
+        return new Response(JSON.stringify({ error: "Invalid subscriptionId" }), { status: 400, headers: { ...cors, "Content-Type": "application/json" } });
+      }
+      const candidate = await stripe.subscriptions.retrieve(body.subscriptionId);
+      const candidateCustomer = typeof candidate.customer === "string" ? candidate.customer : candidate.customer.id;
+      if (!ownCustomerIds.has(candidateCustomer)) {
+        return new Response(JSON.stringify({ error: "This subscription does not belong to your own test account." }), { status: 403, headers: { ...cors, "Content-Type": "application/json" } });
+      }
+      sub = candidate;
     } else {
-      const list = await stripe.subscriptions.list({ status: "active", limit: 1 });
-      sub = list.data[0] || null;
+      for (const customerId of ownCustomerIds) {
+        const list = await stripe.subscriptions.list({ customer: customerId, status: "active", limit: 1 });
+        if (list.data[0]) { sub = list.data[0]; break; }
+      }
     }
     if (!sub) {
       return new Response(JSON.stringify({
         ok: false,
-        error: "No active subscription found to test against. Pass { subscriptionId } or create one first.",
+        error: "No active subscription found on your own account to test against. Buy a test plan with your admin email first.",
       }), { status: 200, headers: { ...cors, "Content-Type": "application/json" } });
     }
 

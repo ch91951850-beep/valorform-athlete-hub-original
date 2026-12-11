@@ -1,10 +1,12 @@
 // Sends the newsletter welcome/confirmation email + the subscriber's first
 // daily tip (topic 0 of their selection). Called once at signup by the
-// NewsletterPopover. Anti-relay guard: the recipient MUST already exist in
-// newsletter_subscribers (the client inserts the row seconds before invoking).
+// database trigger on newsletter_subscribers, using the service credential.
+// Callers without that credential are rejected, and a subscriber who already
+// received the welcome email is never sent it again or modified.
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { newsletter, normalizeLang, type Lang } from "../_shared/email-i18n.ts";
+import { isServiceRoleRequest } from "../_shared/service-auth.ts";
 import {
   TIPS, TOPICS, TOPIC_LABEL, TOPIC_EMOJI, buildTipHtml, tipForDate, type Topic,
 } from "../_shared/newsletter-tips.ts";
@@ -197,15 +199,29 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     // ------- Normal signup flow: send welcome + first tip -------
-    // Anti-relay: the subscriber row must exist (the client inserted it).
+    // Only the backend (signup trigger) may start this flow.
+    if (!(await isServiceRoleRequest(req))) {
+      return new Response(JSON.stringify({ error: "unauthorized" }), {
+        status: 401, headers: { "Content-Type": "application/json", ...corsHeaders },
+      });
+    }
+    // Anti-relay: the subscriber row must exist.
     const { data: subRow } = await admin
       .from("newsletter_subscribers")
-      .select("id,email,topics,manage_token,language")
+      .select("id,email,topics,manage_token,language,topics_sent_count,last_topic_sent")
       .eq("email", sanitizedEmail)
       .maybeSingle();
     if (!subRow) {
       return new Response(JSON.stringify({ error: "Subscriber not found" }), {
         status: 403, headers: { "Content-Type": "application/json", ...corsHeaders },
+      });
+    }
+
+    // Welcome is sent once: never re-send or rewrite an existing delivery history.
+    const already = subRow as { topics_sent_count?: number | null; last_topic_sent?: string | null };
+    if ((already.topics_sent_count ?? 0) > 0 || already.last_topic_sent) {
+      return new Response(JSON.stringify({ success: true, skipped: "already_welcomed" }), {
+        status: 200, headers: { "Content-Type": "application/json", ...corsHeaders },
       });
     }
 

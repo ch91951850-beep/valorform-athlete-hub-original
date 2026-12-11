@@ -86,11 +86,34 @@ serve(async (req) => {
 
     // Try to enrich with displayId from purchases (created by webhook if it ran).
     let displayId: string | undefined;
+    let purchaseOwnerId: string | null = null;
+    let purchaseOwnerEmail: string | null = null;
     try {
       const { data: pr } = await admin.from("purchases")
-        .select("display_id").eq("stripe_session_id", sessionId).maybeSingle();
-      displayId = (pr as { display_id?: string } | null)?.display_id;
+        .select("display_id, user_id, user_email").eq("stripe_session_id", sessionId).maybeSingle();
+      const row = pr as { display_id?: string; user_id?: string | null; user_email?: string | null } | null;
+      displayId = row?.display_id;
+      purchaseOwnerId = row?.user_id ?? null;
+      purchaseOwnerEmail = row?.user_email?.toLowerCase() ?? null;
     } catch { /* ignore */ }
+
+    // Purchase details go back to the browser only when the caller is signed in
+    // as the buyer. Everyone else just learns whether the emails went out.
+    let callerOwnsPurchase = false;
+    try {
+      const authHeader = req.headers.get("Authorization");
+      if (authHeader?.startsWith("Bearer ")) {
+        const userClient = createClient(supaUrl, Deno.env.get("SUPABASE_ANON_KEY")!, {
+          global: { headers: { Authorization: authHeader } }, auth: { persistSession: false },
+        });
+        const { data: caller } = await userClient.auth.getUser();
+        const u = caller?.user;
+        if (u && ((purchaseOwnerId && u.id === purchaseOwnerId)
+          || (purchaseOwnerEmail && u.email && u.email.toLowerCase() === purchaseOwnerEmail))) {
+          callerOwnsPurchase = true;
+        }
+      }
+    } catch { /* treated as not the owner */ }
 
     const customerEmail = cd?.email || md.customer_email || "";
     const customerName = cd?.name || md.customer_name || "";
@@ -205,11 +228,8 @@ serve(async (req) => {
 
     return new Response(JSON.stringify({
       ok: overallOk,
-      admin: adminResp,
-      client: clientResp,
-      displayId,
+      displayId: callerOwnsPurchase ? displayId : undefined,
       confirmationSentAt,
-      sessionId,
     }), { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } });
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);

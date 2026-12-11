@@ -102,25 +102,32 @@ const Login = () => {
     setIsLoading(true);
     
     // Determine if identifier is an email or username
-    let loginEmail = identifier;
+    const loginEmail = identifier;
     const isEmail = identifier.includes("@");
     
+    let signInError: { message: string } | null = null;
+
     if (!isEmail) {
-      // Look up email by username
-      const { data, error } = await supabase.rpc("get_email_by_username", {
-        _username: identifier,
+      // Username sign-in is checked on the server, which never reveals the
+      // account's email address to the browser.
+      const { data, error } = await supabase.functions.invoke("login-with-username", {
+        body: { username: identifier.trim(), password: loginPassword },
       });
-      
-      if (error || !data) {
-        toast({
-          title: t("auth.loginFailed"),
-          description: t("auth.invalidCredentials"),
-          variant: "destructive",
+      const tokens = data as { access_token?: string; refresh_token?: string } | null;
+      if (error || !tokens?.access_token || !tokens?.refresh_token) {
+        let code = "";
+        try {
+          const ctx = (error as { context?: Response } | null)?.context;
+          if (ctx) code = ((await ctx.clone().json()) as { error?: string })?.error ?? "";
+        } catch { /* ignore */ }
+        signInError = { message: code === "email_not_confirmed" ? "Email not confirmed" : "Invalid login credentials" };
+      } else {
+        const { error: sessionError } = await supabase.auth.setSession({
+          access_token: tokens.access_token,
+          refresh_token: tokens.refresh_token,
         });
-        setIsLoading(false);
-        return;
+        if (sessionError) signInError = { message: sessionError.message };
       }
-      loginEmail = data as string;
     }
 
     // Configure session persistence based on "Remember me"
@@ -129,10 +136,14 @@ const Login = () => {
       // by using sessionStorage approach after login
     }
 
-    const { error } = await supabase.auth.signInWithPassword({
-      email: loginEmail,
-      password: loginPassword,
-    });
+    if (isEmail) {
+      const { error: pwError } = await supabase.auth.signInWithPassword({
+        email: loginEmail,
+        password: loginPassword,
+      });
+      if (pwError) signInError = { message: pwError.message };
+    }
+    const error = signInError;
 
     if (error) {
       toast({

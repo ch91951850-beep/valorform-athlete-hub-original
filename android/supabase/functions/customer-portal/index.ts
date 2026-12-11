@@ -94,7 +94,7 @@ serve(async (req) => {
       });
     }
     const customerId = customers.data[0].id;
-    log("customer found", { customerId, email });
+    log("customer found", { customerId });
 
     const reqOrigin = req.headers.get("origin");
     const origin = (reqOrigin && isAllowedOrigin(reqOrigin)) ? reqOrigin : ALLOWED_ORIGINS[2];

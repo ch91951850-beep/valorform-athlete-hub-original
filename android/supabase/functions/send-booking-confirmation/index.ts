@@ -5,6 +5,8 @@ import { bookingConfirmed, sessionTypeLabels, normalizeLang, dateLocale } from "
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
+const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -37,15 +39,10 @@ function escapeHtml(input: unknown): string {
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
+// The recipient and every booking detail are read from the database by
+// bookingId — the caller cannot choose who receives the email or what it says.
 interface BookingConfirmationRequest {
   bookingId: string;
-  userEmail: string;
-  userName: string;
-  sessionType: string;
-  sessionDate: string;
-  sessionTime: string;
-  notes?: string;
-  language?: string;
 }
 
 const handler = async (req: Request): Promise<Response> => {
@@ -55,7 +52,42 @@ const handler = async (req: Request): Promise<Response> => {
   if (!auth.ok) return auth.res;
 
   try {
-    const { userEmail, userName, sessionType, sessionDate, sessionTime, notes, language }: BookingConfirmationRequest = await req.json();
+    const { bookingId } = (await req.json().catch(() => ({}))) as Partial<BookingConfirmationRequest>;
+    if (typeof bookingId !== "string" || !UUID_RE.test(bookingId)) {
+      return new Response(JSON.stringify({ error: "Invalid bookingId" }), {
+        status: 400, headers: { "Content-Type": "application/json", ...corsHeaders },
+      });
+    }
+    const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+    const { data: booking } = await admin
+      .from("session_bookings")
+      .select("id, user_id, session_type, session_date, session_time, notes, language, status")
+      .eq("id", bookingId).maybeSingle();
+    if (!booking) {
+      return new Response(JSON.stringify({ error: "Booking not found" }), {
+        status: 404, headers: { "Content-Type": "application/json", ...corsHeaders },
+      });
+    }
+    if (booking.status !== "confirmed") {
+      return new Response(JSON.stringify({ error: "Booking is not confirmed" }), {
+        status: 409, headers: { "Content-Type": "application/json", ...corsHeaders },
+      });
+    }
+    const { data: owner } = await admin.auth.admin.getUserById(booking.user_id);
+    const userEmail = owner?.user?.email;
+    if (!userEmail) {
+      return new Response(JSON.stringify({ error: "Booking owner has no email" }), {
+        status: 404, headers: { "Content-Type": "application/json", ...corsHeaders },
+      });
+    }
+    const { data: profile } = await admin
+      .from("profiles").select("full_name").eq("user_id", booking.user_id).maybeSingle();
+    const userName = profile?.full_name || "Customer";
+    const sessionType: string = booking.session_type;
+    const sessionDate: string = booking.session_date;
+    const sessionTime: string = booking.session_time;
+    const notes: string | null = booking.notes;
+    const language: string | null = booking.language;
     const lang = normalizeLang(language);
     const t = bookingConfirmed[lang];
     const sessionLabel = sessionTypeLabels[lang][sessionType] || sessionTypeLabels.en[sessionType] || sessionType;
@@ -127,7 +159,7 @@ const handler = async (req: Request): Promise<Response> => {
   } catch (error: unknown) {
     const errorMessage = error instanceof Error ? error.message : "Unknown error";
     console.error("Error:", errorMessage);
-    return new Response(JSON.stringify({ error: errorMessage }), {
+    return new Response(JSON.stringify({ error: "Failed to send booking confirmation" }), {
       status: 500, headers: { "Content-Type": "application/json", ...corsHeaders },
     });
   }
