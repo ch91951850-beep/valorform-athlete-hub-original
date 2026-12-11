@@ -11,7 +11,7 @@ function checkoutHarness(file: string) {
   const lookup = vi.fn(() => { throw new Error("Private customer lookup is forbidden"); });
   class Stripe {
     customers = { list: lookup };
-    prices = { retrieve: async () => ({ unit_amount: 1000, currency: "eur" }) };
+    prices = { retrieve: async (id: string) => ({ unit_amount: 1000, currency: "eur", type: id.includes("sub") ? "recurring" : "one_time" }) };
     checkout = { sessions: { create: async (params: Record<string, unknown>, options: { idempotencyKey: string }) => {
       sessions.push({ params, key: options.idempotencyKey });
       return { id: "cs_test", url: "https://checkout.stripe.com/test" };
@@ -108,6 +108,51 @@ describe.each([
   it("only ever sells a plan once per checkout", async () => {
     const h = checkoutHarness(file);
     const res = await h.send([{ priceId: "price_test_sub", mode: "subscription", monthsCount: 3, quantity: 2 }]);
+    expect(res.status).toBe(400);
+    expect(h.sessions).toHaveLength(0);
+  });
+
+  it("applies the limit of 10 to the total of a price split over several lines", async () => {
+    const h = checkoutHarness(file);
+    const res = await h.send([
+      { priceId: "price_test", mode: "payment", quantity: 6 },
+      { priceId: "price_test", mode: "payment", quantity: 5 },
+    ]);
+    expect(res.status).toBe(400);
+    expect(h.sessions).toHaveLength(0);
+  });
+
+  it("charges one line per price when the same price is sent twice within the limit", async () => {
+    const h = checkoutHarness(file);
+    const res = await h.send([
+      { priceId: "price_test", mode: "payment", quantity: 4 },
+      { priceId: "price_test", mode: "payment", quantity: 3 },
+    ]);
+    expect(res.status).toBe(200);
+    const lines = (h.sessions[0].params.line_items as { price?: string; quantity: number }[]).filter(l => l.price);
+    expect(lines).toEqual([{ price: "price_test", quantity: 7 }]);
+  });
+
+  it("refuses the same plan sent on two lines", async () => {
+    const h = checkoutHarness(file);
+    const res = await h.send([
+      { priceId: "price_test_sub", mode: "subscription", monthsCount: 3 },
+      { priceId: "price_test_sub", mode: "subscription", monthsCount: 3 },
+    ]);
+    expect(res.status).toBe(400);
+    expect(h.sessions).toHaveLength(0);
+  });
+
+  it("refuses a plan presented as a one-time item to get more than one", async () => {
+    const h = checkoutHarness(file);
+    const res = await h.send([{ priceId: "price_test_sub", mode: "payment", quantity: 5 }]);
+    expect(res.status).toBe(400);
+    expect(h.sessions).toHaveLength(0);
+  });
+
+  it("refuses more one-time lines than the purchase record holds", async () => {
+    const h = checkoutHarness(file);
+    const res = await h.send(Array.from({ length: 11 }, (_, n) => ({ priceId: `price_test_${n}`, mode: "payment" })));
     expect(res.status).toBe(400);
     expect(h.sessions).toHaveLength(0);
   });

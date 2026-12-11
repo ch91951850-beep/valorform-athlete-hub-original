@@ -34,6 +34,8 @@ const ADMIN_EMAIL = "admin@valorform.com";
 // Keep in sync with the cart limits in src/contexts/CartContext.tsx.
 const MAX_ONE_TIME_QTY = 10;
 const MAX_SUBSCRIPTION_QTY = 1;
+// Every charged line must fit in the purchase record written at checkout.
+const MAX_LINES_PER_MODE = 10;
 
 interface ItemIn {
   priceId: string;
@@ -171,25 +173,42 @@ serve(async (req) => {
       ? customerName.trim().slice(0, 120)
       : undefined;
 
+    // Quantity rules are decided here, never by the request:
+    //  - the same price sent on several lines is merged, so the limit applies
+    //    to the total charged per price (splitting lines cannot exceed it);
+    //  - whether a price is a plan comes from Stripe, not from the claimed mode;
+    //  - every charged line fits in the purchase record (MAX_LINES_PER_MODE).
+    const invalidQuantity = () => new Response(
+      JSON.stringify({ error: "Invalid quantity." }),
+      { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+    );
+    const merged = new Map<string, ItemIn>();
+    for (const item of items) {
+      if (!item || typeof item !== "object" || !item.priceId || typeof item.priceId !== "string") throw new Error("Invalid price ID");
+      // Quantities are never clamped silently: anything outside what the cart
+      // can produce is rejected.
+      const qty = item.quantity === undefined || item.quantity === null ? 1 : item.quantity;
+      if (typeof qty !== "number" || !Number.isInteger(qty) || qty < 1 || qty > MAX_ONE_TIME_QTY) return invalidQuantity();
+      const seen = merged.get(item.priceId);
+      if (seen) seen.quantity = seen.quantity! + qty;
+      else merged.set(item.priceId, { ...item, quantity: qty });
+    }
+
     const oneTime: ItemIn[] = [];
     const subs: ItemIn[] = [];
-    for (const item of items) {
-      if (!item.priceId || typeof item.priceId !== "string") throw new Error("Invalid price ID");
-      const mode = item.mode === "subscription" ? "subscription" : "payment";
-      // Quantities are never clamped silently: anything outside what the cart
-      // can produce is rejected. A plan (subscription) is always bought once.
-      const qty = item.quantity === undefined || item.quantity === null ? 1 : item.quantity;
-      const maxQty = mode === "subscription" ? MAX_SUBSCRIPTION_QTY : MAX_ONE_TIME_QTY;
-      if (typeof qty !== "number" || !Number.isInteger(qty) || qty < 1 || qty > maxQty) {
-        return new Response(
-          JSON.stringify({ error: "Invalid quantity." }),
-          { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } },
-        );
-      }
-      item.quantity = qty;
-      if (mode === "subscription") subs.push(item);
+    for (const item of merged.values()) {
+      const price = await stripe.prices.retrieve(item.priceId);
+      const claimed = item.mode === "subscription" ? "subscription" : "payment";
+      const actual = price.type === "recurring" ? "subscription" : price.type === "one_time" ? "payment" : claimed;
+      if (actual !== claimed) return invalidQuantity();
+      item.mode = actual;
+      // A plan (subscription) is always bought once.
+      const maxQty = actual === "subscription" ? MAX_SUBSCRIPTION_QTY : MAX_ONE_TIME_QTY;
+      if (item.quantity! > maxQty) return invalidQuantity();
+      if (actual === "subscription") subs.push(item);
       else oneTime.push(item);
     }
+    if (oneTime.length > MAX_LINES_PER_MODE || subs.length > MAX_LINES_PER_MODE) return invalidQuantity();
 
     // Public checkout may prefill an email, but it is not proof of ownership.
     // Never look up or attach an existing Stripe customer using request data.
@@ -199,7 +218,7 @@ serve(async (req) => {
     // (prevents open-redirect via spoofed Origin header).
     const origin = resolveAllowedOrigin(req.headers.get("origin")) ?? DEFAULT_ORIGIN;
     const urls: { url: string; mode: "payment" | "subscription" }[] = [];
-    const baseKey = clientIdempotencyKey || (await makeIdemKey("checkout", { items, email, t: Math.floor(Date.now() / 60000) }));
+    const baseKey = clientIdempotencyKey || (await makeIdemKey("checkout", { items: [...oneTime, ...subs], email, t: Math.floor(Date.now() / 60000) }));
 
     if (oneTime.length > 0) {
       const oneTimeKey = await makeIdemKey("ot", { version: "isolated-customer-v1", baseKey, email, items: oneTime });

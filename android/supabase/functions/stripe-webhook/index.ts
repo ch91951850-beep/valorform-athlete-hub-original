@@ -570,12 +570,25 @@ async function handleCheckoutCompleted(
   try {
     let items: { name: string; price: string; quantity: number; duration?: string }[] = [];
     try {
-      const raw = JSON.parse(meta.items || "[]") as { name: string; qty: number }[];
-      items = raw.map(i => ({
-        name: i.name,
-        price: formatMoney(amountCents, currency),
-        quantity: i.qty || 1,
-      }));
+      const raw = JSON.parse(meta.items || "[]") as { name: string; qty: number; priceId?: string }[];
+      // Quantities on the receipt are the ones Stripe charged, not the ones the
+      // checkout request claimed. Request labels are kept for display only.
+      let charged: Map<string, number> | null = null;
+      try {
+        const lines = await stripe.checkout.sessions.listLineItems(session.id, { limit: 100 });
+        charged = new Map();
+        for (const l of lines.data) {
+          const id = typeof l.price === "object" && l.price ? l.price.id : "";
+          if (id) charged.set(id, (charged.get(id) || 0) + (l.quantity || 0));
+        }
+      } catch { /* fall back to the recorded quantities */ }
+      items = raw
+        .filter(i => !charged || !i.priceId || charged.has(i.priceId))
+        .map(i => ({
+          name: i.name,
+          price: formatMoney(amountCents, currency),
+          quantity: (charged && i.priceId ? charged.get(i.priceId) : undefined) || i.qty || 1,
+        }));
     } catch { /* ignore parse error */ }
     if (items.length === 0) {
       items = [{
