@@ -5,8 +5,9 @@ import "./index.css";
 import "./i18n/config";
 import { isSupportedLocale, splitLocalePath } from "@/lib/locale";
 import { localizedPath, localeFromCountry } from "@/lib/localeFromCountry";
+import { initialAuthUrl, isAuthReturn } from "@/lib/emailVerification";
 
-if (typeof window !== "undefined" && !splitLocalePath(window.location.pathname).locale) {
+if (typeof window !== "undefined" && !isAuthReturn(initialAuthUrl) && !splitLocalePath(window.location.pathname).locale) {
   const requestedLocale = new URLSearchParams(window.location.search).get("lng");
   if (!isSupportedLocale(requestedLocale)) {
     fetch("https://ipapi.co/country/", {

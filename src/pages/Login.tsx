@@ -13,6 +13,7 @@ import { z } from "zod";
 import { useTranslation } from "react-i18next";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
+import { verificationRedirectUrl } from "@/lib/emailVerification";
 
 const Login = () => {
   const { t } = useTranslation();
@@ -60,8 +61,8 @@ const Login = () => {
   // Check if already authenticated
   useEffect(() => {
     const checkSession = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (session) {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user) {
         navigate("/");
       }
     };
@@ -105,6 +106,10 @@ const Login = () => {
     const loginEmail = identifier;
     const isEmail = identifier.includes("@");
     
+    sessionStorage.setItem("valorform_session_active", "true");
+    if (rememberMe) localStorage.setItem("valorform_remember_me", "true");
+    else localStorage.removeItem("valorform_remember_me");
+
     let signInError: { message: string } | null = null;
 
     if (!isEmail) {
@@ -236,7 +241,7 @@ const Login = () => {
 
     setIsLoading(true);
     
-    const redirectUrl = `${window.location.origin}/verify-email`;
+    const redirectUrl = verificationRedirectUrl();
 
     const { error } = await supabase.auth.signUp({
       email: emailResult.data,
@@ -346,8 +351,9 @@ const Login = () => {
                   <CardContent>
                     <form onSubmit={handleLogin} className="space-y-4">
                       <div>
-                        <label className="block text-sm font-medium text-foreground mb-2">{t("auth.emailOrUsername")}</label>
+                        <label htmlFor="login-identifier" className="block text-sm font-medium text-foreground mb-2">{t("auth.emailOrUsername")}</label>
                         <Input 
+                          id="login-identifier"
                           type="text" 
                           placeholder={t("auth.emailOrUsernamePlaceholder")}
                           required 
@@ -358,9 +364,10 @@ const Login = () => {
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-foreground mb-2">{t("auth.password")}</label>
+                        <label htmlFor="login-password" className="block text-sm font-medium text-foreground mb-2">{t("auth.password")}</label>
                         <div className="relative">
                           <Input 
+                            id="login-password"
                             type={showLoginPassword ? "text" : "password"} 
                             required 
                             className="bg-background border-border pr-10"

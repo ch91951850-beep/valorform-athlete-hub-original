@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -8,6 +8,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { CheckCircle, XCircle, Loader2, Mail, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
+import { completeEmailVerification, initialAuthUrl, verificationRedirectUrl } from "@/lib/emailVerification";
 
 const VerifyEmail = () => {
   const { t } = useTranslation();
@@ -17,6 +18,7 @@ const VerifyEmail = () => {
   const [message, setMessage] = useState("");
   const [isResending, setIsResending] = useState(false);
   const [userEmail, setUserEmail] = useState<string | null>(null);
+  const verification = useRef<ReturnType<typeof completeEmailVerification> | null>(null);
 
   const handleResendEmail = async () => {
     if (!userEmail) {
@@ -30,7 +32,7 @@ const VerifyEmail = () => {
         type: "signup",
         email: userEmail,
         options: {
-          emailRedirectTo: `${window.location.origin}/verify-email`,
+          emailRedirectTo: verificationRedirectUrl(),
         },
       });
       
@@ -47,43 +49,28 @@ const VerifyEmail = () => {
   };
 
   useEffect(() => {
-    const handleEmailVerification = async () => {
-      // Check if this is a verification callback
-      const token_hash = searchParams.get("token_hash");
-      const type = searchParams.get("type");
-
-      if (token_hash && type === "email") {
-        const { error } = await supabase.auth.verifyOtp({
-          token_hash,
-          type: "email",
-        });
-
-        if (error) {
-          setStatus("error");
-          setMessage(error.message);
-        } else {
-          setStatus("success");
-          setMessage(t("auth.emailVerified"));
-        }
-      } else {
-        // User landed here after signup, show pending state
-        setStatus("pending");
-        // Try to get the email from session or URL params
-        const email = searchParams.get("email");
-        if (email) {
-          setUserEmail(email);
-        } else {
-          // Check if there's a session with email
-          const { data: { session } } = await supabase.auth.getSession();
-          if (session?.user?.email) {
-            setUserEmail(session.user.email);
-          }
-        }
+    let active = true;
+    const email = searchParams.get("email");
+    if (email) setUserEmail(email);
+    // Keep a single exchange across re-renders (and Strict Mode effects).
+    verification.current ??= completeEmailVerification(supabase.auth, initialAuthUrl);
+    verification.current.then((result) => {
+      if (!active) return;
+      setStatus(result.status);
+      setMessage(result.message || t("auth.verificationFailed"));
+      if (result.status === "success") {
+        // The verification link already established the authenticated session.
+        // Strip one-use credentials and open the member area automatically.
+        navigate("/dashboard", { replace: true });
       }
-    };
-
-    handleEmailVerification();
-  }, [searchParams, t]);
+    }).catch(() => {
+      if (active) {
+        setStatus("error");
+        setMessage(t("auth.verificationFailed"));
+      }
+    });
+    return () => { active = false; };
+  }, [searchParams, t, navigate]);
 
   return (
     <div className="min-h-screen bg-background">

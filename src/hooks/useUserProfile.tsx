@@ -1,6 +1,7 @@
 import { useState, useEffect, createContext, useContext, ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { User } from "@supabase/supabase-js";
+import { initialAuthUrl, isAuthReturn } from "@/lib/emailVerification";
 
 interface Profile {
   id: string;
@@ -63,12 +64,15 @@ export const UserProfileProvider = ({ children }: { children: ReactNode }) => {
       const rememberMe = localStorage.getItem("valorform_remember_me");
       const sessionActive = sessionStorage.getItem("valorform_session_active");
       // If not remembered AND no active session marker (browser was closed), forget
-      return !rememberMe && !sessionActive;
+      return !rememberMe && !sessionActive && !isAuthReturn(initialAuthUrl);
     };
 
     // Set up auth state listener
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       (event, session) => {
+        if (event === "SIGNED_IN" && session) {
+          sessionStorage.setItem("valorform_session_active", "true");
+        }
         setUser(session?.user ?? null);
         
         if (session?.user) {
@@ -94,11 +98,14 @@ export const UserProfileProvider = ({ children }: { children: ReactNode }) => {
         return;
       }
 
-      setUser(session?.user ?? null);
-      if (session?.user) {
+      const { data: { user: verifiedUser } } = session
+        ? await supabase.auth.getUser()
+        : { data: { user: null } };
+      setUser(verifiedUser);
+      if (verifiedUser) {
         // Keep session marker alive for this browser session
         sessionStorage.setItem("valorform_session_active", "true");
-        fetchProfile(session.user.id).then(setProfile);
+        fetchProfile(verifiedUser.id).then(setProfile);
       }
       setLoading(false);
     });

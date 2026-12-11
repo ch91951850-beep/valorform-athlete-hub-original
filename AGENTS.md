@@ -15,3 +15,5 @@
 - `android/` holds a mirror of `src/` and `supabase/functions/`; apply every change to both copies.
 - Keep `android/index.html` synchronized with the root entry; both prebuild hooks validate entry completeness to catch truncated exports before Vite.
 - Public checkout must never attach existing Stripe customers from submitted emails; isolate session retry keys by email and security version so guest requests cannot reuse legacy customer-bound sessions.
+- Capture auth return URLs before SDK initialization; verification supports signup/email token hashes and SDK sessions, validates with getUser, and preserves fresh sessions before navigating. Why: one-use links and remember-me cleanup otherwise race and sign users out.
+- Auth return pages must not run geographic locale redirects; construct signup/resend return URLs with the current locale. Why: redirects can replay consumed tokens and interrupt verification.
