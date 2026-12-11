@@ -58,7 +58,7 @@ const PaymentSuccess = () => {
       </tr>
     `).join('');
 
-    receiptWindow.document.write(`
+    const receiptHtml = `
       <!DOCTYPE html>
       <html>
       <head>
@@ -121,7 +121,12 @@ const PaymentSuccess = () => {
         </div>
       </body>
       </html>
-    `);
+    `;
+    // The new window has no Trusted Types policy of its own, so pass the markup
+    // through this page's default policy when the browser enforces one.
+    const tt = (window as unknown as { trustedTypes?: { defaultPolicy?: { createHTML?: (html: string) => unknown } } }).trustedTypes;
+    const trustedReceipt = tt?.defaultPolicy?.createHTML ? tt.defaultPolicy.createHTML(receiptHtml) : receiptHtml;
+    receiptWindow.document.write(trustedReceipt as string);
     receiptWindow.document.close();
     setTimeout(() => receiptWindow.print(), 500);
   }, [orderItems, orderTotal, orderEmail]);
