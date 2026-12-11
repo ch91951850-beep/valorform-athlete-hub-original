@@ -181,12 +181,9 @@ serve(async (req) => {
       else oneTime.push(item);
     }
 
-    // Find or reuse customer (idempotent: same email returns same customer)
-    let customerId: string | undefined;
-    if (email) {
-      const customers = await stripe.customers.list({ email, limit: 1 });
-      if (customers.data.length > 0) customerId = customers.data[0].id;
-    }
+    // Public checkout may prefill an email, but it is not proof of ownership.
+    // Never look up or attach an existing Stripe customer using request data.
+    // Stripe collects fresh billing details for both one-time and subscription carts.
 
     // Validate origin against allowlist before injecting it into success/cancel URLs
     // (prevents open-redirect via spoofed Origin header).
@@ -201,13 +198,12 @@ serve(async (req) => {
     const baseKey = clientIdempotencyKey || (await makeIdemKey("checkout", { items, email, t: Math.floor(Date.now() / 60000) }));
 
     if (oneTime.length > 0) {
-      const oneTimeKey = await makeIdemKey("ot", { baseKey, items: oneTime });
+      const oneTimeKey = await makeIdemKey("ot", { version: "isolated-customer-v1", baseKey, email, items: oneTime });
       const feeLine = await buildProcessingFeeLine(stripe, oneTime);
       const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = oneTime.map((i) => ({ price: i.priceId, quantity: i.quantity! }));
       if (feeLine) lineItems.push(feeLine);
       const session = await stripe.checkout.sessions.create({
-        customer: customerId,
-        customer_email: customerId ? undefined : email,
+        customer_email: email,
         line_items: lineItems,
         mode: "payment",
         phone_number_collection: { enabled: true },
@@ -246,13 +242,12 @@ serve(async (req) => {
       for (const [months, group] of byMonths) {
         const cancelAt = Math.floor(Date.now() / 1000) + months * 30 * 24 * 3600;
         const first = group[0];
-        const subKey = await makeIdemKey("sub", { baseKey, months, group });
+        const subKey = await makeIdemKey("sub", { version: "isolated-customer-v1", baseKey, email, months, group });
         const subFeeLine = await buildProcessingFeeLine(stripe, group, "month");
         const subLineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = group.map((i) => ({ price: i.priceId, quantity: i.quantity! }));
         if (subFeeLine) subLineItems.push(subFeeLine);
         const session = await stripe.checkout.sessions.create({
-          customer: customerId,
-          customer_email: customerId ? undefined : email,
+          customer_email: email,
           line_items: subLineItems,
           mode: "subscription",
           subscription_data: {

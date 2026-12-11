@@ -7,3 +7,4 @@
 - `session_bookings.status` is guarded by the `enforce_booking_status` trigger: clients create `pending` and may only set `cancelled`; confirming is admin/backend only.
 - `android/` holds a mirror of `src/` and `supabase/functions/`; apply every change to both copies.
 - Keep `android/index.html` synchronized with the root entry; both prebuild hooks validate entry completeness to catch truncated exports before Vite.
+- Public checkout must never attach existing Stripe customers from submitted emails; isolate session retry keys by email and security version so guest requests cannot reuse legacy customer-bound sessions.
