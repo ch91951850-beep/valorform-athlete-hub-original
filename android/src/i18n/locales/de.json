@@ -1204,6 +1204,8 @@
     "step1Hint": "Nur 4 kurze Felder — Trainingsdetails nur, wenn du eine schnellere, präzisere Antwort möchtest."
   },
   "supportChat": {
+    "signInPrompt": "Hi, ich bin Valorforms KI-Assistent. Der Chat steht angemeldeten Kunden zur Verfügung. Melde dich an oder erstelle ein kostenloses Konto, um mich zu Plänen, Preisen, Buchungen und Zahlungen zu fragen – oder schreib an inquiry@valorform.com.",
+    "signInButton": "Anmelden und chatten",
     "title": "KI-Unterstützung",
     "alwaysOnline": "Immer Online",
     "welcome": "Hi, ich bin Valorforms KI-Assistent. Sag mir, was du brauchst – Pläne, Preise, Buchungen, Konto, Zahlungen – und ich gebe dir die Antwort.",

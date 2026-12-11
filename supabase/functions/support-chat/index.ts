@@ -3,6 +3,35 @@
 // - Responds in the user's language (EN/DE/NL/PL)
 // - Confident, human, solution-focused tone (no over-apologizing)
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
+import { createClient } from 'npm:@supabase/supabase-js@2';
+import { z } from 'npm:zod@3.23.8';
+
+const BodySchema = z.object({
+  lang: z.string().max(10).optional(),
+  messages: z.array(z.object({
+    role: z.string().max(20),
+    content: z.string().max(8000),
+  })).min(1).max(60),
+});
+
+// Only signed-in clients may use the AI assistant: every reply is metered.
+// The public anon key is not a user, so it is refused.
+async function getSignedInUserId(req: Request): Promise<string | null> {
+  const authHeader = req.headers.get('Authorization') ?? '';
+  if (!/^Bearer\s+/i.test(authHeader)) return null;
+  const token = authHeader.replace(/^Bearer\s+/i, '').trim();
+  try {
+    const client = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!, {
+      auth: { persistSession: false },
+    });
+    const { data, error } = await client.auth.getClaims(token);
+    const claims = data?.claims;
+    if (error || !claims?.sub || claims.role !== 'authenticated') return null;
+    return String(claims.sub);
+  } catch {
+    return null;
+  }
+}
 
 const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
 
@@ -80,16 +109,23 @@ Deno.serve(async (req) => {
       });
     }
 
-    const body = await req.json().catch(() => ({}));
-    const messages = Array.isArray(body?.messages) ? body.messages : [];
-    const lang = typeof body?.lang === 'string' ? body.lang : 'en';
+    const userId = await getSignedInUserId(req);
+    if (!userId) {
+      return new Response(JSON.stringify({ error: 'sign_in_required' }), {
+        status: 401,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
 
-    if (messages.length === 0) {
-      return new Response(JSON.stringify({ error: 'messages required' }), {
+    const parsed = BodySchema.safeParse(await req.json().catch(() => null));
+    if (!parsed.success) {
+      return new Response(JSON.stringify({ error: 'invalid_request', fields: parsed.error.flatten().fieldErrors }), {
         status: 400,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
+    const messages = parsed.data.messages;
+    const lang = (parsed.data.lang ?? 'en').slice(0, 2);
 
     const system = `You are Valorform's AI Support — knowledgeable, warm, and crisp.
 Respond ONLY in ${LANG_NAME[lang] ?? 'English'}.

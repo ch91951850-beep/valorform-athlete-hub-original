@@ -1167,6 +1167,8 @@
     "step1Hint": "Tylko 4 krótkie pola — szczegóły treningowe dodaj, jeśli chcesz szybszą i dokładniejszą odpowiedź."
   },
   "supportChat": {
+    "signInPrompt": "Cześć, jestem asystentem AI Valorform. Czat jest dostępny dla zalogowanych klientów. Zaloguj się lub załóż bezpłatne konto, aby zapytać o plany, ceny, rezerwacje i płatności – albo napisz na inquiry@valorform.com.",
+    "signInButton": "Zaloguj się, aby czatować",
     "title": "Wsparcie AI",
     "alwaysOnline": "Zawsze Online",
     "welcome": "Cześć, jestem asystentem AI Valorform. Powiedz, czego potrzebujesz – plany, ceny, rezerwacje, konto, płatności – i podam Ci odpowiedź.",

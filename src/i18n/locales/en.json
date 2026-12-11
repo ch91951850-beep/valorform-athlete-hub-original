@@ -1206,6 +1206,8 @@
     }
   },
   "supportChat": {
+    "signInPrompt": "Hi, I'm Valorform's AI assistant. The chat is available to signed-in clients. Sign in or create a free account to ask me about plans, pricing, bookings and payments — or write to inquiry@valorform.com.",
+    "signInButton": "Sign in to chat",
     "title": "AI Support",
     "alwaysOnline": "Always Online",
     "welcome": "Hi, I'm Valorform's AI assistant. Tell me what you need — plans, pricing, bookings, account, payments — and I'll get you the answer.",

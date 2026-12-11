@@ -8,6 +8,8 @@ import { Badge } from "@/components/ui/badge";
 import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
+import { currentLocalePrefix } from "@/lib/locale";
+import { useUserProfile } from "@/hooks/useUserProfile";
 
 interface Message {
   id: number;
@@ -18,6 +20,7 @@ interface Message {
 
 export const SupportChat = () => {
   const { i18n } = useTranslation();
+  const { user } = useUserProfile();
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState("");
@@ -36,7 +39,7 @@ export const SupportChat = () => {
       setMessages([
         {
           id: 1,
-          text: i18n.getFixedT(lang)("supportChat.welcome"),
+          text: i18n.getFixedT(lang)(user ? "supportChat.welcome" : "supportChat.signInPrompt"),
           sender: "support",
           timestamp: new Date(),
         },
@@ -44,7 +47,7 @@ export const SupportChat = () => {
       setTimeout(() => inputRef.current?.focus(), 100);
     }
     if (!isOpen && messages.length === 0) setSessionLang(null);
-  }, [isOpen, i18n, messages.length]);
+  }, [isOpen, i18n, messages.length, user]);
 
   const handleClose = () => {
     setIsOpen(false);
@@ -76,7 +79,7 @@ export const SupportChat = () => {
 
   const handleSendMessage = async (text?: string) => {
     const messageText = (text ?? inputValue).trim();
-    if (!messageText || isTyping) return;
+    if (!messageText || isTyping || !user) return;
 
     const userMsg: Message = {
       id: Date.now(),
@@ -202,7 +205,7 @@ export const SupportChat = () => {
               </div>
             </ScrollArea>
 
-            {messages.length <= 1 && (
+            {user && messages.length <= 1 && (
               <div className="px-4 py-2 border-t border-border bg-muted/30">
                 <p className="text-xs text-muted-foreground mb-2">{tt("supportChat.quickQuestions")}</p>
                 <div className="flex flex-wrap gap-2">
@@ -223,6 +226,12 @@ export const SupportChat = () => {
             )}
 
             <div className="p-4 border-t border-border bg-background/50">
+              {!user ? (
+                <Button asChild className="w-full">
+                  {/* Rendered outside the router, so a plain link with the locale prefix. */}
+                  <a href={`${currentLocalePrefix() ? `/${currentLocalePrefix()}` : ""}/login`}>{tt("supportChat.signInButton")}</a>
+                </Button>
+              ) : (
               <div className="flex gap-2">
                 <Input
                   ref={inputRef}
@@ -243,6 +252,7 @@ export const SupportChat = () => {
                   <Send className="h-4 w-4" />
                 </Button>
               </div>
+              )}
               <p className="text-xs text-muted-foreground mt-2 text-center">
                 {tt("supportChat.poweredBy")}
               </p>

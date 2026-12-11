@@ -1167,6 +1167,8 @@
     "step1Hint": "Slechts 4 korte velden — voeg trainingsdetails toe als je een sneller, preciezer antwoord wilt."
   },
   "supportChat": {
+    "signInPrompt": "Hoi, ik ben de AI-assistent van Valorform. De chat is beschikbaar voor ingelogde klanten. Log in of maak een gratis account aan om me te vragen naar plannen, prijzen, boekingen en betalingen – of mail naar inquiry@valorform.com.",
+    "signInButton": "Inloggen om te chatten",
     "title": "AI Ondersteuning",
     "alwaysOnline": "Altijd Online",
     "welcome": "Hoi, ik ben de AI-assistent van Valorform. Vertel me wat je nodig hebt – plannen, prijzen, boekingen, account, betalingen – en ik geef je het antwoord.",
