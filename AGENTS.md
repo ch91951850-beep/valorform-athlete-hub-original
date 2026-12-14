@@ -21,6 +21,9 @@
 - Auth return pages must not run geographic locale redirects; construct signup/resend return URLs with the current locale. Why: redirects can replay consumed tokens and interrupt verification.
 - Do not send `require-trusted-types-for` in any header config (`_headers`, `netlify.toml`, meta CSP); the default Trusted Types policy at the top of `index.html` must stay first. Why: React and third-party libraries assign HTML strings, and enforcement crashed every page in Firefox 148+.
 
+- Price-audit alerts accept only configured price ids, re-check Stripe server-side and use the fixed operator recipient; browser amounts, labels and recipients are forbidden. Why: admins could forge outbound alerts.
+- Purchase notification requests authorize the verified buyer or a service credential before Stripe reads or deduplication writes; anonymous guest receipts stay webhook-driven. Why: knowing a checkout id must not let outsiders send emails.
+
 ## SEO export
 - The postbuild prerender exports the actual visible public React pages from sitemap.xml in every supported language, never hidden keyword-only substitutes; this keeps crawler content equal to visitor content.
 - Prerender anonymous pages with all external requests blocked, fail on missing metadata or headings, and cap total pages and output size; builds must neither send emails nor exceed hosting limits.

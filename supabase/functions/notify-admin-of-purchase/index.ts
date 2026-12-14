@@ -1,9 +1,15 @@
-// Public fallback that sends the admin a confirmation email after a Stripe
-// checkout succeeds. Verifies the session is paid via Stripe so it can't be
-// spoofed, and is idempotent per session so duplicate calls never re-send.
+// Owner-authorized fallback for payment confirmation. Guest receipts are sent
+// automatically by the verified Stripe webhook, not by anonymous browser calls.
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0?target=denonext";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
+import { isServiceRoleRequest } from "../_shared/service-auth.ts";
+import { z } from "npm:zod@3.25.76";
+
+const BodySchema = z.object({
+  sessionId: z.string().regex(/^cs_[A-Za-z0-9_]+$/).max(255),
+  source: z.enum(["payment_success"]).optional(),
+}).strict();
 
 const ALLOWED_ORIGINS = [
   "https://xlsfqlezabkohyqoutac.lovableproject.com",
@@ -33,19 +39,54 @@ serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
-    const { sessionId, source } = await req.json() as { sessionId?: string; source?: string };
-    if (!sessionId || typeof sessionId !== "string" || !sessionId.startsWith("cs_")) {
-      return new Response(JSON.stringify({ error: "Invalid sessionId" }), {
+    const serviceRequest = await isServiceRoleRequest(req);
+    const supaUrl = Deno.env.get("SUPABASE_URL")!;
+    const supaService = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const admin = createClient(supaUrl, supaService, { auth: { persistSession: false } });
+    let caller: { id: string; email?: string } | null = null;
+    if (!serviceRequest) {
+      const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
+      const userClient = createClient(supaUrl, Deno.env.get("SUPABASE_ANON_KEY")!, { auth: { persistSession: false } });
+      const { data, error } = await userClient.auth.getUser(token);
+      if (error || !data.user) {
+        return new Response(JSON.stringify({ error: "Unauthorized" }), {
+          status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      caller = data.user;
+    }
+    const parsed = BodySchema.safeParse(await req.json().catch(() => null));
+    if (!parsed.success) {
+      return new Response(JSON.stringify({ error: "Invalid request" }), {
         status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
+    const { sessionId, source } = parsed.data;
+    // Check ownership before Stripe lookup, idempotency writes or any email.
+    const { data: purchase, error: purchaseError } = await admin.from("purchases")
+      .select("display_id, user_id, user_email").eq("stripe_session_id", sessionId).maybeSingle();
+    const callerOwnsPurchase = !!caller && !!purchase && (purchase.user_id
+      ? purchase.user_id === caller.id
+      : !!caller.email && purchase.user_email?.toLowerCase() === caller.email.toLowerCase());
+    if (!serviceRequest && (purchaseError || !callerOwnsPurchase)) {
+      return new Response(JSON.stringify({ error: "Forbidden" }), {
+        status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    const displayId = purchase?.display_id;
 
     const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY")!, {
       apiVersion: "2025-08-27.basil",
     });
-    const supaUrl = Deno.env.get("SUPABASE_URL")!;
-    const supaService = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-    const admin = createClient(supaUrl, supaService, { auth: { persistSession: false } });
+    // Verify with Stripe that the session is paid.
+    const session = await stripe.checkout.sessions.retrieve(sessionId, {
+      expand: ["line_items", "customer_details"],
+    });
+    if (session.payment_status !== "paid") {
+      return new Response(JSON.stringify({ ok: false, reason: "not_paid", status: session.payment_status }), {
+        status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
 
     // Idempotency: dedupe per session via processed_webhooks (unique event_id).
     const idemEventId = `admin-notify-${sessionId}`;
@@ -59,17 +100,7 @@ serve(async (req) => {
           status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
       }
-      log("idempotency insert failed (continuing)", { err: dupErr.message });
-    }
-
-    // Verify with Stripe that the session is paid.
-    const session = await stripe.checkout.sessions.retrieve(sessionId, {
-      expand: ["line_items", "customer_details"],
-    });
-    if (session.payment_status !== "paid" && session.status !== "complete") {
-      return new Response(JSON.stringify({ ok: false, reason: "not_paid", status: session.payment_status }), {
-        status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+      return new Response(JSON.stringify({ error: "Unable to confirm purchase" }), { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
     const cd = session.customer_details;
@@ -83,37 +114,6 @@ serve(async (req) => {
         quantity: li.quantity ?? 1,
       }));
     const total = ((session.amount_total ?? 0) / 100).toFixed(2) + " " + (session.currency ?? "eur").toUpperCase();
-
-    // Try to enrich with displayId from purchases (created by webhook if it ran).
-    let displayId: string | undefined;
-    let purchaseOwnerId: string | null = null;
-    let purchaseOwnerEmail: string | null = null;
-    try {
-      const { data: pr } = await admin.from("purchases")
-        .select("display_id, user_id, user_email").eq("stripe_session_id", sessionId).maybeSingle();
-      const row = pr as { display_id?: string; user_id?: string | null; user_email?: string | null } | null;
-      displayId = row?.display_id;
-      purchaseOwnerId = row?.user_id ?? null;
-      purchaseOwnerEmail = row?.user_email?.toLowerCase() ?? null;
-    } catch { /* ignore */ }
-
-    // Purchase details go back to the browser only when the caller is signed in
-    // as the buyer. Everyone else just learns whether the emails went out.
-    let callerOwnsPurchase = false;
-    try {
-      const authHeader = req.headers.get("Authorization");
-      if (authHeader?.startsWith("Bearer ")) {
-        const userClient = createClient(supaUrl, Deno.env.get("SUPABASE_ANON_KEY")!, {
-          global: { headers: { Authorization: authHeader } }, auth: { persistSession: false },
-        });
-        const { data: caller } = await userClient.auth.getUser();
-        const u = caller?.user;
-        if (u && ((purchaseOwnerId && u.id === purchaseOwnerId)
-          || (purchaseOwnerEmail && u.email && u.email.toLowerCase() === purchaseOwnerEmail))) {
-          callerOwnsPurchase = true;
-        }
-      }
-    } catch { /* treated as not the owner */ }
 
     const customerEmail = cd?.email || md.customer_email || "";
     const customerName = cd?.name || md.customer_name || "";

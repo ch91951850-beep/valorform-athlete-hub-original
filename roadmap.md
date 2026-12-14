@@ -22,3 +22,8 @@
 - [x] Alt text on all homepage images
 - [x] Remove IP-based language choice; unprefixed URLs forward
 - [x] Titles ≤ 60, descriptions ≤ 160 on every page
+
+## Selected email security fixes
+- [x] Restrict price alert recipients and derive mismatch content on the server
+- [x] Authorize purchase receipt requests before any side effects
+- [x] Test, deploy, and mark only the two selected findings fixed

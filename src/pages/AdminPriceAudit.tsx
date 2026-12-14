@@ -77,7 +77,7 @@ const AdminPriceAudit = () => {
       });
       if (mismatches.length > 0) {
         const { error: alertErr } = await supabase.functions.invoke("price-audit-alert", {
-          body: { mismatches },
+          body: { priceIds: mismatches.map((m) => m.priceId) },
         });
         if (alertErr) console.error("price-audit-alert failed", alertErr);
         toast.warning(`${mismatches.length} mismatch${mismatches.length > 1 ? "es" : ""} — admin notified`);
