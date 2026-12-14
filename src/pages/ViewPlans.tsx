@@ -125,7 +125,7 @@ const ViewPlans = () => {
       />
       <Navigation />
 
-      <div className="pt-32 pb-20 px-4">
+      <main className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-7xl">
           <h1 className="text-5xl md:text-6xl font-bold text-center mb-4 text-foreground">
             {t("viewPlans.title")}
@@ -361,7 +361,7 @@ const ViewPlans = () => {
           <TeamTrainingRequestForm open={teamFormOpen} onOpenChange={setTeamFormOpen} />
           <PlanDetailsDialog open={dialogOpen} onOpenChange={setDialogOpen} plan={selectedPlan} />
         </div>
-      </div>
+      </main>
 
       <ScrollToTop />
       <Footer />

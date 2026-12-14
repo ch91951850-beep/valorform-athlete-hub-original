@@ -27,3 +27,9 @@
 - [x] Restrict price alert recipients and derive mismatch content on the server
 - [x] Authorize purchase receipt requests before any side effects
 - [x] Test, deploy, and mark only the two selected findings fixed
+
+## Dec 14 evening: coach experience, order email, page speed
+- [x] Add 3 years of coaching experience to the coach text (4 languages)
+- [x] Thank-you-page email and summary use the paid order, not the browser cart
+- [x] Icons to small WebP, lighter logo, self-hosted Roboto, one language per visit, hashed hero images, <main> on view-plans
+- [ ] Not done: sign-in library still blocks instant back/forward (needs a larger change to how sign-in loads)

@@ -15,6 +15,9 @@ vi.mock("@/integrations/supabase/client", () => ({
   },
 }));
 
+// The chat is for signed-in visitors; this test is about its language.
+vi.mock("@/hooks/useUserProfile", () => ({ useUserProfile: () => ({ user: { id: "visitor" } }) }));
+
 describe("SupportChat language session stability", () => {
   beforeEach(async () => {
     cleanup();

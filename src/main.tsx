@@ -2,7 +2,7 @@ import { createRoot } from "react-dom/client";
 import { HelmetProvider } from "react-helmet-async";
 import App from "./App.tsx";
 import "./index.css";
-import "./i18n/config";
+import { i18nReady } from "./i18n/config";
 import { isSupportedLocale, localizedPath, preferredLocale, splitLocalePath } from "@/lib/locale";
 import { initialAuthUrl, isAuthReturn } from "@/lib/emailVerification";
 
@@ -22,8 +22,10 @@ if (typeof window !== "undefined" && !isAuthReturn(initialAuthUrl) && !splitLoca
   }
 }
 
-createRoot(document.getElementById("root")!).render(
+// Render once the visitor's language is loaded, so no page ever shows text keys.
+const mount = () => createRoot(document.getElementById("root")!).render(
   <HelmetProvider>
     <App />
   </HelmetProvider>
 );
+i18nReady.then(mount, mount);

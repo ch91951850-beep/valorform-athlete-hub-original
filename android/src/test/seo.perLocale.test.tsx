@@ -13,6 +13,7 @@ import { CartProvider } from "@/contexts/CartContext";
 import { UserProfileProvider } from "@/hooks/useUserProfile";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import i18n from "@/i18n/config";
+import { fitDescription, fitTitle } from "@/lib/seoText";
 import WhatAreWeDoing from "@/pages/WhatAreWeDoing";
 import ViewPlans from "@/pages/ViewPlans";
 import en from "@/i18n/locales/en.json";
@@ -80,13 +81,13 @@ describe("Per-locale SEO head tags", () => {
 
         await waitFor(
           () => {
-            expect(document.title).toBe(expected.title);
+            expect(document.title).toBe(fitTitle(expected.title));
           },
           { timeout: 4000 },
         );
 
         const desc = document.head.querySelector('meta[name="description"]') as HTMLMetaElement | null;
-        expect(desc?.content).toBe(expected.description);
+        expect(desc?.content).toBe(fitDescription(expected.description));
       });
     }
   }

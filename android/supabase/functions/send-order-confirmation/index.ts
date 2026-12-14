@@ -1,14 +1,22 @@
+// Order confirmation sent from the thank-you page. The browser sends only the
+// checkout id; items, quantities, amounts and the recipient are read from the
+// paid Stripe order, and only the buyer of that order may request it.
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { Resend } from "https://esm.sh/resend@2.0.0";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
+import Stripe from "https://esm.sh/stripe@18.5.0?target=denonext";
+import { createClient } from "npm:@supabase/supabase-js@2.57.2";
+import { z } from "npm:zod@3.25.76";
 import { orderConfirmation, normalizeLang, dateLocale } from "../_shared/email-i18n.ts";
+import { DEFAULT_ORIGIN, resolveAllowedOrigin } from "../_shared/allowed-origin.ts";
 
 const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
-const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
-const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
 const ADMIN_EMAIL = "admin@valorform.com";
 
-// Comprehensive HTML escape function
+const BodySchema = z.object({
+  sessionId: z.string().regex(/^cs_[A-Za-z0-9_]+$/).max(255),
+  language: z.string().max(10).optional(),
+}).strict();
+
 function escapeHtml(text: string): string {
   return text
     .replace(/&/g, '&amp;')
@@ -18,139 +26,101 @@ function escapeHtml(text: string): string {
     .replace(/'/g, '&#x27;');
 }
 
-// Allowed origins for CORS
-const ALLOWED_ORIGINS = [
-  'https://xlsfqlezabkohyqoutac.lovableproject.com',
-  'http://localhost:5173',
-  'http://localhost:3000',
-];
+const getCorsHeaders = (origin: string | null) => ({
+  "Access-Control-Allow-Origin": resolveAllowedOrigin(origin) ?? DEFAULT_ORIGIN,
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+});
 
-// Helper to get CORS headers based on origin
-const getCorsHeaders = (origin: string | null) => {
-  const isAllowed = origin && ALLOWED_ORIGINS.some(allowed => 
-    origin === allowed || origin.endsWith('.lovableproject.com') || origin.endsWith('.lovable.app')
-  );
-  return {
-    "Access-Control-Allow-Origin": isAllowed ? origin : ALLOWED_ORIGINS[0],
-    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  };
-};
-
-// Helper to mask email for logging
-const maskEmail = (email: string): string => {
-  if (!email || !email.includes("@")) return "[invalid]";
-  return email.replace(/(.{2})(.*)(@.*)/, "$1***$3");
-};
-
+// Never log addresses or order contents — step names and counts only.
 const logStep = (step: string, details?: Record<string, unknown>) => {
-  // Only log non-sensitive information
-  const safeDetails = details ? ` - ${JSON.stringify(details)}` : '';
-  console.log(`[SEND-ORDER-CONFIRMATION] ${step}${safeDetails}`);
+  console.log(`[SEND-ORDER-CONFIRMATION] ${step}${details ? ` - ${JSON.stringify(details)}` : ''}`);
 };
 
-// Email validation regex
 const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 
-interface OrderItem {
-  name: string;
-  price: string;
-  duration?: string;
-  quantity: number;
-}
-
-interface OrderConfirmationRequest {
-  customerEmail: string;
-  customerName?: string;
-  items: OrderItem[];
-  total: string;
-  orderDate?: string;
-  language?: string;
-}
-
 const handler = async (req: Request): Promise<Response> => {
-  const origin = req.headers.get("origin");
-  const corsHeaders = getCorsHeaders(origin);
+  const corsHeaders = getCorsHeaders(req.headers.get("origin"));
+  const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), {
+    status, headers: { "Content-Type": "application/json", ...corsHeaders },
+  });
 
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
-  // Require authenticated user (prevents abuse of order/admin email)
-  const authHeader = req.headers.get("Authorization");
-  if (!authHeader?.startsWith("Bearer ")) {
-    return new Response(JSON.stringify({ error: "Unauthorized" }), {
-      status: 401,
-      headers: { "Content-Type": "application/json", ...corsHeaders },
-    });
-  }
-  let callerEmail: string | undefined;
-  {
-    const token = authHeader.replace("Bearer ", "");
-    const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { global: { headers: { Authorization: authHeader } } });
-    const { data, error } = await sb.auth.getClaims(token);
-    callerEmail = data?.claims?.email as string | undefined;
-    if (error || !data?.claims?.sub || !callerEmail) {
-      return new Response(JSON.stringify({ error: "Unauthorized" }), {
-        status: 401,
-        headers: { "Content-Type": "application/json", ...corsHeaders },
-      });
-    }
-  }
-
   try {
-    logStep("Function started");
+    const supaUrl = Deno.env.get("SUPABASE_URL")!;
+    const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
+    const userClient = createClient(supaUrl, Deno.env.get("SUPABASE_ANON_KEY")!, { auth: { persistSession: false } });
+    const { data: userData, error: userError } = await userClient.auth.getUser(token);
+    const caller = userData?.user;
+    if (userError || !caller) return json({ error: "Unauthorized" }, 401);
 
-    const { customerName, items, total, orderDate, language }: OrderConfirmationRequest = await req.json();
-    // Always use the authenticated caller's email — prevents sending fake order
-    // confirmations to arbitrary recipients.
-    const customerEmail = callerEmail;
-    const lang = normalizeLang(language);
+    const parsed = BodySchema.safeParse(await req.json().catch(() => null));
+    if (!parsed.success) return json({ error: "Invalid request" }, 400);
+    const { sessionId } = parsed.data;
+    const lang = normalizeLang(parsed.data.language);
     const t = orderConfirmation[lang];
-    logStep("Request parsed", { itemCount: items?.length, lang });
 
-    // Validate email format
-    if (!customerEmail || typeof customerEmail !== "string" || customerEmail.length > 254 || !emailRegex.test(customerEmail)) {
-      logStep("Invalid email format");
-      return new Response(
-        JSON.stringify({ error: "Invalid email format" }),
-        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
-      );
+    // Ownership comes first: no Stripe read, write or email for anyone else.
+    const admin = createClient(supaUrl, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
+    const { data: purchase, error: purchaseError } = await admin.from("purchases")
+      .select("user_id, user_email").eq("stripe_session_id", sessionId).maybeSingle();
+    const ownsPurchase = !!purchase && (purchase.user_id
+      ? purchase.user_id === caller.id
+      : !!caller.email && purchase.user_email?.toLowerCase() === caller.email.toLowerCase());
+    if (purchaseError || !ownsPurchase) return json({ error: "Forbidden" }, 403);
+
+    const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY")!, { apiVersion: "2025-08-27.basil" });
+    const session = await stripe.checkout.sessions.retrieve(sessionId);
+    if (session.payment_status !== "paid") return json({ success: false, reason: "not_paid" });
+    const lineItems = await stripe.checkout.sessions.listLineItems(sessionId, { limit: 100 });
+
+    // Everything shown in the email is what Stripe charged.
+    const currency = (session.currency ?? "eur").toUpperCase();
+    const money = (minor: number) => new Intl.NumberFormat(dateLocale(lang), { style: "currency", currency }).format(minor / 100);
+    const items = lineItems.data.map((li) => ({
+      name: String(li.description || "Item").slice(0, 200),
+      quantity: li.quantity ?? 1,
+      price: money(li.amount_total ?? 0),
+    }));
+    const total = money(session.amount_total ?? 0);
+    const customerEmail = (session.customer_details?.email || purchase.user_email || caller.email || "").trim().toLowerCase();
+    const order = { items, total, email: customerEmail };
+    logStep("Order verified", { itemCount: items.length, lang });
+
+    if (customerEmail.length > 254 || !emailRegex.test(customerEmail) || items.length === 0) {
+      return json({ success: false, reason: "incomplete_order", order });
     }
 
-    if (!items || !Array.isArray(items) || items.length === 0) {
-      logStep("Missing items");
-      return new Response(
-        JSON.stringify({ error: "Missing required fields: items" }),
-        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
-      );
+    // One confirmation per paid order, however often the page is opened.
+    const { error: claimError } = await admin.from("processed_webhooks")
+      .insert({ event_id: `order-confirmation-${sessionId}`, event_type: "order_confirmation" });
+    if (claimError) {
+      if (claimError.code === "23505") return json({ success: true, duplicate: true, order });
+      return json({ error: "Unable to confirm order" }, 500);
     }
 
-    // Sanitize inputs
-    const sanitizedEmail = customerEmail.trim().toLowerCase();
-    const sanitizedName = customerName ? escapeHtml(customerName.trim().slice(0, 100)) : '';
-
-    logStep("Sending to", { maskedEmail: maskEmail(sanitizedEmail) });
-
-    const formattedDate = (typeof orderDate === 'string' && orderDate.trim())
-      ? escapeHtml(orderDate.trim().slice(0, 60))
-      : new Date().toLocaleDateString(dateLocale(lang), {
+    const sanitizedEmail = customerEmail;
+    const sanitizedName = escapeHtml(String(session.customer_details?.name || "").trim().slice(0, 100));
+    const formattedDate = new Date((session.created ?? Date.now() / 1000) * 1000).toLocaleDateString(dateLocale(lang), {
       day: 'numeric',
       month: 'long',
       year: 'numeric'
     });
 
-    const itemsHtml = items.slice(0, 50).map(item => `
+    const itemsHtml = items.map(item => `
       <tr>
         <td style="padding: 12px; border-bottom: 1px solid #e5e7eb;">
-          <strong>${escapeHtml(String(item.name || '').slice(0, 200))}</strong>
-          ${item.duration ? `<br><span style="color: #6b7280; font-size: 14px;">${escapeHtml(String(item.duration).slice(0, 50))}</span>` : ''}
+          <strong>${escapeHtml(item.name)}</strong>
         </td>
-        <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: center;">${Math.min(Math.max(1, Number(item.quantity) || 1), 100)}</td>
-        <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: right; font-weight: 600;">${escapeHtml(String(item.price || '').slice(0, 20))}</td>
+        <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: center;">${Number(item.quantity)}</td>
+        <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: right; font-weight: 600;">${escapeHtml(item.price)}</td>
       </tr>
     `).join('');
 
-    const sanitizedTotal = escapeHtml(String(total || '').slice(0, 20));
+    const sanitizedTotal = escapeHtml(total);
 
     const emailHtml = `
       <!DOCTYPE html>
@@ -217,7 +187,7 @@ const handler = async (req: Request): Promise<Response> => {
     `;
 
     // Send to customer
-    const emailResponse = await resend.emails.send({
+    await resend.emails.send({
       from: "Valorform <onboarding@resend.dev>",
       to: [sanitizedEmail],
       subject: t.subject,
@@ -227,7 +197,7 @@ const handler = async (req: Request): Promise<Response> => {
     logStep("Customer email sent");
 
     // Send admin notification with purchase details
-    const adminEmailResponse = await resend.emails.send({
+    await resend.emails.send({
       from: "Valorform Orders <onboarding@resend.dev>",
       to: [ADMIN_EMAIL],
       subject: `New Purchase from ${sanitizedName || sanitizedEmail} - Valorform`,
@@ -265,17 +235,10 @@ const handler = async (req: Request): Promise<Response> => {
 
     logStep("Admin notification sent");
 
-    return new Response(JSON.stringify({ success: true }), {
-      status: 200,
-      headers: { "Content-Type": "application/json", ...corsHeaders },
-    });
+    return json({ success: true, order });
   } catch (error: unknown) {
-    const errorMessage = error instanceof Error ? error.message : String(error);
-    logStep("ERROR", { message: errorMessage });
-    return new Response(
-      JSON.stringify({ error: "Failed to send order confirmation" }),
-      { status: 500, headers: { "Content-Type": "application/json", ...getCorsHeaders(req.headers.get("origin")) } }
-    );
+    logStep("ERROR", { message: error instanceof Error ? error.message : String(error) });
+    return json({ error: "Failed to send order confirmation" }, 500);
   }
 };
 

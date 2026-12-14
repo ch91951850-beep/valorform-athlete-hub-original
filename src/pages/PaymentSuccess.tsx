@@ -6,29 +6,25 @@ import { Card, CardContent } from "@/components/ui/card";
 import { CheckCircle, Loader2, Download } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useEffect, useState, useRef, useCallback } from "react";
-import { useCart, CartItem } from "@/contexts/CartContext";
+import { useCart } from "@/contexts/CartContext";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { z } from "zod";
 import { useTranslation } from "react-i18next";
 import { ResendReceiptButton } from "@/components/ResendReceiptButton";
 
-// Email validation schema
-const emailSchema = z.string()
-  .trim()
-  .toLowerCase()
-  .email()
-  .max(254);
+/** A line of the paid order, as confirmed by the payment provider. */
+interface PaidItem { name: string; quantity: number; price: string }
+interface PaidOrder { items: PaidItem[]; total: string; email: string }
 
 const PaymentSuccess = () => {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const { items, clearCart } = useCart();
+  const { clearCart } = useCart();
   const [emailSent, setEmailSent] = useState(false);
   const [sending, setSending] = useState(false);
   const emailSentRef = useRef(false);
-  const [orderItems, setOrderItems] = useState<CartItem[]>([]);
+  const [orderItems, setOrderItems] = useState<PaidItem[]>([]);
   const [orderTotal, setOrderTotal] = useState("");
   const [orderEmail, setOrderEmail] = useState("");
 
@@ -43,8 +39,7 @@ const PaymentSuccess = () => {
       day: 'numeric', month: 'long', year: 'numeric'
     });
 
-    // Cart values come from browser storage, so they are escaped before being
-    // written into the receipt document.
+    // Order values are escaped before being written into the receipt document.
     const esc = (v: unknown) => String(v ?? '')
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -52,7 +47,6 @@ const PaymentSuccess = () => {
     const itemRows = orderItems.map(item => `
       <tr>
         <td style="padding: 12px; border-bottom: 1px solid #e5e7eb;">${esc(item.name)}</td>
-        <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: center;">${esc(item.duration || '-')}</td>
         <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: center;">${esc(item.quantity)}</td>
         <td style="padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: right;">${esc(item.price)}</td>
       </tr>
@@ -74,7 +68,7 @@ const PaymentSuccess = () => {
           .info p { margin: 4px 0 0; font-weight: 600; }
           table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
           th { background: #f9fafb; padding: 12px; text-align: left; font-weight: 600; border-bottom: 2px solid #e5e7eb; }
-          th:nth-child(2), th:nth-child(3) { text-align: center; }
+          th:nth-child(2) { text-align: center; }
           th:last-child { text-align: right; }
           .total { text-align: right; font-size: 20px; font-weight: bold; color: #f97316; margin-top: 10px; }
           .footer { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e5e7eb; color: #999; font-size: 12px; }
@@ -105,7 +99,6 @@ const PaymentSuccess = () => {
           <thead>
             <tr>
               <th>Item</th>
-              <th>Duration</th>
               <th>Qty</th>
               <th>Price</th>
             </tr>
@@ -131,75 +124,13 @@ const PaymentSuccess = () => {
     setTimeout(() => receiptWindow.print(), 500);
   }, [orderItems, orderTotal, orderEmail]);
 
-  // Send confirmation email and clear cart on successful payment
+  // The cart has been paid for; empty it. The order shown and emailed below
+  // comes from the paid order on the server, never from this browser's cart.
   useEffect(() => {
-    const sendConfirmationEmail = async () => {
-      if (emailSentRef.current || emailSent || sending) return;
-      
-      const sessionId = searchParams.get("session_id");
-      const customerEmailParam = searchParams.get("email");
-      
-      if (!sessionId) {
-        clearCart();
-        return;
-      }
-
-      const emailResult = emailSchema.safeParse(customerEmailParam);
-      if (!emailResult.success) {
-        clearCart();
-        return;
-      }
-
-      const customerEmail = emailResult.data;
-
-      if (items.length === 0) return;
-
-      // Save order data before clearing cart
-      setOrderItems([...items]);
-      setOrderEmail(customerEmail);
-
-      emailSentRef.current = true;
-      setSending(true);
-
-      try {
-        const total = items.reduce((sum, item) => {
-          const priceNum = parseFloat(item.price.replace(/[£$€,]/g, ''));
-          return sum + (priceNum * item.quantity);
-        }, 0);
-
-        const totalStr = `£${total.toFixed(2)}`;
-        setOrderTotal(totalStr);
-
-        const { error } = await supabase.functions.invoke('send-order-confirmation', {
-          body: {
-            customerEmail,
-            items: items.map((item: CartItem) => ({
-              name: item.name,
-              price: item.price,
-              duration: item.duration,
-              quantity: item.quantity,
-            })),
-            total: totalStr,
-            language: i18n.language,
-          },
-        });
-
-        if (error) {
-          console.error("Failed to send confirmation email");
-        } else {
-          setEmailSent(true);
-          toast.success(t("paymentSuccess.confirmationSent"));
-        }
-      } catch (err) {
-        console.error("Error sending confirmation email");
-      } finally {
-        setSending(false);
-        clearCart();
-      }
-    };
-
-    sendConfirmationEmail();
-  }, [items, clearCart, searchParams, emailSent, sending, t]);
+    clearCart();
+    // Once, on arrival: clearCart is a new function on every render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Live webhook finalization via Supabase Realtime — replaces polling.
   // States: 'waiting' (no signal yet), 'confirmed' (purchase row appeared),
@@ -253,6 +184,44 @@ const PaymentSuccess = () => {
     };
   }, [searchParams]);
 
+  // Once the purchase is confirmed, ask the server to email the confirmation.
+  // Only the checkout id is sent; the server reads items, quantities, amounts
+  // and the recipient from the paid order and returns them for the summary.
+  useEffect(() => {
+    const sessionId = searchParams.get("session_id");
+    if (!sessionId || finalizationState !== "confirmed" || emailSentRef.current) return;
+    emailSentRef.current = true;
+    let cancelled = false;
+    (async () => {
+      // Guests have no account to prove the order is theirs; their receipt is
+      // emailed automatically once the payment is confirmed.
+      const { data: auth } = await supabase.auth.getSession();
+      if (!auth.session || cancelled) return;
+      setSending(true);
+      try {
+        const { data, error } = await supabase.functions.invoke("send-order-confirmation", {
+          body: { sessionId, language: i18n.language },
+        });
+        if (cancelled || error) return;
+        const result = data as { success?: boolean; duplicate?: boolean; order?: PaidOrder } | null;
+        if (result?.order) {
+          setOrderItems(result.order.items);
+          setOrderTotal(result.order.total);
+          setOrderEmail(result.order.email);
+        }
+        if (result?.success) {
+          setEmailSent(true);
+          if (!result.duplicate) toast.success(t("paymentSuccess.confirmationSent"));
+        }
+      } catch {
+        console.error("Order confirmation request failed");
+      } finally {
+        if (!cancelled) setSending(false);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [finalizationState, searchParams, i18n.language, t]);
+
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
@@ -284,7 +253,7 @@ const PaymentSuccess = () => {
                   <div key={idx} className="flex justify-between py-2 border-b border-border last:border-0">
                     <div>
                       <p className="text-foreground">{item.name}</p>
-                      {item.duration && <p className="text-sm text-muted-foreground">{item.duration}</p>}
+                      {item.quantity > 1 && <p className="text-sm text-muted-foreground">× {item.quantity}</p>}
                     </div>
                     <p className="text-primary font-semibold">{item.price}</p>
                   </div>

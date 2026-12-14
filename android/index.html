@@ -185,29 +185,10 @@
     <link rel="manifest" href="/site.webmanifest">
 
     <!-- Preload hero LCP image (responsive: mobile vs desktop WebP) -->
-    <link rel="preload" as="image" href="/hero-bg-mobile.webp" type="image/webp" media="(max-width: 767px)" fetchpriority="high">
-    <link rel="preload" as="image" href="/hero-bg.webp" type="image/webp" media="(min-width: 768px)" fetchpriority="high">
-    <!-- Fonts: mobile uses SYSTEM FONTS ONLY (no Google Fonts request ever). Desktop lazily injects Roboto on idle or first interaction so it's fully out of the LCP/FCP critical path. -->
-    <script>
-      (function () {
-        var isMobile = (window.matchMedia && window.matchMedia('(max-width: 767px)').matches) || window.innerWidth < 768;
-        if (isMobile) return; // mobile: never load Roboto — kill the render-blocking font request entirely
-        var injected = false;
-        function injectRoboto() {
-          if (injected) return; injected = true;
-          var pc1 = document.createElement('link'); pc1.rel = 'preconnect'; pc1.href = 'https://fonts.googleapis.com'; document.head.appendChild(pc1);
-          var pc2 = document.createElement('link'); pc2.rel = 'preconnect'; pc2.href = 'https://fonts.gstatic.com'; pc2.crossOrigin = ''; document.head.appendChild(pc2);
-          var l = document.createElement('link'); l.rel = 'stylesheet';
-          l.href = 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap';
-          document.head.appendChild(l);
-        }
-        if ('requestIdleCallback' in window) window.requestIdleCallback(injectRoboto, { timeout: 4000 });
-        else setTimeout(injectRoboto, 2500);
-        ['pointerdown','keydown','touchstart','scroll'].forEach(function (ev) {
-          window.addEventListener(ev, injectRoboto, { once: true, passive: true });
-        });
-      })();
-    </script>
+    <link rel="preload" as="image" href="/src/assets/hero-bg-mobile.webp" type="image/webp" media="(max-width: 767px)" fetchpriority="high">
+    <link rel="preload" as="image" href="/src/assets/hero-bg.webp" type="image/webp" media="(min-width: 768px)" fetchpriority="high">
+    <!-- Fonts: Roboto is served from this site (no Google Fonts request). The Latin file is preloaded; Latin Extended loads only when a page needs it. -->
+    <link rel="preload" as="font" type="font/woff2" href="/src/assets/fonts/roboto-latin-wght-normal.woff2" crossorigin>
 
 
     <title>Football Training &amp; Performance Testing Munich | Valorform</title>
@@ -311,9 +292,9 @@
     <!-- Instant LCP paint: shows hero image immediately, before React bundle parses.
          React later renders its own identical image (same URL = cache hit, no re-download). -->
     <picture id="lcp-hero" style="position:fixed;inset:0;z-index:-1;display:block;">
-      <source media="(max-width: 767px)" srcset="/hero-bg-mobile.webp" type="image/webp" />
-      <source srcset="/hero-bg.webp" type="image/webp" />
-      <img src="/hero-bg.webp" alt="Athlete training at Valorform performance studio in Munich" fetchpriority="high" decoding="async"
+      <source media="(max-width: 767px)" srcset="/src/assets/hero-bg-mobile.webp" type="image/webp" />
+      <source srcset="/src/assets/hero-bg.webp" type="image/webp" />
+      <img src="/src/assets/hero-bg.webp" alt="Athlete training at Valorform performance studio in Munich" fetchpriority="high" decoding="async"
            width="1920" height="1080"
            style="position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:#1a1a1a;" />
     </picture>

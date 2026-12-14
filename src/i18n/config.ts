@@ -2,10 +2,9 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 
-import en from './locales/en.json';
-import de from './locales/de.json';
-import pl from './locales/pl.json';
-import nl from './locales/nl.json';
+// Each language is its own file, fetched on demand: a visitor downloads only
+// the language they read, not all four.
+const loaders = import.meta.glob<{ default: Record<string, unknown> }>('./locales/*.json');
 
 // Supported languages
 const supportedLanguages = ['en', 'de', 'pl', 'nl'];
@@ -35,29 +34,50 @@ if (typeof window !== 'undefined') {
   } catch { /* ignore */ }
 }
 
-i18n
+/** Language to start in: URL prefix, then saved choice, then browser, then English. */
+function initialLanguage(): string {
+  if (typeof window === 'undefined') return 'en';
+  const pick = (value: string | null | undefined) => {
+    const base = (value || '').toLowerCase().split('-')[0];
+    return supportedLanguages.includes(base) ? base : null;
+  };
+  const prefix = pick(/^\/([a-z]{2})(\/|$)/i.exec(window.location.pathname)?.[1]);
+  if (prefix) return prefix;
+  let stored: string | null = null;
+  try { stored = window.localStorage.getItem('i18nextLng'); } catch { /* storage unavailable */ }
+  const browser = (navigator.languages ?? [navigator.language]).map(pick).find(Boolean);
+  return pick(stored) ?? browser ?? 'en';
+}
+
+/** Resolves once the starting language's texts are loaded; render after it. */
+export const i18nReady = i18n
+  .use({
+    type: 'backend' as const,
+    init() { /* no options */ },
+    read(language: string, _namespace: string, callback: (error: unknown, data: unknown) => void) {
+      const load = loaders[`./locales/${language}.json`];
+      if (!load) { callback(new Error(`No texts for language ${language}`), null); return; }
+      load().then((module) => callback(null, module.default), (error) => callback(error, null));
+    },
+  })
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
-    resources: {
-      en: { translation: en },
-      de: { translation: de },
-      pl: { translation: pl },
-      nl: { translation: nl },
-    },
-    fallbackLng: 'en',
+    lng: initialLanguage(),
+    // No fallback language: every language carries every key (i18n-parity
+    // test), and a fallback would make each visitor download English as well.
+    fallbackLng: false,
     supportedLngs: supportedLanguages,
     interpolation: {
       escapeValue: false,
     },
     detection: {
-      // querystring first so ?lng=de|nl|pl locks the locale on load
-      order: ['querystring', 'localStorage', 'navigator', 'htmlTag'],
-      lookupQuerystring: 'lng',
+      order: ['localStorage', 'navigator', 'htmlTag'],
       caches: ['localStorage'],
       lookupLocalStorage: 'i18nextLng',
     },
     load: 'languageOnly', // Load 'de' instead of 'de-DE'
+    react: { useSuspense: false },
   });
 
 // Keep <html lang> in sync so CSS `hyphens: auto` uses the right dictionary

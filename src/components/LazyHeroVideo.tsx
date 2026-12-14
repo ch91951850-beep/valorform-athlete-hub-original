@@ -1,12 +1,14 @@
 import { useTranslation } from "react-i18next";
 import { useEffect, useRef, useState } from "react";
+import heroBg from "@/assets/hero-bg.webp";
+import heroBgMobile from "@/assets/hero-bg-mobile.webp";
 const heroVideo = "/__l5e/assets-v1/f5d9ec42-fd40-463d-8d47-892266db4415/hero-bg.mp4";
 
 /**
  * Hero background: renders a responsive <picture> poster (mobile/desktop WebP)
  * as the LCP element, then lazily upgrades to a background video on capable
- * desktops only. Poster URLs are stable /public assets so they can be
- * preloaded from index.html and served without waiting on JS.
+ * desktops only. Poster files go through the build (hashed names, cacheable for a year)
+ * and are preloaded from index.html under the same names.
  */
 export function LazyHeroVideo() {
   const { t } = useTranslation();
@@ -42,10 +44,10 @@ export function LazyHeroVideo() {
   return (
     <>
       <picture>
-        <source media="(max-width: 767px)" srcSet="/hero-bg-mobile.webp" type="image/webp" />
-        <source srcSet="/hero-bg.webp" type="image/webp" />
+        <source media="(max-width: 767px)" srcSet={heroBgMobile} type="image/webp" />
+        <source srcSet={heroBg} type="image/webp" />
         <img
-          src="/hero-bg.webp"
+          src={heroBg}
           alt={t("auditSeo.athleteAlt")}
           fetchPriority="high"
           decoding="sync"
@@ -58,7 +60,7 @@ export function LazyHeroVideo() {
         <video
           ref={ref}
           src={heroVideo}
-          poster="/hero-bg.webp"
+          poster={heroBg}
           autoPlay
           muted
           loop

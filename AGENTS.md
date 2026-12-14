@@ -32,3 +32,9 @@
 - Never choose a language from the visitor's IP or location; unprefixed URLs use `preferredLocale` (saved choice, browser language, English). Why: data protection, and Google crawls from US IPs.
 - A public URL has one real page. Unprefixed and merged addresses are forwarding stubs from `redirectMap` in `scripts/prerender-validation.ts` (plus `.htaccess` 301s), never copies; the hosting cannot send 301s.
 - Titles and descriptions pass through `fitTitle`/`fitDescription`; the export fails on titles over 60, descriptions over 160 characters, or images without alt text.
+- The thank-you-page order email (`send-order-confirmation`) takes only the checkout id; items, amounts and recipient come from the paid Stripe order after an ownership check, and the page's summary shows what that call returns. Why: browser-cart values let a buyer forge order emails.
+
+## Performance
+- Translations load one language at a time through the i18n backend in `src/i18n/config.ts`; render waits on `i18nReady`, and there is no fallback language (parity is enforced by `i18n-parity.test.ts`). Why: bundling all four languages doubled the entry script.
+- Images, fonts and the hero poster are imported from `src/assets` (hashed, long-cacheable), never referenced from `public/`; icons are WebP at no more than 2.5× display size. Why: unhashed files get no long cache lifetime.
+- Fonts are self-hosted in `src/assets/fonts` with `font-display: swap`; never load Google Fonts.

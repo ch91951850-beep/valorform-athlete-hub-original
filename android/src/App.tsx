@@ -9,7 +9,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { CartProvider } from "@/contexts/CartContext";
 import { UserProfileProvider } from "@/hooks/useUserProfile";
-import { SupportChat } from "@/components/SupportChat";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { AdminRoute } from "@/components/AdminRoute";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
@@ -22,6 +21,8 @@ import { usePurchaseNotifications } from "@/hooks/usePurchaseNotifications";
 import { useAnalytics } from "@/hooks/useAnalytics";
 
 // Route-based code splitting — every non-Index page becomes its own chunk.
+// The chat bubble is not needed for first paint; load it after the page.
+const SupportChat = lazy(() => import("@/components/SupportChat").then((m) => ({ default: m.SupportChat })));
 const ViewPlans = lazy(() => import("./pages/ViewPlans"));
 const Reviews = lazy(() => import("./pages/Reviews"));
 const ReviewRedirect = lazy(() => import("./pages/ReviewRedirect"));
@@ -104,7 +105,7 @@ const App = () => (
         <TooltipProvider>
           <Toaster />
           <Sonner />
-          <SupportChat />
+          <Suspense fallback={null}><SupportChat /></Suspense>
           <PurchaseNotificationBridge />
           <BrowserRouter basename={localeBasename}>
             <ScrollToTopOnRouteChange />

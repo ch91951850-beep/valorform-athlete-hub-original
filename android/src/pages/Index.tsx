@@ -11,23 +11,23 @@ import {
 } from "@/components/ui/accordion";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import pathFitness from "@/assets/icons/path-fitness.png";
-import pathElite from "@/assets/icons/path-elite.png";
-import pathFootball from "@/assets/icons/path-football.png";
-import pathAthletic from "@/assets/icons/path-athletic.png";
-import svcAthletic from "@/assets/icons/svc-athletic.png";
-import svcEvaluation from "@/assets/icons/svc-evaluation.png";
-import svcFat from "@/assets/icons/svc-fat.png";
-import svcFootball from "@/assets/icons/svc-football.png";
-import svcBodyweight from "@/assets/icons/svc-bodyweight.png";
-import svcGym from "@/assets/icons/svc-gym.png";
-import svcLactate from "@/assets/icons/svc-lactate.png";
-import svcNutrition from "@/assets/icons/svc-nutrition.png";
-import svcDiagnostic from "@/assets/icons/svc-diagnostic.png";
-import svcPsychology from "@/assets/icons/svc-psychology.png";
-import svcVo2Max from "@/assets/icons/svc-vo2max.png";
-const logo = "/logo.webp?v=3";
-const heroBg = "/hero-bg.webp";
+import pathFitness from "@/assets/icons/path-fitness.webp";
+import pathElite from "@/assets/icons/path-elite.webp";
+import pathFootball from "@/assets/icons/path-football.webp";
+import pathAthletic from "@/assets/icons/path-athletic.webp";
+import svcAthletic from "@/assets/icons/svc-athletic.webp";
+import svcEvaluation from "@/assets/icons/svc-evaluation.webp";
+import svcFat from "@/assets/icons/svc-fat.webp";
+import svcFootball from "@/assets/icons/svc-football.webp";
+import svcBodyweight from "@/assets/icons/svc-bodyweight.webp";
+import svcGym from "@/assets/icons/svc-gym.webp";
+import svcLactate from "@/assets/icons/svc-lactate.webp";
+import svcNutrition from "@/assets/icons/svc-nutrition.webp";
+import svcDiagnostic from "@/assets/icons/svc-diagnostic.webp";
+import svcPsychology from "@/assets/icons/svc-psychology.webp";
+import svcVo2Max from "@/assets/icons/svc-vo2max.webp";
+import logo from "@/assets/logo-watermark.webp";
+import heroBg from "@/assets/hero-bg.webp";
 import { LazyHeroVideo } from "@/components/LazyHeroVideo";
 
 import { Questionnaire } from "@/components/Questionnaire";
@@ -40,11 +40,11 @@ import { AvailabilityBadges } from "@/components/AvailabilityBadges";
 import { GoalSelector } from "@/components/GoalSelector";
 import { Testimonials } from "@/components/Testimonials";
 import { SeoLongform } from "@/components/SeoLongform";
-import iconMission from "@/assets/icons/who-mission.png";
-import iconTeam from "@/assets/icons/who-team.png";
-import iconResults from "@/assets/icons/who-results.png";
-import iconScience from "@/assets/icons/who-science.png";
-import iconPsychology from "@/assets/icons/who-psychology.png";
+import iconMission from "@/assets/icons/who-mission.webp";
+import iconTeam from "@/assets/icons/who-team.webp";
+import iconResults from "@/assets/icons/who-results.webp";
+import iconScience from "@/assets/icons/who-science.webp";
+import iconPsychology from "@/assets/icons/who-psychology.webp";
 
 const Index = () => {
   const [questionnaireOpen, setQuestionnaireOpen] = useState(false);
@@ -98,7 +98,7 @@ const Index = () => {
           <img 
             src={logo} 
             alt="Valorform Logo" 
-            fetchPriority="high"
+            loading="lazy"
             decoding="async"
             width={384}
             height={384}
@@ -131,7 +131,7 @@ const Index = () => {
       <section id="who-are-we" className="relative py-20 px-4 scroll-mt-20 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <picture>
-            <source srcSet="/hero-bg.webp" type="image/webp" />
+            <source srcSet={heroBg} type="image/webp" />
             <img
               src={heroBg}
               alt={t("auditSeo.athleteAlt")}

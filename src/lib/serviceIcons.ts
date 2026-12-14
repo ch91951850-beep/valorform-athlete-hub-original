@@ -1,14 +1,14 @@
-import svcAthletic from "@/assets/icons/svc-athletic.png";
-import svcEvaluation from "@/assets/icons/svc-evaluation.png";
-import svcFat from "@/assets/icons/svc-fat.png";
-import svcFootball from "@/assets/icons/svc-football.png";
-import svcBodyweight from "@/assets/icons/svc-bodyweight.png";
-import svcGym from "@/assets/icons/svc-gym.png";
-import svcLactate from "@/assets/icons/svc-lactate.png";
-import svcNutrition from "@/assets/icons/svc-nutrition.png";
-import svcDiagnostic from "@/assets/icons/svc-diagnostic.png";
-import svcPsychology from "@/assets/icons/svc-psychology.png";
-import svcVo2Max from "@/assets/icons/svc-vo2max.png";
+import svcAthletic from "@/assets/icons/svc-athletic.webp";
+import svcEvaluation from "@/assets/icons/svc-evaluation.webp";
+import svcFat from "@/assets/icons/svc-fat.webp";
+import svcFootball from "@/assets/icons/svc-football.webp";
+import svcBodyweight from "@/assets/icons/svc-bodyweight.webp";
+import svcGym from "@/assets/icons/svc-gym.webp";
+import svcLactate from "@/assets/icons/svc-lactate.webp";
+import svcNutrition from "@/assets/icons/svc-nutrition.webp";
+import svcDiagnostic from "@/assets/icons/svc-diagnostic.webp";
+import svcPsychology from "@/assets/icons/svc-psychology.webp";
+import svcVo2Max from "@/assets/icons/svc-vo2max.webp";
 
 export interface ServiceIcon {
   art: string;
