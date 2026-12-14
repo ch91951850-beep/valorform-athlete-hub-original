@@ -73,8 +73,6 @@ const entries: SitemapEntry[] = [
   { path: "/categories/athletic-training", changefreq: "monthly", priority: "0.85" },
   { path: "/categories/football-training", changefreq: "monthly", priority: "0.85" },
   { path: "/categories/elite-athletes", changefreq: "monthly", priority: "0.85" },
-  { path: "/normal-people", changefreq: "monthly", priority: "0.8" },
-  { path: "/elite-athletes", changefreq: "monthly", priority: "0.8" },
   { path: "/reviews", changefreq: "monthly", priority: "0.8" },
   { path: "/services/evaluation", changefreq: "monthly", priority: "0.8" },
   { path: "/services/fat-analysis", changefreq: "monthly", priority: "0.8" },

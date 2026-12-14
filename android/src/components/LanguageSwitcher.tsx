@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
 import { splitLocalePath } from "@/lib/locale";
+import { localizedPath } from "@/lib/locale";
 import { ChevronLeft } from "lucide-react";
 import {
   LOCALE_CURRENCIES,
@@ -44,7 +45,7 @@ export const LanguageSwitcher = () => {
     // Deep-link safe: keep the current page and swap only the locale prefix,
     // e.g. /de/services/nutrition → /pl/services/nutrition.
     const { path } = splitLocalePath(window.location.pathname);
-    const target = `/${lang}${path === "/" ? "" : path}${window.location.search}${window.location.hash}`;
+    const target = localizedPath(lang, path, window.location.search, window.location.hash);
     if (target !== window.location.pathname + window.location.search + window.location.hash) {
       window.location.assign(target);
     } else {

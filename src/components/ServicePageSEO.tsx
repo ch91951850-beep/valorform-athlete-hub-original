@@ -87,12 +87,12 @@ const META: Record<string, Meta> = {
     online: true,
   },
   "performance-diagnostic": {
-    title: "Performance Diagnostic Munich — €49 | Valorform",
-    description: "Compact performance diagnostic in Munich for trainable strengths and weaknesses. €49.",
+    title: "Performance Diagnostic Munich — €349 | Valorform",
+    description: "Compact performance diagnostic in Munich for trainable strengths and weaknesses. €349.",
     path: "/services/performance-diagnostic",
     serviceName: "Performance Diagnostic",
     serviceType: "Performance Testing",
-    price: 49,
+    price: 349,
     inPerson: true,
   },
   psychology: {

@@ -1,3 +1,4 @@
+import { ServiceVisitInfo } from "@/components/ServiceVisitInfo";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
@@ -107,6 +108,7 @@ const NormalPeopleCategory = () => {
           <h1 className="text-5xl md:text-6xl font-bold mb-6 text-foreground">
             {t("categories.fitnessEnthusiasts.title")}
           </h1>
+          <p className="text-lg text-muted-foreground mb-8">{t("auditPages.fitnessIntro")}</p>
 
           <div className="mb-12 rounded-xl overflow-hidden">
             <img 
@@ -131,6 +133,15 @@ const NormalPeopleCategory = () => {
               <p className="text-muted-foreground leading-relaxed">
                 {t("categories.fitnessEnthusiasts.yourBenefitsText")}
               </p>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-card border-border mb-12">
+            <CardContent className="p-8">
+              <h2 className="text-2xl font-bold mb-4 text-foreground">{t("auditPages.who")}</h2>
+              <ul className="space-y-2 text-muted-foreground">
+                {(t("auditPages.fitnessAudience", { returnObjects: true }) as string[]).map((item) => <li key={item}>• {item}</li>)}
+              </ul>
             </CardContent>
           </Card>
 
@@ -178,6 +189,7 @@ const NormalPeopleCategory = () => {
         onSelect={handleAddToCart}
       />
 
+      <ServiceVisitInfo service="fitness" />
       <ScrollToTop />
       <Footer />
     </div>

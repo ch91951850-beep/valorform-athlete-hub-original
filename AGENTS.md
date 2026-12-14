@@ -26,3 +26,6 @@
 - Prerender anonymous pages with all external requests blocked, fail on missing metadata or headings, and cap total pages and output size; builds must neither send emails nor exceed hosting limits.
 - Use locale-prefixed URLs for canonicals, internal navigation and hreflang, with English as x-default; keep old public URLs usable without touching auth return credentials.
 - Keep privacy and cookie information localized and based on the actual active services; cookie choices use the shared consent writer so page choices reach analytics.
+- Never choose a language from the visitor's IP or location; unprefixed URLs use `preferredLocale` (saved choice, browser language, English). Why: data protection, and Google crawls from US IPs.
+- A public URL has one real page. Unprefixed and merged addresses are forwarding stubs from `redirectMap` in `scripts/prerender-validation.ts` (plus `.htaccess` 301s), never copies; the hosting cannot send 301s.
+- Titles and descriptions pass through `fitTitle`/`fitDescription`; the export fails on titles over 60, descriptions over 160 characters, or images without alt text.

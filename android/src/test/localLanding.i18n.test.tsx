@@ -9,6 +9,7 @@
  *
  * The complete article body is included in the language-mixing audit.
  */
+import { fitDescription, fitTitle } from "@/lib/seoText";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { render, waitFor, cleanup } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
@@ -113,7 +114,9 @@ describe("Local landing pages — per-locale rendering & SEO", () => {
   for (const lang of LANGS) {
     for (const slug of SLUGS) {
       const key = LOCAL_PAGE_KEYS[slug];
-      const expected = () => locales[lang].localLanding.pages[key];
+      const raw = () => locales[lang].localLanding.pages[key];
+      // Titles and descriptions are fitted to search-result lengths before they reach the head.
+      const expected = () => ({ ...raw(), title: fitTitle(raw().title), description: fitDescription(raw().description) });
 
       it(`${lang.toUpperCase()} /${slug} shows the expected location name`, async () => {
         await i18n.changeLanguage(lang);

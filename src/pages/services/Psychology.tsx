@@ -1,3 +1,4 @@
+import { ServiceVisitInfo } from "@/components/ServiceVisitInfo";
 import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
@@ -152,6 +153,7 @@ const Psychology = () => {
 
       <ServiceFaq title={t("servicePages.psychology.faqTitle")} items={psychologyFaqs} idPrefix="psychology" />
 
+      <ServiceVisitInfo service="psychology" />
       <ScrollToTop />
       <RelatedTools serviceSlug="psychology" />
       <Footer />

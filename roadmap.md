@@ -14,3 +14,11 @@
 - [x] Display confirmed hours (Mon–Fri 07:00–21:00, Sat 08:00–16:00) with appointment-only note
 - [ ] Publish/upload the corrected export to valorform.com, then check live raw HTML and Plesk permanent redirects
 - [ ] Owner/legal review of the drafted privacy information and provider retention/transfer details
+
+## Second audit pass (Dec 14)
+- [x] /de/ and /pl/ canonical point to themselves (verified on live site)
+- [x] Merge /normal-people and /elite-athletes into /categories/* with forwarding
+- [x] Expand service, local and category pages (who, process, coach, location, booking)
+- [x] Alt text on all homepage images
+- [x] Remove IP-based language choice; unprefixed URLs forward
+- [x] Titles ≤ 60, descriptions ≤ 160 on every page

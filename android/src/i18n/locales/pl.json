@@ -1006,7 +1006,7 @@
     "managePreferences": "Zarządzaj preferencjami cookies",
     "managePreferencesText": "Możesz zmienić swoje preferencje ciasteczek w dowolnym momencie.",
     "geoLocaleTitle": "Wybór języka na podstawie kraju",
-    "geoLocaleText": "Po otwarciu adresu URL bez prefiksu językowego Twój adres IP zostanie wysłany do ipapi.co w celu ustalenia kraju i wyboru języka. Jawnie wybrane adresy URL języków mają zawsze pierwszeństwo.",
+    "geoLocaleText": "Gdy otwierasz nasz adres bez oznaczenia języka, strona wybiera język na podstawie ustawień językowych przeglądarki lub Twojego wcześniejszego wyboru. Twój adres IP nie jest do tego używany.",
     "updatePreferences": "Aktualizuj preferencje",
     "preferencesSaved": "Preferencje cookies zapisane",
     "youSelected": "Wybrałeś/aś",
@@ -1639,7 +1639,7 @@
       "description": "Ustrukturyzowana konsultacja wstępna do określenia celów, skriningu ruchu i kierunku treningu."
     },
     "areasOfExpertise": {
-      "title": "Obszary specjalizacji | Trening wydolnościowy i nauki o sporcie",
+      "title": "Obszary specjalizacji — trening i nauka o sporcie | Valorform",
       "description": "Nasze kluczowe obszary: trening personalny oparty na nauce, coaching wydolności atletycznej, elitarny trening piłkarski i precyzyjne wyżywienie sportowe."
     },
     "football": {
@@ -3017,130 +3017,222 @@
     }
   },
   "auditSeo": {
-  "homeTitle": "Trening piłkarski i diagnostyka Monachium | Valorform",
-  "homeDescription": "Indywidualny trening piłkarski i diagnostyka sportowa w Monachium. VO2 max, test mleczanowy, trening siłowy i żywienie dla sportowców amatorów.",
-  "athleteAlt": "Sportowiec podczas treningu z Valorform w Monachium",
-  "privacyTitle": "Polityka prywatności",
-  "privacyDescription": "Jak Valorform przetwarza dane kontaktowe, konta, rezerwacje, dane zdrowotne, płatności i analizy witryny.",
-  "imprintDescription": "Informacje o firmie i dane kontaktowe Valorform w Haar-Ottendichl koło Monachium.",
-  "termsDescription": "Warunki treningów, diagnostyki, rezerwacji, płatności i anulowania usług Valorform.",
-  "cookiesDescription": "Pliki cookie, pamięć przeglądarki i analityka Valorform oraz zarządzanie ustawieniami.",
-  "trainerTitle": "Trener personalny Monachium | Valorform",
-  "trainerDescription": "Trening personalny oparty na nauce w Monachium: siła, wytrzymałość, diagnostyka sportowa i indywidualne wsparcie.",
-  "trainerH1": "Trening personalny w Monachium",
-  "trainerLocation": "Monachium",
-  "localBodies": {
-    "truderingDiagnostics": [
-      "Diagnostyka sportowa dla osób z Trudering zaczyna się od historii treningów i celów. VO2 max, progi mleczanowe i skład ciała pomagają określić potrzebne zmiany. Przed sesją wyjaśniamy przebieg każdego badania.",
-      "Stopniowany test mleczanowy wyznacza próg tlenowy i beztlenowy. W połączeniu z tętnem i tempem wyniki pozwalają rozróżniać spokojny trening, wysiłek ciągły i intensywne interwały bez polegania na ogólnych wzorach.",
-      "Po badaniu omawiamy wyniki i priorytety treningowe. Raport stanowi punkt odniesienia do kolejnych pomiarów. Wspieramy początkujących, miłośników aktywności i sportowców amatorów po polsku, niemiecku, angielsku i niderlandzku."
-    ],
-    "vo2Riem": [
-      "Test VO2 max mierzy ilość tlenu wykorzystywaną podczas intensywnego wysiłku. Dla sportowców z Riem i okolic Monachium bezpośrednia analiza gazów oddechowych daje pełniejszy obraz wydolności niż szacunek zegarka.",
-      "Podczas stopniowo trudniejszego testu na bieżni lub rowerze pomiary oddechowe pomagają określić wydolność tlenową i progi wentylacyjne. Przygotowanie, przebieg i odpowiedniość testu omawiamy przed wizytą.",
-      "Omawiamy wyniki i przekładamy je na zalecenia treningowe. Strefy tętna i tempa pomagają planować wytrzymałość, interwały oraz regenerację. Kolejny test może pokazać mierzalne postępy."
-    ],
-    "trainerEast": [
-      "Trening personalny w Monachium łączy siłę, wytrzymałość i regenerację wokół twoich celów. Pracujemy z miłośnikami aktywności i sportowcami amatorami z Trudering, Riem i okolic. W odpowiednich przypadkach dostępne jest prowadzenie online.",
-      "Zaczynamy od historii treningów, ruchu i aktualnej kondycji. W razie potrzeby analiza składu ciała, test mleczanowy lub VO2 max dostarczają dodatkowych danych. Program ustala priorytety siłowe, kondycyjne i techniczne.",
-      "Regularne rozmowy pomagają dopasować program do postępów i planu dnia. Prowadzenie jest dostępne po polsku, niemiecku, angielsku i niderlandzku. Aktualne opcje znajdziesz na stronach usług; skontaktuj się z nami, aby omówić odpowiedni trening."
-    ]
-  }
-},
-  "privacy": {
-  "sections": [
-    {
-      "title": "Administrator i kontakt",
-      "text": "Philip Owczarek, Valorform, Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, Niemcy. E-mail: inquiry@valorform.com. Telefon: +491781705249. Skontaktuj się z nami w sprawie danych lub korzystania ze swoich praw."
-    },
-    {
-      "title": "Zapytania, konta i prowadzenie",
-      "text": "Przy kontakcie, rejestracji lub rezerwacji przetwarzamy podane dane, informacje o koncie, wybór usług i rezerwacje, aby odpowiedzieć i wykonać usługę. Ankiety, postępy i raporty mogą zawierać dane zdrowotne. Podawaj tylko informacje potrzebne do prowadzenia; wrażliwe dane zdrowotne wymagają wyraźnej zgody lub innej właściwej podstawy prawnej. Lovable Cloud przechowuje dane aplikacji i pliki. Przesłane zdjęcie profilowe może być publicznie dostępne."
-    },
-    {
-      "title": "Płatności i wiadomości",
-      "text": "Stripe obsługuje płatności i otrzymuje niezbędne dane kontaktowe, zamówienia i płatności. Nie otrzymujemy pełnego numeru karty. Resend wysyła potwierdzenia, wiadomości o rezerwacjach, zakupach i newsletterze, otrzymując adres odbiorcy i treść. Zapis do newslettera wymaga potwierdzenia; zgodę możesz wycofać przez link zarządzania lub wypisania."
-    },
-    {
-      "title": "Pamięć przeglądarki i usługi Google",
-      "text": "Przeglądarka zapisuje język, walutę, koszyk, preferencje zgody i informacje logowania. Google Analytics 4 mierzy korzystanie z witryny po zgodzie na analitykę. Google Tag Manager ładuje znaczniki marketingowe po zgodzie marketingowej; Google otrzymuje wysyłane przez nie informacje. Logowanie przez Google udostępnia informacje o tożsamości konta Google i naszej usłudze logowania, a nie treść Gmaila."
-    },
-    {
-      "title": "Hosting i statystyki odwiedzin",
-      "text": "Dostawca hostingu ustawia jeden ściśle niezbędny plik cookie. Zapewnia on, że wszystkie ładowane strony pochodzą z tej samej wersji witryny. Nie zawiera informacji o tobie i wygasa w ciągu 7 dni. Liczymy podstawowe statystyki każdego odwiedzającego niezależnie od wyboru w banerze: odwiedzone strony, czas, szybkość i błędy. Nie wymaga to plików cookie i nie identyfikuje ciebie. Analityka Lovable nie zapisuje nic na urządzeniu, nie przechowuje adresów IP i nie identyfikuje odwiedzających. Rejestruje strony, źródła odwiedzin, kraj, przeglądarkę, system, urządzenie, czas, szybkość i błędy. Kliknięcia i inne działania są rejestrowane dopiero po zgodzie na analitykę; sygnał Global Privacy Control blokuje rejestrowanie działań. Szczegółowe dane są przechowywane przez 90 dni, a podsumowania dzienne przez rok. Lovable zbiera te dane dla nas."
-    },
-    {
-      "title": "Mapy i inne połączenia",
-      "text": "Osadzona mapa OpenStreetMap otrzymuje adres IP i informacje żądania przeglądarki podczas ładowania. Otwarcie Google Maps lub linków społecznościowych udostępnia informacje danemu dostawcy. Przy adresach bez prefiksu języka ipapi.co otrzymuje adres IP w celu określenia kraju i języka. Zapytania o kursy walut trafiają do exchangerate-api.com."
-    },
-    {
-      "title": "Cele, przechowywanie i prawa",
-      "text": "Dane zapytań i usług przetwarzamy w celu przygotowania lub wykonania umowy, dane księgowe w celu spełnienia obowiązków prawnych, opcjonalny newsletter i analitykę na podstawie zgody, a niezbędne działania bezpieczeństwa dla uzasadnionych interesów. Dane przechowujemy tylko tak długo, jak wymagają cel i przepisy; poproś o okresy dotyczące twoich dokumentów. Dostawcy mogą przetwarzać dane poza EOG; obowiązują odpowiednie zabezpieczenia transferów i warunki dostawców. Możesz żądać dostępu, poprawienia, usunięcia, ograniczenia lub przeniesienia danych, w odpowiednich przypadkach wnieść sprzeciw i wycofać zgodę na przyszłość. Możesz złożyć skargę do właściwego organu ochrony danych, w tym organu bawarskiego."
+    "homeTitle": "Trening piłkarski i diagnostyka Monachium | Valorform",
+    "homeDescription": "Indywidualny trening piłkarski i diagnostyka sportowa w Monachium. VO2 max, test mleczanowy, trening siłowy i żywienie dla sportowców amatorów.",
+    "athleteAlt": "Sportowiec podczas treningu z Valorform w Monachium",
+    "privacyTitle": "Polityka prywatności",
+    "privacyDescription": "Jak Valorform przetwarza dane kontaktowe, konta, rezerwacje, dane zdrowotne, płatności i analizy witryny.",
+    "imprintDescription": "Informacje o firmie i dane kontaktowe Valorform w Haar-Ottendichl koło Monachium.",
+    "termsDescription": "Warunki treningów, diagnostyki, rezerwacji, płatności i anulowania usług Valorform.",
+    "cookiesDescription": "Pliki cookie, pamięć przeglądarki i analityka Valorform oraz zarządzanie ustawieniami.",
+    "trainerTitle": "Trener personalny Monachium | Valorform",
+    "trainerDescription": "Trening personalny oparty na nauce w Monachium: siła, wytrzymałość, diagnostyka sportowa i indywidualne wsparcie.",
+    "trainerH1": "Trening personalny w Monachium",
+    "trainerLocation": "Monachium",
+    "localBodies": {
+      "truderingDiagnostics": [
+        "Diagnostyka sportowa dla osób z Trudering zaczyna się od historii treningów i celów. VO2 max, progi mleczanowe i skład ciała pomagają określić potrzebne zmiany. Przed sesją wyjaśniamy przebieg każdego badania.",
+        "Stopniowany test mleczanowy wyznacza próg tlenowy i beztlenowy. W połączeniu z tętnem i tempem wyniki pozwalają rozróżniać spokojny trening, wysiłek ciągły i intensywne interwały bez polegania na ogólnych wzorach.",
+        "Po badaniu omawiamy wyniki i priorytety treningowe. Raport stanowi punkt odniesienia do kolejnych pomiarów. Wspieramy początkujących, miłośników aktywności i sportowców amatorów po polsku, niemiecku, angielsku i niderlandzku."
+      ],
+      "vo2Riem": [
+        "Test VO2 max mierzy ilość tlenu wykorzystywaną podczas intensywnego wysiłku. Dla sportowców z Riem i okolic Monachium bezpośrednia analiza gazów oddechowych daje pełniejszy obraz wydolności niż szacunek zegarka.",
+        "Podczas stopniowo trudniejszego testu na bieżni lub rowerze pomiary oddechowe pomagają określić wydolność tlenową i progi wentylacyjne. Przygotowanie, przebieg i odpowiedniość testu omawiamy przed wizytą.",
+        "Omawiamy wyniki i przekładamy je na zalecenia treningowe. Strefy tętna i tempa pomagają planować wytrzymałość, interwały oraz regenerację. Kolejny test może pokazać mierzalne postępy."
+      ],
+      "trainerEast": [
+        "Trening personalny w Monachium łączy siłę, wytrzymałość i regenerację wokół twoich celów. Pracujemy z miłośnikami aktywności i sportowcami amatorami z Trudering, Riem i okolic. W odpowiednich przypadkach dostępne jest prowadzenie online.",
+        "Zaczynamy od historii treningów, ruchu i aktualnej kondycji. W razie potrzeby analiza składu ciała, test mleczanowy lub VO2 max dostarczają dodatkowych danych. Program ustala priorytety siłowe, kondycyjne i techniczne.",
+        "Regularne rozmowy pomagają dopasować program do postępów i planu dnia. Prowadzenie jest dostępne po polsku, niemiecku, angielsku i niderlandzku. Aktualne opcje znajdziesz na stronach usług; skontaktuj się z nami, aby omówić odpowiedni trening."
+      ]
     }
-  ],
-  "providerLink": "Polityka prywatności Lovable"
-},
+  },
+  "privacy": {
+    "sections": [
+      {
+        "title": "Administrator i kontakt",
+        "text": "Philip Owczarek, Valorform, Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, Niemcy. E-mail: inquiry@valorform.com. Telefon: +491781705249. Skontaktuj się z nami w sprawie danych lub korzystania ze swoich praw."
+      },
+      {
+        "title": "Zapytania, konta i prowadzenie",
+        "text": "Przy kontakcie, rejestracji lub rezerwacji przetwarzamy podane dane, informacje o koncie, wybór usług i rezerwacje, aby odpowiedzieć i wykonać usługę. Ankiety, postępy i raporty mogą zawierać dane zdrowotne. Podawaj tylko informacje potrzebne do prowadzenia; wrażliwe dane zdrowotne wymagają wyraźnej zgody lub innej właściwej podstawy prawnej. Lovable Cloud przechowuje dane aplikacji i pliki. Przesłane zdjęcie profilowe może być publicznie dostępne."
+      },
+      {
+        "title": "Płatności i wiadomości",
+        "text": "Stripe obsługuje płatności i otrzymuje niezbędne dane kontaktowe, zamówienia i płatności. Nie otrzymujemy pełnego numeru karty. Resend wysyła potwierdzenia, wiadomości o rezerwacjach, zakupach i newsletterze, otrzymując adres odbiorcy i treść. Zapis do newslettera wymaga potwierdzenia; zgodę możesz wycofać przez link zarządzania lub wypisania."
+      },
+      {
+        "title": "Pamięć przeglądarki i usługi Google",
+        "text": "Przeglądarka zapisuje język, walutę, koszyk, preferencje zgody i informacje logowania. Google Analytics 4 mierzy korzystanie z witryny po zgodzie na analitykę. Google Tag Manager ładuje znaczniki marketingowe po zgodzie marketingowej; Google otrzymuje wysyłane przez nie informacje. Logowanie przez Google udostępnia informacje o tożsamości konta Google i naszej usłudze logowania, a nie treść Gmaila."
+      },
+      {
+        "title": "Hosting i statystyki odwiedzin",
+        "text": "Dostawca hostingu ustawia jeden ściśle niezbędny plik cookie. Zapewnia on, że wszystkie ładowane strony pochodzą z tej samej wersji witryny. Nie zawiera informacji o tobie i wygasa w ciągu 7 dni. Liczymy podstawowe statystyki każdego odwiedzającego niezależnie od wyboru w banerze: odwiedzone strony, czas, szybkość i błędy. Nie wymaga to plików cookie i nie identyfikuje ciebie. Analityka Lovable nie zapisuje nic na urządzeniu, nie przechowuje adresów IP i nie identyfikuje odwiedzających. Rejestruje strony, źródła odwiedzin, kraj, przeglądarkę, system, urządzenie, czas, szybkość i błędy. Kliknięcia i inne działania są rejestrowane dopiero po zgodzie na analitykę; sygnał Global Privacy Control blokuje rejestrowanie działań. Szczegółowe dane są przechowywane przez 90 dni, a podsumowania dzienne przez rok. Lovable zbiera te dane dla nas."
+      },
+      {
+        "title": "Mapy i inne połączenia",
+        "text": "Osadzona mapa OpenStreetMap otrzymuje adres IP i informacje żądania przeglądarki podczas ładowania. Otwarcie Google Maps lub linków społecznościowych udostępnia informacje danemu dostawcy. Język dla adresów bez prefiksu języka wybieramy na podstawie ustawień językowych przeglądarki, a nie adresu IP ani lokalizacji. Zapytania o kursy walut trafiają do exchangerate-api.com."
+      },
+      {
+        "title": "Cele, przechowywanie i prawa",
+        "text": "Dane zapytań i usług przetwarzamy w celu przygotowania lub wykonania umowy, dane księgowe w celu spełnienia obowiązków prawnych, opcjonalny newsletter i analitykę na podstawie zgody, a niezbędne działania bezpieczeństwa dla uzasadnionych interesów. Dane przechowujemy tylko tak długo, jak wymagają cel i przepisy; poproś o okresy dotyczące twoich dokumentów. Dostawcy mogą przetwarzać dane poza EOG; obowiązują odpowiednie zabezpieczenia transferów i warunki dostawców. Możesz żądać dostępu, poprawienia, usunięcia, ograniczenia lub przeniesienia danych, w odpowiednich przypadkach wnieść sprzeciw i wycofać zgodę na przyszłość. Możesz złożyć skargę do właściwego organu ochrony danych, w tym organu bawarskiego."
+      }
+    ],
+    "providerLink": "Polityka prywatności Lovable"
+  },
   "auditPages": {
-  "request": "Dostępne na zapytanie",
-  "quote": "Poproś o ofertę",
-  "who": "Dla kogo jest ten program",
-  "eliteIntro": "Indywidualne prowadzenie sportowców amatorów w Monachium lub online.",
-  "fitnessIntro": "Buduj trwałe nawyki ruchu i zdrowia z indywidualnym wsparciem.",
-  "eliteBody": "Planujemy trening według dyscypliny, kalendarza zawodów i regeneracji. Skontaktuj się, aby omówić odpowiedni program.",
-  "fitnessBody": "Dostosowujemy trening do celów, doświadczenia i planu dnia. Skontaktuj się, aby omówić odpowiedni program.",
-  "eliteAudience": [
-    "Ambitni sportowcy amatorzy",
-    "Osoby przygotowujące się do zawodów",
-    "Osoby szukające mierzalnych postępów",
-    "Sportowcy gotowi do regularnego treningu"
-  ],
-  "fitnessAudience": [
-    "Początkujący rozpoczynający aktywność",
-    "Osoby wracające do ćwiczeń",
-    "Miłośnicy aktywności budujący trwałe nawyki",
-    "Osoby potrzebujące wskazówek i wsparcia"
-  ],
-  "guideTitle": "Poradnik VO2 max: test Coopera i trening | Valorform",
-  "guideH1": "VO2 max: test Coopera, obliczenia i trening",
-  "guideDescription": "Poznaj VO2 max, 12-minutowy test Coopera, wartości referencyjne i praktyczny trening wytrzymałości.",
-  "guideIntro": "Zrozum różnicę między bezpośrednim pomiarem oddechowym a oszacowaniem terenowym i wykorzystaj wyniki w treningu.",
-  "sections": [
-    [
-      "Czym jest VO2 max?",
-      "VO2 max to maksymalna ilość tlenu wykorzystywana przez organizm na kilogram masy ciała i minutę podczas intensywnego wysiłku. Odzwierciedla współpracę płuc, serca, krwi i mięśni."
+    "request": "Dostępne na zapytanie",
+    "quote": "Poproś o ofertę",
+    "who": "Dla kogo jest ten program",
+    "eliteIntro": "Indywidualne prowadzenie sportowców amatorów w Monachium lub online.",
+    "fitnessIntro": "Buduj trwałe nawyki ruchu i zdrowia z indywidualnym wsparciem.",
+    "eliteBody": "Planujemy trening według dyscypliny, kalendarza zawodów i regeneracji. Skontaktuj się, aby omówić odpowiedni program.",
+    "fitnessBody": "Dostosowujemy trening do celów, doświadczenia i planu dnia. Skontaktuj się, aby omówić odpowiedni program.",
+    "eliteAudience": [
+      "Ambitni sportowcy amatorzy",
+      "Osoby przygotowujące się do zawodów",
+      "Osoby szukające mierzalnych postępów",
+      "Sportowcy gotowi do regularnego treningu"
     ],
-    [
-      "Pomiar laboratoryjny i oszacowanie terenowe",
-      "Stopniowany test na bieżni lub rowerze z analizą gazów oddechowych mierzy wydolność bezpośrednio. Bieg Coopera szacuje ją na podstawie dystansu. Metody nie są zamienne; oszacowanie terenowe nie mierzy progów wentylacyjnych."
+    "fitnessAudience": [
+      "Początkujący rozpoczynający aktywność",
+      "Osoby wracające do ćwiczeń",
+      "Miłośnicy aktywności budujący trwałe nawyki",
+      "Osoby potrzebujące wskazówek i wsparcia"
     ],
-    [
-      "Jak wykonać test Coopera",
-      "Rozgrzewaj się przez 10–15 minut. Na płaskiej, zmierzonej trasie pokonaj jak największy możliwy dystans w dokładnie 12 minut. Zapisz metry i użyj wzoru. Wykonuj maksymalny test tylko wtedy, gdy pozwalają na to zdrowie i doświadczenie."
+    "guideTitle": "Poradnik VO2 max: test Coopera i trening | Valorform",
+    "guideH1": "VO2 max: test Coopera, obliczenia i trening",
+    "guideDescription": "Poznaj VO2 max, 12-minutowy test Coopera, wartości referencyjne i praktyczny trening wytrzymałości.",
+    "guideIntro": "Zrozum różnicę między bezpośrednim pomiarem oddechowym a oszacowaniem terenowym i wykorzystaj wyniki w treningu.",
+    "sections": [
+      [
+        "Czym jest VO2 max?",
+        "VO2 max to maksymalna ilość tlenu wykorzystywana przez organizm na kilogram masy ciała i minutę podczas intensywnego wysiłku. Odzwierciedla współpracę płuc, serca, krwi i mięśni."
+      ],
+      [
+        "Pomiar laboratoryjny i oszacowanie terenowe",
+        "Stopniowany test na bieżni lub rowerze z analizą gazów oddechowych mierzy wydolność bezpośrednio. Bieg Coopera szacuje ją na podstawie dystansu. Metody nie są zamienne; oszacowanie terenowe nie mierzy progów wentylacyjnych."
+      ],
+      [
+        "Jak wykonać test Coopera",
+        "Rozgrzewaj się przez 10–15 minut. Na płaskiej, zmierzonej trasie pokonaj jak największy możliwy dystans w dokładnie 12 minut. Zapisz metry i użyj wzoru. Wykonuj maksymalny test tylko wtedy, gdy pozwalają na to zdrowie i doświadczenie."
+      ],
+      [
+        "Jak poprawiać wydolność tlenową",
+        "Łącz regularny spokojny trening wytrzymałości z odpowiednio zaplanowanymi interwałami, siłą i regeneracją. Zwiększaj obciążenie stopniowo według doświadczenia. Postęp jest indywidualny; korzystaj z powtórnych pomiarów zamiast obietnic stałej poprawy."
+      ]
     ],
-    [
-      "Jak poprawiać wydolność tlenową",
-      "Łącz regularny spokojny trening wytrzymałości z odpowiednio zaplanowanymi interwałami, siłą i regeneracją. Zwiększaj obciążenie stopniowo według doświadczenia. Postęp jest indywidualny; korzystaj z powtórnych pomiarów zamiast obietnic stałej poprawy."
-    ]
-  ],
-  "formula": "Oszacowanie Coopera: VO2 max (ml/kg/min) = (dystans w metrach − 504,9) / 44,73",
-  "example": "Przykład: 2800 m daje około 51,3 ml/kg/min. To oszacowanie, a nie wynik laboratoryjny.",
-  "tableTitle": "Wartości referencyjne dystansu Coopera",
-  "table": [
-    "Grupa",
-    "Bardzo dobry",
-    "Dobry",
-    "Średni",
-    "Niski"
-  ],
-  "men": "Mężczyźni",
-  "women": "Kobiety",
-  "guideCta": "Zmierz VO2 max w Monachium",
-  "guideCtaBody": "Bezpośredni test zapewnia pomiar wydolności tlenowej i indywidualne zalecenia treningowe."
-},
+    "formula": "Oszacowanie Coopera: VO2 max (ml/kg/min) = (dystans w metrach − 504,9) / 44,73",
+    "example": "Przykład: 2800 m daje około 51,3 ml/kg/min. To oszacowanie, a nie wynik laboratoryjny.",
+    "tableTitle": "Wartości referencyjne dystansu Coopera",
+    "table": [
+      "Grupa",
+      "Bardzo dobry",
+      "Dobry",
+      "Średni",
+      "Niski"
+    ],
+    "men": "Mężczyźni",
+    "women": "Kobiety",
+    "guideCta": "Zmierz VO2 max w Monachium",
+    "guideCtaBody": "Bezpośredni test zapewnia pomiar wydolności tlenowej i indywidualne zalecenia treningowe."
+  },
   "businessHours": {
-  "title": "Godziny otwarcia",
-  "weekday": "Poniedziałek–piątek: 07:00–21:00",
-  "saturday": "Sobota: 08:00–16:00",
-  "appointment": "Wizyty wyłącznie po umówieniu terminu."
-}
+    "title": "Godziny otwarcia",
+    "weekday": "Poniedziałek–piątek: 07:00–21:00",
+    "saturday": "Sobota: 08:00–16:00",
+    "appointment": "Wizyty wyłącznie po umówieniu terminu."
+  },
+  "visit": {
+    "title": "Twoja wizyta w skrócie",
+    "forTitle": "Dla kogo",
+    "processTitle": "Jak to przebiega",
+    "takeawayTitle": "Co z tego wynosisz",
+    "coachTitle": "Twój trener",
+    "coachText": "Philip Owczarek, założyciel Valorform, osobiście prowadzi Twoją wizytę i zrozumiale omawia wyniki. Posiada dyplom Associate Degree i tytuł licencjata (Bachelor), certyfikat CIMSPA oraz certyfikat dietetyka ISSA.",
+    "locationTitle": "Lokalizacja i dojazd",
+    "locationText": "Valorform mieści się przy Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, na wschodnim skraju Monachium, blisko Trudering i Riem. Wizyty wyłącznie po umówieniu terminu: poniedziałek–piątek 07:00–21:00, sobota 08:00–16:00.",
+    "mapLink": "Wyznacz trasę w Google Maps",
+    "bookTitle": "Rezerwacja i płatność",
+    "bookText": "Zarezerwuj przez formularz kontaktowy, e-mailem na inquiry@valorform.com lub telefonicznie pod numerem +49 178 1705249. Ceny wyświetlamy w wybranej walucie; zapłacisz kartą, przez Wise, Revolut, Google Pay lub Apple Pay. Prosimy o punktualność: spóźnienie powyżej 10 minut oznacza odwołanie sesji.",
+    "contactLink": "Wyślij zapytanie",
+    "resultsLink": "Zobacz wyniki klientów",
+    "items": {
+      "evaluation": {
+        "for": "Ocena wydolności jest dla każdego, kto zaczyna z Valorform: piłkarzy amatorów, biegaczy i osób ćwiczących na siłowni, którzy chcą znać swój poziom przed wyborem planu, oraz sportowców wracających po przerwie.",
+        "process": "Wizyta trwa około 60 minut. Omawiamy historię treningów, cele i potrzeby, sprawdzamy wzorce ruchu i zapisujemy wartości wyjściowe. Wcześniejsze wyniki badań nie są potrzebne.",
+        "takeaway": "Wychodzisz z indywidualnymi zaleceniami: co trenować najpierw, co może poczekać i który kolejny test ewentualnie warto wykonać."
+      },
+      "fatAnalysis": {
+        "for": "Przydatna, gdy chcesz zredukować tkankę tłuszczową bez utraty mięśni, przygotowujesz się do sezonu albo szukasz rzetelniejszego wskaźnika postępu niż waga łazienkowa.",
+        "process": "Mierzymy fałdy skórne w stałych punktach i wykonujemy pomiar bioimpedancji, a następnie dzielimy masę ciała na tłuszcz, mięśnie i wodę. Pomiar jest szybki i bezbolesny.",
+        "takeaway": "Otrzymujesz raport składu ciała z procentem tkanki tłuszczowej. Powtarzanie pomiaru w tych samych warunkach pokazuje, czy trening i dieta działają."
+      },
+      "footballTraining": {
+        "for": "Dla piłkarzy amatorów i początkujących na każdej pozycji, którzy obok treningów klubowych chcą pracy indywidualnej: sami, w parze lub w trójce.",
+        "process": "Każda sesja trwa dokładnie 45 minut i odbywa się raz w tygodniu. Pracujemy nad tym, co chcesz poprawić, na przykład techniką, wykończeniem, szybkością lub podejmowaniem decyzji, uzupełniając to sugestiami trenera.",
+        "takeaway": "Po każdej sesji dostajesz jasne wskazówki i ćwiczenia do samodzielnego powtarzania, aby postęp było widać w meczach."
+      },
+      "fullBodyWeight": {
+        "for": "Dla każdego, kto chce szybkiego, obiektywnego punktu wyjścia: początkujących, osób wracających do ruchu i sportowców kontrolujących masę ciała w trakcie sezonu.",
+        "process": "Zapisujemy wagę, skład ciała i obwody w powtarzalnych warunkach. Wizyta jest krótka i łatwo ją wpasować w plan treningowy.",
+        "takeaway": "Dostajesz wartości wyjściowe do porównania przy kolejnych kontrolach, dzięki czemu obciążenia i żywienie można wcześnie skorygować."
+      },
+      "gymTraining": {
+        "for": "Dla początkujących, którzy chcą poprawnie nauczyć się ćwiczeń, doświadczonych osób w zastoju i sportowców potrzebujących siły w swojej dyscyplinie, w Monachium lub online.",
+        "process": "Wychodzimy od Twoich celów, doświadczenia i grafiku i układamy program ze stopniowym zwiększaniem obciążeń. Na miejscu sprawdzamy i poprawiamy technikę; online realizujesz program i przekazujesz informacje zwrotne.",
+        "takeaway": "Trenujesz według jasnej struktury ćwiczeń, serii, obciążeń i progresji, zamiast zgadywać na siłowni."
+      },
+      "lactateTest": {
+        "for": "Dla biegaczy, kolarzy, triathlonistów i zawodników gier zespołowych, którzy chcą opierać intensywność treningu na własnej fizjologii, a nie na wzorach.",
+        "process": "Wykonujesz test stopniowany o rosnącej intensywności. Na każdym stopniu pobieramy małą próbkę krwi z palca i mierzymy mleczan, aż progi będą jednoznaczne.",
+        "takeaway": "Otrzymujesz próg tlenowy i beztlenowy oraz osobiste strefy treningowe: tempo lub moc na dni spokojne, tempowe i interwałowe."
+      },
+      "nutrition": {
+        "for": "Dla sportowców i osób aktywnych, które chcą dobrze odżywiać się pod trening, zmienić skład ciała lub lepiej się regenerować, w Monachium lub online.",
+        "process": "Analizujemy Twoje obecne żywienie, obciążenia treningowe i rytm dnia, a potem krok po kroku korygujemy posiłki, zamiast narzucać sztywną dietę.",
+        "takeaway": "Dostajesz indywidualne korekty posiłków na dni treningowe, dni wolne i zawody, dopasowane do Twojego dnia."
+      },
+      "performanceDiagnostic": {
+        "for": "Dla sportowców, którzy przed sezonem lub nowym blokiem treningowym chcą pełnego obrazu, i dla każdego, kto nie chce dłużej zgadywać, gdzie leżą jego granice.",
+        "process": "Przeprowadzamy naukowe testy Twoich możliwości fizycznych i porównujemy wyniki z wymaganiami Twojej dyscypliny.",
+        "takeaway": "Poznajesz mocne i słabe strony w kategoriach, które da się trenować, oraz jasne priorytety na kolejny blok treningowy."
+      },
+      "psychology": {
+        "for": "Dla sportowców, którzy dobrze trenują, ale mają trudności w dniu meczu, tracą koncentrację pod presją lub chcą odbudować pewność siebie po niepowodzeniu, w Monachium lub online.",
+        "process": "W rozmowie indywidualnej wskazujemy sytuacje, które kosztują Cię wynik, i ćwiczymy proste rutyny na takie momenty.",
+        "takeaway": "Wynosisz rutyny, które dają spokój, skupienie i pewność siebie, do stosowania na treningu i przed zawodami."
+      },
+      "vo2Max": {
+        "for": "Dla sportowców wytrzymałościowych i piłkarzy, którzy chcą znać swoją wydolność tlenową, oraz dla ambitnych początkujących szukających wiarygodnego punktu wyjścia.",
+        "process": "Po rozgrzewce wykonujesz test na bieżni lub rowerze o rosnącej intensywności aż do granicy możliwości, a my rejestrujemy dane.",
+        "takeaway": "Otrzymujesz wartość VO2 max i osobiste strefy treningowe wraz z wyjaśnieniem, jak stosować je w tygodniowym treningu."
+      },
+      "truderingDiagnostics": {
+        "for": "Dla sportowców z Trudering i wschodniego Monachium, którzy chcą wykonać test VO2 max lub mleczanowy blisko domu, bez przejazdu przez całe miasto.",
+        "process": "Wyślij zapytanie, umów termin i przyjdź wypoczęty, w stroju sportowym. Przed startem wyjaśniamy test, a po nim omawiamy z Tobą wyniki.",
+        "takeaway": "Po wizycie znasz swoje progi lub wydolność tlenową i wiesz, jak przełożyć je na strefy treningowe."
+      },
+      "vo2Riem": {
+        "for": "Dla biegaczy i zawodników gier zespołowych z Riem i Messestadt, którzy chcą zmierzyć wytrzymałość, zamiast ją szacować.",
+        "process": "Test odbywa się na bieżni lub rowerze przy rosnącej intensywności. Dzień wcześniej zrezygnuj z ciężkiego treningu, aby wynik oddawał Twoją realną formę.",
+        "takeaway": "Otrzymujesz wartość VO2 max i strefy treningowe, z których skorzystasz już na następnym treningu."
+      },
+      "trainerEast": {
+        "for": "Dla osób ze wschodniego Monachium, z Haar, Trudering, Riem i okolic, które chcą treningu indywidualnego opartego na pomiarach, a nie domysłach.",
+        "process": "Zaczynamy od rozmowy o celach, doświadczeniu i grafiku, a potem planujemy trening. Sesje są indywidualne; trening zespołowy jest dostępny na zapytanie.",
+        "takeaway": "Dostajesz plan dopasowany do Twojego poziomu i trenera, który koryguje go wraz z postępami."
+      },
+      "fitness": {
+        "for": "Dla początkujących, osób wracających do ruchu i entuzjastów fitnessu, którzy chcą trwałych nawyków, wsparcia i systematyczności zamiast krótkiego programu.",
+        "process": "Zaczynamy od Twoich celów, doświadczenia i tygodniowego grafiku i wokół nich budujemy trening. Wybierasz sam trening albo dodajesz wsparcie żywieniowe lub mentalne.",
+        "takeaway": "Dostajesz plan, który da się utrzymać obok pracy i rodziny, z regularnymi kontrolami i korektami wraz z postępami."
+      },
+      "elite": {
+        "for": "Dla ambitnych sportowców amatorów i zawodników aspirujących, przygotowujących się do sezonu lub zawodów, którzy chcą mierzalnych postępów i trenują konsekwentnie.",
+        "process": "Planujemy trening wokół Twojej dyscypliny, kalendarza startów i regeneracji, a intensywność ustalamy na podstawie testów, takich jak mleczan i VO2 max.",
+        "takeaway": "Dostajesz trening periodyzowany z jasnymi priorytetami na każdą fazę i regularne przeglądy Twoich danych."
+      }
+    }
+  }
 }

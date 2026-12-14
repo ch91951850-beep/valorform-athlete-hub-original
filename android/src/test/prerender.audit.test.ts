@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { sitemapPaths, validatePage, MAX_PRERENDER_PAGES } from "../../scripts/prerender-validation";
+import { sitemapPaths, validatePage, redirectMap, redirectStub, MAX_PRERENDER_PAGES } from "../../scripts/prerender-validation";
 import { saveCookiePreferences } from "@/lib/cookiePreferences";
 
 const page = (path: string) => `<html><head><title>Test</title><meta name="description" content="Description"><link rel="canonical" href="https://valorform.com${path}">${["en", "de", "pl", "nl", "x-default"].map((lang) => `<link hreflang="${lang}">`).join("")}</head><body><div id="root"><h1>Test page</h1><p>Visible content</p></div></body></html>`;
@@ -55,6 +55,50 @@ describe("uploaded SEO audit requirements", () => {
     for (const body of Object.values(data.auditSeo.localBodies) as string[][]) {
       expect(body).toHaveLength(3);
       expect(body.every((p) => p.length > 80)).toBe(true);
+    }
+  });
+
+  it("gives the German and Polish homepages their own canonical, not the English one", () => {
+    for (const path of ["/de/", "/pl/"]) {
+      expect(() => validatePage(page(path), path)).not.toThrow();
+      expect(() => validatePage(page("/en/"), path)).toThrow(/canonical/);
+    }
+  });
+
+  it("rejects titles over 60 and descriptions over 160 characters", () => {
+    expect(() => validatePage(page("/de/tools").replace("<title>Test</title>", `<title>${"a".repeat(61)}</title>`), "/de/tools")).toThrow(/title longer/);
+    expect(() => validatePage(page("/en/view-plans").replace('content="Description"', `content="${"a".repeat(161)}"`), "/en/view-plans")).toThrow(/description longer/);
+  });
+
+  it("rejects images without alt text", () => {
+    expect(() => validatePage(page("/en/").replace("<p>", '<img src="/a.png" alt=""><p>'), "/en/")).toThrow(/without alt/);
+    expect(() => validatePage(page("/en/").replace("<p>", '<img src="/a.png" alt="Lactate Test"><p>'), "/en/")).not.toThrow();
+  });
+
+  it("forwards unprefixed and merged addresses instead of duplicating pages", () => {
+    const map = redirectMap(["/en/", "/de/", "/en/services/evaluation", "/de/services/evaluation", "/en/categories/normal-people", "/de/categories/normal-people"]);
+    expect(map["/services/evaluation"]).toBe("/en/services/evaluation");
+    expect(map["/de/normal-people"]).toBe("/de/categories/normal-people");
+    expect(map["/pl/elite-athletes"]).toBe("/pl/categories/elite-athletes");
+    expect(map["/normal-people"]).toBe("/en/categories/normal-people");
+    expect(map["/"]).toBeUndefined();
+    const stub = redirectStub("/de/categories/normal-people");
+    expect(stub).toContain('<link rel="canonical" href="https://valorform.com/de/categories/normal-people">');
+    expect(stub).toContain('http-equiv="refresh" content="0; url=/de/categories/normal-people"');
+    expect(stub).toContain("location.search + location.hash");
+    expect(() => redirectStub("https://evil.example/")).toThrow();
+    const sitemap = readFileSync("public/sitemap.xml", "utf8");
+    expect(sitemap).not.toMatch(/valorform\.com\/(en|de|pl|nl)\/(normal-people|elite-athletes)</);
+  });
+
+  it("lists the coach's stated qualifications and the session rules in every language", () => {
+    for (const lang of ["en", "de", "pl", "nl"]) {
+      const visit = JSON.parse(readFileSync(`src/i18n/locales/${lang}.json`, "utf8")).visit;
+      for (const fact of ["Philip Owczarek", "Associate Degree", "CIMSPA", "ISSA"]) expect(visit.coachText).toContain(fact);
+      expect(visit.items.footballTraining.process).toContain("45");
+      expect(visit.bookText).toContain("10");
+      expect(visit.locationText).toContain("Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl");
+      expect(Object.keys(visit.items)).toHaveLength(15);
     }
   });
 });

@@ -1043,7 +1043,7 @@
     "managePreferences": "Manage Cookie Preferences",
     "managePreferencesText": "You can change your cookie preferences at any time by clicking the button below.",
     "geoLocaleTitle": "Country-based language selection",
-    "geoLocaleText": "When you open a URL without a language prefix, your IP address is sent to ipapi.co to determine your country and choose a language. Explicit language URLs always take priority.",
+    "geoLocaleText": "When you open our address without a language in it, the site picks a language from your browser's language setting or your earlier choice. Your IP address is not used for this.",
     "updatePreferences": "Update Preferences",
     "preferencesSaved": "Cookie preferences saved",
     "youSelected": "You have selected",
@@ -3017,130 +3017,222 @@
     }
   },
   "auditSeo": {
-  "homeTitle": "Football Training & Performance Testing Munich | Valorform",
-  "homeDescription": "Individual football coaching and sports performance testing in Munich. VO2 max, lactate testing, strength training and nutrition plans for amateur athletes.",
-  "athleteAlt": "Athlete training at Valorform in Munich",
-  "privacyTitle": "Privacy Policy",
-  "privacyDescription": "How Valorform handles contact details, accounts, bookings, health-related assessment data, payments and website analytics.",
-  "imprintDescription": "Company information and contact details for Valorform in Haar-Ottendichl, near Munich.",
-  "termsDescription": "Terms for Valorform coaching, testing, bookings, payments and cancellations.",
-  "cookiesDescription": "Cookies, browser storage and analytics on Valorform, and how to change your choices.",
-  "trainerTitle": "Personal Trainer Munich | Valorform",
-  "trainerDescription": "Science-based personal training in Munich: strength, endurance, performance testing and individual coaching.",
-  "trainerH1": "Personal Training in Munich",
-  "trainerLocation": "Munich",
-  "localBodies": {
-    "truderingDiagnostics": [
-      "Performance testing for athletes in Trudering starts with your training history and goals. VO2 max, lactate thresholds and body composition can help identify where your current training needs to change. Each test is explained before the session so you know what to expect.",
-      "A lactate step test identifies your aerobic and anaerobic thresholds. Together with heart-rate and pace data, these results help you distinguish easy training, steady efforts and harder intervals rather than relying on generic estimates.",
-      "After testing, we discuss your results and practical training priorities. Your report provides a baseline for future comparisons. Coaching is available in English, German, Polish and Dutch for beginners, fitness enthusiasts and competitive amateur athletes."
-    ],
-    "vo2Riem": [
-      "A VO2 max test measures how much oxygen your body can use during demanding exercise. For athletes in Riem and the surrounding Munich area, direct respiratory gas analysis offers a clearer picture of aerobic fitness than a watch estimate.",
-      "During a progressively harder treadmill or cycle protocol, respiratory measurements help identify your aerobic capacity and ventilatory thresholds. We explain preparation, the protocol and suitability before your appointment.",
-      "Your results are discussed with you and translated into training recommendations. Heart-rate and pace zones can guide endurance work, intervals and recovery. A follow-up test can show whether your training is producing measurable progress."
-    ],
-    "trainerEast": [
-      "Personal training in Munich combines strength, endurance and recovery around your goals. We work with fitness enthusiasts and amateur athletes from Trudering, Riem and the wider Munich area, with online coaching available when appropriate.",
-      "We start with your training history, movement and current fitness. Where useful, body composition, lactate or VO2 max testing provides additional information. Your programme then sets clear priorities for strength, conditioning and technique.",
-      "Regular check-ins help us adjust the programme to your progress and schedule. You can choose coaching in English, German, Polish or Dutch. Explore the service pages for current options and contact us to discuss a suitable training arrangement."
-    ]
-  }
-},
-  "privacy": {
-  "sections": [
-    {
-      "title": "Controller and contact",
-      "text": "Philip Owczarek, Valorform, Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, Germany. Email: inquiry@valorform.com. Telephone: +491781705249. Contact us with questions about your data or to exercise your rights."
-    },
-    {
-      "title": "Enquiries, accounts and coaching",
-      "text": "When you contact us, register or book, we process the details you provide, account information, service selections and booking records to answer your request and deliver the service. Questionnaires, progress records and assessment reports may contain health-related information. Provide only information needed for your coaching; sensitive health information requires explicit consent or another applicable legal basis. Lovable Cloud stores application records and uploaded files. An uploaded profile picture may be publicly accessible."
-    },
-    {
-      "title": "Payments and emails",
-      "text": "Stripe processes checkout payments and receives the contact, order and payment information needed to complete them. We do not receive your full card number. Resend delivers verification, booking, purchase and newsletter emails and receives the recipient address and message content. Newsletter registration requires confirmation; you can withdraw consent through the manage or unsubscribe link."
-    },
-    {
-      "title": "Browser storage and Google services",
-      "text": "Your browser stores language, currency, cart, consent preferences and sign-in information. Google Analytics 4 records website usage after analytics consent. Google Tag Manager loads marketing tags after marketing consent; Google receives the information sent by those tags. Choosing Google sign-in shares account identity information with Google and our sign-in service, not your Gmail content."
-    },
-    {
-      "title": "Hosting and visitor statistics",
-      "text": "Our hosting provider sets one strictly necessary cookie. It makes sure every page you load comes from the same version of the site. It holds no information about you and expires within 7 days. We count basic visit statistics for every visitor, whatever you choose on our cookie banner: pages visited, time on page, page speed and errors. This uses no cookies and does not identify you. Lovable analytics stores nothing on your device, does not keep IP addresses and does not identify visitors. It records pages, referrers, country, browser, operating system, device type, time on page, loading speed and errors. Clicks and other actions are recorded only after analytics consent; a Global Privacy Control signal prevents action tracking. Detailed data is kept for 90 days and daily summaries for a year. Lovable collects this data for us."
-    },
-    {
-      "title": "Maps and other connections",
-      "text": "The embedded OpenStreetMap map receives your IP address and browser request information when loaded. Opening Google Maps or social links shares information directly with that provider. On URLs without a language prefix, ipapi.co receives your IP address to determine your country for language selection. Exchange-rate requests are sent to exchangerate-api.com to display converted prices."
-    },
-    {
-      "title": "Purposes, retention and your rights",
-      "text": "We process necessary enquiries and service data to prepare or fulfil a contract, accounting records to meet legal obligations, optional newsletters and analytics on consent, and necessary security operations for legitimate interests. We keep records only as needed for their purpose and applicable legal retention duties; contact us for the periods applicable to your records. Providers may process data outside the EEA; applicable transfer safeguards and provider terms apply. You may request access, correction, deletion, restriction or portability, object where applicable, and withdraw consent for future processing. You may complain to the competent data protection authority, including the Bavarian authority."
+    "homeTitle": "Football Training & Performance Testing Munich | Valorform",
+    "homeDescription": "Individual football coaching and sports performance testing in Munich. VO2 max, lactate testing, strength training and nutrition plans for amateur athletes.",
+    "athleteAlt": "Athlete training at Valorform in Munich",
+    "privacyTitle": "Privacy Policy",
+    "privacyDescription": "How Valorform handles contact details, accounts, bookings, health-related assessment data, payments and website analytics.",
+    "imprintDescription": "Company information and contact details for Valorform in Haar-Ottendichl, near Munich.",
+    "termsDescription": "Terms for Valorform coaching, testing, bookings, payments and cancellations.",
+    "cookiesDescription": "Cookies, browser storage and analytics on Valorform, and how to change your choices.",
+    "trainerTitle": "Personal Trainer Munich | Valorform",
+    "trainerDescription": "Science-based personal training in Munich: strength, endurance, performance testing and individual coaching.",
+    "trainerH1": "Personal Training in Munich",
+    "trainerLocation": "Munich",
+    "localBodies": {
+      "truderingDiagnostics": [
+        "Performance testing for athletes in Trudering starts with your training history and goals. VO2 max, lactate thresholds and body composition can help identify where your current training needs to change. Each test is explained before the session so you know what to expect.",
+        "A lactate step test identifies your aerobic and anaerobic thresholds. Together with heart-rate and pace data, these results help you distinguish easy training, steady efforts and harder intervals rather than relying on generic estimates.",
+        "After testing, we discuss your results and practical training priorities. Your report provides a baseline for future comparisons. Coaching is available in English, German, Polish and Dutch for beginners, fitness enthusiasts and competitive amateur athletes."
+      ],
+      "vo2Riem": [
+        "A VO2 max test measures how much oxygen your body can use during demanding exercise. For athletes in Riem and the surrounding Munich area, direct respiratory gas analysis offers a clearer picture of aerobic fitness than a watch estimate.",
+        "During a progressively harder treadmill or cycle protocol, respiratory measurements help identify your aerobic capacity and ventilatory thresholds. We explain preparation, the protocol and suitability before your appointment.",
+        "Your results are discussed with you and translated into training recommendations. Heart-rate and pace zones can guide endurance work, intervals and recovery. A follow-up test can show whether your training is producing measurable progress."
+      ],
+      "trainerEast": [
+        "Personal training in Munich combines strength, endurance and recovery around your goals. We work with fitness enthusiasts and amateur athletes from Trudering, Riem and the wider Munich area, with online coaching available when appropriate.",
+        "We start with your training history, movement and current fitness. Where useful, body composition, lactate or VO2 max testing provides additional information. Your programme then sets clear priorities for strength, conditioning and technique.",
+        "Regular check-ins help us adjust the programme to your progress and schedule. You can choose coaching in English, German, Polish or Dutch. Explore the service pages for current options and contact us to discuss a suitable training arrangement."
+      ]
     }
-  ],
-  "providerLink": "Lovable's privacy policy"
-},
+  },
+  "privacy": {
+    "sections": [
+      {
+        "title": "Controller and contact",
+        "text": "Philip Owczarek, Valorform, Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, Germany. Email: inquiry@valorform.com. Telephone: +491781705249. Contact us with questions about your data or to exercise your rights."
+      },
+      {
+        "title": "Enquiries, accounts and coaching",
+        "text": "When you contact us, register or book, we process the details you provide, account information, service selections and booking records to answer your request and deliver the service. Questionnaires, progress records and assessment reports may contain health-related information. Provide only information needed for your coaching; sensitive health information requires explicit consent or another applicable legal basis. Lovable Cloud stores application records and uploaded files. An uploaded profile picture may be publicly accessible."
+      },
+      {
+        "title": "Payments and emails",
+        "text": "Stripe processes checkout payments and receives the contact, order and payment information needed to complete them. We do not receive your full card number. Resend delivers verification, booking, purchase and newsletter emails and receives the recipient address and message content. Newsletter registration requires confirmation; you can withdraw consent through the manage or unsubscribe link."
+      },
+      {
+        "title": "Browser storage and Google services",
+        "text": "Your browser stores language, currency, cart, consent preferences and sign-in information. Google Analytics 4 records website usage after analytics consent. Google Tag Manager loads marketing tags after marketing consent; Google receives the information sent by those tags. Choosing Google sign-in shares account identity information with Google and our sign-in service, not your Gmail content."
+      },
+      {
+        "title": "Hosting and visitor statistics",
+        "text": "Our hosting provider sets one strictly necessary cookie. It makes sure every page you load comes from the same version of the site. It holds no information about you and expires within 7 days. We count basic visit statistics for every visitor, whatever you choose on our cookie banner: pages visited, time on page, page speed and errors. This uses no cookies and does not identify you. Lovable analytics stores nothing on your device, does not keep IP addresses and does not identify visitors. It records pages, referrers, country, browser, operating system, device type, time on page, loading speed and errors. Clicks and other actions are recorded only after analytics consent; a Global Privacy Control signal prevents action tracking. Detailed data is kept for 90 days and daily summaries for a year. Lovable collects this data for us."
+      },
+      {
+        "title": "Maps and other connections",
+        "text": "The embedded OpenStreetMap map receives your IP address and browser request information when loaded. Opening Google Maps or social links shares information directly with that provider. The language for addresses without a language prefix is chosen from your browser's language setting, not from your IP address or location. Exchange-rate requests are sent to exchangerate-api.com to display converted prices."
+      },
+      {
+        "title": "Purposes, retention and your rights",
+        "text": "We process necessary enquiries and service data to prepare or fulfil a contract, accounting records to meet legal obligations, optional newsletters and analytics on consent, and necessary security operations for legitimate interests. We keep records only as needed for their purpose and applicable legal retention duties; contact us for the periods applicable to your records. Providers may process data outside the EEA; applicable transfer safeguards and provider terms apply. You may request access, correction, deletion, restriction or portability, object where applicable, and withdraw consent for future processing. You may complain to the competent data protection authority, including the Bavarian authority."
+      }
+    ],
+    "providerLink": "Lovable's privacy policy"
+  },
   "auditPages": {
-  "request": "Available upon request",
-  "quote": "Request a quote",
-  "who": "Who this programme is for",
-  "eliteIntro": "Individual coaching for competitive amateur athletes, in Munich or online.",
-  "fitnessIntro": "Build sustainable fitness and health habits with individual coaching.",
-  "eliteBody": "We plan training around your sport, competition calendar and recovery. Contact us to discuss a suitable programme.",
-  "fitnessBody": "We adapt training to your goals, experience and schedule. Contact us to discuss a suitable programme.",
-  "eliteAudience": [
-    "Competitive amateur athletes",
-    "Athletes preparing for a competition",
-    "People seeking measurable progress",
-    "Athletes committed to consistent training"
-  ],
-  "fitnessAudience": [
-    "Beginners starting their fitness journey",
-    "People returning to exercise",
-    "Fitness enthusiasts building lasting habits",
-    "People who want guidance and accountability"
-  ],
-  "guideTitle": "VO2 Max Guide: Cooper Test & Training | Valorform",
-  "guideH1": "VO2 Max: Cooper Test, Calculation & Training",
-  "guideDescription": "Understand VO2 max, the 12-minute Cooper test, age-related benchmarks and practical endurance training.",
-  "guideIntro": "Learn the difference between direct respiratory measurement and a field estimate, and how to use the results to plan training.",
-  "sections": [
-    [
-      "What is VO2 max?",
-      "VO2 max is the maximum volume of oxygen your body can use per kilogram per minute during intense exercise. It reflects the combined work of lungs, heart, blood and muscles."
+    "request": "Available upon request",
+    "quote": "Request a quote",
+    "who": "Who this programme is for",
+    "eliteIntro": "Individual coaching for competitive amateur athletes, in Munich or online.",
+    "fitnessIntro": "Build sustainable fitness and health habits with individual coaching.",
+    "eliteBody": "We plan training around your sport, competition calendar and recovery. Contact us to discuss a suitable programme.",
+    "fitnessBody": "We adapt training to your goals, experience and schedule. Contact us to discuss a suitable programme.",
+    "eliteAudience": [
+      "Competitive amateur athletes",
+      "Athletes preparing for a competition",
+      "People seeking measurable progress",
+      "Athletes committed to consistent training"
     ],
-    [
-      "Laboratory measurement and field estimates",
-      "A graded treadmill or cycling test with breath-by-breath gas analysis measures aerobic capacity directly. A Cooper run estimates it from distance. These methods are not interchangeable; a field estimate does not measure ventilatory thresholds."
+    "fitnessAudience": [
+      "Beginners starting their fitness journey",
+      "People returning to exercise",
+      "Fitness enthusiasts building lasting habits",
+      "People who want guidance and accountability"
     ],
-    [
-      "How to perform the Cooper test",
-      "Warm up for 10–15 minutes. Run the greatest sustainable distance in exactly 12 minutes on a flat, measured surface. Record the distance in metres and use the formula below. Only perform a maximal test if it is suitable for your health and experience."
+    "guideTitle": "VO2 Max Guide: Cooper Test & Training | Valorform",
+    "guideH1": "VO2 Max: Cooper Test, Calculation & Training",
+    "guideDescription": "Understand VO2 max, the 12-minute Cooper test, age-related benchmarks and practical endurance training.",
+    "guideIntro": "Learn the difference between direct respiratory measurement and a field estimate, and how to use the results to plan training.",
+    "sections": [
+      [
+        "What is VO2 max?",
+        "VO2 max is the maximum volume of oxygen your body can use per kilogram per minute during intense exercise. It reflects the combined work of lungs, heart, blood and muscles."
+      ],
+      [
+        "Laboratory measurement and field estimates",
+        "A graded treadmill or cycling test with breath-by-breath gas analysis measures aerobic capacity directly. A Cooper run estimates it from distance. These methods are not interchangeable; a field estimate does not measure ventilatory thresholds."
+      ],
+      [
+        "How to perform the Cooper test",
+        "Warm up for 10–15 minutes. Run the greatest sustainable distance in exactly 12 minutes on a flat, measured surface. Record the distance in metres and use the formula below. Only perform a maximal test if it is suitable for your health and experience."
+      ],
+      [
+        "How to improve aerobic fitness",
+        "Combine regular easy endurance training with appropriately planned intervals, strength work and recovery. Increase load gradually and adjust it to your experience. Progress varies; use repeated measurements rather than promises of a fixed improvement."
+      ]
     ],
-    [
-      "How to improve aerobic fitness",
-      "Combine regular easy endurance training with appropriately planned intervals, strength work and recovery. Increase load gradually and adjust it to your experience. Progress varies; use repeated measurements rather than promises of a fixed improvement."
-    ]
-  ],
-  "formula": "Cooper estimate: VO2 max (ml/kg/min) = (distance in metres − 504.9) / 44.73",
-  "example": "Example: 2,800 m gives approximately 51.3 ml/kg/min. This is an estimate, not a laboratory result.",
-  "tableTitle": "Cooper distance reference values",
-  "table": [
-    "Group",
-    "Excellent",
-    "Good",
-    "Average",
-    "Poor"
-  ],
-  "men": "Men",
-  "women": "Women",
-  "guideCta": "Measure your VO2 max in Munich",
-  "guideCtaBody": "A direct test gives you a measured aerobic capacity and individual training recommendations."
-},
+    "formula": "Cooper estimate: VO2 max (ml/kg/min) = (distance in metres − 504.9) / 44.73",
+    "example": "Example: 2,800 m gives approximately 51.3 ml/kg/min. This is an estimate, not a laboratory result.",
+    "tableTitle": "Cooper distance reference values",
+    "table": [
+      "Group",
+      "Excellent",
+      "Good",
+      "Average",
+      "Poor"
+    ],
+    "men": "Men",
+    "women": "Women",
+    "guideCta": "Measure your VO2 max in Munich",
+    "guideCtaBody": "A direct test gives you a measured aerobic capacity and individual training recommendations."
+  },
   "businessHours": {
-  "title": "Opening hours",
-  "weekday": "Monday–Friday: 07:00–21:00",
-  "saturday": "Saturday: 08:00–16:00",
-  "appointment": "Visits by appointment only."
-}
+    "title": "Opening hours",
+    "weekday": "Monday–Friday: 07:00–21:00",
+    "saturday": "Saturday: 08:00–16:00",
+    "appointment": "Visits by appointment only."
+  },
+  "visit": {
+    "title": "Your appointment at a glance",
+    "forTitle": "Who it is for",
+    "processTitle": "How it works",
+    "takeawayTitle": "What you take home",
+    "coachTitle": "Your coach",
+    "coachText": "Philip Owczarek, founder of Valorform, leads your appointment personally and explains your results in plain language. He holds an Associate Degree and a Bachelor's degree, a CIMSPA certification and is an ISSA Certified Nutritionist.",
+    "locationTitle": "Location and directions",
+    "locationText": "Valorform is at Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, on the eastern edge of Munich close to Trudering and Riem. Visits are by appointment only: Monday–Friday 07:00–21:00, Saturday 08:00–16:00.",
+    "mapLink": "Get directions in Google Maps",
+    "bookTitle": "Booking and payment",
+    "bookText": "Book through the contact form, by email at inquiry@valorform.com or by phone on +49 178 1705249. Prices are shown in your chosen currency and you can pay by card, Wise, Revolut, Google Pay or Apple Pay. Please be on time: if you arrive more than 10 minutes late, the session counts as cancelled.",
+    "contactLink": "Send an enquiry",
+    "resultsLink": "Read client results",
+    "items": {
+      "evaluation": {
+        "for": "The Performance Assessment suits anyone starting with Valorform: amateur footballers, runners and gym-goers who want to know where they stand before committing to a plan, and athletes returning after a break.",
+        "process": "The appointment takes about 60 minutes. We talk through your training history, goals and needs, screen how you move and record baseline measurements. You do not need previous test results.",
+        "takeaway": "You leave with individual recommendations: what to train first, what can wait and which further test, if any, is worth doing."
+      },
+      "fatAnalysis": {
+        "for": "Useful if you want to lose fat without losing muscle, are preparing for a season, or want a more honest progress marker than the bathroom scale.",
+        "process": "We measure skinfolds at fixed points and take a bioimpedance reading, then split your body weight into fat, muscle and water. The measurement is quick and painless.",
+        "takeaway": "You receive a body composition report with your body fat percentage. Repeating the measurement under the same conditions shows whether training and nutrition are working."
+      },
+      "footballTraining": {
+        "for": "For amateur and aspiring footballers in any position who want individual attention alongside club training, alone, with a partner or in a group of three.",
+        "process": "Each session lasts exactly 45 minutes and takes place once a week. We work on what you want to improve, such as technique, finishing, speed or decision-making, combined with the coach's own suggestions.",
+        "takeaway": "You get clear coaching points after every session and drills to repeat on your own, so progress carries over into matches."
+      },
+      "fullBodyWeight": {
+        "for": "For anyone who wants a quick, objective baseline: beginners, people returning to exercise and athletes who need to monitor body mass across a season.",
+        "process": "We record your weight, body composition and circumference measurements under consistent conditions. It is a short appointment that fits easily around training.",
+        "takeaway": "You get baseline values to compare against at later check-ins, so training load and nutrition can be adjusted early."
+      },
+      "gymTraining": {
+        "for": "For beginners who want to learn the lifts properly, experienced gym-goers stuck on a plateau and athletes who need strength for their sport, in Munich or online.",
+        "process": "We start from your goals, experience and schedule and build a programme with progressive overload. In person we check and correct your technique; online you follow the programme and report back.",
+        "takeaway": "You train with a clear structure of exercises, sets, loads and progression instead of guessing in the gym."
+      },
+      "lactateTest": {
+        "for": "For runners, cyclists, triathletes and team-sport players who want training intensities based on their own physiology rather than on formulas.",
+        "process": "You complete a step test with gradually rising intensity. At each step we take a small blood sample from your finger and measure lactate until your thresholds are clear.",
+        "takeaway": "You receive your aerobic and anaerobic thresholds and personal training zones: the pace or power to hold on easy, tempo and interval days."
+      },
+      "nutrition": {
+        "for": "For athletes and active people who want to fuel training properly, change body composition or recover better, in Munich or online.",
+        "process": "We look at your current eating, training load and daily routine, then adjust meals step by step instead of prescribing a rigid diet.",
+        "takeaway": "You get personalised meal adjustments for training days, rest days and competition that fit your routine."
+      },
+      "performanceDiagnostic": {
+        "for": "For athletes who want a full picture before a season or a new training block, and for anyone who wants to stop guessing where their limits are.",
+        "process": "We run scientific tests of your physical capabilities and compare the results with what your sport demands.",
+        "takeaway": "You see your strengths and weaknesses in trainable terms and get clear priorities for the next training block."
+      },
+      "psychology": {
+        "for": "For athletes who train well but struggle on match day, lose focus under pressure or want to rebuild confidence after a setback, in Munich or online.",
+        "process": "In a one-to-one conversation we identify the situations that cost you performance and practise simple routines for them.",
+        "takeaway": "You take home routines that keep you calm, focused and confident, to use in training and before competition."
+      },
+      "vo2Max": {
+        "for": "For endurance athletes and footballers who want to know their aerobic capacity, and for ambitious beginners who want a reliable starting point.",
+        "process": "After a warm-up you complete a test on the treadmill or bike with rising intensity until you reach your limit, while we record your data.",
+        "takeaway": "You receive your VO2 max value and personalised training zones, with an explanation of how to use them in your weekly training."
+      },
+      "truderingDiagnostics": {
+        "for": "For athletes from Trudering and the east of Munich who want a VO2 max or lactate test close to home instead of travelling across the city.",
+        "process": "Send an enquiry, agree a date, and come rested and in sports clothing. We explain the test before you start and go through your results with you afterwards.",
+        "takeaway": "You leave knowing your thresholds or aerobic capacity and how to turn them into training zones."
+      },
+      "vo2Riem": {
+        "for": "For runners and team-sport players from Riem and the Messestadt who want to measure their endurance instead of estimating it.",
+        "process": "The test runs on a treadmill or bike with rising intensity. Avoid hard training the day before so the result reflects your real fitness.",
+        "takeaway": "You receive your VO2 max value and training zones you can use from your next session."
+      },
+      "trainerEast": {
+        "for": "For people in the east of Munich, from Haar, Trudering, Riem and nearby, who want one-to-one coaching built on measurements rather than guesswork.",
+        "process": "We start with a conversation about your goals, experience and schedule, then plan training around them. Sessions are individual; team training is available on request.",
+        "takeaway": "You get a plan that matches your level and a coach who adjusts it as you progress."
+      },
+      "fitness": {
+        "for": "For beginners, people returning to exercise and fitness enthusiasts who want lasting habits, guidance and accountability rather than a short-term programme.",
+        "process": "We begin with your goals, experience and weekly schedule, then build training around them. You choose training alone or add nutrition or psychology support.",
+        "takeaway": "You get a plan you can keep up alongside work and family, with regular check-ins to adjust it as you progress."
+      },
+      "elite": {
+        "for": "For competitive amateur and aspiring athletes preparing for a season or competition who want measurable progress and are ready to train consistently.",
+        "process": "We plan training around your sport, competition calendar and recovery, and use testing such as lactate and VO2 max to set intensities.",
+        "takeaway": "You get periodised training with clear priorities for each phase and regular reviews of your data."
+      }
+    }
+  }
 }

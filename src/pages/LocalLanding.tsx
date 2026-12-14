@@ -1,3 +1,4 @@
+import { ServiceVisitInfo } from "@/components/ServiceVisitInfo";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
@@ -191,6 +192,7 @@ export default function LocalLanding({ slug, munich = false }: { slug: LocalSlug
           </div>
         </div>
 
+        <ServiceVisitInfo service={key} />
         <ServiceFaq title={t("localLanding.faqTitle")} items={faqs} idPrefix={slug} />
       </article>
 

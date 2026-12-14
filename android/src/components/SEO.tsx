@@ -1,3 +1,4 @@
+import { fitDescription, fitTitle } from "@/lib/seoText";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -23,8 +24,8 @@ export const SEO = ({ title, description, path, ogType = "website", noindex = fa
   const { i18n } = useTranslation();
 
   useEffect(() => {
-    title = title.replace(/\u00ad/g, "");
-    description = description.replace(/\u00ad/g, "");
+    title = fitTitle(title.replace(/\u00ad/g, ""));
+    description = fitDescription(description.replace(/\u00ad/g, ""));
     document.title = title;
     
     // Update meta description

@@ -1,3 +1,4 @@
+import { ServiceVisitInfo } from "@/components/ServiceVisitInfo";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
@@ -219,6 +220,7 @@ const EliteAthletesCategory = () => {
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-6xl">
           <h1 className="text-5xl md:text-6xl font-bold mb-6 text-foreground">{t("categories.eliteAthletes.title")}</h1>
+          <p className="text-lg text-muted-foreground mb-8">{t("auditPages.eliteIntro")}</p>
           
           <div className="grid md:grid-cols-2 gap-6 mb-8">
             <img src={eliteImage1} alt={t("categoryPages.eliteAthletes.imageAlt1")} className="w-full h-64 object-cover rounded-lg shadow-lg" width={1200} height={800} loading="lazy" decoding="async" />
@@ -233,6 +235,15 @@ const EliteAthletesCategory = () => {
               <p className="text-muted-foreground mb-6 leading-relaxed">{t("categories.eliteAthletes.whatThisMeansText")}</p>
               <h2 className="text-2xl font-bold mb-4 text-primary">{t("categories.eliteAthletes.yourBenefits")}</h2>
               <p className="text-muted-foreground leading-relaxed">{t("categories.eliteAthletes.yourBenefitsText")}</p>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-card border-border mb-12">
+            <CardContent className="p-8">
+              <h2 className="text-2xl font-bold mb-4 text-foreground">{t("auditPages.who")}</h2>
+              <ul className="space-y-2 text-muted-foreground">
+                {(t("auditPages.eliteAudience", { returnObjects: true }) as string[]).map((item) => <li key={item}>• {item}</li>)}
+              </ul>
             </CardContent>
           </Card>
 
@@ -275,6 +286,7 @@ const EliteAthletesCategory = () => {
         onSelect={handleAddToCart}
       />
 
+      <ServiceVisitInfo service="elite" />
       <ScrollToTop />
       <Footer />
     </div>

@@ -1,5 +1,5 @@
 ---
-title: "Sporternährung für Ausdauer: Kohlenhydrate, Protein und Timing"
+title: "Ausdauer-Ernährung: Kohlenhydrate, Protein und Timing"
 description: "Praktische Zielwerte für Trainingstage, Wettkampftag und Regeneration — ohne Diät-Trends."
 category: nutrition
 date: 2026-05-20

@@ -133,8 +133,7 @@ const WhatAreWeDoing = () => {
                     >
                       <img
                         src={SERVICE_ICONS[service.path]?.art}
-                        alt=""
-                        aria-hidden="true"
+                        alt={t(service.titleKey)}
                         loading="lazy"
                         decoding="async"
                         width={40}

@@ -1,3 +1,4 @@
+import { ServiceVisitInfo } from "@/components/ServiceVisitInfo";
 import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
 import { FatAnalysisPillars } from "@/components/FatAnalysisPillars";
 import { Navigation } from "@/components/Navigation";
@@ -176,6 +177,7 @@ const FatAnalysis = () => {
       </div>
 
 
+      <ServiceVisitInfo service="fatAnalysis" />
       <ScrollToTop />
       <RelatedTools serviceSlug="fat-analysis" />
       <Footer />

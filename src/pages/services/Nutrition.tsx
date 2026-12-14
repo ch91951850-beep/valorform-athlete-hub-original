@@ -1,3 +1,4 @@
+import { ServiceVisitInfo } from "@/components/ServiceVisitInfo";
 import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
@@ -232,6 +233,7 @@ const Nutrition = () => {
 
       <ServiceFaq title={t("servicePages.nutrition.faqTitle")} items={nutritionFaqs} idPrefix="nutrition" />
 
+      <ServiceVisitInfo service="nutrition" />
       <ScrollToTop />
       <RelatedTools serviceSlug="nutrition" />
       <Footer />

@@ -37,3 +37,23 @@ export function currentLocalePrefix(): SupportedLocale | null {
   if (typeof window === "undefined") return null;
   return splitLocalePath(window.location.pathname).locale;
 }
+
+/** Builds "/pl/services/x?a=1#b" from a locale and an unprefixed path. */
+export function localizedPath(locale: SupportedLocale, pathname: string, search = "", hash = ""): string {
+  return `/${locale}${pathname || "/"}${search}${hash}`;
+}
+
+/**
+ * Language for a URL without a language prefix: the visitor's saved choice,
+ * then the browser's language list, then English. Never the visitor's IP or
+ * location, so no data leaves the browser and crawlers always get English.
+ */
+export function preferredLocale(stored: string | null | undefined, languages: readonly string[] = []): SupportedLocale {
+  const saved = stored?.slice(0, 2).toLowerCase();
+  if (isSupportedLocale(saved)) return saved;
+  for (const language of languages) {
+    const code = language.slice(0, 2).toLowerCase();
+    if (isSupportedLocale(code)) return code;
+  }
+  return "en";
+}

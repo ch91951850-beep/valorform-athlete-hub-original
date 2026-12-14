@@ -6,7 +6,7 @@ import { preview } from "vite";
 import puppeteer from "puppeteer-core";
 import chromium from "@sparticuz/chromium";
 
-import { sitemapPaths, validatePage, MAX_PRERENDER_PAGES } from "./prerender-validation";
+import { sitemapPaths, validatePage, redirectMap, redirectStub, MAX_PRERENDER_PAGES } from "./prerender-validation";
 const SITE = "https://valorform.com";
 const MAX_OUTPUT_FILES = 45000;
 const MAX_OUTPUT_BYTES = 2.5 * 1024 ** 3;
@@ -24,7 +24,8 @@ function outputSize(dir: string): { files: number; bytes: number } {
 async function main() {
   const dist = resolve(process.env.PRERENDER_DIST || "dist");
   const paths = sitemapPaths(readFileSync(join(dist, "sitemap.xml"), "utf8"));
-  const aliasCount = paths.filter((path) => path.startsWith("/en/") && path !== "/en/").length;
+  const redirects = redirectMap(paths);
+  const aliasCount = Object.keys(redirects).length;
   if (paths.length + aliasCount + 1 > MAX_PRERENDER_PAGES) throw new Error("Total page and alias limit exceeded");
   // All pages are captured before any files are written, so the preview always serves the clean SPA shell.
   const server = await preview({ configFile: false, root: process.cwd(), build: { outDir: dist }, preview: { host: "127.0.0.1", port: 4179, strictPort: true } });
@@ -32,6 +33,7 @@ async function main() {
   try {
     browser = await puppeteer.launch({ executablePath: process.env.PRERENDER_CHROME || await chromium.executablePath(), args: chromium.args, headless: true });
     const pages: Array<[string, string]> = [];
+    const failures: string[] = [];
     for (const path of paths) {
       const page = await browser.newPage();
       await page.setViewport({ width: 1280, height: 1800 });
@@ -70,27 +72,27 @@ async function main() {
         document.head.appendChild(style);
         return "<!doctype html>\n" + document.documentElement.outerHTML;
       });
-      try { validatePage(html, path); } catch (error) { writeFileSync("/tmp/prerender-failure.html", html); throw error; }
+      try { validatePage(html, path); } catch (error) { failures.push(String((error as Error).message)); }
       pages.push([path, html]);
       await page.close();
       if (pages.length % 25 === 0) console.log(`[prerender] captured ${pages.length}/${paths.length}`);
     }
+    if (failures.length) throw new Error(`${failures.length} page(s) failed checks:\n${failures.slice(0, 60).join("\n")}`);
     for (const [path, html] of pages) {
       const file = join(dist, path.replace(/^\//, ""), "index.html");
       mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, html);
-      // Legacy links get the corresponding English page, never homepage metadata.
-      // Plesk's .htaccess permanently redirects them; other hosts still serve readable content.
-      if (path.startsWith("/en/") && path !== "/en/") {
-        const alias = join(dist, path.slice(4), "index.html");
-        mkdirSync(dirname(alias), { recursive: true }); writeFileSync(alias, html);
-      }
+    }
+    // Old addresses forward to their one real page instead of duplicating it.
+    for (const [from, to] of Object.entries(redirects)) {
+      const file = join(dist, from.replace(/^\//, ""), "index.html");
+      mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, redirectStub(to));
     }
     // The root is a readable English page even before JavaScript handles locale selection.
     const root = pages.find(([path]) => path === "/en/")![1];
     writeFileSync(join(dist, "index.html"), root);
     const size = outputSize(dist);
     if (size.files > MAX_OUTPUT_FILES || size.bytes > MAX_OUTPUT_BYTES) throw new Error("Publish output limit exceeded");
-    console.log(`[prerender] PASS: ${pages.length} localized pages + ${aliasCount} legacy aliases, ${size.files} files, ${(size.bytes / 1024 ** 2).toFixed(1)} MiB.`);
+    console.log(`[prerender] PASS: ${pages.length} localized pages + ${aliasCount} forwarding stubs, ${size.files} files, ${(size.bytes / 1024 ** 2).toFixed(1)} MiB.`);
   } finally {
     await browser?.close();
     await new Promise<void>((done, reject) => server.httpServer.close((e) => e ? reject(e) : done()));

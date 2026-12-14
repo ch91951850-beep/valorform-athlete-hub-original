@@ -1,3 +1,4 @@
+import { ServiceVisitInfo } from "@/components/ServiceVisitInfo";
 import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
@@ -184,6 +185,7 @@ const VO2Max = () => {
         </div>
       </div>
 
+      <ServiceVisitInfo service="vo2Max" />
       <ScrollToTop />
       <RelatedTools serviceSlug="vo2-max" />
       <Footer />

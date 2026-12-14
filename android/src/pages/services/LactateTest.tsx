@@ -1,3 +1,4 @@
+import { ServiceVisitInfo } from "@/components/ServiceVisitInfo";
 import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
@@ -155,6 +156,7 @@ const LactateTest = () => {
 
       <ServiceFaq title={t("servicePages.lactateTest.faqTitle")} items={lactateFaqs} idPrefix="lactate" />
 
+      <ServiceVisitInfo service="lactateTest" />
       <ScrollToTop />
       <RelatedTools serviceSlug="lactate-test" />
       <Footer />

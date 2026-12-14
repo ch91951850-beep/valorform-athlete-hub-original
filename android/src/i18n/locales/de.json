@@ -1043,7 +1043,7 @@
     "managePreferences": "Cookie-Einstellungen verwalten",
     "managePreferencesText": "Sie können Ihre Cookie-Einstellungen jederzeit ändern.",
     "geoLocaleTitle": "Sprachauswahl nach Land",
-    "geoLocaleText": "Wenn Sie eine URL ohne Sprachpräfix öffnen, wird Ihre IP-Adresse an ipapi.co übermittelt, um Ihr Land zu ermitteln und eine Sprache auszuwählen. Ausdrücklich aufgerufene Sprach-URLs haben immer Vorrang.",
+    "geoLocaleText": "Wenn Sie unsere Adresse ohne Sprachangabe öffnen, wählt die Website die Sprache anhand der Spracheinstellung Ihres Browsers oder Ihrer früheren Auswahl. Ihre IP-Adresse wird dafür nicht verwendet.",
     "updatePreferences": "Einstellungen aktualisieren",
     "preferencesSaved": "Cookie-Einstellungen gespeichert",
     "youSelected": "Sie haben ausgewählt",
@@ -3017,130 +3017,222 @@
     }
   },
   "auditSeo": {
-  "homeTitle": "Fußballtraining & Leistungsdiagnostik München | Valorform",
-  "homeDescription": "Individuelles Fußballtraining und Leistungsdiagnostik in München. VO2max, Laktattest, Krafttraining und Ernährungspläne für Amateurathleten.",
-  "athleteAlt": "Athlet beim Training mit Valorform in München",
-  "privacyTitle": "Datenschutzerklärung",
-  "privacyDescription": "Wie Valorform Kontakt-, Konto-, Buchungs- und Gesundheitsdaten, Zahlungen und Website-Analysen verarbeitet.",
-  "imprintDescription": "Unternehmensinformationen und Kontaktdaten von Valorform in Haar-Ottendichl bei München.",
-  "termsDescription": "Bedingungen für Coaching, Diagnostik, Buchungen, Zahlungen und Stornierungen bei Valorform.",
-  "cookiesDescription": "Cookies, Browserspeicher und Analysen bei Valorform sowie die Verwaltung deiner Einstellungen.",
-  "trainerTitle": "Personal Trainer München | Valorform",
-  "trainerDescription": "Wissenschaftlich fundiertes Personal Training in München: Kraft, Ausdauer, Leistungsdiagnostik und individuelle Betreuung.",
-  "trainerH1": "Personal Training in München",
-  "trainerLocation": "München",
-  "localBodies": {
-    "truderingDiagnostics": [
-      "Leistungsdiagnostik für Sportler aus Trudering beginnt mit deiner Trainingsgeschichte und deinen Zielen. VO2max, Laktatschwellen und Körperzusammensetzung helfen dabei, sinnvolle Veränderungen im Training zu erkennen. Vor dem Termin erklären wir dir den Ablauf.",
-      "Ein Laktatstufentest bestimmt deine aerobe und anaerobe Schwelle. Zusammen mit Herzfrequenz und Tempo helfen diese Werte, lockeres Grundlagentraining, gleichmäßige Belastungen und intensive Intervalle gezielt zu unterscheiden.",
-      "Nach dem Test besprechen wir Ergebnisse und Trainingsschwerpunkte. Dein Bericht bietet eine Grundlage für spätere Vergleiche. Wir betreuen Einsteiger, Fitnessbegeisterte und ambitionierte Amateurathleten auf Deutsch, Englisch, Polnisch und Niederländisch."
-    ],
-    "vo2Riem": [
-      "Ein VO2max-Test misst, wie viel Sauerstoff dein Körper bei hoher Belastung nutzen kann. Für Sportler aus Riem und dem Münchner Umland liefert die direkte Atemgasanalyse ein genaueres Bild der Ausdauerleistungsfähigkeit als eine Schätzung der Sportuhr.",
-      "Bei einem zunehmend anspruchsvollen Laufband- oder Fahrradprotokoll erfassen wir Atemgaswerte zur Bestimmung der aeroben Kapazität und ventilatorischen Schwellen. Vorbereitung, Ablauf und Eignung klären wir vor deinem Termin.",
-      "Wir besprechen die Ergebnisse und leiten konkrete Trainingsempfehlungen ab. Herzfrequenz- und Tempobereiche unterstützen Grundlagentraining, Intervalle und Erholung. Ein späterer Wiederholungstest kann messbare Fortschritte zeigen."
-    ],
-    "trainerEast": [
-      "Personal Training in München verbindet Kraft, Ausdauer und Erholung mit deinen Zielen. Wir begleiten Fitnessbegeisterte und Amateurathleten aus Trudering, Riem und dem gesamten Münchner Raum. Bei geeigneten Zielen ist auch Online-Coaching möglich.",
-      "Am Anfang stehen Trainingsgeschichte, Bewegung und aktueller Fitnessstand. Bei Bedarf liefern Körperanalyse, Laktattest oder VO2max-Test zusätzliche Daten. Daraus entstehen klare Schwerpunkte für Kraft, Kondition und Technik.",
-      "Regelmäßige Rückmeldungen helfen uns, das Programm an Fortschritt und Alltag anzupassen. Die Betreuung ist auf Deutsch, Englisch, Polnisch und Niederländisch möglich. Aktuelle Angebote findest du auf den Serviceseiten; passende Termine besprechen wir persönlich."
-    ]
-  }
-},
-  "privacy": {
-  "sections": [
-    {
-      "title": "Verantwortlicher und Kontakt",
-      "text": "Philip Owczarek, Valorform, Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, Deutschland. E-Mail: inquiry@valorform.com. Telefon: +491781705249. Kontaktiere uns bei Fragen zu deinen Daten oder zur Ausübung deiner Rechte."
-    },
-    {
-      "title": "Anfragen, Konten und Betreuung",
-      "text": "Bei Anfragen, Registrierung oder Buchung verarbeiten wir deine Angaben, Kontoinformationen, gewählte Leistungen und Buchungsdaten zur Bearbeitung und Durchführung der Leistung. Fragebögen, Fortschrittsdaten und Berichte können Gesundheitsdaten enthalten. Gib nur betreuungsrelevante Informationen an; für sensible Gesundheitsdaten ist eine ausdrückliche Einwilligung oder eine andere einschlägige Rechtsgrundlage erforderlich. Lovable Cloud speichert Anwendungsdaten und hochgeladene Dateien. Ein hochgeladenes Profilbild kann öffentlich zugänglich sein."
-    },
-    {
-      "title": "Zahlungen und E-Mails",
-      "text": "Stripe verarbeitet Zahlungen und erhält notwendige Kontakt-, Bestell- und Zahlungsdaten. Deine vollständige Kartennummer erhalten wir nicht. Resend versendet Bestätigungs-, Buchungs-, Kauf- und Newsletter-E-Mails und erhält Empfängeradresse und Nachrichteninhalt. Die Newsletter-Anmeldung muss bestätigt werden; über den Verwaltungs- oder Abmeldelink kannst du deine Einwilligung widerrufen."
-    },
-    {
-      "title": "Browserspeicher und Google-Dienste",
-      "text": "Dein Browser speichert Sprache, Währung, Warenkorb, Einwilligungseinstellungen und Anmeldeinformationen. Google Analytics 4 erfasst die Nutzung nach deiner Analyse-Einwilligung. Google Tag Manager lädt Marketing-Tags nach deiner Marketing-Einwilligung; Google erhält die über diese Tags gesendeten Informationen. Bei der Google-Anmeldung werden Kontoinformationen mit Google und unserem Anmeldedienst geteilt, nicht deine Gmail-Inhalte."
-    },
-    {
-      "title": "Hosting und Besucherstatistik",
-      "text": "Unser Hostinganbieter setzt ein unbedingt notwendiges Cookie. Es stellt sicher, dass alle geladenen Seiten aus derselben Website-Version stammen. Es enthält keine Informationen über dich und läuft innerhalb von 7 Tagen ab. Wir erfassen grundlegende Besuchsstatistiken für alle Besucher unabhängig von der Auswahl im Cookie-Banner: besuchte Seiten, Verweildauer, Ladegeschwindigkeit und Fehler. Das erfolgt ohne Cookies und identifiziert dich nicht. Lovable-Analysen speichern nichts auf deinem Gerät, bewahren keine IP-Adressen auf und identifizieren keine Besucher. Erfasst werden Seiten, Herkunft, Land, Browser, Betriebssystem, Gerätetyp, Verweildauer, Ladegeschwindigkeit und Fehler. Klicks und andere Aktionen werden erst nach Analyse-Einwilligung erfasst; ein Global-Privacy-Control-Signal verhindert die Aktionserfassung. Detaildaten werden 90 Tage und Tagesübersichten ein Jahr aufbewahrt. Lovable erhebt diese Daten für uns."
-    },
-    {
-      "title": "Karten und weitere Verbindungen",
-      "text": "Die eingebettete OpenStreetMap-Karte erhält beim Laden deine IP-Adresse und Browser-Anfragedaten. Beim Öffnen von Google Maps oder sozialen Links werden Informationen direkt mit dem Anbieter geteilt. Bei URLs ohne Sprachpräfix erhält ipapi.co deine IP-Adresse, um das Land für die Sprachauswahl zu bestimmen. Wechselkursanfragen gehen an exchangerate-api.com, um umgerechnete Preise anzuzeigen."
-    },
-    {
-      "title": "Zwecke, Aufbewahrung und Rechte",
-      "text": "Notwendige Anfrage- und Leistungsdaten verarbeiten wir zur Vertragsanbahnung oder Vertragserfüllung, Buchhaltungsdaten zur Erfüllung rechtlicher Pflichten, optionale Newsletter und Analysen auf Einwilligungsbasis sowie notwendige Sicherheitsmaßnahmen aufgrund berechtigter Interessen. Daten werden nur zweckgebunden und im Rahmen gesetzlicher Aufbewahrungspflichten gespeichert; konkrete Fristen zu deinen Unterlagen kannst du bei uns erfragen. Anbieter können Daten außerhalb des EWR verarbeiten; einschlägige Schutzmaßnahmen und Anbieterbedingungen gelten. Du kannst Auskunft, Berichtigung, Löschung, Einschränkung oder Übertragbarkeit verlangen, gegebenenfalls widersprechen und Einwilligungen für die Zukunft widerrufen. Du kannst dich bei der zuständigen Datenschutzaufsicht, einschließlich der bayerischen Aufsichtsbehörde, beschweren."
+    "homeTitle": "Fußballtraining & Leistungsdiagnostik München | Valorform",
+    "homeDescription": "Individuelles Fußballtraining und Leistungsdiagnostik in München. VO2max, Laktattest, Krafttraining und Ernährungspläne für Amateurathleten.",
+    "athleteAlt": "Athlet beim Training mit Valorform in München",
+    "privacyTitle": "Datenschutzerklärung",
+    "privacyDescription": "Wie Valorform Kontakt-, Konto-, Buchungs- und Gesundheitsdaten, Zahlungen und Website-Analysen verarbeitet.",
+    "imprintDescription": "Unternehmensinformationen und Kontaktdaten von Valorform in Haar-Ottendichl bei München.",
+    "termsDescription": "Bedingungen für Coaching, Diagnostik, Buchungen, Zahlungen und Stornierungen bei Valorform.",
+    "cookiesDescription": "Cookies, Browserspeicher und Analysen bei Valorform sowie die Verwaltung deiner Einstellungen.",
+    "trainerTitle": "Personal Trainer München | Valorform",
+    "trainerDescription": "Wissenschaftlich fundiertes Personal Training in München: Kraft, Ausdauer, Leistungsdiagnostik und individuelle Betreuung.",
+    "trainerH1": "Personal Training in München",
+    "trainerLocation": "München",
+    "localBodies": {
+      "truderingDiagnostics": [
+        "Leistungsdiagnostik für Sportler aus Trudering beginnt mit deiner Trainingsgeschichte und deinen Zielen. VO2max, Laktatschwellen und Körperzusammensetzung helfen dabei, sinnvolle Veränderungen im Training zu erkennen. Vor dem Termin erklären wir dir den Ablauf.",
+        "Ein Laktatstufentest bestimmt deine aerobe und anaerobe Schwelle. Zusammen mit Herzfrequenz und Tempo helfen diese Werte, lockeres Grundlagentraining, gleichmäßige Belastungen und intensive Intervalle gezielt zu unterscheiden.",
+        "Nach dem Test besprechen wir Ergebnisse und Trainingsschwerpunkte. Dein Bericht bietet eine Grundlage für spätere Vergleiche. Wir betreuen Einsteiger, Fitnessbegeisterte und ambitionierte Amateurathleten auf Deutsch, Englisch, Polnisch und Niederländisch."
+      ],
+      "vo2Riem": [
+        "Ein VO2max-Test misst, wie viel Sauerstoff dein Körper bei hoher Belastung nutzen kann. Für Sportler aus Riem und dem Münchner Umland liefert die direkte Atemgasanalyse ein genaueres Bild der Ausdauerleistungsfähigkeit als eine Schätzung der Sportuhr.",
+        "Bei einem zunehmend anspruchsvollen Laufband- oder Fahrradprotokoll erfassen wir Atemgaswerte zur Bestimmung der aeroben Kapazität und ventilatorischen Schwellen. Vorbereitung, Ablauf und Eignung klären wir vor deinem Termin.",
+        "Wir besprechen die Ergebnisse und leiten konkrete Trainingsempfehlungen ab. Herzfrequenz- und Tempobereiche unterstützen Grundlagentraining, Intervalle und Erholung. Ein späterer Wiederholungstest kann messbare Fortschritte zeigen."
+      ],
+      "trainerEast": [
+        "Personal Training in München verbindet Kraft, Ausdauer und Erholung mit deinen Zielen. Wir begleiten Fitnessbegeisterte und Amateurathleten aus Trudering, Riem und dem gesamten Münchner Raum. Bei geeigneten Zielen ist auch Online-Coaching möglich.",
+        "Am Anfang stehen Trainingsgeschichte, Bewegung und aktueller Fitnessstand. Bei Bedarf liefern Körperanalyse, Laktattest oder VO2max-Test zusätzliche Daten. Daraus entstehen klare Schwerpunkte für Kraft, Kondition und Technik.",
+        "Regelmäßige Rückmeldungen helfen uns, das Programm an Fortschritt und Alltag anzupassen. Die Betreuung ist auf Deutsch, Englisch, Polnisch und Niederländisch möglich. Aktuelle Angebote findest du auf den Serviceseiten; passende Termine besprechen wir persönlich."
+      ]
     }
-  ],
-  "providerLink": "Datenschutzerklärung von Lovable"
-},
+  },
+  "privacy": {
+    "sections": [
+      {
+        "title": "Verantwortlicher und Kontakt",
+        "text": "Philip Owczarek, Valorform, Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, Deutschland. E-Mail: inquiry@valorform.com. Telefon: +491781705249. Kontaktiere uns bei Fragen zu deinen Daten oder zur Ausübung deiner Rechte."
+      },
+      {
+        "title": "Anfragen, Konten und Betreuung",
+        "text": "Bei Anfragen, Registrierung oder Buchung verarbeiten wir deine Angaben, Kontoinformationen, gewählte Leistungen und Buchungsdaten zur Bearbeitung und Durchführung der Leistung. Fragebögen, Fortschrittsdaten und Berichte können Gesundheitsdaten enthalten. Gib nur betreuungsrelevante Informationen an; für sensible Gesundheitsdaten ist eine ausdrückliche Einwilligung oder eine andere einschlägige Rechtsgrundlage erforderlich. Lovable Cloud speichert Anwendungsdaten und hochgeladene Dateien. Ein hochgeladenes Profilbild kann öffentlich zugänglich sein."
+      },
+      {
+        "title": "Zahlungen und E-Mails",
+        "text": "Stripe verarbeitet Zahlungen und erhält notwendige Kontakt-, Bestell- und Zahlungsdaten. Deine vollständige Kartennummer erhalten wir nicht. Resend versendet Bestätigungs-, Buchungs-, Kauf- und Newsletter-E-Mails und erhält Empfängeradresse und Nachrichteninhalt. Die Newsletter-Anmeldung muss bestätigt werden; über den Verwaltungs- oder Abmeldelink kannst du deine Einwilligung widerrufen."
+      },
+      {
+        "title": "Browserspeicher und Google-Dienste",
+        "text": "Dein Browser speichert Sprache, Währung, Warenkorb, Einwilligungseinstellungen und Anmeldeinformationen. Google Analytics 4 erfasst die Nutzung nach deiner Analyse-Einwilligung. Google Tag Manager lädt Marketing-Tags nach deiner Marketing-Einwilligung; Google erhält die über diese Tags gesendeten Informationen. Bei der Google-Anmeldung werden Kontoinformationen mit Google und unserem Anmeldedienst geteilt, nicht deine Gmail-Inhalte."
+      },
+      {
+        "title": "Hosting und Besucherstatistik",
+        "text": "Unser Hostinganbieter setzt ein unbedingt notwendiges Cookie. Es stellt sicher, dass alle geladenen Seiten aus derselben Website-Version stammen. Es enthält keine Informationen über dich und läuft innerhalb von 7 Tagen ab. Wir erfassen grundlegende Besuchsstatistiken für alle Besucher unabhängig von der Auswahl im Cookie-Banner: besuchte Seiten, Verweildauer, Ladegeschwindigkeit und Fehler. Das erfolgt ohne Cookies und identifiziert dich nicht. Lovable-Analysen speichern nichts auf deinem Gerät, bewahren keine IP-Adressen auf und identifizieren keine Besucher. Erfasst werden Seiten, Herkunft, Land, Browser, Betriebssystem, Gerätetyp, Verweildauer, Ladegeschwindigkeit und Fehler. Klicks und andere Aktionen werden erst nach Analyse-Einwilligung erfasst; ein Global-Privacy-Control-Signal verhindert die Aktionserfassung. Detaildaten werden 90 Tage und Tagesübersichten ein Jahr aufbewahrt. Lovable erhebt diese Daten für uns."
+      },
+      {
+        "title": "Karten und weitere Verbindungen",
+        "text": "Die eingebettete OpenStreetMap-Karte erhält beim Laden deine IP-Adresse und Browser-Anfragedaten. Beim Öffnen von Google Maps oder sozialen Links werden Informationen direkt mit dem Anbieter geteilt. Die Sprache für Adressen ohne Sprachpräfix wird anhand der Spracheinstellung deines Browsers gewählt, nicht anhand deiner IP-Adresse oder deines Standorts. Wechselkursanfragen gehen an exchangerate-api.com, um umgerechnete Preise anzuzeigen."
+      },
+      {
+        "title": "Zwecke, Aufbewahrung und Rechte",
+        "text": "Notwendige Anfrage- und Leistungsdaten verarbeiten wir zur Vertragsanbahnung oder Vertragserfüllung, Buchhaltungsdaten zur Erfüllung rechtlicher Pflichten, optionale Newsletter und Analysen auf Einwilligungsbasis sowie notwendige Sicherheitsmaßnahmen aufgrund berechtigter Interessen. Daten werden nur zweckgebunden und im Rahmen gesetzlicher Aufbewahrungspflichten gespeichert; konkrete Fristen zu deinen Unterlagen kannst du bei uns erfragen. Anbieter können Daten außerhalb des EWR verarbeiten; einschlägige Schutzmaßnahmen und Anbieterbedingungen gelten. Du kannst Auskunft, Berichtigung, Löschung, Einschränkung oder Übertragbarkeit verlangen, gegebenenfalls widersprechen und Einwilligungen für die Zukunft widerrufen. Du kannst dich bei der zuständigen Datenschutzaufsicht, einschließlich der bayerischen Aufsichtsbehörde, beschweren."
+      }
+    ],
+    "providerLink": "Datenschutzerklärung von Lovable"
+  },
   "auditPages": {
-  "request": "Auf Anfrage verfügbar",
-  "quote": "Angebot anfragen",
-  "who": "Für wen das Programm geeignet ist",
-  "eliteIntro": "Individuelle Betreuung für ambitionierte Amateurathleten in München oder online.",
-  "fitnessIntro": "Mit individueller Betreuung nachhaltige Fitness- und Gesundheitsgewohnheiten aufbauen.",
-  "eliteBody": "Wir planen dein Training rund um Sportart, Wettkampfkalender und Erholung. Kontaktiere uns für ein passendes Programm.",
-  "fitnessBody": "Wir passen das Training an Ziele, Erfahrung und Alltag an. Kontaktiere uns für ein passendes Programm.",
-  "eliteAudience": [
-    "Ambitionierte Amateurathleten",
-    "Sportler in der Wettkampfvorbereitung",
-    "Menschen mit dem Ziel messbarer Fortschritte",
-    "Sportler mit regelmäßigem Trainingsengagement"
-  ],
-  "fitnessAudience": [
-    "Einsteiger auf dem Weg zu mehr Fitness",
-    "Menschen beim Wiedereinstieg in Bewegung",
-    "Fitnessbegeisterte mit nachhaltigen Zielen",
-    "Menschen mit Wunsch nach Anleitung und Verbindlichkeit"
-  ],
-  "guideTitle": "VO2max-Leitfaden: Cooper-Test & Training | Valorform",
-  "guideH1": "VO2max: Cooper-Test, Berechnung und Training",
-  "guideDescription": "VO2max, den 12-Minuten-Cooper-Test, altersbezogene Richtwerte und praktisches Ausdauertraining verstehen.",
-  "guideIntro": "Lerne den Unterschied zwischen direkter Atemgasmessung und einer Feldschätzung kennen und nutze die Ergebnisse für dein Training.",
-  "sections": [
-    [
-      "Was ist VO2max?",
-      "VO2max ist die maximale Sauerstoffmenge, die dein Körper pro Kilogramm und Minute bei intensiver Belastung nutzen kann. Sie beschreibt das Zusammenspiel von Lunge, Herz, Blut und Muskulatur."
+    "request": "Auf Anfrage verfügbar",
+    "quote": "Angebot anfragen",
+    "who": "Für wen das Programm geeignet ist",
+    "eliteIntro": "Individuelle Betreuung für ambitionierte Amateurathleten in München oder online.",
+    "fitnessIntro": "Mit individueller Betreuung nachhaltige Fitness- und Gesundheitsgewohnheiten aufbauen.",
+    "eliteBody": "Wir planen dein Training rund um Sportart, Wettkampfkalender und Erholung. Kontaktiere uns für ein passendes Programm.",
+    "fitnessBody": "Wir passen das Training an Ziele, Erfahrung und Alltag an. Kontaktiere uns für ein passendes Programm.",
+    "eliteAudience": [
+      "Ambitionierte Amateurathleten",
+      "Sportler in der Wettkampfvorbereitung",
+      "Menschen mit dem Ziel messbarer Fortschritte",
+      "Sportler mit regelmäßigem Trainingsengagement"
     ],
-    [
-      "Labormessung und Feldschätzung",
-      "Ein ansteigender Laufband- oder Fahrradtest mit Atemgasanalyse misst die aerobe Kapazität direkt. Ein Cooper-Lauf schätzt sie anhand der Distanz. Die Methoden sind nicht austauschbar; eine Feldschätzung misst keine ventilatorischen Schwellen."
+    "fitnessAudience": [
+      "Einsteiger auf dem Weg zu mehr Fitness",
+      "Menschen beim Wiedereinstieg in Bewegung",
+      "Fitnessbegeisterte mit nachhaltigen Zielen",
+      "Menschen mit Wunsch nach Anleitung und Verbindlichkeit"
     ],
-    [
-      "So führst du den Cooper-Test durch",
-      "Wärme dich 10–15 Minuten auf. Laufe auf einer ebenen, vermessenen Strecke in genau 12 Minuten so weit wie nachhaltig möglich. Notiere die Distanz in Metern und nutze die Formel. Führe einen Maximaltest nur durch, wenn Gesundheit und Erfahrung dafür geeignet sind."
+    "guideTitle": "VO2max-Leitfaden: Cooper-Test & Training | Valorform",
+    "guideH1": "VO2max: Cooper-Test, Berechnung und Training",
+    "guideDescription": "VO2max, den 12-Minuten-Cooper-Test, altersbezogene Richtwerte und praktisches Ausdauertraining verstehen.",
+    "guideIntro": "Lerne den Unterschied zwischen direkter Atemgasmessung und einer Feldschätzung kennen und nutze die Ergebnisse für dein Training.",
+    "sections": [
+      [
+        "Was ist VO2max?",
+        "VO2max ist die maximale Sauerstoffmenge, die dein Körper pro Kilogramm und Minute bei intensiver Belastung nutzen kann. Sie beschreibt das Zusammenspiel von Lunge, Herz, Blut und Muskulatur."
+      ],
+      [
+        "Labormessung und Feldschätzung",
+        "Ein ansteigender Laufband- oder Fahrradtest mit Atemgasanalyse misst die aerobe Kapazität direkt. Ein Cooper-Lauf schätzt sie anhand der Distanz. Die Methoden sind nicht austauschbar; eine Feldschätzung misst keine ventilatorischen Schwellen."
+      ],
+      [
+        "So führst du den Cooper-Test durch",
+        "Wärme dich 10–15 Minuten auf. Laufe auf einer ebenen, vermessenen Strecke in genau 12 Minuten so weit wie nachhaltig möglich. Notiere die Distanz in Metern und nutze die Formel. Führe einen Maximaltest nur durch, wenn Gesundheit und Erfahrung dafür geeignet sind."
+      ],
+      [
+        "So verbesserst du deine Ausdauer",
+        "Verbinde regelmäßiges lockeres Ausdauertraining mit sinnvoll geplanten Intervallen, Krafttraining und Erholung. Steigere Belastungen schrittweise entsprechend deiner Erfahrung. Fortschritte sind individuell; nutze Wiederholungsmessungen statt fester Erfolgsversprechen."
+      ]
     ],
-    [
-      "So verbesserst du deine Ausdauer",
-      "Verbinde regelmäßiges lockeres Ausdauertraining mit sinnvoll geplanten Intervallen, Krafttraining und Erholung. Steigere Belastungen schrittweise entsprechend deiner Erfahrung. Fortschritte sind individuell; nutze Wiederholungsmessungen statt fester Erfolgsversprechen."
-    ]
-  ],
-  "formula": "Cooper-Schätzung: VO2max (ml/kg/min) = (Distanz in Metern − 504,9) / 44,73",
-  "example": "Beispiel: 2.800 m ergeben ungefähr 51,3 ml/kg/min. Das ist eine Schätzung und kein Laborergebnis.",
-  "tableTitle": "Referenzwerte für die Cooper-Distanz",
-  "table": [
-    "Gruppe",
-    "Ausgezeichnet",
-    "Gut",
-    "Durchschnitt",
-    "Niedrig"
-  ],
-  "men": "Männer",
-  "women": "Frauen",
-  "guideCta": "Deine VO2max in München messen",
-  "guideCtaBody": "Ein direkter Test liefert eine gemessene aerobe Kapazität und individuelle Trainingsempfehlungen."
-},
+    "formula": "Cooper-Schätzung: VO2max (ml/kg/min) = (Distanz in Metern − 504,9) / 44,73",
+    "example": "Beispiel: 2.800 m ergeben ungefähr 51,3 ml/kg/min. Das ist eine Schätzung und kein Laborergebnis.",
+    "tableTitle": "Referenzwerte für die Cooper-Distanz",
+    "table": [
+      "Gruppe",
+      "Ausgezeichnet",
+      "Gut",
+      "Durchschnitt",
+      "Niedrig"
+    ],
+    "men": "Männer",
+    "women": "Frauen",
+    "guideCta": "Deine VO2max in München messen",
+    "guideCtaBody": "Ein direkter Test liefert eine gemessene aerobe Kapazität und individuelle Trainingsempfehlungen."
+  },
   "businessHours": {
-  "title": "Öffnungszeiten",
-  "weekday": "Montag–Freitag: 07:00–21:00",
-  "saturday": "Samstag: 08:00–16:00",
-  "appointment": "Besuche nur nach Terminvereinbarung."
-}
+    "title": "Öffnungszeiten",
+    "weekday": "Montag–Freitag: 07:00–21:00",
+    "saturday": "Samstag: 08:00–16:00",
+    "appointment": "Besuche nur nach Terminvereinbarung."
+  },
+  "visit": {
+    "title": "Dein Termin im Überblick",
+    "forTitle": "Für wen es geeignet ist",
+    "processTitle": "So läuft es ab",
+    "takeawayTitle": "Was du mitnimmst",
+    "coachTitle": "Dein Coach",
+    "coachText": "Philip Owczarek, Gründer von Valorform, leitet deinen Termin persönlich und erklärt dir deine Ergebnisse verständlich. Er hat einen Associate Degree und einen Bachelorabschluss, eine CIMSPA-Zertifizierung und ist ISSA-zertifizierter Ernährungsberater.",
+    "locationTitle": "Standort und Anfahrt",
+    "locationText": "Valorform findest du in der Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, am östlichen Stadtrand von München nahe Trudering und Riem. Besuche nur nach Terminvereinbarung: Montag–Freitag 07:00–21:00 Uhr, Samstag 08:00–16:00 Uhr.",
+    "mapLink": "Route in Google Maps öffnen",
+    "bookTitle": "Buchung und Bezahlung",
+    "bookText": "Buche über das Kontaktformular, per E-Mail an inquiry@valorform.com oder telefonisch unter +49 178 1705249. Preise werden in deiner gewählten Währung angezeigt; du zahlst per Karte, Wise, Revolut, Google Pay oder Apple Pay. Bitte sei pünktlich: Bei mehr als 10 Minuten Verspätung gilt die Einheit als abgesagt.",
+    "contactLink": "Anfrage senden",
+    "resultsLink": "Ergebnisse unserer Kunden lesen",
+    "items": {
+      "evaluation": {
+        "for": "Die Leistungsanalyse passt für alle, die bei Valorform starten: Amateurfußballer, Läufer und Fitnesssportler, die ihren Stand kennen wollen, bevor sie sich auf einen Plan festlegen, sowie Sportler nach einer Pause.",
+        "process": "Der Termin dauert etwa 60 Minuten. Wir besprechen deine Trainingshistorie, Ziele und Bedürfnisse, prüfen deine Bewegungsmuster und erfassen Ausgangswerte. Frühere Testergebnisse brauchst du nicht.",
+        "takeaway": "Du gehst mit individuellen Empfehlungen: was du zuerst trainieren solltest, was warten kann und welcher weitere Test sich gegebenenfalls lohnt."
+      },
+      "fatAnalysis": {
+        "for": "Sinnvoll, wenn du Fett verlieren willst, ohne Muskeln abzubauen, dich auf eine Saison vorbereitest oder einen ehrlicheren Fortschrittswert als die Waage suchst.",
+        "process": "Wir messen Hautfalten an festen Punkten und führen eine Bioimpedanzmessung durch. Daraus teilen wir dein Körpergewicht in Fett, Muskeln und Wasser auf. Die Messung ist schnell und schmerzfrei.",
+        "takeaway": "Du erhältst einen Bericht zur Körperzusammensetzung mit deinem Körperfettanteil. Wiederholte Messungen unter gleichen Bedingungen zeigen, ob Training und Ernährung wirken."
+      },
+      "footballTraining": {
+        "for": "Für Amateur- und Nachwuchsfußballer auf jeder Position, die neben dem Vereinstraining individuell gefördert werden wollen, allein, zu zweit oder zu dritt.",
+        "process": "Jede Einheit dauert genau 45 Minuten und findet einmal pro Woche statt. Wir arbeiten an dem, was du verbessern willst, etwa Technik, Abschluss, Schnelligkeit oder Entscheidungsverhalten, ergänzt durch Vorschläge des Coaches.",
+        "takeaway": "Nach jeder Einheit bekommst du klare Coaching-Punkte und Übungen zum selbstständigen Wiederholen, damit der Fortschritt im Spiel ankommt."
+      },
+      "fullBodyWeight": {
+        "for": "Für alle, die schnell einen objektiven Ausgangswert wollen: Einsteiger, Wiedereinsteiger und Sportler, die ihre Körpermasse über eine Saison beobachten müssen.",
+        "process": "Wir erfassen Gewicht, Körperzusammensetzung und Umfänge unter gleichbleibenden Bedingungen. Der Termin ist kurz und lässt sich gut ins Training einplanen.",
+        "takeaway": "Du bekommst Ausgangswerte zum Vergleich bei späteren Check-ins, sodass Trainingsbelastung und Ernährung früh angepasst werden können."
+      },
+      "gymTraining": {
+        "for": "Für Einsteiger, die die Übungen sauber lernen wollen, erfahrene Sportler auf einem Plateau und Athleten, die Kraft für ihre Sportart brauchen, in München oder online.",
+        "process": "Wir gehen von deinen Zielen, deiner Erfahrung und deinem Zeitplan aus und erstellen ein Programm mit progressiver Belastungssteigerung. Vor Ort prüfen und korrigieren wir deine Technik; online folgst du dem Programm und gibst Rückmeldung.",
+        "takeaway": "Du trainierst mit klarer Struktur aus Übungen, Sätzen, Lasten und Steigerung, statt im Studio zu raten."
+      },
+      "lactateTest": {
+        "for": "Für Läufer, Radfahrer, Triathleten und Mannschaftssportler, die ihre Trainingsintensitäten an der eigenen Physiologie statt an Formeln ausrichten wollen.",
+        "process": "Du absolvierst einen Stufentest mit schrittweise steigender Intensität. Auf jeder Stufe nehmen wir eine kleine Blutprobe am Finger und messen das Laktat, bis deine Schwellen eindeutig sind.",
+        "takeaway": "Du erhältst deine aerobe und anaerobe Schwelle sowie persönliche Trainingszonen: Tempo oder Leistung für lockere, zügige und intensive Tage."
+      },
+      "nutrition": {
+        "for": "Für Sportler und aktive Menschen, die ihr Training richtig versorgen, ihre Körperzusammensetzung verändern oder besser regenerieren wollen, in München oder online.",
+        "process": "Wir betrachten deine aktuelle Ernährung, deine Trainingsbelastung und deinen Alltag und passen Mahlzeiten Schritt für Schritt an, statt eine starre Diät vorzugeben.",
+        "takeaway": "Du bekommst persönliche Mahlzeitenanpassungen für Trainingstage, Ruhetage und Wettkampf, die zu deinem Alltag passen."
+      },
+      "performanceDiagnostic": {
+        "for": "Für Sportler, die vor einer Saison oder einem neuen Trainingsblock ein vollständiges Bild wollen, und für alle, die nicht länger raten möchten, wo ihre Grenzen liegen.",
+        "process": "Wir führen wissenschaftliche Tests deiner körperlichen Fähigkeiten durch und vergleichen die Ergebnisse mit den Anforderungen deiner Sportart.",
+        "takeaway": "Du siehst deine Stärken und Schwächen in trainierbaren Größen und erhältst klare Prioritäten für den nächsten Trainingsblock."
+      },
+      "psychology": {
+        "for": "Für Sportler, die gut trainieren, aber am Spieltag Probleme haben, unter Druck den Fokus verlieren oder nach einem Rückschlag Selbstvertrauen aufbauen wollen, in München oder online.",
+        "process": "Im Einzelgespräch finden wir die Situationen, die dich Leistung kosten, und üben einfache Routinen dafür ein.",
+        "takeaway": "Du nimmst Routinen mit, die dich ruhig, fokussiert und selbstsicher halten, für Training und Wettkampf."
+      },
+      "vo2Max": {
+        "for": "Für Ausdauersportler und Fußballer, die ihre aerobe Kapazität kennen wollen, und für ehrgeizige Einsteiger, die einen verlässlichen Ausgangspunkt suchen.",
+        "process": "Nach dem Aufwärmen absolvierst du einen Test auf Laufband oder Rad mit steigender Intensität bis an deine Grenze, während wir deine Daten aufzeichnen.",
+        "takeaway": "Du erhältst deinen VO2max-Wert und persönliche Trainingszonen samt Erklärung, wie du sie im Wochentraining einsetzt."
+      },
+      "truderingDiagnostics": {
+        "for": "Für Sportler aus Trudering und dem Münchner Osten, die einen VO2max- oder Laktattest in der Nähe machen wollen, statt quer durch die Stadt zu fahren.",
+        "process": "Schick eine Anfrage, vereinbare einen Termin und komm ausgeruht und in Sportkleidung. Wir erklären den Test vorab und besprechen danach deine Ergebnisse mit dir.",
+        "takeaway": "Du kennst danach deine Schwellen oder deine aerobe Kapazität und weißt, wie daraus Trainingszonen werden."
+      },
+      "vo2Riem": {
+        "for": "Für Läufer und Mannschaftssportler aus Riem und der Messestadt, die ihre Ausdauer messen statt schätzen wollen.",
+        "process": "Der Test läuft auf Laufband oder Rad mit steigender Intensität. Verzichte am Vortag auf hartes Training, damit das Ergebnis deine echte Form zeigt.",
+        "takeaway": "Du erhältst deinen VO2max-Wert und Trainingszonen, die du ab der nächsten Einheit nutzen kannst."
+      },
+      "trainerEast": {
+        "for": "Für Menschen im Münchner Osten, aus Haar, Trudering, Riem und Umgebung, die ein Individualtraining auf Basis von Messwerten statt Vermutungen wollen.",
+        "process": "Wir starten mit einem Gespräch über Ziele, Erfahrung und Zeitplan und planen das Training danach. Die Einheiten sind individuell; Teamtraining gibt es auf Anfrage.",
+        "takeaway": "Du bekommst einen Plan, der zu deinem Niveau passt, und einen Coach, der ihn mit deinem Fortschritt anpasst."
+      },
+      "fitness": {
+        "for": "Für Einsteiger, Wiedereinsteiger und Fitnessbegeisterte, die dauerhafte Gewohnheiten, Anleitung und Verbindlichkeit statt eines Kurzzeitprogramms wollen.",
+        "process": "Wir beginnen mit deinen Zielen, deiner Erfahrung und deinem Wochenplan und bauen das Training darum auf. Du wählst reines Training oder ergänzt Ernährung oder Mentaltraining.",
+        "takeaway": "Du bekommst einen Plan, den du neben Beruf und Familie durchhältst, mit regelmäßigen Check-ins zur Anpassung an deinen Fortschritt."
+      },
+      "elite": {
+        "for": "Für ambitionierte Amateur- und Nachwuchssportler in der Saison- oder Wettkampfvorbereitung, die messbaren Fortschritt wollen und konsequent trainieren.",
+        "process": "Wir planen das Training rund um deine Sportart, deinen Wettkampfkalender und deine Regeneration und nutzen Tests wie Laktat und VO2max zur Steuerung der Intensität.",
+        "takeaway": "Du bekommst periodisiertes Training mit klaren Prioritäten für jede Phase und regelmäßige Auswertungen deiner Daten."
+      }
+    }
+  }
 }

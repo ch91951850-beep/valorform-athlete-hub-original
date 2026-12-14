@@ -1,3 +1,4 @@
+import { ServiceVisitInfo } from "@/components/ServiceVisitInfo";
 import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
@@ -152,6 +153,7 @@ const PerformanceDiagnostic = () => {
 
       <ServiceFaq title={t("servicePages.performanceDiagnostic.faqTitle")} items={performanceDiagnosticFaqs} idPrefix="performance-diagnostic" />
 
+      <ServiceVisitInfo service="performanceDiagnostic" />
       <ScrollToTop />
       <RelatedTools serviceSlug="performance-diagnostic" />
       <Footer />

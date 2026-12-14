@@ -1,5 +1,5 @@
 ---
-title: "Trening progu mleczanowego: dlaczego LT1 i LT2 mają znaczenie"
+title: "Trening progu mleczanowego: znaczenie LT1 i LT2"
 description: "Co pokazuje test mleczanowy, jak LT1 i LT2 definiują strefy i jak trenować każdą z nich."
 category: diagnostics
 date: 2026-06-15

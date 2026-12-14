@@ -34,8 +34,6 @@ const GROUPS: Group[] = [
       { to: "/categories/athletic-training", labelKey: "htmlSitemap.labels.catAthletic" },
       { to: "/categories/normal-people", labelKey: "htmlSitemap.labels.catFitness" },
       { to: "/categories/elite-athletes", labelKey: "htmlSitemap.labels.catElite" },
-      { to: "/normal-people", labelKey: "htmlSitemap.labels.progFitness" },
-      { to: "/elite-athletes", labelKey: "htmlSitemap.labels.progElite" },
     ],
   },
   {

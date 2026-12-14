@@ -218,8 +218,7 @@ const Index = () => {
                   <div className={`w-20 h-20 rounded-2xl bg-gradient-to-br ${item.medallion} flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:scale-110 group-hover:rotate-0 transition-transform duration-300`}>
                     <img
                       src={item.icon}
-                      alt=""
-                      aria-hidden="true"
+                      alt={t(`whoWeAre.${item.key}.title`)}
                       loading="lazy"
                       decoding="async"
                       width={48}
@@ -355,8 +354,7 @@ const Index = () => {
                 >
                   <img
                     src={art}
-                    alt=""
-                    aria-hidden="true"
+                    alt={title}
                     loading="lazy"
                     decoding="async"
                     width={64}
@@ -465,8 +463,7 @@ const Index = () => {
                       >
                         <img
                           src={s.art}
-                          alt=""
-                          aria-hidden="true"
+                          alt={s._name}
                           loading="lazy"
                           decoding="async"
                           width={64}

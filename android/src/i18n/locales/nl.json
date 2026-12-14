@@ -1006,7 +1006,7 @@
     "managePreferences": "Cookievoorkeuren beheren",
     "managePreferencesText": "U kunt uw cookievoorkeuren op elk moment wijzigen.",
     "geoLocaleTitle": "Taalkeuze op basis van land",
-    "geoLocaleText": "Wanneer u een URL zonder taalprefix opent, wordt uw IP-adres naar ipapi.co verzonden om uw land vast te stellen en een taal te kiezen. Expliciete taal-URL's hebben altijd voorrang.",
+    "geoLocaleText": "Wanneer u ons adres zonder taalaanduiding opent, kiest de website een taal op basis van de taalinstelling van uw browser of uw eerdere keuze. Uw IP-adres wordt hiervoor niet gebruikt.",
     "updatePreferences": "Voorkeuren bijwerken",
     "preferencesSaved": "Cookie-voorkeuren opgeslagen",
     "youSelected": "U heeft geselecteerd",
@@ -3017,130 +3017,222 @@
     }
   },
   "auditSeo": {
-  "homeTitle": "Voetbaltraining & prestatiediagnostiek München | Valorform",
-  "homeDescription": "Individuele voetbaltraining en prestatietesten in München. VO2 max, lactaattesten, krachttraining en voedingsplannen voor amateursporters.",
-  "athleteAlt": "Sporter tijdens een training met Valorform in München",
-  "privacyTitle": "Privacybeleid",
-  "privacyDescription": "Hoe Valorform contactgegevens, accounts, boekingen, gezondheidsgegevens, betalingen en websiteanalyses verwerkt.",
-  "imprintDescription": "Bedrijfsinformatie en contactgegevens van Valorform in Haar-Ottendichl bij München.",
-  "termsDescription": "Voorwaarden voor coaching, testen, boekingen, betalingen en annuleringen bij Valorform.",
-  "cookiesDescription": "Cookies, browseropslag en analyses bij Valorform en het beheren van je voorkeuren.",
-  "trainerTitle": "Personal trainer München | Valorform",
-  "trainerDescription": "Wetenschappelijk onderbouwde personal training in München: kracht, uithoudingsvermogen, prestatietesten en individuele begeleiding.",
-  "trainerH1": "Personal training in München",
-  "trainerLocation": "München",
-  "localBodies": {
-    "truderingDiagnostics": [
-      "Prestatietesten voor sporters uit Trudering beginnen met je trainingsgeschiedenis en doelen. VO2 max, lactaatdrempels en lichaamssamenstelling helpen bepalen waar je training moet veranderen. We leggen vooraf uit wat je van de sessie kunt verwachten.",
-      "Een stapsgewijze lactaattest bepaalt je aerobe en anaerobe drempel. Samen met hartslag en tempo helpen deze waarden om rustige trainingen, duurinspanningen en zware intervallen te onderscheiden zonder algemene schattingen.",
-      "Na de test bespreken we je resultaten en trainingsprioriteiten. Je rapport vormt een basis voor latere vergelijkingen. We begeleiden beginners, fitnessliefhebbers en amateursporters in het Nederlands, Duits, Engels en Pools."
-    ],
-    "vo2Riem": [
-      "Een VO2 max-test meet hoeveel zuurstof je lichaam tijdens zware inspanning kan gebruiken. Voor sporters uit Riem en de omgeving van München geeft directe ademgasanalyse een duidelijker beeld van de conditie dan een schatting van een sporthorloge.",
-      "Tijdens een steeds zwaarder loopband- of fietsprotocol helpen ademmetingen om je aerobe capaciteit en ventilatoire drempels te bepalen. We bespreken voorbereiding, verloop en geschiktheid vóór je afspraak.",
-      "We bespreken de resultaten en vertalen ze naar trainingsadvies. Hartslag- en tempozones helpen bij duurtraining, intervallen en herstel. Een vervolgtest kan laten zien of je training meetbare vooruitgang oplevert."
-    ],
-    "trainerEast": [
-      "Personal training in München combineert kracht, uithoudingsvermogen en herstel rond je doelen. We werken met fitnessliefhebbers en amateursporters uit Trudering, Riem en de ruimere regio. Online coaching is mogelijk wanneer dat bij je doelen past.",
-      "We beginnen met je trainingsgeschiedenis, beweging en huidige conditie. Indien nuttig geven lichaamssamenstelling, lactaat- of VO2 max-testen extra informatie. Je programma legt vervolgens prioriteiten voor kracht, conditie en techniek vast.",
-      "Regelmatige gesprekken helpen het programma aan te passen aan je vooruitgang en agenda. Je kunt kiezen voor coaching in het Nederlands, Duits, Engels of Pools. Bekijk de diensten voor actuele mogelijkheden en neem contact op voor een passende training."
-    ]
-  }
-},
-  "privacy": {
-  "sections": [
-    {
-      "title": "Verantwoordelijke en contact",
-      "text": "Philip Owczarek, Valorform, Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, Duitsland. E-mail: inquiry@valorform.com. Telefoon: +491781705249. Neem contact op met vragen over je gegevens of om je rechten uit te oefenen."
-    },
-    {
-      "title": "Vragen, accounts en begeleiding",
-      "text": "Bij contact, registratie of een boeking verwerken we je opgegeven gegevens, accountinformatie, gekozen diensten en boekingen om te reageren en de dienst te leveren. Vragenlijsten, voortgang en rapporten kunnen gezondheidsgegevens bevatten. Geef alleen informatie die nodig is voor je begeleiding; gevoelige gezondheidsgegevens vereisen uitdrukkelijke toestemming of een andere toepasselijke rechtsgrond. Lovable Cloud bewaart appgegevens en bestanden. Een geüploade profielfoto kan openbaar toegankelijk zijn."
-    },
-    {
-      "title": "Betalingen en e-mails",
-      "text": "Stripe verwerkt betalingen en ontvangt de noodzakelijke contact-, bestel- en betaalgegevens. We ontvangen niet je volledige kaartnummer. Resend bezorgt bevestigingen, boekings-, aankoop- en nieuwsbriefmails en ontvangt het adres en de inhoud. Nieuwsbriefregistratie vereist bevestiging; je kunt toestemming intrekken via de beheer- of afmeldlink."
-    },
-    {
-      "title": "Browseropslag en Google-diensten",
-      "text": "Je browser bewaart taal, valuta, winkelmand, toestemmingskeuzes en aanmeldinformatie. Google Analytics 4 meet websitegebruik na analysetoestemming. Google Tag Manager laadt marketingtags na marketingtoestemming; Google ontvangt de informatie die deze tags versturen. Aanmelden met Google deelt accountidentiteit met Google en onze aanmelddienst, niet je Gmail-inhoud."
-    },
-    {
-      "title": "Hosting en bezoekstatistieken",
-      "text": "Onze hostingprovider plaatst één strikt noodzakelijk cookie. Het zorgt ervoor dat elke geladen pagina uit dezelfde websiteversie komt. Het bevat geen informatie over jou en verloopt binnen 7 dagen. We tellen basisstatistieken voor iedere bezoeker, ongeacht je keuze op de cookiebanner: bezochte pagina’s, tijd, snelheid en fouten. Dit gebruikt geen cookies en identificeert je niet. Lovable-analyses slaan niets op je apparaat op, bewaren geen IP-adressen en identificeren geen bezoekers. Ze registreren pagina’s, verwijzers, land, browser, besturingssysteem, apparaattype, tijd, snelheid en fouten. Klikken en andere acties worden pas na analysetoestemming geregistreerd; een Global Privacy Control-signaal verhindert actietracking. Detailgegevens blijven 90 dagen bewaard en dagoverzichten één jaar. Lovable verzamelt deze gegevens voor ons."
-    },
-    {
-      "title": "Kaarten en andere verbindingen",
-      "text": "De ingesloten OpenStreetMap-kaart ontvangt je IP-adres en browserverzoekgegevens bij het laden. Google Maps of sociale links openen deelt informatie rechtstreeks met de aanbieder. Bij URL’s zonder taalprefix ontvangt ipapi.co je IP-adres om het land voor taalkeuze te bepalen. Wisselkoersverzoeken gaan naar exchangerate-api.com om omgerekende prijzen te tonen."
-    },
-    {
-      "title": "Doelen, bewaring en rechten",
-      "text": "Noodzakelijke vraag- en dienstgegevens verwerken we voor het voorbereiden of uitvoeren van een overeenkomst, boekhoudgegevens voor wettelijke verplichtingen, optionele nieuwsbrieven en analyses op toestemming en noodzakelijke beveiliging voor gerechtvaardigde belangen. We bewaren gegevens alleen zolang doel en wettelijke bewaarplichten dit vereisen; vraag ons naar de termijnen voor jouw gegevens. Aanbieders kunnen gegevens buiten de EER verwerken; toepasselijke overdrachtswaarborgen en aanbiedersvoorwaarden gelden. Je kunt inzage, correctie, verwijdering, beperking of overdraagbaarheid vragen, waar toepasselijk bezwaar maken en toestemming voor de toekomst intrekken. Je kunt een klacht indienen bij de bevoegde privacytoezichthouder, waaronder de Beierse toezichthouder."
+    "homeTitle": "Voetbaltraining & prestatiediagnostiek München | Valorform",
+    "homeDescription": "Individuele voetbaltraining en prestatietesten in München. VO2 max, lactaattesten, krachttraining en voedingsplannen voor amateursporters.",
+    "athleteAlt": "Sporter tijdens een training met Valorform in München",
+    "privacyTitle": "Privacybeleid",
+    "privacyDescription": "Hoe Valorform contactgegevens, accounts, boekingen, gezondheidsgegevens, betalingen en websiteanalyses verwerkt.",
+    "imprintDescription": "Bedrijfsinformatie en contactgegevens van Valorform in Haar-Ottendichl bij München.",
+    "termsDescription": "Voorwaarden voor coaching, testen, boekingen, betalingen en annuleringen bij Valorform.",
+    "cookiesDescription": "Cookies, browseropslag en analyses bij Valorform en het beheren van je voorkeuren.",
+    "trainerTitle": "Personal trainer München | Valorform",
+    "trainerDescription": "Wetenschappelijk onderbouwde personal training in München: kracht, uithoudingsvermogen, prestatietesten en individuele begeleiding.",
+    "trainerH1": "Personal training in München",
+    "trainerLocation": "München",
+    "localBodies": {
+      "truderingDiagnostics": [
+        "Prestatietesten voor sporters uit Trudering beginnen met je trainingsgeschiedenis en doelen. VO2 max, lactaatdrempels en lichaamssamenstelling helpen bepalen waar je training moet veranderen. We leggen vooraf uit wat je van de sessie kunt verwachten.",
+        "Een stapsgewijze lactaattest bepaalt je aerobe en anaerobe drempel. Samen met hartslag en tempo helpen deze waarden om rustige trainingen, duurinspanningen en zware intervallen te onderscheiden zonder algemene schattingen.",
+        "Na de test bespreken we je resultaten en trainingsprioriteiten. Je rapport vormt een basis voor latere vergelijkingen. We begeleiden beginners, fitnessliefhebbers en amateursporters in het Nederlands, Duits, Engels en Pools."
+      ],
+      "vo2Riem": [
+        "Een VO2 max-test meet hoeveel zuurstof je lichaam tijdens zware inspanning kan gebruiken. Voor sporters uit Riem en de omgeving van München geeft directe ademgasanalyse een duidelijker beeld van de conditie dan een schatting van een sporthorloge.",
+        "Tijdens een steeds zwaarder loopband- of fietsprotocol helpen ademmetingen om je aerobe capaciteit en ventilatoire drempels te bepalen. We bespreken voorbereiding, verloop en geschiktheid vóór je afspraak.",
+        "We bespreken de resultaten en vertalen ze naar trainingsadvies. Hartslag- en tempozones helpen bij duurtraining, intervallen en herstel. Een vervolgtest kan laten zien of je training meetbare vooruitgang oplevert."
+      ],
+      "trainerEast": [
+        "Personal training in München combineert kracht, uithoudingsvermogen en herstel rond je doelen. We werken met fitnessliefhebbers en amateursporters uit Trudering, Riem en de ruimere regio. Online coaching is mogelijk wanneer dat bij je doelen past.",
+        "We beginnen met je trainingsgeschiedenis, beweging en huidige conditie. Indien nuttig geven lichaamssamenstelling, lactaat- of VO2 max-testen extra informatie. Je programma legt vervolgens prioriteiten voor kracht, conditie en techniek vast.",
+        "Regelmatige gesprekken helpen het programma aan te passen aan je vooruitgang en agenda. Je kunt kiezen voor coaching in het Nederlands, Duits, Engels of Pools. Bekijk de diensten voor actuele mogelijkheden en neem contact op voor een passende training."
+      ]
     }
-  ],
-  "providerLink": "Privacybeleid van Lovable"
-},
+  },
+  "privacy": {
+    "sections": [
+      {
+        "title": "Verantwoordelijke en contact",
+        "text": "Philip Owczarek, Valorform, Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, Duitsland. E-mail: inquiry@valorform.com. Telefoon: +491781705249. Neem contact op met vragen over je gegevens of om je rechten uit te oefenen."
+      },
+      {
+        "title": "Vragen, accounts en begeleiding",
+        "text": "Bij contact, registratie of een boeking verwerken we je opgegeven gegevens, accountinformatie, gekozen diensten en boekingen om te reageren en de dienst te leveren. Vragenlijsten, voortgang en rapporten kunnen gezondheidsgegevens bevatten. Geef alleen informatie die nodig is voor je begeleiding; gevoelige gezondheidsgegevens vereisen uitdrukkelijke toestemming of een andere toepasselijke rechtsgrond. Lovable Cloud bewaart appgegevens en bestanden. Een geüploade profielfoto kan openbaar toegankelijk zijn."
+      },
+      {
+        "title": "Betalingen en e-mails",
+        "text": "Stripe verwerkt betalingen en ontvangt de noodzakelijke contact-, bestel- en betaalgegevens. We ontvangen niet je volledige kaartnummer. Resend bezorgt bevestigingen, boekings-, aankoop- en nieuwsbriefmails en ontvangt het adres en de inhoud. Nieuwsbriefregistratie vereist bevestiging; je kunt toestemming intrekken via de beheer- of afmeldlink."
+      },
+      {
+        "title": "Browseropslag en Google-diensten",
+        "text": "Je browser bewaart taal, valuta, winkelmand, toestemmingskeuzes en aanmeldinformatie. Google Analytics 4 meet websitegebruik na analysetoestemming. Google Tag Manager laadt marketingtags na marketingtoestemming; Google ontvangt de informatie die deze tags versturen. Aanmelden met Google deelt accountidentiteit met Google en onze aanmelddienst, niet je Gmail-inhoud."
+      },
+      {
+        "title": "Hosting en bezoekstatistieken",
+        "text": "Onze hostingprovider plaatst één strikt noodzakelijk cookie. Het zorgt ervoor dat elke geladen pagina uit dezelfde websiteversie komt. Het bevat geen informatie over jou en verloopt binnen 7 dagen. We tellen basisstatistieken voor iedere bezoeker, ongeacht je keuze op de cookiebanner: bezochte pagina’s, tijd, snelheid en fouten. Dit gebruikt geen cookies en identificeert je niet. Lovable-analyses slaan niets op je apparaat op, bewaren geen IP-adressen en identificeren geen bezoekers. Ze registreren pagina’s, verwijzers, land, browser, besturingssysteem, apparaattype, tijd, snelheid en fouten. Klikken en andere acties worden pas na analysetoestemming geregistreerd; een Global Privacy Control-signaal verhindert actietracking. Detailgegevens blijven 90 dagen bewaard en dagoverzichten één jaar. Lovable verzamelt deze gegevens voor ons."
+      },
+      {
+        "title": "Kaarten en andere verbindingen",
+        "text": "De ingesloten OpenStreetMap-kaart ontvangt je IP-adres en browserverzoekgegevens bij het laden. Google Maps of sociale links openen deelt informatie rechtstreeks met de aanbieder. De taal voor adressen zonder taalprefix wordt gekozen op basis van de taalinstelling van je browser, niet op basis van je IP-adres of locatie. Wisselkoersverzoeken gaan naar exchangerate-api.com om omgerekende prijzen te tonen."
+      },
+      {
+        "title": "Doelen, bewaring en rechten",
+        "text": "Noodzakelijke vraag- en dienstgegevens verwerken we voor het voorbereiden of uitvoeren van een overeenkomst, boekhoudgegevens voor wettelijke verplichtingen, optionele nieuwsbrieven en analyses op toestemming en noodzakelijke beveiliging voor gerechtvaardigde belangen. We bewaren gegevens alleen zolang doel en wettelijke bewaarplichten dit vereisen; vraag ons naar de termijnen voor jouw gegevens. Aanbieders kunnen gegevens buiten de EER verwerken; toepasselijke overdrachtswaarborgen en aanbiedersvoorwaarden gelden. Je kunt inzage, correctie, verwijdering, beperking of overdraagbaarheid vragen, waar toepasselijk bezwaar maken en toestemming voor de toekomst intrekken. Je kunt een klacht indienen bij de bevoegde privacytoezichthouder, waaronder de Beierse toezichthouder."
+      }
+    ],
+    "providerLink": "Privacybeleid van Lovable"
+  },
   "auditPages": {
-  "request": "Beschikbaar op aanvraag",
-  "quote": "Vraag een offerte aan",
-  "who": "Voor wie dit programma is",
-  "eliteIntro": "Individuele begeleiding voor ambitieuze amateursporters in München of online.",
-  "fitnessIntro": "Bouw duurzame fitness- en gezondheidsgewoonten op met individuele begeleiding.",
-  "eliteBody": "We plannen training rond je sport, wedstrijdkalender en herstel. Neem contact op voor een passend programma.",
-  "fitnessBody": "We stemmen training af op je doelen, ervaring en agenda. Neem contact op voor een passend programma.",
-  "eliteAudience": [
-    "Ambitieuze amateursporters",
-    "Sporters die een wedstrijd voorbereiden",
-    "Mensen die meetbare vooruitgang zoeken",
-    "Sporters die regelmatig willen trainen"
-  ],
-  "fitnessAudience": [
-    "Beginners die actief willen worden",
-    "Mensen die opnieuw gaan sporten",
-    "Fitnessliefhebbers die blijvende gewoonten opbouwen",
-    "Mensen die begeleiding en structuur zoeken"
-  ],
-  "guideTitle": "VO2max-gids: Coopertest en training | Valorform",
-  "guideH1": "VO2max: Coopertest, berekening en training",
-  "guideDescription": "Begrijp VO2max, de Coopertest van 12 minuten, leeftijdsgebonden referenties en praktisch duurtrainingadvies.",
-  "guideIntro": "Leer het verschil tussen directe ademgasmeting en een veldschatting, en gebruik de resultaten voor je training.",
-  "sections": [
-    [
-      "Wat is VO2max?",
-      "VO2max is de maximale hoeveelheid zuurstof die je lichaam per kilogram per minuut kan gebruiken tijdens zware inspanning. Het weerspiegelt de samenwerking van longen, hart, bloed en spieren."
+    "request": "Beschikbaar op aanvraag",
+    "quote": "Vraag een offerte aan",
+    "who": "Voor wie dit programma is",
+    "eliteIntro": "Individuele begeleiding voor ambitieuze amateursporters in München of online.",
+    "fitnessIntro": "Bouw duurzame fitness- en gezondheidsgewoonten op met individuele begeleiding.",
+    "eliteBody": "We plannen training rond je sport, wedstrijdkalender en herstel. Neem contact op voor een passend programma.",
+    "fitnessBody": "We stemmen training af op je doelen, ervaring en agenda. Neem contact op voor een passend programma.",
+    "eliteAudience": [
+      "Ambitieuze amateursporters",
+      "Sporters die een wedstrijd voorbereiden",
+      "Mensen die meetbare vooruitgang zoeken",
+      "Sporters die regelmatig willen trainen"
     ],
-    [
-      "Laboratoriummeting en veldschatting",
-      "Een oplopende loopband- of fietstest met ademgasanalyse meet de aerobe capaciteit direct. Een Cooperloop schat deze op basis van afstand. De methoden zijn niet uitwisselbaar; een veldschatting meet geen ventilatoire drempels."
+    "fitnessAudience": [
+      "Beginners die actief willen worden",
+      "Mensen die opnieuw gaan sporten",
+      "Fitnessliefhebbers die blijvende gewoonten opbouwen",
+      "Mensen die begeleiding en structuur zoeken"
     ],
-    [
-      "Zo voer je de Coopertest uit",
-      "Warm 10–15 minuten op. Loop op een vlak, gemeten parcours in precies 12 minuten zo ver als verantwoord vol te houden is. Noteer de afstand in meters en gebruik de formule. Doe een maximale test alleen als gezondheid en ervaring dat toelaten."
+    "guideTitle": "VO2max-gids: Coopertest en training | Valorform",
+    "guideH1": "VO2max: Coopertest, berekening en training",
+    "guideDescription": "Begrijp VO2max, de Coopertest van 12 minuten, leeftijdsgebonden referenties en praktisch duurtrainingadvies.",
+    "guideIntro": "Leer het verschil tussen directe ademgasmeting en een veldschatting, en gebruik de resultaten voor je training.",
+    "sections": [
+      [
+        "Wat is VO2max?",
+        "VO2max is de maximale hoeveelheid zuurstof die je lichaam per kilogram per minuut kan gebruiken tijdens zware inspanning. Het weerspiegelt de samenwerking van longen, hart, bloed en spieren."
+      ],
+      [
+        "Laboratoriummeting en veldschatting",
+        "Een oplopende loopband- of fietstest met ademgasanalyse meet de aerobe capaciteit direct. Een Cooperloop schat deze op basis van afstand. De methoden zijn niet uitwisselbaar; een veldschatting meet geen ventilatoire drempels."
+      ],
+      [
+        "Zo voer je de Coopertest uit",
+        "Warm 10–15 minuten op. Loop op een vlak, gemeten parcours in precies 12 minuten zo ver als verantwoord vol te houden is. Noteer de afstand in meters en gebruik de formule. Doe een maximale test alleen als gezondheid en ervaring dat toelaten."
+      ],
+      [
+        "Zo verbeter je de aerobe conditie",
+        "Combineer regelmatige rustige duurtraining met passend geplande intervallen, krachttraining en herstel. Verhoog de belasting geleidelijk volgens je ervaring. Vooruitgang verschilt; gebruik herhaalde metingen in plaats van vaste verbeterbeloften."
+      ]
     ],
-    [
-      "Zo verbeter je de aerobe conditie",
-      "Combineer regelmatige rustige duurtraining met passend geplande intervallen, krachttraining en herstel. Verhoog de belasting geleidelijk volgens je ervaring. Vooruitgang verschilt; gebruik herhaalde metingen in plaats van vaste verbeterbeloften."
-    ]
-  ],
-  "formula": "Cooperschattingsformule: VO2max (ml/kg/min) = (afstand in meters − 504,9) / 44,73",
-  "example": "Voorbeeld: 2.800 m geeft ongeveer 51,3 ml/kg/min. Dit is een schatting, geen laboratoriumresultaat.",
-  "tableTitle": "Referentiewaarden voor de Cooperafstand",
-  "table": [
-    "Groep",
-    "Uitstekend",
-    "Goed",
-    "Gemiddeld",
-    "Laag"
-  ],
-  "men": "Mannen",
-  "women": "Vrouwen",
-  "guideCta": "Laat je VO2max meten in München",
-  "guideCtaBody": "Een directe test geeft een gemeten aerobe capaciteit en individueel trainingsadvies."
-},
+    "formula": "Cooperschattingsformule: VO2max (ml/kg/min) = (afstand in meters − 504,9) / 44,73",
+    "example": "Voorbeeld: 2.800 m geeft ongeveer 51,3 ml/kg/min. Dit is een schatting, geen laboratoriumresultaat.",
+    "tableTitle": "Referentiewaarden voor de Cooperafstand",
+    "table": [
+      "Groep",
+      "Uitstekend",
+      "Goed",
+      "Gemiddeld",
+      "Laag"
+    ],
+    "men": "Mannen",
+    "women": "Vrouwen",
+    "guideCta": "Laat je VO2max meten in München",
+    "guideCtaBody": "Een directe test geeft een gemeten aerobe capaciteit en individueel trainingsadvies."
+  },
   "businessHours": {
-  "title": "Openingstijden",
-  "weekday": "Maandag–vrijdag: 07:00–21:00",
-  "saturday": "Zaterdag: 08:00–16:00",
-  "appointment": "Bezoek alleen op afspraak."
-}
+    "title": "Openingstijden",
+    "weekday": "Maandag–vrijdag: 07:00–21:00",
+    "saturday": "Zaterdag: 08:00–16:00",
+    "appointment": "Bezoek alleen op afspraak."
+  },
+  "visit": {
+    "title": "Je afspraak in het kort",
+    "forTitle": "Voor wie",
+    "processTitle": "Zo verloopt het",
+    "takeawayTitle": "Wat je meeneemt",
+    "coachTitle": "Je coach",
+    "coachText": "Philip Owczarek, oprichter van Valorform, leidt je afspraak persoonlijk en legt je resultaten begrijpelijk uit. Hij heeft een Associate Degree en een bachelordiploma, een CIMSPA-certificering en is ISSA-gecertificeerd voedingsdeskundige.",
+    "locationTitle": "Locatie en route",
+    "locationText": "Valorform vind je aan de Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, aan de oostrand van München, dicht bij Trudering en Riem. Bezoek uitsluitend op afspraak: maandag–vrijdag 07:00–21:00, zaterdag 08:00–16:00.",
+    "mapLink": "Route openen in Google Maps",
+    "bookTitle": "Boeken en betalen",
+    "bookText": "Boek via het contactformulier, per e-mail naar inquiry@valorform.com of telefonisch op +49 178 1705249. Prijzen worden in je gekozen valuta getoond; je betaalt met kaart, Wise, Revolut, Google Pay of Apple Pay. Kom op tijd: ben je meer dan 10 minuten te laat, dan geldt de sessie als geannuleerd.",
+    "contactLink": "Stuur een aanvraag",
+    "resultsLink": "Lees resultaten van klanten",
+    "items": {
+      "evaluation": {
+        "for": "De prestatiebeoordeling past bij iedereen die bij Valorform begint: amateurvoetballers, hardlopers en fitnesssporters die willen weten waar ze staan voordat ze een plan kiezen, en sporters die terugkomen na een pauze.",
+        "process": "De afspraak duurt ongeveer 60 minuten. We bespreken je trainingsgeschiedenis, doelen en behoeften, bekijken hoe je beweegt en leggen uitgangswaarden vast. Eerdere testresultaten zijn niet nodig.",
+        "takeaway": "Je vertrekt met individuele aanbevelingen: wat je eerst traint, wat kan wachten en welke vervolgtest eventueel zinvol is."
+      },
+      "fatAnalysis": {
+        "for": "Zinvol als je vet wilt verliezen zonder spiermassa kwijt te raken, je op een seizoen voorbereidt of een eerlijker voortgangscijfer zoekt dan de weegschaal.",
+        "process": "We meten huidplooien op vaste punten en doen een bio-impedantiemeting. Daarmee splitsen we je lichaamsgewicht op in vet, spieren en water. De meting is snel en pijnloos.",
+        "takeaway": "Je krijgt een rapport over je lichaamssamenstelling met je vetpercentage. Herhaalde metingen onder dezelfde omstandigheden laten zien of training en voeding werken."
+      },
+      "footballTraining": {
+        "for": "Voor amateurvoetballers en talenten op elke positie die naast de clubtraining individuele aandacht willen, alleen, met z'n tweeën of met z'n drieën.",
+        "process": "Elke sessie duurt precies 45 minuten en vindt één keer per week plaats. We werken aan wat jij wilt verbeteren, zoals techniek, afwerken, snelheid of keuzes maken, aangevuld met suggesties van de coach.",
+        "takeaway": "Na elke sessie krijg je duidelijke coachingpunten en oefeningen om zelf te herhalen, zodat de vooruitgang zichtbaar wordt in wedstrijden."
+      },
+      "fullBodyWeight": {
+        "for": "Voor iedereen die snel een objectief uitgangspunt wil: beginners, herstarters en sporters die hun lichaamsmassa gedurende een seizoen moeten volgen.",
+        "process": "We leggen gewicht, lichaamssamenstelling en omtrekmaten vast onder gelijke omstandigheden. De afspraak is kort en past makkelijk rond je training.",
+        "takeaway": "Je krijgt uitgangswaarden om bij latere check-ins mee te vergelijken, zodat trainingsbelasting en voeding vroeg kunnen worden bijgestuurd."
+      },
+      "gymTraining": {
+        "for": "Voor beginners die de oefeningen goed willen leren, ervaren sporters op een plateau en atleten die kracht nodig hebben voor hun sport, in München of online.",
+        "process": "We vertrekken vanuit je doelen, ervaring en agenda en bouwen een programma met geleidelijke belastingsopbouw. Op locatie controleren en corrigeren we je techniek; online volg je het programma en geef je feedback.",
+        "takeaway": "Je traint met een duidelijke structuur van oefeningen, sets, gewichten en opbouw in plaats van te gokken in de sportschool."
+      },
+      "lactateTest": {
+        "for": "Voor hardlopers, wielrenners, triatleten en teamsporters die hun trainingsintensiteit willen baseren op hun eigen fysiologie in plaats van op formules.",
+        "process": "Je doet een staptest met geleidelijk oplopende intensiteit. Bij elke stap nemen we een klein bloedmonster uit je vinger en meten we lactaat tot je drempels duidelijk zijn.",
+        "takeaway": "Je krijgt je aerobe en anaerobe drempel en persoonlijke trainingszones: het tempo of vermogen voor rustige, tempo- en intervaldagen."
+      },
+      "nutrition": {
+        "for": "Voor sporters en actieve mensen die hun training goed willen voeden, hun lichaamssamenstelling willen veranderen of beter willen herstellen, in München of online.",
+        "process": "We kijken naar je huidige eetpatroon, trainingsbelasting en dagritme en passen maaltijden stap voor stap aan in plaats van een strak dieet voor te schrijven.",
+        "takeaway": "Je krijgt persoonlijke maaltijdaanpassingen voor trainingsdagen, rustdagen en wedstrijden die bij je dagritme passen."
+      },
+      "performanceDiagnostic": {
+        "for": "Voor sporters die vóór een seizoen of nieuw trainingsblok een volledig beeld willen, en voor iedereen die niet langer wil raden waar de grenzen liggen.",
+        "process": "We voeren wetenschappelijke tests van je fysieke capaciteiten uit en vergelijken de resultaten met wat je sport vraagt.",
+        "takeaway": "Je ziet je sterke en zwakke punten in trainbare termen en krijgt duidelijke prioriteiten voor het volgende trainingsblok."
+      },
+      "psychology": {
+        "for": "Voor sporters die goed trainen maar op de wedstrijddag moeite hebben, onder druk hun focus verliezen of na een tegenslag vertrouwen willen opbouwen, in München of online.",
+        "process": "In een één-op-één gesprek brengen we de situaties in kaart die je prestaties kosten en oefenen we eenvoudige routines daarvoor.",
+        "takeaway": "Je neemt routines mee die je rustig, scherp en zelfverzekerd houden, voor training en wedstrijd."
+      },
+      "vo2Max": {
+        "for": "Voor duursporters en voetballers die hun aerobe capaciteit willen kennen, en voor ambitieuze beginners die een betrouwbaar startpunt zoeken.",
+        "process": "Na een warming-up doe je een test op de loopband of fiets met oplopende intensiteit tot je grens, terwijl wij je gegevens vastleggen.",
+        "takeaway": "Je krijgt je VO2max-waarde en persoonlijke trainingszones, met uitleg hoe je ze in je weektraining gebruikt."
+      },
+      "truderingDiagnostics": {
+        "for": "Voor sporters uit Trudering en het oosten van München die een VO2max- of lactaattest dicht bij huis willen doen in plaats van de hele stad door te reizen.",
+        "process": "Stuur een aanvraag, spreek een datum af en kom uitgerust en in sportkleding. We leggen de test vooraf uit en bespreken daarna je resultaten met je.",
+        "takeaway": "Na afloop ken je je drempels of aerobe capaciteit en weet je hoe je ze omzet in trainingszones."
+      },
+      "vo2Riem": {
+        "for": "Voor hardlopers en teamsporters uit Riem en de Messestadt die hun uithoudingsvermogen willen meten in plaats van schatten.",
+        "process": "De test verloopt op de loopband of fiets met oplopende intensiteit. Train de dag ervoor niet zwaar, zodat het resultaat je echte vorm laat zien.",
+        "takeaway": "Je krijgt je VO2max-waarde en trainingszones die je vanaf je volgende training kunt gebruiken."
+      },
+      "trainerEast": {
+        "for": "Voor mensen in het oosten van München, uit Haar, Trudering, Riem en omgeving, die één-op-één coaching willen op basis van metingen in plaats van aannames.",
+        "process": "We beginnen met een gesprek over je doelen, ervaring en agenda en plannen daarna de training. Sessies zijn individueel; teamtraining is op aanvraag mogelijk.",
+        "takeaway": "Je krijgt een plan dat bij je niveau past en een coach die het bijstuurt naarmate je vooruitgaat."
+      },
+      "fitness": {
+        "for": "Voor beginners, herstarters en fitnessliefhebbers die blijvende gewoontes, begeleiding en houvast willen in plaats van een kort programma.",
+        "process": "We beginnen bij je doelen, ervaring en weekplanning en bouwen de training daaromheen. Je kiest alleen training of voegt voeding of mentale begeleiding toe.",
+        "takeaway": "Je krijgt een plan dat je naast werk en gezin volhoudt, met regelmatige check-ins om bij te sturen."
+      },
+      "elite": {
+        "for": "Voor ambitieuze amateursporters en talenten die zich op een seizoen of wedstrijd voorbereiden, meetbare vooruitgang willen en consequent trainen.",
+        "process": "We plannen de training rond je sport, wedstrijdkalender en herstel en gebruiken tests zoals lactaat en VO2max om intensiteiten te bepalen.",
+        "takeaway": "Je krijgt geperiodiseerde training met duidelijke prioriteiten per fase en regelmatige evaluaties van je data."
+      }
+    }
+  }
 }

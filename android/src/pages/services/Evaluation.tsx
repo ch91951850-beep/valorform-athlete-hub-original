@@ -1,3 +1,4 @@
+import { ServiceVisitInfo } from "@/components/ServiceVisitInfo";
 import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
@@ -145,6 +146,7 @@ const Evaluation = () => {
 
       <ServiceFaq title={t("servicePages.evaluation.faqTitle")} items={evaluationFaqs} idPrefix="evaluation" />
 
+      <ServiceVisitInfo service="evaluation" />
       <ScrollToTop />
       <RelatedTools serviceSlug="evaluation" />
       <Footer />

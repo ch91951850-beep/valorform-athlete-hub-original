@@ -1,3 +1,4 @@
+import { ServiceVisitInfo } from "@/components/ServiceVisitInfo";
 import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
@@ -175,6 +176,7 @@ const FullBodyWeight = () => {
         </div>
       </div>
 
+      <ServiceVisitInfo service="fullBodyWeight" />
       <ScrollToTop />
       <RelatedTools serviceSlug="full-body-weight" />
       <Footer />

@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
 import { splitLocalePath } from "@/lib/locale";
-import { localizedPath } from "@/lib/localeFromCountry";
+import { localizedPath } from "@/lib/locale";
 import { ChevronLeft } from "lucide-react";
 import {
   LOCALE_CURRENCIES,

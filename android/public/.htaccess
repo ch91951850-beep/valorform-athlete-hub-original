@@ -7,9 +7,15 @@ Options -MultiViews
   RewriteEngine On
   RewriteBase /
 
+  # Merged category pages permanently resolve to the surviving page.
+  RewriteRule ^(en|de|pl|nl)/normal-people/?$ /$1/categories/normal-people [R=301,L,NC]
+  RewriteRule ^(en|de|pl|nl)/elite-athletes/?$ /$1/categories/elite-athletes [R=301,L,NC]
+  RewriteRule ^normal-people/?$ /en/categories/normal-people [R=301,L]
+  RewriteRule ^elite-athletes/?$ /en/categories/elite-athletes [R=301,L]
+
   # Old public deep links permanently resolve to the English URL. Assets and auth returns are excluded.
   RewriteCond %{REQUEST_URI} !^/(en|de|pl|nl)(/|$) [NC]
-  RewriteRule ^(services/[^/]+|categories/[^/]+|guides/[^/]+|blog(?:/[^/]+)?|tools(?:/[^/]+)?|benchmarks(?:/[^/]+)?|view-plans|elite-athletes|normal-people|reviews|areas-of-expertise|personal-trainer-munich|leistungsdiagnostik-trudering|vo2max-test-riem|personal-trainer-muenchen-ost|cookies|imprint|terms|privacy|sitemap)/?$ /en/$1 [R=301,L]
+  RewriteRule ^(services/[^/]+|categories/[^/]+|guides/[^/]+|blog(?:/[^/]+)?|tools(?:/[^/]+)?|benchmarks(?:/[^/]+)?|view-plans|reviews|areas-of-expertise|personal-trainer-munich|leistungsdiagnostik-trudering|vo2max-test-riem|personal-trainer-muenchen-ost|cookies|imprint|terms|privacy|sitemap)/?$ /en/$1 [R=301,L]
 
   # Keep real assets, generated route files and directories untouched.
   RewriteCond %{REQUEST_FILENAME} -f [OR]

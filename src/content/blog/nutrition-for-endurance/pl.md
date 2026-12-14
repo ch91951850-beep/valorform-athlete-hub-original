@@ -1,5 +1,5 @@
 ---
-title: "Żywienie w sportach wytrzymałościowych: węglowodany, białko i timing"
+title: "Żywienie wytrzymałościowe: węglowodany, białko i timing"
 description: "Praktyczne cele żywieniowe na dni treningowe, dzień startu i regenerację — bez modnych diet."
 category: nutrition
 date: 2026-05-20

@@ -23,8 +23,6 @@ import { useAnalytics } from "@/hooks/useAnalytics";
 
 // Route-based code splitting — every non-Index page becomes its own chunk.
 const ViewPlans = lazy(() => import("./pages/ViewPlans"));
-const EliteAthletes = lazy(() => import("./pages/EliteAthletes"));
-const NormalPeople = lazy(() => import("./pages/NormalPeople"));
 const Reviews = lazy(() => import("./pages/Reviews"));
 const ReviewRedirect = lazy(() => import("./pages/ReviewRedirect"));
 const Login = lazy(() => import("./pages/Login"));
@@ -116,8 +114,8 @@ const App = () => (
                 <Routes>
                   <Route path="/" element={<Index />} />
                   <Route path="/view-plans" element={<ViewPlans />} />
-                  <Route path="/elite-athletes" element={<EliteAthletes />} />
-                  <Route path="/normal-people" element={<NormalPeople />} />
+                  <Route path="/elite-athletes" element={<Navigate to="/categories/elite-athletes" replace />} />
+                  <Route path="/normal-people" element={<Navigate to="/categories/normal-people" replace />} />
                   <Route path="/reviews" element={<Reviews />} />
                   <Route path="/case-study" element={<Navigate to="/reviews" replace />} />
                   <Route path="/review" element={<ReviewRedirect />} />
