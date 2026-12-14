@@ -5,3 +5,12 @@
 - [ ] Real service prices (waiting on Phil's price list)
 - [ ] Deploy new build to valorform.com (Phil uploads to Plesk host, incl. .htaccess)
 - [ ] Live check in EN/PL/DE/NL × each currency
+
+## Uploaded SEO audit
+- [x] Export visible page HTML for all 228 localized sitemap routes; validate metadata and output limits
+- [x] Correct localized homepage, local landing, programme, guide and legal copy; remove hidden keywords and duplicate business markup
+- [x] Add four-language privacy information and working cookie choices
+- [x] Check 32 live-preview pages, DE/PL/NL mobile layouts, 228 raw sources and 12 no-JavaScript pages
+- [x] Display confirmed hours (Mon–Fri 07:00–21:00, Sat 08:00–16:00) with appointment-only note
+- [ ] Publish/upload the corrected export to valorform.com, then check live raw HTML and Plesk permanent redirects
+- [ ] Owner/legal review of the drafted privacy information and provider retention/transfer details

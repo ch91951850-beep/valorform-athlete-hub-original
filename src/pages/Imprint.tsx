@@ -11,8 +11,8 @@ const Imprint = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Imprint — Valorform"
-        description="Legal imprint and company information for Valorform — science-based performance coaching in Munich, Germany."
+        title={`${t("imprint.title")} | Valorform`}
+        description={t("auditSeo.imprintDescription")}
         path="/imprint"
       />
       <Navigation />

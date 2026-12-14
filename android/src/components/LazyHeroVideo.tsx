@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useEffect, useRef, useState } from "react";
 const heroVideo = "/__l5e/assets-v1/f5d9ec42-fd40-463d-8d47-892266db4415/hero-bg.mp4";
 
@@ -8,6 +9,7 @@ const heroVideo = "/__l5e/assets-v1/f5d9ec42-fd40-463d-8d47-892266db4415/hero-bg
  * preloaded from index.html and served without waiting on JS.
  */
 export function LazyHeroVideo() {
+  const { t } = useTranslation();
   const ref = useRef<HTMLVideoElement>(null);
   const [show, setShow] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -44,9 +46,9 @@ export function LazyHeroVideo() {
         <source srcSet="/hero-bg.webp" type="image/webp" />
         <img
           src="/hero-bg.webp"
-          alt="Athlete training at Valorform performance studio in Munich — science-based coaching, VO2 max and lactate testing"
+          alt={t("auditSeo.athleteAlt")}
           fetchPriority="high"
-          decoding="async"
+          decoding="sync"
           width={1600}
           height={900}
           className="absolute inset-0 w-full h-full object-cover z-0"

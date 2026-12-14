@@ -26,7 +26,7 @@ import svcNutrition from "@/assets/icons/svc-nutrition.png";
 import svcDiagnostic from "@/assets/icons/svc-diagnostic.png";
 import svcPsychology from "@/assets/icons/svc-psychology.png";
 import svcVo2Max from "@/assets/icons/svc-vo2max.png";
-const logo = "/logo.webp";
+const logo = "/logo.webp?v=3";
 const heroBg = "/hero-bg.webp";
 import { LazyHeroVideo } from "@/components/LazyHeroVideo";
 
@@ -53,45 +53,10 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Valorform — Personal Training Munich | Performance Coaching"
-        description="Science-based personal training & athletic testing in Munich. VO2 max, lactate, body composition, football & strength programs."
+        title={t("auditSeo.homeTitle")}
+        description={t("auditSeo.homeDescription")}
         path="/"
         jsonLd={[
-          {
-            "@context": "https://schema.org",
-            "@type": ["LocalBusiness", "HealthAndBeautyBusiness", "SportsActivityLocation"],
-            "name": "Valorform",
-            "alternateName": ["Valorform Munich", "Valorform Performance Training"],
-            "url": "https://valorform.com/",
-            "description": "Science-based personal training, performance coaching and athletic testing in Munich.",
-            "image": "https://valorform.com/favicon.png",
-            "logo": "https://valorform.com/favicon.png",
-            "priceRange": "€35–€1599",
-            "areaServed": [
-              { "@type": "City", "name": "Munich" },
-              { "@type": "AdministrativeArea", "name": "Bavaria" },
-              { "@type": "Country", "name": "Germany" }
-            ],
-            "address": {
-              "@type": "PostalAddress",
-              "addressLocality": "Munich",
-              "addressRegion": "Bavaria",
-              "addressCountry": "DE"
-            },
-            "hasMap": "https://share.google/oCF1On11JGW3eh0e8",
-            "sameAs": [
-              "https://share.google/oCF1On11JGW3eh0e8"
-            ],
-            "keywords": "personal training Munich, performance coaching Munich, VO2 max test Munich, lactate test Munich, football training Munich, athletic training, fitness coach Munich, body composition analysis, sports nutrition, science-based training",
-            "makesOffer": [
-              { "@type": "Offer", "name": "Evaluation", "price": "69", "priceCurrency": "EUR", "url": "https://valorform.com/services/evaluation" },
-              { "@type": "Offer", "name": "Lactate Test", "price": "129", "priceCurrency": "EUR", "url": "https://valorform.com/services/lactate-test" },
-              { "@type": "Offer", "name": "VO2 Max Test", "price": "149", "priceCurrency": "EUR", "url": "https://valorform.com/services/vo2-max" },
-              { "@type": "Offer", "name": "Fat Analysis", "price": "49", "priceCurrency": "EUR", "url": "https://valorform.com/services/fat-analysis" },
-              { "@type": "Offer", "name": "Football Training", "price": "65", "priceCurrency": "EUR", "url": "https://valorform.com/services/football-training" },
-              { "@type": "Offer", "name": "Nutrition Coaching", "priceCurrency": "EUR", "url": "https://valorform.com/services/nutrition" }
-            ]
-          },
           {
             "@context": "https://schema.org",
             "@type": "WebSite",
@@ -120,7 +85,7 @@ const Index = () => {
         ]}
 
       />
-      <WelcomePopup />
+      {!(window as Window & { __VALORFORM_PRERENDER__?: boolean }).__VALORFORM_PRERENDER__ && <WelcomePopup />}
       <Navigation />
       
       
@@ -146,8 +111,7 @@ const Index = () => {
                 {i > 0 ? " " : null}
                 {line}
               </span>
-            ))}<br />{t('hero.subtitle')}
-            <span className="sr-only"> — Science-Backed Personal Training and Performance Coaching in Munich (Personal Trainer München, Leistungsdiagnostik, Laktattest, VO2 max)</span>
+            ))}{" "}<br />{t('hero.subtitle')}
           </h1>
 
           <Button 
@@ -170,7 +134,7 @@ const Index = () => {
             <source srcSet="/hero-bg.webp" type="image/webp" />
             <img
               src={heroBg}
-              alt="Valorform coaching team working with athletes in Munich"
+              alt={t("auditSeo.athleteAlt")}
               loading="lazy"
               decoding="async"
               className="w-full h-full object-cover" width={1200} height={800} />
@@ -208,7 +172,7 @@ const Index = () => {
                 bar: "from-amber-500/80 via-amber-500 to-amber-500/80",
                 medallion: "from-amber-500/60 to-amber-500/25 -rotate-3",
                 title: "group-hover:text-amber-500",
-                cta: "bg-amber-500 text-background",
+                cta: "bg-secondary text-foreground font-bold hover:bg-primary hover:text-primary-foreground",
               },
               {
                 key: "results",
@@ -219,7 +183,7 @@ const Index = () => {
                 bar: "from-emerald-500/80 via-emerald-500 to-emerald-500/80",
                 medallion: "from-emerald-500/60 to-emerald-500/25 rotate-3",
                 title: "group-hover:text-emerald-500",
-                cta: "bg-emerald-500 text-background",
+                cta: "bg-secondary text-foreground font-bold hover:bg-primary hover:text-primary-foreground",
               },
               {
                 key: "science",
@@ -230,7 +194,7 @@ const Index = () => {
                 bar: "from-blue-500/80 via-blue-500 to-blue-500/80",
                 medallion: "from-blue-500/60 to-blue-500/25 -rotate-3",
                 title: "group-hover:text-blue-500",
-                cta: "bg-blue-500 text-background",
+                cta: "bg-secondary text-foreground font-bold hover:bg-primary hover:text-primary-foreground",
               },
               {
                 key: "psychology",
@@ -241,7 +205,7 @@ const Index = () => {
                 bar: "from-purple-500/80 via-purple-500 to-purple-500/80",
                 medallion: "from-purple-500/60 to-purple-500/25 rotate-3",
                 title: "group-hover:text-purple-500",
-                cta: "bg-purple-500 text-background",
+                cta: "bg-secondary text-foreground font-bold hover:bg-primary hover:text-primary-foreground",
               },
             ].map((item) => (
               <Card
@@ -258,8 +222,8 @@ const Index = () => {
                       aria-hidden="true"
                       loading="lazy"
                       decoding="async"
-                      width={512}
-                      height={512}
+                      width={48}
+                      height={48}
                       className="w-12 h-12 object-contain [filter:brightness(0)_invert(1)]"
                     />
                   </div>
@@ -395,8 +359,8 @@ const Index = () => {
                     aria-hidden="true"
                     loading="lazy"
                     decoding="async"
-                    width={512}
-                    height={512}
+                    width={64}
+                    height={64}
                     className="mx-auto mb-5 h-16 w-16 object-contain [filter:brightness(0)_invert(1)]"
                   />
 
@@ -430,8 +394,8 @@ const Index = () => {
 
                   <Link
                     to={to}
-                    className="mt-auto inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold transition-transform duration-300 group-hover:scale-[1.02]"
-                    style={{ backgroundColor: "hsl(var(--path))", color: "hsl(0 0% 8%)" }}
+                    className="mt-auto inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-black transition-transform duration-300 group-hover:scale-[1.02]"
+                    style={{ backgroundColor: "hsl(var(--path))", color: "#000000" }}
                   >
                     {t("choosePath.viewPlans")}
                     {featured && <ArrowRight className="h-4 w-4" aria-hidden="true" />}
@@ -505,8 +469,8 @@ const Index = () => {
                           aria-hidden="true"
                           loading="lazy"
                           decoding="async"
-                          width={512}
-                          height={512}
+                          width={64}
+                          height={64}
                           className="h-16 w-16 object-contain [filter:brightness(0)_invert(1)_drop-shadow(0_1px_2px_rgba(0,0,0,0.6))]"
                         />
                       </span>

@@ -11,8 +11,8 @@ const Terms = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Terms & Conditions — Valorform"
-        description="Read Valorform's terms and conditions covering bookings, payments, cancellations and use of our coaching and testing services."
+        title={`${t("terms.title")} | Valorform`}
+        description={t("auditSeo.termsDescription")}
         path="/terms"
       />
       <Navigation />

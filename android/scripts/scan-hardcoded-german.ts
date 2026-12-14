@@ -4,7 +4,7 @@
  * Fails CI (exit 1) if a German-only location label or UI string appears in
  * the EN / PL / NL translations used by the local landing pages, or if a
  * German string is hardcoded in the local-landing source outside the
- * intentional German long-form article body (lang="de").
+ * localized long-form article body.
  *
  * Run: `bun run seo:scan-de`
  */
@@ -16,7 +16,7 @@ type Json = Record<string, any>;
 const LANGS = ["en", "pl", "nl"] as const;
 
 /** Namespaces of the locale files that back the local landing routes. */
-const NAMESPACES = ["localLanding", "footer.localOffers"];
+const NAMESPACES = ["localLanding", "footer.localOffers", "auditSeo"];
 
 /**
  * German-only strings. "München" alone is deliberately NOT listed: it is the
@@ -39,10 +39,9 @@ const GERMAN_MARKERS = [
 
 /**
  * Source files that render locale-aware local landing routes.
- * `src/pages/PersonalTrainerMunich.tsx` is intentionally German-only local
- * SEO copy (same rationale as the lang="de" BODY block) and is excluded.
+ * Both local landing implementations must remain localized.
  */
-const SOURCE_FILES = ["src/pages/LocalLanding.tsx"];
+const SOURCE_FILES = ["src/pages/LocalLanding.tsx", "src/pages/PersonalTrainerMunich.tsx"];
 
 
 function load(lang: string): Json {
@@ -79,7 +78,7 @@ for (const lang of LANGS) {
   }
 }
 
-/** Strip the German long-form body (BODY constant) before scanning source. */
+/** Scan complete source without exempting any visible body copy. */
 for (const file of SOURCE_FILES) {
   let src: string;
   try {
@@ -87,7 +86,7 @@ for (const file of SOURCE_FILES) {
   } catch {
     continue;
   }
-  const cleaned = src.replace(/const BODY[\s\S]*?\n};\n/, "").replace(/lang="de"/g, "");
+  const cleaned = src;
   cleaned.split("\n").forEach((line, i) => {
     // Only literal strings inside JSX/TS, ignore comments and slugs.
     if (line.trim().startsWith("*") || line.trim().startsWith("//")) return;

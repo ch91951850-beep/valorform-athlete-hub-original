@@ -60,9 +60,12 @@ for (const block of blocks) {
   }
   // Locale-prefixed scheme: alternates point at the sibling locale URLs and the
   // entry must annotate itself (self-reference) to stay reciprocal.
-  const path = loc.replace(new RegExp(`^${BASE_URL}(/(en|de|pl|nl))?`), "") || "";
+  const remainingPath = loc.replace(new RegExp(`^${BASE_URL}(/(en|de|pl|nl))?`), "") || "";
+  const path = remainingPath === "/" ? "" : remainingPath;
   for (const [, lang, href] of alts) {
-    const expected = lang === "x-default" ? `${BASE_URL}${path}` : `${BASE_URL}/${lang}${path}`;
+    const expected = lang === "x-default"
+      ? `${BASE_URL}/en${path || "/"}`
+      : `${BASE_URL}/${lang}${path || "/"}`;
     if (href !== expected) fail(`${loc} has hreflang="${lang}" pointing at ${href} (expected ${expected})`);
   }
   if (!alts.some(([, , href]) => href === loc)) fail(`${loc} does not self-reference in its hreflang set`);

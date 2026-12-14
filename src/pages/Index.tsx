@@ -53,45 +53,10 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Valorform — Personal Training Munich | Performance Coaching"
-        description="Science-based personal training & athletic testing in Munich. VO2 max, lactate, body composition, football & strength programs."
+        title={t("auditSeo.homeTitle")}
+        description={t("auditSeo.homeDescription")}
         path="/"
         jsonLd={[
-          {
-            "@context": "https://schema.org",
-            "@type": ["LocalBusiness", "HealthAndBeautyBusiness", "SportsActivityLocation"],
-            "name": "Valorform",
-            "alternateName": ["Valorform Munich", "Valorform Performance Training"],
-            "url": "https://valorform.com/",
-            "description": "Science-based personal training, performance coaching and athletic testing in Munich.",
-            "image": "https://valorform.com/favicon.png",
-            "logo": "https://valorform.com/favicon.png",
-            "priceRange": "€35–€1599",
-            "areaServed": [
-              { "@type": "City", "name": "Munich" },
-              { "@type": "AdministrativeArea", "name": "Bavaria" },
-              { "@type": "Country", "name": "Germany" }
-            ],
-            "address": {
-              "@type": "PostalAddress",
-              "addressLocality": "Munich",
-              "addressRegion": "Bavaria",
-              "addressCountry": "DE"
-            },
-            "hasMap": "https://share.google/oCF1On11JGW3eh0e8",
-            "sameAs": [
-              "https://share.google/oCF1On11JGW3eh0e8"
-            ],
-            "keywords": "personal training Munich, performance coaching Munich, VO2 max test Munich, lactate test Munich, football training Munich, athletic training, fitness coach Munich, body composition analysis, sports nutrition, science-based training",
-            "makesOffer": [
-              { "@type": "Offer", "name": "Evaluation", "price": "69", "priceCurrency": "EUR", "url": "https://valorform.com/services/evaluation" },
-              { "@type": "Offer", "name": "Lactate Test", "price": "129", "priceCurrency": "EUR", "url": "https://valorform.com/services/lactate-test" },
-              { "@type": "Offer", "name": "VO2 Max Test", "price": "149", "priceCurrency": "EUR", "url": "https://valorform.com/services/vo2-max" },
-              { "@type": "Offer", "name": "Fat Analysis", "price": "49", "priceCurrency": "EUR", "url": "https://valorform.com/services/fat-analysis" },
-              { "@type": "Offer", "name": "Football Training", "price": "65", "priceCurrency": "EUR", "url": "https://valorform.com/services/football-training" },
-              { "@type": "Offer", "name": "Nutrition Coaching", "priceCurrency": "EUR", "url": "https://valorform.com/services/nutrition" }
-            ]
-          },
           {
             "@context": "https://schema.org",
             "@type": "WebSite",
@@ -120,7 +85,7 @@ const Index = () => {
         ]}
 
       />
-      <WelcomePopup />
+      {!(window as Window & { __VALORFORM_PRERENDER__?: boolean }).__VALORFORM_PRERENDER__ && <WelcomePopup />}
       <Navigation />
       
       
@@ -146,8 +111,7 @@ const Index = () => {
                 {i > 0 ? " " : null}
                 {line}
               </span>
-            ))}<br />{t('hero.subtitle')}
-            <span className="sr-only"> — Science-Backed Personal Training and Performance Coaching in Munich (Personal Trainer München, Leistungsdiagnostik, Laktattest, VO2 max)</span>
+            ))}{" "}<br />{t('hero.subtitle')}
           </h1>
 
           <Button 
@@ -170,7 +134,7 @@ const Index = () => {
             <source srcSet="/hero-bg.webp" type="image/webp" />
             <img
               src={heroBg}
-              alt="Valorform coaching team working with athletes in Munich"
+              alt={t("auditSeo.athleteAlt")}
               loading="lazy"
               decoding="async"
               className="w-full h-full object-cover" width={1200} height={800} />

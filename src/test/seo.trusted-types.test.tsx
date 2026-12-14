@@ -14,7 +14,7 @@ describe("SEO JSON-LD and Trusted Types", () => {
     const innerHTMLSetter = vi.spyOn(Element.prototype, "innerHTML", "set");
     // Firefox also treats assigning text to a <script> as a blocked sink.
     const textSetter = vi.spyOn(Node.prototype, "textContent", "set");
-    const jsonLd = { "@context": "https://schema.org", "@type": "LocalBusiness" };
+    const jsonLd = { "@context": "https://schema.org", "@type": "WebSite", name: "Valorform" };
 
     render(
       <HelmetProvider>

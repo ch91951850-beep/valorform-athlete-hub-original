@@ -29,14 +29,14 @@
     "gymTraining": "Trening siłowy",
     "lactateTest": "Test mleczanowy",
     "nutrition": "Wyżywienie",
-    "performanceDiagnostic": "Diagno­styka wydol­ności",
-    "psychology": "Psycho­logia",
+    "performanceDiagnostic": "Diagnostyka wydolności",
+    "psychology": "Psychologia",
     "vo2Max": "VO2 Max",
     "evaluation": "Ocena"
   },
   "hero": {
-    "title": "Trening personalny oparty na nauce",
-    "subtitle": "i coaching wydajności",
+    "title": "Trening piłkarski i diagnostyka sportowa",
+    "subtitle": "w Monachium",
     "cta": "Rozpocznij"
   },
   "whoWeAre": {
@@ -59,7 +59,7 @@
       "text": "Każdy program jest zbudowany na najnowszych badaniach w naukach o sporcie i optymalizacji wydajności. Decyzje oparte na danych, nie opiniach."
     },
     "psychology": {
-      "title": "Psycho­logia",
+      "title": "Psychologia",
       "text": "Coaching mentalny budujący pewność siebie, skupienie i zwycięską mentalność. Budujemy nawyki, które przetrwają w prawdziwym życiu i uczynią cię zdyscyplinowanym."
     },
     "aboutHeading": "O Valorform — Monachium, Niemcy",
@@ -140,7 +140,7 @@
       "description": "Kompleksowa ocena twoich możliwości fizycznych i wskaźników wydolności"
     },
     "psychology": {
-      "title": "Psycho­logia",
+      "title": "Psychologia",
       "description": "Praktyczny trening mentalny na treningi i mecze. Uczysz się prostych rutyn, które dają spokój, skupienie i pewność siebie."
     },
     "vo2Max": {
@@ -356,7 +356,7 @@
       "pack1": "1 Pakiet",
       "pack2": "2 Pakiety",
       "pack3": "3 Pakiety (Kompletny)",
-      "performanceDiagnostic": "Diagno­styka wydaj­ności",
+      "performanceDiagnostic": "Diagnostyka wydajności",
       "trainingProgram": "Program treningowy",
       "everythingIn1": "Wszystko z 1 Pakietu",
       "nutritionGuidance": "Doradztwo wyżywieniowe",
@@ -368,7 +368,7 @@
     "assessmentsTestingSubtitle": "Indywidualne oceny i testy wydolnościowe na poziomie laboratoryjnym.",
     "athleticIndividualCoaching": "Indywidualny trening atletyczny",
     "athleticIndividualCoachingSubtitle": "Atletyczna wydolność niezależna od dyscypliny — szybkość, moc, zwinność, kondycja.",
-    "coachingIntro": "Wybierz opcję coachingu najlepiej dopasowaną do Twoich celów. Indywi­dualny trening piłkar­ski i atletyczny odbywają się w Monachium (stacjonarnie). Programy dla Entuzjastów Fitness i Elitarnych Sportowców są dostępne stacjonarnie w Monachium lub w pełni online na całym świecie.",
+    "coachingIntro": "Wybierz opcję coachingu najlepiej dopasowaną do Twoich celów. Indywidualny trening piłkarski i atletyczny odbywają się w Monachium (stacjonarnie). Programy dla Entuzjastów Fitness i Elitarnych Sportowców są dostępne stacjonarnie w Monachium lub w pełni online na całym świecie.",
     "athleticSolo": "Solo Sportowiec",
     "athleticDual": "Dual Force (2 sportowców)",
     "athleticTrio": "Elite Trio (3 sportowców)",
@@ -392,7 +392,7 @@
         "audience": "Dla każdego, kto chce poznać dokładny punkt wyjścia składu ciała."
       },
       "evaluation": {
-        "name": "Ocena wydol­ności",
+        "name": "Ocena wydolności",
         "audience": "Dla nowych klientów — wyznacza kierunek treningu i cele."
       },
       "fatAnalysis": {
@@ -412,7 +412,7 @@
         "audience": "Dla biegaczy/kolarzy chcących profil progu mleczanowego."
       },
       "perfDiag": {
-        "name": "Diagno­styka wydol­ności",
+        "name": "Diagnostyka wydolności",
         "audience": "Dla sportowców identyfikujących czynniki limitujące i kolejne kroki."
       }
     },
@@ -442,7 +442,7 @@
       "trainingPlusOne": "Trening + Jeden",
       "trainingPlusOneDesc": "Połącz trening z wyżywieniem lub psychologią dla lepszego rozwoju wydajności.",
       "completePackage": "Kompletny Pakiet",
-      "completePackageDesc": "Całkowity rozwój: Trening, Wyżywienie i Psycho­logia dla maksymalnych wyników.",
+      "completePackageDesc": "Całkowity rozwój: Trening, Wyżywienie i Psychologia dla maksymalnych wyników.",
       "weeklyCheckups": "Comiesięczne 30-min check-upy",
       "loadAdjustments": "Dostosowania obciążenia treningowego",
       "dualTracking": "Podwójne śledzenie postępów",
@@ -476,7 +476,7 @@
       "twoComponents": "Dwa komponenty",
       "twoComponentsDesc": "Połącz dowolne dwa: Trening, Wyżywienie lub Psychologię. 2 sesje osobiste tygodniowo dla kompleksowego podwójnego rozwoju.",
       "completePackage": "Kompletny pakiet",
-      "completePackageDesc": "Całkowity rozwój elitarny: Trening, Wyżywienie i Psycho­logia. 3 sesje osobiste tygodniowo dla maksymalnej przewagi konkurencyjnej.",
+      "completePackageDesc": "Całkowity rozwój elitarny: Trening, Wyżywienie i Psychologia. 3 sesje osobiste tygodniowo dla maksymalnej przewagi konkurencyjnej.",
       "completeElitePackage": "Kompletny pakiet elitarny",
       "completeElitePackageDesc": "Maksymalny rozwój elitarny we wszystkich trzech komponentach. 6 sesji osobistych tygodniowo dla niezrównanej transformacji i szczytowej wydajności.",
       "premiumSingleDesc": "Wybierz Trening, Wyżywienie lub Psychologię. 2 sesje osobiste tygodniowo dla przyspieszonego postępu i intensywnego rozwoju.",
@@ -561,7 +561,7 @@
   "servicePages": {
     "whatItIs": "Co jest",
     "benefitsInSport": "Korzyści w sporcie",
-    "performanceImpact": "Wpływ na wydaj­ność",
+    "performanceImpact": "Wpływ na wydajność",
     "pricing": "Cennik",
     "addToCart": "Dodaj do koszyka",
     "wantRegularTracking": "Chcesz regularnego śledzenia składu ciała?",
@@ -1085,7 +1085,7 @@
     "6months": "6 Miesięcy",
     "12months": "12 Miesięcy",
     "components": "Komponenty do uwzględnienia",
-    "componentsPlaceholder": "np. Trening piłkarski, Trening siłowy, Wyżywienie, Psycho­logia",
+    "componentsPlaceholder": "np. Trening piłkarski, Trening siłowy, Wyżywienie, Psychologia",
     "goals": "Cele treningowe",
     "goalsPlaceholder": "Co chcesz osiągnąć dzięki periodyzowanemu planowi treningowemu?",
     "cancel": "Anuluj",
@@ -1190,11 +1190,11 @@
     "howMuchCost": "Ile to kosztuje?",
     "tellFootball": "Opowiedz mi o treningu piłkarskim",
     "pricingResponse": "Oferujemy różne plany cenowe:\n\n**Plany dla entuzjastów fitnessu:**\n- 1 miesiąc: 280–560 zł\n- 3 miesiące: 756–1.600 zł\n- 6 miesięcy: 1.382–2.938 zł\n- 12 miesięcy: 2.678–5.184 zł\n\n**Trening piłkarski:**\n- Pojedyncza sesja: 151 zł\n- Plany miesięczne: różne\n\n**Plany dla elit:**\n- Od 648 zł/miesiąc\n\n**Usługi indywidualne:**\n- Analiza tkanki tłuszczowej: Za darmo\n- Ewaluacja: 86 zł\n- Test mleczanowy: 432 zł\n- Test VO2 Max: 432 zł\n- Kombo Mleczan + VO2 Max: 648 zł\n- Trening wydolnościowy: 108 zł\n\nChcesz więcej szczegółów o konkretnym planie?",
-    "plansResponse": "Mamy trzy główne kategorie treningowe:\n\n**1. Entuzjasta fitnessu** – Dla tych, którzy chcą się poprawić, ale nie są w pełni zaangażowani. Wybierz 1–3 pakiety (Trening, Odżywianie, Psycho­logia)\n\n**2. Elitarny sportowiec** – Dla w pełni zaangażowanych osób chcących szczegółowych zmian i maksymalnych wyników\n\n**3. Trening piłkarski** – Trening sportowy z 45-minutowymi sesjami, wybierz 1–8 obszarów (Szybkość, Zwinność, Kondycja, Siła, Umiejętności, Taktyka, Inteligencja gry, Mobilność)\n\n**4. Trening zespołowy** – Sesje grupowe dla drużyn\n\nKtóra kategoria interesuje Cię najbardziej?",
-    "servicesResponse": "Nasze kompleksowe usługi obejmują:\n\n**Testy i analizy:**\n- Diagno­styka wydol­nościowa – Testy naukowe\n- Analiza tkanki tłuszczowej – Pomiar % tkanki tłuszczowej\n- Test mleczanowy – Pomiar progu anaerobowego\n- Test VO2 Max – Ocena wydol­ności tlenowej\n\n**Trening:**\n- Trening siłowy – Siła i hipertrofia\n- Trening piłkarski – Sesje sportowe\n- Trening prywatny – Coaching 1 na 1\n- Trening zespołowy – Sesje grupowe\n\n**Usługi wsparcia:**\n- Odżywianie – Spersonalizowane plany wyżywieniowe\n- Psycho­logia – Wsparcie mentalne\n\nKtóra usługa Cię interesuje?",
+    "plansResponse": "Mamy trzy główne kategorie treningowe:\n\n**1. Entuzjasta fitnessu** – Dla tych, którzy chcą się poprawić, ale nie są w pełni zaangażowani. Wybierz 1–3 pakiety (Trening, Odżywianie, Psychologia)\n\n**2. Elitarny sportowiec** – Dla w pełni zaangażowanych osób chcących szczegółowych zmian i maksymalnych wyników\n\n**3. Trening piłkarski** – Trening sportowy z 45-minutowymi sesjami, wybierz 1–8 obszarów (Szybkość, Zwinność, Kondycja, Siła, Umiejętności, Taktyka, Inteligencja gry, Mobilność)\n\n**4. Trening zespołowy** – Sesje grupowe dla drużyn\n\nKtóra kategoria interesuje Cię najbardziej?",
+    "servicesResponse": "Nasze kompleksowe usługi obejmują:\n\n**Testy i analizy:**\n- Diagnostyka wydolnościowa – Testy naukowe\n- Analiza tkanki tłuszczowej – Pomiar % tkanki tłuszczowej\n- Test mleczanowy – Pomiar progu anaerobowego\n- Test VO2 Max – Ocena wydolności tlenowej\n\n**Trening:**\n- Trening siłowy – Siła i hipertrofia\n- Trening piłkarski – Sesje sportowe\n- Trening prywatny – Coaching 1 na 1\n- Trening zespołowy – Sesje grupowe\n\n**Usługi wsparcia:**\n- Odżywianie – Spersonalizowane plany wyżywieniowe\n- Psychologia – Wsparcie mentalne\n\nKtóra usługa Cię interesuje?",
     "footballResponse": "Nasz trening piłkarski jest specjalnie zaprojektowany dla piłkarzy:\n\n- **Czas trwania:** 45-minutowe sesje\n- **Częstotliwość:** Raz w tygodniu na pakiet\n- **Obszary:** Wybierz 1–8 obszarów: Szybkość, Zwinność, Kondycja, Siła, Umiejętności, Taktyka, Inteligencja gry i Mobilność\n- **Ceny:** Od 346 zł (1 pakiet) do 2.282 zł (8 pakietów) miesięcznie\n\nKażdy pakiet to 1 sesja, którą należy wykorzystać w ciągu miesiąca. Cały trening jest dostosowany do poprawy Twojej gry na boisku.\n\nZainteresowany treningiem piłkarskim?",
     "eliteResponse": "Plany dla elitarnych sportowców są dla w pełni zaangażowanych osób, które chcą:\n\n- Szczegółową analizę wydajności\n- Spersonalizowane programy treningowe\n- Zaawansowane planowanie żywienia\n- Coaching mentalny\n- Regularne śledzenie postępów\n- Priorytetowe wsparcie\n\nTe plany są wysoce spersonalizowane na podstawie Twoich celów, sportu i poziomu zaangażowania. Chcesz omówić swoje konkretne potrzeby?",
-    "fitnessResponse": "Plany dla entuzjastów fitnessu są idealne dla początkujących lub osób chcących ustrukturyzowanego treningu:\n\n**Wybierz pakiety:**\n- 1-Pakiet: Trening LUB Odżywianie LUB Psycho­logia\n- 2-Pakiet: Dowolne dwa z powyższych\n- 3-Pakiet: Wszystkie trzy połączone\n\n**Okresy:** 1, 3, 6 lub 12 miesięcy\n\nTo elastyczne podejście pozwala skupić się na tym, co najważniejsze, zachowując przystępność cenową. Gotowy, żeby zacząć?",
+    "fitnessResponse": "Plany dla entuzjastów fitnessu są idealne dla początkujących lub osób chcących ustrukturyzowanego treningu:\n\n**Wybierz pakiety:**\n- 1-Pakiet: Trening LUB Odżywianie LUB Psychologia\n- 2-Pakiet: Dowolne dwa z powyższych\n- 3-Pakiet: Wszystkie trzy połączone\n\n**Okresy:** 1, 3, 6 lub 12 miesięcy\n\nTo elastyczne podejście pozwala skupić się na tym, co najważniejsze, zachowując przystępność cenową. Gotowy, żeby zacząć?",
     "contactResponse": "Aby uzyskać spersonalizowaną pomoc, odwiedź naszą sekcję Kontakt na dole każdej strony. Mamy dedykowane formularze dla:\n\n- Entuzjastów fitnessu\n- Elitarnych sportowców\n- Piłkarzy\n\nMożesz też napisać do nas na: inquiryvalorform.com\n\nCzy mogę Ci jeszcze w czymś pomóc przed bezpośrednim kontaktem?",
     "howItWorksResponse": "Rozpoczęcie jest proste:\n\n1. **Wybierz plan** – Przeglądaj nasze opcje Fitness, Elite lub Trening piłkarski\n2. **Wybierz opcje** – Określ swoje obszary treningowe i okres\n3. **Dodaj do koszyka** – Sprawdź swój wybór\n4. **Zakończ zakup** – Skorzystaj z naszych bezpiecznych opcji płatności\n5. **Zacznij** – Skontaktujemy się z Tobą, aby zaplanować pierwszą sesję\n\nPotrzebujesz pomocy w wyborze odpowiedniego planu? Mogę Cię poprowadzić!",
     "defaultResponse": "Oto, co mogę zrobić od razu:\n\n• Zarekomendować plan dopasowany do Twojego celu\n• Wyjaśnić ceny, sesje i zasady\n• Przeprowadzić Cię przez rezerwację, płatność lub konto\n\nPodaj kilka szczegółów, a zajmę się resztą. Sprawy konta: inquiry@valorform.com."
@@ -1368,7 +1368,7 @@
     "gymTraining": "Trening siłowy",
     "nutritionConsultation": "Konsultacja wyżywieniowa",
     "psychologySession": "Sesja psychologiczna",
-    "performanceDiagnostic": "Diagno­styka wydol­ności",
+    "performanceDiagnostic": "Diagnostyka wydolności",
     "footballTraining": "Trening piłkarski",
     "lactateTest": "Test mleczanowy",
     "vo2Max": "Test VO2 Max",
@@ -1408,9 +1408,9 @@
       "progressNotes": "Notatki postępów i śledzenie",
       "loadDietMods": "Modyfikacje obciążeń i diety",
       "personalizedProgram": "Spersonalizowany program treningowy",
-      "trainingNutritionOrPsych": "Trening + Dieta LUB Psycho­logia",
+      "trainingNutritionOrPsych": "Trening + Dieta LUB Psychologia",
       "dualTracking": "Podwójne śledzenie postępów",
-      "trainingNutritionPsych": "Trening + Dieta + Psycho­logia",
+      "trainingNutritionPsych": "Trening + Dieta + Psychologia",
       "completeHolistic": "Całościowy rozwój holistyczny"
     },
     "elite": {
@@ -1491,7 +1491,7 @@
       ]
     },
     "evaluation": {
-      "heading": "Ocena wydol­ności",
+      "heading": "Ocena wydolności",
       "bullets": [
         "Ocena treningu i wydolności",
         "Skryning ruchowy",
@@ -1550,7 +1550,7 @@
       ]
     },
     "performance-diagnostic": {
-      "heading": "Diagno­styka wydol­ności",
+      "heading": "Diagnostyka wydolności",
       "bullets": [
         "Skryning wydolności sportowej",
         "Identyfikacja czynników limitujących",
@@ -1611,7 +1611,7 @@
       "description": "Porównaj plany coachingowe Valorform: indywidualny coaching piłkarski i atletyczny w Monachium oraz pakiety dla entuzjastów fitnessu i elitarnych sportowców — stacjonarnie i online."
     },
     "vo2max": {
-      "title": "Test VO2max — Ocena wydol­ności tlenowej | Valorform",
+      "title": "Test VO2max — Ocena wydolności tlenowej | Valorform",
       "description": "Zmierz swoje VO2max i wydolność tlenową z precyzyjnymi testami w Monachium. Spersonalizowana analiza wytrzymałości dla sportowców i pasjonatów fitnessu."
     },
     "lactate": {
@@ -1619,11 +1619,11 @@
       "description": "Określ swój próg mleczanowy i spersonalizowane strefy treningowe dzięki testom opartym na nauce o sporcie w Monachium."
     },
     "perfDiag": {
-      "title": "Diagno­styka wydol­nościowa — Profilowanie sportowca | Valorform",
+      "title": "Diagnostyka wydolnościowa — Profilowanie sportowca | Valorform",
       "description": "Kompleksowa diagnostyka wydolnościowa: siła, moc i parametry kondycyjne, dostępna w Monachium."
     },
     "perfAssess": {
-      "title": "Ocena wydol­ności — Monachium | Valorform",
+      "title": "Ocena wydolności — Monachium | Valorform",
       "description": "Pełna ocena wydolności obejmująca jakość ruchu, siłę i bazę kondycyjną dla sportowców i aktywnych dorosłych."
     },
     "fatAnalysis": {
@@ -1804,7 +1804,7 @@
       ]
     },
     "evaluation": {
-      "heading": "Ocena wydol­ności — Nasz proces",
+      "heading": "Ocena wydolności — Nasz proces",
       "sub": "Obiektywna ocena wydolności sportowej w Monachium — testy, analiza i indywidualne rekomendacje w jednej sesji.",
       "srOnly": "Nasza ocena wydolności sportowej w Monachium mierzy szybkość, siłę, zwinność, wytrzymałość, moc i jakość ruchu poprzez obiektywne testy wydolnościowe. Każda ocena zawiera szczegółową konsultację wyników i indywidualne rekomendacje, aby sportowcy efektywnie poprawiali swoje wyniki.",
       "items": [
@@ -1959,8 +1959,8 @@
       ]
     },
     "performanceDiagnostic": {
-      "heading": "Diagno­styka wydol­nościowa — Nasz proces",
-      "sub": "Diagno­styka wydol­nościowa na poziomie laboratoryjnym w Monachium — testy VO₂max i mleczanowe przełożone na praktyczny plan treningu wytrzymałościowego.",
+      "heading": "Diagnostyka wydolnościowa — Nasz proces",
+      "sub": "Diagnostyka wydolnościowa na poziomie laboratoryjnym w Monachium — testy VO₂max i mleczanowe przełożone na praktyczny plan treningu wytrzymałościowego.",
       "srOnly": "Nasza diagnostyka wydolnościowa w Monachium obejmuje testy VO₂max i mleczanowe na poziomie laboratoryjnym, aby określić wydolność wytrzymałościową i indywidualne strefy treningowe. Każda diagnostyka kończy się szczegółową konsultacją wyjaśniającą wyniki i sposób ich zastosowania w przyszłym treningu wytrzymałościowym.",
       "items": [
         {
@@ -1987,7 +1987,7 @@
     },
     "psychology": {
       "heading": "4 filary coachingu psychologii sportu",
-      "sub": "Psycho­logia sportu w Monachium oparta na ocenie, umiejętnościach mentalnych, rutynach startowych i refleksji — mentalna strona wydolności trenowana jak fizyczna.",
+      "sub": "Psychologia sportu w Monachium oparta na ocenie, umiejętnościach mentalnych, rutynach startowych i refleksji — mentalna strona wydolności trenowana jak fizyczna.",
       "items": [
         {
           "label": "Krok 1",
@@ -3015,5 +3015,132 @@
         ]
       }
     }
+  },
+  "auditSeo": {
+  "homeTitle": "Trening piłkarski i diagnostyka Monachium | Valorform",
+  "homeDescription": "Indywidualny trening piłkarski i diagnostyka sportowa w Monachium. VO2 max, test mleczanowy, trening siłowy i żywienie dla sportowców amatorów.",
+  "athleteAlt": "Sportowiec podczas treningu z Valorform w Monachium",
+  "privacyTitle": "Polityka prywatności",
+  "privacyDescription": "Jak Valorform przetwarza dane kontaktowe, konta, rezerwacje, dane zdrowotne, płatności i analizy witryny.",
+  "imprintDescription": "Informacje o firmie i dane kontaktowe Valorform w Haar-Ottendichl koło Monachium.",
+  "termsDescription": "Warunki treningów, diagnostyki, rezerwacji, płatności i anulowania usług Valorform.",
+  "cookiesDescription": "Pliki cookie, pamięć przeglądarki i analityka Valorform oraz zarządzanie ustawieniami.",
+  "trainerTitle": "Trener personalny Monachium | Valorform",
+  "trainerDescription": "Trening personalny oparty na nauce w Monachium: siła, wytrzymałość, diagnostyka sportowa i indywidualne wsparcie.",
+  "trainerH1": "Trening personalny w Monachium",
+  "trainerLocation": "Monachium",
+  "localBodies": {
+    "truderingDiagnostics": [
+      "Diagnostyka sportowa dla osób z Trudering zaczyna się od historii treningów i celów. VO2 max, progi mleczanowe i skład ciała pomagają określić potrzebne zmiany. Przed sesją wyjaśniamy przebieg każdego badania.",
+      "Stopniowany test mleczanowy wyznacza próg tlenowy i beztlenowy. W połączeniu z tętnem i tempem wyniki pozwalają rozróżniać spokojny trening, wysiłek ciągły i intensywne interwały bez polegania na ogólnych wzorach.",
+      "Po badaniu omawiamy wyniki i priorytety treningowe. Raport stanowi punkt odniesienia do kolejnych pomiarów. Wspieramy początkujących, miłośników aktywności i sportowców amatorów po polsku, niemiecku, angielsku i niderlandzku."
+    ],
+    "vo2Riem": [
+      "Test VO2 max mierzy ilość tlenu wykorzystywaną podczas intensywnego wysiłku. Dla sportowców z Riem i okolic Monachium bezpośrednia analiza gazów oddechowych daje pełniejszy obraz wydolności niż szacunek zegarka.",
+      "Podczas stopniowo trudniejszego testu na bieżni lub rowerze pomiary oddechowe pomagają określić wydolność tlenową i progi wentylacyjne. Przygotowanie, przebieg i odpowiedniość testu omawiamy przed wizytą.",
+      "Omawiamy wyniki i przekładamy je na zalecenia treningowe. Strefy tętna i tempa pomagają planować wytrzymałość, interwały oraz regenerację. Kolejny test może pokazać mierzalne postępy."
+    ],
+    "trainerEast": [
+      "Trening personalny w Monachium łączy siłę, wytrzymałość i regenerację wokół twoich celów. Pracujemy z miłośnikami aktywności i sportowcami amatorami z Trudering, Riem i okolic. W odpowiednich przypadkach dostępne jest prowadzenie online.",
+      "Zaczynamy od historii treningów, ruchu i aktualnej kondycji. W razie potrzeby analiza składu ciała, test mleczanowy lub VO2 max dostarczają dodatkowych danych. Program ustala priorytety siłowe, kondycyjne i techniczne.",
+      "Regularne rozmowy pomagają dopasować program do postępów i planu dnia. Prowadzenie jest dostępne po polsku, niemiecku, angielsku i niderlandzku. Aktualne opcje znajdziesz na stronach usług; skontaktuj się z nami, aby omówić odpowiedni trening."
+    ]
   }
+},
+  "privacy": {
+  "sections": [
+    {
+      "title": "Administrator i kontakt",
+      "text": "Philip Owczarek, Valorform, Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, Niemcy. E-mail: inquiry@valorform.com. Telefon: +491781705249. Skontaktuj się z nami w sprawie danych lub korzystania ze swoich praw."
+    },
+    {
+      "title": "Zapytania, konta i prowadzenie",
+      "text": "Przy kontakcie, rejestracji lub rezerwacji przetwarzamy podane dane, informacje o koncie, wybór usług i rezerwacje, aby odpowiedzieć i wykonać usługę. Ankiety, postępy i raporty mogą zawierać dane zdrowotne. Podawaj tylko informacje potrzebne do prowadzenia; wrażliwe dane zdrowotne wymagają wyraźnej zgody lub innej właściwej podstawy prawnej. Lovable Cloud przechowuje dane aplikacji i pliki. Przesłane zdjęcie profilowe może być publicznie dostępne."
+    },
+    {
+      "title": "Płatności i wiadomości",
+      "text": "Stripe obsługuje płatności i otrzymuje niezbędne dane kontaktowe, zamówienia i płatności. Nie otrzymujemy pełnego numeru karty. Resend wysyła potwierdzenia, wiadomości o rezerwacjach, zakupach i newsletterze, otrzymując adres odbiorcy i treść. Zapis do newslettera wymaga potwierdzenia; zgodę możesz wycofać przez link zarządzania lub wypisania."
+    },
+    {
+      "title": "Pamięć przeglądarki i usługi Google",
+      "text": "Przeglądarka zapisuje język, walutę, koszyk, preferencje zgody i informacje logowania. Google Analytics 4 mierzy korzystanie z witryny po zgodzie na analitykę. Google Tag Manager ładuje znaczniki marketingowe po zgodzie marketingowej; Google otrzymuje wysyłane przez nie informacje. Logowanie przez Google udostępnia informacje o tożsamości konta Google i naszej usłudze logowania, a nie treść Gmaila."
+    },
+    {
+      "title": "Hosting i statystyki odwiedzin",
+      "text": "Dostawca hostingu ustawia jeden ściśle niezbędny plik cookie. Zapewnia on, że wszystkie ładowane strony pochodzą z tej samej wersji witryny. Nie zawiera informacji o tobie i wygasa w ciągu 7 dni. Liczymy podstawowe statystyki każdego odwiedzającego niezależnie od wyboru w banerze: odwiedzone strony, czas, szybkość i błędy. Nie wymaga to plików cookie i nie identyfikuje ciebie. Analityka Lovable nie zapisuje nic na urządzeniu, nie przechowuje adresów IP i nie identyfikuje odwiedzających. Rejestruje strony, źródła odwiedzin, kraj, przeglądarkę, system, urządzenie, czas, szybkość i błędy. Kliknięcia i inne działania są rejestrowane dopiero po zgodzie na analitykę; sygnał Global Privacy Control blokuje rejestrowanie działań. Szczegółowe dane są przechowywane przez 90 dni, a podsumowania dzienne przez rok. Lovable zbiera te dane dla nas."
+    },
+    {
+      "title": "Mapy i inne połączenia",
+      "text": "Osadzona mapa OpenStreetMap otrzymuje adres IP i informacje żądania przeglądarki podczas ładowania. Otwarcie Google Maps lub linków społecznościowych udostępnia informacje danemu dostawcy. Przy adresach bez prefiksu języka ipapi.co otrzymuje adres IP w celu określenia kraju i języka. Zapytania o kursy walut trafiają do exchangerate-api.com."
+    },
+    {
+      "title": "Cele, przechowywanie i prawa",
+      "text": "Dane zapytań i usług przetwarzamy w celu przygotowania lub wykonania umowy, dane księgowe w celu spełnienia obowiązków prawnych, opcjonalny newsletter i analitykę na podstawie zgody, a niezbędne działania bezpieczeństwa dla uzasadnionych interesów. Dane przechowujemy tylko tak długo, jak wymagają cel i przepisy; poproś o okresy dotyczące twoich dokumentów. Dostawcy mogą przetwarzać dane poza EOG; obowiązują odpowiednie zabezpieczenia transferów i warunki dostawców. Możesz żądać dostępu, poprawienia, usunięcia, ograniczenia lub przeniesienia danych, w odpowiednich przypadkach wnieść sprzeciw i wycofać zgodę na przyszłość. Możesz złożyć skargę do właściwego organu ochrony danych, w tym organu bawarskiego."
+    }
+  ],
+  "providerLink": "Polityka prywatności Lovable"
+},
+  "auditPages": {
+  "request": "Dostępne na zapytanie",
+  "quote": "Poproś o ofertę",
+  "who": "Dla kogo jest ten program",
+  "eliteIntro": "Indywidualne prowadzenie sportowców amatorów w Monachium lub online.",
+  "fitnessIntro": "Buduj trwałe nawyki ruchu i zdrowia z indywidualnym wsparciem.",
+  "eliteBody": "Planujemy trening według dyscypliny, kalendarza zawodów i regeneracji. Skontaktuj się, aby omówić odpowiedni program.",
+  "fitnessBody": "Dostosowujemy trening do celów, doświadczenia i planu dnia. Skontaktuj się, aby omówić odpowiedni program.",
+  "eliteAudience": [
+    "Ambitni sportowcy amatorzy",
+    "Osoby przygotowujące się do zawodów",
+    "Osoby szukające mierzalnych postępów",
+    "Sportowcy gotowi do regularnego treningu"
+  ],
+  "fitnessAudience": [
+    "Początkujący rozpoczynający aktywność",
+    "Osoby wracające do ćwiczeń",
+    "Miłośnicy aktywności budujący trwałe nawyki",
+    "Osoby potrzebujące wskazówek i wsparcia"
+  ],
+  "guideTitle": "Poradnik VO2 max: test Coopera i trening | Valorform",
+  "guideH1": "VO2 max: test Coopera, obliczenia i trening",
+  "guideDescription": "Poznaj VO2 max, 12-minutowy test Coopera, wartości referencyjne i praktyczny trening wytrzymałości.",
+  "guideIntro": "Zrozum różnicę między bezpośrednim pomiarem oddechowym a oszacowaniem terenowym i wykorzystaj wyniki w treningu.",
+  "sections": [
+    [
+      "Czym jest VO2 max?",
+      "VO2 max to maksymalna ilość tlenu wykorzystywana przez organizm na kilogram masy ciała i minutę podczas intensywnego wysiłku. Odzwierciedla współpracę płuc, serca, krwi i mięśni."
+    ],
+    [
+      "Pomiar laboratoryjny i oszacowanie terenowe",
+      "Stopniowany test na bieżni lub rowerze z analizą gazów oddechowych mierzy wydolność bezpośrednio. Bieg Coopera szacuje ją na podstawie dystansu. Metody nie są zamienne; oszacowanie terenowe nie mierzy progów wentylacyjnych."
+    ],
+    [
+      "Jak wykonać test Coopera",
+      "Rozgrzewaj się przez 10–15 minut. Na płaskiej, zmierzonej trasie pokonaj jak największy możliwy dystans w dokładnie 12 minut. Zapisz metry i użyj wzoru. Wykonuj maksymalny test tylko wtedy, gdy pozwalają na to zdrowie i doświadczenie."
+    ],
+    [
+      "Jak poprawiać wydolność tlenową",
+      "Łącz regularny spokojny trening wytrzymałości z odpowiednio zaplanowanymi interwałami, siłą i regeneracją. Zwiększaj obciążenie stopniowo według doświadczenia. Postęp jest indywidualny; korzystaj z powtórnych pomiarów zamiast obietnic stałej poprawy."
+    ]
+  ],
+  "formula": "Oszacowanie Coopera: VO2 max (ml/kg/min) = (dystans w metrach − 504,9) / 44,73",
+  "example": "Przykład: 2800 m daje około 51,3 ml/kg/min. To oszacowanie, a nie wynik laboratoryjny.",
+  "tableTitle": "Wartości referencyjne dystansu Coopera",
+  "table": [
+    "Grupa",
+    "Bardzo dobry",
+    "Dobry",
+    "Średni",
+    "Niski"
+  ],
+  "men": "Mężczyźni",
+  "women": "Kobiety",
+  "guideCta": "Zmierz VO2 max w Monachium",
+  "guideCtaBody": "Bezpośredni test zapewnia pomiar wydolności tlenowej i indywidualne zalecenia treningowe."
+},
+  "businessHours": {
+  "title": "Godziny otwarcia",
+  "weekday": "Poniedziałek–piątek: 07:00–21:00",
+  "saturday": "Sobota: 08:00–16:00",
+  "appointment": "Wizyty wyłącznie po umówieniu terminu."
+}
 }

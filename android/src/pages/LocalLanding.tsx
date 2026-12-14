@@ -8,19 +8,7 @@ import { Link } from "react-router-dom";
 import { ServiceFaq } from "@/components/ServiceFaq";
 import { useTranslation } from "react-i18next";
 
-/**
- * Local landing pages.
- *
- * Everything the crawler and the user *see as a label* — title, meta
- * description, OG/Twitter tags (via <SEO>), H1, intro, breadcrumb, CTA
- * buttons, FAQ and the location name itself — comes from i18n
- * (`localLanding.*`), so no German string such as "München Ost" leaks into
- * EN / PL / NL.
- *
- * The long-form article body below is intentionally German-only local SEO
- * copy targeting Munich neighbourhood queries; it is keyed per slug and is
- * excluded from the hardcoded-German audit (see src/test/localLanding.i18n.test.ts).
- */
+/** Local landing pages: all visible copy and metadata use the selected locale. */
 export type LocalSlug =
   | "leistungsdiagnostik-trudering"
   | "vo2max-test-riem"
@@ -60,41 +48,19 @@ export const MAIN_SERVICES = [
 ] as const;
 
 
-const BODY: Record<LocalSlug, string[]> = {
-  "leistungsdiagnostik-trudering": [
-    "Trudering ist einer der aktivsten Stadtteile im Münchner Osten: Läufer trainieren im Truderinger Wald, Amateurfußballer bei den lokalen Vereinen, und viele Berufstätige suchen einen wissenschaftlichen Zugang zu ihrem Training. Genau hier setzt unsere Leistungsdiagnostik an. In einem einzigen Termin messen wir deine maximale Sauerstoffaufnahme (VO2max), deine Laktatschwellen und deine Körperzusammensetzung — und übersetzen die Daten in konkrete, individuelle Trainingsbereiche.",
-    "Unser Laktatstufentest auf dem Laufband oder Ergometer definiert deine aerobe Schwelle (LT1) und anaerobe Schwelle (LT2). Damit weißt du genau, in welcher Herzfrequenz du Grundlage trainierst, wo dein Tempodauerlauf beginnt und wann du in den Bereich hoher Ermüdung wechselst. Für Läufer aus Trudering, Riem und Waldtrudering bedeutet das: keine verschwendeten Läufe mehr, sondern jeder Kilometer mit klarem Ziel.",
-    "Der VO2max-Test misst deine maximale aerobe Kapazität — den wichtigsten Einzelmarker für Ausdauerleistung. Wir kombinieren die Ergebnisse mit einer Körperzusammensetzungsanalyse (Fettmasse, Muskelmasse, Wasseranteil), sodass du eine vollständige physiologische Momentaufnahme bekommst. Amateurfußballer aus dem Münchner Osten nutzen die Daten, um ihre Ausdauer gezielt für 90-Minuten-Spiele aufzubauen.",
-    "Nach der Diagnostik erhältst du eine ausführliche Auswertung inklusive Herzfrequenzzonen, Pace-Zonen und einem individuellen Trainingsplan. Auf Wunsch begleitet dich unser Coaching-Team in den folgenden Wochen — als Personal Trainer in München-Ost oder online mit periodisierten Trainingsplänen. Alle drei bis vier Monate empfehlen wir einen Retest, um deine Fortschritte objektiv zu messen und die Zonen neu zu justieren.",
-    "Wir arbeiten mehrsprachig (Deutsch, Englisch, Polnisch, Niederländisch) und betreuen sowohl Einsteiger, die zum ersten Mal einen strukturierten Trainingsplan brauchen, als auch ambitionierte Amateurathleten, die bei Halbmarathons, Triathlons oder in der Kreisliga eine neue Bestleistung anstreben.",
-  ],
-  "vo2max-test-riem": [
-    "Die maximale Sauerstoffaufnahme (VO2max) ist der aussagekräftigste Einzelmarker deiner aeroben Leistungsfähigkeit. Sie zeigt, wie viel Sauerstoff deine Muskulatur unter maximaler Belastung verwerten kann — und ist damit der stärkste Prädiktor für deine Ausdauerleistung im Halbmarathon, Marathon, Radrennen oder 90-minütigen Fußballspiel. In unserem Studio nahe der Messestadt Riem messen wir VO2max direkt per Atemgasanalyse, statt sie zu schätzen.",
-    "Der Test läuft als stufenförmiges Ausbelastungsprotokoll auf Laufband oder Ergometer. Alle 3–4 Minuten steigt die Intensität, während eine Metabolic-Cart deine Sauerstoffaufnahme und CO2-Abgabe atemzugweise misst. Am Ende erhältst du deinen exakten VO2max-Wert in ml/kg/min sowie deine ventilatorischen Schwellen (VT1 und VT2), die deine Grundlagen- und Schwellenzonen definieren.",
-    "Für Läufer aus Riem, Trudering, Neuperlach und dem gesamten Münchner Osten heißt das: Du weißt endlich, mit welcher Pace du wirklich Grundlage trainierst, wo dein Tempolauf beginnt und in welchem Bereich Intervalle den maximalen VO2max-Anreiz setzen. Amateurfußballer profitieren, weil sie ihre Ausdauer gezielt an die metabolischen Anforderungen eines Spiels anpassen können.",
-    "Ein einzelner Test dauert etwa 45–60 Minuten inklusive Warm-up, Messung und ausführlichem Debriefing. Du gehst mit einem personalisierten Zonenplan (Herzfrequenz und Pace), einem PDF-Report und konkreten Trainingsempfehlungen nach Hause. Auf Wunsch integrieren wir den Test in ein längerfristiges Coaching-Programm mit Retests alle 8–12 Wochen.",
-    "Studien zeigen, dass gezieltes Intervalltraining bei 90–95 % HFmax in Kombination mit hohem Grundlagenvolumen den VO2max-Wert bei Freizeitsportlern in 8–12 Wochen um 10–20 % steigern kann. Genau dieses Prinzip integrieren wir in jeden Plan — mit individuell getesteten Zonen statt geschätzten Formelwerten.",
-  ],
-  "personal-trainer-muenchen-ost": [
-    "Im Münchner Osten — von Trudering über Riem, Bogenhausen und Berg am Laim bis Neuperlach — leben viele ambitionierte Freizeitsportler, Amateurfußballer und Läufer, die mehr wollen als generische Fitnessstudios. Sie suchen einen Personal Trainer, der versteht, wie Ausdauer, Kraft und Regeneration ineinandergreifen — und der jede Trainingseinheit auf Basis echter Daten plant.",
-    "Unser Coaching startet immer mit einer vollständigen Bestandsaufnahme: Bewegungsanalyse, Körperzusammensetzung und optional VO2max- oder Laktatdiagnostik. Auf dieser Grundlage bauen wir einen periodisierten Trainingsplan, der Kraft, Ausdauer und Sport-Spezifik in klaren Blöcken kombiniert.",
-    "Die Sessions laufen 1:1 in unserem Studio, im Freien in den Parks des Münchner Ostens oder online per Videocoaching. Amateurfußballer trainieren sport-spezifisch Antritt, Schnelligkeit und wiederholte Sprintausdauer. Läufer arbeiten an Ökonomie und Schwellenpower.",
-    "Alle 4 Wochen führen wir einen Check-in durch: Wiegen, Fotos, Belastungswerte, subjektives Feedback. Alle 8–12 Wochen wiederholen wir die Diagnostik — so siehst du objektiv, wie sich VO2max, Laktatschwellen und Körperzusammensetzung verändern.",
-    "Wir sprechen Deutsch, Englisch, Polnisch und Niederländisch, arbeiten mit Einsteigern genauso wie mit erfahrenen Amateurathleten und passen den Plan an deinen Alltag an — nicht umgekehrt.",
-  ],
-};
 
-export default function LocalLanding({ slug }: { slug: LocalSlug }) {
+export default function LocalLanding({ slug, munich = false }: { slug: LocalSlug; munich?: boolean }) {
   const { t } = useTranslation();
   const key = LOCAL_PAGE_KEYS[slug];
   if (!key) return null;
 
-  const path = `/${slug}`;
+  const path = munich ? "/personal-trainer-munich" : `/${slug}`;
   const base = `localLanding.pages.${key}`;
-  const neighborhood = t(`${base}.neighborhood`);
-  const title = t(`${base}.title`);
-  const description = t(`${base}.description`);
-  const h1 = t(`${base}.h1`);
+  const neighborhood = munich ? t("auditSeo.trainerLocation") : t(`${base}.neighborhood`);
+  const title = munich ? t("auditSeo.trainerTitle") : t(`${base}.title`);
+  const description = munich ? t("auditSeo.trainerDescription") : t(`${base}.description`);
+  const h1 = munich ? t("auditSeo.trainerH1") : t(`${base}.h1`);
+  const body = t(`auditSeo.localBodies.${key}`, { returnObjects: true }) as string[];
   const faqs = [1, 2, 3].map((i) => ({
     q: t(`${base}.faq${i}q`),
     a: t(`${base}.faq${i}a`),
@@ -113,9 +79,9 @@ export default function LocalLanding({ slug }: { slug: LocalSlug }) {
         url: "https://valorform.com/",
         address: {
           "@type": "PostalAddress",
-          streetAddress: "Ingeborg-Bachmann-Str.",
-          addressLocality: "Munich",
-          postalCode: "81829",
+          streetAddress: "Adalbert-Stifter-Str. 13",
+          addressLocality: "Haar-Ottendichl",
+          postalCode: "85540",
           addressCountry: "DE",
         },
       },
@@ -165,8 +131,8 @@ export default function LocalLanding({ slug }: { slug: LocalSlug }) {
 
           <Card className="bg-card border-border mb-8">
             <CardContent className="p-8 space-y-6">
-              {BODY[slug].map((para, i) => (
-                <p key={i} lang="de" className="text-muted-foreground leading-relaxed text-base md:text-lg">
+              {body.map((para, i) => (
+                <p key={i} className="text-muted-foreground leading-relaxed text-base md:text-lg">
                   {para}
                 </p>
               ))}

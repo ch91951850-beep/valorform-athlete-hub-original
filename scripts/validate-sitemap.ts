@@ -64,7 +64,7 @@ for (const block of blocks) {
   const path = remainingPath === "/" ? "" : remainingPath;
   for (const [, lang, href] of alts) {
     const expected = lang === "x-default"
-      ? `${BASE_URL}${path || "/"}`
+      ? `${BASE_URL}/en${path || "/"}`
       : `${BASE_URL}/${lang}${path || "/"}`;
     if (href !== expected) fail(`${loc} has hreflang="${lang}" pointing at ${href} (expected ${expected})`);
   }

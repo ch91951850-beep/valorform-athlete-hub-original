@@ -32,6 +32,7 @@ const ResetPassword = lazy(() => import("./pages/ResetPassword"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Imprint = lazy(() => import("./pages/Imprint"));
 const Terms = lazy(() => import("./pages/Terms"));
+const Privacy = lazy(() => import("./pages/Privacy"));
 const Cookies = lazy(() => import("./pages/Cookies"));
 const PerformanceDiagnostic = lazy(() => import("./pages/services/PerformanceDiagnostic"));
 const GymTraining = lazy(() => import("./pages/services/GymTraining"));
@@ -125,6 +126,7 @@ const App = () => (
                   <Route path="/imprint" element={<Imprint />} />
                   <Route path="/terms" element={<Terms />} />
                   <Route path="/cookies" element={<Cookies />} />
+                  <Route path="/privacy" element={<Privacy />} />
                   <Route path="/services/performance-diagnostic" element={<PerformanceDiagnostic />} />
                   <Route path="/services/gym-training" element={<GymTraining />} />
                   <Route path="/services/football-training" element={<FootballTraining />} />

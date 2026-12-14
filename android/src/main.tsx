@@ -7,7 +7,11 @@ import { isSupportedLocale, splitLocalePath } from "@/lib/locale";
 import { localizedPath, localeFromCountry } from "@/lib/localeFromCountry";
 import { initialAuthUrl, isAuthReturn } from "@/lib/emailVerification";
 
-if (typeof window !== "undefined" && !isAuthReturn(initialAuthUrl) && !splitLocalePath(window.location.pathname).locale) {
+if (typeof window !== "undefined" && !isAuthReturn(initialAuthUrl) && !splitLocalePath(window.location.pathname).locale && window.location.pathname !== "/") {
+  window.location.replace(`/en${window.location.pathname}${window.location.search}${window.location.hash}`);
+}
+
+if (typeof window !== "undefined" && !isAuthReturn(initialAuthUrl) && !splitLocalePath(window.location.pathname).locale && window.location.pathname === "/") {
   const requestedLocale = new URLSearchParams(window.location.search).get("lng");
   if (!isSupportedLocale(requestedLocale)) {
     fetch("https://ipapi.co/country/", {

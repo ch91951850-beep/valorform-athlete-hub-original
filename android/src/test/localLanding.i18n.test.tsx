@@ -7,8 +7,7 @@
  *  - breadcrumb / nav / CTA labels are localized (no German leaking into
  *    EN / PL / NL — e.g. "München Ost", "Startseite", "buchen")
  *
- * The long-form article body is intentionally German local-SEO copy and is
- * marked with lang="de"; it is excluded from the hardcoded-German audit.
+ * The complete article body is included in the language-mixing audit.
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { render, waitFor, cleanup } from "@testing-library/react";
@@ -70,6 +69,7 @@ const GERMAN_LEAKS = [
 ];
 
 function mount(slug: LocalSlug) {
+  window.history.replaceState({}, "", `/${i18n.language}/${slug}`);
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <HelmetProvider>
@@ -88,12 +88,12 @@ function mount(slug: LocalSlug) {
   );
 }
 
-/** Visible article-scope text with the German long-form body (lang="de") stripped out.
+/** Complete article-scope text, including localized long-form paragraphs.
  *  Shared chrome (Navigation/Footer) is audited separately by footer.locale.test.tsx. */
 function labelText(container: HTMLElement): string {
   const scope = (container.querySelector("article") ?? container) as HTMLElement;
   const clone = scope.cloneNode(true) as HTMLElement;
-  clone.querySelectorAll('[lang="de"]').forEach((n) => n.remove());
+
   return clone.textContent ?? "";
 }
 

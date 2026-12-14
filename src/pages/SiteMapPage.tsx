@@ -90,6 +90,7 @@ const GROUPS: Group[] = [
   {
     heading: "legal",
     links: [
+      { to: "/privacy", labelKey: "auditSeo.privacyTitle" },
       { to: "/imprint", labelKey: "htmlSitemap.labels.imprint" },
       { to: "/terms", labelKey: "htmlSitemap.labels.terms" },
       { to: "/cookies", labelKey: "htmlSitemap.labels.cookies" },

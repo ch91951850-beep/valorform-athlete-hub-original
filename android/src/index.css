@@ -9,22 +9,22 @@ All colors MUST be HSL.
 @layer base {
   :root {
     --background: 0 0% 10%;
-    --foreground: 0 0% 95%;
+    --foreground: 0 0% 98%;
 
     --card: 0 0% 12%;
-    --card-foreground: 0 0% 95%;
+    --card-foreground: 0 0% 98%;
 
     --popover: 0 0% 12%;
-    --popover-foreground: 0 0% 95%;
+    --popover-foreground: 0 0% 98%;
 
     --primary: 24 95% 53%;
     --primary-foreground: 0 0% 10%;
 
     --secondary: 0 0% 20%;
-    --secondary-foreground: 0 0% 95%;
+    --secondary-foreground: 0 0% 98%;
 
     --muted: 0 0% 18%;
-    --muted-foreground: 0 0% 60%;
+    --muted-foreground: 0 0% 92%;
 
     --accent: 24 95% 53%;
     --accent-foreground: 0 0% 10%;
@@ -97,11 +97,11 @@ All colors MUST be HSL.
     @apply bg-background text-foreground font-roboto;
     font-size: 16px;
     line-height: 1.5;
-    /* Never split words mid-word: only break at explicit soft hyphens. */
+    /* Never split words mid-word: use language-aware dictionary hyphenation. */
     overflow-wrap: break-word;
     word-wrap: break-word;
-    -webkit-hyphens: manual;
-    hyphens: manual;
+    -webkit-hyphens: auto;
+    hyphens: auto;
   }
 
   /* Safety net: headings and paragraphs should never blow out the viewport
@@ -109,8 +109,15 @@ All colors MUST be HSL.
   h1, h2, h3, h4, h5, h6, p, li, a, span {
     overflow-wrap: break-word;
     word-break: normal;
-    -webkit-hyphens: manual;
-    hyphens: manual;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+
+  /* Ensure text links are explicitly distinguishable (underlined) to satisfy accessibility audits */
+  p a, li a, td a, dd a, a.text-primary, article a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1.5px;
   }
 
   /* Mobile: scale headings down so long localized words fit whole. */
@@ -120,13 +127,13 @@ All colors MUST be HSL.
     h3 { font-size: clamp(1.05rem, 4.2vw, 1.4rem) !important; line-height: 1.25; }
   }
 
-  /* Dutch: never break words with a hyphen — wrap whole words instead. */
+  /* Dutch: dictionary hyphenation without invisible characters in copy. */
   html[lang="nl"] body,
   html[lang="nl"] h1, html[lang="nl"] h2, html[lang="nl"] h3,
   html[lang="nl"] h4, html[lang="nl"] h5, html[lang="nl"] h6,
   html[lang="nl"] p, html[lang="nl"] li, html[lang="nl"] a, html[lang="nl"] span {
-    -webkit-hyphens: none;
-    hyphens: none;
+    -webkit-hyphens: auto;
+    hyphens: auto;
   }
 
 
@@ -139,15 +146,15 @@ All colors MUST be HSL.
   html[lang="pl"] p, html[lang="pl"] li, html[lang="pl"] a, html[lang="pl"] span {
     font-size: 0.97em;
   }
-  /* Polish: never split words with a hyphen — wrap whole words instead. */
+  /* Polish: dictionary hyphenation without invisible characters in copy. */
   html[lang="pl"] body,
   html[lang="pl"] h1, html[lang="pl"] h2, html[lang="pl"] h3,
   html[lang="pl"] h4, html[lang="pl"] h5, html[lang="pl"] h6,
   html[lang="pl"] p, html[lang="pl"] li, html[lang="pl"] a, html[lang="pl"] span {
     overflow-wrap: break-word;
     word-break: normal;
-    -webkit-hyphens: none;
-    hyphens: none;
+    -webkit-hyphens: auto;
+    hyphens: auto;
   }
 
   /* Polish: the top navigation labels are long ("Obszary specjalizacji",

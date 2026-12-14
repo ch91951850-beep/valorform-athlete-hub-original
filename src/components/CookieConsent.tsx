@@ -1,3 +1,4 @@
+import { saveCookiePreferences } from "@/lib/cookiePreferences";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
@@ -40,8 +41,7 @@ export const CookieConsent = () => {
   };
 
   const savePreferences = (prefs: CookiePreferences) => {
-    localStorage.setItem(COOKIE_CONSENT_KEY, JSON.stringify(prefs));
-    window.dispatchEvent(new CustomEvent("valorform:consent-change", { detail: prefs }));
+    saveCookiePreferences({ ...prefs, essential: true });
     handleClose();
   };
 

@@ -101,6 +101,7 @@ const entries: SitemapEntry[] = [
   { path: "/imprint", changefreq: "yearly", priority: "0.3" },
   { path: "/terms", changefreq: "yearly", priority: "0.3" },
   { path: "/cookies", changefreq: "yearly", priority: "0.3" },
+  { path: "/privacy", changefreq: "yearly", priority: "0.3" },
 ];
 
 /**
@@ -125,7 +126,7 @@ function generateSitemap(list: SitemapEntry[]) {
       ...LOCALES.map(
         (l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${localeUrl(l, e.path)}" />`,
       ),
-      `    <xhtml:link rel="alternate" hreflang="x-default" href="${localeUrl(null, e.path)}" />`,
+      `    <xhtml:link rel="alternate" hreflang="x-default" href="${localeUrl("en", e.path)}" />`,
       e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
       e.priority ? `    <priority>${e.priority}</priority>` : null,
       `  </url>`,

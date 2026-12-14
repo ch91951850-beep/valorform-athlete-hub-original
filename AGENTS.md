@@ -20,3 +20,9 @@
 - Capture auth return URLs before SDK initialization; verification supports signup/email token hashes and SDK sessions, validates with getUser, and preserves fresh sessions before navigating. Why: one-use links and remember-me cleanup otherwise race and sign users out.
 - Auth return pages must not run geographic locale redirects; construct signup/resend return URLs with the current locale. Why: redirects can replay consumed tokens and interrupt verification.
 - Do not send `require-trusted-types-for` in any header config (`_headers`, `netlify.toml`, meta CSP); the default Trusted Types policy at the top of `index.html` must stay first. Why: React and third-party libraries assign HTML strings, and enforcement crashed every page in Firefox 148+.
+
+## SEO export
+- The postbuild prerender exports the actual visible public React pages from sitemap.xml in every supported language, never hidden keyword-only substitutes; this keeps crawler content equal to visitor content.
+- Prerender anonymous pages with all external requests blocked, fail on missing metadata or headings, and cap total pages and output size; builds must neither send emails nor exceed hosting limits.
+- Use locale-prefixed URLs for canonicals, internal navigation and hreflang, with English as x-default; keep old public URLs usable without touching auth return credentials.
+- Keep privacy and cookie information localized and based on the actual active services; cookie choices use the shared consent writer so page choices reach analytics.

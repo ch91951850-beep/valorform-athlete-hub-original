@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
@@ -9,11 +11,12 @@ import eliteImg1 from "@/assets/elite-athlete-1.jpg";
 import eliteImg2 from "@/assets/elite-athlete-2.jpg";
 
 const EliteAthletes = () => {
+  const { t } = useTranslation();
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Elite Athlete Coaching Munich | Valorform"
-        description="Periodized 1:1 coaching for competitive athletes in Munich and online. Built around your competition calendar with science-based testing and recovery."
+        title={t("categoryPages.eliteAthletes.seoTitle")}
+        description={t("categoryPages.eliteAthletes.seoDescription")}
         path="/elite-athletes"
         ogType="product"
         jsonLd={{
@@ -34,42 +37,29 @@ const EliteAthletes = () => {
 
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-6xl">
-          <h1 className="text-5xl md:text-6xl font-bold text-center mb-4 text-primary">
-            Elite Athletes Program — Munich
-          </h1>
-          <p className="text-center text-muted-foreground text-lg mb-4">
-            Designed for competitive athletes seeking peak performance
-          </p>
+          <h1 className="text-5xl md:text-6xl font-bold text-center mb-4 text-primary">{t("categoryPages.eliteAthletes.seoTitle").split("|")[0].trim()}</h1>
+          <p className="text-center text-muted-foreground text-lg mb-4">{t("auditPages.eliteIntro")}</p>
           <AvailabilityBadges inPerson online align="center" className="mb-10" />
 
           <div className="grid md:grid-cols-2 gap-6 mb-16">
-            <img src={eliteImg1} alt="Elite athlete strength training in Munich" className="w-full h-64 object-cover rounded-lg" loading="lazy" width={1200} height={800} />
-            <img src={eliteImg2} alt="Performance testing for competitive athletes" className="w-full h-64 object-cover rounded-lg" loading="lazy" width={1200} height={800} />
+            <img src={eliteImg1} alt={t("auditSeo.athleteAlt")} className="w-full h-64 object-cover rounded-lg" loading="lazy" width={1200} height={800} />
+            <img src={eliteImg2} alt={t("auditSeo.athleteAlt")} className="w-full h-64 object-cover rounded-lg" loading="lazy" width={1200} height={800} />
           </div>
 
           <Card className="bg-card border-primary border-2 max-w-3xl mx-auto mb-16">
             <CardContent className="p-8 text-center">
-              <h2 className="text-3xl font-bold text-primary mb-3">Available upon request</h2>
-              <p className="text-muted-foreground mb-6">
-                Elite Athlete periodized plans are available upon request — in-person in Munich or fully online.
-                Reach out and we'll build a programme around your competition calendar.
-              </p>
-              <a href="/#contact">
-                <Button size="lg" className="shadow-accent-glow">Request a quote</Button>
-              </a>
+              <h2 className="text-3xl font-bold text-primary mb-3">{t("auditPages.request")}</h2>
+              <p className="text-muted-foreground mb-6">{t("auditPages.eliteBody")}</p>
+              <Link to="/#contact">
+                <Button size="lg" className="shadow-accent-glow">{t("auditPages.quote")}</Button>
+              </Link>
             </CardContent>
           </Card>
 
           <Card className="bg-card border-border">
             <CardContent className="p-8">
-              <h2 className="text-2xl font-bold mb-4 text-foreground">Who This Program Is For</h2>
-              <ul className="space-y-2 text-muted-foreground">
-                <li>• Competitive athletes in any sport</li>
-                <li>• Athletes preparing for major competitions or events</li>
-                <li>• Those seeking measurable performance improvements</li>
-                <li>• Athletes committed to evidence-based training</li>
-                <li>• Individuals ready to invest in their athletic future</li>
-              </ul>
+              <h2 className="text-2xl font-bold mb-4 text-foreground">{t("auditPages.who")}</h2>
+              <ul className="space-y-2 text-muted-foreground">{(t("auditPages.eliteAudience", { returnObjects: true }) as string[]).map((item) => <li key={item}>• {item}</li>)}</ul>
             </CardContent>
           </Card>
         </div>

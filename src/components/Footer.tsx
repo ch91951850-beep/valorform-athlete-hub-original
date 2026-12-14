@@ -13,7 +13,7 @@ export const Footer = () => {
           {/* Brand */}
           <div className="flex flex-col items-center md:items-start">
             <div className="flex items-center gap-3 mb-4">
-              <img src={logo} alt="Valorform logo — science-based personal training in Munich" width={40} height={40} className="h-10 w-10 object-contain mix-blend-screen bg-transparent" loading="lazy" decoding="async" />
+              <img src={logo} alt="Valorform" width={40} height={40} className="h-10 w-10 object-contain mix-blend-screen bg-transparent" loading="lazy" decoding="async" />
               <span className="text-xl font-bold text-foreground">VALORFORM</span>
             </div>
             <p className="text-sm text-muted-foreground mb-2 text-center md:text-left">
@@ -73,6 +73,12 @@ export const Footer = () => {
             <p className="text-xs text-muted-foreground mt-4 text-center md:text-right">
               {t('footer.address.line1')}<br />{t('footer.address.line2')}
             </p>
+            <div className="mt-4 text-sm text-muted-foreground text-center md:text-right">
+              <h3 className="font-semibold text-foreground mb-1">{t("businessHours.title")}</h3>
+              <p>{t("businessHours.weekday")}</p>
+              <p>{t("businessHours.saturday")}</p>
+              <p>{t("businessHours.appointment")}</p>
+            </div>
             <iframe
               title="Valorform location — Adalbert-Stifter-Str. 13, Haar-Ottendichl"
               src="https://www.openstreetmap.org/export/embed.html?bbox=11.6920%2C48.1030%2C11.7420%2C48.1290&layer=mapnik&marker=48.1160%2C11.7170"
@@ -105,29 +111,15 @@ export const Footer = () => {
             <Link to="/services/nutrition" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.localOffers.nutritionMunich')}</Link>
             <Link to="/categories/athletic-training" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.localOffers.athleticMunich')}</Link>
             <Link to="/services/football-training" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.localOffers.footballMunich')}</Link>
+            <Link to="/privacy" className="text-muted-foreground hover:text-primary transition-colors">{t("auditSeo.privacyTitle")}</Link>
+            <Link to="/cookies" className="text-muted-foreground hover:text-primary transition-colors">{t("cookies.title")}</Link>
+            <Link to="/imprint" className="text-muted-foreground hover:text-primary transition-colors">{t("imprint.title")}</Link>
+            <Link to="/terms" className="text-muted-foreground hover:text-primary transition-colors">{t("terms.title")}</Link>
             <Link to="/sitemap" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.localOffers.htmlSitemap', 'Sitemap')}</Link>
 
           </nav>
 
-          {/* Hidden local SEO text — crawlable by Google, Google Maps and other search engines */}
-          <p className="sr-only">
-            Valorform is a sports science and personal training studio in Munich East (München Ost),
-            serving Trudering, Riem, Haidhausen, Bogenhausen, Berg am Laim, Messestadt Riem,
-            Neuperlach, Ramersdorf, Waldperlach, Zamdorf and the wider Munich metropolitan area.
-            Our primary services include Personal Training in Munich, Sports Nutrition coaching in
-            Munich, Athletic Performance Training in Munich and Football Individual Coaching in
-            Munich. We also offer laboratory-grade Performance Diagnostics, VO2max testing, Lactate
-            Threshold testing, Body Composition Analysis (fat analysis, InBody / skinfold
-            measurement), Performance Assessment and Evaluation, Athletic Strength & Gym Training,
-            Full Body Weight training, Periodized Endurance Training and Sport Psychology coaching.
-            Athletes, runners, cyclists, triathletes, footballers and fitness enthusiasts searching
-            for a Personal Trainer Munich, Personal Trainer München Ost, Leistungsdiagnostik
-            München, VO2max Test München, Laktattest München, Ernährungsberatung Sport München,
-            Krafttraining München, Fußballtraining München or Sportpsychologie München will find
-            individualized, science-based coaching at Valorform. Sessions are available in English
-            and German, with online coaching for clients outside the Munich area. Find us on Google,
-            Google Maps, Apple Maps and Bing under Valorform Munich.
-          </p>
+
         </div>
 
         <div className="mt-8 text-center text-sm">
@@ -140,64 +132,7 @@ export const Footer = () => {
           {t('footer.copyright', { year: new Date().getFullYear() })}
         </div>
 
-        {/* Crawlable sitemap: mirrors the static #seo-fallback nav so the JS-rendered DOM matches raw HTML (SEO parity). Off-screen (not clip/display:none) so link scanners keep it in the DOM. */}
-        <nav aria-label="Sitemap" style={{ position: "absolute", left: "-10000px", top: "auto", width: "1px", height: "1px", overflow: "hidden" }}>
-          <ul>
-            <li><Link to="/">Home</Link></li>
-            <li><Link to="/areas-of-expertise">Services &amp; Areas of Expertise</Link></li>
-            <li><Link to="/blog">Training &amp; Nutrition Resources</Link></li>
-            <li><Link to="/blog/improve-vo2max">How to Improve Your VO2 Max</Link></li>
-            <li><Link to="/blog/lactate-threshold-training">Lactate Threshold Training Guide</Link></li>
-            <li><Link to="/blog/nutrition-for-endurance">Sports Nutrition for Endurance</Link></li>
-            <li><Link to="/view-plans">Coaching Plans &amp; Pricing</Link></li>
-            <li><Link to="/reviews">Client Case Studies &amp; Reviews</Link></li>
-            <li><Link to="/elite-athletes">Elite Athletes</Link></li>
-            <li><Link to="/normal-people">Fitness Enthusiasts</Link></li>
-            <li><Link to="/personal-trainer-munich">Personal Trainer Munich</Link></li>
-            <li><Link to="/personal-training-muenchen">Personal Training München</Link></li>
-            <li><Link to="/sports-nutrition-muenchen">Sports Nutrition München</Link></li>
-            <li><Link to="/athletic-training-muenchen">Athletic Training München</Link></li>
-            <li><Link to="/football-training-muenchen">Football Training München</Link></li>
-            <li><Link to="/categories/normal-people">Fitness Enthusiast Plans</Link></li>
-            <li><Link to="/categories/elite-athletes">Elite Athlete Plans</Link></li>
-            <li><Link to="/categories/football-training">Football Training Plans</Link></li>
-            <li><Link to="/categories/athletic-training">Athletic Training Plans</Link></li>
-            <li><Link to="/categories/normal-people#pricing">Fitness Enthusiast Pricing</Link></li>
-            <li><Link to="/categories/elite-athletes#pricing">Elite Athlete Pricing</Link></li>
-            <li><Link to="/categories/football-training#pricing">Football Training Pricing</Link></li>
-            <li><Link to="/categories/athletic-training#pricing">Athletic Training Pricing</Link></li>
-            <li><Link to="/services/evaluation">Evaluation</Link></li>
-            <li><Link to="/services/fat-analysis">Fat Analysis</Link></li>
-            <li><Link to="/services/football-training">Football Training</Link></li>
-            <li><Link to="/services/full-body-weight">Full Body Weight Analysis</Link></li>
-            <li><Link to="/services/gym-training">Gym Training</Link></li>
-            <li><Link to="/services/lactate-test">Lactate Test</Link></li>
-            <li><Link to="/services/nutrition">Nutrition</Link></li>
-            <li><Link to="/services/performance-diagnostic">Performance Diagnostic</Link></li>
-            <li><Link to="/services/psychology">Psychology</Link></li>
-            <li><Link to="/services/vo2-max">VO2 Max Test</Link></li>
-            <li><Link to="/guides/vo2-max">VO2 Max Guide</Link></li>
-            <li><Link to="/tools">Tools &amp; Calculators</Link></li>
-            <li><Link to="/tools/protein-calculator">Protein Calculator</Link></li>
-            <li><Link to="/tools/hydration-calculator">Hydration Calculator</Link></li>
-            <li><Link to="/tools/calorie-macro-calculator">Calorie &amp; Macro Calculator</Link></li>
-            <li><Link to="/tools/sprint-speed-calculator">Sprint Speed Calculator</Link></li>
-            <li><Link to="/tools/training-load-calculator">Training Load Calculator</Link></li>
-            <li><Link to="/tools/vo2-max-calculator">VO2 Max Calculator</Link></li>
-            <li><Link to="/tools/heart-rate-zones-calculator">Heart Rate Zone Calculator</Link></li>
-            <li><Link to="/tools/one-rep-max-calculator">One Rep Max Calculator</Link></li>
-            <li><Link to="/tools/bmi-calculator">BMI Calculator</Link></li>
-            <li><Link to="/tools/body-fat-calculator">Body Fat Calculator</Link></li>
-            <li><Link to="/cookies">Cookies</Link></li>
-            <li><Link to="/imprint">Imprint</Link></li>
-            <li><Link to="/terms">Terms and Conditions</Link></li>
-            <li><Link to="/login">Login</Link></li>
-            <li><a href="https://www.youtube.com/@Valorform" target="_blank" rel="noopener noreferrer">YouTube</a></li>
-            <li><a href="https://www.instagram.com/valorform_performance/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            <li><a href="https://www.tiktok.com/@valorform_performance" target="_blank" rel="noopener noreferrer">TikTok</a></li>
-            <li><a href="https://www.facebook.com/share/19CGkBPSRw/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
-          </ul>
-        </nav>
+
       </div>
     </footer>
   );

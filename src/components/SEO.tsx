@@ -23,6 +23,8 @@ export const SEO = ({ title, description, path, ogType = "website", noindex = fa
   const { i18n } = useTranslation();
 
   useEffect(() => {
+    title = title.replace(/\u00ad/g, "");
+    description = description.replace(/\u00ad/g, "");
     document.title = title;
     
     // Update meta description
@@ -43,7 +45,21 @@ export const SEO = ({ title, description, path, ogType = "website", noindex = fa
       script.id = "json-ld-schema";
       script.type = "application/ld+json";
       // A text node is not a Trusted Types sink for a non-executable data block.
-      script.appendChild(document.createTextNode(JSON.stringify(jsonLd)));
+      const localizeSchema = (value: any): any => {
+        if (Array.isArray(value)) return value.map(localizeSchema);
+        if (value && typeof value === "object") {
+          if (value["@type"] === "LocalBusiness" && !value["@id"]) return { "@id": "https://valorform.com/#business" };
+          return Object.fromEntries(Object.entries(value).map(([key, entry]) => {
+            if ((key === "url" || key === "item") && typeof entry === "string" && entry.startsWith("https://valorform.com/")) {
+              const target = new URL(entry);
+              return [key, localeUrl(currentLocalePrefix() ?? "en", splitLocalePath(target.pathname).path) + target.search + target.hash];
+            }
+            return [key, localizeSchema(entry)];
+          }));
+        }
+        return value;
+      };
+      script.appendChild(document.createTextNode(JSON.stringify(localizeSchema(jsonLd))));
       document.head.appendChild(script);
     }
     // Route path without any locale prefix — the router basename already
@@ -52,7 +68,7 @@ export const SEO = ({ title, description, path, ogType = "website", noindex = fa
     const routePath = splitLocalePath(rawPath).path;
     const activeLocale = currentLocalePrefix();
     // Self-referential canonical: strictly points to the current URL's locale (or unprefixed root).
-    const canonicalLocale: SupportedLocale | null = activeLocale;
+    const canonicalLocale: SupportedLocale = activeLocale ?? "en";
     const url = localeUrl(canonicalLocale, routePath);
 
     const setMeta = (attr: "name" | "property", key: string, value: string) => {
@@ -79,7 +95,7 @@ export const SEO = ({ title, description, path, ogType = "website", noindex = fa
     if (!noindex) {
       const alternates: [string, string][] = [
         ...SUPPORTED_LOCALES.map((l) => [l, localeUrl(l, routePath)] as [string, string]),
-        ["x-default", localeUrl(null, routePath)],
+        ["x-default", localeUrl("en", routePath)],
       ];
       for (const [lang, href] of alternates) {
         const link = document.createElement("link");
