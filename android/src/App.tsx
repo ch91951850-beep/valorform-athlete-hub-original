@@ -15,6 +15,7 @@ import { AdminRoute } from "@/components/AdminRoute";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { RouteNoindex } from "@/components/RouteNoindex";
 import { currentLocalePrefix } from "@/lib/locale";
+import { MaintenanceGate } from "@/components/MaintenanceGate";
 // Index stays eager — it's the LCP route and must render immediately.
 import Index from "./pages/Index";
 import { CookieConsent } from "./components/CookieConsent";
@@ -59,6 +60,7 @@ const PaymentFailed = lazy(() => import("./pages/PaymentFailed"));
 const VerifyEmail = lazy(() => import("./pages/VerifyEmail"));
 const ProfileSettings = lazy(() => import("./pages/ProfileSettings"));
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
+const AdminMaintenance = lazy(() => import("./pages/AdminMaintenance"));
 const AdminPayments = lazy(() => import("./pages/AdminPayments"));
 const AdminCatalogHealth = lazy(() => import("./pages/AdminCatalogHealth"));
 const AdminEmailLog = lazy(() => import("./pages/AdminEmailLog"));
@@ -121,8 +123,9 @@ const App = () => (
         <TooltipProvider>
           <Toaster />
           <Sonner />
-          <PurchaseNotificationBridge />
           <BrowserRouter basename={localeBasename}>
+            <MaintenanceGate>
+            <PurchaseNotificationBridge />
             <ScrollToTopOnRouteChange />
             <RouteNoindex />
             <ErrorBoundary>
@@ -130,6 +133,7 @@ const App = () => (
                 <Routes>
                   <Route path="/" element={<Index />} />
                   <Route path="/maintenance" element={<Maintenance />} />
+                  <Route path="/admin/maintenance" element={<AdminRoute><AdminMaintenance /></AdminRoute>} />
                   <Route path="/view-plans" element={<ViewPlans />} />
                   <Route path="/elite-athletes" element={<Navigate to="/categories/elite-athletes" replace />} />
                   <Route path="/normal-people" element={<Navigate to="/categories/normal-people" replace />} />
@@ -324,6 +328,7 @@ const App = () => (
               </Suspense>
             </ErrorBoundary>
             <VisitorExtras />
+            </MaintenanceGate>
           </BrowserRouter>
         </TooltipProvider>
       </CartProvider>

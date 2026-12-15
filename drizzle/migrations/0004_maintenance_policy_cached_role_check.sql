@@ -1,0 +1,1 @@
+ALTER POLICY maintenance_admin_update ON public.site_maintenance USING ((select public.has_role((select auth.uid()), 'admin'::public.app_role))) WITH CHECK ((select public.has_role((select auth.uid()), 'admin'::public.app_role)));

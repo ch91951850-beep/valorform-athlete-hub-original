@@ -43,7 +43,7 @@
 - Calculator example tables come from `toolTableRows` (the tool's own formula), never hand-typed numbers.
 
 ## Performance
-- Maintenance UI is lazy-loaded and excluded from the sitemap; only fresh operator/job status may supply progress, never a timer or video position. Activation awaits the selected status source so normal visits are not blocked speculatively.
+- Maintenance UI is lazy-loaded and excluded from the sitemap. Public site_maintenance status gates ordinary pages; only server-verified admins may update it. Auth/admin/payment-return paths remain accessible. No percentages or automatic reopening from estimates; this display gate is not API authorization.
 - Translations load one language at a time through the i18n backend in `src/i18n/config.ts`; render waits on `i18nReady`, and there is no fallback language (parity is enforced by `i18n-parity.test.ts`). Why: bundling all four languages doubled the entry script.
 - Images, fonts and the hero poster are imported from `src/assets` (hashed, long-cacheable), never referenced from `public/`; icons are WebP at no more than 2.5× display size. Why: unhashed files get no long cache lifetime.
 - Fonts are self-hosted in `src/assets/fonts` with `font-display: swap`; never load Google Fonts.

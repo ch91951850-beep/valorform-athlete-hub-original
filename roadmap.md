@@ -1,6 +1,6 @@
 # Roadmap
 - [x] Prepare localized maintenance video screen with honest unknown-progress states at /en/maintenance (also DE/PL/NL)
-- [ ] Maintenance activation — Phil chose Lovable publishing; no documented publish-start/progress/ETA feed. Completed-publish events require Business/Enterprise (workspace check refused). Waiting on an honest alternative: owner-controlled maintenance without invented percentages, or keep the site available during updates.
+- [ ] Owner-controlled maintenance: administrator on/off switch, optional reopening estimate, visitor gate, permissions and browser checks
 - [x] Real contact details (phone, inquiry@valorform.com, Haar-Ottendichl address) site-wide
 - [ ] Booking page: service → date + time slot → pay in chosen currency → confirmation email — BLOCKED: workspace out of Cloud credits (backend paused)
 - [ ] Performance Assessment flow: questionnaire → session → admin uploads PDF report → client emailed

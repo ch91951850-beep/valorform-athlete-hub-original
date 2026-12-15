@@ -709,6 +709,28 @@ export type Database = {
         }
         Relationships: []
       }
+      site_maintenance: {
+        Row: {
+          enabled: boolean
+          expected_ready_at: string | null
+          id: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          enabled?: boolean
+          expected_ready_at?: string | null
+          id?: number
+          updated_at?: string
+        }
+        Update: {
+          enabled?: boolean
+          expected_ready_at?: string | null
+          id?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       stripe_pm_snapshots: {
         Row: {
           alert_sent: boolean | null

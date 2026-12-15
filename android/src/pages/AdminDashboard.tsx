@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
@@ -88,7 +89,7 @@ const statusColors: Record<string, string> = {
 };
 
 const AdminDashboard = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { user } = useUserProfile();
   const [bookings, setBookings] = useState<BookingWithProfile[]>([]);
   const [loading, setLoading] = useState(true);
@@ -279,6 +280,7 @@ const AdminDashboard = () => {
               </h1>
             </div>
             <div className="flex flex-wrap gap-2">
+              <Button variant="outline" size="sm" asChild><Link to="/admin/maintenance">{{ en: "Website maintenance", de: "Website-Wartung", pl: "Konserwacja strony", nl: "Websiteonderhoud" }[i18n.language.slice(0, 2)] || "Website maintenance"}</Link></Button>
               <Button variant="outline" size="sm" asChild>
                 <a href="/admin/email-health">Email Health</a>
               </Button>
