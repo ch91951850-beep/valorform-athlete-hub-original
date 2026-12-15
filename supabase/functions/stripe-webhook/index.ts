@@ -2,6 +2,7 @@
 // refunds, and subscription cancellations. Branded confirmation email
 // triggered server-side so it works even if the user closes the success tab.
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import { checkPaidSession, isLiveStripeKey } from "../_shared/paid-session.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0?target=denonext";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 
@@ -138,6 +139,8 @@ async function dispatch(
   try {
     switch (event.type) {
       case "checkout.session.completed":
+      // Delayed payment methods (bank debits) report the money later.
+      case "checkout.session.async_payment_succeeded":
         await handleCheckoutCompleted(stripe, supabase, event.data.object as Stripe.Checkout.Session, event.id);
         break;
       case "invoice.payment_succeeded":
@@ -439,6 +442,18 @@ async function handleCheckoutCompleted(
   session: Stripe.Checkout.Session,
   eventId?: string,
 ) {
+  // Nothing is unlocked and no receipt is sent until Stripe reports the money as received.
+  const paid = checkPaidSession(session, isLiveStripeKey(Deno.env.get("STRIPE_SECRET_KEY")));
+  if (!paid.ok) {
+    log("Session not paid — purchase not recorded", { id: session.id, reason: paid.reason });
+    await logAudit(supabase, {
+      stage: "db_upsert", status: "skip",
+      sessionId: session.id, eventId,
+      message: `not recorded: ${paid.reason}`,
+    });
+    return;
+  }
+
   const email = (session.customer_details?.email || session.customer_email || "").toLowerCase();
   if (!email) {
     log("No email on session", { id: session.id });

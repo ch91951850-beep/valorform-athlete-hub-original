@@ -51,3 +51,4 @@
 - Price ids live only in `src/lib/stripePrices.ts` (mirrored in `_shared/price-allowlist.ts` and `_shared/intended-prices.ts`); pages never hard-code one, and a shown amount must equal the intended amount (tested). Why: stale ids broke two services and football charged less than shown.
 - Checkout sends the visitor to the payment page in the same tab; never `window.open` after an await. Why: phones and Safari block it.
 - Checkout texts and validation messages are translation keys in all four languages.
+- A purchase is recorded only when `checkPaidSession` (`_shared/paid-session.ts`) passes: session complete, payment received, live mode on a live key; delayed methods are recorded on `async_payment_succeeded`. Card checkouts request bank confirmation (3D Secure). Why: a completed checkout is not always a paid one.

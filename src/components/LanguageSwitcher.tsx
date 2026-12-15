@@ -2,6 +2,8 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import flagEn from "@/assets/flags/flag-en.webp";
 import flagDe from "@/assets/flags/flag-de.webp";
+import flagEnSpin from "@/assets/flags/flag-en-spin.webp";
+import flagDeSpin from "@/assets/flags/flag-de-spin.webp";
 import flagPl from "@/assets/flags/flag-pl.webp";
 import flagNl from "@/assets/flags/flag-nl.webp";
 import {
@@ -28,6 +30,22 @@ const languages = [
   { code: "pl" as Language, name: "Polski", flag: flagPl },
   { code: "nl" as Language, name: "Nederlands", flag: flagNl },
 ];
+
+// Globes that turn continuously; the still image is used when the visitor
+// has asked their device to reduce motion.
+const SPINNING: Partial<Record<Language, string>> = { en: flagEnSpin, de: flagDeSpin };
+
+const FlagImage = ({ code, still, label, className }: { code: Language; still?: string; label?: string; className: string }) => {
+  const spin = SPINNING[code];
+  const img = <img src={spin ?? still} alt={label ?? ""} width={48} height={48} className={className} />;
+  if (!spin) return img;
+  return (
+    <picture className="contents">
+      <source media="(prefers-reduced-motion: reduce)" srcSet={still} />
+      {img}
+    </picture>
+  );
+};
 
 export const LanguageSwitcher = () => {
   const { i18n } = useTranslation();
@@ -84,11 +102,7 @@ export const LanguageSwitcher = () => {
       }`}
       aria-label={label}
     >
-      <img
-        src={flag}
-        alt={label}
-        className="h-5 w-5 md:h-6 md:w-6 rounded-full object-cover shadow-sm"
-      />
+      <FlagImage code={code} still={flag} label={label} className="h-5 w-5 md:h-6 md:w-6 rounded-full object-cover shadow-sm" />
     </button>
   );
 
@@ -107,9 +121,10 @@ export const LanguageSwitcher = () => {
           className="relative h-10 w-10 p-0 hover:bg-primary/10"
           aria-label="Select language"
         >
-          <img
-            src={currentLang?.flag}
-            alt={currentLang?.name}
+          <FlagImage
+            code={(currentLang?.code ?? "en") as Language}
+            still={currentLang?.flag}
+            label={currentLang?.name}
             className="h-6 w-6 rounded-full object-cover shadow-sm"
           />
         </Button>

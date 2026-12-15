@@ -104,6 +104,10 @@ async function buildProcessingFeeLine(
   };
 }
 
+// Every card payment asks the card's bank to confirm the cardholder (3D Secure)
+// whenever the card supports it, so invented or stolen numbers are refused.
+const CARD_VERIFICATION = { card: { request_three_d_secure: "any" as const } };
+
 serve(async (req) => {
   const corsHeaders = getCorsHeaders(req.headers.get("origin"));
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
@@ -230,6 +234,7 @@ serve(async (req) => {
         line_items: lineItems,
         mode: "payment",
         phone_number_collection: { enabled: true },
+        payment_method_options: CARD_VERIFICATION,
         payment_intent_data: {
           receipt_email: ADMIN_EMAIL,
           metadata: {
@@ -287,6 +292,7 @@ serve(async (req) => {
             },
           },
           phone_number_collection: { enabled: true },
+          payment_method_options: CARD_VERIFICATION,
           success_url: `${origin}/payment-success?session_id={CHECKOUT_SESSION_ID}${email ? `&email=${encodeURIComponent(email)}` : ""}`,
           cancel_url: `${origin}/payment-failed?reason=canceled`,
           billing_address_collection: "required",
