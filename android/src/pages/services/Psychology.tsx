@@ -7,7 +7,7 @@ import { ScrollToTop } from "@/components/ScrollToTop";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Target, TrendingUp, BarChart3, Brain, ShoppingCart } from "lucide-react";
-import psychologyImage from "@/assets/services/psychology.jpg";
+import psychologyImage from "@/assets/services/psychology.webp";
 import { Link } from "react-router-dom";
 import { useCart } from "@/contexts/CartContext";
 import { toast } from "sonner";
@@ -54,9 +54,9 @@ const Psychology = () => {
           <ServiceAvailabilityBadges slug="psychology" className="mb-6" />
           
           <img 
-            src={psychologyImage} 
+            src={psychologyImage} width={1024} height={576} 
             alt={t("services.psychology")} 
-            className="w-full h-64 object-cover rounded-lg mb-8 shadow-lg" width={1200} height={800} loading="lazy" decoding="async" />
+            className="w-full h-64 object-cover rounded-lg mb-8 shadow-lg" loading="lazy" decoding="async" />
           
           <Card className="bg-card border-border mb-8">
             <CardContent className="p-8 space-y-8">

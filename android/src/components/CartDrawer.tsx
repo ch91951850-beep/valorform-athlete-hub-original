@@ -17,7 +17,8 @@ export const CartDrawer = () => {
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="relative text-primary hover:text-primary/80" aria-label={`${t("cart.title")} (${itemCount})`}>
+        <Button variant="ghost" size="icon" className="relative text-primary hover:text-primary/80">
+          <span className="sr-only">{t("cart.title")}</span>
           <ShoppingCart className="h-5 w-5" />
           <span className="absolute -top-1 -right-1 bg-primary text-primary-foreground text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold">
             {itemCount}

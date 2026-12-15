@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 
 interface ContactFormProps {
   showCategorySelection?: boolean;
@@ -54,10 +55,10 @@ export const ContactForm = ({ showCategorySelection = false }: ContactFormProps)
       `Email: ${email}`,
       category ? `Category: ${category}` : "",
       `Language: ${i18n.language}`,
-      `\nMessage:\n${messageValue}`,
+      messageValue ? `\nMessage:\n${messageValue}` : "",
     ].filter(Boolean);
 
-    const mailtoLink = `mailto:support@valorform.com?subject=${encodeURIComponent(
+    const mailtoLink = `mailto:inquiry@valorform.com?subject=${encodeURIComponent(
       `Contact request — ${name}`,
     )}&body=${encodeURIComponent(lines.join("\n"))}`;
     window.location.href = mailtoLink;
@@ -98,18 +99,22 @@ export const ContactForm = ({ showCategorySelection = false }: ContactFormProps)
       )}
 
       <div>
-        <label htmlFor="cf-message" className="block text-sm font-medium text-foreground mb-2">{t("contactForm.message")} *</label>
+        <label htmlFor="cf-message" className="block text-sm font-medium text-foreground mb-2">
+          {t("contactForm.message")} <span className="text-muted-foreground font-normal">({t("contactForm.optional")})</span>
+        </label>
         <Textarea
           id="cf-message"
           name="message"
-          required
           maxLength={2000}
           className="bg-background border-border min-h-28"
           placeholder={t("contactForm.messagePlaceholder")}
         />
       </div>
 
-      <p className="text-xs text-muted-foreground">{t("contactForm.step1Hint")}</p>
+      <p className="text-xs text-muted-foreground">
+        {t("contactForm.consentBefore")}{" "}
+        <Link to="/privacy" className="text-primary underline underline-offset-2">{t("contactForm.consentLink")}</Link>.
+      </p>
 
       <Button type="submit" className="w-full shadow-accent-glow" size="lg">
         {t("contactForm.submit")}

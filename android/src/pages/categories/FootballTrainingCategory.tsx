@@ -6,7 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { useCart } from "@/contexts/CartContext";
-import footballImage from "@/assets/services/football-training.jpg";
+import footballImage from "@/assets/services/football-training.webp";
 import { useEffect, useState } from "react";
 import { DurationSelectionDialog } from "@/components/DurationSelectionDialog";
 import { useTranslation } from "react-i18next";
@@ -190,7 +190,7 @@ const FootballTrainingCategory = () => {
         <div className="container mx-auto max-w-4xl">
           <h1 className="text-5xl md:text-6xl font-bold mb-6 text-foreground">{t("categories.footballTraining.title")}</h1>
           
-          <img src={footballImage} alt={t("categoryPages.footballTraining.imageAlt")} className="w-full h-64 object-cover rounded-lg mb-8 shadow-lg" width={1200} height={800} loading="lazy" decoding="async" />
+          <img src={footballImage} width={1024} height={576} alt={t("categoryPages.footballTraining.imageAlt")} className="w-full h-64 object-cover rounded-lg mb-8 shadow-lg" loading="lazy" decoding="async" />
           
           <Card className="bg-card border-border mb-12">
             <CardContent className="p-8">

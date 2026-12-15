@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { useCart } from "@/contexts/CartContext";
 import { useToast } from "@/hooks/use-toast";
 import { useEffect, useState } from "react";
-import normalTraining1 from "@/assets/normal-training-1.jpg";
+import normalTraining1 from "@/assets/normal-training-1.webp";
 import { DurationSelectionDialog } from "@/components/DurationSelectionDialog";
 import { useTranslation } from "react-i18next";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
@@ -112,9 +112,9 @@ const NormalPeopleCategory = () => {
 
           <div className="mb-12 rounded-xl overflow-hidden">
             <img 
-              src={normalTraining1} 
+              src={normalTraining1} width={800} height={600} 
               alt={t("categoryPages.normalPeople.imageAlt")} 
-              className="w-full h-64 md:h-96 object-cover" width={1200} height={800} loading="lazy" decoding="async" />
+              className="w-full h-64 md:h-96 object-cover" loading="lazy" decoding="async" />
           </div>
           
           <Card className="bg-card border-border mb-12">

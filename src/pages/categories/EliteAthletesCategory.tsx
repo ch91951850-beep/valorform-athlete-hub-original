@@ -7,8 +7,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/contexts/CartContext";
 import { useToast } from "@/hooks/use-toast";
-import eliteImage1 from "@/assets/elite-athlete-1.jpg";
-import eliteImage2 from "@/assets/elite-athlete-2.jpg";
+import eliteImage1 from "@/assets/elite-athlete-1.webp";
+import eliteImage2 from "@/assets/elite-athlete-2.webp";
 import { useEffect, useState } from "react";
 import { DurationSelectionDialog } from "@/components/DurationSelectionDialog";
 import { getElitePriceId, getPremiumElitePriceId } from "@/lib/stripePrices";
@@ -223,8 +223,8 @@ const EliteAthletesCategory = () => {
           <p className="text-lg text-muted-foreground mb-8">{t("auditPages.eliteIntro")}</p>
           
           <div className="grid md:grid-cols-2 gap-6 mb-8">
-            <img src={eliteImage1} alt={t("categoryPages.eliteAthletes.imageAlt1")} className="w-full h-64 object-cover rounded-lg shadow-lg" width={1200} height={800} loading="lazy" decoding="async" />
-            <img src={eliteImage2} alt={t("categoryPages.eliteAthletes.imageAlt2")} className="w-full h-64 object-cover rounded-lg shadow-lg" width={1200} height={800} loading="lazy" decoding="async" />
+            <img src={eliteImage1} width={800} height={600} alt={t("categoryPages.eliteAthletes.imageAlt1")} className="w-full h-64 object-cover rounded-lg shadow-lg" loading="lazy" decoding="async" />
+            <img src={eliteImage2} width={800} height={600} alt={t("categoryPages.eliteAthletes.imageAlt2")} className="w-full h-64 object-cover rounded-lg shadow-lg" loading="lazy" decoding="async" />
           </div>
           
           <Card className="bg-card border-border mb-12">

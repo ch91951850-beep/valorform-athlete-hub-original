@@ -106,10 +106,10 @@ const META: Record<string, Meta> = {
     online: true,
   },
   "vo2-max": {
-    title: "VO₂ Max Test Munich — €149 | Valorform",
-    description: "Maximal aerobic capacity (VO₂ max) test in Munich with personalised training zones. €149.",
+    title: "VO2 Max Test Munich — €149 | Valorform",
+    description: "Maximal aerobic capacity (VO2 max) test in Munich with personalised training zones. €149.",
     path: "/services/vo2-max",
-    serviceName: "VO₂ Max Test",
+    serviceName: "VO2 Max Test",
     serviceType: "VO2 Max Testing",
     price: 149,
     inPerson: true,

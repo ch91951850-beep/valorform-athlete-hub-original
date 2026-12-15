@@ -41,6 +41,9 @@
 - Accordion answers are always mounted (hidden when closed) so FAQ text stays in the page source.
 - Code the export runs inside the page (`page.evaluate`) must not declare named functions or `const fn = () =>` in TypeScript; pass plain-JS source as a string, and verify export changes with `bunx tsx`, not `bun`. Why: tsx injects a `__name` helper that does not exist in the browser and the build failed.
 - Calculator example tables come from `toolTableRows` (the tool's own formula), never hand-typed numbers.
+- Forwarding stubs carry their target's title and description (`pageMeta`).
+- No automatic pop-ups; cookie banner Reject/Accept share one style; no `content-visibility: auto` on sections (left blank gaps).
+- Photos are WebP with real `width`/`height`; only `og/*.jpg` stay JPEG.
 
 ## Performance
 - Maintenance UI is lazy-loaded and excluded from the sitemap. Public site_maintenance status gates ordinary pages; only server-verified admins may update it. Auth/admin/payment-return paths remain accessible. No percentages or automatic reopening from estimates; this display gate is not API authorization.

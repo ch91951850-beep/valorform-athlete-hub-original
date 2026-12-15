@@ -83,18 +83,35 @@ export function redirectMap(paths: string[]): Record<string, string> {
 }
 
 /** The hosting cannot send a 301, so the stub forwards by script (no meta refresh) and names the target as canonical. */
-export function redirectStub(target: string): string {
+const stubEscape = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/** Title and description of an exported page, as plain text. */
+export function pageMeta(html: string): { title: string; description: string } {
+  const decode = (text: string) => text.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  return {
+    title: decode(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? ""),
+    description: decode(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? ""),
+  };
+}
+
+/**
+ * Forwarding page for an old address. It carries the title and description of the
+ * page it forwards to, so a search result for the old address reads like the real page.
+ */
+export function redirectStub(target: string, meta: { title?: string; description?: string } = {}): string {
   if (!/^\/(en|de|pl|nl)\/[a-z0-9/_-]*$/i.test(target)) throw new Error(`Invalid redirect target: ${target}`);
   const lang = target.slice(1, 3);
+  const title = stubEscape(meta.title || "Valorform");
+  const description = meta.description ? `\n<meta name="description" content="${stubEscape(meta.description)}">` : "";
   return `<!doctype html>
 <html lang="${lang}">
 <head>
 <meta charset="utf-8">
-<title>Valorform</title>
+<title>${title}</title>${description}
 <link rel="canonical" href="${SITE}${target}">
 <script>location.replace(${JSON.stringify(target)} + location.search + location.hash);</script>
 </head>
-<body><a href="${target}">Valorform</a></body>
+<body><a href="${target}">${title}</a></body>
 </html>
 `;
 }

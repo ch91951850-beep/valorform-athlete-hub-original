@@ -124,7 +124,7 @@ const App = () => (
       <CartProvider>
         <TooltipProvider>
           <Suspense fallback={null}><Toaster /><Sonner /></Suspense>
-          <BrowserRouter basename={localeBasename}>
+          <BrowserRouter basename={localeBasename} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
             <MaintenanceGate>
             <PurchaseNotificationBridge />
             <ScrollToTopOnRouteChange />

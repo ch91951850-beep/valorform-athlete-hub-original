@@ -71,3 +71,11 @@
 - [ ] After the next publish: delete the old 20 MB hero video file (the live site still uses it until then)
 - [ ] Not reached: 150 KB JavaScript on the homepage (see closing report for the measured size)
 
+
+## Dec 15 (afternoon): five-section follow-up
+- [x] First visit: welcome pop-up removed, small cookie banner with equal Reject/Accept, gap below contact form fixed, message optional + privacy consent line, plain "VO2"
+- [x] Old addresses carry the target page's title and description; /review is noindex and not in the sitemap; ads.txt; localized 404 page
+- [x] Service and category photos as WebP with real dimensions; console clean on evaluation and fat-analysis pages
+- [ ] Waiting on Phil (DNS at Strato): www.valorform.com records; valorform.de and www.valorform.de forwarding to valorform.com
+- [ ] First script is 176 KB compressed (goal 150 KB not reached: needs the menu components split out)
+- [ ] Security headers: not possible on this hosting

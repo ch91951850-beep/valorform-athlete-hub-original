@@ -6,7 +6,7 @@ import { preview } from "vite";
 import puppeteer from "puppeteer-core";
 import chromium from "@sparticuz/chromium";
 
-import { sitemapPaths, validatePage, redirectMap, redirectStub, normalizeHomeLinks, tuneHead, linkProblems, openPlaceholders, MAX_PRERENDER_PAGES } from "./prerender-validation";
+import { sitemapPaths, validatePage, redirectMap, redirectStub, pageMeta, normalizeHomeLinks, tuneHead, linkProblems, openPlaceholders, MAX_PRERENDER_PAGES } from "./prerender-validation";
 const SITE = "https://valorform.com";
 const MAX_OUTPUT_FILES = 45000;
 const MAX_OUTPUT_BYTES = 2.5 * 1024 ** 3;
@@ -149,9 +149,14 @@ async function main() {
       for (const [lang, entries] of Object.entries(searchIndex)) writeFileSync(join(dir, `${lang}.json`), JSON.stringify(entries));
     }
     // Old addresses forward to their one real page instead of duplicating it.
+    const exported = new Map<string, string>(pages);
     for (const [from, to] of Object.entries(redirects)) {
       const file = join(dist, from.replace(/^\//, ""), "index.html");
-      mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, redirectStub(to));
+      const targetHtml = exported.get(to);
+      if (!targetHtml) throw new Error(`${from}: forwards to ${to}, which is not an exported page`);
+      const meta = pageMeta(targetHtml);
+      if (!meta.title || !meta.description) throw new Error(`${from}: target ${to} has no title or description`);
+      mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, redirectStub(to, meta));
     }
     // The bare address is its own page: a language choice that never forwards by itself.
     // The same file is the app shell for addresses that are not exported (account pages),

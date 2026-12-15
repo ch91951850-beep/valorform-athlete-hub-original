@@ -165,7 +165,7 @@
       },
       "athletic": {
         "title": "Atletische prestaties & testen",
-        "desc": "Lactaatdrempel, VO₂ max en lichaamssamenstelling omgezet in meetbare prestatiewinst."
+        "desc": "Lactaatdrempel, VO2 max en lichaamssamenstelling omgezet in meetbare prestatiewinst."
       },
       "football": {
         "title": "Elite voetbaltraining",
@@ -238,7 +238,7 @@
       "sportsNutrition": "Sportvoeding",
       "athleticPerformance": "Atletische prestaties",
       "footballTraining": "Voetbaltraining",
-      "lactateVO2": "Lactaat- & VO₂max-test",
+      "lactateVO2": "Lactaat- & VO2max-test",
       "bodyComposition": "Lichaamssamenstellingsanalyse"
     },
     "localOffers": {
@@ -429,7 +429,7 @@
         "audience": "Sporters die een complete bewegings- en prestatiescreening willen."
       },
       "lactateVo2": {
-        "name": "Lactaat- + VO₂-max-test",
+        "name": "Lactaat- + VO2-max-test",
         "audience": "Duursporters die trainingszones op laboratoriumniveau zoeken."
       },
       "lactate": {
@@ -852,7 +852,7 @@
           "a": "Ja. Een mix van lange zone-2-sessies en korte intervallen van 3–5 minuten op 90–95% HFmax verhoogt VO2 max doorgaans met 10–20% in 8–12 weken bij ongetrainde personen, en met 3–8% bij getrainde atleten."
         }
       ],
-      "newToVo2": "Nieuw met VO₂ max?",
+      "newToVo2": "Nieuw met VO2 max?",
       "readGuide": "Lees onze volledige VO2 max-gids — Coopertest, berekening & hoe je je maximale VO2-waarde verbetert"
     },
     "footballWhatItIs": "Doelgerichte training gericht op voetbalspecifieke oefeningen, tactisch inzicht en het verfijnen van technische vaardigheden.",
@@ -1063,12 +1063,10 @@
       "acceptAll": "Alle cookies accepteren",
       "necessaryOnly": "Alleen noodzakelijke cookies",
       "rejectAll": "Alle cookies weigeren"
-    }
-  },
-  "welcomePopup": {
-    "welcome": "Welkom bij Valorform!",
-    "readyToTransform": "Klaar om je prestaties te transformeren?",
-    "quote": "Kampioenen worden niet in een dag gemaakt, maar elke dag maakt een kampioen."
+    },
+    "reject": "Weigeren",
+    "accept": "Accepteren",
+    "consentShort": "We gebruiken noodzakelijke cookies en, alleen met jouw toestemming, analytische cookies."
   },
   "questionnaire": {
     "findPerfectPlan": "Vind jouw perfecte plan",
@@ -1188,7 +1186,7 @@
     "subject": "Reden voor Contact (E-mail onderwerp)",
     "subjectPlaceholder": "Dit wordt het e-mail onderwerp",
     "message": "Bericht",
-    "messagePlaceholder": "Eventuele aanvullende informatie...",
+    "messagePlaceholder": "Wat wil je weten?",
     "submit": "Verzenden",
     "formSubmitted": "Formulier verzonden!",
     "emailClientOpen": "Je e-mailprogramma zou binnenkort moeten openen.",
@@ -1197,7 +1195,8 @@
     "addDetails": "Trainingsdetails toevoegen (optioneel)",
     "hideDetails": "Trainingsdetails verbergen",
     "optional": "optioneel",
-    "step1Hint": "Slechts 4 korte velden — voeg trainingsdetails toe als je een sneller, preciezer antwoord wilt."
+    "consentBefore": "Door dit formulier te versturen ga je ermee akkoord dat we je gegevens gebruiken om je aanvraag te beantwoorden. Details in onze",
+    "consentLink": "privacyverklaring"
   },
   "supportChat": {
     "signInPrompt": "Hoi, ik ben de AI-assistent van Valorform. De chat is beschikbaar voor ingelogde klanten. Log in of maak een gratis account aan om me te vragen naar plannen, prijzen, boekingen en betalingen – of mail naar inquiry@valorform.com.",
@@ -1554,11 +1553,11 @@
       ]
     },
     "lactate-vo2": {
-      "heading": "Lactaat- + VO₂-max-test",
+      "heading": "Lactaat- + VO2-max-test",
       "bullets": [
         "Uithoudingstesten op laboratoriumniveau",
         "Bepaling van de lactaatdrempel",
-        "VO₂-max-meting",
+        "VO2-max-meting",
         "Persoonlijke trainingszone-aanbevelingen"
       ]
     },
@@ -1572,7 +1571,7 @@
       ]
     },
     "vo2-max": {
-      "heading": "VO₂-max-test",
+      "heading": "VO2-max-test",
       "bullets": [
         "Meting van de maximale zuurstofopname",
         "Benchmark van aerobe capaciteit",
@@ -1991,13 +1990,13 @@
     },
     "performanceDiagnostic": {
       "heading": "Prestatiediagnostiek — Ons proces",
-      "sub": "Prestatiediagnostiek op labniveau in München — VO₂max- en lactaattesten vertaald naar een uitvoerbaar duurtrainingsplan.",
-      "srOnly": "Onze prestatiediagnostiek in München omvat VO₂max- en lactaattesten op labniveau om uithoudingscapaciteit en individuele trainingszones te bepalen. Elke diagnostiek eindigt met een uitgebreid consult dat je resultaten uitlegt en hoe je ze toepast in toekomstige duurtraining en atletische ontwikkeling.",
+      "sub": "Prestatiediagnostiek op labniveau in München — VO2max- en lactaattesten vertaald naar een uitvoerbaar duurtrainingsplan.",
+      "srOnly": "Onze prestatiediagnostiek in München omvat VO2max- en lactaattesten op labniveau om uithoudingscapaciteit en individuele trainingszones te bepalen. Elke diagnostiek eindigt met een uitgebreid consult dat je resultaten uitlegt en hoe je ze toepast in toekomstige duurtraining en atletische ontwikkeling.",
       "items": [
         {
           "label": "Stap 1",
           "title": "Laboratorium-prestatietesten",
-          "body": "VO₂max- en lactaatdiagnostiek meten je fysiologische prestatiecapaciteit onder gecontroleerde omstandigheden."
+          "body": "VO2max- en lactaatdiagnostiek meten je fysiologische prestatiecapaciteit onder gecontroleerde omstandigheden."
         },
         {
           "label": "Stap 2",
@@ -2153,13 +2152,13 @@
   },
   "testingDay": {
     "heading": "Jouw testdag: wat je kunt verwachten",
-    "subtitle": "Lactaatdrempeltesten voor hardlopers en fietsers, VO₂max-diagnostiek en atletische prestatiecoaching — zo verloopt jouw testdag precies.",
+    "subtitle": "Lactaatdrempeltesten voor hardlopers en fietsers, VO2max-diagnostiek en atletische prestatiecoaching — zo verloopt jouw testdag precies.",
     "step1Label": "Stap 1",
     "step1Title": "Fysiologische nulmeting",
     "step1Body": "Apparatuur opstellen, sensoren kalibreren en lichaamswaarden meten (HR, gewicht, samenstelling).",
     "step2Label": "Stap 2",
     "step2Title": "Getrapt drempelprotocol",
-    "step2Body": "De actieve loop- of fietstest die realtime lactaatophoping en VO₂-data meet.",
+    "step2Body": "De actieve loop- of fietstest die realtime lactaatophoping en VO2-data meet.",
     "step3Label": "Stap 3",
     "step3Title": "Prestatiedata-consult",
     "step3Body": "Samen je persoonlijke metabole grafieken, trainingszones en de volgende stappen doornemen."
@@ -3506,5 +3505,15 @@
     "closeChat": "Chat sluiten",
     "sendMessage": "Bericht verzenden",
     "mainMenu": "Hoofdmenu"
+  },
+  "notFound": {
+    "title": "Pagina niet gevonden (404) | Valorform",
+    "heading": "Pagina niet gevonden",
+    "text": "De pagina die je zocht bestaat niet of is verplaatst. Via deze pagina's kom je weer verder.",
+    "home": "Startpagina",
+    "services": "Alle diensten",
+    "plans": "Plannen en prijzen",
+    "tools": "Tools en calculators",
+    "contact": "Contact"
   }
 }

@@ -27,7 +27,6 @@ export function ServiceFaq({ title, items, idPrefix }: ServiceFaqProps) {
   return (
     <section
       className="max-w-4xl mx-auto mt-12 px-4"
-      style={{ contentVisibility: "auto", containIntrinsicSize: "1000px" } as React.CSSProperties}
     >
       <h2 className="text-3xl font-bold mb-6 text-foreground">{resolvedTitle}</h2>
       <Accordion type="single" collapsible className="w-full space-y-3">

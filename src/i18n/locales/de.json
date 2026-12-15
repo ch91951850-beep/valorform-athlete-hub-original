@@ -165,7 +165,7 @@
       },
       "athletic": {
         "title": "Athletische Leistung & Diagnostik",
-        "desc": "Laktatschwelle, VO₂ max und Körperzusammensetzung – Messwerte, die zu messbaren Leistungssprüngen werden."
+        "desc": "Laktatschwelle, VO2 max und Körperzusammensetzung – Messwerte, die zu messbaren Leistungssprüngen werden."
       },
       "football": {
         "title": "Elite-Fußballtraining",
@@ -238,7 +238,7 @@
       "sportsNutrition": "Sporternährung",
       "athleticPerformance": "Athletische Leistung",
       "footballTraining": "Fußballtraining",
-      "lactateVO2": "Laktat- & VO₂max-Test",
+      "lactateVO2": "Laktat- & VO2max-Test",
       "bodyComposition": "Körperzusammensetzungsanalyse"
     },
     "localOffers": {
@@ -429,7 +429,7 @@
         "audience": "Athleten, die ein komplettes Bewegungs- und Leistungs-Screening möchten."
       },
       "lactateVo2": {
-        "name": "Laktat- + VO₂-Max-Test",
+        "name": "Laktat- + VO2-Max-Test",
         "audience": "Ausdauerathleten, die Trainingszonen in Laborqualität suchen."
       },
       "lactate": {
@@ -852,7 +852,7 @@
           "a": "Ja. Eine Mischung aus langen Zone-2-Einheiten und kurzen 3–5-minütigen Intervallen bei 90–95 % HFmax erhöht die VO2 Max bei untrainierten Personen typischerweise um 10–20 % in 8–12 Wochen und bei trainierten Athleten um 3–8 %."
         }
       ],
-      "newToVo2": "Neu bei VO₂ max?",
+      "newToVo2": "Neu bei VO2 max?",
       "readGuide": "Lesen Sie unseren vollständigen VO2-Max-Leitfaden — Cooper-Test, Berechnung & wie man den maximalen VO2-Wert verbessert"
     },
     "footballWhatItIs": "Zielgerichtetes Training mit Fokus auf fußballspezifische Übungen, taktisches Verständnis und die Verfeinerung technischer Fertigkeiten.",
@@ -1100,12 +1100,10 @@
       "acceptAll": "Alle Cookies akzeptieren",
       "necessaryOnly": "Nur notwendige Cookies",
       "rejectAll": "Alle Cookies ablehnen"
-    }
-  },
-  "welcomePopup": {
-    "welcome": "Willkommen bei Valorform!",
-    "readyToTransform": "Bereit, deine Leistung zu transformieren?",
-    "quote": "Champions werden nicht an einem Tag gemacht, aber jeder Tag macht einen Champion."
+    },
+    "reject": "Ablehnen",
+    "accept": "Akzeptieren",
+    "consentShort": "Wir verwenden notwendige Cookies und, nur mit deiner Einwilligung, Analyse-Cookies."
   },
   "questionnaire": {
     "findPerfectPlan": "Finde deinen perfekten Plan",
@@ -1225,7 +1223,7 @@
     "subject": "Kontaktgrund (E-Mail-Betreff)",
     "subjectPlaceholder": "Dies wird der E-Mail-Betreff sein",
     "message": "Nachricht",
-    "messagePlaceholder": "Weitere Informationen...",
+    "messagePlaceholder": "Was möchtest du wissen?",
     "submit": "Absenden",
     "formSubmitted": "Formular abgesendet!",
     "emailClientOpen": "Dein E-Mail-Client sollte in Kürze geöffnet werden.",
@@ -1234,7 +1232,8 @@
     "addDetails": "Trainingsdetails hinzufügen (optional)",
     "hideDetails": "Trainingsdetails ausblenden",
     "optional": "optional",
-    "step1Hint": "Nur 4 kurze Felder — Trainingsdetails nur, wenn du eine schnellere, präzisere Antwort möchtest."
+    "consentBefore": "Mit dem Absenden stimmst du zu, dass wir deine Angaben zur Beantwortung deiner Anfrage verwenden. Details in unserer",
+    "consentLink": "Datenschutzerklärung"
   },
   "supportChat": {
     "signInPrompt": "Hi, ich bin Valorforms KI-Assistent. Der Chat steht angemeldeten Kunden zur Verfügung. Melde dich an oder erstelle ein kostenloses Konto, um mich zu Plänen, Preisen, Buchungen und Zahlungen zu fragen – oder schreib an inquiry@valorform.com.",
@@ -1554,11 +1553,11 @@
       ]
     },
     "lactate-vo2": {
-      "heading": "Laktat- + VO₂-Max-Test",
+      "heading": "Laktat- + VO2-Max-Test",
       "bullets": [
         "Ausdauertests auf Laborniveau",
         "Bestimmung der Laktatschwelle",
-        "VO₂-Max-Messung",
+        "VO2-Max-Messung",
         "Personalisierte Trainingszonen-Empfehlungen"
       ]
     },
@@ -1572,7 +1571,7 @@
       ]
     },
     "vo2-max": {
-      "heading": "VO₂-Max-Test",
+      "heading": "VO2-Max-Test",
       "bullets": [
         "Messung der maximalen Sauerstoffaufnahme",
         "Benchmarking der aeroben Kapazität",
@@ -1991,13 +1990,13 @@
     },
     "performanceDiagnostic": {
       "heading": "Leistungsdiagnostik — Unser Prozess",
-      "sub": "Leistungsdiagnostik auf Laborniveau in München — VO₂max- und Laktattests werden in einen umsetzbaren Ausdauertrainingsplan übersetzt.",
-      "srOnly": "Unsere Leistungsdiagnostik in München umfasst VO₂max-Tests und Laktattests auf Laborniveau, um die Ausdauerkapazität und individuelle Trainingszonen zu bestimmen. Jede Leistungsdiagnostik endet mit einer detaillierten Besprechung der Ergebnisse und deren Anwendung auf zukünftiges Ausdauertraining und athletische Entwicklung.",
+      "sub": "Leistungsdiagnostik auf Laborniveau in München — VO2max- und Laktattests werden in einen umsetzbaren Ausdauertrainingsplan übersetzt.",
+      "srOnly": "Unsere Leistungsdiagnostik in München umfasst VO2max-Tests und Laktattests auf Laborniveau, um die Ausdauerkapazität und individuelle Trainingszonen zu bestimmen. Jede Leistungsdiagnostik endet mit einer detaillierten Besprechung der Ergebnisse und deren Anwendung auf zukünftiges Ausdauertraining und athletische Entwicklung.",
       "items": [
         {
           "label": "Schritt 1",
           "title": "Laborleistungstests",
-          "body": "VO₂max- und Laktatdiagnostik messen deine physiologische Leistungsfähigkeit unter kontrollierten Bedingungen."
+          "body": "VO2max- und Laktatdiagnostik messen deine physiologische Leistungsfähigkeit unter kontrollierten Bedingungen."
         },
         {
           "label": "Schritt 2",
@@ -2153,13 +2152,13 @@
   },
   "testingDay": {
     "heading": "Dein Testtag: Was dich erwartet",
-    "subtitle": "Laktatschwellentests für Läufer und Radfahrer, VO₂max-Diagnostik und athletisches Leistungscoaching — so läuft dein Testtag genau ab.",
+    "subtitle": "Laktatschwellentests für Läufer und Radfahrer, VO2max-Diagnostik und athletisches Leistungscoaching — so läuft dein Testtag genau ab.",
     "step1Label": "Schritt 1",
     "step1Title": "Physiologische Ausgangsanalyse",
     "step1Body": "Einrichten der Geräte, Kalibrieren der Sensoren und Erfassen der Körperwerte (HF, Gewicht, Zusammensetzung).",
     "step2Label": "Schritt 2",
     "step2Title": "Stufen-Belastungstest zur Schwellenbestimmung",
-    "step2Body": "Der aktive Lauf- oder Radtest zur Echtzeit-Messung von Laktatakkumulation und VO₂-Daten.",
+    "step2Body": "Der aktive Lauf- oder Radtest zur Echtzeit-Messung von Laktatakkumulation und VO2-Daten.",
     "step3Label": "Schritt 3",
     "step3Title": "Leistungsdaten-Beratung",
     "step3Body": "Gemeinsame Auswertung deiner individuellen Stoffwechselkurven, Trainingszonen und der nächsten Schritte."
@@ -3506,5 +3505,15 @@
     "closeChat": "Chat schließen",
     "sendMessage": "Nachricht senden",
     "mainMenu": "Hauptmenü"
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden (404) | Valorform",
+    "heading": "Seite nicht gefunden",
+    "text": "Die aufgerufene Seite existiert nicht oder wurde verschoben. Über diese Seiten findest du zurück.",
+    "home": "Startseite",
+    "services": "Alle Leistungen",
+    "plans": "Pläne und Preise",
+    "tools": "Tools und Rechner",
+    "contact": "Kontakt"
   }
 }

@@ -27,7 +27,7 @@ export const Footer = () => {
 
           {/* Quick Links */}
           <div className="flex flex-col items-center md:items-start">
-            <h3 className="text-lg font-bold text-foreground mb-4">{t('footer.quickLinks')}</h3>
+            <p className="text-lg font-bold text-foreground mb-4">{t('footer.quickLinks')}</p>
             <nav aria-label={t('footer.quickLinks')} className="flex flex-col gap-2 text-sm">
               <Link to="/" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.home')}</Link>
               <Link to="/areas-of-expertise" className="text-muted-foreground hover:text-primary transition-colors">{t('nav.whatAreWeDoing')}</Link>
@@ -43,7 +43,7 @@ export const Footer = () => {
 
           {/* Services (SEO internal-link block) */}
           <div className="flex flex-col items-center md:items-start">
-            <h3 className="text-lg font-bold text-foreground mb-4">{t('footer.services')}</h3>
+            <p className="text-lg font-bold text-foreground mb-4">{t('footer.services')}</p>
             <nav aria-label={t('footer.services')} className="flex flex-col gap-2 text-sm">
               <Link to="/services/gym-training" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.footerServices.personalTraining')}</Link>
               <Link to="/services/nutrition" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.footerServices.sportsNutrition')}</Link>
@@ -56,7 +56,7 @@ export const Footer = () => {
 
           {/* Follow */}
           <div className="flex flex-col items-center md:items-end">
-            <h3 className="text-lg font-bold text-foreground mb-4">{t('footer.followUs')}</h3>
+            <p className="text-lg font-bold text-foreground mb-4">{t('footer.followUs')}</p>
             <div className="flex gap-4">
               <a href="https://www.youtube.com/@Valorform" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary transition-colors" aria-label="YouTube">
                 <Youtube className="h-5 w-5" aria-hidden="true" />
@@ -77,7 +77,7 @@ export const Footer = () => {
               {t('footer.address.line1')}<br />{t('footer.address.line2')}
             </p>
             <div className="mt-4 text-sm text-muted-foreground text-center md:text-right">
-              <h3 className="font-semibold text-foreground mb-1">{t("businessHours.title")}</h3>
+              <p className="font-semibold text-foreground mb-1">{t("businessHours.title")}</p>
               <p>{t("businessHours.weekday")}</p>
               <p>{t("businessHours.saturday")}</p>
               <p>{t("businessHours.appointment")}</p>
@@ -96,7 +96,7 @@ export const Footer = () => {
         </div>
 
         <div className="mt-10 pt-8 border-t border-border">
-          <h3 className="text-lg font-bold text-foreground mb-3 text-center md:text-left">{t('footer.localOffersTitle')}</h3>
+          <p className="text-lg font-bold text-foreground mb-3 text-center md:text-left">{t('footer.localOffersTitle')}</p>
 
           <nav aria-label={t('footer.localOffersAria')} className="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2 text-sm">
             <Link to="/leistungsdiagnostik-trudering" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.localOffers.trudering')}</Link>

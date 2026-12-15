@@ -165,7 +165,7 @@
       },
       "athletic": {
         "title": "Athletic Performance & Testing",
-        "desc": "Lactate threshold, VO₂ max and body composition testing turned into measurable performance gains."
+        "desc": "Lactate threshold, VO2 max and body composition testing turned into measurable performance gains."
       },
       "football": {
         "title": "Elite Football Training",
@@ -238,7 +238,7 @@
       "sportsNutrition": "Sports Nutrition",
       "athleticPerformance": "Athletic Performance",
       "footballTraining": "Football Training",
-      "lactateVO2": "Lactate & VO₂ Max Testing",
+      "lactateVO2": "Lactate & VO2 Max Testing",
       "bodyComposition": "Body Composition Analysis"
     },
     "localOffers": {
@@ -429,7 +429,7 @@
         "audience": "Athletes wanting a complete movement + performance screen."
       },
       "lactateVo2": {
-        "name": "Lactate + VO₂ Max Test",
+        "name": "Lactate + VO2 Max Test",
         "audience": "Endurance athletes seeking lab-grade training zones."
       },
       "lactate": {
@@ -852,7 +852,7 @@
           "a": "Yes. A mix of long zone-2 sessions and short 3–5 min intervals at 90–95% HRmax typically raises VO2 max by 10–20% in 8–12 weeks for untrained individuals, and 3–8% for trained athletes."
         }
       ],
-      "newToVo2": "New to VO₂ max?",
+      "newToVo2": "New to VO2 max?",
       "readGuide": "Read our full VO2 max guide — Cooper test, calculation & how to improve max VO2 levels"
     },
     "footballWhatItIs": "Targeted training focused on sport-specific drills, tactical awareness, and technical skill refinement.",
@@ -1100,12 +1100,10 @@
       "acceptAll": "Accept All Cookies",
       "necessaryOnly": "Necessary Cookies Only",
       "rejectAll": "Reject All Cookies"
-    }
-  },
-  "welcomePopup": {
-    "welcome": "Welcome to Valorform!",
-    "readyToTransform": "Ready to transform your performance?",
-    "quote": "Champions aren't built in a day, but every day builds a champion."
+    },
+    "reject": "Reject",
+    "accept": "Accept",
+    "consentShort": "We use necessary cookies and, only with your consent, analytics cookies."
   },
   "questionnaire": {
     "findPerfectPlan": "Find Your Perfect Plan",
@@ -1193,7 +1191,7 @@
     "subject": "Reason for Contact (Email Subject)",
     "subjectPlaceholder": "This will be the email subject",
     "message": "Message",
-    "messagePlaceholder": "Any additional information...",
+    "messagePlaceholder": "What would you like to know?",
     "submit": "Submit",
     "formSubmitted": "Form submitted!",
     "emailClientOpen": "Your email client should open shortly.",
@@ -1202,7 +1200,8 @@
     "addDetails": "Add training details (optional)",
     "hideDetails": "Hide training details",
     "optional": "optional",
-    "step1Hint": "Just 4 quick fields — add training details only if you want a faster, more precise reply."
+    "consentBefore": "By sending this form you agree that we use your details to answer your request. Details in our",
+    "consentLink": "privacy policy"
   },
   "newsletter": {
     "title": "Newsletter",
@@ -1554,11 +1553,11 @@
       ]
     },
     "lactate-vo2": {
-      "heading": "Lactate + VO₂ Max Test",
+      "heading": "Lactate + VO2 Max Test",
       "bullets": [
         "Laboratory-grade endurance testing",
         "Lactate threshold determination",
-        "VO₂ max assessment",
+        "VO2 max assessment",
         "Personalized training zone recommendations"
       ]
     },
@@ -1572,7 +1571,7 @@
       ]
     },
     "vo2-max": {
-      "heading": "VO₂ Max Test",
+      "heading": "VO2 Max Test",
       "bullets": [
         "Maximal oxygen uptake measurement",
         "Aerobic capacity benchmarking",
@@ -1991,13 +1990,13 @@
     },
     "performanceDiagnostic": {
       "heading": "Performance Diagnostics — Our Process",
-      "sub": "Laboratory-grade performance diagnostics in Munich — VO₂max and lactate testing translated into an actionable endurance training plan.",
-      "srOnly": "Our performance diagnostics in Munich include laboratory-grade VO₂max testing and lactate testing to determine endurance capacity and individualized training zones. Every performance diagnostic concludes with a detailed consultation explaining your results and how to apply them to future endurance training and athletic development.",
+      "sub": "Laboratory-grade performance diagnostics in Munich — VO2max and lactate testing translated into an actionable endurance training plan.",
+      "srOnly": "Our performance diagnostics in Munich include laboratory-grade VO2max testing and lactate testing to determine endurance capacity and individualized training zones. Every performance diagnostic concludes with a detailed consultation explaining your results and how to apply them to future endurance training and athletic development.",
       "items": [
         {
           "label": "Step 1",
           "title": "Laboratory Performance Testing",
-          "body": "VO₂max and lactate diagnostics measure your physiological performance capacity under controlled conditions."
+          "body": "VO2max and lactate diagnostics measure your physiological performance capacity under controlled conditions."
         },
         {
           "label": "Step 2",
@@ -2153,13 +2152,13 @@
   },
   "testingDay": {
     "heading": "Your Testing Day: What To Expect",
-    "subtitle": "Lactate threshold testing for runners and cyclists, VO₂ max diagnostics and athletic performance coaching — here's exactly how your testing day flows.",
+    "subtitle": "Lactate threshold testing for runners and cyclists, VO2 max diagnostics and athletic performance coaching — here's exactly how your testing day flows.",
     "step1Label": "Step 1",
     "step1Title": "Physiological Baseline Assessment",
     "step1Body": "Setting up equipment, calibrating sensors and tracking body metrics (HR, weight, composition).",
     "step2Label": "Step 2",
     "step2Title": "Graded Exercise Threshold Protocol",
-    "step2Body": "The active running or cycling test to measure real-time lactate accumulation and VO₂ data.",
+    "step2Body": "The active running or cycling test to measure real-time lactate accumulation and VO2 data.",
     "step3Label": "Step 3",
     "step3Title": "Performance Data Consultation",
     "step3Body": "Sitting down to interpret your personalized metabolic charts and training zones, plus next steps."
@@ -3506,5 +3505,15 @@
     "closeChat": "Close chat",
     "sendMessage": "Send message",
     "mainMenu": "Main menu"
+  },
+  "notFound": {
+    "title": "Page not found (404) | Valorform",
+    "heading": "Page not found",
+    "text": "The page you tried to reach does not exist or has moved. These pages will get you back on track.",
+    "home": "Homepage",
+    "services": "All services",
+    "plans": "Plans and prices",
+    "tools": "Tools and calculators",
+    "contact": "Contact"
   }
 }

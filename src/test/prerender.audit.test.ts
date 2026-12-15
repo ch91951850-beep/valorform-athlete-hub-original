@@ -88,6 +88,16 @@ describe("uploaded SEO audit requirements", () => {
     expect(stub).not.toMatch(/http-equiv="refresh"/i);
     expect(stub).toContain("location.search + location.hash");
     expect(() => redirectStub("https://evil.example/")).toThrow();
+  });
+
+  it("gives a forwarding page the title and description of its target", async () => {
+    const { pageMeta } = await import("../../scripts/prerender-validation");
+    const meta = pageMeta('<title>Plans &amp; prices | Valorform</title><meta name="description" content="Monthly &quot;plans&quot; in Munich">');
+    expect(meta).toEqual({ title: "Plans & prices | Valorform", description: 'Monthly "plans" in Munich' });
+    const stub = redirectStub("/en/view-plans", meta);
+    expect(stub).toContain("<title>Plans &amp; prices | Valorform</title>");
+    expect(stub).toContain('<meta name="description" content="Monthly &quot;plans&quot; in Munich">');
+    expect(stub).not.toContain("<title>Valorform</title>");
     const sitemap = readFileSync("public/sitemap.xml", "utf8");
     expect(sitemap).not.toMatch(/valorform\.com\/(en|de|pl|nl)\/(normal-people|elite-athletes)</);
   });

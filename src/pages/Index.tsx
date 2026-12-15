@@ -30,7 +30,6 @@ import logo from "@/assets/logo-watermark.webp";
 import heroBg from "@/assets/hero-bg.webp";
 import { LazyHeroVideo } from "@/components/LazyHeroVideo";
 
-import { WelcomePopup } from "@/components/WelcomePopup";
 import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { SEO } from "@/components/SEO";
@@ -87,7 +86,6 @@ const Index = () => {
         ]}
 
       />
-      {!(window as Window & { __VALORFORM_PRERENDER__?: boolean }).__VALORFORM_PRERENDER__ && <WelcomePopup />}
       <Navigation />
       <main id="main-content">
       {/* Hero Section */}
@@ -567,7 +565,6 @@ const Index = () => {
       <section
         aria-label={t("exploreServices.aria")}
         className="py-12 px-4 border-t border-border/50"
-        style={{ contentVisibility: "auto", containIntrinsicSize: "400px" } as React.CSSProperties}
       >
         <div className="container mx-auto max-w-5xl text-center">
           <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-6">{t("exploreServices.heading")}</h2>

@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { useCart } from "@/contexts/CartContext";
 import { useToast } from "@/hooks/use-toast";
 import { Activity, TrendingUp, Target, BarChart3 } from "lucide-react";
-import vo2MaxImage from "@/assets/services/vo2-max.jpg";
+import vo2MaxImage from "@/assets/services/vo2-max.webp";
 import { useTranslation } from "react-i18next";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 import { ComingSoonButton } from "@/components/ComingSoonButton";
@@ -65,9 +65,9 @@ const VO2Max = () => {
           <ServiceAvailabilityBadges slug="vo2-max" className="mb-6" />
           
           <img 
-            src={vo2MaxImage} 
+            src={vo2MaxImage} width={800} height={533} 
             alt={t("services.vo2Max")} 
-            className="w-full h-64 object-cover rounded-lg mb-8 shadow-lg" width={1200} height={800} loading="lazy" decoding="async" />
+            className="w-full h-64 object-cover rounded-lg mb-8 shadow-lg" loading="lazy" decoding="async" />
           
           <Card className="bg-card border-border mb-8">
             <CardContent className="p-8 space-y-8">

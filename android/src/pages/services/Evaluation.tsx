@@ -7,7 +7,7 @@ import { ScrollToTop } from "@/components/ScrollToTop";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Target, TrendingUp, BarChart3, ClipboardCheck, ShoppingCart } from "lucide-react";
-import evaluationImage from "@/assets/services/evaluation.jpg";
+import evaluationImage from "@/assets/services/evaluation.webp";
 import { Link } from "react-router-dom";
 import { useCart } from "@/contexts/CartContext";
 import { toast } from "sonner";
@@ -52,12 +52,10 @@ const Evaluation = () => {
           <ServiceAvailabilityBadges slug="evaluation" className="mb-6" />
           
           <img 
-            src={evaluationImage} 
+            src={evaluationImage} decoding="async" width={1280} height={720} 
             alt={t("services.evaluation")} 
             className="w-full h-64 object-cover rounded-lg mb-8 shadow-lg"
             loading="lazy"
-            width={1280}
-            height={720}
           />
           
           <Card className="bg-card border-border mb-8">

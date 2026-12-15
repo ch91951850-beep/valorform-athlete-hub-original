@@ -165,7 +165,7 @@
       },
       "athletic": {
         "title": "Wydolność atletyczna i testy",
-        "desc": "Próg mleczanowy, VO₂ max i skład ciała przełożone na mierzalne przyrosty formy."
+        "desc": "Próg mleczanowy, VO2 max i skład ciała przełożone na mierzalne przyrosty formy."
       },
       "football": {
         "title": "Elitarny trening piłkarski",
@@ -238,7 +238,7 @@
       "sportsNutrition": "Wyżywienie sportowe",
       "athleticPerformance": "Wydolność atletyczna",
       "footballTraining": "Trening piłkarski",
-      "lactateVO2": "Test mleczanowy i VO₂ max",
+      "lactateVO2": "Test mleczanowy i VO2 max",
       "bodyComposition": "Analiza składu ciała"
     },
     "localOffers": {
@@ -429,7 +429,7 @@
         "audience": "Dla sportowców chcących pełny skryning ruchu i wydolności."
       },
       "lactateVo2": {
-        "name": "Test mleczanowy + VO₂ Max",
+        "name": "Test mleczanowy + VO2 Max",
         "audience": "Dla sportowców wytrzymałościowych szukających stref treningowych na poziomie laboratoryjnym."
       },
       "lactate": {
@@ -852,7 +852,7 @@
           "a": "Tak. Połączenie długich sesji w strefie 2 i krótkich 3–5-minutowych interwałów przy 90–95% HRmax zazwyczaj podnosi VO2 max o 10–20% w ciągu 8–12 tygodni u osób nietrenujących i o 3–8% u sportowców wytrenowanych."
         }
       ],
-      "newToVo2": "Nowy w temacie VO₂ max?",
+      "newToVo2": "Nowy w temacie VO2 max?",
       "readGuide": "Przeczytaj nasz pełny przewodnik po VO2 max — test Coopera, obliczenia i sposoby poprawy maksymalnego poziomu VO2"
     },
     "footballWhatItIs": "Ukierunkowany trening skupiony na piłkarskich ćwiczeniach, świadomości taktycznej i doskonaleniu umiejętności technicznych.",
@@ -1063,12 +1063,10 @@
       "acceptAll": "Akceptuj wszystkie cookies",
       "necessaryOnly": "Tylko niezbędne cookies",
       "rejectAll": "Odrzuć wszystkie cookies"
-    }
-  },
-  "welcomePopup": {
-    "welcome": "Witaj w Valorform!",
-    "readyToTransform": "Gotowy/a na transformację swojej wydajności?",
-    "quote": "Mistrzów nie buduje się w jeden dzień, ale każdy dzień buduje mistrza."
+    },
+    "reject": "Odrzuć",
+    "accept": "Akceptuj",
+    "consentShort": "Używamy niezbędnych plików cookie oraz, tylko za Twoją zgodą, analitycznych plików cookie."
   },
   "questionnaire": {
     "findPerfectPlan": "Znajdź swój idealny plan",
@@ -1188,7 +1186,7 @@
     "subject": "Powód kontaktu (Temat e-maila)",
     "subjectPlaceholder": "To będzie temat e-maila",
     "message": "Wiadomość",
-    "messagePlaceholder": "Dodatkowe informacje...",
+    "messagePlaceholder": "Co chcesz wiedzieć?",
     "submit": "Wyślij",
     "formSubmitted": "Formularz wysłany!",
     "emailClientOpen": "Twój klient e-mail powinien się wkrótce otworzyć.",
@@ -1197,7 +1195,8 @@
     "addDetails": "Dodaj szczegóły treningowe (opcjonalnie)",
     "hideDetails": "Ukryj szczegóły treningowe",
     "optional": "opcjonalne",
-    "step1Hint": "Tylko 4 krótkie pola — szczegóły treningowe dodaj, jeśli chcesz szybszą i dokładniejszą odpowiedź."
+    "consentBefore": "Wysyłając formularz, zgadzasz się, że wykorzystamy Twoje dane do odpowiedzi na zapytanie. Szczegóły w naszej",
+    "consentLink": "polityce prywatności"
   },
   "supportChat": {
     "signInPrompt": "Cześć, jestem asystentem AI Valorform. Czat jest dostępny dla zalogowanych klientów. Zaloguj się lub załóż bezpłatne konto, aby zapytać o plany, ceny, rezerwacje i płatności – albo napisz na inquiry@valorform.com.",
@@ -1554,11 +1553,11 @@
       ]
     },
     "lactate-vo2": {
-      "heading": "Test mleczanowy + VO₂ Max",
+      "heading": "Test mleczanowy + VO2 Max",
       "bullets": [
         "Testy wytrzymałościowe na poziomie laboratoryjnym",
         "Wyznaczenie progu mleczanowego",
-        "Pomiar VO₂ max",
+        "Pomiar VO2 max",
         "Spersonalizowane strefy treningowe"
       ]
     },
@@ -1572,7 +1571,7 @@
       ]
     },
     "vo2-max": {
-      "heading": "Test VO₂ Max",
+      "heading": "Test VO2 Max",
       "bullets": [
         "Pomiar maksymalnego poboru tlenu",
         "Benchmark wydolności tlenowej",
@@ -1991,13 +1990,13 @@
     },
     "performanceDiagnostic": {
       "heading": "Diagnostyka wydolnościowa — Nasz proces",
-      "sub": "Diagnostyka wydolnościowa na poziomie laboratoryjnym w Monachium — testy VO₂max i mleczanowe przełożone na praktyczny plan treningu wytrzymałościowego.",
-      "srOnly": "Nasza diagnostyka wydolnościowa w Monachium obejmuje testy VO₂max i mleczanowe na poziomie laboratoryjnym, aby określić wydolność wytrzymałościową i indywidualne strefy treningowe. Każda diagnostyka kończy się szczegółową konsultacją wyjaśniającą wyniki i sposób ich zastosowania w przyszłym treningu wytrzymałościowym.",
+      "sub": "Diagnostyka wydolnościowa na poziomie laboratoryjnym w Monachium — testy VO2max i mleczanowe przełożone na praktyczny plan treningu wytrzymałościowego.",
+      "srOnly": "Nasza diagnostyka wydolnościowa w Monachium obejmuje testy VO2max i mleczanowe na poziomie laboratoryjnym, aby określić wydolność wytrzymałościową i indywidualne strefy treningowe. Każda diagnostyka kończy się szczegółową konsultacją wyjaśniającą wyniki i sposób ich zastosowania w przyszłym treningu wytrzymałościowym.",
       "items": [
         {
           "label": "Krok 1",
           "title": "Laboratoryjne testy wydolnościowe",
-          "body": "Diagnostyka VO₂max i mleczanowa mierzy twoją fizjologiczną wydolność w kontrolowanych warunkach."
+          "body": "Diagnostyka VO2max i mleczanowa mierzy twoją fizjologiczną wydolność w kontrolowanych warunkach."
         },
         {
           "label": "Krok 2",
@@ -2153,13 +2152,13 @@
   },
   "testingDay": {
     "heading": "Twój dzień testów: czego się spodziewać",
-    "subtitle": "Testy progu mleczanowego dla biegaczy i kolarzy, diagnostyka VO₂ max i coaching wydolności sportowej — oto dokładny przebieg twojego dnia testów.",
+    "subtitle": "Testy progu mleczanowego dla biegaczy i kolarzy, diagnostyka VO2 max i coaching wydolności sportowej — oto dokładny przebieg twojego dnia testów.",
     "step1Label": "Krok 1",
     "step1Title": "Fizjologiczna ocena wyjściowa",
     "step1Body": "Konfiguracja sprzętu, kalibracja czujników i pomiar parametrów ciała (HR, waga, skład).",
     "step2Label": "Krok 2",
     "step2Title": "Stopniowany protokół progu wysiłkowego",
-    "step2Body": "Aktywny test biegowy lub rowerowy mierzący w czasie rzeczywistym akumulację mleczanu i dane VO₂.",
+    "step2Body": "Aktywny test biegowy lub rowerowy mierzący w czasie rzeczywistym akumulację mleczanu i dane VO2.",
     "step3Label": "Krok 3",
     "step3Title": "Konsultacja danych wydolnościowych",
     "step3Body": "Wspólna interpretacja twoich spersonalizowanych wykresów metabolicznych, stref treningowych i dalszych kroków."
@@ -3506,5 +3505,15 @@
     "closeChat": "Zamknij czat",
     "sendMessage": "Wyślij wiadomość",
     "mainMenu": "Menu główne"
+  },
+  "notFound": {
+    "title": "Nie znaleziono strony (404) | Valorform",
+    "heading": "Nie znaleziono strony",
+    "text": "Ta strona nie istnieje lub została przeniesiona. Te strony pomogą Ci wrócić.",
+    "home": "Strona główna",
+    "services": "Wszystkie usługi",
+    "plans": "Plany i ceny",
+    "tools": "Narzędzia i kalkulatory",
+    "contact": "Kontakt"
   }
 }

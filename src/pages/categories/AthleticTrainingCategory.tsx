@@ -6,7 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { useCart } from "@/contexts/CartContext";
-import athleticImage from "@/assets/services/athletic-training.jpg";
+import athleticImage from "@/assets/services/athletic-training.webp";
 import { useEffect } from "react";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 import { SEO } from "@/components/SEO";
@@ -108,10 +108,8 @@ const AthleticTrainingCategory = () => {
           <h1 className="text-5xl md:text-6xl font-bold mb-6 text-foreground">{t("services.athleticTraining")}</h1>
 
           <img
-            src={athleticImage}
+            src={athleticImage} decoding="async" width={1024} height={576}
             alt={t("services.athleticTraining")}
-            width={1024}
-            height={576}
             loading="lazy"
             className="w-full h-64 object-cover rounded-lg mb-8 shadow-lg"
           />

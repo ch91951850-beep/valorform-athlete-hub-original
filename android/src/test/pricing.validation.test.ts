@@ -13,7 +13,7 @@ const ASSESSMENT_ITEMS = [
   { name: "Evaluation", price: 69, id: "assess-evaluation" },
   { name: "Fat Analysis + Report", price: 49, id: "assess-fat-analysis" },
   { name: "Full Athletic Evaluation (60 min)", price: 69, id: "assess-full-eval" },
-  { name: "Lactate + VO₂ Max Test", price: 229, id: "assess-lactate-vo2" },
+  { name: "Lactate + VO2 Max Test", price: 229, id: "assess-lactate-vo2" },
   { name: "Lactate Test", price: 129, id: "assess-lactate" },
   { name: "Performance Diagnostic", price: 49, id: "assess-perf-diag" },
 ];

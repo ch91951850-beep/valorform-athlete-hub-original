@@ -6,10 +6,10 @@ export const INTENDED_PRICE_AMOUNTS_EUR: Record<string, { amount: number; label:
   // ---- Services (one-time) ----
   "price_1Tj0FVC9xg1C8LDYxEFCksfe": { amount: 3500, label: "Body Composition / Weight Test" },
   "price_1Tj0FWC9xg1C8LDYQQt6CyoJ": { amount: 4900, label: "Fat Analysis" },
-  "price_1Tj0FWC9xg1C8LDY8dwcdBia": { amount: 14900, label: "VO₂ Max Test" },
+  "price_1Tj0FWC9xg1C8LDY8dwcdBia": { amount: 14900, label: "VO2 Max Test" },
   "price_1Tj0FXC9xg1C8LDYllMQA0RE": { amount: 12900, label: "Lactate Test" },
   "price_1Tj0FXC9xg1C8LDYUxfCmqI7": { amount: 3500, label: "Performance Diagnostic" },
-  "price_1Tj0FYC9xg1C8LDY78UyGzxI": { amount: 22900, label: "Lactate + VO₂ Max Combo" },
+  "price_1Tj0FYC9xg1C8LDY78UyGzxI": { amount: 22900, label: "Lactate + VO2 Max Combo" },
   "price_1Tj0FYC9xg1C8LDYhUYB98j8": { amount: 4500, label: "Psychology Session" },
   "price_1TjasLC9xg1C8LDYPJx21cPP": { amount: 6900, label: "Evaluation" },
 
