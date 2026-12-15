@@ -286,7 +286,7 @@ const EliteAthletesCategory = () => {
         onSelect={handleAddToCart}
       />
 
-      <ServiceVisitInfo service="elite" />
+      <ServiceVisitInfo service="elite" shared={false} />
       <ScrollToTop />
       </main>
       <Footer />

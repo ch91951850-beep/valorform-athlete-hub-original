@@ -79,3 +79,11 @@
 - [ ] Waiting on Phil (DNS at Strato): www.valorform.com records; valorform.de and www.valorform.de forwarding to valorform.com
 - [ ] First script is 176 KB compressed (goal 150 KB not reached: needs the menu components split out)
 - [ ] Security headers: not possible on this hosting
+
+## Dec 15 afternoon: visibility in AI answers and Google
+- [ ] 1 Price table, plain-language terms box, identical prices, Offer data on view-plans (coaching: on request — owner confirmed)
+- [ ] 2 Nine answer pages (600+ words, sources, reviewed by coach, booking link) in DE/EN/NL/PL
+- [ ] 3 About page, Google reviews link, review data for the visible case studies
+- [ ] 4 Target phrases in title/description/H1 of the six key pages; exact-phrase links; category duplicates
+- [ ] 5 Breadcrumb and single business entity check
+- Open facts: [MINIMUM_TERM], resting metabolic rate offer, [DURATION], [PARKING], [PUBLIC_TRANSPORT]

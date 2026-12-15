@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import SEO from "@/components/SEO";
 
-const GOOGLE_REVIEW_URL = "https://g.page/r/CSRwnO7PQ77MEBM/review";
+import { GOOGLE_REVIEW_URL } from "@/lib/googleProfile";
 
 const ReviewRedirect = () => {
   const { t } = useTranslation();

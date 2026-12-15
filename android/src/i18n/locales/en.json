@@ -208,7 +208,7 @@
     },
     "q7": {
       "question": "What testing services do you provide?",
-      "answer": "We offer comprehensive testing including: Fat Analysis (Free), Full Body Weight tracking (£20), Lactate Testing (£100), VO2 Max Testing (£100), and a Lactate + VO2 Max combo package (£150, saving £50). We also offer Evaluation sessions (£20). These assessments provide data to optimize your training and track progress."
+      "answer": "We offer these tests: body composition analysis (€35), body fat analysis with report (€49), Performance Assessment (€69), lactate threshold test (€129), VO2 max test (€149), both combined (€229) and performance diagnostics (€349). The results give you data to steer your training and track progress."
     },
     "q8": {
       "question": "Are sessions available online or in-person?",
@@ -315,8 +315,8 @@
     "fasterProgress": "Faster Progress"
   },
   "viewPlans": {
-    "title": "Choose Your Plan",
-    "subtitle": "Select the program that matches your goals and commitment level",
+    "title": "Prices for performance diagnostics and coaching in Munich",
+    "subtitle": "Fixed prices for tests and single sessions, coaching plans on request",
     "fitnessEnthusiast": "Fitness Enthusiast",
     "fitnessSubtitle": "Build a healthier, stronger you",
     "eliteAthletes": "Elite Athletes",
@@ -1250,10 +1250,10 @@
     "whatPlansOffer": "What plans do you offer?",
     "howMuchCost": "How much does it cost?",
     "tellFootball": "Tell me about football training",
-    "pricingResponse": "We offer various pricing plans:\n\n**Fitness Enthusiast Plans:**\n- 1 Month: £65-£130\n- 3 Months: £175-£370\n- 6 Months: £320-£680\n- 12 Months: £620-£1,200\n\n**Football Training:**\n- Solo Session: £35\n- Monthly Plans: various\n\n**Elite Athlete Plans:**\n- From £150/month\n\n**Individual Services:**\n- Fat Analysis: Free\n- Evaluation: £20\n- Lactate Test: £100\n- VO2 Max Test: £100\n- Lactate + VO2 Max Combo: £150\n- Performance Training: £25\n\nWould you like more details about a specific plan?",
+    "pricingResponse": "Our fixed prices:\n\n**Tests and single appointments:**\n- Body composition analysis: €35\n- Body fat analysis with report: €49\n- Performance Assessment: €69\n- Lactate threshold test: €129\n- VO2 max test: €149\n- Lactate test + VO2 max test: €229\n- Performance diagnostics: €349\n\n**Football individual coaching:** from €65 per 45-minute session\n\n**Athletic training:** from €95 per session\n\n**Monthly coaching plans:** on request\n\nWould you like more details about a specific offer?",
     "plansResponse": "We have three main training categories:\n\n**1. Fitness Enthusiast** - For those willing to improve but not fully committed. Choose 1-3 packs (Training, Nutrition, Psychology)\n\n**2. Elite Athlete** - For fully committed individuals wanting detailed changes and maximum results\n\n**3. Football Training** - Sport-specific training with 45-minute sessions, choose 1-8 focus areas (Speed, Agility, Conditioning, Power, Skills, Tactics, Game Intelligence, Mobility)\n\n**4. Team Training** - Group sessions for teams\n\nWhich category interests you most?",
     "servicesResponse": "Our comprehensive services include:\n\n**Testing & Analysis:**\n- Performance Diagnostics - Scientific testing\n- Fat Analysis - Body fat % measurement\n- Lactate Test - Anaerobic threshold measurement\n- VO2 Max Test - Aerobic capacity assessment\n\n**Training:**\n- Gym Training - Strength and hypertrophy\n- Football Training - Sport-specific sessions\n- Private Training - 1-on-1 coaching\n- Team Training - Group sessions\n\n**Support Services:**\n- Nutrition - Personalized meal plans\n- Psychology - Mental performance support\n\nWhat service interests you?",
-    "footballResponse": "Our Football Training is designed specifically for football players:\n\n- **Duration:** 45-minute sessions\n- **Frequency:** Once per week per pack\n- **Focus Areas:** Choose 1-8 areas including Speed, Agility, Conditioning, Power, Skills, Tactics, Game Intelligence, and Mobility\n- **Pricing:** From £80 (1 pack) to £528 (8 packs) per month\n\nEach pack represents 1 session that must be used within a month. All training is tailored to enhance your on-field performance.\n\nInterested in football training?",
+    "footballResponse": "Our football training is designed specifically for football players:\n\n- **Duration:** 45-minute sessions\n- **Frequency:** once per week\n- **Focus areas:** speed, agility, conditioning, power, skills, tactics, game intelligence and mobility\n- **Prices:** Solo €65, Duo €95, Trio €120, Striker special €85 per session\n\nAll training is tailored to your performance on the pitch.\n\nInterested in football training?",
     "eliteResponse": "Elite Athlete plans are for fully committed individuals who want:\n\n- Detailed performance analysis\n- Customized training programs\n- Advanced nutrition planning\n- Mental performance coaching\n- Regular progress tracking\n- Priority support\n\nThese plans are highly personalized based on your specific goals, sport, and commitment level. Would you like to discuss your specific needs?",
     "fitnessResponse": "Fitness Enthusiast plans are perfect for those starting their journey or wanting structured training:\n\n**Choose Your Packs:**\n- 1-Pack: Training OR Nutrition OR Psychology\n- 2-Pack: Any two of the above\n- 3-Pack: All three combined\n\n**Durations:** 1, 3, 6, or 12 months\n\nThis flexible approach lets you focus on what matters most to you while maintaining affordability. Ready to get started?",
     "contactResponse": "For personalized assistance, please visit our Contact Us section at the bottom of any page. We have dedicated forms for:\n\n- Fitness Enthusiasts\n- Elite Athletes\n- Footballers\n\nYou can also reach us at: inquiry@valorform.com\n\nWould you like me to help you with anything else before contacting us directly?",
@@ -1637,28 +1637,28 @@
   },
   "seo": {
     "viewPlans": {
-      "title": "Plans & Pricing — Coaching in Munich | Valorform",
-      "description": "Compare Valorform coaching plans: Football & Athletic Individual Coaching in Munich, plus Fitness Enthusiast and Elite Athlete packs with in-person and online options."
+      "title": "Prices: Performance Testing & Coaching Munich | Valorform",
+      "description": "Prices in Munich: lactate test €129, VO2 max test €149, performance diagnostics €349, football coaching from €65. Term, cancellation and refunds explained."
     },
     "vo2max": {
       "title": "VO2 Max Test Munich – €149 | Valorform",
       "description": "VO2 max test in Munich for €149: graded test on treadmill or bike, your VO2 max value and personal training zones. By appointment."
     },
     "lactate": {
-      "title": "Lactate Test Munich – €129 | Valorform",
-      "description": "Lactate test in Munich for €129: step test with lactate sampling, aerobic and anaerobic threshold, personal training zones. By appointment."
+      "title": "Lactate Threshold Test Munich – €129 | Valorform",
+      "description": "Lactate threshold test in Munich for €129: step test with lactate sampling, aerobic and anaerobic threshold, personal training zones. By appointment."
     },
     "perfDiag": {
-      "title": "Performance Diagnostic Munich – €349 | Valorform",
-      "description": "Performance diagnostic in Munich for €349: scientific tests, a strengths and weaknesses profile and clear priorities for your training."
+      "title": "Performance Diagnostics Munich – €349 | Valorform",
+      "description": "Performance diagnostics in Munich for €349: scientific tests, a strengths and weaknesses profile and clear priorities for your training."
     },
     "perfAssess": {
       "title": "Performance Assessment Munich | Valorform",
       "description": "Full performance assessment covering movement quality, strength and conditioning baselines for athletes and active adults."
     },
     "fatAnalysis": {
-      "title": "Body Fat Analysis — Skinfold & Composition | Valorform",
-      "description": "Accurate skinfold body fat analysis with composition breakdown to guide nutrition and training."
+      "title": "Body Fat Analysis Munich – €49 | Valorform",
+      "description": "Body fat analysis in Munich for €49: skinfold measurement, body composition and a written report to guide nutrition and training."
     },
     "fullBody": {
       "title": "Full Body Weight Analysis | Valorform",
@@ -2113,7 +2113,11 @@
         "tom": "2yrs",
         "sophie": "100%"
       },
-      "allTitle": "All case studies"
+      "allTitle": "All case studies",
+      "googleTitle": "Reviews on Google",
+      "googleText": "Independent reviews are on our Google Business Profile. You can read them there and write your own after your appointment.",
+      "googleRead": "See Google reviews",
+      "googleWrite": "Write a Google review"
     },
     "reviewRedirect": {
       "seoTitle": "Leave a Review | Valorform",
@@ -2200,14 +2204,14 @@
       },
       "trainerEast": {
         "neighborhood": "Munich East",
-        "title": "Personal Trainer Munich East — Science-Based Coaching | Valorform",
-        "description": "Personal training in Munich East: 1:1 coaching, periodised training plans and performance diagnostics for amateur athletes, runners and footballers.",
-        "h1": "Personal Trainer Munich East — Data-Driven 1:1 Coaching",
+        "title": "Personal Trainer Munich East – 1:1 Coaching | Valorform",
+        "description": "Personal trainer Munich East: 1:1 coaching in Haar with periodised training plans and performance diagnostics for amateurs, runners and footballers.",
+        "h1": "Personal Trainer Munich East – Data-Driven 1:1 Coaching",
         "intro": "Valorform is your personal trainer in Munich East. We combine sports science diagnostics with periodised 1:1 coaching — measurable progress instead of template plans.",
         "faq1q": "Where do you train with Valorform in Munich East?",
         "faq1a": "In our studio at Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, outdoors in the parks of Munich East, or online via video coaching.",
         "faq2q": "What does personal training cost at Valorform?",
-        "faq2a": "Personal training starts at €75 per session, plus periodised monthly packages and elite packages with diagnostics included.",
+        "faq2a": "Single athletic training sessions start at €95 and football individual coaching at €65 per 45-minute session. Monthly coaching plans are available on request; all fixed prices are on the price page.",
         "faq3q": "Can I start as a complete beginner?",
         "faq3a": "Yes. Every plan is tailored to your current fitness level, your experience and your goals."
       }
@@ -3028,9 +3032,9 @@
     "imprintDescription": "Company information and contact details for Valorform in Haar-Ottendichl, near Munich.",
     "termsDescription": "Terms for Valorform coaching, testing, bookings, payments and cancellations.",
     "cookiesDescription": "Cookies, browser storage and analytics on Valorform, and how to change your choices.",
-    "trainerTitle": "Personal Trainer Munich | Valorform",
+    "trainerTitle": "Personal Trainer Munich – 1:1 Training | Valorform",
     "trainerDescription": "Personal trainer in Munich: individual training for strength, endurance and fitness with performance testing. Prices depend on the plan; by appointment.",
-    "trainerH1": "Personal Training in Munich",
+    "trainerH1": "Personal Trainer Munich",
     "trainerLocation": "Munich",
     "localBodies": {
       "truderingDiagnostics": [
@@ -3515,5 +3519,142 @@
     "plans": "Plans and prices",
     "tools": "Tools and calculators",
     "contact": "Contact"
+  },
+  "priceTable": {
+    "breadcrumb": "Prices",
+    "heading": "Price overview",
+    "intro": "All fixed prices at a glance. Single appointments cost the same on every page as they do here.",
+    "columns": {
+      "service": "Service",
+      "price": "Price",
+      "note": "Note"
+    },
+    "groups": {
+      "tests": "Single tests and appointments",
+      "football": "Football individual coaching (single session)",
+      "athletic": "Athletic training (single session)",
+      "coaching": "Ongoing coaching"
+    },
+    "rows": {
+      "bodyComp": "Body composition analysis",
+      "fatAnalysis": "Body fat analysis with report",
+      "evaluation": "Performance Assessment",
+      "lactate": "Lactate threshold test",
+      "vo2": "VO2 max test",
+      "lactateVo2": "Lactate test + VO2 max test (combined)",
+      "perfDiag": "Performance diagnostics",
+      "psychology": "Sports psychology session",
+      "footballSolo": "Solo (1 player)",
+      "footballDual": "Duo (2 players)",
+      "footballTrio": "Trio (3 players)",
+      "footballStriker": "Striker special",
+      "athleticSolo": "Solo (1 athlete)",
+      "athleticDual": "Duo (2 athletes)",
+      "athleticTrio": "Trio (3 athletes)",
+      "coachingPlans": "Monthly coaching plans (Fitness, Elite, Premium Elite)",
+      "teamTraining": "Team training"
+    },
+    "notes": {
+      "perAppointment": "per appointment",
+      "withReport": "per appointment, with written report",
+      "withZones": "per appointment, with analysis and training zones",
+      "combo": "both tests together, with analysis and training zones",
+      "perSession": "per session",
+      "session45": "per 45-minute session"
+    },
+    "onRequest": "on request",
+    "askPrice": "Ask for a price",
+    "packsNote": "Packs of 5, 10 or 20 sessions are listed further down. Other currencies are shown for orientation; the euro price is what is charged.",
+    "terms": {
+      "heading": "Term, cancellation and refunds in plain language",
+      "minimumTerm": {
+        "label": "Minimum term",
+        "text": "No minimum term. Monthly plans end with the 30 days' notice."
+      },
+      "notice": {
+        "label": "Cancelling a monthly plan",
+        "text": "Monthly plans can be cancelled with 30 days' notice."
+      },
+      "singleCancel": {
+        "label": "Cancelling a single appointment",
+        "text": "Free of charge up to 24 hours before the appointment. Later cancellations are charged."
+      },
+      "refunds": {
+        "label": "Refunds",
+        "text": "Monthly subscriptions are not refunded. Sessions not used within a billing period expire and are not carried over."
+      },
+      "late": {
+        "label": "Late arrival",
+        "text": "Minutes you arrive late are deducted from the session. If you are more than 10 minutes late, the session is cancelled."
+      },
+      "coachingIncludes": {
+        "label": "Included in coaching plans",
+        "text": "A monthly 30-minute check-in with progress notes and adjustments to training load and diet."
+      },
+      "testIncludes": {
+        "label": "Included in tests",
+        "text": "The lactate test and the VO2 max test include the analysis and your personal training zones."
+      },
+      "payment": {
+        "label": "Payment",
+        "text": "In advance by card, Wise, Revolut, Google Pay or Apple Pay."
+      },
+      "fullTermsLead": "This is the short version. The binding text is in the",
+      "fullTermsLink": "Terms and Conditions"
+    }
+  },
+  "keyPhrases": {
+    "vo2": "VO2 max test Munich",
+    "lactate": "Lactate threshold test Munich",
+    "diagnostic": "Performance diagnostics Munich",
+    "fat": "Body fat analysis Munich",
+    "trainer": "Personal trainer Munich",
+    "trainerEast": "Personal trainer Munich East",
+    "heading": "Tests and training in Munich",
+    "aria": "Key services in Munich",
+    "h1": {
+      "vo2": "VO2 Max Test Munich",
+      "lactate": "Lactate Threshold Test Munich",
+      "diagnostic": "Performance Diagnostics Munich",
+      "fat": "Body Fat Analysis Munich"
+    }
+  },
+  "about": {
+    "breadcrumb": "About us",
+    "linkLabel": "More about the coach",
+    "seoTitle": "About us: Coach Philip Owczarek, Munich | Valorform",
+    "seoDescription": "Who trains and tests you at Valorform: coach Philip Owczarek, his qualifications, the studio in Haar-Ottendichl near Munich and how we work.",
+    "h1": "About Valorform: coach and studio in Munich",
+    "intro": "Valorform is a studio for performance testing and training in Haar-Ottendichl on the eastern edge of Munich. This page says who looks after you, which qualifications stand behind that, and how we work.",
+    "coachHeading": "Your coach",
+    "coachRole": "Founder and coach",
+    "coachBio": "Philip Owczarek founded Valorform and leads every appointment in person, from the test and the analysis to the training plan. He explains your results so that you can use them in training straight away.",
+    "credentialsHeading": "Qualifications",
+    "credentials": {
+      "associate": "Associate Degree",
+      "bachelor": "Bachelor Degree",
+      "cimspa": "CIMSPA certification",
+      "issa": "ISSA Certified Nutritionist"
+    },
+    "experienceHeading": "Experience",
+    "experienceText": "3 years of coaching experience.",
+    "membershipsHeading": "Memberships",
+    "membershipsText": "[MEMBERSHIPS]",
+    "howHeading": "How we work",
+    "howIntro": "We train by measured values, not by feel. The process is built the same way for everyone:",
+    "howSteps": [
+      "Measure first: depending on your goal we start with a Performance Assessment, a lactate threshold test, a VO2 max test or a body fat analysis.",
+      "Then plan: the results give you training zones and clear priorities for your training.",
+      "Check regularly: coaching plans include a monthly 30-minute check-in with progress notes and adjustments to training load and diet."
+    ],
+    "studioHeading": "The studio",
+    "studioText": "Tests and in-person training take place here. Coaching for the fitness and elite programmes is also available online.",
+    "hoursText": "Monday to Friday 07:00–21:00, Saturday 08:00–16:00. Visits by appointment only.",
+    "trustHeading": "Results and reviews",
+    "trustText": "On the case studies page, clients describe their results. Independent reviews are on our Google Business Profile.",
+    "caseStudiesLink": "Read the case studies",
+    "googleLink": "See Google reviews",
+    "pricesLink": "See prices",
+    "contactLink": "Request an appointment"
   }
 }

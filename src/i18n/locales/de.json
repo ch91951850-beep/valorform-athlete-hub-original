@@ -208,7 +208,7 @@
     },
     "q7": {
       "question": "Welche Testdienste bietet ihr an?",
-      "answer": "Wir bieten umfassende Tests an, darunter: Fettanalyse (kostenlos), Gesamtkörpergewicht-Tracking (20€), Laktattest (100€), VO2 Max Test (100€) und ein Laktat + VO2 Max Kombipaket (150€, 50€ Ersparnis). Wir bieten auch Evaluationssitzungen (20€) an. Diese Bewertungen liefern Daten zur Optimierung deines Trainings."
+      "answer": "Wir bieten diese Tests an: Körperzusammensetzungs-Analyse (35 €), Körperfettanalyse mit Bericht (49 €), Performance Assessment (69 €), Laktattest (129 €), VO2max-Test (149 €), beide zusammen als Kombi (229 €) und die Leistungsdiagnostik (349 €). Die Ergebnisse liefern Daten, um dein Training zu steuern und Fortschritte zu verfolgen."
     },
     "q8": {
       "question": "Sind Sitzungen online oder persönlich verfügbar?",
@@ -315,8 +315,8 @@
     "fasterProgress": "Schnellerer Fortschritt"
   },
   "viewPlans": {
-    "title": "Wähle deinen Plan",
-    "subtitle": "Wähle das Programm, das zu deinen Zielen und deinem Engagement passt",
+    "title": "Preise für Leistungsdiagnostik und Coaching in München",
+    "subtitle": "Festpreise für Tests und Einzeleinheiten, Coaching-Pläne auf Anfrage",
     "fitnessEnthusiast": "Fitness-Enthusiast",
     "fitnessSubtitle": "Baue ein gesünderes, stärkeres Du auf",
     "eliteAthletes": "Elite-Athleten",
@@ -1250,10 +1250,10 @@
     "whatPlansOffer": "Welche Pläne bietet ihr an?",
     "howMuchCost": "Wie viel kostet es?",
     "tellFootball": "Erzähl mir vom Fußballtraining",
-    "pricingResponse": "Wir bieten verschiedene Preispläne an:\n\n**Fitness-Enthusiast-Pläne:**\n- 1 Monat: 77–154 €\n- 3 Monate: 208–440 €\n- 6 Monate: 380–808 €\n- 12 Monate: 737–1.426 €\n\n**Fußballtraining:**\n- Einzelsession: 42 €\n- Monatspläne: verschieden\n\n**Elite-Athlet-Pläne:**\n- Ab 178 €/Monat\n\n**Einzelleistungen:**\n- Fettanalyse: Kostenlos\n- Evaluation: 24 €\n- Laktattest: 119 €\n- VO2-Max-Test: 119 €\n- Laktat + VO2 Max Kombi: 178 €\n- Leistungstraining: 30 €\n\nMöchtest du mehr Details zu einem bestimmten Plan?",
+    "pricingResponse": "Unsere Festpreise:\n\n**Tests und Einzeltermine:**\n- Körperzusammensetzungs-Analyse: 35 €\n- Körperfettanalyse mit Bericht: 49 €\n- Performance Assessment: 69 €\n- Laktattest: 129 €\n- VO2max-Test: 149 €\n- Laktattest + VO2max-Test: 229 €\n- Leistungsdiagnostik: 349 €\n\n**Fußball-Individualtraining:** ab 65 € pro 45-Minuten-Einheit\n\n**Athletiktraining:** ab 95 € pro Einheit\n\n**Monatliche Coaching-Pläne:** auf Anfrage\n\nMöchtest du mehr Details zu einem bestimmten Angebot?",
     "plansResponse": "Wir haben drei Haupttrainingskategorien:\n\n**1. Fitness-Enthusiast** – Für alle, die sich verbessern möchten, aber noch nicht voll engagiert sind. Wähle 1–3 Pakete (Training, Ernährung, Psychologie)\n\n**2. Elite-Athlet** – Für voll engagierte Personen, die detaillierte Veränderungen und maximale Ergebnisse wollen\n\n**3. Fußballtraining** – Sportspezifisches Training mit 45-Minuten-Sessions, wähle 1–8 Schwerpunktbereiche (Schnelligkeit, Agilität, Kondition, Kraft, Technik, Taktik, Spielintelligenz, Mobilität)\n\n**4. Teamtraining** – Gruppensessions für Teams\n\nWelche Kategorie interessiert dich am meisten?",
     "servicesResponse": "Unsere umfassenden Dienstleistungen umfassen:\n\n**Tests & Analysen:**\n- Leistungsdiagnostik – Wissenschaftliche Tests\n- Fettanalyse – Körperfettmessung\n- Laktattest – Anaerobe Schwellenmessung\n- VO2-Max-Test – Aerobe Kapazitätsbewertung\n\n**Training:**\n- Fitnesstraining – Kraft und Hypertrophie\n- Fußballtraining – Sportspezifische Sessions\n- Privattraining – 1-zu-1-Coaching\n- Teamtraining – Gruppensessions\n\n**Unterstützungsdienste:**\n- Ernährung – Personalisierte Ernährungspläne\n- Psychologie – Mentale Leistungsunterstützung\n\nWelcher Service interessiert dich?",
-    "footballResponse": "Unser Fußballtraining ist speziell für Fußballspieler konzipiert:\n\n- **Dauer:** 45-Minuten-Sessions\n- **Häufigkeit:** Einmal pro Woche pro Paket\n- **Schwerpunkte:** Wähle 1–8 Bereiche: Schnelligkeit, Agilität, Kondition, Kraft, Technik, Taktik, Spielintelligenz und Mobilität\n- **Preise:** Ab 95 € (1 Paket) bis 628 € (8 Pakete) pro Monat\n\nJedes Paket steht für 1 Session, die innerhalb eines Monats genutzt werden muss. Das Training wird auf deine Leistung auf dem Spielfeld zugeschnitten.\n\nInteressiert am Fußballtraining?",
+    "footballResponse": "Unser Fußballtraining ist speziell für Fußballspieler konzipiert:\n\n- **Dauer:** 45-Minuten-Einheiten\n- **Häufigkeit:** einmal pro Woche\n- **Schwerpunkte:** Schnelligkeit, Agilität, Kondition, Kraft, Technik, Taktik, Spielintelligenz und Mobilität\n- **Preise:** Solo 65 €, Duo 95 €, Trio 120 €, Stürmer-Spezial 85 € pro Einheit\n\nDas Training wird auf deine Leistung auf dem Spielfeld zugeschnitten.\n\nInteressiert am Fußballtraining?",
     "eliteResponse": "Elite-Athlet-Pläne sind für voll engagierte Personen, die Folgendes möchten:\n\n- Detaillierte Leistungsanalyse\n- Maßgeschneiderte Trainingsprogramme\n- Fortschrittliche Ernährungsplanung\n- Mentales Leistungscoaching\n- Regelmäßige Fortschrittsverfolgung\n- Prioritäts-Support\n\nDiese Pläne sind hochgradig personalisiert, basierend auf deinen spezifischen Zielen, deiner Sportart und deinem Engagement. Möchtest du deine spezifischen Bedürfnisse besprechen?",
     "fitnessResponse": "Fitness-Enthusiast-Pläne sind perfekt für Einsteiger oder alle, die strukturiertes Training wünschen:\n\n**Wähle deine Pakete:**\n- 1-Paket: Training ODER Ernährung ODER Psychologie\n- 2-Paket: Zwei beliebige der oben genannten\n- 3-Paket: Alle drei kombiniert\n\n**Laufzeiten:** 1, 3, 6 oder 12 Monate\n\nDieser flexible Ansatz ermöglicht es dir, dich auf das Wichtigste zu konzentrieren und gleichzeitig erschwinglich zu bleiben. Bereit, loszulegen?",
     "contactResponse": "Für persönliche Unterstützung besuche bitte unseren Kontaktbereich am Ende jeder Seite. Wir haben spezielle Formulare für:\n\n- Fitness-Enthusiasten\n- Elite-Athleten\n- Fußballspieler\n\nDu erreichst uns auch unter: inquiry@valorform.com\n\nKann ich dir noch bei etwas anderem helfen, bevor du uns direkt kontaktierst?",
@@ -1637,8 +1637,8 @@
   },
   "seo": {
     "viewPlans": {
-      "title": "Pläne & Preise — Coaching in München | Valorform",
-      "description": "Vergleiche Valorform-Coachingpläne: Fußball- und Athletik-Individualtraining in München sowie Fitness- und Elite-Athleten-Pakete – vor Ort und online."
+      "title": "Preise: Leistungsdiagnostik & Coaching München | Valorform",
+      "description": "Preise in München: Laktattest 129 €, VO2max-Test 149 €, Leistungsdiagnostik 349 €, Fußballtraining ab 65 €. Laufzeit, Kündigung und Erstattung erklärt."
     },
     "vo2max": {
       "title": "VO2max-Test München – 149 € | Valorform",
@@ -1657,8 +1657,8 @@
       "description": "Vollständiges Performance Assessment zu Bewegungsqualität, Kraft- und Konditionsbasis für Athlet:innen und aktive Erwachsene."
     },
     "fatAnalysis": {
-      "title": "Körperfettanalyse — Hautfalten & Komposition | Valorform",
-      "description": "Genaue Hautfalten-Körperfettanalyse mit Komposition zur Steuerung von Ernährung und Training."
+      "title": "Körperfettanalyse München – 49 € | Valorform",
+      "description": "Körperfettanalyse in München für 49 €: Hautfaltenmessung, Körperzusammensetzung und schriftlicher Bericht als Basis für Ernährung und Training."
     },
     "fullBody": {
       "title": "Ganzkörper-Gewichtsanalyse | Valorform",
@@ -2113,7 +2113,11 @@
         "tom": "2 Jahre",
         "sophie": "100%"
       },
-      "allTitle": "Alle Fallstudien"
+      "allTitle": "Alle Fallstudien",
+      "googleTitle": "Bewertungen auf Google",
+      "googleText": "Unabhängige Bewertungen stehen in unserem Google-Unternehmensprofil. Dort kannst du sie lesen und nach deinem Termin selbst eine schreiben.",
+      "googleRead": "Google-Bewertungen ansehen",
+      "googleWrite": "Bewertung auf Google schreiben"
     },
     "reviewRedirect": {
       "seoTitle": "Bewertung abgeben | Valorform",
@@ -2200,14 +2204,14 @@
       },
       "trainerEast": {
         "neighborhood": "München Ost",
-        "title": "Personal Trainer München Ost — Wissenschaftliches Coaching | Valorform",
-        "description": "Personal Training in München-Ost: 1:1 Coaching, periodisierte Trainingspläne, Leistungsdiagnostik. Für Amateurathleten, Läufer und Fußballer.",
-        "h1": "Personal Trainer München Ost — Datengetriebenes 1:1 Coaching",
+        "title": "Personal Trainer München Ost – 1:1 Coaching | Valorform",
+        "description": "Personal Trainer München Ost: 1:1 Coaching in Haar mit periodisierten Trainingsplänen und Leistungsdiagnostik für Amateure, Läufer und Fußballer.",
+        "h1": "Personal Trainer München Ost – datengestütztes 1:1 Coaching",
         "intro": "Valorform ist dein Personal Trainer im Münchner Osten. Wir kombinieren sportwissenschaftliche Leistungsdiagnostik mit periodisiertem 1:1 Coaching — für messbare Fortschritte statt Standardpläne.",
         "faq1q": "Wo trainiert man mit Valorform im Münchner Osten?",
         "faq1a": "In unserem Studio in der Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, im Freien in Parks im Münchner Osten oder online per Videocoaching.",
         "faq2q": "Was kostet Personal Training bei Valorform?",
-        "faq2a": "Personal Training startet ab 75 € pro Einheit. Dazu gibt es periodisierte Monatspakete und Elite-Pakete mit inkludierter Diagnostik.",
+        "faq2a": "Einzeleinheiten im Athletiktraining kosten ab 95 €, Fußball-Individualtraining ab 65 € pro 45-Minuten-Einheit. Monatliche Coaching-Pläne bieten wir auf Anfrage an; alle Festpreise stehen auf der Preisseite.",
         "faq3q": "Kann ich als Anfänger direkt starten?",
         "faq3a": "Ja. Jeder Plan wird an dein aktuelles Leistungsniveau, deine Erfahrung und deine Ziele individuell angepasst."
       }
@@ -3028,9 +3032,9 @@
     "imprintDescription": "Unternehmensinformationen und Kontaktdaten von Valorform in Haar-Ottendichl bei München.",
     "termsDescription": "Bedingungen für Coaching, Diagnostik, Buchungen, Zahlungen und Stornierungen bei Valorform.",
     "cookiesDescription": "Cookies, Browserspeicher und Analysen bei Valorform sowie die Verwaltung deiner Einstellungen.",
-    "trainerTitle": "Personal Trainer München | Valorform",
+    "trainerTitle": "Personal Trainer München – 1:1 Training | Valorform",
     "trainerDescription": "Personal Trainer in München: individuelles Training für Kraft, Ausdauer und Fitness mit Leistungsdiagnostik. Preise je nach Paket, Termine nach Vereinbarung.",
-    "trainerH1": "Personal Training in München",
+    "trainerH1": "Personal Trainer München",
     "trainerLocation": "München",
     "localBodies": {
       "truderingDiagnostics": [
@@ -3515,5 +3519,142 @@
     "plans": "Pläne und Preise",
     "tools": "Tools und Rechner",
     "contact": "Kontakt"
+  },
+  "priceTable": {
+    "breadcrumb": "Preise",
+    "heading": "Preisübersicht",
+    "intro": "Alle Festpreise auf einen Blick. Einzeltermine kosten auf jeder Seite dasselbe wie hier.",
+    "columns": {
+      "service": "Leistung",
+      "price": "Preis",
+      "note": "Hinweis"
+    },
+    "groups": {
+      "tests": "Einzelne Tests und Termine",
+      "football": "Fußball-Individualtraining (Einzeleinheit)",
+      "athletic": "Athletiktraining (Einzeleinheit)",
+      "coaching": "Laufendes Coaching"
+    },
+    "rows": {
+      "bodyComp": "Körperzusammensetzungs-Analyse",
+      "fatAnalysis": "Körperfettanalyse mit Bericht",
+      "evaluation": "Performance Assessment",
+      "lactate": "Laktattest",
+      "vo2": "VO2max-Test",
+      "lactateVo2": "Laktattest + VO2max-Test (Kombi)",
+      "perfDiag": "Leistungsdiagnostik",
+      "psychology": "Sportpsychologie-Sitzung",
+      "footballSolo": "Solo (1 Spieler)",
+      "footballDual": "Duo (2 Spieler)",
+      "footballTrio": "Trio (3 Spieler)",
+      "footballStriker": "Stürmer-Spezial",
+      "athleticSolo": "Solo (1 Athlet)",
+      "athleticDual": "Duo (2 Athleten)",
+      "athleticTrio": "Trio (3 Athleten)",
+      "coachingPlans": "Monatliche Coaching-Pläne (Fitness, Elite, Premium Elite)",
+      "teamTraining": "Teamtraining"
+    },
+    "notes": {
+      "perAppointment": "pro Termin",
+      "withReport": "pro Termin, mit schriftlichem Bericht",
+      "withZones": "pro Termin, mit Auswertung und Trainingszonen",
+      "combo": "beide Tests zusammen, mit Auswertung und Trainingszonen",
+      "perSession": "pro Einheit",
+      "session45": "pro 45-Minuten-Einheit"
+    },
+    "onRequest": "auf Anfrage",
+    "askPrice": "Preis anfragen",
+    "packsNote": "Pakete mit 5, 10 oder 20 Einheiten stehen weiter unten. Angezeigte Fremdwährungen dienen der Orientierung; berechnet wird der Euro-Preis.",
+    "terms": {
+      "heading": "Laufzeit, Kündigung und Erstattung in Klartext",
+      "minimumTerm": {
+        "label": "Mindestlaufzeit",
+        "text": "Keine Mindestlaufzeit. Monatspläne enden mit der 30-tägigen Kündigungsfrist."
+      },
+      "notice": {
+        "label": "Kündigung von Monatsplänen",
+        "text": "Monatspläne kannst du mit einer Frist von 30 Tagen kündigen."
+      },
+      "singleCancel": {
+        "label": "Absage von Einzelterminen",
+        "text": "Bis 24 Stunden vor dem Termin kostenfrei. Bei späterer Absage wird der Termin berechnet."
+      },
+      "refunds": {
+        "label": "Erstattung",
+        "text": "Monatliche Abonnements werden nicht erstattet. Nicht genutzte Einheiten verfallen am Ende des Abrechnungszeitraums und werden nicht übertragen."
+      },
+      "late": {
+        "label": "Verspätung",
+        "text": "Verspätete Minuten werden von der Einheit abgezogen. Bei mehr als 10 Minuten Verspätung entfällt die Einheit."
+      },
+      "coachingIncludes": {
+        "label": "In Coaching-Plänen enthalten",
+        "text": "Ein monatlicher 30-Minuten-Check-in mit Fortschrittsnotizen sowie Anpassungen von Belastung und Ernährung."
+      },
+      "testIncludes": {
+        "label": "In Tests enthalten",
+        "text": "Laktattest und VO2max-Test enthalten die Auswertung und deine persönlichen Trainingszonen."
+      },
+      "payment": {
+        "label": "Zahlung",
+        "text": "Im Voraus per Karte, Wise, Revolut, Google Pay oder Apple Pay."
+      },
+      "fullTermsLead": "Das ist die Kurzfassung. Verbindlich sind die",
+      "fullTermsLink": "Allgemeinen Geschäftsbedingungen"
+    }
+  },
+  "keyPhrases": {
+    "vo2": "VO2max-Test München",
+    "lactate": "Laktattest München",
+    "diagnostic": "Leistungsdiagnostik München",
+    "fat": "Körperfettanalyse München",
+    "trainer": "Personal Trainer München",
+    "trainerEast": "Personal Trainer München Ost",
+    "heading": "Tests und Training in München",
+    "aria": "Wichtige Leistungen in München",
+    "h1": {
+      "vo2": "VO2max-Test München",
+      "lactate": "Laktattest München",
+      "diagnostic": "Leistungs­diagnostik München",
+      "fat": "Körper­fett­analyse München"
+    }
+  },
+  "about": {
+    "breadcrumb": "Über uns",
+    "linkLabel": "Mehr über den Coach",
+    "seoTitle": "Über uns: Coach Philip Owczarek, München | Valorform",
+    "seoDescription": "Wer bei Valorform trainiert und testet: Coach Philip Owczarek, seine Qualifikationen, das Studio in Haar-Ottendichl bei München und unsere Arbeitsweise.",
+    "h1": "Über Valorform: Coach und Studio in München",
+    "intro": "Valorform ist ein Studio für Leistungsdiagnostik und Training in Haar-Ottendichl am östlichen Stadtrand von München. Hier steht, wer dich betreut, welche Qualifikationen dahinterstehen und wie wir arbeiten.",
+    "coachHeading": "Dein Coach",
+    "coachRole": "Gründer und Coach",
+    "coachBio": "Philip Owczarek hat Valorform gegründet und leitet jeden Termin persönlich: vom Test über die Auswertung bis zum Trainingsplan. Er erklärt dir deine Ergebnisse so, dass du sie im Training direkt umsetzen kannst.",
+    "credentialsHeading": "Qualifikationen",
+    "credentials": {
+      "associate": "Associate Degree",
+      "bachelor": "Bachelor Degree",
+      "cimspa": "CIMSPA-Zertifizierung",
+      "issa": "ISSA Certified Nutritionist"
+    },
+    "experienceHeading": "Erfahrung",
+    "experienceText": "3 Jahre Erfahrung als Coach.",
+    "membershipsHeading": "Mitgliedschaften",
+    "membershipsText": "[MEMBERSHIPS]",
+    "howHeading": "So arbeiten wir",
+    "howIntro": "Wir trainieren nicht nach Gefühl, sondern nach Messwerten. Der Ablauf ist für jede Person gleich aufgebaut:",
+    "howSteps": [
+      "Erst messen: Je nach Ziel starten wir mit einem Performance Assessment, einem Laktattest, einem VO2max-Test oder einer Körperfettanalyse.",
+      "Dann planen: Aus den Ergebnissen entstehen deine Trainingszonen und klare Prioritäten für das Training.",
+      "Regelmäßig prüfen: In Coaching-Plänen gibt es einen monatlichen 30-Minuten-Check-in mit Fortschrittsnotizen und Anpassungen von Belastung und Ernährung."
+    ],
+    "studioHeading": "Das Studio",
+    "studioText": "Tests und Training vor Ort finden hier statt. Coaching für Fitness- und Elite-Programme ist auch online möglich.",
+    "hoursText": "Montag bis Freitag 07:00–21:00 Uhr, Samstag 08:00–16:00 Uhr. Besuche nur nach Terminvereinbarung.",
+    "trustHeading": "Ergebnisse und Bewertungen",
+    "trustText": "Auf der Seite mit den Fallstudien berichten Kundinnen und Kunden von ihren Ergebnissen. Unabhängige Bewertungen findest du in unserem Google-Unternehmensprofil.",
+    "caseStudiesLink": "Fallstudien lesen",
+    "googleLink": "Google-Bewertungen ansehen",
+    "pricesLink": "Preise ansehen",
+    "contactLink": "Termin anfragen"
   }
 }

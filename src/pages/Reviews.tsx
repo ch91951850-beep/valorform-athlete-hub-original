@@ -7,6 +7,7 @@ import { ChevronLeft, ChevronRight, Quote, TrendingUp, Users, Target } from "luc
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
 import { SEO } from "@/components/SEO";
+import { GOOGLE_PROFILE_URL, GOOGLE_REVIEW_URL } from "@/lib/googleProfile";
 
 const Reviews = () => {
   const { t } = useTranslation();
@@ -72,12 +73,22 @@ const Reviews = () => {
 
   const currentStudy = caseStudies[currentIndex];
 
+  // Review data only for the five approved stories that are printed in full further down this page; no star ratings.
+  const reviewJsonLd = caseStudies.map((study) => ({
+    "@context": "https://schema.org",
+    "@type": "Review",
+    author: { "@type": "Person", name: study.name },
+    reviewBody: study.quote,
+    itemReviewed: { "@type": "LocalBusiness", name: "Valorform" },
+  }));
+
   return (
     <div className="min-h-screen bg-background">
       <SEO
         title={t("reviewsAndFaq.reviews.seoTitle")}
         description={t("reviewsAndFaq.reviews.seoDescription")}
         path="/reviews"
+        jsonLd={reviewJsonLd}
       />
       <Navigation />
       <main id="main-content">
@@ -177,6 +188,15 @@ const Reviews = () => {
                 </Card>
               ))}
             </div>
+          </section>
+
+          <section className="mb-20 text-center" aria-labelledby="google-reviews">
+            <h2 id="google-reviews" className="text-3xl md:text-4xl font-bold text-foreground mb-3">{t("reviewsAndFaq.reviews.googleTitle")}</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto mb-5">{t("reviewsAndFaq.reviews.googleText")}</p>
+            <p className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+              <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="text-primary font-semibold underline underline-offset-4">{t("reviewsAndFaq.reviews.googleRead")}</a>
+              <a href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener noreferrer" className="text-primary font-semibold underline underline-offset-4">{t("reviewsAndFaq.reviews.googleWrite")}</a>
+            </p>
           </section>
 
           <div className="grid md:grid-cols-3 gap-8">

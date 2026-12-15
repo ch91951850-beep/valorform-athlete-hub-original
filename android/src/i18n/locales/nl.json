@@ -208,7 +208,7 @@
     },
     "q7": {
       "question": "Welke testdiensten bieden jullie aan?",
-      "answer": "Wij bieden uitgebreide tests aan, waaronder: Vetanalyse (gratis), Lichaamsgewicht tracking (€25), Lactaattest (€120), VO2 Max Test (€120) en een Lactaat + VO2 Max combipakket (€180, €60 besparing). We bieden ook evaluatiesessies (€25) aan. Deze beoordelingen leveren data om je training te optimaliseren."
+      "answer": "Wij bieden deze tests aan: analyse van de lichaamssamenstelling (€ 35), vetpercentagemeting met rapport (€ 49), Performance Assessment (€ 69), lactaattest (€ 129), VO2max-test (€ 149), beide samen als combinatie (€ 229) en prestatiediagnostiek (€ 349). De resultaten leveren gegevens om je training te sturen en je voortgang te volgen."
     },
     "q8": {
       "question": "Zijn sessies online of persoonlijk beschikbaar?",
@@ -315,8 +315,8 @@
     "fasterProgress": "Snellere vooruitgang"
   },
   "viewPlans": {
-    "title": "Kies Jouw Plan",
-    "subtitle": "Selecteer het programma dat past bij je doelen en toewijdingsniveau",
+    "title": "Prijzen voor prestatiediagnostiek en coaching in München",
+    "subtitle": "Vaste prijzen voor tests en losse sessies, coachingplannen op aanvraag",
     "fitnessEnthusiast": "Fitness Enthousiasteling",
     "fitnessSubtitle": "Bouw een gezonder, sterker jij",
     "eliteAthletes": "Elite Sporters",
@@ -1213,10 +1213,10 @@
     "whatPlansOffer": "Welke plannen bieden jullie aan?",
     "howMuchCost": "Hoeveel kost het?",
     "tellFootball": "Vertel me over voetbaltraining",
-    "pricingResponse": "We bieden verschillende prijsplannen aan:\n\n**Fitness Enthousiasteling Plannen:**\n- 1 Maand: €77–€154\n- 3 Maanden: €208–€440\n- 6 Maanden: €380–€808\n- 12 Maanden: €737–€1.426\n\n**Voetbaltraining:**\n- Enkele sessie: €42\n- Maandplannen: divers\n\n**Elite Atleet Plannen:**\n- Vanaf €178/maand\n\n**Individuele diensten:**\n- Vetanalyse: Gratis\n- Evaluatie: €24\n- Lactaattest: €119\n- VO2 Max Test: €119\n- Lactaat + VO2 Max Combo: €178\n- Prestatietraining: €30\n\nWil je meer details over een specifiek plan?",
+    "pricingResponse": "Onze vaste prijzen:\n\n**Tests en losse afspraken:**\n- Analyse van de lichaamssamenstelling: € 35\n- Vetpercentagemeting met rapport: € 49\n- Performance Assessment: € 69\n- Lactaattest: € 129\n- VO2max-test: € 149\n- Lactaattest + VO2max-test: € 229\n- Prestatiediagnostiek: € 349\n\n**Individuele voetbaltraining:** vanaf € 65 per sessie van 45 minuten\n\n**Atletische training:** vanaf € 95 per sessie\n\n**Maandelijkse coachingplannen:** op aanvraag\n\nWil je meer details over een bepaald aanbod?",
     "plansResponse": "We hebben drie hoofdcategorieën:\n\n**1. Fitness Enthousiasteling** – Voor wie zich wil verbeteren maar niet volledig toegewijd is. Kies 1–3 pakketten (Training, Voeding, Psychologie)\n\n**2. Elite Atleet** – Voor volledig toegewijde personen die gedetailleerde veranderingen en maximale resultaten willen\n\n**3. Voetbaltraining** – Sportspecifieke training met 45-minuten sessies, kies 1–8 focusgebieden (Snelheid, Behendigheid, Conditie, Kracht, Vaardigheden, Tactiek, Spelintelligentie, Mobiliteit)\n\n**4. Teamtraining** – Groepssessies voor teams\n\nWelke categorie interesseert je het meest?",
     "servicesResponse": "Onze uitgebreide diensten omvatten:\n\n**Testen & Analyse:**\n- Prestatiediagnostiek – Wetenschappelijke tests\n- Vetanalyse – Lichaamsvetpercentage meting\n- Lactaattest – Anaerobe drempelmeting\n- VO2 Max Test – Aerobe capaciteitsbeoordeling\n\n**Training:**\n- Gym Training – Kracht en hypertrofie\n- Voetbaltraining – Sportspecifieke sessies\n- Privétraining – 1-op-1 coaching\n- Teamtraining – Groepssessies\n\n**Ondersteunende diensten:**\n- Voeding – Gepersonaliseerde maaltijdplannen\n- Psychologie – Mentale prestatieondersteuning\n\nWelke dienst interesseert je?",
-    "footballResponse": "Onze voetbaltraining is speciaal ontworpen voor voetballers:\n\n- **Duur:** 45-minuten sessies\n- **Frequentie:** Eenmaal per week per pakket\n- **Focusgebieden:** Kies 1–8 gebieden: Snelheid, Behendigheid, Conditie, Kracht, Vaardigheden, Tactiek, Spelintelligentie en Mobiliteit\n- **Prijzen:** Vanaf €95 (1 pakket) tot €628 (8 pakketten) per maand\n\nElk pakket staat voor 1 sessie die binnen een maand moet worden gebruikt. Alle training is afgestemd op je prestaties op het veld.\n\nGeïnteresseerd in voetbaltraining?",
+    "footballResponse": "Onze voetbaltraining is speciaal ontworpen voor voetballers:\n\n- **Duur:** sessies van 45 minuten\n- **Frequentie:** één keer per week\n- **Focus:** snelheid, wendbaarheid, conditie, kracht, techniek, tactiek, spelinzicht en mobiliteit\n- **Prijzen:** Solo € 65, Duo € 95, Trio € 120, spitsentraining € 85 per sessie\n\nDe training wordt afgestemd op jouw prestaties op het veld.\n\nInteresse in voetbaltraining?",
     "eliteResponse": "Elite Atleet plannen zijn voor volledig toegewijde personen die het volgende willen:\n\n- Gedetailleerde prestatieanalyse\n- Op maat gemaakte trainingsprogramma's\n- Geavanceerde voedingsplanning\n- Mentale prestatiecoaching\n- Regelmatige voortgangsregistratie\n- Prioriteitsondersteuning\n\nDeze plannen zijn sterk gepersonaliseerd op basis van je specifieke doelen, sport en toewijdingsniveau. Wil je je specifieke behoeften bespreken?",
     "fitnessResponse": "Fitness Enthousiasteling plannen zijn perfect voor beginners of iedereen die gestructureerde training wil:\n\n**Kies je pakketten:**\n- 1-Pakket: Training OF Voeding OF Psychologie\n- 2-Pakket: Twee van bovenstaande\n- 3-Pakket: Alle drie gecombineerd\n\n**Duur:** 1, 3, 6 of 12 maanden\n\nDeze flexibele aanpak laat je focussen op wat het belangrijkst is terwijl het betaalbaar blijft. Klaar om te beginnen?",
     "contactResponse": "Voor persoonlijke hulp bezoek onze Contactpagina onderaan elke pagina. We hebben speciale formulieren voor:\n\n- Fitness Enthousiastelingen\n- Elite Atleten\n- Voetballers\n\nJe kunt ons ook bereiken op: inquiry@valorform.com\n\nKan ik je nog ergens anders mee helpen voordat je ons direct contacteert?",
@@ -1637,8 +1637,8 @@
   },
   "seo": {
     "viewPlans": {
-      "title": "Pakketten & prijzen — Coaching in München | Valorform",
-      "description": "Vergelijk Valorform coachingpakketten: Voetbal- en atletische individuele coaching in München, plus fitness- en elite-atletenpakketten — fysiek en online."
+      "title": "Prijzen: prestatietests & coaching München | Valorform",
+      "description": "Prijzen in München: lactaattest € 129, VO2max-test € 149, prestatiediagnostiek € 349, voetbaltraining vanaf € 65. Looptijd, opzegging en terugbetaling uitgelegd."
     },
     "vo2max": {
       "title": "VO2max-test München – € 149 | Valorform",
@@ -1657,8 +1657,8 @@
       "description": "Volledige prestatiebeoordeling van bewegingskwaliteit, kracht en conditie voor atleten en actieve volwassenen."
     },
     "fatAnalysis": {
-      "title": "Vetpercentageanalyse — Huidplooien & samenstelling | Valorform",
-      "description": "Nauwkeurige huidplooi-vetmeting met lichaamssamenstelling als basis voor voeding en training."
+      "title": "Vetpercentagemeting München – € 49 | Valorform",
+      "description": "Vetpercentagemeting in München voor € 49: huidplooimeting, lichaamssamenstelling en een schriftelijk rapport als basis voor voeding en training."
     },
     "fullBody": {
       "title": "Volledige lichaamsgewichtsanalyse | Valorform",
@@ -2113,7 +2113,11 @@
         "tom": "2 jaar",
         "sophie": "100%"
       },
-      "allTitle": "Alle casestudy's"
+      "allTitle": "Alle casestudy's",
+      "googleTitle": "Reviews op Google",
+      "googleText": "Onafhankelijke beoordelingen staan in ons Google-bedrijfsprofiel. Daar kun je ze lezen en na je afspraak zelf een review schrijven.",
+      "googleRead": "Google-reviews bekijken",
+      "googleWrite": "Review op Google schrijven"
     },
     "reviewRedirect": {
       "seoTitle": "Laat een review achter | Valorform",
@@ -2200,14 +2204,14 @@
       },
       "trainerEast": {
         "neighborhood": "München Oost",
-        "title": "Personal trainer München Oost — wetenschappelijke coaching | Valorform",
+        "title": "Personal trainer München Oost – 1-op-1 | Valorform",
         "description": "Personal training in München-Oost: 1-op-1 coaching, geperiodiseerde trainingsplannen en prestatiediagnostiek voor amateurs, hardlopers en voetballers.",
-        "h1": "Personal trainer München Oost — datagedreven 1-op-1 coaching",
+        "h1": "Personal trainer München Oost – datagedreven 1-op-1 coaching",
         "intro": "Valorform is jouw personal trainer in München-Oost. Wij combineren sportwetenschappelijke diagnostiek met geperiodiseerde 1-op-1 coaching — meetbare vooruitgang in plaats van standaardschema's.",
         "faq1q": "Waar train je met Valorform in München-Oost?",
         "faq1a": "In onze studio aan de Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, buiten in de parken van München-Oost of online via videocoaching.",
         "faq2q": "Wat kost personal training bij Valorform?",
-        "faq2a": "Personal training start vanaf € 75 per sessie, met daarnaast geperiodiseerde maandpakketten en elite-pakketten inclusief diagnostiek.",
+        "faq2a": "Losse sessies atletische training kosten vanaf € 95, individuele voetbaltraining vanaf € 65 per sessie van 45 minuten. Maandelijkse coachingplannen zijn op aanvraag; alle vaste prijzen staan op de prijspagina.",
         "faq3q": "Kan ik als beginner meteen starten?",
         "faq3a": "Ja. Elk plan wordt afgestemd op jouw huidige niveau, ervaring en doelen."
       }
@@ -3028,9 +3032,9 @@
     "imprintDescription": "Bedrijfsinformatie en contactgegevens van Valorform in Haar-Ottendichl bij München.",
     "termsDescription": "Voorwaarden voor coaching, testen, boekingen, betalingen en annuleringen bij Valorform.",
     "cookiesDescription": "Cookies, browseropslag en analyses bij Valorform en het beheren van je voorkeuren.",
-    "trainerTitle": "Personal trainer München | Valorform",
+    "trainerTitle": "Personal trainer München – 1-op-1 training | Valorform",
     "trainerDescription": "Personal trainer in München: individuele training voor kracht, uithoudingsvermogen en fitheid met prestatietests. Prijzen per pakket; alleen op afspraak.",
-    "trainerH1": "Personal training in München",
+    "trainerH1": "Personal trainer München",
     "trainerLocation": "München",
     "localBodies": {
       "truderingDiagnostics": [
@@ -3515,5 +3519,142 @@
     "plans": "Plannen en prijzen",
     "tools": "Tools en calculators",
     "contact": "Contact"
+  },
+  "priceTable": {
+    "breadcrumb": "Prijzen",
+    "heading": "Prijsoverzicht",
+    "intro": "Alle vaste prijzen in één oogopslag. Losse afspraken kosten op elke pagina hetzelfde als hier.",
+    "columns": {
+      "service": "Dienst",
+      "price": "Prijs",
+      "note": "Toelichting"
+    },
+    "groups": {
+      "tests": "Losse tests en afspraken",
+      "football": "Individuele voetbaltraining (losse sessie)",
+      "athletic": "Atletische training (losse sessie)",
+      "coaching": "Doorlopende coaching"
+    },
+    "rows": {
+      "bodyComp": "Analyse van de lichaamssamenstelling",
+      "fatAnalysis": "Vetpercentagemeting met rapport",
+      "evaluation": "Performance Assessment",
+      "lactate": "Lactaattest",
+      "vo2": "VO2max-test",
+      "lactateVo2": "Lactaattest + VO2max-test (combinatie)",
+      "perfDiag": "Prestatiediagnostiek",
+      "psychology": "Sessie sportpsychologie",
+      "footballSolo": "Solo (1 speler)",
+      "footballDual": "Duo (2 spelers)",
+      "footballTrio": "Trio (3 spelers)",
+      "footballStriker": "Spitsentraining",
+      "athleticSolo": "Solo (1 sporter)",
+      "athleticDual": "Duo (2 sporters)",
+      "athleticTrio": "Trio (3 sporters)",
+      "coachingPlans": "Maandelijkse coachingplannen (Fitness, Elite, Premium Elite)",
+      "teamTraining": "Teamtraining"
+    },
+    "notes": {
+      "perAppointment": "per afspraak",
+      "withReport": "per afspraak, met schriftelijk rapport",
+      "withZones": "per afspraak, met analyse en trainingszones",
+      "combo": "beide tests samen, met analyse en trainingszones",
+      "perSession": "per sessie",
+      "session45": "per sessie van 45 minuten"
+    },
+    "onRequest": "op aanvraag",
+    "askPrice": "Prijs aanvragen",
+    "packsNote": "Pakketten van 5, 10 of 20 sessies staan verderop. Andere valuta dienen ter oriëntatie; de europrijs wordt in rekening gebracht.",
+    "terms": {
+      "heading": "Looptijd, opzegging en terugbetaling in gewone taal",
+      "minimumTerm": {
+        "label": "Minimale looptijd",
+        "text": "Geen minimale looptijd. Maandplannen eindigen met de opzegtermijn van 30 dagen."
+      },
+      "notice": {
+        "label": "Maandplan opzeggen",
+        "text": "Maandplannen kun je opzeggen met een opzegtermijn van 30 dagen."
+      },
+      "singleCancel": {
+        "label": "Losse afspraak afzeggen",
+        "text": "Kosteloos tot 24 uur voor de afspraak. Bij latere afzegging wordt de afspraak in rekening gebracht."
+      },
+      "refunds": {
+        "label": "Terugbetaling",
+        "text": "Maandabonnementen worden niet terugbetaald. Niet-gebruikte sessies vervallen aan het einde van de factuurperiode en worden niet meegenomen."
+      },
+      "late": {
+        "label": "Te laat komen",
+        "text": "Minuten die je te laat bent, gaan van de sessie af. Ben je meer dan 10 minuten te laat, dan vervalt de sessie."
+      },
+      "coachingIncludes": {
+        "label": "Inbegrepen bij coachingplannen",
+        "text": "Een maandelijkse check-in van 30 minuten met voortgangsnotities en aanpassingen van belasting en voeding."
+      },
+      "testIncludes": {
+        "label": "Inbegrepen bij tests",
+        "text": "De lactaattest en de VO2max-test zijn inclusief analyse en je persoonlijke trainingszones."
+      },
+      "payment": {
+        "label": "Betaling",
+        "text": "Vooraf met kaart, Wise, Revolut, Google Pay of Apple Pay."
+      },
+      "fullTermsLead": "Dit is de korte versie. Bindend zijn de",
+      "fullTermsLink": "algemene voorwaarden"
+    }
+  },
+  "keyPhrases": {
+    "vo2": "VO2max-test München",
+    "lactate": "Lactaattest München",
+    "diagnostic": "Prestatiediagnostiek München",
+    "fat": "Vetpercentagemeting München",
+    "trainer": "Personal trainer München",
+    "trainerEast": "Personal trainer München Oost",
+    "heading": "Tests en training in München",
+    "aria": "Belangrijke diensten in München",
+    "h1": {
+      "vo2": "VO2max-test München",
+      "lactate": "Lactaattest München",
+      "diagnostic": "Prestatie­diagnostiek München",
+      "fat": "Vet­percentage­meting München"
+    }
+  },
+  "about": {
+    "breadcrumb": "Over ons",
+    "linkLabel": "Meer over de coach",
+    "seoTitle": "Over ons: coach Philip Owczarek, München | Valorform",
+    "seoDescription": "Wie bij Valorform traint en test: coach Philip Owczarek, zijn kwalificaties, de studio in Haar-Ottendichl bij München en onze werkwijze.",
+    "h1": "Over Valorform: coach en studio in München",
+    "intro": "Valorform is een studio voor prestatiediagnostiek en training in Haar-Ottendichl, aan de oostrand van München. Hier lees je wie je begeleidt, welke kwalificaties daarachter staan en hoe wij werken.",
+    "coachHeading": "Je coach",
+    "coachRole": "Oprichter en coach",
+    "coachBio": "Philip Owczarek heeft Valorform opgericht en leidt elke afspraak persoonlijk: van de test en de analyse tot het trainingsplan. Hij legt je resultaten zo uit dat je ze direct in je training kunt toepassen.",
+    "credentialsHeading": "Kwalificaties",
+    "credentials": {
+      "associate": "Associate Degree",
+      "bachelor": "Bachelor Degree",
+      "cimspa": "CIMSPA-certificering",
+      "issa": "ISSA Certified Nutritionist"
+    },
+    "experienceHeading": "Ervaring",
+    "experienceText": "3 jaar ervaring als coach.",
+    "membershipsHeading": "Lidmaatschappen",
+    "membershipsText": "[MEMBERSHIPS]",
+    "howHeading": "Zo werken wij",
+    "howIntro": "Wij trainen niet op gevoel, maar op meetwaarden. Het traject is voor iedereen op dezelfde manier opgebouwd:",
+    "howSteps": [
+      "Eerst meten: afhankelijk van je doel beginnen we met een Performance Assessment, een lactaattest, een VO2max-test of een vetpercentagemeting.",
+      "Dan plannen: uit de resultaten volgen je trainingszones en duidelijke prioriteiten voor je training.",
+      "Regelmatig controleren: coachingplannen bevatten een maandelijkse check-in van 30 minuten met voortgangsnotities en aanpassingen van belasting en voeding."
+    ],
+    "studioHeading": "De studio",
+    "studioText": "Tests en training op locatie vinden hier plaats. Coaching voor de fitness- en eliteprogramma's kan ook online.",
+    "hoursText": "Maandag tot en met vrijdag 07:00–21:00 uur, zaterdag 08:00–16:00 uur. Bezoek alleen op afspraak.",
+    "trustHeading": "Resultaten en beoordelingen",
+    "trustText": "Op de pagina met casestudy's vertellen klanten over hun resultaten. Onafhankelijke beoordelingen staan in ons Google-bedrijfsprofiel.",
+    "caseStudiesLink": "Casestudy's lezen",
+    "googleLink": "Google-reviews bekijken",
+    "pricesLink": "Prijzen bekijken",
+    "contactLink": "Afspraak aanvragen"
   }
 }

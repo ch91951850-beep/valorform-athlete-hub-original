@@ -14,6 +14,8 @@ import { useTranslation } from "react-i18next";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SEO } from "@/components/SEO";
+import { ATHLETIC_PACKS, FOOTBALL_PACKS, TEST_PRICES } from "@/data/prices";
+import { PriceOverview, priceOffersJsonLd } from "@/components/PriceOverview";
 
 interface PlanDetails {
   id: string;
@@ -43,51 +45,13 @@ const ViewPlans = () => {
     setDialogOpen(true);
   };
 
-  // Football session packs — EUR
-  const footballSoloPacks = [
-    { sessions: "1 Session", price: 65 },
-    { sessions: "5 Sessions", price: 299 },
-    { sessions: "10 Sessions", price: 569, popular: true },
-    { sessions: "20 Sessions", price: 1049 },
-  ];
-  const footballDualPacks = [
-    { sessions: "1 Session", price: 95 },
-    { sessions: "5 Sessions", price: 449 },
-    { sessions: "10 Sessions", price: 849, popular: true },
-    { sessions: "20 Sessions", price: 1599 },
-  ];
-  const footballTrioPacks = [
-    { sessions: "1 Session", price: 120 },
-    { sessions: "5 Sessions", price: 569 },
-    { sessions: "10 Sessions", price: 1079, popular: true },
-    { sessions: "20 Sessions", price: 1999 },
-  ];
-  const footballStrikerPacks = [
-    { sessions: "1 Session", price: 85 },
-    { sessions: "5 Sessions", price: 399 },
-    { sessions: "10 Sessions", price: 749, popular: true },
-    { sessions: "20 Sessions", price: 1399 },
-  ];
-
-  // Athletic Training packs — EUR
-  const athleticSoloPacks = [
-    { sessions: "1 Session", price: 95 },
-    { sessions: "5 Pack", price: 449 },
-    { sessions: "10 Pack", price: 849, popular: true },
-    { sessions: "20 Pack", price: 1599 },
-  ];
-  const athleticDualPacks = [
-    { sessions: "1 Session", price: 145 },
-    { sessions: "5 Pack", price: 689 },
-    { sessions: "10 Pack", price: 1299, popular: true },
-    { sessions: "20 Pack", price: 2399 },
-  ];
-  const athleticTrioPacks = [
-    { sessions: "1 Session", price: 180 },
-    { sessions: "5 Pack", price: 849 },
-    { sessions: "10 Pack", price: 1599, popular: true },
-    { sessions: "20 Pack", price: 2999 },
-  ];
+  const footballSoloPacks = FOOTBALL_PACKS.solo;
+  const footballDualPacks = FOOTBALL_PACKS.dual;
+  const footballTrioPacks = FOOTBALL_PACKS.trio;
+  const footballStrikerPacks = FOOTBALL_PACKS.striker;
+  const athleticSoloPacks = ATHLETIC_PACKS.solo;
+  const athleticDualPacks = ATHLETIC_PACKS.dual;
+  const athleticTrioPacks = ATHLETIC_PACKS.trio;
 
   // Football "Who it's for" captions per tier
   const footballAudience: Record<string, string> = {
@@ -123,6 +87,8 @@ const ViewPlans = () => {
         description={t("seo.viewPlans.description")}
         path="/view-plans"
         ogType="product"
+        breadcrumbName={t("priceTable.breadcrumb")}
+        jsonLd={priceOffersJsonLd(t)}
       />
       <Navigation />
 
@@ -137,9 +103,11 @@ const ViewPlans = () => {
           <p className="text-center text-foreground/90 text-base md:text-lg mb-6 max-w-3xl mx-auto">
             {t("viewPlans.coachingIntro")}
           </p>
-          <div className="flex justify-center mb-16">
+          <div className="flex justify-center mb-10">
             <AvailabilityBadges inPerson online />
           </div>
+
+          <PriceOverview />
 
           {/* Fitness Enthusiast / Elite / Premium Elite — upon request */}
           <div className="mb-20">
@@ -173,13 +141,13 @@ const ViewPlans = () => {
             <AvailabilityBadges inPerson />
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
               {[
-                { name: t("viewPlans.assessments.bodyComp.name"), price: 35, id: "assess-body-comp", audience: t("viewPlans.assessments.bodyComp.audience") },
-                { name: t("viewPlans.assessments.evaluation.name"), price: 69, id: "assess-evaluation", audience: t("viewPlans.assessments.evaluation.audience") },
-                { name: t("viewPlans.assessments.fatAnalysis.name"), price: 49, id: "assess-fat-analysis", audience: t("viewPlans.assessments.fatAnalysis.audience") },
-                { name: t("viewPlans.assessments.fullEval.name"), price: 69, id: "assess-full-eval", audience: t("viewPlans.assessments.fullEval.audience") },
-                { name: t("viewPlans.assessments.lactateVo2.name"), price: 229, id: "assess-lactate-vo2", popular: true, comingSoon: true, audience: t("viewPlans.assessments.lactateVo2.audience") },
-                { name: t("viewPlans.assessments.lactate.name"), price: 129, id: "assess-lactate", comingSoon: true, audience: t("viewPlans.assessments.lactate.audience") },
-                { name: t("viewPlans.assessments.perfDiag.name"), price: 349, id: "assess-perf-diag", comingSoon: true, audience: t("viewPlans.assessments.perfDiag.audience") },
+                { name: t("viewPlans.assessments.bodyComp.name"), price: TEST_PRICES.bodyComp, id: "assess-body-comp", audience: t("viewPlans.assessments.bodyComp.audience") },
+                { name: t("viewPlans.assessments.evaluation.name"), price: TEST_PRICES.evaluation, id: "assess-evaluation", audience: t("viewPlans.assessments.evaluation.audience") },
+                { name: t("viewPlans.assessments.fatAnalysis.name"), price: TEST_PRICES.fatAnalysis, id: "assess-fat-analysis", audience: t("viewPlans.assessments.fatAnalysis.audience") },
+                { name: t("viewPlans.assessments.fullEval.name"), price: TEST_PRICES.fullEval, id: "assess-full-eval", audience: t("viewPlans.assessments.fullEval.audience") },
+                { name: t("viewPlans.assessments.lactateVo2.name"), price: TEST_PRICES.lactateVo2, id: "assess-lactate-vo2", popular: true, comingSoon: true, audience: t("viewPlans.assessments.lactateVo2.audience") },
+                { name: t("viewPlans.assessments.lactate.name"), price: TEST_PRICES.lactate, id: "assess-lactate", comingSoon: true, audience: t("viewPlans.assessments.lactate.audience") },
+                { name: t("viewPlans.assessments.perfDiag.name"), price: TEST_PRICES.perfDiag, id: "assess-perf-diag", comingSoon: true, audience: t("viewPlans.assessments.perfDiag.audience") },
               ].sort((a, b) => a.name.localeCompare(b.name)).map((item) => (
 
                 <Card key={item.id} className={`bg-card border-border ${item.popular ? 'border-primary border-2' : ''} relative overflow-hidden`}>

@@ -3,6 +3,8 @@
  * open: a `null` duration renders the marked placeholder [DURATION] until the
  * owner supplies the real value. Prices mirror the price shown on the page.
  */
+import { FOOTBALL_PACKS, TEST_PRICES } from "@/data/prices";
+
 export type FactKey = "lactate" | "vo2" | "diagnostic" | "football" | "trainer";
 
 export interface ServiceFact {
@@ -17,10 +19,10 @@ export interface ServiceFact {
 }
 
 export const SERVICE_FACTS: Record<FactKey, ServiceFact> = {
-  lactate: { durationMinutes: null, price: 129, costFaq: true },
-  vo2: { durationMinutes: "45–60", price: 149, costFaq: true },
-  diagnostic: { durationMinutes: null, price: 349, costFaq: true },
-  football: { durationMinutes: "45", priceFrom: 65, costFaq: true },
+  lactate: { durationMinutes: null, price: TEST_PRICES.lactate, costFaq: true },
+  vo2: { durationMinutes: "45–60", price: TEST_PRICES.vo2, costFaq: true },
+  diagnostic: { durationMinutes: null, price: TEST_PRICES.perfDiag, costFaq: true },
+  football: { durationMinutes: "45", priceFrom: FOOTBALL_PACKS.solo[0].price, costFaq: true },
   trainer: { durationMinutes: null, costFaq: false },
 };
 

@@ -208,7 +208,7 @@
     },
     "q7": {
       "question": "Jakie usługi testowe oferujecie?",
-      "answer": "Oferujemy kompleksowe testy, w tym: Analizę tkanki tłuszczowej (bezpłatnie), Śledzenie masy ciała (100 zł), Test mleczanowy (500 zł), VO2 Max Test (500 zł) oraz pakiet Laktat + VO2 Max (750 zł, oszczędność 250 zł). Oferujemy również sesje ewaluacyjne (100 zł). Te oceny dostarczają danych do optymalizacji twojego treningu."
+      "answer": "Oferujemy następujące testy: analizę składu ciała (35 €), analizę tkanki tłuszczowej z raportem (49 €), Performance Assessment (69 €), test mleczanowy (129 €), test VO2max (149 €), oba razem w pakiecie (229 €) oraz diagnostykę wydolności (349 €). Wyniki dają dane do sterowania treningiem i śledzenia postępów."
     },
     "q8": {
       "question": "Czy sesje są dostępne online czy osobiście?",
@@ -315,8 +315,8 @@
     "fasterProgress": "Szybszy postęp"
   },
   "viewPlans": {
-    "title": "Wybierz Swój Plan",
-    "subtitle": "Wybierz program, który pasuje do twoich celów i poziomu zaangażowania",
+    "title": "Ceny diagnostyki wydolności i treningu w Monachium",
+    "subtitle": "Stałe ceny testów i pojedynczych sesji, plany treningowe na zapytanie",
     "fitnessEnthusiast": "Entuzjasta Fitness",
     "fitnessSubtitle": "Zbuduj zdrowsze, silniejsze siebie",
     "eliteAthletes": "Elitarni Sportowcy",
@@ -1213,10 +1213,10 @@
     "whatPlansOffer": "Jakie plany oferujecie?",
     "howMuchCost": "Ile to kosztuje?",
     "tellFootball": "Opowiedz mi o treningu piłkarskim",
-    "pricingResponse": "Oferujemy różne plany cenowe:\n\n**Plany dla entuzjastów fitnessu:**\n- 1 miesiąc: 280–560 zł\n- 3 miesiące: 756–1.600 zł\n- 6 miesięcy: 1.382–2.938 zł\n- 12 miesięcy: 2.678–5.184 zł\n\n**Trening piłkarski:**\n- Pojedyncza sesja: 151 zł\n- Plany miesięczne: różne\n\n**Plany dla elit:**\n- Od 648 zł/miesiąc\n\n**Usługi indywidualne:**\n- Analiza tkanki tłuszczowej: Za darmo\n- Ewaluacja: 86 zł\n- Test mleczanowy: 432 zł\n- Test VO2 Max: 432 zł\n- Kombo Mleczan + VO2 Max: 648 zł\n- Trening wydolnościowy: 108 zł\n\nChcesz więcej szczegółów o konkretnym planie?",
+    "pricingResponse": "Nasze stałe ceny:\n\n**Testy i pojedyncze wizyty:**\n- Analiza składu ciała: 35 €\n- Analiza tkanki tłuszczowej z raportem: 49 €\n- Performance Assessment: 69 €\n- Test mleczanowy: 129 €\n- Test VO2max: 149 €\n- Test mleczanowy + test VO2max: 229 €\n- Diagnostyka wydolności: 349 €\n\n**Indywidualny trening piłkarski:** od 65 € za sesję 45-minutową\n\n**Trening atletyczny:** od 95 € za sesję\n\n**Miesięczne plany treningowe:** na zapytanie\n\nChcesz poznać szczegóły konkretnej oferty?",
     "plansResponse": "Mamy trzy główne kategorie treningowe:\n\n**1. Entuzjasta fitnessu** – Dla tych, którzy chcą się poprawić, ale nie są w pełni zaangażowani. Wybierz 1–3 pakiety (Trening, Odżywianie, Psychologia)\n\n**2. Elitarny sportowiec** – Dla w pełni zaangażowanych osób chcących szczegółowych zmian i maksymalnych wyników\n\n**3. Trening piłkarski** – Trening sportowy z 45-minutowymi sesjami, wybierz 1–8 obszarów (Szybkość, Zwinność, Kondycja, Siła, Umiejętności, Taktyka, Inteligencja gry, Mobilność)\n\n**4. Trening zespołowy** – Sesje grupowe dla drużyn\n\nKtóra kategoria interesuje Cię najbardziej?",
     "servicesResponse": "Nasze kompleksowe usługi obejmują:\n\n**Testy i analizy:**\n- Diagnostyka wydolnościowa – Testy naukowe\n- Analiza tkanki tłuszczowej – Pomiar % tkanki tłuszczowej\n- Test mleczanowy – Pomiar progu anaerobowego\n- Test VO2 Max – Ocena wydolności tlenowej\n\n**Trening:**\n- Trening siłowy – Siła i hipertrofia\n- Trening piłkarski – Sesje sportowe\n- Trening prywatny – Coaching 1 na 1\n- Trening zespołowy – Sesje grupowe\n\n**Usługi wsparcia:**\n- Odżywianie – Spersonalizowane plany wyżywieniowe\n- Psychologia – Wsparcie mentalne\n\nKtóra usługa Cię interesuje?",
-    "footballResponse": "Nasz trening piłkarski jest specjalnie zaprojektowany dla piłkarzy:\n\n- **Czas trwania:** 45-minutowe sesje\n- **Częstotliwość:** Raz w tygodniu na pakiet\n- **Obszary:** Wybierz 1–8 obszarów: Szybkość, Zwinność, Kondycja, Siła, Umiejętności, Taktyka, Inteligencja gry i Mobilność\n- **Ceny:** Od 346 zł (1 pakiet) do 2.282 zł (8 pakietów) miesięcznie\n\nKażdy pakiet to 1 sesja, którą należy wykorzystać w ciągu miesiąca. Cały trening jest dostosowany do poprawy Twojej gry na boisku.\n\nZainteresowany treningiem piłkarskim?",
+    "footballResponse": "Nasz trening piłkarski jest przygotowany specjalnie dla piłkarzy:\n\n- **Czas trwania:** sesje 45-minutowe\n- **Częstotliwość:** raz w tygodniu\n- **Obszary:** szybkość, zwinność, kondycja, siła, technika, taktyka, inteligencja boiskowa i mobilność\n- **Ceny:** Solo 65 €, Duo 95 €, Trio 120 €, trening napastnika 85 € za sesję\n\nTrening dopasowujemy do Twojej gry na boisku.\n\nInteresuje Cię trening piłkarski?",
     "eliteResponse": "Plany dla elitarnych sportowców są dla w pełni zaangażowanych osób, które chcą:\n\n- Szczegółową analizę wydajności\n- Spersonalizowane programy treningowe\n- Zaawansowane planowanie żywienia\n- Coaching mentalny\n- Regularne śledzenie postępów\n- Priorytetowe wsparcie\n\nTe plany są wysoce spersonalizowane na podstawie Twoich celów, sportu i poziomu zaangażowania. Chcesz omówić swoje konkretne potrzeby?",
     "fitnessResponse": "Plany dla entuzjastów fitnessu są idealne dla początkujących lub osób chcących ustrukturyzowanego treningu:\n\n**Wybierz pakiety:**\n- 1-Pakiet: Trening LUB Odżywianie LUB Psychologia\n- 2-Pakiet: Dowolne dwa z powyższych\n- 3-Pakiet: Wszystkie trzy połączone\n\n**Okresy:** 1, 3, 6 lub 12 miesięcy\n\nTo elastyczne podejście pozwala skupić się na tym, co najważniejsze, zachowując przystępność cenową. Gotowy, żeby zacząć?",
     "contactResponse": "Aby uzyskać spersonalizowaną pomoc, odwiedź naszą sekcję Kontakt na dole każdej strony. Mamy dedykowane formularze dla:\n\n- Entuzjastów fitnessu\n- Elitarnych sportowców\n- Piłkarzy\n\nMożesz też napisać do nas na: inquiryvalorform.com\n\nCzy mogę Ci jeszcze w czymś pomóc przed bezpośrednim kontaktem?",
@@ -1637,8 +1637,8 @@
   },
   "seo": {
     "viewPlans": {
-      "title": "Plany i ceny — Coaching w Monachium | Valorform",
-      "description": "Porównaj plany coachingowe Valorform: indywidualny coaching piłkarski i atletyczny w Monachium oraz pakiety dla entuzjastów fitnessu i elitarnych sportowców — stacjonarnie i online."
+      "title": "Cennik: testy wydolności i trening Monachium | Valorform",
+      "description": "Ceny w Monachium: test mleczanowy 129 €, test VO2max 149 €, diagnostyka 349 €, trening piłkarski od 65 €. Okres umowy, wypowiedzenie i zwroty."
     },
     "vo2max": {
       "title": "Test VO2max Monachium – 149 € | Valorform",
@@ -1649,7 +1649,7 @@
       "description": "Test mleczanowy w Monachium za 129 €: test stopniowany z pomiarem mleczanu, próg tlenowy i beztlenowy, osobiste strefy treningowe. Po umówieniu terminu."
     },
     "perfDiag": {
-      "title": "Diagnostyka wydolnościowa Monachium – 349 € | Valorform",
+      "title": "Diagnostyka wydolności Monachium – 349 € | Valorform",
       "description": "Diagnostyka wydolnościowa w Monachium za 349 €: testy naukowe, profil mocnych i słabych stron oraz jasne priorytety treningowe."
     },
     "perfAssess": {
@@ -1657,8 +1657,8 @@
       "description": "Pełna ocena wydolności obejmująca jakość ruchu, siłę i bazę kondycyjną dla sportowców i aktywnych dorosłych."
     },
     "fatAnalysis": {
-      "title": "Analiza tkanki tłuszczowej — Fałdy skórne i skład ciała | Valorform",
-      "description": "Dokładny pomiar tkanki tłuszczowej z analizą składu ciała jako podstawa żywienia i treningu."
+      "title": "Analiza tkanki tłuszczowej Monachium – 49 € | Valorform",
+      "description": "Analiza tkanki tłuszczowej w Monachium za 49 €: pomiar fałdów skórnych, skład ciała i pisemny raport jako podstawa żywienia i treningu."
     },
     "fullBody": {
       "title": "Pełna analiza masy ciała | Valorform",
@@ -2113,7 +2113,11 @@
         "tom": "2 lata",
         "sophie": "100%"
       },
-      "allTitle": "Wszystkie studia przypadków"
+      "allTitle": "Wszystkie studia przypadków",
+      "googleTitle": "Opinie w Google",
+      "googleText": "Niezależne opinie znajdują się w naszym profilu firmy w Google. Możesz je tam przeczytać, a po wizycie napisać własną.",
+      "googleRead": "Zobacz opinie w Google",
+      "googleWrite": "Napisz opinię w Google"
     },
     "reviewRedirect": {
       "seoTitle": "Zostaw opinię | Valorform",
@@ -2200,14 +2204,14 @@
       },
       "trainerEast": {
         "neighborhood": "Monachium Wschód",
-        "title": "Trener personalny Monachium Wschód — coaching naukowy | Valorform",
+        "title": "Trener personalny Monachium Wschód 1:1 | Valorform",
         "description": "Trening personalny w Monachium Wschód: coaching 1:1, periodyzowane plany treningowe i diagnostyka wydolnościowa dla amatorów, biegaczy i piłkarzy.",
-        "h1": "Trener personalny Monachium Wschód — coaching 1:1 oparty na danych",
+        "h1": "Trener personalny Monachium Wschód – coaching 1:1 oparty na danych",
         "intro": "Valorform to Twój trener personalny we wschodnim Monachium. Łączymy diagnostykę sportową z periodyzowanym coachingiem 1:1 — mierzalny postęp zamiast szablonowych planów.",
         "faq1q": "Gdzie odbywają się treningi z Valorform we wschodnim Monachium?",
         "faq1a": "W naszym studiu przy Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, na świeżym powietrzu w parkach wschodniego Monachium lub online.",
         "faq2q": "Ile kosztuje trening personalny w Valorform?",
-        "faq2a": "Trening personalny zaczyna się od 75 € za sesję. Oferujemy też periodyzowane pakiety miesięczne i pakiety elite z diagnostyką.",
+        "faq2a": "Pojedyncze sesje treningu atletycznego kosztują od 95 €, indywidualny trening piłkarski od 65 € za sesję 45-minutową. Miesięczne plany treningowe oferujemy na zapytanie; wszystkie stałe ceny są w cenniku.",
         "faq3q": "Czy mogę zacząć jako początkujący?",
         "faq3a": "Tak. Każdy plan dopasowujemy do Twojego obecnego poziomu, doświadczenia i celów."
       }
@@ -3028,9 +3032,9 @@
     "imprintDescription": "Informacje o firmie i dane kontaktowe Valorform w Haar-Ottendichl koło Monachium.",
     "termsDescription": "Warunki treningów, diagnostyki, rezerwacji, płatności i anulowania usług Valorform.",
     "cookiesDescription": "Pliki cookie, pamięć przeglądarki i analityka Valorform oraz zarządzanie ustawieniami.",
-    "trainerTitle": "Trener personalny Monachium | Valorform",
+    "trainerTitle": "Trener personalny Monachium – trening 1:1 | Valorform",
     "trainerDescription": "Trener personalny w Monachium: indywidualny trening siły, wytrzymałości i kondycji z diagnostyką sportową. Ceny zależą od pakietu; po umówieniu terminu.",
-    "trainerH1": "Trening personalny w Monachium",
+    "trainerH1": "Trener personalny Monachium",
     "trainerLocation": "Monachium",
     "localBodies": {
       "truderingDiagnostics": [
@@ -3515,5 +3519,142 @@
     "plans": "Plany i ceny",
     "tools": "Narzędzia i kalkulatory",
     "contact": "Kontakt"
+  },
+  "priceTable": {
+    "breadcrumb": "Cennik",
+    "heading": "Przegląd cen",
+    "intro": "Wszystkie stałe ceny w jednym miejscu. Pojedyncze wizyty kosztują na każdej stronie tyle samo co tutaj.",
+    "columns": {
+      "service": "Usługa",
+      "price": "Cena",
+      "note": "Uwagi"
+    },
+    "groups": {
+      "tests": "Pojedyncze testy i wizyty",
+      "football": "Indywidualny trening piłkarski (pojedyncza sesja)",
+      "athletic": "Trening atletyczny (pojedyncza sesja)",
+      "coaching": "Stała współpraca trenerska"
+    },
+    "rows": {
+      "bodyComp": "Analiza składu ciała",
+      "fatAnalysis": "Analiza tkanki tłuszczowej z raportem",
+      "evaluation": "Performance Assessment",
+      "lactate": "Test mleczanowy",
+      "vo2": "Test VO2max",
+      "lactateVo2": "Test mleczanowy + test VO2max (pakiet)",
+      "perfDiag": "Diagnostyka wydolności",
+      "psychology": "Sesja psychologii sportu",
+      "footballSolo": "Solo (1 zawodnik)",
+      "footballDual": "Duo (2 zawodników)",
+      "footballTrio": "Trio (3 zawodników)",
+      "footballStriker": "Trening napastnika",
+      "athleticSolo": "Solo (1 sportowiec)",
+      "athleticDual": "Duo (2 sportowców)",
+      "athleticTrio": "Trio (3 sportowców)",
+      "coachingPlans": "Miesięczne plany treningowe (Fitness, Elite, Premium Elite)",
+      "teamTraining": "Trening drużynowy"
+    },
+    "notes": {
+      "perAppointment": "za wizytę",
+      "withReport": "za wizytę, z pisemnym raportem",
+      "withZones": "za wizytę, z analizą i strefami treningowymi",
+      "combo": "oba testy razem, z analizą i strefami treningowymi",
+      "perSession": "za sesję",
+      "session45": "za sesję 45-minutową"
+    },
+    "onRequest": "na zapytanie",
+    "askPrice": "Zapytaj o cenę",
+    "packsNote": "Pakiety 5, 10 lub 20 sesji znajdziesz niżej. Inne waluty mają charakter orientacyjny; pobierana jest cena w euro.",
+    "terms": {
+      "heading": "Okres umowy, wypowiedzenie i zwroty prostym językiem",
+      "minimumTerm": {
+        "label": "Minimalny okres umowy",
+        "text": "Brak minimalnego okresu umowy. Plany miesięczne kończą się po 30-dniowym okresie wypowiedzenia."
+      },
+      "notice": {
+        "label": "Wypowiedzenie planu miesięcznego",
+        "text": "Plany miesięczne można wypowiedzieć z 30-dniowym okresem wypowiedzenia."
+      },
+      "singleCancel": {
+        "label": "Odwołanie pojedynczej wizyty",
+        "text": "Bezpłatnie do 24 godzin przed terminem. Późniejsze odwołanie jest płatne."
+      },
+      "refunds": {
+        "label": "Zwroty",
+        "text": "Miesięczne subskrypcje nie podlegają zwrotowi. Niewykorzystane sesje przepadają z końcem okresu rozliczeniowego i nie przechodzą na kolejny."
+      },
+      "late": {
+        "label": "Spóźnienie",
+        "text": "Minuty spóźnienia są odliczane od sesji. Przy spóźnieniu powyżej 10 minut sesja przepada."
+      },
+      "coachingIncludes": {
+        "label": "W planach treningowych",
+        "text": "Comiesięczna 30-minutowa konsultacja z notatkami o postępach oraz korektą obciążeń i diety."
+      },
+      "testIncludes": {
+        "label": "W cenie testów",
+        "text": "Test mleczanowy i test VO2max obejmują analizę oraz Twoje indywidualne strefy treningowe."
+      },
+      "payment": {
+        "label": "Płatność",
+        "text": "Z góry kartą, przez Wise, Revolut, Google Pay lub Apple Pay."
+      },
+      "fullTermsLead": "To wersja skrócona. Wiążący jest",
+      "fullTermsLink": "regulamin"
+    }
+  },
+  "keyPhrases": {
+    "vo2": "Test VO2max Monachium",
+    "lactate": "Test mleczanowy Monachium",
+    "diagnostic": "Diagnostyka wydolności Monachium",
+    "fat": "Analiza tkanki tłuszczowej Monachium",
+    "trainer": "Trener personalny Monachium",
+    "trainerEast": "Trener personalny Monachium Wschód",
+    "heading": "Testy i trening w Monachium",
+    "aria": "Najważniejsze usługi w Monachium",
+    "h1": {
+      "vo2": "Test VO2max Monachium",
+      "lactate": "Test mleczanowy Monachium",
+      "diagnostic": "Diagnostyka wydolności Monachium",
+      "fat": "Analiza tkanki tłuszczowej Monachium"
+    }
+  },
+  "about": {
+    "breadcrumb": "O nas",
+    "linkLabel": "Więcej o trenerze",
+    "seoTitle": "O nas: trener Philip Owczarek, Monachium | Valorform",
+    "seoDescription": "Kto trenuje i testuje w Valorform: trener Philip Owczarek, jego kwalifikacje, studio w Haar-Ottendichl pod Monachium i nasz sposób pracy.",
+    "h1": "O Valorform: trener i studio w Monachium",
+    "intro": "Valorform to studio diagnostyki wydolności i treningu w Haar-Ottendichl, na wschodnim skraju Monachium. Tutaj przeczytasz, kto się Tobą zajmuje, jakie ma kwalifikacje i jak pracujemy.",
+    "coachHeading": "Twój trener",
+    "coachRole": "Założyciel i trener",
+    "coachBio": "Philip Owczarek założył Valorform i osobiście prowadzi każdą wizytę: od testu i analizy po plan treningowy. Wyjaśnia wyniki tak, żeby można je było od razu wykorzystać w treningu.",
+    "credentialsHeading": "Kwalifikacje",
+    "credentials": {
+      "associate": "Associate Degree",
+      "bachelor": "Bachelor Degree",
+      "cimspa": "Certyfikat CIMSPA",
+      "issa": "ISSA Certified Nutritionist"
+    },
+    "experienceHeading": "Doświadczenie",
+    "experienceText": "3 lata doświadczenia trenerskiego.",
+    "membershipsHeading": "Członkostwa",
+    "membershipsText": "[MEMBERSHIPS]",
+    "howHeading": "Jak pracujemy",
+    "howIntro": "Nie trenujemy na wyczucie, tylko według pomiarów. Proces wygląda tak samo dla każdej osoby:",
+    "howSteps": [
+      "Najpierw pomiar: w zależności od celu zaczynamy od Performance Assessment, testu mleczanowego, testu VO2max lub analizy tkanki tłuszczowej.",
+      "Potem plan: z wyników powstają Twoje strefy treningowe i jasne priorytety treningu.",
+      "Regularna kontrola: plany treningowe obejmują comiesięczną 30-minutową konsultację z notatkami o postępach oraz korektą obciążeń i diety."
+    ],
+    "studioHeading": "Studio",
+    "studioText": "Testy i treningi stacjonarne odbywają się tutaj. Współpraca w programach fitness i elite jest możliwa także online.",
+    "hoursText": "Od poniedziałku do piątku 07:00–21:00, w soboty 08:00–16:00. Wizyty wyłącznie po umówieniu terminu.",
+    "trustHeading": "Wyniki i opinie",
+    "trustText": "Na stronie ze studiami przypadków klienci opisują swoje wyniki. Niezależne opinie znajdziesz w naszym profilu firmy w Google.",
+    "caseStudiesLink": "Przeczytaj studia przypadków",
+    "googleLink": "Zobacz opinie w Google",
+    "pricesLink": "Zobacz cennik",
+    "contactLink": "Umów termin"
   }
 }

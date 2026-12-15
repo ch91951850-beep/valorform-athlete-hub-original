@@ -1,6 +1,7 @@
 import { SEO } from "@/components/SEO";
 import { AvailabilityBadges } from "@/components/AvailabilityBadges";
 import { useTranslation } from "react-i18next";
+import { TEST_PRICES } from "@/data/prices";
 
 
 /**
@@ -30,7 +31,7 @@ const META: Record<string, Meta> = {
     path: "/services/evaluation",
     serviceName: "Performance Assessment",
     serviceType: "Performance Assessment",
-    price: 69,
+    price: TEST_PRICES.evaluation,
     inPerson: true,
   },
   "fat-analysis": {
@@ -39,7 +40,7 @@ const META: Record<string, Meta> = {
     path: "/services/fat-analysis",
     serviceName: "Fat Analysis & Body Composition Report",
     serviceType: "Body Composition Analysis",
-    price: 49,
+    price: TEST_PRICES.fatAnalysis,
     inPerson: true,
   },
   "football-training": {
@@ -56,7 +57,7 @@ const META: Record<string, Meta> = {
     path: "/services/full-body-weight",
     serviceName: "Body Composition & Weight Test",
     serviceType: "Body Measurement",
-    price: 35,
+    price: TEST_PRICES.bodyComp,
     inPerson: true,
   },
   "gym-training": {
@@ -74,7 +75,7 @@ const META: Record<string, Meta> = {
     path: "/services/lactate-test",
     serviceName: "Lactate Test",
     serviceType: "Lactate Threshold Testing",
-    price: 129,
+    price: TEST_PRICES.lactate,
     inPerson: true,
   },
   nutrition: {
@@ -92,7 +93,7 @@ const META: Record<string, Meta> = {
     path: "/services/performance-diagnostic",
     serviceName: "Performance Diagnostic",
     serviceType: "Performance Testing",
-    price: 349,
+    price: TEST_PRICES.perfDiag,
     inPerson: true,
   },
   psychology: {
@@ -101,7 +102,7 @@ const META: Record<string, Meta> = {
     path: "/services/psychology",
     serviceName: "Sports Psychology Session",
     serviceType: "Sports Psychology",
-    price: 45,
+    price: TEST_PRICES.psychology,
     inPerson: true,
     online: true,
   },
@@ -111,7 +112,7 @@ const META: Record<string, Meta> = {
     path: "/services/vo2-max",
     serviceName: "VO2 Max Test",
     serviceType: "VO2 Max Testing",
-    price: 149,
+    price: TEST_PRICES.vo2,
     inPerson: true,
   },
 };
