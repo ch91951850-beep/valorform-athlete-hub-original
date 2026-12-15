@@ -237,12 +237,14 @@ const Checkout = () => {
     return (
       <div className="min-h-screen bg-background">
         <Navigation />
+        <main id="main-content">
         <div className="pt-32 pb-20 px-4">
           <div className="container mx-auto max-w-2xl text-center">
             <h1 className="text-4xl font-bold mb-6 text-foreground">{t("checkout.cartEmpty")}</h1>
             <Button onClick={() => navigate("/view-plans")}>{t("checkout.viewPlans")}</Button>
           </div>
         </div>
+        </main>
         <Footer />
       </div>
     );
@@ -262,6 +264,7 @@ const Checkout = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
+      <main id="main-content">
       
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-4xl">
@@ -484,6 +487,7 @@ const Checkout = () => {
       </div>
 
       <ScrollToTop />
+      </main>
       <Footer />
     </div>
   );

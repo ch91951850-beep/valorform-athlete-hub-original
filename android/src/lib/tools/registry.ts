@@ -281,7 +281,7 @@ export const TOOLS: ToolDef[] = [
     slug: "vo2-max-calculator",
     category: "performance",
     icon: "🫁",
-    relatedServices: ["performance-diagnostic", "vo2-max", "football-training", "lactate-test"],
+    relatedServices: ["vo2-max", "performance-diagnostic", "football-training", "lactate-test"],
     relatedPosts: ["improve-vo2max"],
     fields: [
       { key: "age", type: "number", unit: "yrs", min: 10, max: 80, defaultValue: 22 },
@@ -363,5 +363,32 @@ export const TOOLS: ToolDef[] = [
 
 export const getTool = (slug?: string) => TOOLS.find((t) => t.slug === slug);
 export const toolsByCategory = (c: ToolCategory) => TOOLS.filter((t) => t.category === c);
+/**
+ * Example table under each calculator: one input is varied across typical
+ * values, every other input keeps its default, and the rows are computed with
+ * the tool's own formula, so the table can never disagree with the calculator.
+ */
+export const TOOL_TABLES: Record<string, { vary: string; values: number[] }> = {
+  "protein-calculator": { vary: "weight", values: [60, 70, 80, 90, 100] },
+  "hydration-calculator": { vary: "duration", values: [30, 60, 90, 120, 150] },
+  "sprint-speed-calculator": { vary: "t10", values: [1.6, 1.7, 1.8, 1.9, 2.0] },
+  "training-load-calculator": { vary: "rpe", values: [3, 5, 7, 9] },
+  "calorie-macro-calculator": { vary: "weight", values: [60, 70, 80, 90, 100] },
+  "bmi-calculator": { vary: "weight", values: [60, 70, 80, 90, 100] },
+  "body-fat-calculator": { vary: "waist", values: [75, 80, 85, 90, 95, 100] },
+  "vo2-max-calculator": { vary: "cooperDistance", values: [1600, 2000, 2400, 2800, 3200, 3600] },
+  "heart-rate-zones-calculator": { vary: "age", values: [20, 30, 40, 50, 60] },
+  "one-rep-max-calculator": { vary: "reps", values: [2, 3, 5, 8, 10, 12] },
+};
+
+/** Rows of the example table for a tool, or null when it has none. */
+export function toolTableRows(tool: ToolDef): Array<{ input: number; results: ToolResult[] }> | null {
+  const table = TOOL_TABLES[tool.slug];
+  const field = table && tool.fields.find((f) => f.key === table.vary);
+  if (!table || !field) return null;
+  const defaults = Object.fromEntries(tool.fields.map((f) => [f.key, f.defaultValue]));
+  return table.values.map((input) => ({ input, results: tool.compute({ ...defaults, [table.vary]: input }).results }));
+}
+
 export const toolsForService = (serviceSlug: string) => TOOLS.filter((t) => t.relatedServices.includes(serviceSlug));
 

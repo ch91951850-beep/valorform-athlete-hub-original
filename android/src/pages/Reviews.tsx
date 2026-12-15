@@ -80,7 +80,7 @@ const Reviews = () => {
         path="/reviews"
       />
       <Navigation />
-      
+      <main id="main-content">
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-6xl">
           <h1 className="text-5xl md:text-6xl font-bold text-center mb-4 text-foreground">
@@ -194,6 +194,7 @@ const Reviews = () => {
       </div>
 
       <ScrollToTop />
+      </main>
       <Footer />
     </div>
   );

@@ -18,6 +18,8 @@ interface ServiceFaqProps {
 /**
  * Reusable service-page FAQ block with FAQPage JSON-LD schema so Google can
  * pull answers into rich search snippets. Accepts a fixed list of Q&A items.
+ * Answers are always in the HTML (collapsed ones are only hidden), so they stay
+ * readable in the page source.
  */
 export function ServiceFaq({ title, items, idPrefix }: ServiceFaqProps) {
   const { t } = useTranslation();

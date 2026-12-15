@@ -42,7 +42,7 @@ const Psychology = () => {
     <div className="min-h-screen bg-background">
       <ServicePageSEO slug="psychology" />
       <Navigation />
-      
+      <main id="main-content">
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-4xl">
           <div className="flex items-center gap-4 mb-6">
@@ -156,6 +156,7 @@ const Psychology = () => {
       <ServiceVisitInfo service="psychology" />
       <ScrollToTop />
       <RelatedTools serviceSlug="psychology" />
+      </main>
       <Footer />
     </div>
   );

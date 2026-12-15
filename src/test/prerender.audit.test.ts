@@ -98,7 +98,7 @@ describe("uploaded SEO audit requirements", () => {
       expect(visit.items.footballTraining.process).toContain("45");
       expect(visit.bookText).toContain("10");
       expect(visit.locationText).toContain("Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl");
-      expect(Object.keys(visit.items)).toHaveLength(15);
+      expect(Object.keys(visit.items)).toHaveLength(18);
     }
   });
 

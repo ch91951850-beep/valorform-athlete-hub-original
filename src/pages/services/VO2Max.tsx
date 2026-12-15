@@ -1,5 +1,6 @@
 import { ServiceVisitInfo } from "@/components/ServiceVisitInfo";
 import { ServiceKeyFacts, useCoreFaqs } from "@/components/ServiceKeyFacts";
+import { Link } from "react-router-dom";
 import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";

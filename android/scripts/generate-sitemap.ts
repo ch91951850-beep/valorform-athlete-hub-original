@@ -6,9 +6,12 @@
  * routes (auth, checkout, member/admin, transactional, QA) are excluded on
  * purpose — they are also blocked in public/robots.txt and via RouteNoindex.
  *
- * No <lastmod> is emitted: the project has no authoritative per-page
- * modification timestamp, and a build-time date would be misleading.
+ * Only canonical, locale-prefixed URLs are listed. <lastmod> is the date of the
+ * last saved change to the site's content (a blog post: its own files or its
+ * publication date); without version history it falls back to the build date.
+ * No <priority> or <changefreq>: search engines ignore both.
  */
+import { execFileSync } from "child_process";
 import { writeFileSync, readdirSync, readFileSync, existsSync } from "fs";
 import { resolve } from "path";
 
@@ -36,70 +39,89 @@ function listPublishedPosts(): string[] {
 
 interface SitemapEntry {
   path: string;
-  changefreq?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
-  priority?: string;
+}
+
+const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
+function lastChange(...files: string[]): string | null {
+  try {
+    const day = execFileSync("git", ["log", "-1", "--format=%cs", "--", ...files], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+    return ISO_DAY.test(day) ? day : null;
+  } catch {
+    return null;
+  }
+}
+const SITE_LASTMOD = lastChange("src", "index.html") ?? new Date().toISOString().slice(0, 10);
+function lastmod(path: string): string {
+  const post = /^\/blog\/([a-z0-9-]+)$/.exec(path)?.[1];
+  if (!post) return SITE_LASTMOD;
+  const dir = `src/content/blog/${post}`;
+  const published = /^date:\s*"?([0-9-]{10})"?/m.exec(readFileSync(resolve(dir, "en.md"), "utf8"))?.[1];
+  const day = lastChange(dir) ?? published ?? SITE_LASTMOD;
+  return published && published > day ? published : day;
 }
 
 const entries: SitemapEntry[] = [
-  { path: "/", changefreq: "weekly", priority: "1.0" },
-  { path: "/personal-trainer-munich", changefreq: "monthly", priority: "0.95" },
-  { path: "/view-plans", changefreq: "weekly", priority: "0.9" },
-  { path: "/tools", changefreq: "weekly", priority: "0.85" },
-  { path: "/tools/protein-calculator", changefreq: "monthly", priority: "0.8" },
-  { path: "/tools/hydration-calculator", changefreq: "monthly", priority: "0.8" },
-  { path: "/tools/sprint-speed-calculator", changefreq: "monthly", priority: "0.8" },
-  { path: "/tools/training-load-calculator", changefreq: "monthly", priority: "0.8" },
-  { path: "/tools/calorie-macro-calculator", changefreq: "monthly", priority: "0.8" },
-  { path: "/tools/vo2-max-calculator", changefreq: "monthly", priority: "0.8" },
-  { path: "/tools/heart-rate-zones-calculator", changefreq: "monthly", priority: "0.8" },
-  { path: "/tools/one-rep-max-calculator", changefreq: "monthly", priority: "0.8" },
-  { path: "/tools/bmi-calculator", changefreq: "monthly", priority: "0.8" },
-  { path: "/tools/body-fat-calculator", changefreq: "monthly", priority: "0.8" },
-  { path: "/benchmarks", changefreq: "monthly", priority: "0.8" },
-  { path: "/benchmarks/10m-sprint-standards", changefreq: "monthly", priority: "0.7" },
-  { path: "/benchmarks/30m-sprint-standards", changefreq: "monthly", priority: "0.7" },
-  { path: "/benchmarks/505-agility-standards", changefreq: "monthly", priority: "0.7" },
-  { path: "/benchmarks/vo2max-standards", changefreq: "monthly", priority: "0.7" },
-  { path: "/benchmarks/yo-yo-test-standards", changefreq: "monthly", priority: "0.7" },
-  { path: "/benchmarks/lactate-threshold-standards", changefreq: "monthly", priority: "0.7" },
-  { path: "/benchmarks/vertical-jump-standards", changefreq: "monthly", priority: "0.7" },
-  { path: "/benchmarks/broad-jump-standards", changefreq: "monthly", priority: "0.7" },
-  { path: "/benchmarks/squat-strength-standards", changefreq: "monthly", priority: "0.7" },
-  { path: "/benchmarks/bench-press-standards", changefreq: "monthly", priority: "0.7" },
-  { path: "/benchmarks/body-fat-standards", changefreq: "monthly", priority: "0.7" },
+  { path: "/" },
+  { path: "/personal-trainer-munich" },
+  { path: "/view-plans" },
+  { path: "/tools" },
+  { path: "/tools/protein-calculator" },
+  { path: "/tools/hydration-calculator" },
+  { path: "/tools/sprint-speed-calculator" },
+  { path: "/tools/training-load-calculator" },
+  { path: "/tools/calorie-macro-calculator" },
+  { path: "/tools/vo2-max-calculator" },
+  { path: "/tools/heart-rate-zones-calculator" },
+  { path: "/tools/one-rep-max-calculator" },
+  { path: "/tools/bmi-calculator" },
+  { path: "/tools/body-fat-calculator" },
+  { path: "/benchmarks" },
+  { path: "/benchmarks/10m-sprint-standards" },
+  { path: "/benchmarks/30m-sprint-standards" },
+  { path: "/benchmarks/505-agility-standards" },
+  { path: "/benchmarks/vo2max-standards" },
+  { path: "/benchmarks/yo-yo-test-standards" },
+  { path: "/benchmarks/lactate-threshold-standards" },
+  { path: "/benchmarks/vertical-jump-standards" },
+  { path: "/benchmarks/broad-jump-standards" },
+  { path: "/benchmarks/squat-strength-standards" },
+  { path: "/benchmarks/bench-press-standards" },
+  { path: "/benchmarks/body-fat-standards" },
 
-  { path: "/areas-of-expertise", changefreq: "monthly", priority: "0.85" },
-  { path: "/categories/normal-people", changefreq: "monthly", priority: "0.85" },
-  { path: "/categories/athletic-training", changefreq: "monthly", priority: "0.85" },
-  { path: "/categories/football-training", changefreq: "monthly", priority: "0.85" },
-  { path: "/categories/elite-athletes", changefreq: "monthly", priority: "0.85" },
-  { path: "/reviews", changefreq: "monthly", priority: "0.8" },
-  { path: "/services/evaluation", changefreq: "monthly", priority: "0.8" },
-  { path: "/services/fat-analysis", changefreq: "monthly", priority: "0.8" },
-  { path: "/services/football-training", changefreq: "monthly", priority: "0.8" },
-  { path: "/services/full-body-weight", changefreq: "monthly", priority: "0.8" },
-  { path: "/services/gym-training", changefreq: "monthly", priority: "0.8" },
-  { path: "/services/lactate-test", changefreq: "monthly", priority: "0.8" },
-  { path: "/services/nutrition", changefreq: "monthly", priority: "0.8" },
-  { path: "/services/performance-diagnostic", changefreq: "monthly", priority: "0.8" },
-  { path: "/services/psychology", changefreq: "monthly", priority: "0.8" },
-  { path: "/services/vo2-max", changefreq: "monthly", priority: "0.8" },
-  { path: "/guides/vo2-max", changefreq: "monthly", priority: "0.75" },
-  { path: "/leistungsdiagnostik-trudering", changefreq: "monthly", priority: "0.75" },
-  { path: "/vo2max-test-riem", changefreq: "monthly", priority: "0.75" },
-  { path: "/personal-trainer-muenchen-ost", changefreq: "monthly", priority: "0.75" },
-  { path: "/blog", changefreq: "weekly", priority: "0.8" },
-  { path: "/sitemap", changefreq: "weekly", priority: "0.5" },
+  { path: "/areas-of-expertise" },
+  { path: "/categories/normal-people" },
+  { path: "/categories/athletic-training" },
+  { path: "/categories/football-training" },
+  { path: "/categories/elite-athletes" },
+  { path: "/reviews" },
+  { path: "/services/evaluation" },
+  { path: "/services/fat-analysis" },
+  { path: "/services/football-training" },
+  { path: "/services/full-body-weight" },
+  { path: "/services/gym-training" },
+  { path: "/services/lactate-test" },
+  { path: "/services/nutrition" },
+  { path: "/services/performance-diagnostic" },
+  { path: "/services/psychology" },
+  { path: "/services/vo2-max" },
+  { path: "/guides/vo2-max" },
+  { path: "/leistungsdiagnostik-trudering" },
+  { path: "/vo2max-test-riem" },
+  { path: "/personal-trainer-muenchen-ost" },
+  { path: "/athletiktraining-fussball" },
+  { path: "/schnelligkeitstraining-fussball" },
+  { path: "/personal-trainer-fussball-muenchen" },
+  { path: "/contact" },
+  { path: "/blog" },
+  { path: "/sitemap" },
 
   ...listPublishedPosts().map((slug) => ({
     path: `/blog/${slug}`,
-    changefreq: "monthly" as const,
-    priority: "0.7",
   })),
-  { path: "/imprint", changefreq: "yearly", priority: "0.3" },
-  { path: "/terms", changefreq: "yearly", priority: "0.3" },
-  { path: "/cookies", changefreq: "yearly", priority: "0.3" },
-  { path: "/privacy", changefreq: "yearly", priority: "0.3" },
+  { path: "/imprint" },
+  { path: "/terms" },
+  { path: "/cookies" },
+  { path: "/privacy" },
 ];
 
 /**
@@ -125,8 +147,7 @@ function generateSitemap(list: SitemapEntry[]) {
         (l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${localeUrl(l, e.path)}" />`,
       ),
       `    <xhtml:link rel="alternate" hreflang="x-default" href="${localeUrl("en", e.path)}" />`,
-      e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
-      e.priority ? `    <priority>${e.priority}</priority>` : null,
+      `    <lastmod>${lastmod(e.path)}</lastmod>`,
       `  </url>`,
     ]
       .filter(Boolean)

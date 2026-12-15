@@ -225,7 +225,7 @@ const PaymentSuccess = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
-      
+      <main id="main-content">
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-2xl text-center">
           <div className="mb-8 flex justify-center">
@@ -349,6 +349,7 @@ const PaymentSuccess = () => {
       </div>
 
       <ScrollToTop />
+      </main>
       <Footer />
     </div>
   );

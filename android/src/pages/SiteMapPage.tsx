@@ -25,6 +25,7 @@ const GROUPS: Group[] = [
       { to: "/view-plans", labelKey: "htmlSitemap.labels.plans" },
       { to: "/reviews", labelKey: "htmlSitemap.labels.reviews" },
       { to: "/blog", labelKey: "htmlSitemap.labels.blog" },
+      { to: "/contact", labelKey: "contactPage.navLabel" },
     ],
   },
   {
@@ -83,6 +84,9 @@ const GROUPS: Group[] = [
       { to: "/leistungsdiagnostik-trudering", labelKey: "htmlSitemap.labels.localTrudering" },
       { to: "/vo2max-test-riem", labelKey: "htmlSitemap.labels.localRiem" },
       { to: "/personal-trainer-muenchen-ost", labelKey: "htmlSitemap.labels.localEast" },
+      { to: "/athletiktraining-fussball", labelKey: "footballPages.pages.athletik.linkLabel" },
+      { to: "/schnelligkeitstraining-fussball", labelKey: "footballPages.pages.speed.linkLabel" },
+      { to: "/personal-trainer-fussball-muenchen", labelKey: "footballPages.pages.trainer.linkLabel" },
     ],
   },
   {
@@ -103,8 +107,8 @@ const SiteMapPage = () => {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://valorform.com/" },
-      { "@type": "ListItem", position: 2, name: "Sitemap", item: "https://valorform.com/sitemap" },
+      { "@type": "ListItem", position: 1, name: t("nav.home"), item: "https://valorform.com/" },
+      { "@type": "ListItem", position: 2, name: t("htmlSitemap.heading"), item: "https://valorform.com/sitemap" },
     ],
   };
 

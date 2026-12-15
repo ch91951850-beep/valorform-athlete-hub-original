@@ -1,4 +1,6 @@
 import { ServiceVisitInfo } from "@/components/ServiceVisitInfo";
+import { FootballAmateurLinks } from "@/components/FootballAmateurLinks";
+import { ServiceKeyFacts, useCoreFaqs } from "@/components/ServiceKeyFacts";
 import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
@@ -24,7 +26,8 @@ const FootballTraining = () => {
   const [questionnaireOpen, setQuestionnaireOpen] = useState(false);
   const { addItem } = useCart();
   const { formatPrice } = useCurrencyFormat();
-  const footballFaqs = t("servicePages.footballTraining.faqs", { returnObjects: true }) as { q: string; a: string }[];
+  const coreFaqs = useCoreFaqs("football");
+  const footballFaqs = [...coreFaqs, ...(t("servicePages.footballTraining.faqs", { returnObjects: true }) as { q: string; a: string }[])];
 
   const handleAddSessionToCart = (sessionType: string, price: string, priceKey: string) => {
     const priceId = FOOTBALL_SESSION_PRICES[priceKey];
@@ -75,6 +78,7 @@ const FootballTraining = () => {
     <div className="min-h-screen bg-background">
       <ServicePageSEO slug="football-training" />
       <Navigation />
+      <main id="main-content">
       <Questionnaire open={questionnaireOpen} onOpenChange={setQuestionnaireOpen} />
       
       <div className="pt-32 pb-20 px-4">
@@ -203,11 +207,15 @@ const FootballTraining = () => {
         </div>
       </div>
 
+      <ServiceKeyFacts service="football" />
+      <FootballAmateurLinks />
+
       <ServiceFaq title={t("servicePages.footballTraining.faqTitle")} items={footballFaqs} idPrefix="football" />
 
       <ServiceVisitInfo service="footballTraining" />
       <ScrollToTop />
       <RelatedTools serviceSlug="football-training" />
+      </main>
       <Footer />
     </div>
   );

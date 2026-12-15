@@ -6,7 +6,7 @@ import { preview } from "vite";
 import puppeteer from "puppeteer-core";
 import chromium from "@sparticuz/chromium";
 
-import { sitemapPaths, validatePage, redirectMap, redirectStub, MAX_PRERENDER_PAGES } from "./prerender-validation";
+import { sitemapPaths, validatePage, redirectMap, redirectStub, normalizeHomeLinks, openPlaceholders, MAX_PRERENDER_PAGES } from "./prerender-validation";
 const SITE = "https://valorform.com";
 const MAX_OUTPUT_FILES = 45000;
 const MAX_OUTPUT_BYTES = 2.5 * 1024 ** 3;
@@ -34,6 +34,7 @@ async function main() {
     browser = await puppeteer.launch({ executablePath: process.env.PRERENDER_CHROME || await chromium.executablePath(), args: chromium.args, headless: true });
     const pages: Array<[string, string]> = [];
     const failures: string[] = [];
+    const placeholders: Record<string, string[]> = {};
     for (const path of paths) {
       const page = await browser.newPage();
       await page.setViewport({ width: 1280, height: 1800 });
@@ -55,7 +56,7 @@ async function main() {
       await page.goto(`http://127.0.0.1:4179${path}`, { waitUntil: "domcontentloaded" });
       await page.waitForFunction((expected) => document.querySelector("#root h1") && document.querySelector('link[rel="canonical"]')?.getAttribute("href") === expected, { timeout: 20000 }, `${SITE}${path}`);
       if (errors.length) throw new Error(`${path}: ${errors.join("; ")}`);
-      const html = await page.evaluate(() => {
+      const rawHtml = await page.evaluate(() => {
         // Remove transient portals and keep the same visible content for people and crawlers.
         document.querySelectorAll('[role="dialog"], [data-radix-portal], #lcp-hero').forEach((node) => node.remove());
         document.querySelectorAll('meta[property="og:locale:alternate"]').forEach((node) => node.remove());
@@ -72,6 +73,8 @@ async function main() {
         document.head.appendChild(style);
         return "<!doctype html>\n" + document.documentElement.outerHTML;
       });
+      const html = normalizeHomeLinks(rawHtml);
+      for (const gap of openPlaceholders(html)) (placeholders[gap] ??= []).push(path);
       try { validatePage(html, path); } catch (error) { failures.push(String((error as Error).message)); }
       pages.push([path, html]);
       await page.close();
@@ -92,6 +95,7 @@ async function main() {
     writeFileSync(join(dist, "index.html"), root);
     const size = outputSize(dist);
     if (size.files > MAX_OUTPUT_FILES || size.bytes > MAX_OUTPUT_BYTES) throw new Error("Publish output limit exceeded");
+    for (const [gap, where] of Object.entries(placeholders)) console.warn(`[prerender] OPEN PLACEHOLDER ${gap} on ${where.length} page(s), e.g. ${where.slice(0, 3).join(", ")}`);
     console.log(`[prerender] PASS: ${pages.length} localized pages + ${aliasCount} forwarding stubs, ${size.files} files, ${(size.bytes / 1024 ** 2).toFixed(1)} MiB.`);
   } finally {
     await browser?.close();

@@ -49,7 +49,7 @@ const FullBodyWeight = () => {
     <div className="min-h-screen bg-background">
       <ServicePageSEO slug="full-body-weight" />
       <Navigation />
-      
+      <main id="main-content">
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-4xl">
           <div className="flex items-center gap-4 mb-6">
@@ -179,6 +179,7 @@ const FullBodyWeight = () => {
       <ServiceVisitInfo service="fullBodyWeight" />
       <ScrollToTop />
       <RelatedTools serviceSlug="full-body-weight" />
+      </main>
       <Footer />
     </div>
   );

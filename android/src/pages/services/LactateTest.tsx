@@ -1,4 +1,5 @@
 import { ServiceVisitInfo } from "@/components/ServiceVisitInfo";
+import { ServiceKeyFacts, useCoreFaqs } from "@/components/ServiceKeyFacts";
 import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
@@ -22,7 +23,8 @@ const LactateTest = () => {
   const { addItem } = useCart();
   const { toast } = useToast();
   const { formatPrice } = useCurrencyFormat();
-  const lactateFaqs = t("servicePages.lactateTest.faqs", { returnObjects: true }) as { q: string; a: string }[];
+  const coreFaqs = useCoreFaqs("lactate");
+  const lactateFaqs = [...coreFaqs, ...(t("servicePages.lactateTest.faqs", { returnObjects: true }) as { q: string; a: string }[])];
 
   const handleAddToCart = () => {
     addItem({
@@ -44,7 +46,7 @@ const LactateTest = () => {
     <div className="min-h-screen bg-background">
       <ServicePageSEO slug="lactate-test" />
       <Navigation />
-      
+      <main id="main-content">
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-4xl">
           <div className="flex items-center gap-4 mb-6">
@@ -154,11 +156,14 @@ const LactateTest = () => {
         </div>
       </div>
 
+      <ServiceKeyFacts service="lactate" />
+
       <ServiceFaq title={t("servicePages.lactateTest.faqTitle")} items={lactateFaqs} idPrefix="lactate" />
 
       <ServiceVisitInfo service="lactateTest" />
       <ScrollToTop />
       <RelatedTools serviceSlug="lactate-test" />
+      </main>
       <Footer />
     </div>
   );

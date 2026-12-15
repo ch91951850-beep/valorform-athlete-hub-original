@@ -33,3 +33,13 @@
 - [x] Thank-you-page email and summary use the paid order, not the browser cart
 - [x] Icons to small WebP, lighter logo, self-hosted Roboto, one language per visit, hashed hero images, <main> on view-plans
 - [ ] Not done: sign-in library still blocks instant back/forward (needs a larger change to how sign-in loads)
+
+## Dec 15: five-section instruction file
+- [x] Speed: main landmark on every page; images, logo, fonts, route splitting, consent-gated analytics and no IP lookup were already in place
+- [x] URLs: duplicate category pages already merged; one link style; unprefixed addresses forward (hosting cannot send 301)
+- [x] Content: duration/price/included block and cost, insurance and worth-it questions on lactate, VO2max, diagnostic, football and personal-trainer pages; contact page; three football pages for adult amateurs
+- [x] Calculators: German search titles, example tables, link to the matching service
+- [x] Technical: one LocalBusiness entity, breadcrumbs, preview image per language, sitemap with lastmod
+- [ ] Waiting on Phil: appointment length for lactate test, performance diagnostic and personal training ([DURATION] shows on 16 pages)
+- [ ] Waiting on Phil: confirm "from 75 € per session" for personal training and the health-insurance answer
+- [ ] Not done: sign-in code still loads on every page (needs a larger change to how sign-in loads)

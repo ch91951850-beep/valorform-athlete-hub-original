@@ -34,6 +34,13 @@
 - Titles and descriptions pass through `fitTitle`/`fitDescription`; the export fails on titles over 60, descriptions over 160 characters, or images without alt text.
 - The thank-you-page order email (`send-order-confirmation`) takes only the checkout id; items, amounts and recipient come from the paid Stripe order after an ownership check, and the page's summary shows what that call returns. Why: browser-cart values let a buyer forge order emails.
 
+- Every exported page has one `<main>`, breadcrumb data (subpages), its language's 1200x630 preview image from `src/assets/og` as an absolute URL, and exactly one business entity: the `LocalBusiness` in `index.html` (`#business`); `SEO.tsx` turns every other Valorform mention into a reference to it. No review or rating markup. Why: duplicate entities and fake ratings hurt search trust.
+- URL style: pages have no trailing slash, language homepages are `/xx/`; the export normalizes home links and fails on other styles.
+- `sitemap.xml` lists only canonical language URLs with `<lastmod>` (last saved content change), never `<priority>`/`<changefreq>`.
+- Appointment facts (duration, price) for key services live in `src/data/serviceFacts.ts`; unknown values render a marked placeholder such as `[DURATION]`, which the export reports. Prices in titles must equal the page price (tested). Why: the owner forbids invented facts.
+- Accordion answers are always mounted (hidden when closed) so FAQ text stays in the page source.
+- Calculator example tables come from `toolTableRows` (the tool's own formula), never hand-typed numbers.
+
 ## Performance
 - Translations load one language at a time through the i18n backend in `src/i18n/config.ts`; render waits on `i18nReady`, and there is no fallback language (parity is enforced by `i18n-parity.test.ts`). Why: bundling all four languages doubled the entry script.
 - Images, fonts and the hero poster are imported from `src/assets` (hashed, long-cacheable), never referenced from `public/`; icons are WebP at no more than 2.5× display size. Why: unhashed files get no long cache lifetime.

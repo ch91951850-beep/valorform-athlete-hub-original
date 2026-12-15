@@ -68,7 +68,7 @@ const Nutrition = () => {
     <div className="min-h-screen bg-background">
       <ServicePageSEO slug="nutrition" />
       <Navigation />
-      
+      <main id="main-content">
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-4xl">
           <div className="flex items-center gap-4 mb-6">
@@ -236,6 +236,7 @@ const Nutrition = () => {
       <ServiceVisitInfo service="nutrition" />
       <ScrollToTop />
       <RelatedTools serviceSlug="nutrition" />
+      </main>
       <Footer />
     </div>
   );

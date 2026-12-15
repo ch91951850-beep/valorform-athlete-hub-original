@@ -1,4 +1,6 @@
 import { ServiceVisitInfo } from "@/components/ServiceVisitInfo";
+import { ServiceKeyFacts, useCoreFaqs } from "@/components/ServiceKeyFacts";
+import { Link } from "react-router-dom";
 import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
@@ -27,7 +29,8 @@ const VO2Max = () => {
   const { addItem } = useCart();
   const { toast } = useToast();
   const { formatPrice } = useCurrencyFormat();
-  const vo2Faqs = t("servicePages.vo2Max.faqs", { returnObjects: true }) as { q: string; a: string }[];
+  const coreFaqs = useCoreFaqs("vo2");
+  const vo2Faqs = [...coreFaqs, ...(t("servicePages.vo2Max.faqs", { returnObjects: true }) as { q: string; a: string }[])];
 
   const handleAddToCart = () => {
     addItem({
@@ -49,7 +52,7 @@ const VO2Max = () => {
     <div className="min-h-screen bg-background">
       <ServicePageSEO slug="vo2-max" />
       <Navigation />
-      
+      <main id="main-content">
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-4xl">
           <div className="flex items-center gap-4 mb-6">
@@ -148,6 +151,8 @@ const VO2Max = () => {
           </Card>
         </div>
 
+        <div className="-mx-4"><ServiceKeyFacts service="vo2" /></div>
+
         <div className="max-w-4xl mx-auto mt-10">
           <h2 className="text-3xl font-bold mb-4 text-foreground">
             {t("servicePages.vo2Max.faqTitle")}
@@ -163,9 +168,9 @@ const VO2Max = () => {
 
           <p className="text-muted-foreground text-center">
             {t("servicePages.vo2Max.newToVo2")}{" "}
-            <a href="/guides/vo2-max" className="text-primary font-semibold underline">
+            <Link to="/guides/vo2-max" className="text-primary font-semibold underline">
               {t("servicePages.vo2Max.readGuide")}
-            </a>
+            </Link>
             .
           </p>
 
@@ -188,6 +193,7 @@ const VO2Max = () => {
       <ServiceVisitInfo service="vo2Max" />
       <ScrollToTop />
       <RelatedTools serviceSlug="vo2-max" />
+      </main>
       <Footer />
     </div>
   );

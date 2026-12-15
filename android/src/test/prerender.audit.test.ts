@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { sitemapPaths, validatePage, redirectMap, redirectStub, MAX_PRERENDER_PAGES } from "../../scripts/prerender-validation";
+import { sitemapPaths, validatePage, redirectMap, redirectStub, normalizeHomeLinks, openPlaceholders, MAX_PRERENDER_PAGES } from "../../scripts/prerender-validation";
 import { saveCookiePreferences } from "@/lib/cookiePreferences";
 
-const page = (path: string) => `<html><head><title>Test</title><meta name="description" content="Description"><link rel="canonical" href="https://valorform.com${path}">${["en", "de", "pl", "nl", "x-default"].map((lang) => `<link hreflang="${lang}">`).join("")}</head><body><div id="root"><h1>Test page</h1><p>Visible content</p></div></body></html>`;
+const page = (path: string) => { const og = `https://valorform.com/assets/og-${path.slice(1, 3)}-AbC_1-x.jpg`; return `<html><head><title>Test</title><meta name="description" content="Description"><meta property="og:image" content="${og}"><meta name="twitter:image" content="${og}"><script type="application/ld+json">{"@type": "LocalBusiness"}</script><script type="application/ld+json">{"@type":"BreadcrumbList"}</script><link rel="canonical" href="https://valorform.com${path}">${["en", "de", "pl", "nl", "x-default"].map((lang) => `<link hreflang="${lang}">`).join("")}</head><body><div id="root"><main><h1>Test page</h1><p>Visible content</p></main></div></body></html>`; };
 
 describe("uploaded SEO audit requirements", () => {
   it("shows the confirmed hours with appointment-only visits", () => {
@@ -98,7 +98,101 @@ describe("uploaded SEO audit requirements", () => {
       expect(visit.items.footballTraining.process).toContain("45");
       expect(visit.bookText).toContain("10");
       expect(visit.locationText).toContain("Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl");
-      expect(Object.keys(visit.items)).toHaveLength(15);
+      expect(Object.keys(visit.items)).toHaveLength(18);
     }
+  });
+
+  describe("Dec 15 instructions", () => {
+    const de = "/de/services/lactate-test";
+    it("requires one main landmark on every exported page", () => {
+      expect(() => validatePage(page(de).replace("<main>", "<div>").replace("</main>", "</div>"), de)).toThrow(/<main> landmark/);
+    });
+    it("requires this language's 1200x630 preview image as an absolute URL", () => {
+      expect(() => validatePage(page(de).replace(/og-de-/g, "og-en-"), de)).toThrow(/preview image/);
+      expect(() => validatePage(page(de).replace(/https:\/\/valorform\.com\/assets\/og/g, "/assets/og"), de)).toThrow(/preview image/);
+      expect(() => validatePage(page(de).replace(/assets\/og-de-AbC_1-x\.jpg/g, "icon-512.png"), de)).toThrow(/preview image/);
+    });
+    it("requires breadcrumbs on subpages but not on language homepages", () => {
+      const noCrumbs = (path: string) => page(path).replace('<script type="application/ld+json">{"@type":"BreadcrumbList"}</script>', "");
+      expect(() => validatePage(noCrumbs(de), de)).toThrow(/breadcrumb/);
+      expect(() => validatePage(noCrumbs("/de/"), "/de/")).not.toThrow();
+    });
+    it("allows exactly one business entity and no review ratings", () => {
+      expect(() => validatePage(page(de).replace("</head>", '<script type="application/ld+json">{"@type":"Organization"}</script></head>'), de)).toThrow(/one LocalBusiness/);
+      expect(() => validatePage(page(de).replace('{"@type": "LocalBusiness"}', "{}"), de)).toThrow(/one LocalBusiness/);
+      expect(() => validatePage(page(de).replace("</head>", '<script type="application/ld+json">{"@type":"AggregateRating"}</script></head>'), de)).toThrow(/review ratings/);
+    });
+    it("keeps one URL style in links: no trailing slash on pages, slash on language homepages", () => {
+      const withLink = (href: string) => page(de).replace("<p>", `<a href="${href}">x</a><p>`);
+      expect(() => validatePage(withLink("/de"), de)).toThrow(/URL style/);
+      expect(() => validatePage(withLink("/de/tools/"), de)).toThrow(/URL style/);
+      expect(() => validatePage(withLink("/de/tools"), de)).not.toThrow();
+      expect(() => validatePage(normalizeHomeLinks(withLink("/de")), de)).not.toThrow();
+      expect(normalizeHomeLinks('<a class="x" href="/pl#contact">')).toBe('<a class="x" href="/pl/#contact">');
+      expect(normalizeHomeLinks('<a href="/plans">')).toBe('<a href="/plans">');
+    });
+    it("reports marked placeholders that are visible on a page", () => {
+      expect(openPlaceholders("<p>Dauer: [DURATION]</p><script>x=[PRICE]</script>")).toEqual(["[DURATION]"]);
+      expect(openPlaceholders("<p>array[0] and [x]</p>")).toEqual([]);
+    });
+    it("lists only canonical URLs with lastmod in the sitemap, without priority or changefreq", () => {
+      const xml = readFileSync("public/sitemap.xml", "utf8");
+      const blocks = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
+      expect(blocks.length).toBeGreaterThan(200);
+      for (const block of blocks) {
+        expect(block).toMatch(/<loc>https:\/\/valorform\.com\/(en|de|pl|nl)\/[^<]*<\/loc>/);
+        expect(block).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+        expect(block).not.toMatch(/<priority>|<changefreq>/);
+      }
+      for (const slug of ["athletiktraining-fussball", "schnelligkeitstraining-fussball", "personal-trainer-fussball-muenchen", "contact"]) {
+        for (const lang of ["en", "de", "pl", "nl"]) expect(xml).toContain(`<loc>https://valorform.com/${lang}/${slug}</loc>`);
+      }
+    });
+    it("shows the same price in titles, descriptions and on the page", async () => {
+      const { SERVICE_FACTS } = await import("@/data/serviceFacts");
+      const { SERVICE_SEO_META } = await import("@/components/ServicePageSEO");
+      const pairs = [["lactate", "lactate", "lactate-test"], ["vo2", "vo2max", "vo2-max"], ["diagnostic", "perfDiag", "performance-diagnostic"]] as const;
+      for (const lang of ["en", "de", "pl", "nl"]) {
+        const seo = JSON.parse(readFileSync(`src/i18n/locales/${lang}.json`, "utf8")).seo;
+        for (const [fact, key, slug] of pairs) {
+          const price = SERVICE_FACTS[fact].price!;
+          expect(SERVICE_SEO_META[slug].price).toBe(price);
+          expect(seo[key].title).toContain(String(price));
+          expect(seo[key].description).toContain(String(price));
+        }
+        expect(seo.football.title).toContain(String(SERVICE_FACTS.football.priceFrom));
+      }
+      expect(readFileSync("src/pages/services/FootballTraining.tsx", "utf8")).toContain(`gbp: ${SERVICE_FACTS.football.priceFrom}, key: "solo"`);
+      expect(readFileSync("src/pages/services/LactateTest.tsx", "utf8")).toContain(`formatPrice(${SERVICE_FACTS.lactate.price})`);
+      expect(readFileSync("src/pages/services/VO2Max.tsx", "utf8")).toContain(`formatPrice(${SERVICE_FACTS.vo2.price})`);
+      expect(readFileSync("src/pages/services/PerformanceDiagnostic.tsx", "utf8")).toContain(`formatPrice(${SERVICE_FACTS.diagnostic.price})`);
+    });
+    it("keeps football sessions at 45 minutes and unconfirmed durations as marked placeholders", async () => {
+      const { SERVICE_FACTS } = await import("@/data/serviceFacts");
+      expect(SERVICE_FACTS.football.durationMinutes).toBe("45");
+      for (const lang of ["en", "de", "pl", "nl"]) {
+        const pages = JSON.parse(readFileSync(`src/i18n/locales/${lang}.json`, "utf8")).footballPages.pages;
+        for (const key of ["athletik", "speed", "trainer"]) expect(JSON.stringify(pages[key])).toContain("45");
+      }
+    });
+    it("computes calculator example tables with the calculator's own formula", async () => {
+      const { TOOLS, toolTableRows } = await import("@/lib/tools/registry");
+      for (const tool of TOOLS) {
+        const rows = toolTableRows(tool)!;
+        expect(rows.length).toBeGreaterThanOrEqual(4);
+      }
+      const cooper = toolTableRows(TOOLS.find((t) => t.slug === "vo2-max-calculator")!)!;
+      const at2400 = cooper.find((r) => r.input === 2400)!.results.find((r) => r.labelKey === "vo2Cooper")!;
+      expect(Number(at2400.value)).toBeCloseTo((2400 - 504.9) / 44.73, 1);
+    });
+    it("names one business entity with coordinates, hours and social links", () => {
+      const scripts = [...readFileSync("index.html", "utf8").matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+      expect(scripts.map((value) => value["@type"])).toEqual(["LocalBusiness"]);
+      const [business] = scripts;
+      expect(business.geo).toMatchObject({ latitude: 48.116, longitude: 11.717 });
+      expect(business.telephone).toBe("+491781705249");
+      expect(business.sameAs.length).toBeGreaterThanOrEqual(3);
+      expect(JSON.stringify(business)).not.toMatch(/aggregateRating|"review"/i);
+    });
   });
 });

@@ -69,7 +69,7 @@ const GymTraining = () => {
     <div className="min-h-screen bg-background">
       <ServicePageSEO slug="gym-training" />
       <Navigation />
-      
+      <main id="main-content">
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-4xl">
           <div className="flex items-center gap-4 mb-6">
@@ -236,6 +236,7 @@ const GymTraining = () => {
       <ServiceVisitInfo service="gymTraining" />
       <ScrollToTop />
       <RelatedTools serviceSlug="gym-training" />
+      </main>
       <Footer />
     </div>
   );

@@ -333,6 +333,7 @@ const Login = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
+      <main id="main-content">
       
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-md">
@@ -579,6 +580,7 @@ const Login = () => {
         </div>
       </div>
 
+      </main>
       <Footer />
     </div>
   );

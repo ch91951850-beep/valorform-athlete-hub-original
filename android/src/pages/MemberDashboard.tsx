@@ -54,7 +54,7 @@ const MemberDashboard = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
-      
+      <main id="main-content">
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-6xl">
           <div className="flex justify-between items-center mb-8">
@@ -255,6 +255,7 @@ const MemberDashboard = () => {
       </div>
 
       <ScrollToTop />
+      </main>
       <Footer />
     </div>
   );
