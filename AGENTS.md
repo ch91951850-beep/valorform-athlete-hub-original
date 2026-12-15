@@ -57,12 +57,12 @@
 - Checkout sends the visitor to the payment page in the same tab; never `window.open` after an await. Why: phones and Safari block it.
 - Checkout texts are translation keys in all four languages.
 - Currencies: generated `src/data/currencies.ts` + flag sprite (`scripts/generate-currency-flags.py`), read via `src/lib/currencies.ts`; short lists in `LOCALE_CURRENCY_CODES`, the rest behind "Other currency".
-- Site search reads `/search-index/<lang>.json`, written by the page export from visible page text (`public/search-index/` is the dev copy, `SEARCH_INDEX_SYNC=1`); never hand-edit it. Why: search must match the pages.
+- Site search reads `/search-index/<lang>.json`, written by the page export from visible page text (`public/search-index/` is the dev copy, `SEARCH_INDEX_SYNC=1`); never hand-edit it.
 - A purchase is recorded only when `checkPaidSession` (`_shared/paid-session.ts`) passes: session complete, payment received, live mode on a live key; delayed methods are recorded on `async_payment_succeeded`. Card checkouts request bank confirmation (3D Secure). Why: a completed checkout is not always a paid one.
 
 ## Booking
 - Only `create-booking` writes bookings (as `awaiting_payment`); the webhook's `confirmPaidBooking` confirms after `checkPaidSession`.
-- Offers: `src/lib/booking.ts` = `_shared/booking-offers.ts`; slot rules: `slotsForDay` = `validate_booking_slot` trigger.
+- Offers: `src/lib/booking.ts` = `_shared/booking-offers.ts`; slots: `slotsForDay` = `validate_booking_slot` trigger.
 - Booking email sender: only `_shared/booking-email-config.ts`.
 
 ## Third-party calls and loading

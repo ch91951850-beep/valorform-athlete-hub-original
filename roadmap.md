@@ -4,7 +4,7 @@
 - [x] Current account permissions unchanged, as requested; maintenance controls remain available only to existing administrators
 - [x] Real contact details (phone, inquiry@valorform.com, Haar-Ottendichl address) site-wide
 - [x] Booking page /book: guests and signed-in clients choose service → date + time slot → pay online (time reserved only once payment arrived); owner notified
-- [ ] Booking confirmation email to the client: waits on the Resend connection being linked again
+- [x] Booking confirmation email to the client: sent from booking@valorform.com through the reconnected Resend connection (accepted in a live check)
 - [ ] One real paid test booking on the published site (needs a real payment by Phil)
 - [ ] Performance Assessment flow: questionnaire → session → admin uploads PDF report → client emailed
 - [ ] Real service prices (waiting on Phil's price list)
