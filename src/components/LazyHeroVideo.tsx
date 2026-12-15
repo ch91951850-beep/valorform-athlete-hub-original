@@ -49,7 +49,7 @@ export function LazyHeroVideo() {
         <img
           src={heroBg}
           alt={t("auditSeo.athleteAlt")}
-          fetchPriority="high"
+          {...{ fetchpriority: "high" }}
           decoding="sync"
           width={1600}
           height={900}

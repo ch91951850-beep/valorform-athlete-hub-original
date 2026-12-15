@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef } from "react";
+import { useConnectAccount } from "@/hooks/useUserProfile";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -12,6 +13,7 @@ import { completeEmailVerification, initialAuthUrl, verificationRedirectUrl } fr
 
 const VerifyEmail = () => {
   const { t } = useTranslation();
+  useConnectAccount();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [status, setStatus] = useState<"loading" | "success" | "error" | "pending">("loading");

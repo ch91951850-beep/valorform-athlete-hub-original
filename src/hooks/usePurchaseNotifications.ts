@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { loadBackend } from "@/lib/backend";
 import { useUserProfile } from "@/hooks/useUserProfile";
 import { toast } from "sonner";
 
@@ -12,7 +12,12 @@ export const usePurchaseNotifications = () => {
     if (!user?.email) return;
     const email = user.email.toLowerCase();
 
-    const channel = supabase
+    let cancelled = false;
+    let stop = () => {};
+
+    void loadBackend().then((supabase) => {
+      if (cancelled) return;
+      const channel = supabase
       .channel(`purchase-notify-${user.id}`)
       .on(
         "postgres_changes",
@@ -34,7 +39,9 @@ export const usePurchaseNotifications = () => {
         }
       )
       .subscribe();
+      stop = () => { void supabase.removeChannel(channel); };
+    }).catch(() => {});
 
-    return () => { supabase.removeChannel(channel); };
+    return () => { cancelled = true; stop(); };
   }, [user?.id, user?.email]);
 };

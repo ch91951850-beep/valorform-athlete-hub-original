@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Badge } from "@/components/ui/badge";
 import { useTranslation } from "react-i18next";
-import { supabase } from "@/integrations/supabase/client";
+import { loadBackend } from "@/lib/backend";
 import { toast } from "@/hooks/use-toast";
 import { currentLocalePrefix } from "@/lib/locale";
 import { useUserProfile } from "@/hooks/useUserProfile";
@@ -74,6 +74,7 @@ export const SupportChat = () => {
         })),
     };
 
+    const supabase = await loadBackend();
     const { data, error } = await supabase.functions.invoke("support-chat", {
       body: payload,
     });

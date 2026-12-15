@@ -8,7 +8,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { useToast } from "@/hooks/use-toast";
-import { supabase } from "@/integrations/supabase/client";
+import { loadBackend } from "@/lib/backend";
 import { z } from "zod";
 import { useTranslation } from "react-i18next";
 
@@ -91,6 +91,7 @@ export const NewsletterPopover = () => {
     setIsLoading(true);
 
     try {
+      const supabase = await loadBackend();
       const { error: dbError } = await supabase
         .from("newsletter_subscribers")
         .insert({ email: validatedEmail, topics, language: i18n.language });

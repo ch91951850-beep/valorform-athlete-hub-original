@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useConnectAccount } from "@/hooks/useUserProfile";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -17,6 +18,7 @@ import { verificationRedirectUrl } from "@/lib/emailVerification";
 
 const Login = () => {
   const { t } = useTranslation();
+  useConnectAccount();
 
   // Validation schemas (messages localized)
   const emailSchema = z.string()
