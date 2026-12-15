@@ -39,6 +39,7 @@
 - `sitemap.xml` lists only canonical language URLs with `<lastmod>` (last saved content change), never `<priority>`/`<changefreq>`.
 - Appointment facts (duration, price) for key services live in `src/data/serviceFacts.ts`; unknown values render a marked placeholder such as `[DURATION]`, which the export reports. Prices in titles must equal the page price (tested). Why: the owner forbids invented facts.
 - Accordion answers are always mounted (hidden when closed) so FAQ text stays in the page source.
+- Code the export runs inside the page (`page.evaluate`) must not declare named functions or `const fn = () =>` in TypeScript; pass plain-JS source as a string, and verify export changes with `bunx tsx`, not `bun`. Why: tsx injects a `__name` helper that does not exist in the browser and the build failed.
 - Calculator example tables come from `toolTableRows` (the tool's own formula), never hand-typed numbers.
 
 ## Performance

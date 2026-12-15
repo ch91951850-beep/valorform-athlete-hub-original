@@ -21,6 +21,38 @@ function outputSize(dir: string): { files: number; bytes: number } {
   return { files, bytes };
 }
 
+// Plain JavaScript source run inside the page. It is a string on purpose: the build's
+// TypeScript runner adds helper calls to named functions that do not exist in the browser.
+const SEARCH_TEXT_SOURCE = String.raw`(function () {
+  function clean(text) { return text.replace(/\u00ad/g, "").replace(/\s+/g, " ").trim(); }
+  var main = document.querySelector("main");
+  var sections = [["", []]];
+  function visit(parent) {
+    parent.childNodes.forEach(function (child) {
+      if (child.nodeType === Node.TEXT_NODE) {
+        var text = clean(child.textContent || "");
+        var body = sections[sections.length - 1][1];
+        if (text && body[body.length - 1] !== text) body.push(text);
+      } else if (child.nodeType === Node.ELEMENT_NODE) {
+        var tag = child.tagName.toUpperCase();
+        if (/^(SCRIPT|STYLE|SVG|NOSCRIPT|TEMPLATE|H1)$/.test(tag)) return;
+        if (/^H[2-4]$/.test(tag)) {
+          var heading = clean(child.textContent || "");
+          if (heading) sections.push([heading, []]);
+        } else visit(child);
+      }
+    });
+  }
+  visit(main || document.body);
+  var h1 = document.querySelector("#root h1");
+  var meta = document.querySelector('meta[name="description"]');
+  return {
+    t: clean((h1 && h1.textContent) || document.title),
+    d: clean((meta && meta.getAttribute("content")) || ""),
+    s: sections.map(function (x) { return [x[0], x[1].join(" ")]; }).filter(function (x) { return x[0] || x[1]; }),
+  };
+})()`;
+
 async function main() {
   const dist = resolve(process.env.PRERENDER_DIST || "dist");
   const paths = sitemapPaths(readFileSync(join(dist, "sitemap.xml"), "utf8"));
@@ -58,33 +90,7 @@ async function main() {
       await page.waitForFunction((expected) => document.querySelector("#root h1") && document.querySelector('link[rel="canonical"]')?.getAttribute("href") === expected, { timeout: 20000 }, `${SITE}${path}`);
       if (errors.length) throw new Error(`${path}: ${errors.join("; ")}`);
       // Site search reads the same visible text: page heading, description and each section under its heading.
-      const searchEntry = await page.evaluate(() => {
-        const clean = (text: string) => text.replace(/\u00ad/g, "").replace(/\s+/g, " ").trim();
-        const main = document.querySelector("main");
-        const sections: Array<[string, string[]]> = [["", []]];
-        const visit = (parent: Node) => {
-          parent.childNodes.forEach((child) => {
-            if (child.nodeType === Node.TEXT_NODE) {
-              const text = clean(child.textContent || "");
-              const body = sections[sections.length - 1][1];
-              if (text && body[body.length - 1] !== text) body.push(text);
-            } else if (child.nodeType === Node.ELEMENT_NODE) {
-              const tag = (child as Element).tagName.toUpperCase();
-              if (/^(SCRIPT|STYLE|SVG|NOSCRIPT|TEMPLATE|H1)$/.test(tag)) return;
-              if (/^H[2-4]$/.test(tag)) {
-                const heading = clean(child.textContent || "");
-                if (heading) sections.push([heading, []]);
-              } else visit(child);
-            }
-          });
-        };
-        visit(main ?? document.body);
-        return {
-          t: clean(document.querySelector("#root h1")?.textContent || document.title),
-          d: clean(document.querySelector('meta[name="description"]')?.getAttribute("content") || ""),
-          s: sections.map(([h, body]) => [h, body.join(" ")] as [string, string]).filter(([h, body]) => h || body),
-        };
-      });
+      const searchEntry = await page.evaluate(SEARCH_TEXT_SOURCE) as { t: string; d: string; s: Array<[string, string]> };
       const [, lang, rest] = path.match(/^\/([a-z]{2})(\/.*)?$/) ?? [];
       if (lang) (searchIndex[lang] ??= []).push({ p: rest && rest !== "/" ? rest : "/", ...searchEntry });
       const rawHtml = await page.evaluate(() => {
