@@ -1,4 +1,7 @@
 # Roadmap
+- [x] Prepare localized maintenance video screen with honest unknown-progress states at /en/maintenance (also DE/PL/NL)
+- [x] Owner-controlled maintenance: real temporary-admin access verified; switching and reopening estimates tested with isolated browser responses; EN/DE/PL/NL visitor screens and anonymous denial passed without changing the live site's status
+- [x] Current account permissions unchanged, as requested; maintenance controls remain available only to existing administrators
 - [x] Real contact details (phone, inquiry@valorform.com, Haar-Ottendichl address) site-wide
 - [ ] Booking page: service → date + time slot → pay in chosen currency → confirmation email — BLOCKED: workspace out of Cloud credits (backend paused)
 - [ ] Performance Assessment flow: questionnaire → session → admin uploads PDF report → client emailed
