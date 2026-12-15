@@ -1,4 +1,5 @@
 import { ServiceVisitInfo } from "@/components/ServiceVisitInfo";
+import { SERVICE_PRICES } from "@/lib/stripePrices";
 import { ServiceKeyFacts, useCoreFaqs } from "@/components/ServiceKeyFacts";
 import { Link } from "react-router-dom";
 import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
@@ -40,7 +41,7 @@ const VO2Max = () => {
       duration: "Single Session",
       category: "service",
       quantity: 1,
-      priceId: "price_1THgvtCG0ladOQmH439cQNmB",
+      priceId: SERVICE_PRICES["vo2max-test"],
     });
     toast({
       title: t("common.addedToCart"),

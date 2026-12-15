@@ -15,7 +15,7 @@ import { Questionnaire } from "@/components/Questionnaire";
 import { useState } from "react";
 import { useCart } from "@/contexts/CartContext";
 import { toast } from "sonner";
-import { FOOTBALL_SESSION_PRICES, STRIPE_PRICES } from "@/lib/stripePrices";
+import { FOOTBALL_SESSION_PRICES, FOOTBALL_SESSION_EUR, STRIPE_PRICES } from "@/lib/stripePrices";
 import { useTranslation } from "react-i18next";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 import { ServiceFaq } from "@/components/ServiceFaq";
@@ -68,10 +68,10 @@ const FootballTraining = () => {
   };
 
   const sessionTypes = [
-    { name: t("servicePages.footballTraining.soloAthlete"), gbp: 65, key: "solo" },
-    { name: t("servicePages.footballTraining.dualForce"), gbp: 95, key: "dual" },
-    { name: t("servicePages.footballTraining.eliteTrio"), gbp: 120, key: "trio" },
-    { name: t("servicePages.footballTraining.strikerSpecial"), gbp: 85, key: "striker" },
+    { name: t("servicePages.footballTraining.soloAthlete"), gbp: FOOTBALL_SESSION_EUR.solo, key: "solo" },
+    { name: t("servicePages.footballTraining.dualForce"), gbp: FOOTBALL_SESSION_EUR.dual, key: "dual" },
+    { name: t("servicePages.footballTraining.eliteTrio"), gbp: FOOTBALL_SESSION_EUR.trio, key: "trio" },
+    { name: t("servicePages.footballTraining.strikerSpecial"), gbp: FOOTBALL_SESSION_EUR.striker, key: "striker" },
   ];
 
   return (

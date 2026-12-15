@@ -14,10 +14,10 @@ export const INTENDED_PRICE_AMOUNTS_EUR: Record<string, { amount: number; label:
   "price_1TjasLC9xg1C8LDYPJx21cPP": { amount: 6900, label: "Evaluation" },
 
   // ---- Football sessions (one-time) ----
-  "price_1Tj0FZC9xg1C8LDYvZa7ZZFp": { amount: 4000, label: "Football Solo" },
-  "price_1Tj0FZC9xg1C8LDYHcEfAk0P": { amount: 6000, label: "Football Dual" },
-  "price_1Tj0FaC9xg1C8LDYeGTIwStA": { amount: 7000, label: "Football Trio" },
-  "price_1Tj0FaC9xg1C8LDYGsVji7eK": { amount: 7500, label: "Football Striker" },
+  "price_1UmrKrC9xg1C8LDYO2a5n2L3": { amount: 6500, label: "Football Solo" },
+  "price_1UmrKwC9xg1C8LDYGt9KeVej": { amount: 9500, label: "Football Dual" },
+  "price_1UmrKxC9xg1C8LDYXOqbJML4": { amount: 12000, label: "Football Trio" },
+  "price_1UmrKyC9xg1C8LDY1t5oaEkE": { amount: 8500, label: "Football Striker" },
 
   // ---- One-month plans (one-time) ----
   "price_1Tj0FJC9xg1C8LDYsJYIwTic": { amount: 7500,  label: "Fitness 1-Pack • 1 Month" },

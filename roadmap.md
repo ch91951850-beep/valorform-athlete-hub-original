@@ -43,3 +43,11 @@
 - [ ] Waiting on Phil: appointment length for lactate test, performance diagnostic and personal training ([DURATION] shows on 16 pages)
 - [ ] Waiting on Phil: confirm "from 75 € per session" for personal training and the health-insurance answer
 - [ ] Not done: sign-in code still loads on every page (needs a larger change to how sign-in loads)
+
+## Dec 15 (later): flags, checkout, sign-in code, speed test
+- [x] English and German flag icons from the uploaded 3D flags file
+- [x] Checkout: payment opens in the same tab, location preselected, all texts in four languages
+- [x] Fat Analysis and Full Body Weight pointed at an outdated price and could not be paid; fixed
+- [x] Football sessions charge 65/95/120/85 EUR (Phil's choice: site prices are right)
+- [x] Sign-in code loads only when needed (stored sign-in, account pages, sign-up/chat/sign-out actions)
+- [ ] After the next publish: remove the four earlier football session prices (40/60/70/75 EUR) from the accepted list

@@ -40,7 +40,13 @@ export const ALLOWED_PRICE_IDS: ReadonlySet<string> = new Set([
   "price_1Tj0FYC9xg1C8LDYhUYB98j8",
   "price_1TjasLC9xg1C8LDYPJx21cPP",
 
-  // Football single sessions
+  // Football single sessions (65/95/120/85 EUR)
+  "price_1UmrKrC9xg1C8LDYO2a5n2L3",
+  "price_1UmrKwC9xg1C8LDYGt9KeVej",
+  "price_1UmrKxC9xg1C8LDYXOqbJML4",
+  "price_1UmrKyC9xg1C8LDY1t5oaEkE",
+  // Earlier football session prices (40/60/70/75 EUR): still sent by the
+  // published site until the next publish. Remove these four afterwards.
   "price_1Tj0FZC9xg1C8LDYvZa7ZZFp",
   "price_1Tj0FZC9xg1C8LDYHcEfAk0P",
   "price_1Tj0FaC9xg1C8LDYeGTIwStA",

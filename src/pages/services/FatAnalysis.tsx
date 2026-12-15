@@ -1,4 +1,5 @@
 import { ServiceVisitInfo } from "@/components/ServiceVisitInfo";
+import { SERVICE_PRICES } from "@/lib/stripePrices";
 import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
 import { FatAnalysisPillars } from "@/components/FatAnalysisPillars";
 import { Navigation } from "@/components/Navigation";
@@ -37,7 +38,7 @@ const FatAnalysis = () => {
       duration: "Single Session",
       category: "service",
       quantity: 1,
-      priceId: "price_1TgVFGCG0ladOQmH6uCBRPTZ",
+      priceId: SERVICE_PRICES["fat-analysis"],
     });
     toast.success(t("common.addedToCart"));
   };
