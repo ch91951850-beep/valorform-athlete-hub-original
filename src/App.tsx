@@ -24,6 +24,7 @@ import { useAnalytics } from "@/hooks/useAnalytics";
 // Route-based code splitting — every non-Index page becomes its own chunk.
 // The chat bubble is not needed for first paint; load it after the page.
 const SupportChat = lazy(() => import("@/components/SupportChat").then((m) => ({ default: m.SupportChat })));
+const Maintenance = lazy(() => import("./pages/Maintenance"));
 const ViewPlans = lazy(() => import("./pages/ViewPlans"));
 const Reviews = lazy(() => import("./pages/Reviews"));
 const ReviewRedirect = lazy(() => import("./pages/ReviewRedirect"));
@@ -102,6 +103,12 @@ const PurchaseNotificationBridge = () => {
   return null;
 };
 
+const VisitorExtras = () => {
+  const { pathname } = useLocation();
+  if (pathname === "/maintenance") return null;
+  return <><Suspense fallback={null}><SupportChat /></Suspense><CookieConsent /></>;
+};
+
 // Locale prefix (/en, /de, /pl, /nl) becomes the router basename so every
 // in-app link keeps the active locale and deep links stay valid.
 const localePrefix = currentLocalePrefix();
@@ -114,7 +121,6 @@ const App = () => (
         <TooltipProvider>
           <Toaster />
           <Sonner />
-          <Suspense fallback={null}><SupportChat /></Suspense>
           <PurchaseNotificationBridge />
           <BrowserRouter basename={localeBasename}>
             <ScrollToTopOnRouteChange />
@@ -123,6 +129,7 @@ const App = () => (
               <Suspense fallback={null}>
                 <Routes>
                   <Route path="/" element={<Index />} />
+                  <Route path="/maintenance" element={<Maintenance />} />
                   <Route path="/view-plans" element={<ViewPlans />} />
                   <Route path="/elite-athletes" element={<Navigate to="/categories/elite-athletes" replace />} />
                   <Route path="/normal-people" element={<Navigate to="/categories/normal-people" replace />} />
@@ -316,7 +323,7 @@ const App = () => (
                 </Routes>
               </Suspense>
             </ErrorBoundary>
-            <CookieConsent />
+            <VisitorExtras />
           </BrowserRouter>
         </TooltipProvider>
       </CartProvider>

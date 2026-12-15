@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Prepare localized maintenance video screen with honest unknown-progress states at /en/maintenance (also DE/PL/NL)
+- [ ] Activate automatic maintenance gating and real progress updates — Phil chose deployment-reported progress; waiting on which deployment system to connect
 - [x] Real contact details (phone, inquiry@valorform.com, Haar-Ottendichl address) site-wide
 - [ ] Booking page: service → date + time slot → pay in chosen currency → confirmation email — BLOCKED: workspace out of Cloud credits (backend paused)
 - [ ] Performance Assessment flow: questionnaire → session → admin uploads PDF report → client emailed
