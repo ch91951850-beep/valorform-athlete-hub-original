@@ -16,6 +16,9 @@ export function dateLocale(lang: Lang): string {
 // Session type labels (booking emails)
 export const sessionTypeLabels: Record<Lang, Record<string, string>> = {
   en: {
+    evaluation: "Performance Assessment",
+    fat_analysis: "Fat Analysis",
+    full_body_weight: "Full Body Weight",
     gym_training: "Gym Training",
     nutrition: "Nutrition Consultation",
     psychology: "Psychology Session",
@@ -25,6 +28,9 @@ export const sessionTypeLabels: Record<Lang, Record<string, string>> = {
     vo2_max: "VO2 Max Test",
   },
   de: {
+    evaluation: "Leistungsbewertung",
+    fat_analysis: "Fettanalyse",
+    full_body_weight: "Gesamtkörpergewicht",
     gym_training: "Gym-Training",
     nutrition: "Ernährungsberatung",
     psychology: "Psychologie-Sitzung",
@@ -34,6 +40,9 @@ export const sessionTypeLabels: Record<Lang, Record<string, string>> = {
     vo2_max: "VO2-Max-Test",
   },
   nl: {
+    evaluation: "Evaluatie",
+    fat_analysis: "Vetanalyse",
+    full_body_weight: "Lichaamsgewicht",
     gym_training: "Gymtraining",
     nutrition: "Voedingsadvies",
     psychology: "Psychologiesessie",
@@ -43,6 +52,9 @@ export const sessionTypeLabels: Record<Lang, Record<string, string>> = {
     vo2_max: "VO2-Max-test",
   },
   pl: {
+    evaluation: "Ocena",
+    fat_analysis: "Analiza tkanki tłuszczowej",
+    full_body_weight: "Masa całego ciała",
     gym_training: "Trening na siłowni",
     nutrition: "Konsultacja żywieniowa",
     psychology: "Sesja psychologiczna",

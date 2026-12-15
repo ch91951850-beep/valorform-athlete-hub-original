@@ -1837,6 +1837,42 @@
     <lastmod>2026-12-15</lastmod>
   </url>
   <url>
+    <loc>https://valorform.com/en/book</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/en/book" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/de/book" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/pl/book" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/nl/book" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/en/book" />
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://valorform.com/de/book</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/en/book" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/de/book" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/pl/book" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/nl/book" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/en/book" />
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://valorform.com/pl/book</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/en/book" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/de/book" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/pl/book" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/nl/book" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/en/book" />
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://valorform.com/nl/book</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/en/book" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/de/book" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://valorform.com/pl/book" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://valorform.com/nl/book" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valorform.com/en/book" />
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
     <loc>https://valorform.com/en/blog</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://valorform.com/en/blog" />
     <xhtml:link rel="alternate" hreflang="de" href="https://valorform.com/de/blog" />

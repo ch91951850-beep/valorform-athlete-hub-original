@@ -8,7 +8,6 @@ import { Calendar, Clock, TrendingUp, User, FileText, Settings } from "lucide-re
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useUserProfile } from "@/hooks/useUserProfile";
-import { SessionBooking } from "@/components/SessionBooking";
 import { MyBookings } from "@/components/MyBookings";
 import { MyPurchases } from "@/components/MyPurchases";
 import { MyPaymentFailures } from "@/components/MyPaymentFailures";
@@ -143,11 +142,9 @@ const MemberDashboard = () => {
                 <p className="text-muted-foreground mb-4">
                   {t("dashboard.bookNewSessionDesc") || "Schedule your next training session with our expert coaches."}
                 </p>
-                <SessionBooking trigger={
-                  <Button className="w-full">
-                    {t("dashboard.bookNewSession")}
-                  </Button>
-                } />
+                <Button asChild className="w-full">
+                  <Link to="/book">{t("dashboard.bookNewSession")}</Link>
+                </Button>
               </CardContent>
             </Card>
 

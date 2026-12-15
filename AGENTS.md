@@ -56,9 +56,14 @@
 - Price ids live only in `src/lib/stripePrices.ts` (mirrored in `_shared/price-allowlist.ts` and `_shared/intended-prices.ts`); pages never hard-code one, and a shown amount must equal the intended amount (tested). Why: stale ids broke two services and football charged less than shown.
 - Checkout sends the visitor to the payment page in the same tab; never `window.open` after an await. Why: phones and Safari block it.
 - Checkout texts are translation keys in all four languages.
-- Currencies come from the generated table `src/data/currencies.ts` (symbol, fallback rate, flag position in `src/assets/flags/currency-flags.webp`; regenerate both with `scripts/generate-currency-flags.py`), read through `src/lib/currencies.ts`; each language's short list is `LOCALE_CURRENCY_CODES`, everything else sits behind "Other currency". Why: one source for menu, symbols and rates.
-- Site search reads `/search-index/<lang>.json`, written by the page export from the visible text of every exported page; `public/search-index/` is the copy for the dev server (refresh with `SEARCH_INDEX_SYNC=1` on an export). Never hand-edit it or build a separate keyword list. Why: search must match what pages actually say.
+- Currencies: generated `src/data/currencies.ts` + flag sprite (`scripts/generate-currency-flags.py`), read via `src/lib/currencies.ts`; short lists in `LOCALE_CURRENCY_CODES`, the rest behind "Other currency". Why: one source.
+- Site search reads `/search-index/<lang>.json`, written by the page export from visible page text (`public/search-index/` is the dev copy, `SEARCH_INDEX_SYNC=1`); never hand-edit it. Why: search must match the pages.
 - A purchase is recorded only when `checkPaidSession` (`_shared/paid-session.ts`) passes: session complete, payment received, live mode on a live key; delayed methods are recorded on `async_payment_succeeded`. Card checkouts request bank confirmation (3D Secure). Why: a completed checkout is not always a paid one.
+
+## Booking
+- Bookings are written only by `create-booking` (holds the time as `awaiting_payment`, opens Stripe); the webhook's `confirmPaidBooking` confirms after `checkPaidSession`. Why: reserved only once paid.
+- Offers/price ids: `src/lib/booking.ts` = `_shared/booking-offers.ts`; slot rules: `slotsForDay` = trigger `validate_booking_slot` (`booking.test.ts`).
+- Booking sender address only in `_shared/booking-email-config.ts`.
 
 ## Third-party calls and loading
 - Browsers never call an exchange-rate provider: rates come from the `exchange-rates` backend function (stored once a day in `exchange_rate_cache`) and are requested only when a price is shown in a non-euro currency (`requestRates` in `useCurrencyFormat`). Why: no outside call on page load.

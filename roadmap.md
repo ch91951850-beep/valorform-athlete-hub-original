@@ -3,7 +3,9 @@
 - [x] Owner-controlled maintenance: real temporary-admin access verified; switching and reopening estimates tested with isolated browser responses; EN/DE/PL/NL visitor screens and anonymous denial passed without changing the live site's status
 - [x] Current account permissions unchanged, as requested; maintenance controls remain available only to existing administrators
 - [x] Real contact details (phone, inquiry@valorform.com, Haar-Ottendichl address) site-wide
-- [ ] Booking page: service → date + time slot → pay in chosen currency → confirmation email — BLOCKED: workspace out of Cloud credits (backend paused)
+- [x] Booking page /book: guests and signed-in clients choose service → date + time slot → pay online (time reserved only once payment arrived); owner notified
+- [ ] Booking confirmation email to the client: waits on the Resend connection being linked again
+- [ ] One real paid test booking on the published site (needs a real payment by Phil)
 - [ ] Performance Assessment flow: questionnaire → session → admin uploads PDF report → client emailed
 - [ ] Real service prices (waiting on Phil's price list)
 - [ ] Deploy new build to valorform.com (Phil uploads to Plesk host, incl. .htaccess)

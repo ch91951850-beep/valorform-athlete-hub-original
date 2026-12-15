@@ -3,6 +3,7 @@
 // triggered server-side so it works even if the user closes the success tab.
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { checkPaidSession, isLiveStripeKey } from "../_shared/paid-session.ts";
+import { confirmPaidBooking } from "../_shared/booking-email.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0?target=denonext";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 
@@ -452,6 +453,13 @@ async function handleCheckoutCompleted(
       message: `not recorded: ${paid.reason}`,
     });
     return;
+  }
+
+  // A paid booking keeps its time from here on; its own failure never blocks the purchase record.
+  try {
+    await confirmPaidBooking(supabase, session);
+  } catch (e) {
+    log("Booking confirmation failed", { err: e instanceof Error ? e.name : "unknown" });
   }
 
   const email = (session.customer_details?.email || session.customer_email || "").toLowerCase();

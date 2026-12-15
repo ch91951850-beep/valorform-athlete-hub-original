@@ -9,7 +9,7 @@ import { ChevronLeft, ChevronRight, Calendar as CalendarIcon, Clock } from "luci
 
 interface BookingWithProfile {
   id: string;
-  user_id: string;
+  user_id: string | null;
   session_type: string;
   session_date: string;
   session_time: string;
@@ -27,6 +27,9 @@ const sessionTypeLabels: Record<string, string> = {
   football_training: "Football",
   lactate_test: "Lactate",
   vo2_max: "VO2 Max",
+  evaluation: "Assessment",
+  fat_analysis: "Fat Analysis",
+  full_body_weight: "Body Weight",
 };
 
 const statusColors: Record<string, string> = {

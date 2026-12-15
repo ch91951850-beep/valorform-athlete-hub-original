@@ -16,6 +16,9 @@ export function dateLocale(lang: Lang): string {
 // Session type labels (booking emails)
 export const sessionTypeLabels: Record<Lang, Record<string, string>> = {
   en: {
+    evaluation: "Performance Assessment",
+    fat_analysis: "Fat Analysis",
+    full_body_weight: "Full Body Weight",
     gym_training: "Gym Training",
     nutrition: "Nutrition Consultation",
     psychology: "Psychology Session",
@@ -25,6 +28,9 @@ export const sessionTypeLabels: Record<Lang, Record<string, string>> = {
     vo2_max: "VO2 Max Test",
   },
   de: {
+    evaluation: "Leistungsbewertung",
+    fat_analysis: "Fettanalyse",
+    full_body_weight: "Gesamtkörpergewicht",
     gym_training: "Gym-Training",
     nutrition: "Ernährungsberatung",
     psychology: "Psychologie-Sitzung",
@@ -34,6 +40,9 @@ export const sessionTypeLabels: Record<Lang, Record<string, string>> = {
     vo2_max: "VO2-Max-Test",
   },
   nl: {
+    evaluation: "Evaluatie",
+    fat_analysis: "Vetanalyse",
+    full_body_weight: "Lichaamsgewicht",
     gym_training: "Gymtraining",
     nutrition: "Voedingsadvies",
     psychology: "Psychologiesessie",
@@ -43,6 +52,9 @@ export const sessionTypeLabels: Record<Lang, Record<string, string>> = {
     vo2_max: "VO2-Max-test",
   },
   pl: {
+    evaluation: "Ocena",
+    fat_analysis: "Analiza tkanki tłuszczowej",
+    full_body_weight: "Masa całego ciała",
     gym_training: "Trening na siłowni",
     nutrition: "Konsultacja żywieniowa",
     psychology: "Sesja psychologiczna",
@@ -290,7 +302,7 @@ export const orderConfirmation: Record<Lang, {
     cols: { item: "Item", qty: "Qty", price: "Price", total: "Total" },
     nextTitle: "What's next?",
     nextBody: "We'll be in touch within 24 hours to schedule your first session and get you started on your training journey.",
-    contact: "If you have any questions, contact us directly under support@valorform.com.",
+    contact: "If you have any questions, contact us directly under inquiry@valorform.com.",
     rights: "All rights reserved.",
     adminSubject: (who) => `New purchase from ${who} — Valorform`,
   },
@@ -350,7 +362,7 @@ export const refund: Record<Lang, {
     cancelTitle: "Your subscription has been cancelled",
     refundIntro: (a) => `We've processed your refund of <strong>${a}</strong>. Funds typically arrive in 5–10 business days, depending on your bank.`,
     cancelIntro: "Your Valorform subscription has been cancelled. You won't be charged again. Any remaining time on your current period will still apply.",
-    questions: "If you have any questions, just contact our team under support@valorform.com.",
+    questions: "If you have any questions, just contact our team under inquiry@valorform.com.",
     tagline: "Built on Science. Driven by You",
     rights: "All rights reserved",
   },

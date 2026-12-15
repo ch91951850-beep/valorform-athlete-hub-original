@@ -60,7 +60,10 @@ import { AdminCalendarView } from "@/components/AdminCalendarView";
 
 interface BookingWithProfile {
   id: string;
-  user_id: string;
+  user_id: string | null;
+  guest_name?: string | null;
+  guest_email?: string | null;
+  guest_phone?: string | null;
   session_type: string;
   session_date: string;
   session_time: string;
@@ -79,6 +82,9 @@ const sessionTypeLabels: Record<string, string> = {
   football_training: "Football Training",
   lactate_test: "Lactate Test",
   vo2_max: "VO2 Max",
+  evaluation: "Performance Assessment",
+  fat_analysis: "Fat Analysis",
+  full_body_weight: "Full Body Weight",
 };
 
 const statusColors: Record<string, string> = {
@@ -141,7 +147,7 @@ const AdminDashboard = () => {
       if (bookingsError) throw bookingsError;
 
       // Fetch user profiles for each booking
-      const userIds = [...new Set(bookingsData?.map(b => b.user_id) || [])];
+      const userIds = [...new Set((bookingsData?.map(b => b.user_id) || []).filter(Boolean))] as string[];
       const { data: profilesData } = await supabase
         .from("profiles")
         .select("user_id, full_name")
@@ -152,7 +158,7 @@ const AdminDashboard = () => {
         const profile = profilesData?.find(p => p.user_id === booking.user_id);
         return {
           ...booking,
-          user_name: profile?.full_name || "Unknown",
+          user_name: booking.guest_name || profile?.full_name || "Unknown",
         };
       }) || [];
 
@@ -463,6 +469,12 @@ const AdminDashboard = () => {
                             <TableRow key={booking.id}>
                               <TableCell className="font-medium">
                                 {booking.user_name}
+                                {booking.guest_email && (
+                                  <span className="block text-xs font-normal text-muted-foreground">{booking.guest_email}</span>
+                                )}
+                                {booking.guest_phone && (
+                                  <span className="block text-xs font-normal text-muted-foreground">{booking.guest_phone}</span>
+                                )}
                               </TableCell>
                               <TableCell>
                                 {sessionTypeLabels[booking.session_type] || booking.session_type}

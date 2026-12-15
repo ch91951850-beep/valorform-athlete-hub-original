@@ -31,6 +31,9 @@ const sessionTypeLabels: Record<string, string> = {
   football_training: "booking.footballTraining",
   lactate_test: "booking.lactateTest",
   vo2_max: "booking.vo2Max",
+  evaluation: "services.evaluation",
+  fat_analysis: "services.fatAnalysis",
+  full_body_weight: "services.fullBodyWeight",
 };
 
 const statusColors: Record<string, string> = {
@@ -65,12 +68,16 @@ export const MyBookings = () => {
           (payload) => {
             console.log('Booking change received:', payload);
             if (payload.eventType === 'INSERT') {
+              if ((payload.new as Booking).status === 'awaiting_payment') return;
               setBookings(prev => [...prev, payload.new as Booking].sort(
                 (a, b) => new Date(a.session_date).getTime() - new Date(b.session_date).getTime()
               ));
             } else if (payload.eventType === 'UPDATE') {
-              setBookings(prev => 
-                prev.map(b => b.id === payload.new.id ? payload.new as Booking : b)
+              // A paid booking appears here the moment its payment arrives.
+              setBookings(prev =>
+                prev.some(b => b.id === payload.new.id)
+                  ? prev.map(b => b.id === payload.new.id ? payload.new as Booking : b)
+                  : (payload.new as Booking).status === 'awaiting_payment' ? prev : [...prev, payload.new as Booking]
               );
               // Show toast notification for status changes
               const newBooking = payload.new as Booking;
@@ -98,6 +105,8 @@ export const MyBookings = () => {
         .from("session_bookings")
         .select("*")
         .eq("user_id", user?.id)
+        // A time held during payment is not an appointment yet.
+        .neq("status", "awaiting_payment")
         .order("session_date", { ascending: true });
 
       if (error) throw error;

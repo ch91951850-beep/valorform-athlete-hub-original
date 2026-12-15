@@ -3,6 +3,8 @@ project_id = "xlsfqlezabkohyqoutac"
 [functions]
   [functions.auth-email-hook]
     verify_jwt = false
+  [functions.exchange-rates]
+    verify_jwt = false
   [functions.create-payment]
     verify_jwt = false
   [functions.handle-email-suppression]
@@ -14,8 +16,6 @@ project_id = "xlsfqlezabkohyqoutac"
   [functions.process-email-queue]
     verify_jwt = true
   [functions.send-booking-confirmation]
-    verify_jwt = true
-  [functions.send-booking-notification]
     verify_jwt = true
   [functions.send-newsletter-confirmation]
     verify_jwt = true

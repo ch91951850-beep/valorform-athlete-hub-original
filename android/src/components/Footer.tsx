@@ -32,6 +32,7 @@ export const Footer = () => {
               <Link to="/" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.home')}</Link>
               <Link to="/areas-of-expertise" className="text-muted-foreground hover:text-primary transition-colors">{t('nav.whatAreWeDoing')}</Link>
               <Link to="/view-plans" className="text-muted-foreground hover:text-primary transition-colors">{t('nav.viewPlans')}</Link>
+              <Link to="/book" className="text-muted-foreground hover:text-primary transition-colors">{t('bookPage.navLabel')}</Link>
               <Link to="/about" className="text-muted-foreground hover:text-primary transition-colors">{t('about.breadcrumb')}</Link>
               <Link to="/categories/normal-people" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.fitnessEnthusiastPlans')}</Link>
               <Link to="/categories/elite-athletes" className="text-muted-foreground hover:text-primary transition-colors">{t('footer.eliteAthletePlans')}</Link>

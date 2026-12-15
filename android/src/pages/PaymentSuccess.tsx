@@ -222,6 +222,15 @@ const PaymentSuccess = () => {
     return () => { cancelled = true; };
   }, [finalizationState, searchParams, i18n.language, t]);
 
+  // Set by the booking payment page: the appointment this payment reserved.
+  const bookedMatch = /^(\d{4}-\d{2}-\d{2})T(\d{2}:00)$/.exec(searchParams.get("booked") || "");
+  const bookedSlot = bookedMatch && {
+    date: new Date(`${bookedMatch[1]}T12:00:00Z`).toLocaleDateString(i18n.language, {
+      weekday: "long", year: "numeric", month: "long", day: "numeric", timeZone: "UTC",
+    }),
+    time: bookedMatch[2],
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
@@ -244,6 +253,12 @@ const PaymentSuccess = () => {
             {t("paymentSuccess.thankYou")}
             {emailSent ? ` ${t("paymentSuccess.emailSent")}` : "."}
           </p>
+
+          {finalizationState === "confirmed" && bookedSlot && (
+            <p className="text-lg font-semibold text-foreground mb-8">
+              {t("bookPage.paid", { date: bookedSlot.date, time: bookedSlot.time })}
+            </p>
+          )}
 
           {orderItems.length > 0 && (
             <Card className="bg-card border-border mb-8 text-left">

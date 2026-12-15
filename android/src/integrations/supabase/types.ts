@@ -691,40 +691,58 @@ export type Database = {
       session_bookings: {
         Row: {
           created_at: string
+          guest_email: string | null
+          guest_name: string | null
+          guest_phone: string | null
           id: string
           language: string
           notes: string | null
+          offer_key: string | null
+          paid_at: string | null
           session_date: string
           session_time: string
           session_type: string
           status: string
+          stripe_session_id: string | null
           updated_at: string
-          user_id: string
+          user_id: string | null
         }
         ComputedFields: never
         Insert: {
           created_at?: string
+          guest_email?: string | null
+          guest_name?: string | null
+          guest_phone?: string | null
           id?: string
           language?: string
           notes?: string | null
+          offer_key?: string | null
+          paid_at?: string | null
           session_date: string
           session_time: string
           session_type: string
           status?: string
+          stripe_session_id?: string | null
           updated_at?: string
-          user_id: string
+          user_id?: string | null
         }
         Update: {
           created_at?: string
+          guest_email?: string | null
+          guest_name?: string | null
+          guest_phone?: string | null
           id?: string
           language?: string
           notes?: string | null
+          offer_key?: string | null
+          paid_at?: string | null
           session_date?: string
           session_time?: string
           session_type?: string
           status?: string
+          stripe_session_id?: string | null
           updated_at?: string
-          user_id?: string
+          user_id?: string | null
         }
         Relationships: []
       }
@@ -904,6 +922,12 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      booked_slots: {
+        Args: { _date: string }
+        Returns: {
+          slot: string
+        }[]
+      }
       delete_email: {
         Args: { message_id: number; queue_name: string }
         Returns: boolean

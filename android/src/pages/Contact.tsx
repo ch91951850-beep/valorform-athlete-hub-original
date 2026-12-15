@@ -98,6 +98,9 @@ export default function Contact() {
             <ol className="list-decimal pl-5 text-muted-foreground leading-relaxed space-y-2">
               {bookingSteps.map((step) => <li key={step}>{step}</li>)}
             </ol>
+            <Button asChild className="mt-4">
+              <Link to="/book">{t("bookPage.navLabel")}</Link>
+            </Button>
           </section>
 
           <section className="mt-8">

@@ -78,6 +78,7 @@ const LocalLanding = lazy(() => import("./pages/LocalLanding"));
 const FootballLanding = lazy(() => import("./pages/FootballLanding"));
 const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
+const Book = lazy(() => import("./pages/Book"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
 const SiteMapPage = lazy(() => import("./pages/SiteMapPage"));
@@ -295,6 +296,7 @@ const App = () => (
                   <Route path="/schnelligkeitstraining-fussball" element={<FootballLanding page="speed" />} />
                   <Route path="/personal-trainer-fussball-muenchen" element={<FootballLanding page="trainer" />} />
                   <Route path="/contact" element={<Contact />} />
+                  <Route path="/book" element={<Book />} />
                   <Route path="/blog" element={<Blog />} />
                   <Route path="/blog/:slug" element={<BlogPost />} />
                   <Route path="/sitemap" element={<SiteMapPage />} />

@@ -17,8 +17,6 @@ project_id = "xlsfqlezabkohyqoutac"
     verify_jwt = true
   [functions.send-booking-confirmation]
     verify_jwt = true
-  [functions.send-booking-notification]
-    verify_jwt = true
   [functions.send-newsletter-confirmation]
     verify_jwt = true
   [functions.send-order-confirmation]

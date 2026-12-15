@@ -26,6 +26,7 @@ const GROUPS: Group[] = [
       { to: "/reviews", labelKey: "htmlSitemap.labels.reviews" },
       { to: "/blog", labelKey: "htmlSitemap.labels.blog" },
       { to: "/contact", labelKey: "contactPage.navLabel" },
+      { to: "/book", labelKey: "bookPage.navLabel" },
     ],
   },
   {

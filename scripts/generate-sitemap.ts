@@ -113,6 +113,7 @@ const entries: SitemapEntry[] = [
   { path: "/personal-trainer-fussball-muenchen" },
   { path: "/about" },
   { path: "/contact" },
+  { path: "/book" },
   { path: "/blog" },
   { path: "/sitemap" },
 
