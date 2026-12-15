@@ -27,7 +27,7 @@ describe("SupportChat language session stability", () => {
 
   it("locks chat welcome + quick-reply labels to the language active when opened", async () => {
     render(<SupportChat />);
-    fireEvent.click(screen.getByRole("button", { name: /open ai support/i }));
+    fireEvent.click(screen.getByRole("button", { name: /supportchat openen/i }));
 
     await waitFor(() =>
       expect(screen.getByText(/Hoi, ik ben de AI-assistent van Valorform/i)).toBeInTheDocument()

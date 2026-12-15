@@ -18,16 +18,16 @@ describe("search result lengths", () => {
     expect(out.endsWith("…")).toBe(true);
   });
 
-  it("keeps whole sentences in a long description and stays within 160 characters", () => {
+  it("keeps whole sentences in a long description and stays within 155 characters", () => {
     const long = "Compare training plans for football, athletic and fitness coaching in Munich. Prices are shown in your currency. Every plan includes regular check-ins with your coach and a review.";
     const out = fitDescription(long);
-    expect(out.length).toBeLessThanOrEqual(160);
+    expect(out.length).toBeLessThanOrEqual(155);
     expect(out).toBe("Compare training plans for football, athletic and fitness coaching in Munich. Prices are shown in your currency.");
   });
 
   it("cuts a single long sentence at a word", () => {
     const out = fitDescription("word ".repeat(60));
-    expect(out.length).toBeLessThanOrEqual(160);
+    expect(out.length).toBeLessThanOrEqual(155);
     expect(out.endsWith("…")).toBe(true);
   });
 });

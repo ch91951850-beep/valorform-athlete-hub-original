@@ -67,7 +67,7 @@ export const DurationSelectionDialog = ({
               <button
                 key={option.duration}
                 onClick={() => setSelectedIndex(index)}
-                className={`w-full p-4 rounded-lg border-2 transition-all text-left flex items-center justify-between ${
+                className={`w-full p-4 rounded-lg border-2 transition text-left flex items-center justify-between ${
                   selectedIndex === index
                     ? "border-primary bg-primary/10"
                     : "border-border hover:border-primary/50 bg-background/50"

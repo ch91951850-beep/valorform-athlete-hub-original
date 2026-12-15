@@ -73,7 +73,7 @@ export const CurrencyOptions = ({ lang, selected, onSelect }: Props) => {
       onClick={() => onSelect(c.code)}
       aria-label={name ? `${c.code} – ${name}` : c.code}
       aria-pressed={selected === c.code}
-      className={`flex w-full items-center gap-2 px-3 py-2 rounded-lg text-left transition-all hover:bg-primary/10 text-sm font-medium ${
+      className={`flex w-full items-center gap-2 px-3 py-2 rounded-lg text-left transition hover:bg-primary/10 text-sm font-medium ${
         selected === c.code ? "ring-2 ring-inset ring-primary bg-primary/5 text-primary" : "text-foreground"
       }`}
     >
@@ -119,7 +119,7 @@ export const CurrencyOptions = ({ lang, selected, onSelect }: Props) => {
       <button
         type="button"
         onClick={() => setShowAll(true)}
-        className="flex items-center justify-between gap-2 px-3 py-2 mt-1 rounded-lg border border-border text-sm font-medium text-foreground transition-all hover:bg-primary/10"
+        className="flex items-center justify-between gap-2 px-3 py-2 mt-1 rounded-lg border border-border text-sm font-medium text-foreground transition hover:bg-primary/10"
       >
         {t("currency.other")}
         <ChevronRight className="h-4 w-4" aria-hidden="true" />

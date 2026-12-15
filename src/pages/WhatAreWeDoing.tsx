@@ -88,7 +88,7 @@ const WhatAreWeDoing = () => {
           {/* SEO pillar sections — semantic H2s with primary target keywords */}
           <section aria-label="Core pillars" className="grid md:grid-cols-2 gap-6 mb-12">
             <Link to="/services/gym-training" className="block">
-              <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 h-full">
+              <Card className="bg-card/50 border-border/30 hover:border-primary transition duration-300 h-full">
                 <CardContent className="p-6">
                   <h2 className="text-2xl font-bold mb-3 text-primary">{t("whatWeDo.pillars.personal.title")}</h2>
                   <p className="text-sm text-muted-foreground">{t("whatWeDo.pillars.personal.desc")}</p>
@@ -96,7 +96,7 @@ const WhatAreWeDoing = () => {
               </Card>
             </Link>
             <Link to="/categories/athletic-training" className="block">
-              <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 h-full">
+              <Card className="bg-card/50 border-border/30 hover:border-primary transition duration-300 h-full">
                 <CardContent className="p-6">
                   <h2 className="text-2xl font-bold mb-3 text-primary">{t("whatWeDo.pillars.athletic.title")}</h2>
                   <p className="text-sm text-muted-foreground">{t("whatWeDo.pillars.athletic.desc")}</p>
@@ -104,7 +104,7 @@ const WhatAreWeDoing = () => {
               </Card>
             </Link>
             <Link to="/services/football-training" className="block">
-              <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 h-full">
+              <Card className="bg-card/50 border-border/30 hover:border-primary transition duration-300 h-full">
                 <CardContent className="p-6">
                   <h2 className="text-2xl font-bold mb-3 text-primary">{t("whatWeDo.pillars.football.title")}</h2>
                   <p className="text-sm text-muted-foreground">{t("whatWeDo.pillars.football.desc")}</p>
@@ -112,7 +112,7 @@ const WhatAreWeDoing = () => {
               </Card>
             </Link>
             <Link to="/services/nutrition" className="block">
-              <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 h-full">
+              <Card className="bg-card/50 border-border/30 hover:border-primary transition duration-300 h-full">
                 <CardContent className="p-6">
                   <h2 className="text-2xl font-bold mb-3 text-primary">{t("whatWeDo.pillars.nutrition.title")}</h2>
                   <p className="text-sm text-muted-foreground">{t("whatWeDo.pillars.nutrition.desc")}</p>
@@ -125,7 +125,7 @@ const WhatAreWeDoing = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {services.map((service) => (
               <Link key={service.path} to={service.path} onClick={() => window.scrollTo(0, 0)}>
-                <Card className="bg-card/50 border-border/30 hover:border-primary transition-all duration-300 group h-full">
+                <Card className="bg-card/50 border-border/30 hover:border-primary transition duration-300 group h-full">
                   <CardContent className="p-6">
                     <div
                       className="w-14 h-14 rounded-xl border border-white/10 flex items-center justify-center mb-4"

@@ -2,8 +2,10 @@ import { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { ChevronUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useTranslation } from "react-i18next";
 
 export const ScrollToTop = () => {
+  const { t } = useTranslation();
   const [isVisible, setIsVisible] = useState(false);
   const { pathname } = useLocation();
 
@@ -39,7 +41,7 @@ export const ScrollToTop = () => {
       onClick={scrollToTop}
       size="icon"
       className="fixed bottom-24 right-6 z-40 shadow-accent-glow"
-      aria-label="Scroll to top"
+      aria-label={t("a11y.scrollToTop")}
     >
       <ChevronUp className="h-5 w-5" />
     </Button>

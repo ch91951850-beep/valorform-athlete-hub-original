@@ -28,7 +28,7 @@ export default function Maintenance({ status = null }: { status?: MaintenanceSta
       void video.current?.play().catch(() => setPlaying(false));
     }
   }, []);
-  return <main className="min-h-screen bg-background text-foreground flex items-center justify-center px-4 py-10">
+  return <main id="main-content" className="min-h-screen bg-background text-foreground flex items-center justify-center px-4 py-10">
     <Helmet><title>Valorform — {text.progress}</title><meta name="robots" content="noindex, nofollow" /></Helmet>
     <section className="w-full max-w-3xl space-y-6 text-center">
       <p className="text-primary font-semibold tracking-widest uppercase">Valorform</p>

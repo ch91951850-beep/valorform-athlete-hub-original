@@ -196,7 +196,7 @@ const EliteAthletesCategory = () => {
         <p className="text-muted-foreground mb-6">{pack.desc}</p>
         <ul className="space-y-2 text-sm text-muted-foreground mb-6">
           {pack.features.map((f, i) => (
-            <li key={i} className="flex items-start"><span className="text-primary mr-2">✓</span><span>{f}</span></li>
+            <li key={i} className="flex items-start"><span className="text-primary mr-2" aria-hidden="true">✓</span><span>{f}</span></li>
           ))}
         </ul>
         {renderPriceList(pricesArr)}

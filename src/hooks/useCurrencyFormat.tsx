@@ -4,17 +4,65 @@ import { FALLBACK_RATES, currencyInfo, formatCurrencyAmount, getCurrencyOverride
 
 type ExchangeRates = Record<string, number>;
 
-// Cache exchange rates globally to avoid refetching
+// Live rates come from our own backend function (refreshed once a day there) and are
+// requested only when a page actually shows a price in a currency other than the euro.
+const RATES_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/exchange-rates`;
+const STORAGE_KEY = "valorform_rates_v1";
+const DAY_MS = 24 * 60 * 60 * 1000;
+
 let cachedRates: ExchangeRates | null = null;
-let lastFetchTime: number = 0;
-const CACHE_DURATION = 3600000; // 1 hour
+let inflight: Promise<void> | null = null;
+const listeners = new Set<() => void>();
+
+export function mergeRates(live: unknown): ExchangeRates {
+  // Every listed currency keeps its fallback unless the live value is usable.
+  const rates: ExchangeRates = { ...FALLBACK_RATES };
+  for (const [code, value] of Object.entries((live as Record<string, unknown>) ?? {})) {
+    if (isKnownCurrency(code) && typeof value === "number" && Number.isFinite(value) && value > 0) rates[code] = value;
+  }
+  rates.EUR = 1;
+  return rates;
+}
+
+function readStoredRates(): ExchangeRates | null {
+  try {
+    const stored = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || "null");
+    if (stored && typeof stored.at === "number" && Date.now() - stored.at < DAY_MS) return mergeRates(stored.rates);
+  } catch { /* storage unavailable or damaged: fetch instead */ }
+  return null;
+}
+
+/** Starts one rates request per visit, at most once a day per browser. Safe to call repeatedly. */
+export function requestRates(): void {
+  if (typeof window === "undefined" || cachedRates || inflight) return;
+  const stored = readStoredRates();
+  if (stored) {
+    cachedRates = stored;
+    queueMicrotask(() => listeners.forEach((notify) => notify()));
+    return;
+  }
+  inflight = fetch(RATES_URL)
+    .then((response) => {
+      if (!response.ok) throw new Error(`rates ${response.status}`);
+      return response.json();
+    })
+    .then((data) => {
+      cachedRates = mergeRates(data?.rates);
+      try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ at: Date.now(), rates: data?.rates })); } catch { /* storage unavailable */ }
+      listeners.forEach((notify) => notify());
+    })
+    .catch((error) => {
+      // Built-in rates stay in use; try again on the next visit.
+      console.warn("Exchange rates unavailable, using built-in rates.", error);
+    });
+}
 
 export const useCurrencyFormat = () => {
   const { t, i18n } = useTranslation();
   const [exchangeRates, setExchangeRates] = useState<ExchangeRates>(
     cachedRates || FALLBACK_RATES
   );
-  const [isLoading, setIsLoading] = useState(!cachedRates);
+  const [isLoading, setIsLoading] = useState(false);
   const [currencyOverride, setCurrencyOverride] = useState<string | null>(
     getCurrencyOverride(i18n.language)
   );
@@ -32,53 +80,13 @@ export const useCurrencyFormat = () => {
   }, [i18n.language]);
 
   useEffect(() => {
-    const fetchRates = async () => {
-      if (cachedRates && Date.now() - lastFetchTime < CACHE_DURATION) {
-        setExchangeRates(cachedRates);
-        setIsLoading(false);
-        return;
-      }
-
-      try {
-        const response = await fetch(
-          "https://api.exchangerate-api.com/v4/latest/EUR"
-        );
-        if (!response.ok) throw new Error("Failed to fetch exchange rates");
-        const data = await response.json();
-        // Every listed currency keeps its fallback unless the live value is usable.
-        const rates: ExchangeRates = { ...FALLBACK_RATES };
-        for (const [code, value] of Object.entries(data?.rates ?? {})) {
-          if (isKnownCurrency(code) && typeof value === "number" && Number.isFinite(value) && value > 0) rates[code] = value;
-        }
-        rates.EUR = 1;
-        cachedRates = rates;
-        lastFetchTime = Date.now();
-        setExchangeRates(rates);
-      } catch (error) {
-        console.error("Error fetching exchange rates:", error);
-      } finally {
-        setIsLoading(false);
-      }
+    const update = () => {
+      if (cachedRates) setExchangeRates(cachedRates);
+      setIsLoading(false);
     };
-
-    // Defer the network request out of the critical path — fallback rates
-    // render immediately, and live rates hydrate once the browser is idle.
-    // This removes exchangerate-api.com from the LCP dependency tree.
-    const w = window as unknown as {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
-    };
-    let idleId: number | undefined;
-    let timeoutId: number | undefined;
-    if (w.requestIdleCallback) {
-      idleId = w.requestIdleCallback(() => { void fetchRates(); }, { timeout: 3000 });
-    } else {
-      timeoutId = window.setTimeout(() => { void fetchRates(); }, 1500);
-    }
-    return () => {
-      if (idleId !== undefined && w.cancelIdleCallback) w.cancelIdleCallback(idleId);
-      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
-    };
+    listeners.add(update);
+    update();
+    return () => { listeners.delete(update); };
   }, []);
 
   const getCurrencyCode = useCallback((): string => {
@@ -93,6 +101,7 @@ export const useCurrencyFormat = () => {
 
   const getExchangeRate = useCallback((): number => {
     const code = getCurrencyCode();
+    if (code !== "EUR") requestRates();
     return exchangeRates[code] ?? FALLBACK_RATES[code] ?? 1;
   }, [getCurrencyCode, exchangeRates]);
 

@@ -11,7 +11,7 @@ const Terms = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title={`${t("terms.title")} | Valorform`}
+        title={`${t("terms.title")} | ${t("auditSeo.legalSuffix")}`}
         description={t("auditSeo.termsDescription")}
         path="/terms"
       />

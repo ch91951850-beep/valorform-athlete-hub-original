@@ -61,19 +61,19 @@ export const WelcomePopup = () => {
           size="icon"
           onClick={handleClose}
           aria-label="Close welcome dialog"
-          className={`absolute top-3 right-3 z-10 rounded-full bg-background/80 hover:bg-background transition-all duration-300 ${
+          className={`absolute top-3 right-3 z-10 rounded-full bg-background/80 hover:bg-background transition duration-300 ${
             showContent && !isClosing ? "opacity-100 scale-100" : "opacity-0 scale-75"
           }`}
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </Button>
 
-        <div className={`relative bg-gradient-to-br from-primary/20 to-background p-12 text-center transition-all duration-300 ${
+        <div className={`relative bg-gradient-to-br from-primary/20 to-background p-12 text-center transition duration-300 ${
           isClosing ? "opacity-0 scale-95" : "opacity-100 scale-100"
         }`}>
           {/* Animated Football */}
           <div 
-            className={`relative mb-6 transition-all duration-700 ease-out ${
+            className={`relative mb-6 transition duration-700 ease-out ${
               showContent && !isClosing ? "opacity-100 scale-100" : "opacity-0 scale-50"
             }`}
           >
@@ -93,21 +93,21 @@ export const WelcomePopup = () => {
           
           {/* Greeting */}
           <h2 
-            className={`text-3xl font-bold text-foreground mb-4 transition-all duration-500 delay-200 ${
+            className={`text-3xl font-bold text-foreground mb-4 transition duration-500 delay-200 ${
               showContent && !isClosing ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
           >
             Welcome to Valorform! ⚽
           </h2>
           <p 
-            className={`text-lg text-muted-foreground mb-4 transition-all duration-500 delay-300 ${
+            className={`text-lg text-muted-foreground mb-4 transition duration-500 delay-300 ${
               showContent && !isClosing ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
           >
             Ready to transform your performance?
           </p>
           <p 
-            className={`text-sm text-muted-foreground italic transition-all duration-500 delay-500 ${
+            className={`text-sm text-muted-foreground italic transition duration-500 delay-500 ${
               showContent && !isClosing ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
           >

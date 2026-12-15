@@ -3,6 +3,8 @@ project_id = "xlsfqlezabkohyqoutac"
 [functions]
   [functions.auth-email-hook]
     verify_jwt = false
+  [functions.exchange-rates]
+    verify_jwt = false
   [functions.create-payment]
     verify_jwt = false
   [functions.handle-email-suppression]

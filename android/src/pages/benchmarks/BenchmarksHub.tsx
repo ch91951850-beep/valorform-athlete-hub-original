@@ -25,6 +25,8 @@ export default function BenchmarksHub() {
         name: t(`benchmarks.items.${b.slug}.name`),
         description: t(`benchmarks.items.${b.slug}.tagline`),
         url: `${SITE}/benchmarks/${b.slug}`,
+        license: "https://creativecommons.org/licenses/by/4.0/",
+        isAccessibleForFree: true,
       })),
     },
     {
@@ -47,7 +49,7 @@ export default function BenchmarksHub() {
       />
       <Navigation />
 
-      <main className="pt-32 pb-20 px-4">
+      <main id="main-content" className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-6xl">
           <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground mb-6">
             <ol className="flex flex-wrap items-center gap-2">

@@ -21,7 +21,7 @@ interface Message {
 }
 
 export const SupportChat = () => {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { user } = useUserProfile();
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -147,7 +147,7 @@ export const SupportChat = () => {
           onClick={() => setIsOpen(true)}
           className="fixed bottom-6 right-6 h-14 w-14 rounded-full shadow-accent-glow hover:scale-110 transition-transform z-50"
           size="icon"
-          aria-label="Open AI Support"
+          aria-label={t("a11y.openChat")}
         >
           <MessageCircle className="h-6 w-6" />
         </Button>
@@ -170,7 +170,7 @@ export const SupportChat = () => {
               size="icon"
               onClick={handleClose}
               className="text-primary-foreground hover:bg-primary-foreground/20"
-              aria-label="Close"
+              aria-label={t("a11y.closeChat")}
             >
               <X className="h-5 w-5" />
             </Button>
@@ -255,7 +255,7 @@ export const SupportChat = () => {
                   size="icon"
                   className="shadow-accent-glow"
                   disabled={isTyping || !inputValue.trim()}
-                  aria-label="Send"
+                  aria-label={t("a11y.sendMessage")}
                 >
                   <Send className="h-4 w-4" />
                 </Button>

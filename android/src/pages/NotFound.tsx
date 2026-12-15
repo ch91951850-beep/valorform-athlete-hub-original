@@ -20,7 +20,7 @@ const NotFound = () => {
         <meta name="description" content="The page you're looking for doesn't exist. Explore our personal training, athletic performance, nutrition and football training services." />
       </Helmet>
       <Navigation />
-      <main className="flex-1 flex items-center justify-center px-4 pt-32 pb-20">
+      <main id="main-content" className="flex-1 flex items-center justify-center px-4 pt-32 pb-20">
         <div className="text-center max-w-2xl">
           <p className="text-7xl md:text-9xl font-bold text-primary mb-4">404</p>
           <h1 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">

@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "13.0.5"
   }
   public: {
     Tables: {
@@ -24,6 +24,7 @@ export type Database = {
           status: string | null
           template_name: string | null
         }
+        ComputedFields: never
         Insert: {
           alerted_at?: string
           error_message?: string | null
@@ -55,6 +56,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -87,6 +89,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -115,6 +118,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -131,6 +135,25 @@ export type Database = {
         }
         Relationships: []
       }
+      exchange_rate_cache: {
+        Row: {
+          fetched_at: string
+          id: number
+          rates: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          fetched_at?: string
+          id?: number
+          rates: NonNullable<Json>
+        }
+        Update: {
+          fetched_at?: string
+          id?: number
+          rates?: NonNullable<Json>
+        }
+        Relationships: []
+      }
       expiration_reminders: {
         Row: {
           created_at: string
@@ -140,6 +163,7 @@ export type Database = {
           sent_at: string | null
           user_email: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -185,6 +209,7 @@ export type Database = {
           tip_title: string
           topic: string
         }
+        ComputedFields: never
         Insert: {
           bounced_at?: string | null
           clicked_at?: string | null
@@ -245,6 +270,7 @@ export type Database = {
           unsubscribed_at: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -289,6 +315,7 @@ export type Database = {
           stripe_subscription_id: string | null
           user_email: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_cents?: number | null
           created_at?: string
@@ -336,6 +363,7 @@ export type Database = {
           to_months: number | null
           to_price_id: string | null
         }
+        ComputedFields: never
         Insert: {
           admin_user_id?: string | null
           applies_at_period_end?: boolean | null
@@ -380,6 +408,7 @@ export type Database = {
           live_currency: string | null
           price_id: string
         }
+        ComputedFields: never
         Insert: {
           acknowledged?: boolean
           acknowledged_at?: string | null
@@ -414,6 +443,7 @@ export type Database = {
           event_type: string
           processed_at: string
         }
+        ComputedFields: never
         Insert: {
           event_id: string
           event_type: string
@@ -437,6 +467,7 @@ export type Database = {
           user_id: string
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -473,6 +504,7 @@ export type Database = {
           stripe_event_id: string | null
           stripe_session_id: string | null
         }
+        ComputedFields: never
         Insert: {
           context?: Json | null
           created_at?: string
@@ -540,6 +572,7 @@ export type Database = {
           user_email: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_cents: number
           billing_mode: string
@@ -621,7 +654,7 @@ export type Database = {
       security_events: {
         Row: {
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           event_type: string
           id: string
           ip_hash: string | null
@@ -630,9 +663,10 @@ export type Database = {
           user_agent: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           event_type: string
           id?: string
           ip_hash?: string | null
@@ -643,7 +677,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           event_type?: string
           id?: string
           ip_hash?: string | null
@@ -667,6 +701,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -693,6 +728,28 @@ export type Database = {
         }
         Relationships: []
       }
+      site_maintenance: {
+        Row: {
+          enabled: boolean
+          expected_ready_at: string | null
+          id: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          enabled?: boolean
+          expected_ready_at?: string | null
+          id?: number
+          updated_at?: string
+        }
+        Update: {
+          enabled?: boolean
+          expected_ready_at?: string | null
+          id?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       stripe_pm_snapshots: {
         Row: {
           alert_sent: boolean | null
@@ -700,16 +757,17 @@ export type Database = {
           diff: Json | null
           id: string
           mode: string
-          snapshot: Json
+          snapshot: NonNullable<Json>
           source: string
         }
+        ComputedFields: never
         Insert: {
           alert_sent?: boolean | null
           created_at?: string
           diff?: Json | null
           id?: string
           mode: string
-          snapshot: Json
+          snapshot: NonNullable<Json>
           source: string
         }
         Update: {
@@ -718,7 +776,7 @@ export type Database = {
           diff?: Json | null
           id?: string
           mode?: string
-          snapshot?: Json
+          snapshot?: NonNullable<Json>
           source?: string
         }
         Relationships: []
@@ -731,6 +789,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -754,6 +813,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -780,6 +840,7 @@ export type Database = {
           source: string
           stage: string
         }
+        ComputedFields: never
         Insert: {
           alert_sent?: boolean
           context?: Json | null
@@ -815,6 +876,7 @@ export type Database = {
           result: string
           stripe_event_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_user_id?: string | null
           created_at?: string
@@ -846,12 +908,18 @@ export type Database = {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
       }
-      email_queue_dispatch: { Args: never; Returns: undefined }
+      email_queue_dispatch: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
       }
-      generate_purchase_display_id: { Args: never; Returns: string }
+      generate_purchase_display_id: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       get_email_by_username: { Args: { _username: string }; Returns: string }
       has_role: {
         Args: {

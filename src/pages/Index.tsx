@@ -30,15 +30,12 @@ import logo from "@/assets/logo-watermark.webp";
 import heroBg from "@/assets/hero-bg.webp";
 import { LazyHeroVideo } from "@/components/LazyHeroVideo";
 
-import { Questionnaire } from "@/components/Questionnaire";
-import { ContactForm } from "@/components/ContactForm";
 import { WelcomePopup } from "@/components/WelcomePopup";
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { SEO } from "@/components/SEO";
 import { AvailabilityBadges } from "@/components/AvailabilityBadges";
 import { GoalSelector } from "@/components/GoalSelector";
-import { Testimonials } from "@/components/Testimonials";
 import { FootballAmateurLinks } from "@/components/FootballAmateurLinks";
 import { SeoLongform } from "@/components/SeoLongform";
 import iconMission from "@/assets/icons/who-mission.webp";
@@ -46,6 +43,10 @@ import iconTeam from "@/assets/icons/who-team.webp";
 import iconResults from "@/assets/icons/who-results.webp";
 import iconScience from "@/assets/icons/who-science.webp";
 import iconPsychology from "@/assets/icons/who-psychology.webp";
+
+// Below-the-fold form and the questionnaire window download after the first view.
+const ContactForm = lazy(() => import("@/components/ContactForm").then((m) => ({ default: m.ContactForm })));
+const Questionnaire = lazy(() => import("@/components/Questionnaire").then((m) => ({ default: m.Questionnaire })));
 
 const Index = () => {
   const [questionnaireOpen, setQuestionnaireOpen] = useState(false);
@@ -210,7 +211,7 @@ const Index = () => {
             ].map((item) => (
               <Card
                 key={item.key}
-                className={`group bg-gradient-to-br from-card via-card/80 ${item.card} border-border/30 transition-all duration-500 hover:shadow-xl hover:-translate-y-1 overflow-hidden relative`}
+                className={`group bg-gradient-to-br from-card via-card/80 ${item.card} border-border/30 transition duration-500 hover:shadow-xl hover:-translate-y-1 overflow-hidden relative`}
               >
                 <div className={`absolute inset-0 bg-gradient-to-br ${item.glow} to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
                 <div className={`absolute top-0 left-0 w-full h-1 bg-gradient-to-r ${item.bar}`} />
@@ -498,15 +499,13 @@ const Index = () => {
 
       <FootballAmateurLinks />
 
-      {/* Testimonials — placeholder cards; replace via i18n once final copy lands */}
-      <Testimonials />
 
       {/* FAQs Section */}
       <section className="py-20 px-4 bg-[hsl(0,0%,8%)]">
         <div className="container mx-auto max-w-4xl">
           <div className="text-center mb-4">
             <div className="flex items-center justify-center gap-3 mb-4">
-              <span className="text-4xl">🤔</span>
+              <span className="text-4xl" aria-hidden="true">🤔</span>
               <h2 className="text-4xl md:text-5xl font-bold text-foreground">{t('faq.title')}</h2>
             </div>
             <p className="text-muted-foreground text-lg">{t('faq.description')}</p>
@@ -553,12 +552,12 @@ const Index = () => {
       <section className="py-20 px-4 bg-card-gradient">
         <div className="container mx-auto max-w-3xl">
           <div className="flex items-center justify-center gap-3 mb-12">
-            <span className="text-4xl">📡</span>
+            <span className="text-4xl" aria-hidden="true">📡</span>
             <h2 className="text-4xl md:text-5xl font-bold text-foreground">{t('contact.title')}</h2>
           </div>
           <Card className="bg-card border-border">
             <CardContent className="p-8">
-              <ContactForm showCategorySelection={true} />
+              <Suspense fallback={<div className="min-h-[420px]" />}><ContactForm showCategorySelection={true} /></Suspense>
             </CardContent>
           </Card>
         </div>
@@ -601,7 +600,7 @@ const Index = () => {
 
       <SeoLongform ns="home" />
 
-      <Questionnaire open={questionnaireOpen} onOpenChange={setQuestionnaireOpen} />
+      {questionnaireOpen && <Suspense fallback={null}><Questionnaire open={questionnaireOpen} onOpenChange={setQuestionnaireOpen} /></Suspense>}
       <ScrollToTop />
       </main>
       <Footer />

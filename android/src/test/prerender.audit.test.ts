@@ -66,7 +66,7 @@ describe("uploaded SEO audit requirements", () => {
     }
   });
 
-  it("rejects titles over 60 and descriptions over 160 characters", () => {
+  it("rejects titles over 60 and descriptions over 155 characters", () => {
     expect(() => validatePage(page("/de/tools").replace("<title>Test</title>", `<title>${"a".repeat(61)}</title>`), "/de/tools")).toThrow(/title longer/);
     expect(() => validatePage(page("/en/view-plans").replace('content="Description"', `content="${"a".repeat(161)}"`), "/en/view-plans")).toThrow(/description longer/);
   });
@@ -85,7 +85,7 @@ describe("uploaded SEO audit requirements", () => {
     expect(map["/"]).toBeUndefined();
     const stub = redirectStub("/de/categories/normal-people");
     expect(stub).toContain('<link rel="canonical" href="https://valorform.com/de/categories/normal-people">');
-    expect(stub).toContain('http-equiv="refresh" content="0; url=/de/categories/normal-people"');
+    expect(stub).not.toMatch(/http-equiv="refresh"/i);
     expect(stub).toContain("location.search + location.hash");
     expect(() => redirectStub("https://evil.example/")).toThrow();
     const sitemap = readFileSync("public/sitemap.xml", "utf8");
@@ -193,10 +193,58 @@ describe("uploaded SEO audit requirements", () => {
       const scripts = [...readFileSync("index.html", "utf8").matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
       expect(scripts.map((value) => value["@type"])).toEqual(["LocalBusiness"]);
       const [business] = scripts;
-      expect(business.geo).toMatchObject({ latitude: 48.116, longitude: 11.717 });
+      expect(business.geo).toMatchObject({ latitude: 48.13205, longitude: 11.73691 });
       expect(business.telephone).toBe("+491781705249");
       expect(business.sameAs.length).toBeGreaterThanOrEqual(3);
       expect(JSON.stringify(business)).not.toMatch(/aggregateRating|"review"/i);
     });
+  });
+});
+
+describe("per-page loading hints", () => {
+  const head = '<head><link rel="preload" as="image" href="/assets/hero-bg-abc.webp" type="image/webp"><link rel="preload" as="font" type="font/woff2" href="/assets/roboto-latin-wght-normal-x.woff2" crossorigin></head>';
+  const assets = ["de-Abc123.js", "pl-Zz9_-a.js", "roboto-latin-ext-wght-normal-Q1.woff2"];
+  it("preloads the page's language file", async () => {
+    const { tuneHead } = await import("../../scripts/prerender-validation");
+    expect(tuneHead(head, "/de/services/vo2-max", assets)).toContain('<link rel="modulepreload" href="/assets/de-Abc123.js">');
+  });
+  it("keeps the hero preload on language homepages only", async () => {
+    const { tuneHead } = await import("../../scripts/prerender-validation");
+    expect(tuneHead(head, "/de/", assets)).toContain("hero-bg-abc.webp");
+    expect(tuneHead(head, "/de/contact", assets)).not.toContain("hero-bg-abc.webp");
+  });
+  it("preloads the Latin Extended font on Polish pages only", async () => {
+    const { tuneHead } = await import("../../scripts/prerender-validation");
+    expect(tuneHead(head, "/pl/", assets)).toContain("roboto-latin-ext-wght-normal-Q1.woff2");
+    expect(tuneHead(head, "/de/", assets)).not.toContain("latin-ext");
+  });
+});
+
+describe("links and hreflang point at real pages", () => {
+  const real = new Set(["/de/", "/en/", "/de/view-plans", "/en/view-plans"]);
+  const redirects = { "/view-plans": "/en/view-plans", "/de/normal-people": "/de/categories/normal-people" };
+  it("rejects links to forwarding addresses and to the bare address", async () => {
+    const { linkProblems } = await import("../../scripts/prerender-validation");
+    expect(linkProblems('<a href="/de/view-plans">x</a><a href="/de/#who-are-we">y</a>', "/de/", real, redirects)).toEqual([]);
+    expect(linkProblems('<a href="/view-plans">x</a>', "/de/", real, redirects)).toHaveLength(1);
+    expect(linkProblems('<a href="/de/normal-people">x</a>', "/de/", real, redirects)).toHaveLength(1);
+    expect(linkProblems('<a href="/#who-are-we">x</a>', "/de/", real, redirects)).toHaveLength(1);
+  });
+  it("rejects hreflang addresses that are not exported pages", async () => {
+    const { linkProblems } = await import("../../scripts/prerender-validation");
+    expect(linkProblems('<link rel="alternate" hreflang="x-default" href="https://valorform.com/en/">', "/de/", real, redirects)).toEqual([]);
+    expect(linkProblems('<link rel="alternate" hreflang="x-default" href="https://valorform.com/">', "/de/", real, redirects)).toHaveLength(1);
+  });
+  it("forwarding stubs use no meta refresh", async () => {
+    const { redirectStub } = await import("../../scripts/prerender-validation");
+    expect(redirectStub("/en/view-plans")).not.toMatch(/http-equiv="refresh"/i);
+  });
+});
+
+describe("article links keep the visitor's language", () => {
+  it("prefixes internal links and leaves prefixed, external and anchor links alone", async () => {
+    const { localizeArticleLinks } = await import("@/lib/blog");
+    const html = '<a href="/services/vo2-max">a</a><a href="/de/tools">b</a><a href="https://example.com/x">c</a><a href="#top">d</a>';
+    expect(localizeArticleLinks(html, "pl")).toBe('<a href="/pl/services/vo2-max">a</a><a href="/de/tools">b</a><a href="https://example.com/x">c</a><a href="#top">d</a>');
   });
 });

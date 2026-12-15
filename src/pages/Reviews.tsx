@@ -95,12 +95,12 @@ const Reviews = () => {
               <CardContent className="p-8 md:p-12">
                 <div className="grid md:grid-cols-2 gap-8 items-center">
                   <div className="space-y-6">
-                    <Quote className="h-12 w-12 text-primary/40" />
+                    <Quote className="h-12 w-12 text-primary/40" aria-hidden="true" />
                     <p className="text-xl md:text-2xl text-foreground leading-relaxed animate-fade-in">
                       "{currentStudy.quote}"
                     </p>
                     <div className="pt-4 border-t border-border/50">
-                      <h2 className="text-2xl font-bold text-foreground">{currentStudy.name}</h2>
+                      <p className="text-2xl font-bold text-foreground">{currentStudy.name}</p>
                       <p className="text-primary font-medium">{currentStudy.role}</p>
                       <p className="text-muted-foreground text-sm mt-1">{t("reviews.programDuration")}: {currentStudy.duration}</p>
                     </div>
@@ -129,7 +129,7 @@ const Reviews = () => {
                 size="icon"
                 onClick={goToPrevious}
                 aria-label={t("reviewsAndFaq.reviews.previousCaseStudy")}
-                className="pointer-events-auto rounded-full bg-background/80 backdrop-blur-sm border-border hover:bg-primary hover:text-primary-foreground transition-all"
+                className="pointer-events-auto rounded-full bg-background/80 backdrop-blur-sm border-border hover:bg-primary hover:text-primary-foreground transition"
               >
                 <ChevronLeft className="h-5 w-5" aria-hidden="true" />
               </Button>
@@ -138,20 +138,20 @@ const Reviews = () => {
                 size="icon"
                 onClick={goToNext}
                 aria-label={t("reviewsAndFaq.reviews.nextCaseStudy")}
-                className="pointer-events-auto rounded-full bg-background/80 backdrop-blur-sm border-border hover:bg-primary hover:text-primary-foreground transition-all"
+                className="pointer-events-auto rounded-full bg-background/80 backdrop-blur-sm border-border hover:bg-primary hover:text-primary-foreground transition"
               >
                 <ChevronRight className="h-5 w-5" aria-hidden="true" />
               </Button>
             </div>
 
-            <div className="flex justify-center gap-2 mt-6" role="tablist" aria-label={t("reviewsAndFaq.reviews.pagination")}>
+            <div className="flex justify-center gap-2 mt-6" role="group" aria-label={t("reviewsAndFaq.reviews.pagination")}>
               {caseStudies.map((_, idx) => (
                 <button
                   key={idx}
                   onClick={() => setCurrentIndex(idx)}
                   aria-label={t("reviewsAndFaq.reviews.goToCaseStudy", { n: idx + 1 })}
                   aria-current={idx === currentIndex ? "true" : undefined}
-                  className={`h-2 rounded-full transition-all duration-300 ${
+                  className={`h-2 rounded-full transition-colors duration-300 ${
                     idx === currentIndex
                       ? "w-8 bg-primary"
                       : "w-2 bg-muted-foreground/30 hover:bg-muted-foreground/50"
@@ -161,31 +161,49 @@ const Reviews = () => {
             </div>
           </div>
 
+          {/* Every story as readable text, not only the one the carousel currently shows. */}
+          <section className="mb-20" aria-labelledby="all-case-studies">
+            <h2 id="all-case-studies" className="text-3xl md:text-4xl font-bold text-foreground mb-8 text-center">{t("reviewsAndFaq.reviews.allTitle")}</h2>
+            <div className="grid gap-6 md:grid-cols-2">
+              {caseStudies.map((study) => (
+                <Card key={study.name} className="bg-card border-border">
+                  <CardContent className="p-6">
+                    <h3 className="text-xl font-bold text-foreground">{study.name}</h3>
+                    <p className="text-primary font-medium">{study.role}</p>
+                    <p className="text-muted-foreground text-sm mt-1 mb-3">{t("reviews.programDuration")}: {study.duration}</p>
+                    <blockquote className="text-foreground leading-relaxed mb-3">"{study.quote}"</blockquote>
+                    <p className="text-muted-foreground"><strong className="text-foreground">{study.stats.improvement}</strong> {study.stats.metric} · {study.achievement}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </section>
+
           <div className="grid md:grid-cols-3 gap-8">
-            <Card className="bg-card border-border group hover:border-primary/50 transition-all">
+            <Card className="bg-card border-border group hover:border-primary/50 transition">
               <CardContent className="p-8 text-center">
                 <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
                   <Users className="h-8 w-8 text-primary" />
                 </div>
-                <h2 className="text-5xl font-bold text-primary mb-2">500+</h2>
+                <p className="text-5xl font-bold text-primary mb-2">500+</p>
                 <p className="text-muted-foreground">{t("reviews.athletesTransformed")}</p>
               </CardContent>
             </Card>
-            <Card className="bg-card border-border group hover:border-primary/50 transition-all">
+            <Card className="bg-card border-border group hover:border-primary/50 transition">
               <CardContent className="p-8 text-center">
                 <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
                   <TrendingUp className="h-8 w-8 text-primary" />
                 </div>
-                <h2 className="text-5xl font-bold text-primary mb-2">95%</h2>
+                <p className="text-5xl font-bold text-primary mb-2">95%</p>
                 <p className="text-muted-foreground">{t("reviews.goalAchievementRate")}</p>
               </CardContent>
             </Card>
-            <Card className="bg-card border-border group hover:border-primary/50 transition-all">
+            <Card className="bg-card border-border group hover:border-primary/50 transition">
               <CardContent className="p-8 text-center">
                 <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
                   <Target className="h-8 w-8 text-primary" />
                 </div>
-                <h2 className="text-5xl font-bold text-primary mb-2">3x</h2>
+                <p className="text-5xl font-bold text-primary mb-2">3x</p>
                 <p className="text-muted-foreground">{t("reviews.fasterProgress")}</p>
               </CardContent>
             </Card>

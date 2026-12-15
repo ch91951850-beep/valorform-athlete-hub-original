@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { User, Menu, X, LogOut, Settings, CalendarDays, ChevronDown } from "lucide-react";
-import { SearchDialog } from "@/components/SearchDialog";
+import { SearchLauncher } from "@/components/SearchLauncher";
 import { Button } from "@/components/ui/button";
 import { CartDrawer } from "@/components/CartDrawer";
 import { NewsletterPopover } from "@/components/NewsletterPopover";
@@ -28,10 +28,12 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
+import * as NavigationMenuPrimitive from "@radix-ui/react-navigation-menu";
+import { cn } from "@/lib/utils";
 import { useUserProfile } from "@/hooks/useUserProfile";
 import { loadBackend } from "@/lib/backend";
-import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import logo from "@/assets/logo-96.webp";
 
@@ -100,6 +102,7 @@ export const Navigation = () => {
       .then((supabase) => supabase.auth.signOut())
       .then((result) => result.error)
       .catch((failure: unknown) => failure);
+    const { toast } = await import("sonner");
     if (error) {
       toast.error(t("auth.logoutFailed"));
     } else {
@@ -116,7 +119,10 @@ export const Navigation = () => {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
+    <nav aria-label={t("a11y.mainMenu")} className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-[60] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground focus:font-semibold">
+        {t("a11y.skipToContent")}
+      </a>
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
@@ -141,8 +147,8 @@ export const Navigation = () => {
 
                 <NavigationMenuItem>
                   <NavigationMenuLink asChild>
-                    <a
-                      href="/#who-are-we"
+                    <Link
+                      to="/#who-are-we"
                       className="px-4 py-2 text-primary hover:text-primary/80 transition-colors font-semibold cursor-pointer"
                       onClick={(e) => {
                         const element = document.getElementById('who-are-we');
@@ -153,7 +159,7 @@ export const Navigation = () => {
                       }}
                     >
                       {t('nav.whoAreWe')}
-                    </a>
+                    </Link>
                   </NavigationMenuLink>
                 </NavigationMenuItem>
                 
@@ -202,9 +208,13 @@ export const Navigation = () => {
                 </NavigationMenuItem>
 
                 <NavigationMenuItem>
-                  <NavigationMenuTrigger className="text-primary hover:text-primary/80 font-semibold">
-                    {t('nav.viewPlans')}
-                  </NavigationMenuTrigger>
+                  {/* A real link to the plans page; hovering or focusing it also opens the sub-menu. */}
+                  <NavigationMenuPrimitive.Trigger asChild>
+                    <Link to="/view-plans" className={cn(navigationMenuTriggerStyle(), "group text-primary hover:text-primary/80 font-semibold")}>
+                      {t('nav.viewPlans')}
+                      <ChevronDown className="relative top-[1px] ml-1 h-3 w-3 transition duration-200 group-data-[state=open]:rotate-180" aria-hidden="true" />
+                    </Link>
+                  </NavigationMenuPrimitive.Trigger>
                   <NavigationMenuContent>
                     <div className="grid w-[300px] gap-2 p-4">
                       {viewPlanOptions.map((option: any) => (
@@ -232,7 +242,7 @@ export const Navigation = () => {
 
           {/* User Actions */}
           <div className="flex items-center gap-0.5 sm:gap-2 md:gap-3 shrink-0">
-            <SearchDialog />
+            <SearchLauncher />
             <LanguageSwitcher />
             <div className="hidden xl:block"><CurrencySelector /></div>
             <CartDrawer />
@@ -286,11 +296,11 @@ export const Navigation = () => {
               variant="ghost"
               size="icon"
               className="xl:hidden text-primary hover:text-primary/80 hover:bg-primary/10 shrink-0 h-11 w-11"
-              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-label={mobileMenuOpen ? t("a11y.closeMenu") : t("a11y.openMenu")}
               aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
-              {mobileMenuOpen ? <X className="h-7 w-7" strokeWidth={2.5} /> : <Menu className="h-7 w-7" strokeWidth={2.5} />}
+              {mobileMenuOpen ? <X className="h-7 w-7" strokeWidth={2.5} aria-hidden="true" /> : <Menu className="h-7 w-7" strokeWidth={2.5} aria-hidden="true" />}
             </Button>
           </div>
         </div>
@@ -321,7 +331,7 @@ export const Navigation = () => {
                 {t('nav.caseStudy')}
               </Link>
               <div className="px-4 py-2">
-                <p className="text-sm font-semibold text-muted-foreground mb-2">{t('nav.viewPlans')}</p>
+                <Link to="/view-plans" className={`block text-sm font-semibold mb-2 transition-colors ${isActive("/view-plans") ? "text-primary" : "text-muted-foreground hover:text-primary"}`}>{t('nav.viewPlans')}</Link>
                 <div className="flex flex-col gap-1 pl-4">
                   {viewPlanOptions.map((option: any) => (
                     <Link key={option.path} to={option.path} className={`py-1 text-sm transition-colors ${isActive(option.path) ? "text-primary font-semibold" : "text-foreground hover:text-primary"}`} aria-current={isActive(option.path) ? "page" : undefined}>

@@ -1,9 +1,4 @@
-import RegionalAthletic from "./pages/RegionalAthletic";
-import RegionalFootball from "./pages/RegionalFootball";
-import RegionalNutrition from "./pages/RegionalNutrition";
 import { useEffect, lazy, Suspense } from "react";
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
@@ -25,6 +20,13 @@ import { useAnalytics } from "@/hooks/useAnalytics";
 // Route-based code splitting — every non-Index page becomes its own chunk.
 // The chat bubble is not needed for first paint; load it after the page.
 const SupportChat = lazy(() => import("@/components/SupportChat").then((m) => ({ default: m.SupportChat })));
+const RegionalAthletic = lazy(() => import("./pages/RegionalAthletic"));
+const RegionalFootball = lazy(() => import("./pages/RegionalFootball"));
+const RegionalNutrition = lazy(() => import("./pages/RegionalNutrition"));
+// Message pop-ups are not needed for first paint; they load right after it.
+const Toaster = lazy(() => import("@/components/ui/toaster").then((m) => ({ default: m.Toaster })));
+const Sonner = lazy(() => import("@/components/ui/sonner").then((m) => ({ default: m.Toaster })));
+const LanguageChooser = lazy(() => import("./pages/LanguageChooser"));
 const Maintenance = lazy(() => import("./pages/Maintenance"));
 const ViewPlans = lazy(() => import("./pages/ViewPlans"));
 const Reviews = lazy(() => import("./pages/Reviews"));
@@ -107,7 +109,7 @@ const PurchaseNotificationBridge = () => {
 
 const VisitorExtras = () => {
   const { pathname } = useLocation();
-  if (pathname === "/maintenance") return null;
+  if (pathname === "/maintenance" || (!currentLocalePrefix() && pathname === "/")) return null;
   return <><Suspense fallback={null}><SupportChat /></Suspense><CookieConsent /></>;
 };
 
@@ -121,8 +123,7 @@ const App = () => (
     <UserProfileProvider>
       <CartProvider>
         <TooltipProvider>
-          <Toaster />
-          <Sonner />
+          <Suspense fallback={null}><Toaster /><Sonner /></Suspense>
           <BrowserRouter basename={localeBasename}>
             <MaintenanceGate>
             <PurchaseNotificationBridge />
@@ -131,7 +132,7 @@ const App = () => (
             <ErrorBoundary>
               <Suspense fallback={null}>
                 <Routes>
-                  <Route path="/" element={<Index />} />
+                  <Route path="/" element={localePrefix ? <Index /> : <LanguageChooser />} />
                   <Route path="/maintenance" element={<Maintenance />} />
                   <Route path="/admin/maintenance" element={<AdminRoute><AdminMaintenance /></AdminRoute>} />
                   <Route path="/view-plans" element={<ViewPlans />} />

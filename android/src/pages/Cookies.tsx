@@ -24,7 +24,7 @@ const Cookies = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title={`${t("cookies.title")} | Valorform`}
+        title={`${t("cookies.title")} | ${t("auditSeo.legalSuffix")}`}
         description={t("auditSeo.cookiesDescription")}
         path="/cookies"
       />

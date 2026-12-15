@@ -19,7 +19,7 @@ const RegionalNutrition = () => {
         path={`/nutrition-coaching/${loc.slug}`}
       />
       <Navigation />
-      <main className="container mx-auto max-w-4xl px-4 py-24 mt-10">
+      <main id="main-content" className="container mx-auto max-w-4xl px-4 py-24 mt-10">
         <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6">{t("services.nutrition")} — {loc.name}</h1>
         <p className="text-xl text-muted-foreground mb-12 leading-relaxed">{t("auditPages.eliteBody")}</p>
         <div className="text-center bg-card p-8 rounded-xl border border-border">

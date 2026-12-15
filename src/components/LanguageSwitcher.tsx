@@ -45,7 +45,7 @@ const FlagImage = ({ code, still, label, className }: { code: Language; still?: 
 };
 
 export const LanguageSwitcher = () => {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [pendingLang, setPendingLang] = useState<Language | null>(null);
 
@@ -85,7 +85,7 @@ export const LanguageSwitcher = () => {
   const langButton = (code: Language, flag: string, label: string) => (
     <button
       onClick={() => handleLanguageChange(code)}
-      className={`flex items-center justify-center p-2 rounded-lg transition-all hover:bg-primary/10 ${
+      className={`flex items-center justify-center p-2 rounded-lg transition hover:bg-primary/10 ${
         i18n.language === code ? "ring-2 ring-primary bg-primary/5" : ""
       }`}
       aria-label={label}
@@ -107,7 +107,7 @@ export const LanguageSwitcher = () => {
           variant="ghost"
           size="icon"
           className="relative h-10 w-10 p-0 hover:bg-primary/10"
-          aria-label="Select language"
+          aria-label={t("a11y.selectLanguage")}
         >
           <FlagImage
             code={(currentLang?.code ?? "en") as Language}

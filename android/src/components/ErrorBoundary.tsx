@@ -29,7 +29,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, State> {
   render() {
     if (!this.state.hasError) return this.props.children;
     return (
-      <main className="min-h-dvh flex items-center justify-center px-4 bg-background">
+      <main id="main-content" className="min-h-dvh flex items-center justify-center px-4 bg-background">
         <div className="max-w-md text-center">
           <p className="text-sm uppercase tracking-wider text-primary font-bold mb-3">Something went wrong</p>
           <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">

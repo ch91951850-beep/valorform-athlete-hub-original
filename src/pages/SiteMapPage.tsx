@@ -121,7 +121,7 @@ const SiteMapPage = () => {
         jsonLd={jsonLd}
       />
       <Navigation />
-      <main className="container mx-auto max-w-5xl px-4 py-16">
+      <main id="main-content" className="container mx-auto max-w-5xl px-4 py-16">
         <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted-foreground">
           <ol className="flex gap-2">
             <li>

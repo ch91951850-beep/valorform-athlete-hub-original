@@ -30,7 +30,7 @@ export default function VO2MaxGuide() {
         { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.q, acceptedAnswer: { "@type": "Answer", text: faq.a } })) }
       ]} />
       <Navigation />
-      <main className="container mx-auto max-w-4xl px-4 pt-32 pb-20">
+      <main id="main-content" className="container mx-auto max-w-4xl px-4 pt-32 pb-20">
         <h1 className="text-4xl md:text-5xl font-bold mb-6">{t("auditPages.guideH1")}</h1>
         <p className="text-lg text-muted-foreground mb-10">{t("auditPages.guideIntro")}</p>
         {sections.map(([heading, text], index) => <section key={heading} className="mb-10">

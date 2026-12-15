@@ -59,7 +59,7 @@ const QATranslationsReport = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
-      <main className="container mx-auto px-4 pt-28 pb-16 max-w-4xl">
+      <main id="main-content" className="container mx-auto px-4 pt-28 pb-16 max-w-4xl">
         <header className="mb-8">
           <h1 className="text-3xl font-bold mb-2">Translation QA Report</h1>
           <p className="text-muted-foreground">

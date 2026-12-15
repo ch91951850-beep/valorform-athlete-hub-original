@@ -26,8 +26,8 @@ const Highlighted = ({ text, tokens }: { text: string; tokens: string[] }) => (
   </>
 );
 
-export const SearchDialog = () => {
-  const [open, setOpen] = useState(false);
+export const SearchDialog = ({ initialOpen = false }: { initialOpen?: boolean }) => {
+  const [open, setOpen] = useState(initialOpen);
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   const [query, setQuery] = useState("");
@@ -117,7 +117,7 @@ export const SearchDialog = () => {
         className="text-primary hover:text-primary/80"
         aria-label={t("search.placeholder")}
       >
-        <Search className="h-5 w-5" />
+        <Search className="h-5 w-5" aria-hidden="true" />
       </Button>
       <CommandDialog open={open} onOpenChange={setOpen} shouldFilter={false}>
         <CommandInput placeholder={t("search.placeholder")} value={query} onValueChange={setQuery} />

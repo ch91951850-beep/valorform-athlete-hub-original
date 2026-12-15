@@ -134,6 +134,12 @@ export function getRelatedPosts(post: BlogPost, lang: string, limit = 3): BlogPo
   return [...sameCat, ...rest].slice(0, limit);
 }
 
-export function renderMarkdown(md: string): string {
-  return marked.parse(md, { async: false }) as string;
+/** Internal article links ("/services/x") get the visitor's language prefix, so they never point at a forwarding address. */
+export function localizeArticleLinks(html: string, locale: string | null): string {
+  if (!locale) return html;
+  return html.replace(/href="\/(?!\/|(?:en|de|pl|nl)(?:\/|"|#|\?))([^"]*)"/g, (_m, rest: string) => `href="/${locale}/${rest}"`);
+}
+
+export function renderMarkdown(md: string, locale: string | null = null): string {
+  return localizeArticleLinks(marked.parse(md, { async: false }) as string, locale);
 }

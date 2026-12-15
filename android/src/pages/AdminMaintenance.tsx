@@ -33,7 +33,7 @@ export default function AdminMaintenance() {
   if (!Number.isFinite(parsed) || parsed <= Date.now()) { setMessage(text.invalid); return; }
   setMessage(""); mutation.mutate({ expected_ready_at: new Date(parsed).toISOString() });
  };
- return <main className="min-h-screen bg-background text-foreground px-4 py-12">
+ return <main id="main-content" className="min-h-screen bg-background text-foreground px-4 py-12">
   <div className="max-w-xl mx-auto space-y-6">
    <Link to="/admin" className="text-primary underline">{text.back}</Link>
    <h1 className="text-3xl font-bold">{text.title}</h1>

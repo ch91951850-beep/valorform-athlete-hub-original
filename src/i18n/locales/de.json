@@ -37,10 +37,12 @@
   "hero": {
     "title": "Fußballtraining & Leistungsdiagnostik",
     "subtitle": "in München",
-    "cta": "Jetzt starten"
+    "cta": "Jetzt starten",
+    "pauseVideo": "Hintergrundvideo anhalten",
+    "playVideo": "Hintergrundvideo abspielen"
   },
   "whoWeAre": {
-    "title": "Wer Wir Sind",
+    "title": "Wer wir sind",
     "description": "Valorform ist ein leistungsorientiertes Trainingsunternehmen, das sich der Aufgabe verschrieben hat, Einzelpersonen und Athleten zu helfen, ihr volles Potenzial durch wissenschaftlich fundierte Methoden und personalisierte Programme zu erreichen.",
     "mission": {
       "title": "Unsere Mission",
@@ -52,7 +54,7 @@
     },
     "results": {
       "title": "Bewährte Ergebnisse",
-      "text": "Hunderte von Kunden haben ihre Fitnessziele durch unsere strukturierten Programme erreicht. Nachhaltige Systeme schaffen wiederholbare Ergebnisse."
+      "text": "Strukturierte Programme mit klaren Zielen und regelmäßigen Tests zeigen, wo du stehst und was als Nächstes kommt. Nachhaltige Systeme schaffen wiederholbare Ergebnisse."
     },
     "science": {
       "title": "Evidenzbasiert",
@@ -75,7 +77,7 @@
     "goal4": "Ich möchte meine sportliche Ernährung und Strategie optimieren"
   },
   "choosePath": {
-    "title": "Wähle Deinen Weg",
+    "title": "Wähle deinen Weg",
     "description": "Wähle das Programm, das zu deinem Engagement passt",
     "whoThisIsFor": "FÜR WEN IST DAS:",
     "viewPlans": "Pläne ansehen",
@@ -109,7 +111,7 @@
     }
   },
   "whatWeDo": {
-    "title": "Was Machen Wir",
+    "title": "Was machen wir",
     "description": "Umfassende Trainingslösungen, die modernste Sportwissenschaft mit personalisiertem Coaching verbinden",
     "fatAnalysis": {
       "title": "Fettanalyse",
@@ -214,7 +216,7 @@
     }
   },
   "contact": {
-    "title": "Kontaktiere Uns"
+    "title": "Kontaktiere uns"
   },
   "footer": {
     "tagline": "Wissenschaftlich fundiert. Von dir angetrieben",
@@ -225,7 +227,7 @@
     "eliteAthletePlans": "Elite-Athleten Pläne",
     "caseStudy": "Fallstudien",
     "athleticTraining": "Athletiktraining",
-    "followUs": "Folge Uns",
+    "followUs": "Folge uns",
     "copyright": "© {{year}} Valorform. Alle Rechte vorbehalten.",
     "localOffersTitle": "Lokale Angebote — München Ost",
     "localOffersAria": "Lokale Angebote",
@@ -253,7 +255,8 @@
       "line1": "Adalbert-Stifter-Str. 13",
       "line2": "85540 Haar-Ottendichl, Deutschland"
     },
-    "toolsHeading": "Kostenlose Tools & Rechner"
+    "toolsHeading": "Kostenlose Tools & Rechner",
+    "legal": "Rechtliches"
   },
   "checkout": {
     "title": "Kasse",
@@ -312,7 +315,7 @@
     "fasterProgress": "Schnellerer Fortschritt"
   },
   "viewPlans": {
-    "title": "Wähle Deinen Plan",
+    "title": "Wähle deinen Plan",
     "subtitle": "Wähle das Programm, das zu deinen Zielen und deinem Engagement passt",
     "fitnessEnthusiast": "Fitness-Enthusiast",
     "fitnessSubtitle": "Baue ein gesünderes, stärkeres Du auf",
@@ -478,7 +481,7 @@
       "performanceTesting": "Leistungstests und Bewertungen",
       "motivation": "Motivations- und Zielsetzungssitzungen",
       "eliteFeedback": "Elite-Feedback und Experteneinblicke",
-      "contactUs": "Kontaktiere Uns",
+      "contactUs": "Kontaktiere uns",
       "unsureContact": "Falls unsicher, kontaktiere uns für Details über die Vielfalt unserer Angebote."
     },
     "eliteAthletes": {
@@ -688,7 +691,7 @@
       "faqs": [
         {
           "q": "Für wen ist das individuelle Fußballcoaching von Valorform in München gedacht?",
-          "a": "Wir trainieren Amateur- und Halbprofi-Fußballer jeden Alters — von Jugendspielern, die Grundlagen aufbauen, bis zu Erwachsenen, die sich auf die Kreisliga oder Bezirksliga vorbereiten. Sitzungen finden 1:1 (Solo), 1:2 (Dual), 1:3 (Trio) oder als Striker-Pro-Pakete statt, je nach Fokus und Budget."
+          "a": "Wir trainieren erwachsene Amateurfußballer, vom Freizeitkicker bis zu Spielern, die sich auf die Kreisliga oder Bezirksliga vorbereiten. Einheiten finden 1:1 (Solo), 1:2 (Dual), 1:3 (Trio) oder als Striker-Pro-Pakete statt, je nach Fokus und Budget."
         },
         {
           "q": "Was beinhaltet eine typische individuelle Fußballtrainingseinheit?",
@@ -2110,7 +2113,8 @@
         "anna": "#1",
         "tom": "2 Jahre",
         "sophie": "100%"
-      }
+      },
+      "allTitle": "Alle Fallstudien"
     },
     "reviewRedirect": {
       "seoTitle": "Bewertung abgeben | Valorform",
@@ -2122,38 +2126,7 @@
     "serviceFaq": {
       "defaultTitle": "Häufig gestellte Fragen"
     },
-    "serviceIncludes": {},
-    "testimonials": {
-      "title": "Echte Durchbrüche echter Athleten",
-      "subtitle": "Personal Training in München, Laktatschwellen-Tests für Läufer, Jugend-Fußballtraining in München — das sagen unsere Kunden.",
-      "starsAriaLabel": "5 von 5 Sternen",
-      "items": [
-        {
-          "name": "Lukas M.",
-          "sport": "Football-Spieler (Highschool)",
-          "headline": "40-Yard-Sprint um 0,4 Sekunden verbessert",
-          "quote": "Datenbasiertes Football-Training in München hat verändert, wie ich das Spiel lese. Speed, Agility und Laktattests gaben mir einen echten Plan."
-        },
-        {
-          "name": "Anna K.",
-          "sport": "Marathonläuferin",
-          "headline": "Marathon unter 3:30 dank wissenschaftlichem Pacing",
-          "quote": "Laktatschwellen-Tests für Läufer sind ein Gamechanger — endlich ergeben alle Trainingszonen Sinn."
-        },
-        {
-          "name": "Marco S.",
-          "sport": "Fitness-Enthusiast",
-          "headline": "9 kg abgenommen und messbar an Kraft gewonnen",
-          "quote": "Personal Training in meiner Nähe, das wirklich die Körperzusammensetzung erfasst und den Plan monatlich anpasst."
-        },
-        {
-          "name": "Sofia R.",
-          "sport": "Triathletin",
-          "headline": "VO₂max in einer Saison um 11% gesteigert",
-          "quote": "Laktat- und VO2max-Tests für Läufer und Radfahrer plus Ernährungscoaching — endlich ein Coach, der beweist, was funktioniert."
-        }
-      ]
-    }
+    "serviceIncludes": {}
   },
   "evaluationAddOn": {
     "badge": "Zusatz",
@@ -2204,7 +2177,7 @@
         "neighborhood": "Trudering",
         "title": "Leistungsdiagnostik Trudering — VO2max & Laktattest | Valorform",
         "description": "Sportwissenschaftliche Leistungsdiagnostik in München-Trudering: VO2max, Laktatstufentest und Körperanalyse für Amateurathleten, Läufer und Fußballer.",
-        "h1": "Leistungsdiagnostik Trudering — Sportwissenschaft für Amateure & Athleten",
+        "h1": "Leistungsdiagnostik Trudering — Sportwissenschaft für Amateure",
         "intro": "Valorform bietet in unmittelbarer Nähe zu Trudering, München-Ost, eine laborbasierte Leistungsdiagnostik für ambitionierte Freizeitsportler, Läufer, Fußballer und Ausdauerathleten. Statt Bauchgefühl trainierst du auf Basis realer physiologischer Daten.",
         "faq1q": "Wie weit ist Valorform von Trudering entfernt?",
         "faq1a": "Unser Studio liegt in der Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, direkt im Münchner Osten und wenige Minuten von Trudering, Riem und Waldtrudering entfernt.",
@@ -2217,7 +2190,7 @@
         "neighborhood": "Riem",
         "title": "VO2max Test Riem — Ausdauerdiagnostik für Läufer | Valorform",
         "description": "VO2max Test in München-Riem: maximale Sauerstoffaufnahme messen, Trainingszonen definieren, Ausdauer wissenschaftlich verbessern.",
-        "h1": "VO2max Test Riem — Deine maximale Sauerstoffaufnahme wissenschaftlich messen",
+        "h1": "VO2max-Test Riem — maximale Sauerstoffaufnahme messen",
         "intro": "In München-Riem trainieren viele Läufer im Riemer Park und ambitionierte Amateurathleten in den Sportvereinen der Messestadt. Ein VO2max-Test bei Valorform verwandelt dieses Training in einen datengetriebenen Plan.",
         "faq1q": "Wo genau findet der VO2max Test in Riem statt?",
         "faq1a": "Der Test findet in unserem Studio in der Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl statt — wenige Minuten von der Messestadt Riem und dem Riemer Park entfernt.",
@@ -3076,7 +3049,8 @@
         "Am Anfang stehen Trainingsgeschichte, Bewegung und aktueller Fitnessstand. Bei Bedarf liefern Körperanalyse, Laktattest oder VO2max-Test zusätzliche Daten. Daraus entstehen klare Schwerpunkte für Kraft, Kondition und Technik.",
         "Regelmäßige Rückmeldungen helfen uns, das Programm an Fortschritt und Alltag anzupassen. Die Betreuung ist auf Deutsch, Englisch, Polnisch und Niederländisch möglich. Aktuelle Angebote findest du auf den Serviceseiten; passende Termine besprechen wir persönlich."
       ]
-    }
+    },
+    "legalSuffix": "Valorform Performance-Training München"
   },
   "privacy": {
     "sections": [
@@ -3102,7 +3076,7 @@
       },
       {
         "title": "Karten und weitere Verbindungen",
-        "text": "Die eingebettete OpenStreetMap-Karte erhält beim Laden deine IP-Adresse und Browser-Anfragedaten. Beim Öffnen von Google Maps oder sozialen Links werden Informationen direkt mit dem Anbieter geteilt. Die Sprache für Adressen ohne Sprachpräfix wird anhand der Spracheinstellung deines Browsers gewählt, nicht anhand deiner IP-Adresse oder deines Standorts. Wechselkursanfragen gehen an exchangerate-api.com, um umgerechnete Preise anzuzeigen."
+        "text": "Die Standortkarte ist ein Standbild, das auf dieser Website gespeichert ist. Die interaktive OpenStreetMap-Karte wird erst geladen, wenn du auf „Interaktive Karte laden“ klickst; dann erhält OpenStreetMap deine IP-Adresse und Browser-Anfragedaten. Beim Öffnen von Google Maps oder sozialen Links werden Informationen direkt mit dem Anbieter geteilt. Die Adresse ohne Sprachpräfix zeigt eine Sprachauswahl; es wird keine Sprache anhand deiner IP-Adresse oder deines Standorts gewählt. Wechselkurse für umgerechnete Preise kommen von unserem eigenen Server, der einmal täglich exchangerate-api.com abfragt; dein Browser kontaktiert diesen Anbieter nicht."
       },
       {
         "title": "Zwecke, Aufbewahrung und Rechte",
@@ -3200,7 +3174,7 @@
         "takeaway": "Du erhältst einen Bericht zur Körperzusammensetzung mit deinem Körperfettanteil. Wiederholte Messungen unter gleichen Bedingungen zeigen, ob Training und Ernährung wirken."
       },
       "footballTraining": {
-        "for": "Für Amateur- und Nachwuchsfußballer auf jeder Position, die neben dem Vereinstraining individuell gefördert werden wollen, allein, zu zweit oder zu dritt.",
+        "for": "Für erwachsene Amateurfußballer auf jeder Position, die neben dem Vereinstraining individuell gefördert werden wollen, allein, zu zweit oder zu dritt.",
         "process": "Jede Einheit dauert genau 45 Minuten und findet einmal pro Woche statt. Wir arbeiten an dem, was du verbessern willst, etwa Technik, Abschluss, Schnelligkeit oder Entscheidungsverhalten, ergänzt durch Vorschläge des Coaches.",
         "takeaway": "Nach jeder Einheit bekommst du klare Coaching-Punkte und Übungen zum selbstständigen Wiederholen, damit der Fortschritt im Spiel ankommt."
       },
@@ -3260,7 +3234,7 @@
         "takeaway": "Du bekommst einen Plan, den du neben Beruf und Familie durchhältst, mit regelmäßigen Check-ins zur Anpassung an deinen Fortschritt."
       },
       "elite": {
-        "for": "Für ambitionierte Amateur- und Nachwuchssportler in der Saison- oder Wettkampfvorbereitung, die messbaren Fortschritt wollen und konsequent trainieren.",
+        "for": "Für ambitionierte Amateursportler in der Saison- oder Wettkampfvorbereitung, die messbaren Fortschritt wollen und konsequent trainieren.",
         "process": "Wir planen das Training rund um deine Sportart, deinen Wettkampfkalender und deine Regeneration und nutzen Tests wie Laktat und VO2max zur Steuerung der Intensität.",
         "takeaway": "Du bekommst periodisiertes Training mit klaren Prioritäten für jede Phase und regelmäßige Auswertungen deiner Daten."
       },
@@ -3372,7 +3346,28 @@
     "mapAria": "Karte mit dem Standort von Valorform in Haar-Ottendichl",
     "formTitle": "Nachricht senden",
     "formText": "Für Anfragen und Terminwünsche nutze bitte das Kontaktformular auf der Startseite. Wähle dort dein Thema aus, dann landet deine Nachricht direkt an der richtigen Stelle.",
-    "formLink": "Zum Kontaktformular"
+    "formLink": "Zum Kontaktformular",
+    "mapLoad": "Interaktive Karte laden",
+    "bookingTitle": "So buchst du einen Termin",
+    "bookingSteps": [
+      "Schreib uns über das Kontaktformular oder ruf während der Öffnungszeiten an. Sag uns, welche Leistung dich interessiert und wann du in der Regel Zeit hast.",
+      "Wir antworten mit freien Terminen und klären offene Fragen zur Leistung, zum Preis und zur Vorbereitung.",
+      "Du bestätigst einen Termin. Er ist dann für dich reserviert; Besuche ohne Termin sind nicht möglich."
+    ],
+    "visitTitle": "Gut zu wissen vor deinem Besuch",
+    "visitItems": [
+      "Valorform arbeitet nur nach Terminvereinbarung, Montag bis Freitag von 07:00 bis 21:00 Uhr und Samstag von 08:00 bis 16:00 Uhr.",
+      "Bitte komm pünktlich. Bei mehr als 10 Minuten Verspätung gilt die Einheit als abgesagt.",
+      "Du kannst mit Karte, Wise, Revolut, Google Pay oder Apple Pay bezahlen.",
+      "Teamtraining gibt es nur auf Anfrage; beschreibe dein Team bitte in der Nachricht."
+    ],
+    "coachTitle": "Wen du triffst",
+    "servicesTitle": "Leistungen an diesem Standort",
+    "servicesText": "Alle Tests und Trainingseinheiten finden nach Terminvereinbarung statt. Wähle eine Leistung, um Ablauf, Zielgruppe und Preis zu sehen.",
+    "directionsTitle": "Anfahrt",
+    "directionsText": "Die Adresse lautet Adalbert-Stifter-Str. 13 in Haar-Ottendichl, am östlichen Stadtrand von München nahe Trudering und Riem. Über den Routen-Link oben bekommst du die Anfahrt von deinem Standort.",
+    "parkingLabel": "Parken",
+    "transportLabel": "Öffentliche Verkehrsmittel"
   },
   "footballPages": {
     "linksTitle": "Fußball für erwachsene Amateurspieler",
@@ -3500,5 +3495,16 @@
         ]
       }
     }
+  },
+  "a11y": {
+    "skipToContent": "Zum Hauptinhalt springen",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen",
+    "selectLanguage": "Sprache und Währung",
+    "scrollToTop": "Nach oben scrollen",
+    "openChat": "Support-Chat öffnen",
+    "closeChat": "Chat schließen",
+    "sendMessage": "Nachricht senden",
+    "mainMenu": "Hauptmenü"
   }
 }

@@ -76,7 +76,7 @@ export default function BenchmarkPage() {
       />
       <Navigation />
 
-      <main className="pt-32 pb-20 px-4">
+      <main id="main-content" className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-5xl">
           <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground mb-6">
             <ol className="flex flex-wrap items-center gap-2">

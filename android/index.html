@@ -6,7 +6,7 @@
     <!-- Content-Security-Policy delivered as a meta tag so it applies on every host,
          including Lovable hosting where custom response headers can't be configured.
          Note: frame-ancestors / X-Frame-Options can only be sent as response headers. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: data:; connect-src 'self' ws: wss: https://*.supabase.co https://www.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://api.stripe.com https://analytics.google.com https://stats.g.doubleclick.net https://api.exchangerate-api.com; frame-src https://js.stripe.com https://hooks.stripe.com https://www.googletagmanager.com https://www.google.com https://maps.google.com https://www.openstreetmap.org; upgrade-insecure-requests" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: data:; connect-src 'self' ws: wss: https://*.supabase.co https://www.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://api.stripe.com https://analytics.google.com https://stats.g.doubleclick.net; frame-src https://js.stripe.com https://hooks.stripe.com https://www.googletagmanager.com https://www.google.com https://maps.google.com https://www.openstreetmap.org; upgrade-insecure-requests" />
     <script>
       /* Some hosts and browser caches still deliver an older "require-trusted-types-for"
          header. Firefox 148+ and Chromium then block ordinary page rendering and the
@@ -238,8 +238,8 @@
       },
       "geo": {
         "@type": "GeoCoordinates",
-        "latitude": 48.1160,
-        "longitude": 11.7170
+        "latitude": 48.13205,
+        "longitude": 11.73691
       },
       "hasMap": "https://www.google.com/maps/search/?api=1&query=Valorform+Munich",
       "telephone": "+491781705249",
@@ -270,10 +270,10 @@
 
     <!-- Instant LCP paint: shows hero image immediately, before React bundle parses.
          React later renders its own identical image (same URL = cache hit, no re-download). -->
-    <picture id="lcp-hero" style="position:fixed;inset:0;z-index:-1;display:block;">
+    <picture id="lcp-hero" aria-hidden="true" style="position:fixed;inset:0;z-index:-1;display:block;">
       <source media="(max-width: 767px)" srcset="/src/assets/hero-bg-mobile.webp" type="image/webp" />
       <source srcset="/src/assets/hero-bg.webp" type="image/webp" />
-      <img src="/src/assets/hero-bg.webp" alt="Athlete training at Valorform performance studio in Munich" fetchpriority="high" decoding="async"
+      <img src="/src/assets/hero-bg.webp" alt="" fetchpriority="high" decoding="async"
            width="1920" height="1080"
            style="position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:#1a1a1a;" />
     </picture>

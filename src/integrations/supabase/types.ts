@@ -135,6 +135,25 @@ export type Database = {
         }
         Relationships: []
       }
+      exchange_rate_cache: {
+        Row: {
+          fetched_at: string
+          id: number
+          rates: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          fetched_at?: string
+          id?: number
+          rates: NonNullable<Json>
+        }
+        Update: {
+          fetched_at?: string
+          id?: number
+          rates?: NonNullable<Json>
+        }
+        Relationships: []
+      }
       expiration_reminders: {
         Row: {
           created_at: string

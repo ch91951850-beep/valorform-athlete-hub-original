@@ -30,6 +30,8 @@ export default defineConfig(({ mode }) => ({
   ].filter(Boolean),
   build: {
     sourcemap: true,
+    // Small images stay separate, cacheable files instead of growing the script.
+    assetsInlineLimit: 1024,
     chunkSizeWarningLimit: 1600,
   },
 

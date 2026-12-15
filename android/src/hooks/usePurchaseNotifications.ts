@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { loadBackend } from "@/lib/backend";
 import { useUserProfile } from "@/hooks/useUserProfile";
-import { toast } from "sonner";
 
 // Listens to live changes on this user's purchases and surfaces a toast/banner
 // when a refund, cancellation, or past-due event arrives via webhook.
@@ -22,7 +21,8 @@ export const usePurchaseNotifications = () => {
       .on(
         "postgres_changes",
         { event: "UPDATE", schema: "public", table: "purchases", filter: `user_email=eq.${email}` },
-        (payload) => {
+        async (payload) => {
+          const { toast } = await import("sonner");
           const row = payload.new as { status?: string; notification_status?: string; plan_name?: string };
           const planLabel = row.plan_name ? ` (${row.plan_name})` : "";
           switch (row.notification_status) {

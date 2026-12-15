@@ -49,7 +49,7 @@ export default function Blog() {
       />
       <Navigation />
 
-      <main className="pt-32 pb-20 px-4">
+      <main id="main-content" className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-6xl">
           <header className="mb-10">
             <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">

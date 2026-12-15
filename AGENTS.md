@@ -29,9 +29,9 @@
 - Prerender anonymous pages with all external requests blocked, fail on missing metadata or headings, and cap total pages and output size; builds must neither send emails nor exceed hosting limits.
 - Use locale-prefixed URLs for canonicals, internal navigation and hreflang, with English as x-default; keep old public URLs usable without touching auth return credentials.
 - Keep privacy and cookie information localized and based on the actual active services; cookie choices use the shared consent writer so page choices reach analytics.
-- Never choose a language from the visitor's IP or location; unprefixed URLs use `preferredLocale` (saved choice, browser language, English). Why: data protection, and Google crawls from US IPs.
-- A public URL has one real page. Unprefixed and merged addresses are forwarding stubs from `redirectMap` in `scripts/prerender-validation.ts` (plus `.htaccess` 301s), never copies; the hosting cannot send 301s.
-- Titles and descriptions pass through `fitTitle`/`fitDescription`; the export fails on titles over 60, descriptions over 160 characters, or images without alt text.
+- Never choose a language from the visitor's IP or location. The bare address `/` is a real language-choice page (`LanguageChooser`) that never forwards by itself; unprefixed deep links forward to English. Why: data protection, Google crawls from US IPs, and the owner wants no automatic redirect on `/`.
+- A public URL has one real page. Unprefixed and merged addresses are forwarding stubs from `redirectMap` in `scripts/prerender-validation.ts` (plus `.htaccess` 301s), never copies; the hosting cannot send 301s, so stubs forward by script without meta refresh. The export fails (`linkProblems`) when a page links to a stub or to `/`, or when an hreflang address is not an exported page.
+- Titles and descriptions pass through `fitTitle`/`fitDescription`; the export fails on titles over 60, descriptions over 155 characters, or images without alt text.
 - The thank-you-page order email (`send-order-confirmation`) takes only the checkout id; items, amounts and recipient come from the paid Stripe order after an ownership check, and the page's summary shows what that call returns. Why: browser-cart values let a buyer forge order emails.
 
 - Every exported page has one `<main>`, breadcrumb data (subpages), its language's 1200x630 preview image from `src/assets/og` as an absolute URL, and exactly one business entity: the `LocalBusiness` in `index.html` (`#business`); `SEO.tsx` turns every other Valorform mention into a reference to it. No review or rating markup. Why: duplicate entities and fake ratings hurt search trust.
@@ -56,3 +56,12 @@
 - Currencies come from the generated table `src/data/currencies.ts` (symbol, fallback rate, flag position in `src/assets/flags/currency-flags.webp`; regenerate both with `scripts/generate-currency-flags.py`), read through `src/lib/currencies.ts`; each language's short list is `LOCALE_CURRENCY_CODES`, everything else sits behind "Other currency". Why: one source for menu, symbols and rates.
 - Site search reads `/search-index/<lang>.json`, written by the page export from the visible text of every exported page; `public/search-index/` is the copy for the dev server (refresh with `SEARCH_INDEX_SYNC=1` on an export). Never hand-edit it or build a separate keyword list. Why: search must match what pages actually say.
 - A purchase is recorded only when `checkPaidSession` (`_shared/paid-session.ts`) passes: session complete, payment received, live mode on a live key; delayed methods are recorded on `async_payment_succeeded`. Card checkouts request bank confirmation (3D Secure). Why: a completed checkout is not always a paid one.
+
+## Third-party calls and loading
+- Browsers never call an exchange-rate provider: rates come from the `exchange-rates` backend function (stored once a day in `exchange_rate_cache`) and are requested only when a price is shown in a non-euro currency (`requestRates` in `useCurrencyFormat`). Why: no outside call on page load.
+- Maps use `StaticMap` (stored image; the OpenStreetMap frame loads only after a click). Never embed a map frame directly.
+- The hero video is the short silent loop in `src/assets/video` (WebM + MP4 pointers), added by `LazyHeroVideo` only after page load on screens of 1024px and wider, never with reduced motion or Save-Data, always with its pause button and `preload="none"`.
+- Search, the contact form, the questionnaire and the message pop-ups are lazy; the export waits for network idle so lazy sections are in the exported HTML. Per-page hints (language file, hero image on homepages only, Latin Extended font on `/pl`) come from `tuneHead`.
+- Use `transition`, `transition-colors`, `transition-transform` or `transition-opacity`, never `transition-all`. Why: animating every property costs layout work.
+- Every page's `<main>` has `id="main-content"` (skip-link target); icon-only controls take their accessible name from the `a11y.*` translation keys.
+

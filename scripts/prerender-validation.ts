@@ -24,7 +24,7 @@ export function validatePage(html: string, path: string): void {
   const title = decode(/<title>([^<]*)<\/title>/.exec(html)?.[1] ?? "");
   const description = decode(/<meta[^>]*name="description"[^>]*content="([^"]*)"/.exec(html)?.[1] ?? "");
   if (title.length > 60) throw new Error(`${path}: title longer than 60 characters (${title.length})`);
-  if (description.length > 160) throw new Error(`${path}: description longer than 160 characters (${description.length})`);
+  if (description.length > 155) throw new Error(`${path}: description longer than 155 characters (${description.length})`);
   const unlabeled = (html.match(/<img\b[^>]*>/g) || []).filter((img) => !/\balt="[^"]+"/.test(img));
   if (unlabeled.length) throw new Error(`${path}: ${unlabeled.length} image(s) without alt text`);
   if (/name="robots"[^>]*content="[^"]*noindex/.test(html)) throw new Error(`${path}: noindex on public page`);
@@ -82,7 +82,7 @@ export function redirectMap(paths: string[]): Record<string, string> {
   return map;
 }
 
-/** The hosting cannot send a 301, so the stub forwards at once and names the target as canonical. */
+/** The hosting cannot send a 301, so the stub forwards by script (no meta refresh) and names the target as canonical. */
 export function redirectStub(target: string): string {
   if (!/^\/(en|de|pl|nl)\/[a-z0-9/_-]*$/i.test(target)) throw new Error(`Invalid redirect target: ${target}`);
   const lang = target.slice(1, 3);
@@ -93,9 +93,46 @@ export function redirectStub(target: string): string {
 <title>Valorform</title>
 <link rel="canonical" href="${SITE}${target}">
 <script>location.replace(${JSON.stringify(target)} + location.search + location.hash);</script>
-<meta http-equiv="refresh" content="0; url=${target}">
 </head>
 <body><a href="${target}">Valorform</a></body>
 </html>
 `;
+}
+
+/**
+ * Per-page loading hints: the page's language file is fetched alongside the app,
+ * the hero image is preloaded only where it is shown (language homepages), and
+ * Polish pages preload the Latin Extended font their text needs.
+ */
+export function tuneHead(html: string, path: string, assets: string[]): string {
+  const isHome = /^\/(en|de|pl|nl)\/$/.test(path);
+  let out = html;
+  if (!isHome) out = out.replace(/\s*<link rel="preload" as="image"[^>]*hero-bg[^>]*>/g, "");
+  const lang = path.slice(1, 3);
+  const hints: string[] = [];
+  const langFile = assets.find((name) => new RegExp(`^${lang}-[\\w-]+\\.js$`).test(name));
+  if (langFile && !out.includes(`/assets/${langFile}"`)) hints.push(`<link rel="modulepreload" href="/assets/${langFile}">`);
+  if (lang === "pl") {
+    const font = assets.find((name) => /^roboto-latin-ext-wght-normal-[\w-]+\.woff2$/.test(name));
+    if (font && !out.includes(`rel="preload" as="font" type="font/woff2" href="/assets/${font}"`)) hints.push(`<link rel="preload" as="font" type="font/woff2" href="/assets/${font}" crossorigin>`);
+  }
+  return hints.length ? out.replace("</head>", `${hints.join("")}</head>`) : out;
+}
+
+/**
+ * Internal links must point at real pages, never at a forwarding address, and
+ * every hreflang address must be an exported page (which names itself as canonical).
+ */
+export function linkProblems(html: string, path: string, realPaths: Set<string>, redirects: Record<string, string>): string[] {
+  const problems: string[] = [];
+  for (const match of html.matchAll(/<a\b[^>]*\bhref="(\/[^"#?]*)/g)) {
+    const target = match[1];
+    if (target === "/") problems.push(`${path}: links to the bare address /`);
+    else if (redirects[target] || redirects[target.replace(/\/$/, "")]) problems.push(`${path}: links to forwarding address ${target}`);
+  }
+  for (const match of html.matchAll(/<link\b[^>]*\bhreflang="[^"]*"[^>]*>/g)) {
+    const href = /\bhref="([^"]+)"/.exec(match[0])?.[1] ?? "";
+    if (!href.startsWith(SITE) || !realPaths.has(href.slice(SITE.length))) problems.push(`${path}: hreflang address ${href} is not an exported page`);
+  }
+  return [...new Set(problems)];
 }

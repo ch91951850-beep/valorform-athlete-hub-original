@@ -36,6 +36,13 @@
       "when": 1797329736529,
       "tag": "0004_maintenance_policy_cached_role_check",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797335867452,
+      "tag": "0005_exchange_rate_cache",
+      "breakpoints": true
     }
   ]
 }

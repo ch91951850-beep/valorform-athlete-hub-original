@@ -11,7 +11,7 @@ const Imprint = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title={`${t("imprint.title")} | Valorform`}
+        title={`${t("imprint.title")} | ${t("auditSeo.legalSuffix")}`}
         description={t("auditSeo.imprintDescription")}
         path="/imprint"
       />

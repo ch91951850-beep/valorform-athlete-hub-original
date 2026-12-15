@@ -57,3 +57,17 @@
 - [x] Lighthouse (phone settings, local copy of the build): German homepage 91 performance, VO2max page 89; accessibility, best practices and SEO 100
 - [x] Search covers the full text of every public page in all four languages
 - [x] Currency menu: short list per language, "Other currency" with 152 world currencies, flags instead of bracketed symbols
+
+## Dec 15 (afternoon): seven-section instruction file
+- [x] Hero video: 1.4 MB WebM + 1.7 MB MP4 (720p, 8 s, silent), only from 1024px after page load, pause button, poster only with reduced motion or Save-Data
+- [x] Outside calls: rates via own backend function with daily store, still map with click-to-load, bare address is a language-choice page, analytics only after consent
+- [x] Speed: per-page preload hints, lighter first download (search, contact form, questionnaire, pop-ups load later), 128px icons, no transition-all
+- [x] Links: "Who we are" and "View plans" are real language links, plans link and legal row in the footer, no meta refresh, export fails on links to forwarding addresses
+- [x] Content: contact page expanded, long headings/descriptions shortened, short legal titles lengthened, German sentence case, homepage testimonials and "hundreds of clients" removed, adult wording on football pages, all five case studies readable on Reviews
+- [x] Accessibility: skip link, named icon buttons, hidden decorative emojis; axe scan clean on key pages
+- [ ] Security headers: not possible on the current hosting (no custom response headers); skipped
+- [ ] Waiting on Phil: parking and public-transport facts for the contact page ([PARKING], [PUBLIC_TRANSPORT])
+- [ ] Waiting on Phil: connect www.valorform.com (DNS still missing) so it forwards to https://valorform.com
+- [ ] After the next publish: delete the old 20 MB hero video file (the live site still uses it until then)
+- [ ] Not reached: 150 KB JavaScript on the homepage (see closing report for the measured size)
+

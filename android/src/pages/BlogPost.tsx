@@ -8,6 +8,7 @@ import { SEO } from "@/components/SEO";
 import { Card, CardContent } from "@/components/ui/card";
 import NotFound from "@/pages/NotFound";
 import { getPost, getRelatedPosts, renderMarkdown } from "@/lib/blog";
+import { currentLocalePrefix } from "@/lib/locale";
 
 const SITE = "https://valorform.com";
 
@@ -19,7 +20,7 @@ export default function BlogPost() {
 
   const post = useMemo(() => getPost(slug, lang), [slug, lang]);
   const related = useMemo(() => (post ? getRelatedPosts(post, lang) : []), [post, lang]);
-  const html = useMemo(() => (post ? renderMarkdown(post.markdown) : ""), [post]);
+  const html = useMemo(() => (post ? renderMarkdown(post.markdown, currentLocalePrefix()) : ""), [post]);
 
   if (!post) return <NotFound />;
 
@@ -68,7 +69,7 @@ export default function BlogPost() {
       />
       <Navigation />
 
-      <main className="pt-32 pb-20 px-4">
+      <main id="main-content" className="pt-32 pb-20 px-4">
         <article className="container mx-auto max-w-3xl">
           <nav aria-label={t("localLanding.breadcrumbAria")} className="text-sm text-muted-foreground mb-6">
             <Link to="/" className="hover:text-primary">{t("localLanding.breadcrumbHome")}</Link>

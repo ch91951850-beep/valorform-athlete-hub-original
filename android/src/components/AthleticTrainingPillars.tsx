@@ -29,7 +29,7 @@ export function AthleticTrainingPillars() {
             const Icon = ICONS[i] ?? ICONS[0];
             return (
               <li key={i}>
-                <Card className="p-6 h-full text-center bg-gradient-to-br from-card to-primary/5 border-border/40 hover:border-primary/50 transition-all">
+                <Card className="p-6 h-full text-center bg-gradient-to-br from-card to-primary/5 border-border/40 hover:border-primary/50 transition">
                   <div className="w-16 h-16 mx-auto mb-5 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-lg shadow-primary/30">
                     <Icon className="h-7 w-7" aria-hidden="true" />
                   </div>

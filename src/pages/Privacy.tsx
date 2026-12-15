@@ -9,9 +9,9 @@ export default function Privacy() {
   const sections = t("privacy.sections", { returnObjects: true }) as Array<{ title: string; text: string }>;
   return (
     <div className="min-h-screen bg-background">
-      <SEO title={`${t("auditSeo.privacyTitle")} | Valorform`} description={t("auditSeo.privacyDescription")} path="/privacy" />
+      <SEO title={`${t("auditSeo.privacyTitle")} | ${t("auditSeo.legalSuffix")}`} description={t("auditSeo.privacyDescription")} path="/privacy" />
       <Navigation />
-      <main className="container max-w-4xl mx-auto px-4 pt-32 pb-20">
+      <main id="main-content" className="container max-w-4xl mx-auto px-4 pt-32 pb-20">
         <h1 className="text-4xl md:text-5xl font-bold mb-10">{t("auditSeo.privacyTitle")}</h1>
         <div className="space-y-8">
           {sections.map((section, index) => (

@@ -37,7 +37,9 @@
   "hero": {
     "title": "Voetbaltraining & prestatiediagnostiek",
     "subtitle": "in München",
-    "cta": "Begin nu"
+    "cta": "Begin nu",
+    "pauseVideo": "Achtergrondvideo pauzeren",
+    "playVideo": "Achtergrondvideo afspelen"
   },
   "whoWeAre": {
     "title": "Wie Wij Zijn",
@@ -52,7 +54,7 @@
     },
     "results": {
       "title": "Bewezen Resultaten",
-      "text": "Honderden klanten hebben hun fitnessdoelen bereikt door onze gestructureerde programma's. Duurzame systemen creëren herhaalbare resultaten."
+      "text": "Gestructureerde programma's met duidelijke doelen en regelmatige tests laten zien waar je staat en wat de volgende stap is. Duurzame systemen creëren herhaalbare resultaten."
     },
     "science": {
       "title": "Wetenschappelijk Onderbouwd",
@@ -253,7 +255,8 @@
       "line1": "Adalbert-Stifter-Str. 13",
       "line2": "85540 Haar-Ottendichl, Duitsland"
     },
-    "toolsHeading": "Gratis tools & calculators"
+    "toolsHeading": "Gratis tools & calculators",
+    "legal": "Juridisch"
   },
   "checkout": {
     "title": "Afrekenen",
@@ -688,7 +691,7 @@
       "faqs": [
         {
           "q": "Voor wie is de individuele voetbalcoaching van Valorform in München bedoeld?",
-          "a": "Wij trainen amateur- en semi-professionele voetballers van alle leeftijden — van jeugdspelers die basisvaardigheden opbouwen tot volwassen amateurs die zich voorbereiden op het seizoen in de Kreisliga of Bezirksliga. Sessies lopen 1:1 (Solo), 1:2 (Dual), 1:3 (Trio) of als Striker-Pro-pakketten, afhankelijk van je focus en budget."
+          "a": "Wij trainen volwassen amateurvoetballers, van recreatieve spelers tot spelers die zich voorbereiden op het seizoen in de Kreisliga of Bezirksliga. Sessies lopen 1:1 (Solo), 1:2 (Dual), 1:3 (Trio) of als Striker-Pro-pakketten, afhankelijk van je focus en budget."
         },
         {
           "q": "Wat omvat een typische individuele voetbaltrainingssessie?",
@@ -2110,7 +2113,8 @@
         "anna": "#1",
         "tom": "2 jaar",
         "sophie": "100%"
-      }
+      },
+      "allTitle": "Alle casestudy's"
     },
     "reviewRedirect": {
       "seoTitle": "Laat een review achter | Valorform",
@@ -2122,38 +2126,7 @@
     "serviceFaq": {
       "defaultTitle": "Veelgestelde vragen"
     },
-    "serviceIncludes": {},
-    "testimonials": {
-      "title": "Echte doorbraken van echte sporters",
-      "subtitle": "Personal training in München, lactaatdrempeltests voor hardlopers, jeugdvoetbaltraining in München — dit zeggen onze klanten.",
-      "starsAriaLabel": "5 van de 5 sterren",
-      "items": [
-        {
-          "name": "Lukas M.",
-          "sport": "American football-speler (middelbare school)",
-          "headline": "40-yard sprint 0,4 seconden sneller",
-          "quote": "Datagedreven American football-training in München veranderde hoe ik het spel lees. Snelheid, behendigheid en lactaattests gaven me een echt plan."
-        },
-        {
-          "name": "Anna K.",
-          "sport": "Marathonloper",
-          "headline": "Marathon onder de 3:30 dankzij wetenschappelijk onderbouwd tempo",
-          "quote": "Lactaatdrempeltests voor hardlopers zijn een gamechanger — elke trainingszone is eindelijk logisch."
-        },
-        {
-          "name": "Marco S.",
-          "sport": "Fitnessliefhebber",
-          "headline": "9 kg afgevallen en meetbaar sterker geworden",
-          "quote": "Personal training in de buurt die daadwerkelijk lichaamssamenstelling volgt en het plan maandelijks aanpast."
-        },
-        {
-          "name": "Sofia R.",
-          "sport": "Triatlete",
-          "headline": "VO₂max in één seizoen met 11% gestegen",
-          "quote": "Lactaat- en VO2max-tests voor hardlopers en wielrenners, plus voedingscoaching — eindelijk een coach die bewijst wat werkt."
-        }
-      ]
-    }
+    "serviceIncludes": {}
   },
   "evaluationAddOn": {
     "badge": "Add-on",
@@ -2204,7 +2177,7 @@
         "neighborhood": "Trudering",
         "title": "Prestatiediagnostiek Trudering — VO2max & lactaat | Valorform",
         "description": "Sportwetenschappelijke prestatiediagnostiek in München-Trudering: VO2max, lactaattest en lichaamsanalyse voor amateurs, hardlopers en voetballers.",
-        "h1": "Prestatiediagnostiek Trudering — sportwetenschap voor amateurs en atleten",
+        "h1": "Prestatiediagnostiek Trudering — sportwetenschap voor amateurs",
         "intro": "Vlak bij Trudering in München-Oost biedt Valorform labgebaseerde prestatiediagnostiek voor ambitieuze recreanten, hardlopers, voetballers en duursporters. Je traint op echte fysiologische data in plaats van op gevoel.",
         "faq1q": "Hoe ver ligt Valorform van Trudering?",
         "faq1a": "Onze studio staat aan de Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, in München-Oost en op enkele minuten van Trudering en Riem.",
@@ -3076,7 +3049,8 @@
         "We beginnen met je trainingsgeschiedenis, beweging en huidige conditie. Indien nuttig geven lichaamssamenstelling, lactaat- of VO2 max-testen extra informatie. Je programma legt vervolgens prioriteiten voor kracht, conditie en techniek vast.",
         "Regelmatige gesprekken helpen het programma aan te passen aan je vooruitgang en agenda. Je kunt kiezen voor coaching in het Nederlands, Duits, Engels of Pools. Bekijk de diensten voor actuele mogelijkheden en neem contact op voor een passende training."
       ]
-    }
+    },
+    "legalSuffix": "Valorform performancetraining München"
   },
   "privacy": {
     "sections": [
@@ -3102,7 +3076,7 @@
       },
       {
         "title": "Kaarten en andere verbindingen",
-        "text": "De ingesloten OpenStreetMap-kaart ontvangt je IP-adres en browserverzoekgegevens bij het laden. Google Maps of sociale links openen deelt informatie rechtstreeks met de aanbieder. De taal voor adressen zonder taalprefix wordt gekozen op basis van de taalinstelling van je browser, niet op basis van je IP-adres of locatie. Wisselkoersverzoeken gaan naar exchangerate-api.com om omgerekende prijzen te tonen."
+        "text": "De locatiekaart is een stilstaand beeld dat op deze website is opgeslagen. De interactieve OpenStreetMap-kaart laadt pas nadat je op „Interactieve kaart laden” klikt; dan ontvangt OpenStreetMap je IP-adres en browserverzoekgegevens. Google Maps of sociale links openen deelt informatie rechtstreeks met de aanbieder. Het adres zonder taalprefix toont een taalkeuze; er wordt geen taal gekozen op basis van je IP-adres of locatie. Wisselkoersen voor omgerekende prijzen komen van onze eigen server, die één keer per dag exchangerate-api.com raadpleegt; je browser neemt geen contact op met die aanbieder."
       },
       {
         "title": "Doelen, bewaring en rechten",
@@ -3200,7 +3174,7 @@
         "takeaway": "Je krijgt een rapport over je lichaamssamenstelling met je vetpercentage. Herhaalde metingen onder dezelfde omstandigheden laten zien of training en voeding werken."
       },
       "footballTraining": {
-        "for": "Voor amateurvoetballers en talenten op elke positie die naast de clubtraining individuele aandacht willen, alleen, met z'n tweeën of met z'n drieën.",
+        "for": "Voor volwassen amateurvoetballers op elke positie die naast de clubtraining individuele aandacht willen, alleen, met z'n tweeën of met z'n drieën.",
         "process": "Elke sessie duurt precies 45 minuten en vindt één keer per week plaats. We werken aan wat jij wilt verbeteren, zoals techniek, afwerken, snelheid of keuzes maken, aangevuld met suggesties van de coach.",
         "takeaway": "Na elke sessie krijg je duidelijke coachingpunten en oefeningen om zelf te herhalen, zodat de vooruitgang zichtbaar wordt in wedstrijden."
       },
@@ -3372,7 +3346,28 @@
     "mapAria": "Kaart met de locatie van Valorform in Haar-Ottendichl",
     "formTitle": "Stuur een bericht",
     "formText": "Gebruik voor vragen en afspraakverzoeken het contactformulier op de startpagina. Kies daar je onderwerp, dan komt je bericht direct op de juiste plek terecht.",
-    "formLink": "Naar het contactformulier"
+    "formLink": "Naar het contactformulier",
+    "mapLoad": "Interactieve kaart laden",
+    "bookingTitle": "Zo maak je een afspraak",
+    "bookingSteps": [
+      "Stuur een bericht via het contactformulier of bel tijdens de openingstijden. Vertel welke dienst je interesseert en wanneer je meestal kunt.",
+      "We antwoorden met beschikbare data en beantwoorden vragen over de dienst, de prijs en de voorbereiding.",
+      "Je bevestigt een datum. De afspraak is dan voor jou gereserveerd; langskomen zonder afspraak is niet mogelijk."
+    ],
+    "visitTitle": "Goed om te weten voor je bezoek",
+    "visitItems": [
+      "Valorform werkt alleen op afspraak, maandag tot en met vrijdag van 07:00 tot 21:00 uur en zaterdag van 08:00 tot 16:00 uur.",
+      "Kom op tijd. Ben je meer dan 10 minuten te laat, dan geldt de sessie als geannuleerd.",
+      "Je kunt betalen met kaart, Wise, Revolut, Google Pay of Apple Pay.",
+      "Teamtraining is alleen op aanvraag; beschrijf je team in het bericht."
+    ],
+    "coachTitle": "Wie je ontmoet",
+    "servicesTitle": "Diensten op deze locatie",
+    "servicesText": "Alle tests en trainingen vinden op afspraak plaats. Kies een dienst om te zien wat die inhoudt, voor wie die is en wat die kost.",
+    "directionsTitle": "Route",
+    "directionsText": "Het adres is Adalbert-Stifter-Str. 13 in Haar-Ottendichl, aan de oostrand van München bij Trudering en Riem. Via de routelink hierboven krijg je de route vanaf jouw locatie.",
+    "parkingLabel": "Parkeren",
+    "transportLabel": "Openbaar vervoer"
   },
   "footballPages": {
     "linksTitle": "Voetbal voor volwassen amateurspelers",
@@ -3424,7 +3419,7 @@
         "linkText": "Gericht trainen op de eerste meters, sprint, richtingsverandering en looptechniek.",
         "title": "Snelheidstraining voetbal München | Valorform",
         "description": "Snelheidstraining voor volwassen amateurvoetballers in München: aanzetten, sprinten, richtingsverandering en looptechniek, individueel of in een kleine groep.",
-        "h1": "Snelheidstraining voor voetballers: aanzet, sprint en richtingsverandering",
+        "h1": "Snelheidstraining voor voetballers: aanzet, sprint en keren",
         "intro": "In het amateurvoetbal beslissen vaak de eerste meters: wie het eerst bij de bal is, heeft de keuze. Snelheid is niet alleen talent. Aanzetten, looptechniek en richtingsveranderingen kun je ook als volwassene gericht trainen.",
         "sections": [
           {
@@ -3500,5 +3495,16 @@
         ]
       }
     }
+  },
+  "a11y": {
+    "skipToContent": "Naar de hoofdinhoud",
+    "openMenu": "Menu openen",
+    "closeMenu": "Menu sluiten",
+    "selectLanguage": "Taal en valuta",
+    "scrollToTop": "Naar boven scrollen",
+    "openChat": "Supportchat openen",
+    "closeChat": "Chat sluiten",
+    "sendMessage": "Bericht verzenden",
+    "mainMenu": "Hoofdmenu"
   }
 }

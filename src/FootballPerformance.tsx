@@ -13,7 +13,7 @@ const FootballPerformance = () => {
       <Navigation />
       
       {/* Hero Layout Portal */}
-      <main className="container mx-auto max-w-5xl px-4 py-24 mt-10">
+      <main id="main-content" className="container mx-auto max-w-5xl px-4 py-24 mt-10">
         <header className="mb-16 border-b border-border/60 pb-10">
           <span className="text-primary font-bold uppercase tracking-widest text-sm bg-primary/10 px-3 py-1 rounded-full">
             Cornerstone Pillar Resource
@@ -127,7 +127,7 @@ const FootballPerformance = () => {
           <p className="text-muted-foreground mb-8 max-w-2xl mx-auto text-sm md:text-base">
             Egal ob du deine Ausdauer über einen professionellen Laktattest optimieren oder deine Sprintschnelligkeit auf Profi-Niveau heben willst: Unser sportwissenschaftliches Coaching bringt dich ans Ziel [local].
           </p>
-          <a href="/" className="inline-block bg-primary text-white font-bold px-8 py-4 rounded-xl shadow-lg hover:bg-primary/90 transition-all duration-200 tracking-wide">
+          <a href="/de/" className="inline-block bg-primary text-white font-bold px-8 py-4 rounded-xl shadow-lg hover:bg-primary/90 transition duration-200 tracking-wide">
             Jetzt kostenloses Erstgespräch anfragen
           </a>
         </div>

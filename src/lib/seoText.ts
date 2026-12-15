@@ -1,6 +1,6 @@
-/** Search results cut titles after about 60 characters and descriptions after about 160. */
+/** Search results cut titles after about 60 characters and descriptions after about 155. */
 export const MAX_TITLE = 60;
-export const MAX_DESCRIPTION = 160;
+export const MAX_DESCRIPTION = 155;
 
 function cutAtWord(text: string, max: number): string {
   const cut = text.slice(0, max - 1);

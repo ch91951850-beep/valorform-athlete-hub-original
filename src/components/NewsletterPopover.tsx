@@ -9,15 +9,16 @@ import {
 } from "@/components/ui/popover";
 import { useToast } from "@/hooks/use-toast";
 import { loadBackend } from "@/lib/backend";
-import { z } from "zod";
 import { useTranslation } from "react-i18next";
 
-// Email validation schema
-const emailSchema = z.string()
-  .trim()
-  .toLowerCase()
-  .email({ message: "Please enter a valid email address" })
-  .max(254, { message: "Email must be less than 254 characters" });
+// Email check without a validation library, so the menu stays light. The backend validates again.
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const emailSchema = {
+  safeParse(value: string): { success: true; data: string } | { success: false } {
+    const data = value.trim().toLowerCase();
+    return data.length <= 254 && EMAIL_RE.test(data) ? { success: true, data } : { success: false };
+  },
+};
 
 const motivationalQuotes = [
   "Champions are made when no one is watching.",
@@ -87,7 +88,7 @@ export const NewsletterPopover = () => {
       return;
     }
 
-    const validatedEmail = validationResult.data;
+    const validatedEmail = (validationResult as { success: true; data: string }).data;
     setIsLoading(true);
 
     try {

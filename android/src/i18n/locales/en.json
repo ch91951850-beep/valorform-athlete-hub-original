@@ -37,7 +37,9 @@
   "hero": {
     "title": "Football Training & Performance Testing",
     "subtitle": "in Munich",
-    "cta": "Get Started"
+    "cta": "Get Started",
+    "pauseVideo": "Pause background video",
+    "playVideo": "Play background video"
   },
   "whoWeAre": {
     "title": "Who We Are",
@@ -52,7 +54,7 @@
     },
     "results": {
       "title": "Proven Results",
-      "text": "Hundreds of clients have achieved their fitness goals through our structured programs. Sustainable systems create repeatable results."
+      "text": "Structured programmes with clear targets and regular testing show where you stand and what comes next. Sustainable systems create repeatable results."
     },
     "science": {
       "title": "Science-Based",
@@ -253,7 +255,8 @@
       "line1": "Adalbert-Stifter-Str. 13",
       "line2": "85540 Haar-Ottendichl, Germany"
     },
-    "toolsHeading": "Free tools & calculators"
+    "toolsHeading": "Free tools & calculators",
+    "legal": "Legal"
   },
   "checkout": {
     "title": "Checkout",
@@ -688,7 +691,7 @@
       "faqs": [
         {
           "q": "Who is Valorform's football individual coaching in Munich designed for?",
-          "a": "We coach amateur and semi-professional footballers of every age — from youth players building fundamentals to adult amateurs preparing for the Kreisliga or Bezirksliga season. Sessions run 1:1 (Solo), 1:2 (Dual), 1:3 (Trio) or as Striker-Pro packages depending on your focus and budget."
+          "a": "We coach adult amateur footballers, from recreational players to those preparing for the Kreisliga or Bezirksliga season. Sessions run 1:1 (Solo), 1:2 (Dual), 1:3 (Trio) or as Striker-Pro packages depending on your focus and budget."
         },
         {
           "q": "What does a typical football individual coaching session include?",
@@ -2110,7 +2113,8 @@
         "anna": "#1",
         "tom": "2yrs",
         "sophie": "100%"
-      }
+      },
+      "allTitle": "All case studies"
     },
     "reviewRedirect": {
       "seoTitle": "Leave a Review | Valorform",
@@ -2122,38 +2126,7 @@
     "serviceFaq": {
       "defaultTitle": "Frequently Asked Questions"
     },
-    "serviceIncludes": {},
-    "testimonials": {
-      "title": "Real breakthroughs from real athletes",
-      "subtitle": "Personal training in Munich, lactate threshold testing for runners, youth football coaching in Munich — here's what our clients say.",
-      "starsAriaLabel": "5 out of 5 stars",
-      "items": [
-        {
-          "name": "Lukas M.",
-          "sport": "High School Football Player",
-          "headline": "Cut my 40-yard dash by 0.4 seconds",
-          "quote": "Data-backed football training in Munich changed how I read the game. Speed, agility and lactate testing gave me a real plan."
-        },
-        {
-          "name": "Anna K.",
-          "sport": "Marathon Runner",
-          "headline": "Hit a sub-3:30 marathon with science-based pacing",
-          "quote": "Lactate threshold testing for runners is a game changer — every training zone finally makes sense."
-        },
-        {
-          "name": "Marco S.",
-          "sport": "Fitness Enthusiast",
-          "headline": "Lost 9 kg and gained measurable strength",
-          "quote": "Personal training near me that actually tracks body composition and adjusts the plan monthly."
-        },
-        {
-          "name": "Sofia R.",
-          "sport": "Triathlete",
-          "headline": "VO₂ max up 11% in one season",
-          "quote": "Lactate and VO2 max testing for runners and cyclists, plus nutrition coaching — finally a coach who proves what works."
-        }
-      ]
-    }
+    "serviceIncludes": {}
   },
   "evaluationAddOn": {
     "badge": "Add-on",
@@ -2204,7 +2177,7 @@
         "neighborhood": "Trudering",
         "title": "Performance Diagnostics Trudering — VO2 Max & Lactate | Valorform",
         "description": "Sports science performance diagnostics in Munich-Trudering: VO2 max, lactate step test and body composition for amateur athletes, runners and footballers.",
-        "h1": "Performance Diagnostics Trudering — Sports Science for Amateurs & Athletes",
+        "h1": "Performance Diagnostics Trudering — Sports Science for Amateurs",
         "intro": "Right next to Trudering in Munich East, Valorform offers lab-based performance diagnostics for ambitious recreational athletes, runners, footballers and endurance athletes. You train on real physiological data instead of guesswork.",
         "faq1q": "How far is Valorform from Trudering?",
         "faq1a": "Our studio is at Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, in Munich East and only minutes from Trudering, Riem and Waldtrudering.",
@@ -3076,7 +3049,8 @@
         "We start with your training history, movement and current fitness. Where useful, body composition, lactate or VO2 max testing provides additional information. Your programme then sets clear priorities for strength, conditioning and technique.",
         "Regular check-ins help us adjust the programme to your progress and schedule. You can choose coaching in English, German, Polish or Dutch. Explore the service pages for current options and contact us to discuss a suitable training arrangement."
       ]
-    }
+    },
+    "legalSuffix": "Valorform Performance Training Munich"
   },
   "privacy": {
     "sections": [
@@ -3102,7 +3076,7 @@
       },
       {
         "title": "Maps and other connections",
-        "text": "The embedded OpenStreetMap map receives your IP address and browser request information when loaded. Opening Google Maps or social links shares information directly with that provider. The language for addresses without a language prefix is chosen from your browser's language setting, not from your IP address or location. Exchange-rate requests are sent to exchangerate-api.com to display converted prices."
+        "text": "The location map is a still image stored on this website. The interactive OpenStreetMap map loads only after you click \"Load interactive map\"; OpenStreetMap then receives your IP address and browser request information. Opening Google Maps or social links shares information directly with that provider. The address without a language prefix shows a language selection; no language is chosen from your IP address or location. Exchange rates for converted prices come from our own server, which asks exchangerate-api.com once a day; your browser does not contact that provider."
       },
       {
         "title": "Purposes, retention and your rights",
@@ -3200,7 +3174,7 @@
         "takeaway": "You receive a body composition report with your body fat percentage. Repeating the measurement under the same conditions shows whether training and nutrition are working."
       },
       "footballTraining": {
-        "for": "For amateur and aspiring footballers in any position who want individual attention alongside club training, alone, with a partner or in a group of three.",
+        "for": "For adult amateur footballers in any position who want individual attention alongside club training, alone, with a partner or in a group of three.",
         "process": "Each session lasts exactly 45 minutes and takes place once a week. We work on what you want to improve, such as technique, finishing, speed or decision-making, combined with the coach's own suggestions.",
         "takeaway": "You get clear coaching points after every session and drills to repeat on your own, so progress carries over into matches."
       },
@@ -3372,7 +3346,28 @@
     "mapAria": "Map showing Valorform's location in Haar-Ottendichl",
     "formTitle": "Send a message",
     "formText": "For enquiries and appointment requests, please use the contact form on the homepage. Choose your topic there and your message reaches the right place directly.",
-    "formLink": "Go to the contact form"
+    "formLink": "Go to the contact form",
+    "mapLoad": "Load interactive map",
+    "bookingTitle": "How to book an appointment",
+    "bookingSteps": [
+      "Send a message through the contact form or call during opening hours. Tell us which service you are interested in and when you are usually free.",
+      "We reply with available dates and answer open questions about the service, the price and how to prepare.",
+      "You confirm a date. Your appointment is then reserved for you; visits without an appointment are not possible."
+    ],
+    "visitTitle": "Good to know before your visit",
+    "visitItems": [
+      "Valorform works by appointment only, Monday to Friday from 07:00 to 21:00 and Saturday from 08:00 to 16:00.",
+      "Please arrive on time. If you are more than 10 minutes late, the session counts as cancelled.",
+      "You can pay by card, Wise, Revolut, Google Pay or Apple Pay.",
+      "Team training is available on request only; please describe your team in the message."
+    ],
+    "coachTitle": "Who you will meet",
+    "servicesTitle": "Services at this location",
+    "servicesText": "All tests and training sessions take place by appointment. Choose a service to see what it involves, who it is for and what it costs.",
+    "directionsTitle": "Getting here",
+    "directionsText": "The address is Adalbert-Stifter-Str. 13 in Haar-Ottendichl, on the eastern edge of Munich near Trudering and Riem. Use the route link above for directions from your location.",
+    "parkingLabel": "Parking",
+    "transportLabel": "Public transport"
   },
   "footballPages": {
     "linksTitle": "Football for adult amateur players",
@@ -3424,7 +3419,7 @@
         "linkText": "Train acceleration, sprinting, changes of direction and running technique.",
         "title": "Speed Training for Football Munich | Valorform",
         "description": "Speed training for adult amateur footballers in Munich: acceleration, sprinting, changes of direction and running technique, alone or in a small group.",
-        "h1": "Speed training for football: acceleration, sprint and change of direction",
+        "h1": "Speed training for football: acceleration, sprint and turning",
         "intro": "In amateur football the first few metres often decide: whoever reaches the ball first has the choice. Speed is not only talent. Acceleration, running technique and changes of direction can be trained as an adult too.",
         "sections": [
           {
@@ -3500,5 +3495,16 @@
         ]
       }
     }
+  },
+  "a11y": {
+    "skipToContent": "Skip to main content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "selectLanguage": "Language and currency",
+    "scrollToTop": "Scroll to top",
+    "openChat": "Open support chat",
+    "closeChat": "Close chat",
+    "sendMessage": "Send message",
+    "mainMenu": "Main menu"
   }
 }

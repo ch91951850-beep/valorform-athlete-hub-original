@@ -6,7 +6,7 @@ import { preview } from "vite";
 import puppeteer from "puppeteer-core";
 import chromium from "@sparticuz/chromium";
 
-import { sitemapPaths, validatePage, redirectMap, redirectStub, normalizeHomeLinks, openPlaceholders, MAX_PRERENDER_PAGES } from "./prerender-validation";
+import { sitemapPaths, validatePage, redirectMap, redirectStub, normalizeHomeLinks, tuneHead, linkProblems, openPlaceholders, MAX_PRERENDER_PAGES } from "./prerender-validation";
 const SITE = "https://valorform.com";
 const MAX_OUTPUT_FILES = 45000;
 const MAX_OUTPUT_BYTES = 2.5 * 1024 ** 3;
@@ -64,6 +64,7 @@ async function main() {
   let browser: Awaited<ReturnType<typeof puppeteer.launch>> | undefined;
   try {
     browser = await puppeteer.launch({ executablePath: process.env.PRERENDER_CHROME || await chromium.executablePath(), args: chromium.args, headless: true });
+    const assetNames = readdirSync(join(dist, "assets"));
     const pages: Array<[string, string]> = [];
     const failures: string[] = [];
     const placeholders: Record<string, string[]> = {};
@@ -88,6 +89,8 @@ async function main() {
       });
       await page.goto(`http://127.0.0.1:4179${path}`, { waitUntil: "domcontentloaded" });
       await page.waitForFunction((expected) => document.querySelector("#root h1") && document.querySelector('link[rel="canonical"]')?.getAttribute("href") === expected, { timeout: 20000 }, `${SITE}${path}`);
+      // Sections that download after first paint (contact form) must be in the exported page too.
+      await page.waitForNetworkIdle({ idleTime: 200, timeout: 15000 });
       if (errors.length) throw new Error(`${path}: ${errors.join("; ")}`);
       // Site search reads the same visible text: page heading, description and each section under its heading.
       const searchEntry = await page.evaluate(SEARCH_TEXT_SOURCE) as { t: string; d: string; s: Array<[string, string]> };
@@ -110,13 +113,30 @@ async function main() {
         document.head.appendChild(style);
         return "<!doctype html>\n" + document.documentElement.outerHTML;
       });
-      const html = normalizeHomeLinks(rawHtml);
+      const html = tuneHead(normalizeHomeLinks(rawHtml), path, assetNames);
       for (const gap of openPlaceholders(html)) (placeholders[gap] ??= []).push(path);
       try { validatePage(html, path); } catch (error) { failures.push(String((error as Error).message)); }
       pages.push([path, html]);
       await page.close();
       if (pages.length % 25 === 0) console.log(`[prerender] captured ${pages.length}/${paths.length}`);
     }
+    const realPaths = new Set(paths);
+    for (const [path, html] of pages) failures.push(...linkProblems(html, path, realPaths, redirects));
+    const rootPage = await browser.newPage();
+    await rootPage.setViewport({ width: 1280, height: 1800 });
+    await rootPage.setRequestInterception(true);
+    rootPage.on("request", (request) => {
+      const url = new URL(request.url());
+      if (url.origin !== "http://127.0.0.1:4179" || ["media", "image", "font"].includes(request.resourceType())) void request.abort();
+      else void request.continue();
+    });
+    await rootPage.goto("http://127.0.0.1:4179/", { waitUntil: "domcontentloaded" });
+    await rootPage.waitForFunction((expected) => document.querySelector("#root h1") && document.querySelector('link[rel="canonical"]')?.getAttribute("href") === expected, { timeout: 20000 }, `${SITE}/`);
+    const rootHtml = await rootPage.evaluate(`(function () {
+      document.querySelectorAll('link[rel="preload"][as="style"]').forEach(function (node) { node.setAttribute("rel", "stylesheet"); node.removeAttribute("as"); node.removeAttribute("onload"); });
+      return "<!doctype html>\\n" + document.documentElement.outerHTML;
+    })()`) as string;
+    await rootPage.close();
     if (failures.length) throw new Error(`${failures.length} page(s) failed checks:\n${failures.slice(0, 60).join("\n")}`);
     for (const [path, html] of pages) {
       const file = join(dist, path.replace(/^\//, ""), "index.html");
@@ -133,9 +153,13 @@ async function main() {
       const file = join(dist, from.replace(/^\//, ""), "index.html");
       mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, redirectStub(to));
     }
-    // The root is a readable English page even before JavaScript handles locale selection.
-    const root = pages.find(([path]) => path === "/en/")![1];
-    writeFileSync(join(dist, "index.html"), root);
+    // The bare address is its own page: a language choice that never forwards by itself.
+    // The same file is the app shell for addresses that are not exported (account pages),
+    // so the choice is cleared there before anything is shown.
+    if (!/<h1[\s>]/.test(rootHtml) || !rootHtml.includes(`<link rel="canonical" href="${SITE}/">`)) throw new Error("/: language choice page is incomplete");
+    for (const locale of ["en", "de", "pl", "nl"]) if (!rootHtml.includes(`href="/${locale}/"`)) throw new Error(`/: missing link to /${locale}/`);
+    if (/http-equiv="refresh"/i.test(rootHtml)) throw new Error("/: must not forward automatically");
+    writeFileSync(join(dist, "index.html"), tuneHead(rootHtml, "/", []).replace(/(<div id="root">[\s\S]*?)(<script type="module")/, `$1<script>if(location.pathname!=="/")document.getElementById("root").innerHTML="";</script>$2`));
     const size = outputSize(dist);
     if (size.files > MAX_OUTPUT_FILES || size.bytes > MAX_OUTPUT_BYTES) throw new Error("Publish output limit exceeded");
     for (const [gap, where] of Object.entries(placeholders)) console.warn(`[prerender] OPEN PLACEHOLDER ${gap} on ${where.length} page(s), e.g. ${where.slice(0, 3).join(", ")}`);
