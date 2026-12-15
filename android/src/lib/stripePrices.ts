@@ -73,11 +73,15 @@ export const SERVICE_PRICES: Record<string, string> = {
 
 // Football single-session prices (EUR, one-time, LIVE mode)
 export const FOOTBALL_SESSION_PRICES: Record<string, string> = {
-  solo:    "price_1Tj0FZC9xg1C8LDYvZa7ZZFp", // €40
-  dual:    "price_1Tj0FZC9xg1C8LDYHcEfAk0P", // €60
-  trio:    "price_1Tj0FaC9xg1C8LDYeGTIwStA", // €70
-  striker: "price_1Tj0FaC9xg1C8LDYGsVji7eK", // €75
+  solo:    "price_1UmrKrC9xg1C8LDYO2a5n2L3", // €65
+  dual:    "price_1UmrKwC9xg1C8LDYGt9KeVej", // €95
+  trio:    "price_1UmrKxC9xg1C8LDYXOqbJML4", // €120
+  striker: "price_1UmrKyC9xg1C8LDY1t5oaEkE", // €85
 };
+
+// What the site shows per football session, in EUR. The page reads these, and
+// a test keeps them equal to the amounts the payment page charges.
+export const FOOTBALL_SESSION_EUR: Record<string, number> = { solo: 65, dual: 95, trio: 120, striker: 85 };
 
 // Localized duration -> canonical month count
 export function durationToMonths(duration: string): number | null {

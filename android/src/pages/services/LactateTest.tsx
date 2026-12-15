@@ -1,4 +1,5 @@
 import { ServiceVisitInfo } from "@/components/ServiceVisitInfo";
+import { SERVICE_PRICES } from "@/lib/stripePrices";
 import { ServiceKeyFacts, useCoreFaqs } from "@/components/ServiceKeyFacts";
 import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
 import { Navigation } from "@/components/Navigation";
@@ -34,7 +35,7 @@ const LactateTest = () => {
       duration: "Single Session",
       category: "service",
       quantity: 1,
-      priceId: "price_1THgvPCG0ladOQmHprgEL3kG",
+      priceId: SERVICE_PRICES["lactate-test"],
     });
     toast({
       title: t("common.addedToCart"),

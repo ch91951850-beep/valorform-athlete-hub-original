@@ -45,3 +45,9 @@
 - Translations load one language at a time through the i18n backend in `src/i18n/config.ts`; render waits on `i18nReady`, and there is no fallback language (parity is enforced by `i18n-parity.test.ts`). Why: bundling all four languages doubled the entry script.
 - Images, fonts and the hero poster are imported from `src/assets` (hashed, long-cacheable), never referenced from `public/`; icons are WebP at no more than 2.5× display size. Why: unhashed files get no long cache lifetime.
 - Fonts are self-hosted in `src/assets/fonts` with `font-display: swap`; never load Google Fonts.
+- Files every visitor downloads never import `@/integrations/supabase/client`; they call `loadBackend()` from `src/lib/backend.ts`, and the account state connects only on a session hint (`hasSessionHint`), on sign-in pages (`useConnectAccount`) and behind `ProtectedRoute`/`AdminRoute` (enforced by `backendLoading.test.ts`). Why: the account library was the largest part of the first download.
+
+## Checkout
+- Price ids live only in `src/lib/stripePrices.ts` (mirrored in `_shared/price-allowlist.ts` and `_shared/intended-prices.ts`); pages never hard-code one, and a shown amount must equal the intended amount (tested). Why: stale ids broke two services and football charged less than shown.
+- Checkout sends the visitor to the payment page in the same tab; never `window.open` after an await. Why: phones and Safari block it.
+- Checkout texts and validation messages are translation keys in all four languages.

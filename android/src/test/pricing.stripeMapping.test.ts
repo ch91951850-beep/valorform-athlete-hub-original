@@ -10,6 +10,7 @@ import { describe, it, expect } from "vitest";
 import {
   SERVICE_PRICES,
   FOOTBALL_SESSION_PRICES,
+  FOOTBALL_SESSION_EUR,
   getCatalogItems,
 } from "@/lib/stripePrices";
 import { INTENDED_PRICE_AMOUNTS_EUR } from "@/lib/intendedPrices";
@@ -25,6 +26,20 @@ describe("Stripe price mapping coverage", () => {
   it("every football session price has an intended EUR amount", () => {
     for (const [name, id] of Object.entries(FOOTBALL_SESSION_PRICES)) {
       expect(INTENDED_PRICE_AMOUNTS_EUR[id], `${name} (${id})`).toBeDefined();
+    }
+  });
+
+  it("football sessions charge what the site shows: 65, 95, 120 and 85 EUR", () => {
+    expect(FOOTBALL_SESSION_EUR).toEqual({ solo: 65, dual: 95, trio: 120, striker: 85 });
+    for (const [key, id] of Object.entries(FOOTBALL_SESSION_PRICES)) {
+      expect(INTENDED_PRICE_AMOUNTS_EUR[id]!.amount, key).toBe(FOOTBALL_SESSION_EUR[key] * 100);
+    }
+  });
+
+  it("no page carries a price id of its own: ids come from the shared price list", () => {
+    const pages = import.meta.glob("/src/pages/**/*.tsx", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+    for (const [file, source] of Object.entries(pages)) {
+      expect(source.match(/price_1[A-Za-z0-9]{20,}/g) ?? [], file).toEqual([]);
     }
   });
 

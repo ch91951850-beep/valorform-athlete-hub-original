@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { FOOTBALL_SESSION_EUR } from "@/lib/stripePrices";
 import { readFileSync } from "node:fs";
 import { sitemapPaths, validatePage, redirectMap, redirectStub, normalizeHomeLinks, openPlaceholders, MAX_PRERENDER_PAGES } from "../../scripts/prerender-validation";
 import { saveCookiePreferences } from "@/lib/cookiePreferences";
@@ -162,7 +163,10 @@ describe("uploaded SEO audit requirements", () => {
         }
         expect(seo.football.title).toContain(String(SERVICE_FACTS.football.priceFrom));
       }
-      expect(readFileSync("src/pages/services/FootballTraining.tsx", "utf8")).toContain(`gbp: ${SERVICE_FACTS.football.priceFrom}, key: "solo"`);
+      // The cheapest football session is the "from" price, and the page reads it from the shared price list.
+      expect(FOOTBALL_SESSION_EUR.solo).toBe(SERVICE_FACTS.football.priceFrom);
+      expect(Math.min(...Object.values(FOOTBALL_SESSION_EUR))).toBe(SERVICE_FACTS.football.priceFrom);
+      expect(readFileSync("src/pages/services/FootballTraining.tsx", "utf8")).toContain('gbp: FOOTBALL_SESSION_EUR.solo, key: "solo"');
       expect(readFileSync("src/pages/services/LactateTest.tsx", "utf8")).toContain(`formatPrice(${SERVICE_FACTS.lactate.price})`);
       expect(readFileSync("src/pages/services/VO2Max.tsx", "utf8")).toContain(`formatPrice(${SERVICE_FACTS.vo2.price})`);
       expect(readFileSync("src/pages/services/PerformanceDiagnostic.tsx", "utf8")).toContain(`formatPrice(${SERVICE_FACTS.diagnostic.price})`);

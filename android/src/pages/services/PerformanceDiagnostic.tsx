@@ -1,4 +1,5 @@
 import { ServiceVisitInfo } from "@/components/ServiceVisitInfo";
+import { SERVICE_PRICES } from "@/lib/stripePrices";
 import { ServiceKeyFacts, useCoreFaqs } from "@/components/ServiceKeyFacts";
 import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
 import { Navigation } from "@/components/Navigation";
@@ -34,7 +35,7 @@ const PerformanceDiagnostic = () => {
       duration: "Single Session",
       category: "service",
       quantity: 1,
-      priceId: "price_1Shdg4CG0ladOQmHKhQ2iEPk",
+      priceId: SERVICE_PRICES["performance-diagnostic"],
     });
     toast({
       title: t("common.addedToCart"),

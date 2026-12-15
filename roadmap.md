@@ -32,7 +32,7 @@
 - [x] Add 3 years of coaching experience to the coach text (4 languages)
 - [x] Thank-you-page email and summary use the paid order, not the browser cart
 - [x] Icons to small WebP, lighter logo, self-hosted Roboto, one language per visit, hashed hero images, <main> on view-plans
-- [ ] Not done: sign-in library still blocks instant back/forward (needs a larger change to how sign-in loads)
+- [x] Sign-in library no longer loads for visitors; instant back/forward passes in Lighthouse (Dec 15)
 
 ## Dec 15: five-section instruction file
 - [x] Speed: main landmark on every page; images, logo, fonts, route splitting, consent-gated analytics and no IP lookup were already in place
@@ -42,7 +42,7 @@
 - [x] Technical: one LocalBusiness entity, breadcrumbs, preview image per language, sitemap with lastmod
 - [ ] Waiting on Phil: appointment length for lactate test, performance diagnostic and personal training ([DURATION] shows on 16 pages)
 - [ ] Waiting on Phil: confirm "from 75 € per session" for personal training and the health-insurance answer
-- [ ] Not done: sign-in code still loads on every page (needs a larger change to how sign-in loads)
+- [x] Sign-in code loads only when needed (Dec 15)
 
 ## Dec 15 (later): flags, checkout, sign-in code, speed test
 - [x] English and German flag icons from the uploaded 3D flags file
@@ -51,3 +51,4 @@
 - [x] Football sessions charge 65/95/120/85 EUR (Phil's choice: site prices are right)
 - [x] Sign-in code loads only when needed (stored sign-in, account pages, sign-up/chat/sign-out actions)
 - [ ] After the next publish: remove the four earlier football session prices (40/60/70/75 EUR) from the accepted list
+- [x] Lighthouse (phone settings, local copy of the build): German homepage 91 performance, VO2max page 89; accessibility, best practices and SEO 100

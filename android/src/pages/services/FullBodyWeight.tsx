@@ -1,4 +1,5 @@
 import { ServiceVisitInfo } from "@/components/ServiceVisitInfo";
+import { SERVICE_PRICES } from "@/lib/stripePrices";
 import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
@@ -37,7 +38,7 @@ const FullBodyWeight = () => {
       duration: "Single Session",
       category: "service",
       quantity: 1,
-      priceId: "price_1TgVFWCG0ladOQmHOQDS82wQ",
+      priceId: SERVICE_PRICES["body-weight-test"],
     });
     toast({
       title: t("common.addedToCart"),

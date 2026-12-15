@@ -26,14 +26,16 @@ const LOCATION_OPTIONS = [
 
 const emailSchema = z.string()
   .trim()
-  .email({ message: "Please enter a valid email address" })
-  .max(254, { message: "Email must be less than 254 characters" });
+  .email({ message: "checkout.errEmail" })
+  .max(254, { message: "checkout.errEmailLong" });
 
-const nameSchema = z.string().trim().min(2, { message: "Please enter your full name" }).max(120);
-const phoneSchema = z.string().trim().min(6, { message: "Please enter a valid phone number" }).max(32)
-  .regex(/^[\d+\-\s()]+$/, { message: "Phone may contain digits, +, -, spaces, ()" });
+const nameSchema = z.string().trim().min(2, { message: "checkout.errName" }).max(120);
+const phoneSchema = z.string().trim().min(6, { message: "checkout.errPhone" }).max(32)
+  .regex(/^[\d+\-\s()]+$/, { message: "checkout.errPhoneChars" });
 
+// Field errors hold translation keys, so they follow the visitor's language.
 type FieldErrors = { fullName?: string; email?: string; phone?: string };
+type PaymentLink = { url: string; mode: "payment" | "subscription" };
 
 const Checkout = () => {
   const { t } = useTranslation();
@@ -41,7 +43,9 @@ const Checkout = () => {
   const [email, setEmail] = useState("");
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
-  const [location, setLocation] = useState<string>("");
+  // With a single location there is nothing to choose, so it is preselected.
+  const [location, setLocation] = useState<string>(LOCATION_OPTIONS.length === 1 ? LOCATION_OPTIONS[0].value : "");
+  const [paymentLinks, setPaymentLinks] = useState<PaymentLink[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [touched, setTouched] = useState<Record<keyof FieldErrors, boolean>>({ fullName: false, email: false, phone: false });
@@ -81,8 +85,8 @@ const Checkout = () => {
     setErrors(nextErrors);
     if (nextErrors.fullName || nextErrors.email || nextErrors.phone) {
       toast({
-        title: "Please complete the form",
-        description: nextErrors.fullName || nextErrors.email || nextErrors.phone,
+        title: t("checkout.formIncompleteTitle"),
+        description: t(nextErrors.fullName || nextErrors.email || nextErrors.phone || "checkout.tryAgain"),
         variant: "destructive",
       });
       return;
@@ -96,8 +100,8 @@ const Checkout = () => {
     const comingSoon = items.filter((i) => isComingSoonId(i.id));
     if (comingSoon.length > 0) {
       toast({
-        title: "Some items are not yet available",
-        description: `Please remove: ${comingSoon.map((i) => i.name).join(", ")}`,
+        title: t("checkout.notAvailableTitle"),
+        description: t("checkout.notAvailableDesc", { items: comingSoon.map((i) => i.name).join(", ") }),
         variant: "destructive",
       });
       return;
@@ -108,11 +112,8 @@ const Checkout = () => {
     const hasInPersonItems = items.some(i => i.mode !== "subscription");
     if (hasInPersonItems && !location) {
       toast({
-        title: t("checkout.locationRequiredTitle", "Please choose a location"),
-        description: t(
-          "checkout.locationRequiredDesc",
-          "In-person services need a training location before checkout."
-        ),
+        title: t("checkout.locationRequiredTitle"),
+        description: t("checkout.locationRequiredDesc"),
         variant: "destructive",
       });
       return;
@@ -160,19 +161,19 @@ const Checkout = () => {
         `Failing items:\n${failedDump}\n\nFull cart:\n${cartDump}\n\nMy email: ${email || "(not entered)"}\n\nThanks!`
       );
       const subject = encodeURIComponent(`Checkout error — ${missing.length} unmapped item(s)`);
-      const mailto = `mailto:support@valorform.com?subject=${subject}&body=${body}`;
+      const mailto = `mailto:inquiry@valorform.com?subject=${subject}&body=${body}`;
 
       toast({
-        title: `Can't purchase: ${missing.map(i => i.name).join(", ")}`,
+        title: t("checkout.unmappedTitle", { items: missing.map(i => i.name).join(", ") }),
         description: (
           <div className="space-y-2">
-            <p>The following item{missing.length > 1 ? "s aren't" : " isn't"} available for checkout right now:</p>
+            <p>{t("checkout.unmappedDesc")}</p>
             <ul className="text-xs list-disc pl-4">
               {missing.map((m, idx) => (
                 <li key={idx}><span className="font-semibold">{m.name}</span> <span className="opacity-70">(id: {items.find(i => i.name === m.name)?.id || "unknown"})</span></li>
               ))}
             </ul>
-            <a href={mailto} className="inline-block underline font-medium">Contact support (pre-filled email)</a>
+            <a href={mailto} className="inline-block underline font-medium">{t("checkout.contactSupport")}</a>
           </div>
         ),
         variant: "destructive",
@@ -207,24 +208,30 @@ const Checkout = () => {
 
       if (error) throw error;
 
-      const urls: string[] = data?.urls?.map((u: { url: string }) => u.url) ?? (data?.url ? [data.url] : []);
-      if (urls.length === 0) throw new Error("No checkout URL received");
+      if (data?.error) throw new Error(t("checkout.tryAgain"));
 
-      // Open each session sequentially so mixed carts (one-time + sub) both get paid
-      urls.forEach((url, idx) => {
-        setTimeout(() => window.open(url, "_blank"), idx * 300);
-      });
-      toast({
-        title: t("checkout.redirecting"),
-        description: urls.length > 1
-          ? "Two checkout tabs are opening — please complete both."
-          : t("checkout.newTabOpened"),
-      });
+      const links: PaymentLink[] = Array.isArray(data?.urls) && data.urls.length > 0
+        ? data.urls.filter((u: PaymentLink) => typeof u?.url === "string")
+        : data?.url ? [{ url: data.url, mode: "payment" }] : [];
+      if (links.length === 0) throw new Error(t("checkout.tryAgain"));
+
+      if (links.length === 1) {
+        // Same tab: a new tab opened after waiting for the server is blocked
+        // by phones and Safari, which left visitors on a page that did nothing.
+        toast({ title: t("checkout.redirecting") });
+        window.location.assign(links[0].url);
+        return;
+      }
+
+      // A cart with single sessions and a monthly plan needs two payments.
+      // Each one is a link the visitor taps, which no browser blocks.
+      setPaymentLinks(links);
+      toast({ title: t("checkout.twoPaymentsTitle"), description: t("checkout.twoPaymentsDesc") });
     } catch (error) {
-      console.error("Checkout error:", error);
+      console.error("Checkout error:", error instanceof Error ? error.name : "unknown");
       toast({
         title: t("checkout.checkoutFailed"),
-        description: error instanceof Error ? error.message : t("checkout.tryAgain"),
+        description: t("checkout.tryAgain"),
         variant: "destructive",
       });
       navigate(`/payment-failed?reason=create_failed`);
@@ -265,7 +272,6 @@ const Checkout = () => {
     <div className="min-h-screen bg-background">
       <Navigation />
       <main id="main-content">
-      
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-4xl">
           <h1 className="text-5xl md:text-6xl font-bold mb-12 text-foreground">
@@ -286,13 +292,13 @@ const Checkout = () => {
                           {item.packType && (
                             <p className="text-sm text-muted-foreground">{item.packType}</p>
                           )}
-                          <p className="text-lg font-bold text-primary mt-2">
+                          <div className="text-lg font-bold text-primary mt-2">
                             {isLoadingRates ? (
                               <Skeleton className="h-6 w-20" />
                             ) : (
                               formatPrice(item.price)
                             )}
-                          </p>
+                          </div>
                         </div>
                         <Button
                           variant="ghost"
@@ -323,12 +329,12 @@ const Checkout = () => {
                   </div>
                   {!isLoadingRates && calculateTotal() < 5 && (
                     <p className="mt-3 text-xs text-green-600 dark:text-green-400">
-                      ✓ Small-order fee waiver applied — no Stripe processing fee on this order.
+                      ✓ {t("checkout.feeWaived")}
                     </p>
                   )}
                   {!isLoadingRates && calculateTotal() >= 5 && (
                     <p className="mt-3 text-xs text-muted-foreground">
-                      A small payment processing fee (2.9% + 0.30) is added at checkout.
+                      {t("checkout.feeNote")}
                     </p>
                   )}
                 </CardContent>
@@ -340,11 +346,11 @@ const Checkout = () => {
               <Card className="bg-card border-border">
                 <CardContent className="p-6 space-y-6">
                   <div className="space-y-2">
-                    <Label htmlFor="fullName" className="text-foreground">Full name</Label>
+                    <Label htmlFor="fullName" className="text-foreground">{t("checkout.fullName")}</Label>
                     <Input
                       id="fullName"
                       type="text"
-                      placeholder="Jane Doe"
+                      placeholder={t("checkout.fullNamePlaceholder")}
                       value={fullName}
                       onChange={(e) => {
                         setFullName(e.target.value);
@@ -354,11 +360,12 @@ const Checkout = () => {
                       className={fieldClass("fullName")}
                       maxLength={120}
                       autoComplete="name"
+                      autoCapitalize="words"
                       aria-invalid={!!errors.fullName}
                       disabled={isLoading}
                     />
                     {touched.fullName && errors.fullName && (
-                      <p className="text-xs text-destructive">{errors.fullName}</p>
+                      <p className="text-xs text-destructive" role="alert">{t(errors.fullName)}</p>
                     )}
                   </div>
 
@@ -376,18 +383,20 @@ const Checkout = () => {
                       onBlur={() => handleBlur("email", email)}
                       className={fieldClass("email")}
                       maxLength={254}
+                      autoComplete="email"
+                      inputMode="email"
                       aria-invalid={!!errors.email}
                       disabled={isLoading}
                     />
                     {touched.email && errors.email ? (
-                      <p className="text-xs text-destructive">{errors.email}</p>
+                      <p className="text-xs text-destructive" role="alert">{t(errors.email)}</p>
                     ) : (
                       <p className="text-xs text-muted-foreground">{t("checkout.emailHelp")}</p>
                     )}
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="phone" className="text-foreground">Phone number</Label>
+                    <Label htmlFor="phone" className="text-foreground">{t("checkout.phone")}</Label>
                     <Input
                       id="phone"
                       type="tel"
@@ -405,10 +414,10 @@ const Checkout = () => {
                       disabled={isLoading}
                     />
                     {touched.phone && errors.phone ? (
-                      <p className="text-xs text-destructive">{errors.phone}</p>
+                      <p className="text-xs text-destructive" role="alert">{t(errors.phone)}</p>
                     ) : (
                       <p className="text-xs text-muted-foreground">
-                        So we can reach you for booking and session updates. Also collected by Stripe at payment.
+                        {t("checkout.phoneHelp")}
                       </p>
                     )}
                   </div>
@@ -461,11 +470,25 @@ const Checkout = () => {
                     </p>
                   </div>
 
+                  {paymentLinks.length > 1 && (
+                    <div className="rounded-lg border border-primary/50 p-4 space-y-3" role="status">
+                      <p className="font-semibold text-foreground">{t("checkout.twoPaymentsTitle")}</p>
+                      <p className="text-sm text-muted-foreground">{t("checkout.twoPaymentsDesc")}</p>
+                      {paymentLinks.map((link, idx) => (
+                        <Button key={link.url} asChild variant={idx === 0 ? "default" : "outline"} className="w-full">
+                          <a href={link.url} target="_blank" rel="noopener noreferrer">
+                            {idx + 1}. {link.mode === "subscription" ? t("checkout.payPlan") : t("checkout.paySessions")}
+                          </a>
+                        </Button>
+                      ))}
+                    </div>
+                  )}
+
                   <Button 
                     onClick={handleCheckout} 
                     className="w-full shadow-accent-glow"
                     size="lg"
-                    disabled={isLoading}
+                    disabled={isLoading || paymentLinks.length > 1}
                   >
                     {isLoading ? (
                       <>

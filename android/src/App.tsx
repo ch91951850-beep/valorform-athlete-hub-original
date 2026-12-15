@@ -8,7 +8,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { CartProvider } from "@/contexts/CartContext";
-import { UserProfileProvider } from "@/hooks/useUserProfile";
+import { UserProfileProvider, useUserProfile } from "@/hooks/useUserProfile";
+import { hasSessionHint } from "@/lib/backend";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { AdminRoute } from "@/components/AdminRoute";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
@@ -83,7 +84,13 @@ const queryClient = new QueryClient();
 
 const ScrollToTopOnRouteChange = () => {
   const { pathname } = useLocation();
+  const { connect } = useUserProfile();
   useAnalytics();
+  // A sign-in that appeared since the page opened (another tab, a sign-in
+  // page) is picked up on the next navigation.
+  useEffect(() => {
+    if (hasSessionHint()) void connect();
+  }, [pathname, connect]);
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);

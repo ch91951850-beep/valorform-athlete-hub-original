@@ -1,7 +1,7 @@
-import { useState, useEffect, createContext, useContext, ReactNode } from "react";
-import { supabase } from "@/integrations/supabase/client";
-import { User } from "@supabase/supabase-js";
+import { useState, useEffect, useRef, useCallback, createContext, useContext, ReactNode } from "react";
+import type { User } from "@supabase/supabase-js";
 import { initialAuthUrl, isAuthReturn } from "@/lib/emailVerification";
+import { hasSessionHint, loadBackend } from "@/lib/backend";
 
 interface Profile {
   id: string;
@@ -20,6 +20,11 @@ interface UserProfileContextType {
   profile: Profile | null;
   loading: boolean;
   refreshProfile: () => Promise<void>;
+  /**
+   * Loads the account library and starts following the sign-in state.
+   * Safe to call many times; resolves once the current sign-in is known.
+   */
+  connect: () => Promise<void>;
 }
 
 const UserProfileContext = createContext<UserProfileContextType | undefined>(undefined);
@@ -27,9 +32,12 @@ const UserProfileContext = createContext<UserProfileContextType | undefined>(und
 export const UserProfileProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
-  const [loading, setLoading] = useState(true);
+  // Visitors with no stored sign-in are known to be signed out straight away.
+  const [loading, setLoading] = useState(() => hasSessionHint());
+  const connecting = useRef<Promise<void> | null>(null);
 
   const fetchProfile = async (userId: string) => {
+    const supabase = await loadBackend();
     const { data, error } = await supabase
       .from("profiles")
       .select("*")
@@ -58,23 +66,26 @@ export const UserProfileProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
-  useEffect(() => {
-    // Handle "Remember me" - sign out if browser was closed without remember me
-    const shouldForgetSession = () => {
-      const rememberMe = localStorage.getItem("valorform_remember_me");
-      const sessionActive = sessionStorage.getItem("valorform_session_active");
-      // If not remembered AND no active session marker (browser was closed), forget
-      return !rememberMe && !sessionActive && !isAuthReturn(initialAuthUrl);
-    };
+  const connect = useCallback((): Promise<void> => {
+    if (connecting.current) return connecting.current;
+    connecting.current = (async () => {
+      const supabase = await loadBackend();
 
-    // Set up auth state listener
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      (event, session) => {
+      // Handle "Remember me" - sign out if browser was closed without remember me
+      const shouldForgetSession = () => {
+        const rememberMe = localStorage.getItem("valorform_remember_me");
+        const sessionActive = sessionStorage.getItem("valorform_session_active");
+        // If not remembered AND no active session marker (browser was closed), forget
+        return !rememberMe && !sessionActive && !isAuthReturn(initialAuthUrl);
+      };
+
+      // Follows sign-in and sign-out for as long as the page is open.
+      supabase.auth.onAuthStateChange((event, session) => {
         if (event === "SIGNED_IN" && session) {
           sessionStorage.setItem("valorform_session_active", "true");
         }
         setUser(session?.user ?? null);
-        
+
         if (session?.user) {
           // Defer profile fetch to avoid deadlock
           setTimeout(() => {
@@ -84,11 +95,10 @@ export const UserProfileProvider = ({ children }: { children: ReactNode }) => {
           setProfile(null);
         }
         setLoading(false);
-      }
-    );
+      });
 
-    // Check for existing session
-    supabase.auth.getSession().then(async ({ data: { session } }) => {
+      // Check for existing session
+      const { data: { session } } = await supabase.auth.getSession();
       if (session && shouldForgetSession()) {
         // User didn't check "remember me" and browser was reopened - sign out
         await supabase.auth.signOut();
@@ -108,13 +118,21 @@ export const UserProfileProvider = ({ children }: { children: ReactNode }) => {
         fetchProfile(verifiedUser.id).then(setProfile);
       }
       setLoading(false);
+    })().catch((error) => {
+      // The library could not be fetched (offline): treat as signed out, allow a retry.
+      console.error("Account check failed:", error instanceof Error ? error.name : "unknown");
+      connecting.current = null;
+      setLoading(false);
     });
-
-    return () => subscription.unsubscribe();
+    return connecting.current;
   }, []);
 
+  useEffect(() => {
+    if (hasSessionHint()) void connect();
+  }, [connect]);
+
   return (
-    <UserProfileContext.Provider value={{ user, profile, loading, refreshProfile }}>
+    <UserProfileContext.Provider value={{ user, profile, loading, refreshProfile, connect }}>
       {children}
     </UserProfileContext.Provider>
   );
@@ -126,4 +144,12 @@ export const useUserProfile = () => {
     throw new Error("useUserProfile must be used within a UserProfileProvider");
   }
   return context;
+};
+
+/** For pages where a visitor signs in: follow the account from the moment the page opens. */
+export const useConnectAccount = () => {
+  const { connect } = useUserProfile();
+  useEffect(() => {
+    void connect();
+  }, [connect]);
 };

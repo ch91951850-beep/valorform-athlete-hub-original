@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
-import { supabase } from '@/integrations/supabase/client';
 import { Loader2 } from 'lucide-react';
+import { loadBackend } from '@/lib/backend';
+import { useUserProfile } from '@/hooks/useUserProfile';
 
 interface AdminRouteProps {
   children: React.ReactNode;
@@ -14,10 +15,13 @@ interface AdminRouteProps {
  */
 export const AdminRoute = ({ children }: AdminRouteProps) => {
   const [state, setState] = useState<'loading' | 'admin' | 'forbidden' | 'unauth'>('loading');
+  const { connect } = useUserProfile();
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
+      await connect();
+      const supabase = await loadBackend();
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) {
         if (!cancelled) setState('unauth');
@@ -30,9 +34,12 @@ export const AdminRoute = ({ children }: AdminRouteProps) => {
       if (cancelled) return;
       if (error || !data) setState('forbidden');
       else setState('admin');
-    })();
+    })().catch(() => {
+      // Without a verified answer nobody is let in.
+      if (!cancelled) setState('unauth');
+    });
     return () => { cancelled = true; };
-  }, []);
+  }, [connect]);
 
   if (state === 'loading') {
     return (

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useConnectAccount } from "@/hooks/useUserProfile";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -13,6 +14,7 @@ import { z } from "zod";
 
 const ResetPassword = () => {
   const { t } = useTranslation();
+  useConnectAccount();
 
   const passwordSchema = z.string()
     .min(6, { message: t("authPages.resetPassword.validation.passwordMinLength") })
