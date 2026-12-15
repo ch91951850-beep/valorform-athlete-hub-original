@@ -32,6 +32,7 @@ import { LazyHeroVideo } from "@/components/LazyHeroVideo";
 
 import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { KeyServiceLinks } from "@/components/KeyServiceLinks";
 import { SEO } from "@/components/SEO";
 import { AvailabilityBadges } from "@/components/AvailabilityBadges";
 import { GoalSelector } from "@/components/GoalSelector";
@@ -592,6 +593,7 @@ const Index = () => {
             <Link to="/personal-trainer-muenchen-ost" className="underline hover:text-primary">{t("footer.localOffers.trainerEast")}</Link>
 
           </p>
+          <KeyServiceLinks className="mt-8 text-left" />
         </div>
       </section>
 

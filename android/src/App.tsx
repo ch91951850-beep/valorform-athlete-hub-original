@@ -76,6 +76,7 @@ const ManageNewsletter = lazy(() => import("./pages/ManageNewsletter"));
 const AdminNewsletterLog = lazy(() => import("./pages/AdminNewsletterLog"));
 const LocalLanding = lazy(() => import("./pages/LocalLanding"));
 const FootballLanding = lazy(() => import("./pages/FootballLanding"));
+const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
@@ -315,8 +316,8 @@ const App = () => (
                   <Route path="/football-training/:locationSlug" element={<RegionalFootball />} />
                   <Route path="/nutrition-coaching/:locationSlug" element={<RegionalNutrition />} />
                   {/* Common paths people/crawlers guess — redirect instead of 404 */}
-                  <Route path="/about" element={<Navigate to="/areas-of-expertise" replace />} />
-                  <Route path="/about-us" element={<Navigate to="/areas-of-expertise" replace />} />
+                  <Route path="/about" element={<About />} />
+                  <Route path="/about-us" element={<Navigate to="/about" replace />} />
                   <Route path="/services" element={<Navigate to="/areas-of-expertise" replace />} />
                   <Route path="/pricing" element={<Navigate to="/view-plans" replace />} />
                   <Route path="/prices" element={<Navigate to="/view-plans" replace />} />

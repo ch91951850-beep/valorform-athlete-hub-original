@@ -2244,8 +2244,14 @@
       "performance": "Prestatie",
       "diagnostics": "Diagnostiek",
       "nutrition": "Voeding",
-      "general": "Algemeen"
-    }
+      "general": "Algemeen",
+      "answers": "Vragen & antwoorden"
+    },
+    "reviewedBy": "Inhoudelijk gecontroleerd door",
+    "reviewedCredentials": "Oprichter en coach bij Valorform. Associate Degree, Bachelor Degree, CIMSPA-certificering, ISSA Certified Nutritionist, 3 jaar ervaring als coach.",
+    "bookTitle": "Afspraak in München boeken",
+    "bookText": "Valorform, Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl. Maandag tot en met vrijdag 07:00–21:00 uur, zaterdag 08:00–16:00 uur, alleen op afspraak. Telefoon +49 178 1705249, e-mail inquiry@valorform.com.",
+    "bookCta": "Afspraak aanvragen"
   },
   "tools": {
     "yourData": "Jouw gegevens",
@@ -3601,7 +3607,9 @@
       },
       "fullTermsLead": "Dit is de korte versie. Bindend zijn de",
       "fullTermsLink": "algemene voorwaarden"
-    }
+    },
+    "answerVo2": "Wat kost een VO2max-test?",
+    "answerDiagnostic": "Wat kost prestatiediagnostiek?"
   },
   "keyPhrases": {
     "vo2": "VO2max-test München",
@@ -3615,9 +3623,10 @@
     "h1": {
       "vo2": "VO2max-test München",
       "lactate": "Lactaattest München",
-      "diagnostic": "Prestatie­diagnostiek München",
-      "fat": "Vet­percentage­meting München"
-    }
+      "diagnostic": "Prestatiediagnostiek München",
+      "fat": "Vetpercentagemeting München"
+    },
+    "answers": "Antwoorden op veelgestelde vragen"
   },
   "about": {
     "breadcrumb": "Over ons",

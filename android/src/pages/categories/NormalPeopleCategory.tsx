@@ -189,7 +189,7 @@ const NormalPeopleCategory = () => {
         onSelect={handleAddToCart}
       />
 
-      <ServiceVisitInfo service="fitness" />
+      <ServiceVisitInfo service="fitness" shared={false} />
       <ScrollToTop />
       </main>
       <Footer />

@@ -52,8 +52,8 @@ const LactateTest = () => {
         <div className="container mx-auto max-w-4xl">
           <div className="flex items-center gap-4 mb-6">
             <Droplet className="h-12 w-12 text-primary" />
-            <h1 className="text-5xl md:text-6xl font-bold text-foreground">
-              {t("services.lactateTest")}
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-foreground break-words">
+              {t("keyPhrases.h1.lactate")}
             </h1>
           </div>
           <ServiceAvailabilityBadges slug="lactate-test" className="mb-6" />

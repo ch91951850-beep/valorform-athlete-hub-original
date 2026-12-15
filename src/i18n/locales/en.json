@@ -2244,8 +2244,14 @@
       "performance": "Performance",
       "diagnostics": "Diagnostics",
       "nutrition": "Nutrition",
-      "general": "General"
-    }
+      "general": "General",
+      "answers": "Questions & answers"
+    },
+    "reviewedBy": "Reviewed by",
+    "reviewedCredentials": "Founder and coach at Valorform. Associate Degree, Bachelor Degree, CIMSPA certification, ISSA Certified Nutritionist, 3 years of coaching experience.",
+    "bookTitle": "Book an appointment in Munich",
+    "bookText": "Valorform, Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl. Monday to Friday 07:00–21:00, Saturday 08:00–16:00, by appointment only. Phone +49 178 1705249, email inquiry@valorform.com.",
+    "bookCta": "Request an appointment"
   },
   "tools": {
     "yourData": "Your data",
@@ -3601,7 +3607,9 @@
       },
       "fullTermsLead": "This is the short version. The binding text is in the",
       "fullTermsLink": "Terms and Conditions"
-    }
+    },
+    "answerVo2": "What does a VO2 max test cost?",
+    "answerDiagnostic": "How much do performance diagnostics cost?"
   },
   "keyPhrases": {
     "vo2": "VO2 max test Munich",
@@ -3617,7 +3625,8 @@
       "lactate": "Lactate Threshold Test Munich",
       "diagnostic": "Performance Diagnostics Munich",
       "fat": "Body Fat Analysis Munich"
-    }
+    },
+    "answers": "Answers to common questions"
   },
   "about": {
     "breadcrumb": "About us",

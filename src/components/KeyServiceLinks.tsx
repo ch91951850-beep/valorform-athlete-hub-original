@@ -27,6 +27,9 @@ export function KeyServiceLinks({ className = "" }: { className?: string }) {
             </Link>
           </li>
         ))}
+        <li>
+          <Link to="/blog" className="text-primary font-medium underline underline-offset-4 hover:text-primary/80">{t("keyPhrases.answers")}</Link>
+        </li>
       </ul>
     </nav>
   );

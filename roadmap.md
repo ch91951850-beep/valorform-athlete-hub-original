@@ -81,9 +81,10 @@
 - [ ] Security headers: not possible on this hosting
 
 ## Dec 15 afternoon: visibility in AI answers and Google
-- [ ] 1 Price table, plain-language terms box, identical prices, Offer data on view-plans (coaching: on request — owner confirmed)
-- [ ] 2 Nine answer pages (600+ words, sources, reviewed by coach, booking link) in DE/EN/NL/PL
-- [ ] 3 About page, Google reviews link, review data for the visible case studies
-- [ ] 4 Target phrases in title/description/H1 of the six key pages; exact-phrase links; category duplicates
-- [ ] 5 Breadcrumb and single business entity check
-- Open facts: [MINIMUM_TERM], resting metabolic rate offer, [DURATION], [PARKING], [PUBLIC_TRANSPORT]
+- [x] 1 Price table, plain-language terms box, one price list, Offer data on view-plans (coaching on request, no minimum term — owner confirmed)
+- [x] 2 Nine answer pages (600+ words, PubMed sources, reviewed by coach, booking box) in DE/EN/NL/PL under /blog
+- [x] 3 About page, Google reviews link, review data for the five visible case studies (no ratings)
+- [x] 4 Target phrases in title/description/H1 of the six key pages; exact-phrase links; shared text removed from category pages
+- [x] 5 Breadcrumb data on every subpage, one business entity (verified in export)
+- [ ] Optional guides (sports psychology routine, football decision drills): need the coach's input
+- Open facts: [DURATION] (lactate test, performance diagnostics, RMR), [RMR_PRICE], [MEMBERSHIPS], [PARKING], [PUBLIC_TRANSPORT]

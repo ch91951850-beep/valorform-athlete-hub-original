@@ -2244,8 +2244,14 @@
       "performance": "Wydolność",
       "diagnostics": "Diagnostyka",
       "nutrition": "Wyżywienie",
-      "general": "Ogólne"
-    }
+      "general": "Ogólne",
+      "answers": "Pytania i odpowiedzi"
+    },
+    "reviewedBy": "Sprawdzone merytorycznie przez:",
+    "reviewedCredentials": "Założyciel i trener Valorform. Associate Degree, Bachelor Degree, certyfikat CIMSPA, ISSA Certified Nutritionist, 3 lata doświadczenia trenerskiego.",
+    "bookTitle": "Umów wizytę w Monachium",
+    "bookText": "Valorform, Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl. Od poniedziałku do piątku 07:00–21:00, w soboty 08:00–16:00, wyłącznie po umówieniu terminu. Telefon +49 178 1705249, e-mail inquiry@valorform.com.",
+    "bookCta": "Zapytaj o termin"
   },
   "tools": {
     "yourData": "Twoje dane",
@@ -3601,7 +3607,9 @@
       },
       "fullTermsLead": "To wersja skrócona. Wiążący jest",
       "fullTermsLink": "regulamin"
-    }
+    },
+    "answerVo2": "Ile kosztuje test VO2max?",
+    "answerDiagnostic": "Ile kosztuje diagnostyka wydolności?"
   },
   "keyPhrases": {
     "vo2": "Test VO2max Monachium",
@@ -3617,7 +3625,8 @@
       "lactate": "Test mleczanowy Monachium",
       "diagnostic": "Diagnostyka wydolności Monachium",
       "fat": "Analiza tkanki tłuszczowej Monachium"
-    }
+    },
+    "answers": "Odpowiedzi na częste pytania"
   },
   "about": {
     "breadcrumb": "O nas",

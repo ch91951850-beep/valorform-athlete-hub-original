@@ -111,6 +111,7 @@ const entries: SitemapEntry[] = [
   { path: "/athletiktraining-fussball" },
   { path: "/schnelligkeitstraining-fussball" },
   { path: "/personal-trainer-fussball-muenchen" },
+  { path: "/about" },
   { path: "/contact" },
   { path: "/blog" },
   { path: "/sitemap" },

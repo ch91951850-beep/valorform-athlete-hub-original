@@ -57,7 +57,7 @@ interface Case {
 const cases: Case[] = [
   { label: "Home",       path: "/",            Page: Index,     expectedTitleIncludes: "Valorform" },
   { label: "Reviews",    path: "/reviews",     Page: Reviews,   expectedTitleIncludes: "Reviews" },
-  { label: "View Plans", path: "/view-plans",  Page: ViewPlans, expectedTitleIncludes: "Plans" },
+  { label: "View Plans", path: "/view-plans",  Page: ViewPlans, expectedTitleIncludes: "Prices" },
 ];
 
 function mount(c: Case) {

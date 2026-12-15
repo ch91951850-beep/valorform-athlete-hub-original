@@ -45,6 +45,7 @@ export default function BlogPost() {
       articleSection: categoryLabel,
       mainEntityOfPage: url,
       author: { "@type": "Organization", name: "Valorform", url: `${SITE}/` },
+      ...(post.reviewed ? { editor: { "@type": "Person", "@id": `${SITE}/#coach`, name: "Philip Owczarek", url: `${SITE}/about` } } : {}),
       publisher: { "@type": "Organization", name: "Valorform", url: `${SITE}/` },
     },
     {
@@ -87,10 +88,31 @@ export default function BlogPost() {
             {t("blog.readingTime", { minutes: post.readingMinutes })}
           </p>
 
+          {post.reviewed && (
+            <p className="mb-8 rounded-md border border-border bg-card p-4 text-sm text-muted-foreground">
+              <strong className="text-foreground">{t("blog.reviewedBy")}</strong>{" "}
+              <Link to="/about" className="text-primary underline underline-offset-4">Philip Owczarek</Link>
+              {" — "}
+              {t("blog.reviewedCredentials")}
+            </p>
+          )}
+
           <div
             className="prose prose-invert max-w-none prose-headings:text-foreground prose-p:text-muted-foreground prose-li:text-muted-foreground prose-strong:text-foreground prose-a:text-primary prose-h2:text-2xl prose-h3:text-xl"
             dangerouslySetInnerHTML={{ __html: html }}
           />
+
+          {post.reviewed && (
+            <section aria-labelledby="book-heading" className="mt-12 rounded-lg border-2 border-primary/60 bg-card p-6">
+              <h2 id="book-heading" className="text-2xl font-bold text-foreground mb-2">{t("blog.bookTitle")}</h2>
+              <p className="text-muted-foreground mb-4">{t("blog.bookText")}</p>
+              <p className="flex flex-wrap gap-x-6 gap-y-2">
+                <Link to="/contact" className="text-primary font-semibold underline underline-offset-4">{t("blog.bookCta")}</Link>
+                <Link to="/view-plans" className="text-primary font-semibold underline underline-offset-4">{t("about.pricesLink")}</Link>
+                <Link to="/about" className="text-primary font-semibold underline underline-offset-4">{t("about.linkLabel")}</Link>
+              </p>
+            </section>
+          )}
 
           <section aria-labelledby="share-heading" className="mt-12 border-t border-border pt-6">
             <h2 id="share-heading" className="text-lg font-bold text-foreground mb-3">

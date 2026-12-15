@@ -1,3 +1,4 @@
+import { KeyServiceLinks } from "@/components/KeyServiceLinks";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
@@ -270,6 +271,7 @@ const FootballTrainingCategory = () => {
 
       <SeoLongform ns="footballCategory" />
 
+      <div className="container mx-auto max-w-4xl px-4 pb-16"><KeyServiceLinks /></div>
       <ScrollToTop />
       </main>
       <Footer />

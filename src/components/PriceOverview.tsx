@@ -86,7 +86,7 @@ export function PriceOverview() {
               <tr>
                 <th scope="col" className="p-3">{t("priceTable.columns.service")}</th>
                 <th scope="col" className="p-3 whitespace-nowrap">{t("priceTable.columns.price")}</th>
-                <th scope="col" className="p-3">{t("priceTable.columns.note")}</th>
+                <th scope="col" className="p-3 hidden sm:table-cell">{t("priceTable.columns.note")}</th>
               </tr>
             </thead>
             {PRICE_ROWS.map((group) => (
@@ -98,9 +98,10 @@ export function PriceOverview() {
                   <tr key={row.nameKey} className="border-t border-border">
                     <th scope="row" className="p-3 font-normal">
                       <Link to={row.path} className="text-foreground underline underline-offset-4 hover:text-primary">{t(row.nameKey)}</Link>
+                      <span className="block sm:hidden text-sm text-muted-foreground mt-1">{t(row.noteKey)}</span>
                     </th>
                     <td className="p-3 font-bold text-primary whitespace-nowrap">{formatPrice(row.price)}</td>
-                    <td className="p-3 text-muted-foreground">{t(row.noteKey)}</td>
+                    <td className="p-3 text-muted-foreground hidden sm:table-cell">{t(row.noteKey)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -111,9 +112,12 @@ export function PriceOverview() {
               </tr>
               {(["coachingPlans", "teamTraining"] as const).map((key) => (
                 <tr key={key} className="border-t border-border">
-                  <th scope="row" className="p-3 font-normal text-foreground">{t(`priceTable.rows.${key}`)}</th>
+                  <th scope="row" className="p-3 font-normal text-foreground">
+                    {t(`priceTable.rows.${key}`)}
+                    <Link to="/contact" className="block sm:hidden text-sm underline underline-offset-4 mt-1 text-primary">{t("priceTable.askPrice")}</Link>
+                  </th>
                   <td className="p-3 font-bold text-primary whitespace-nowrap">{t("priceTable.onRequest")}</td>
-                  <td className="p-3 text-muted-foreground">
+                  <td className="p-3 text-muted-foreground hidden sm:table-cell">
                     <Link to="/contact" className="underline underline-offset-4 hover:text-primary">{t("priceTable.askPrice")}</Link>
                   </td>
                 </tr>
@@ -122,6 +126,10 @@ export function PriceOverview() {
           </table>
         </div>
         <p className="text-sm text-muted-foreground mt-3">{t("priceTable.packsNote")}</p>
+        <p className="text-sm mt-3 flex flex-wrap gap-x-6 gap-y-2">
+          <Link to="/blog/vo2max-test-cost" className="text-primary underline underline-offset-4">{t("priceTable.answerVo2")}</Link>
+          <Link to="/blog/performance-diagnostics-cost" className="text-primary underline underline-offset-4">{t("priceTable.answerDiagnostic")}</Link>
+        </p>
       </section>
 
       <section aria-labelledby="plain-terms-heading" className="rounded-lg border-2 border-primary/60 bg-card p-6 md:p-8">

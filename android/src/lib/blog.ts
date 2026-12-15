@@ -27,6 +27,8 @@ export interface BlogPost {
   excerpt: string;
   markdown: string;
   readingMinutes: number;
+  /** Answer pages checked by the coach show a "reviewed by" line and a booking box. */
+  reviewed: boolean;
 }
 
 const RAW = import.meta.glob("/src/content/blog/**/*.md", {
@@ -73,6 +75,7 @@ function buildIndex(): BlogPost[] {
       excerpt: data.excerpt ?? data.description ?? "",
       markdown: body,
       readingMinutes: Math.max(1, Math.round(words / 200)),
+      reviewed: data.reviewed === "yes",
     });
   }
   return posts;

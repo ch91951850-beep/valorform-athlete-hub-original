@@ -52,8 +52,8 @@ const FatAnalysis = () => {
         <div className="container mx-auto max-w-4xl">
           <div className="flex items-center gap-4 mb-6">
             <Scale className="h-12 w-12 text-primary" />
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-foreground break-words">
-              {t("services.fatAnalysis")}
+            <h1 className="text-4xl sm:text-4xl sm:text-5xl md:text-6xl font-bold text-foreground break-words">
+              {t("keyPhrases.h1.fat")}
             </h1>
           </div>
           <ServiceAvailabilityBadges slug="fat-analysis" className="mb-6" />

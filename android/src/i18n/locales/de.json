@@ -2244,8 +2244,14 @@
       "performance": "Leistung",
       "diagnostics": "Diagnostik",
       "nutrition": "Ernährung",
-      "general": "Allgemein"
-    }
+      "general": "Allgemein",
+      "answers": "Fragen & Antworten"
+    },
+    "reviewedBy": "Fachlich geprüft von",
+    "reviewedCredentials": "Gründer und Coach bei Valorform. Associate Degree, Bachelor Degree, CIMSPA-Zertifizierung, ISSA Certified Nutritionist, 3 Jahre Erfahrung als Coach.",
+    "bookTitle": "Termin in München buchen",
+    "bookText": "Valorform, Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl. Montag bis Freitag 07:00–21:00 Uhr, Samstag 08:00–16:00 Uhr, nur nach Terminvereinbarung. Telefon +49 178 1705249, E-Mail inquiry@valorform.com.",
+    "bookCta": "Termin anfragen"
   },
   "tools": {
     "yourData": "Deine Daten",
@@ -3601,7 +3607,9 @@
       },
       "fullTermsLead": "Das ist die Kurzfassung. Verbindlich sind die",
       "fullTermsLink": "Allgemeinen Geschäftsbedingungen"
-    }
+    },
+    "answerVo2": "Was kostet ein VO2max-Test?",
+    "answerDiagnostic": "Wie viel kostet eine Leistungsdiagnostik?"
   },
   "keyPhrases": {
     "vo2": "VO2max-Test München",
@@ -3615,9 +3623,10 @@
     "h1": {
       "vo2": "VO2max-Test München",
       "lactate": "Laktattest München",
-      "diagnostic": "Leistungs­diagnostik München",
-      "fat": "Körper­fett­analyse München"
-    }
+      "diagnostic": "Leistungsdiagnostik München",
+      "fat": "Körperfettanalyse München"
+    },
+    "answers": "Antworten auf häufige Fragen"
   },
   "about": {
     "breadcrumb": "Über uns",

@@ -35,7 +35,16 @@ export function validatePage(html: string, path: string): void {
   }
   if (path.length > 4 && !html.includes('"@type":"BreadcrumbList"')) throw new Error(`${path}: missing breadcrumb data`);
   if ((html.match(/"@type":\s*"LocalBusiness"/g) || []).length !== 1 || /"@type":\s*"Organization"/.test(html) || html.includes("#organization")) throw new Error(`${path}: business data must be one LocalBusiness entity`);
-  if (/"@type":\s*"(AggregateRating|Review)"/.test(html)) throw new Error(`${path}: review ratings are not allowed in structured data`);
+  // Ratings never; Review data only on the Reviews page, and only for quotes printed on that page.
+  if (/"@type":\s*"(AggregateRating|Rating)"|"(aggregateRating|reviewRating)"/.test(html)) throw new Error(`${path}: review ratings are not allowed in structured data`);
+  if (/"@type":\s*"Review"/.test(html)) {
+    if (!/^\/[a-z]{2}\/reviews$/.test(path)) throw new Error(`${path}: review data is only allowed on the reviews page`);
+    const visible = decode(html.replace(/<script[\s\S]*?<\/script>/g, ""));
+    for (const m of html.matchAll(/"reviewBody":"((?:[^"\\]|\\.)*)"/g)) {
+      const quote = JSON.parse(`"${m[1]}"`) as string;
+      if (!visible.includes(quote)) throw new Error(`${path}: review data quotes text that is not visible on the page`);
+    }
+  }
   // One URL style: pages have no trailing slash, language homepages are "/xx/".
   const links = [...html.matchAll(/<a\b[^>]*href="(\/[^"#?]*)/g)].map((m) => m[1]);
   const wrong = links.filter((href) => /^\/(en|de|pl|nl)$/.test(href) || (href.length > 4 && href.endsWith("/")));
