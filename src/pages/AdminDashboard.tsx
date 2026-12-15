@@ -243,6 +243,7 @@ const AdminDashboard = () => {
     return (
       <div className="min-h-screen bg-background">
         <Navigation />
+        <main id="main-content">
         <div className="pt-32 pb-20 px-4">
           <div className="container mx-auto max-w-2xl text-center">
             <Card className="bg-card border-destructive">
@@ -258,6 +259,7 @@ const AdminDashboard = () => {
             </Card>
           </div>
         </div>
+        </main>
         <Footer />
       </div>
     );
@@ -266,7 +268,7 @@ const AdminDashboard = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
-      
+      <main id="main-content">
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-7xl">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
@@ -541,6 +543,7 @@ const AdminDashboard = () => {
       </div>
 
       <ScrollToTop />
+      </main>
       <Footer />
     </div>
   );

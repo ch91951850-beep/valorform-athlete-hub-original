@@ -39,6 +39,7 @@ import { SEO } from "@/components/SEO";
 import { AvailabilityBadges } from "@/components/AvailabilityBadges";
 import { GoalSelector } from "@/components/GoalSelector";
 import { Testimonials } from "@/components/Testimonials";
+import { FootballAmateurLinks } from "@/components/FootballAmateurLinks";
 import { SeoLongform } from "@/components/SeoLongform";
 import iconMission from "@/assets/icons/who-mission.webp";
 import iconTeam from "@/assets/icons/who-team.webp";
@@ -87,8 +88,7 @@ const Index = () => {
       />
       {!(window as Window & { __VALORFORM_PRERENDER__?: boolean }).__VALORFORM_PRERENDER__ && <WelcomePopup />}
       <Navigation />
-      
-      
+      <main id="main-content">
       {/* Hero Section */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden mt-20">
         <LazyHeroVideo />
@@ -496,6 +496,8 @@ const Index = () => {
         </div>
       </section>
 
+      <FootballAmateurLinks />
+
       {/* Testimonials — placeholder cards; replace via i18n once final copy lands */}
       <Testimonials />
 
@@ -601,6 +603,7 @@ const Index = () => {
 
       <Questionnaire open={questionnaireOpen} onOpenChange={setQuestionnaireOpen} />
       <ScrollToTop />
+      </main>
       <Footer />
     </div>
   );

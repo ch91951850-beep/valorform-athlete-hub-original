@@ -1611,16 +1611,16 @@
       "description": "Porównaj plany coachingowe Valorform: indywidualny coaching piłkarski i atletyczny w Monachium oraz pakiety dla entuzjastów fitnessu i elitarnych sportowców — stacjonarnie i online."
     },
     "vo2max": {
-      "title": "Test VO2max — Ocena wydolności tlenowej | Valorform",
-      "description": "Zmierz swoje VO2max i wydolność tlenową z precyzyjnymi testami w Monachium. Spersonalizowana analiza wytrzymałości dla sportowców i pasjonatów fitnessu."
+      "title": "Test VO2max Monachium – 149 € | Valorform",
+      "description": "Test VO2max w Monachium za 149 €: test wysiłkowy na bieżni lub rowerze, Twoja wartość VO2max i osobiste strefy treningowe. Po umówieniu terminu."
     },
     "lactate": {
-      "title": "Test mleczanowy — Próg i strefy treningowe | Valorform",
-      "description": "Określ swój próg mleczanowy i spersonalizowane strefy treningowe dzięki testom opartym na nauce o sporcie w Monachium."
+      "title": "Test mleczanowy Monachium – 129 € | Valorform",
+      "description": "Test mleczanowy w Monachium za 129 €: test stopniowany z pomiarem mleczanu, próg tlenowy i beztlenowy, osobiste strefy treningowe. Po umówieniu terminu."
     },
     "perfDiag": {
-      "title": "Diagnostyka wydolnościowa — Profilowanie sportowca | Valorform",
-      "description": "Kompleksowa diagnostyka wydolnościowa: siła, moc i parametry kondycyjne, dostępna w Monachium."
+      "title": "Diagnostyka wydolnościowa Monachium – 349 € | Valorform",
+      "description": "Diagnostyka wydolnościowa w Monachium za 349 €: testy naukowe, profil mocnych i słabych stron oraz jasne priorytety treningowe."
     },
     "perfAssess": {
       "title": "Ocena wydolności — Monachium | Valorform",
@@ -1643,8 +1643,8 @@
       "description": "Nasze kluczowe obszary: trening personalny oparty na nauce, coaching wydolności atletycznej, elitarny trening piłkarski i precyzyjne wyżywienie sportowe."
     },
     "football": {
-      "title": "Trening piłkarski Monachium — solo i grupa | Valorform",
-      "description": "Naukowy coaching piłkarski w Monachium. Sesje dla napastników, duetów, solo i małych grup dla amatorów i elity."
+      "title": "Trening piłkarski Monachium od 65 € | Valorform",
+      "description": "Indywidualny trening piłkarski w Monachium od 65 € za sesję: 45 minut solo, w duecie lub trio dla piłkarzy amatorów. Technika, wykończenie, szybkość."
     },
     "gym": {
       "title": "Trening siłowy i na siłowni Monachium | Valorform",
@@ -2653,7 +2653,10 @@
     },
     "relatedToolsTitle": "Darmowe kalkulatory do tej usługi",
     "relatedToolsBody": "Policz swoje wartości przed pierwszą sesją.",
-    "seeAll": "Zobacz wszystkie narzędzia"
+    "seeAll": "Zobacz wszystkie narzędzia",
+    "tableTitle": "Przykładowe wartości w skrócie",
+    "tableNote": "Obliczone przy domyślnych wartościach kalkulatora dla pozostałych danych. Wpisz powyżej własne dane, aby zobaczyć dokładny wynik.",
+    "matchingService": "Pasująca usługa: {{service}}"
   },
   "htmlSitemap": {
     "title": "Mapa strony — wszystkie strony | Valorform Monachium",
@@ -3026,7 +3029,7 @@
     "termsDescription": "Warunki treningów, diagnostyki, rezerwacji, płatności i anulowania usług Valorform.",
     "cookiesDescription": "Pliki cookie, pamięć przeglądarki i analityka Valorform oraz zarządzanie ustawieniami.",
     "trainerTitle": "Trener personalny Monachium | Valorform",
-    "trainerDescription": "Trening personalny oparty na nauce w Monachium: siła, wytrzymałość, diagnostyka sportowa i indywidualne wsparcie.",
+    "trainerDescription": "Trener personalny w Monachium: indywidualny trening siły, wytrzymałości i kondycji z diagnostyką sportową. Ceny zależą od pakietu; po umówieniu terminu.",
     "trainerH1": "Trening personalny w Monachium",
     "trainerLocation": "Monachium",
     "localBodies": {
@@ -3232,6 +3235,241 @@
         "for": "Dla ambitnych sportowców amatorów i zawodników aspirujących, przygotowujących się do sezonu lub zawodów, którzy chcą mierzalnych postępów i trenują konsekwentnie.",
         "process": "Planujemy trening wokół Twojej dyscypliny, kalendarza startów i regeneracji, a intensywność ustalamy na podstawie testów, takich jak mleczan i VO2 max.",
         "takeaway": "Dostajesz trening periodyzowany z jasnymi priorytetami na każdą fazę i regularne przeglądy Twoich danych."
+      },
+      "football_athletik": {
+        "for": "Dla dorosłych piłkarzy amatorów z Monachium i okolic, którzy chcą wychodzić na mecze sprawniejsi, szybsi i bardziej odporni na obciążenia.",
+        "process": "Każda sesja trwa dokładnie 45 minut i odbywa się raz w tygodniu. Pracujemy nad wytrzymałością, kondycją, szybkością i techniką biegu, dopasowując je do Twojej pozycji i celów.",
+        "takeaway": "Po każdej sesji dostajesz jasne wskazówki i ćwiczenia na tydzień, żeby trening trwał także między spotkaniami."
+      },
+      "football_speed": {
+        "for": "Dla dorosłych piłkarzy amatorów na każdej pozycji, którzy chcą poprawić start i pojedynki biegowe.",
+        "process": "Każda sesja trwa dokładnie 45 minut, raz w tygodniu: rozgrzewka, technika biegu, krótkie sprinty z pełnymi przerwami, zmiany kierunku i sytuacje zbliżone do meczowych.",
+        "takeaway": "Dostajesz wskazówki techniczne i krótkie ćwiczenia, które możesz samodzielnie powtarzać między spotkaniami."
+      },
+      "football_trainer": {
+        "for": "Dla dorosłych piłkarzy amatorów z Monachium, Haar, Trudering i Riem, którzy chcą indywidualnego wsparcia.",
+        "process": "Każda sesja trwa dokładnie 45 minut i odbywa się raz w tygodniu, solo, w dwie lub w trzy osoby. Główny temat ustalasz wspólnie z trenerem.",
+        "takeaway": "Po każdej sesji dostajesz jasne wskazówki trenera i ćwiczenia do samodzielnego powtarzania."
+      }
+    }
+  },
+  "facts": {
+    "title": "Czas trwania, cena i zakres usługi",
+    "duration": "Czas trwania",
+    "price": "Cena",
+    "included": "Co obejmuje usługa",
+    "minutes": "ok. {{value}} minut",
+    "perAppointment": "{{price}} za wizytę",
+    "fromPerSession": "od {{price}} za sesję",
+    "plansPrice": "Zależy od pakietu.",
+    "plansLink": "Zobacz aktualne plany i ceny",
+    "insuranceA": "Valorform to usługa coachingu i diagnostyki sportowej, a nie gabinet lekarski; nie rozliczamy się z kasami chorych ani ubezpieczycielami. Płacisz samodzielnie i otrzymujesz potwierdzenie zapłaty. O ewentualnym zwrocie części kosztów decyduje Twoja kasa chorych lub ubezpieczenie dodatkowe, dlatego najlepiej zapytaj tam przed rezerwacją.",
+    "items": {
+      "lactate": {
+        "included": [
+          "Test stopniowany ze stopniowo rosnącą intensywnością",
+          "Pomiar mleczanu z małej próbki krwi z palca na każdym stopniu",
+          "Wyznaczenie progu tlenowego i beztlenowego",
+          "Osobiste strefy treningowe i zrozumiałe omówienie wyników przez trenera"
+        ],
+        "costQ": "Ile kosztuje test mleczanowy w Valorform?",
+        "costA": "Test mleczanowy kosztuje {{price}} za wizytę. Dostępna jest też oferta łączona z testem VO2max, tańsza niż oba testy osobno. Cena jest wyświetlana w wybranej przez Ciebie walucie; zapłacisz kartą, przez Wise, Revolut, Google Pay lub Apple Pay.",
+        "insuranceQ": "Czy kasa chorych pokrywa koszt testu mleczanowego?",
+        "worthQ": "Dla kogo test mleczanowy jest opłacalny?",
+        "worthA": "Warto go zrobić, jeśli regularnie trenujesz wytrzymałość i nie chcesz dłużej zgadywać intensywności: dla biegaczy, kolarzy, triathlonistów i piłkarzy, którzy pracują nad konkretnym celem. Jeśli dopiero zaczynasz, zwykle lepiej zacząć od oceny wydolności, a test wykonać później."
+      },
+      "vo2": {
+        "included": [
+          "Wprowadzenie i rozgrzewka",
+          "Test stopniowany na bieżni lub rowerze aż do granicy możliwości",
+          "Twoja wartość VO2max",
+          "Osobiste strefy treningowe i wyjaśnienie, jak stosować je w tygodniu"
+        ],
+        "costQ": "Ile kosztuje test VO2max w Valorform?",
+        "costA": "Test VO2max kosztuje {{price}} za wizytę. Dostępna jest też oferta łączona z testem mleczanowym, tańsza niż oba testy osobno. Cena jest wyświetlana w wybranej przez Ciebie walucie; zapłacisz kartą, przez Wise, Revolut, Google Pay lub Apple Pay.",
+        "insuranceQ": "Czy kasa chorych pokrywa koszt testu VO2max?",
+        "worthQ": "Dla kogo test VO2max jest opłacalny?",
+        "worthA": "Dla sportowców wytrzymałościowych i piłkarzy, którzy chcą poznać swoją wydolność tlenową, oraz dla ambitnych początkujących, którzy szukają wiarygodnego punktu wyjścia. Jeśli potrzebujesz przede wszystkim dokładnych stref treningowych, często lepszym wyborem jest test mleczanowy; oba razem dają pełny obraz."
+      },
+      "diagnostic": {
+        "included": [
+          "Naukowe testy Twoich zdolności fizycznych",
+          "Porównanie wyników z wymaganiami Twojej dyscypliny",
+          "Profil mocnych i słabych stron w wielkościach, które można trenować",
+          "Jasne priorytety na kolejny blok treningowy"
+        ],
+        "costQ": "Ile kosztuje diagnostyka wydolnościowa w Valorform?",
+        "costA": "Diagnostyka wydolnościowa kosztuje {{price}} za wizytę. Cena jest wyświetlana w wybranej przez Ciebie walucie; zapłacisz kartą, przez Wise, Revolut, Google Pay lub Apple Pay.",
+        "insuranceQ": "Czy kasa chorych pokrywa koszt diagnostyki wydolnościowej?",
+        "worthQ": "Dla kogo diagnostyka wydolnościowa jest opłacalna?",
+        "worthA": "Warto ją wykonać przed sezonem lub nowym blokiem treningowym, gdy chcesz mieć pełny obraz zamiast pojedynczej wartości. Przy jednym konkretnym pytaniu, na przykład tylko o strefy treningowe, często wystarczy pojedynczy test, taki jak test mleczanowy lub test VO2max."
+      },
+      "football": {
+        "included": [
+          "45 minut treningu solo, w duecie lub trio, raz w tygodniu",
+          "Praca nad Twoimi priorytetami: technika, wykończenie, szybkość lub podejmowanie decyzji",
+          "Wskazówki trenera po każdej sesji",
+          "Ćwiczenia do samodzielnego powtarzania"
+        ],
+        "costQ": "Ile kosztuje indywidualny trening piłkarski w Valorform?",
+        "costA": "Sesja kosztuje od {{price}}; cena zależy od tego, czy trenujesz sam, w dwie czy w trzy osoby. Wszystkie ceny znajdziesz na stronie indywidualnego treningu piłkarskiego w wybranej walucie.",
+        "insuranceQ": "Czy kasa chorych pokrywa koszt treningu piłkarskiego?",
+        "worthQ": "Dla kogo indywidualny trening piłkarski jest opłacalny?",
+        "worthA": "Dla piłkarzy amatorów, którzy trenują w klubie i chcą pracować nad konkretnymi słabościami, na które brakuje czasu na treningu drużynowym, takimi jak pierwszy kontakt z piłką, wykończenie akcji czy start do piłki."
+      },
+      "trainer": {
+        "included": [
+          "Rozmowa wstępna o celach, doświadczeniu i harmonogramie",
+          "Indywidualny plan treningowy dopasowany do Twojego poziomu",
+          "Osobista opieka trenera",
+          "Dostosowywanie planu do Twoich postępów"
+        ],
+        "insuranceQ": "Czy kasa chorych pokrywa koszt treningu personalnego?",
+        "worthQ": "Dla kogo trening personalny jest opłacalny?",
+        "worthA": "Dla każdego, kto z jasnym planem i osobistą opieką chce trenować bardziej celowo niż samodzielnie: dla początkujących, osób wracających po przerwie i sportowców amatorów z konkretnym celem."
+      }
+    }
+  },
+  "contactPage": {
+    "navLabel": "Kontakt i dojazd",
+    "title": "Kontakt i dojazd | Valorform Monachium",
+    "description": "Valorform w Haar-Ottendichl pod Monachium: adres, mapa, godziny otwarcia, telefon i e-mail. Wizyty wyłącznie po umówieniu terminu.",
+    "h1": "Kontakt i dojazd",
+    "intro": "Jak skontaktować się z Valorform i jak do nas trafić. Wizyty są możliwe wyłącznie po umówieniu terminu.",
+    "addressTitle": "Adres",
+    "areaText": "Valorform mieści się w Haar-Ottendichl na wschodnim skraju Monachium, blisko Trudering i Riem.",
+    "phoneTitle": "Telefon",
+    "emailTitle": "E-mail",
+    "mapTitle": "Mapa",
+    "mapAria": "Mapa z lokalizacją Valorform w Haar-Ottendichl",
+    "formTitle": "Wyślij wiadomość",
+    "formText": "W sprawie pytań i terminów skorzystaj z formularza kontaktowego na stronie głównej. Wybierz tam temat, a Twoja wiadomość trafi od razu we właściwe miejsce.",
+    "formLink": "Przejdź do formularza kontaktowego"
+  },
+  "footballPages": {
+    "linksTitle": "Piłka nożna dla dorosłych amatorów",
+    "linksIntro": "Grasz w klubie i chcesz się rozwijać obok pracy i treningów drużynowych? Te strony pokazują, jak wygląda taki trening w Valorform.",
+    "ctaService": "Indywidualny trening piłkarski",
+    "pages": {
+      "athletik": {
+        "linkLabel": "Trening motoryczny dla piłkarzy",
+        "linkText": "Wytrzymałość, kondycja, szybkość i technika biegu dla piłkarzy amatorów.",
+        "title": "Trening motoryczny piłkarzy Monachium | Valorform",
+        "description": "Trening motoryczny dla dorosłych piłkarzy amatorów w Monachium: wytrzymałość, kondycja, szybkość i technika biegu solo, w duecie lub trio.",
+        "h1": "Trening motoryczny dla dorosłych piłkarzy amatorów",
+        "intro": "Trening klubowy czyni Cię lepszym piłkarzem, ale rzadko poprawia przygotowanie fizyczne. Trening motoryczny dla piłkarzy skupia się na tym, co niesie Cię przez 90 minut: wytrzymałości, kondycji, szybkości i technice biegu.",
+        "sections": [
+          {
+            "h": "Czym jest trening motoryczny w piłce nożnej",
+            "p": "Piłka nożna składa się z wielu krótkich, powtarzanych wysiłków: start, hamowanie, zwrot, wyskok i znowu start. Trening motoryczny przygotowuje ciało właśnie do tego. W Valorform składa się z czterech elementów: wytrzymałości, żebyś w końcówce meczu nadal wykonywał biegi; ogólnej kondycji jako podstawy; szybkości na pierwszych metrach; oraz techniki biegu, dzięki której Twój wysiłek sprawnie zamienia się w ruch."
+          },
+          {
+            "h": "Dla kogo jest ten trening",
+            "p": "Oferta jest skierowana do dorosłych piłkarzy amatorów, którzy obok pracy i klubu mają ograniczony czas. Nie potrzebujesz doświadczenia w treningu motorycznym. Zaczynamy od Twojego obecnego poziomu i stopniowo zwiększamy obciążenie. Zapraszamy też osoby wracające po dłuższej przerwie."
+          },
+          {
+            "h": "Jak wygląda trening",
+            "p": "Sesja trwa dokładnie 45 minut i odbywa się raz w tygodniu, solo, w dwie lub w trzy osoby. Na początku rozmawiamy o Twojej pozycji, tygodniu treningowym i celach. Z tego wynika główny temat kolejnych tygodni. Po każdej sesji dostajesz wskazówki trenera i ćwiczenia do samodzielnego powtarzania. Trening całych drużyn oferujemy wyłącznie na zapytanie."
+          },
+          {
+            "h": "Mierzyć zamiast zgadywać",
+            "p": "Jeśli chcesz wiedzieć, na jakim poziomie naprawdę jesteś, możesz połączyć trening z diagnostyką wydolnościową, testem VO2max lub testem mleczanowym. Wyniki pokazują, który element da Ci najwięcej, i pozwalają zobaczyć zmiany po kilku tygodniach. Bezpłatne wartości porównawcze znajdziesz w naszych tabelach norm, na przykład dla sprintu na 10 m i 30 m."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Czy trening motoryczny zastępuje trening klubowy?",
+            "a": "Nie. Uzupełnia trening drużynowy o to, na co zwykle brakuje tam czasu: celową pracę nad wytrzymałością, kondycją, szybkością i techniką biegu."
+          },
+          {
+            "q": "Jak często odbywa się trening motoryczny?",
+            "a": "Raz w tygodniu, za każdym razem dokładnie 45 minut. Na pozostałe dni dostajesz ćwiczenia do samodzielnego powtarzania."
+          },
+          {
+            "q": "Czy mogę przyjść z kolegą z drużyny?",
+            "a": "Tak. Możesz trenować sam, w dwie lub w trzy osoby. Trening całych drużyn jest możliwy na zapytanie."
+          }
+        ]
+      },
+      "speed": {
+        "linkLabel": "Trening szybkości dla piłkarzy",
+        "linkText": "Start, sprint, zmiany kierunku i technika biegu w celowym treningu.",
+        "title": "Trening szybkości piłkarzy Monachium | Valorform",
+        "description": "Trening szybkości dla dorosłych piłkarzy amatorów w Monachium: start, sprint, zmiany kierunku i technika biegu, indywidualnie lub w małej grupie.",
+        "h1": "Trening szybkości dla piłkarzy: start, sprint i zmiana kierunku",
+        "intro": "W piłce amatorskiej często decydują pierwsze metry: kto pierwszy jest przy piłce, ten ma wybór. Szybkość to nie tylko talent. Start, technikę biegu i zmiany kierunku można celowo trenować także jako dorosły.",
+        "sections": [
+          {
+            "h": "Na czym polega szybkość w piłce nożnej",
+            "p": "Większość sprintów w meczu jest krótka. Dlatego liczą się start z miejsca lub z truchtu, hamowanie i szybka zmiana kierunku. Do tego dochodzi umiejętność powtarzania takich akcji przez cały mecz. Na treningu szybkości pracujemy nad każdym z tych elementów osobno, a potem łączymy je w całość."
+          },
+          {
+            "h": "Technika biegu jako podstawa",
+            "p": "Wielu piłkarzy amatorów traci tempo przez technikę biegu: zbyt długie pierwsze kroki, zbyt wyprostowany tułów przy starcie lub niespokojną pracę rąk. Dlatego technika biegu jest częścią każdej sesji, zanim przejdziemy do maksymalnych sprintów. Dowiesz się, na co zwracać uwagę, i od razu dostaniesz informację zwrotną od trenera."
+          },
+          {
+            "h": "Jak wygląda trening",
+            "p": "Sesja trwa dokładnie 45 minut i odbywa się raz w tygodniu, solo, w dwie lub w trzy osoby. Po rozgrzewce są ćwiczenia techniczne, krótkie sprinty z pełnymi przerwami i zmiany kierunku, a na koniec sytuacje zbliżone do meczowych z piłką. Szybkość trenuje się wypoczętym, dlatego stawiamy na jakość, a nie na jak największą liczbę powtórzeń."
+          },
+          {
+            "h": "Jak zobaczyć postępy",
+            "p": "Dzięki bezpłatnemu kalkulatorowi sprintu i tabelom norm dla sprintu na 10 m i 30 m możesz ocenić swoje czasy. Jeśli chcesz wiedzieć więcej, połącz trening z diagnostyką wydolnościową. Siła jest ważną podstawą startu, dlatego w razie potrzeby uzupełniamy trening szybkości treningiem siłowym."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Czy jako dorosły mogę jeszcze poprawić szybkość?",
+            "a": "Start, technikę biegu i zmiany kierunku można trenować w każdym wieku. Skala postępu zależy od poziomu wyjściowego i od tego, jak regularnie ćwiczysz. Nie obiecujemy konkretnego wyniku."
+          },
+          {
+            "q": "Czy potrzebuję doświadczenia w treningu sprintu?",
+            "a": "Nie. Zaczynamy od techniki biegu i krótkich sprintów, a obciążenie zwiększamy stopniowo."
+          },
+          {
+            "q": "Czy trenujemy z piłką?",
+            "a": "Częściowo. Technikę i sprinty ćwiczymy najpierw bez piłki, a potem przenosimy je do sytuacji zbliżonych do meczowych z piłką."
+          }
+        ]
+      },
+      "trainer": {
+        "linkLabel": "Trener personalny piłki nożnej Monachium",
+        "linkText": "Indywidualny trening piłkarski dla dorosłych amatorów na wschodzie Monachium.",
+        "title": "Trener personalny piłki nożnej Monachium | Valorform",
+        "description": "Trener personalny dla piłkarzy w Monachium: indywidualny trening dla dorosłych amatorów. Technika, wykończenie, szybkość i motoryka w 45 minut.",
+        "h1": "Trener personalny piłki nożnej w Monachium",
+        "intro": "Na treningu drużynowym wszyscy dostają te same ćwiczenia. Trener personalny piłki nożnej pracuje tylko z Tobą: nad Twoją pozycją, Twoimi słabościami i celami. Valorform oferuje taki trening indywidualny dorosłym piłkarzom amatorom na wschodzie Monachium.",
+        "sections": [
+          {
+            "h": "Co robi trener personalny dla piłkarzy",
+            "p": "To Ty decydujesz, nad czym chcesz pracować: pierwszy kontakt z piłką, wykończenie, słabsza noga, szybkość lub podejmowanie decyzji. Trener dodaje to, co zauważy podczas treningu. Tak powstaje plan dopasowany do Twojej pozycji i poziomu, a nie jeden program dla wszystkich."
+          },
+          {
+            "h": "Solo, w dwie lub w trzy osoby",
+            "p": "Możesz trenować sam albo przyprowadzić jednego lub dwóch kolegów z drużyny. W duecie lub trio można ćwiczyć pojedynki, sekwencje podań i wykończenie pod presją przeciwnika. Dla napastników jest osobna sesja skupiona na wykończeniu. Trening całych drużyn oferujemy wyłącznie na zapytanie."
+          },
+          {
+            "h": "Jak to przebiega",
+            "p": "Każda sesja trwa dokładnie 45 minut i odbywa się raz w tygodniu. Prosimy o punktualność: przy spóźnieniu powyżej 10 minut sesja jest uznawana za odwołaną. Po każdej sesji dostajesz wskazówki trenera i ćwiczenia do samodzielnego powtarzania, żeby postępy było widać w meczu."
+          },
+          {
+            "h": "Gdzie nas znajdziesz i jak zarezerwować",
+            "p": "Valorform ma siedzibę przy Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, na wschodnim skraju Monachium, blisko Trudering i Riem. Wizyty odbywają się wyłącznie po umówieniu terminu. Ceny za sesję znajdziesz na stronie indywidualnego treningu piłkarskiego; rezerwacji dokonasz przez formularz kontaktowy, e-mailem lub telefonicznie."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Dla jakiego poziomu jest ten trening?",
+            "a": "Dla dorosłych piłkarzy amatorów na każdej pozycji. Nie musisz mieć określonego poziomu; ćwiczenia dopasowujemy do Ciebie."
+          },
+          {
+            "q": "Jak szybko zobaczę postępy?",
+            "a": "To zależy od poziomu wyjściowego i od tego, jak regularnie ćwiczysz między sesjami. Nie obiecujemy konkretnego wyniku, ale po każdej sesji dostajesz jasne punkty, nad którymi możesz pracować."
+          },
+          {
+            "q": "Czy prowadzicie też trening drużynowy?",
+            "a": "Wyłącznie na zapytanie. Skupiamy się na treningu solo, w duecie i w trio."
+          }
+        ]
       }
     }
   }

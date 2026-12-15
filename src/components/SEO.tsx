@@ -3,12 +3,21 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
+  SITE_URL,
   SUPPORTED_LOCALES,
   currentLocalePrefix,
   localeUrl,
   splitLocalePath,
   type SupportedLocale,
 } from "@/lib/locale";
+import ogEn from "@/assets/og/og-en.jpg";
+import ogDe from "@/assets/og/og-de.jpg";
+import ogPl from "@/assets/og/og-pl.jpg";
+import ogNl from "@/assets/og/og-nl.jpg";
+
+/** 1200x630 social preview per language; hashed file names, absolute URLs for crawlers. */
+const OG_IMAGES: Record<SupportedLocale, string> = { en: ogEn, de: ogDe, pl: ogPl, nl: ogNl };
+const BUSINESS_ID = `${SITE_URL}/#business`;
 
 interface SEOProps {
   title: string;
@@ -17,11 +26,13 @@ interface SEOProps {
   ogType?: string;
   noindex?: boolean;
   jsonLd?: any;
+  /** Name of this page in the breadcrumb trail; defaults to the title without the brand. */
+  breadcrumbName?: string;
 }
 
-export const SEO = ({ title, description, path, ogType = "website", noindex = false, jsonLd }: SEOProps) => {
+export const SEO = ({ title, description, path, ogType = "website", noindex = false, jsonLd, breadcrumbName }: SEOProps) => {
   const location = useLocation();
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   useEffect(() => {
     title = fitTitle(title.replace(/\u00ad/g, ""));
@@ -41,28 +52,6 @@ export const SEO = ({ title, description, path, ogType = "website", noindex = fa
     const oldScript = document.getElementById("json-ld-schema");
     if (oldScript) oldScript.remove();
 
-    if (jsonLd) {
-      const script = document.createElement("script");
-      script.id = "json-ld-schema";
-      script.type = "application/ld+json";
-      // A text node is not a Trusted Types sink for a non-executable data block.
-      const localizeSchema = (value: any): any => {
-        if (Array.isArray(value)) return value.map(localizeSchema);
-        if (value && typeof value === "object") {
-          if (value["@type"] === "LocalBusiness" && !value["@id"]) return { "@id": "https://valorform.com/#business" };
-          return Object.fromEntries(Object.entries(value).map(([key, entry]) => {
-            if ((key === "url" || key === "item") && typeof entry === "string" && entry.startsWith("https://valorform.com/")) {
-              const target = new URL(entry);
-              return [key, localeUrl(currentLocalePrefix() ?? "en", splitLocalePath(target.pathname).path) + target.search + target.hash];
-            }
-            return [key, localizeSchema(entry)];
-          }));
-        }
-        return value;
-      };
-      script.appendChild(document.createTextNode(JSON.stringify(localizeSchema(jsonLd))));
-      document.head.appendChild(script);
-    }
     // Route path without any locale prefix — the router basename already
     // strips it from location.pathname, but `path` props may include it.
     const rawPath = path ?? location.pathname;
@@ -72,6 +61,43 @@ export const SEO = ({ title, description, path, ogType = "website", noindex = fa
     const canonicalLocale: SupportedLocale = activeLocale ?? "en";
     const url = localeUrl(canonicalLocale, routePath);
 
+    // One business entity site-wide: every mention of Valorform points at the LocalBusiness in index.html.
+    const localizeSchema = (value: any): any => {
+      if (Array.isArray(value)) return value.map(localizeSchema);
+      if (value && typeof value === "object") {
+        const type = value["@type"];
+        if ((type === "LocalBusiness" || type === "Organization") && value.name === "Valorform") return { "@id": BUSINESS_ID };
+        if (value["@id"] === `${SITE_URL}/#organization`) return { "@id": BUSINESS_ID };
+        return Object.fromEntries(Object.entries(value).map(([key, entry]) => {
+          if ((key === "url" || key === "item") && typeof entry === "string" && (entry === SITE_URL || entry.startsWith(`${SITE_URL}/`))) {
+            const target = new URL(entry);
+            return [key, localeUrl(canonicalLocale, splitLocalePath(target.pathname).path) + target.search + target.hash];
+          }
+          return [key, localizeSchema(entry)];
+        }));
+      }
+      return value;
+    };
+    const blocks: any[] = jsonLd ? (Array.isArray(jsonLd) ? [...jsonLd] : [jsonLd]) : [];
+    // Every subpage gets a breadcrumb trail unless the page supplies a deeper one itself.
+    if (!noindex && routePath !== "/" && !blocks.some((b) => b?.["@type"] === "BreadcrumbList")) {
+      blocks.push({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: t("nav.home"), item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: breadcrumbName || title.split(/\s[|—–]\s/)[0], item: `${SITE_URL}${routePath}` },
+        ],
+      });
+    }
+    if (blocks.length) {
+      const script = document.createElement("script");
+      script.id = "json-ld-schema";
+      script.type = "application/ld+json";
+      // A text node is not a Trusted Types sink for a non-executable data block.
+      script.appendChild(document.createTextNode(JSON.stringify(localizeSchema(blocks.length === 1 ? blocks[0] : blocks))));
+      document.head.appendChild(script);
+    }
     const setMeta = (attr: "name" | "property", key: string, value: string) => {
       let el = document.head.querySelector(`meta[${attr}="${key}"]`);
       if (!el) {
@@ -116,6 +142,12 @@ export const SEO = ({ title, description, path, ogType = "website", noindex = fa
     setMeta("name", "twitter:card", "summary_large_image");
     setMeta("name", "twitter:title", title);
     setMeta("name", "twitter:description", description);
+    const image = `${SITE_URL}${OG_IMAGES[canonicalLocale]}`;
+    setMeta("property", "og:image", image);
+    setMeta("property", "og:image:width", "1200");
+    setMeta("property", "og:image:height", "630");
+    setMeta("property", "og:image:alt", title);
+    setMeta("name", "twitter:image", image);
 
 
 
@@ -130,7 +162,7 @@ export const SEO = ({ title, description, path, ogType = "website", noindex = fa
     } else if (robots) {
       robots.remove();
     }
-  }, [title, description, jsonLd, ogType, noindex, path, location.pathname, i18n.language]);
+  }, [title, description, jsonLd, ogType, noindex, path, breadcrumbName, location.pathname, i18n.language]);
 
   return null;
 };

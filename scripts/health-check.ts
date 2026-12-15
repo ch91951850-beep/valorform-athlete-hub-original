@@ -35,6 +35,8 @@ const ROUTES = [
   "/leistungsdiagnostik-trudering",
   "/vo2max-test-riem",
   "/personal-trainer-muenchen-ost",
+  "/athletiktraining-fussball",
+  "/contact",
   "/sitemap",
   "/imprint",
 ];

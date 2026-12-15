@@ -25,7 +25,7 @@ export default function VO2MaxGuide() {
     <div className="min-h-screen bg-background">
       <SEO title={title} description={description} path="/guides/vo2-max" ogType="article" jsonLd={[
         { "@context": "https://schema.org", "@type": "Article", headline: t("auditPages.guideH1"), description,
-          author: { "@id": "https://valorform.com/#organization" }, publisher: { "@id": "https://valorform.com/#organization" },
+          author: { "@id": "https://valorform.com/#business" }, publisher: { "@id": "https://valorform.com/#business" },
           url: "https://valorform.com/guides/vo2-max" },
         { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.q, acceptedAnswer: { "@type": "Answer", text: faq.a } })) }
       ]} />

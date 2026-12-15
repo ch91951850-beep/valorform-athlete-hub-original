@@ -118,6 +118,7 @@ const AdminNewsletterLog = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
+      <main id="main-content">
       <div className="pt-24 pb-16 px-4">
         <div className="container mx-auto max-w-6xl space-y-6">
           <div>
@@ -274,6 +275,7 @@ const AdminNewsletterLog = () => {
           </Card>
         </div>
       </div>
+    </main>
     </div>
   );
 };

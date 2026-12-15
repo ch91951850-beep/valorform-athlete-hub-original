@@ -36,6 +36,7 @@ const AdminSelfTest = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
+      <main id="main-content">
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-7xl space-y-6">
           <div>
@@ -47,6 +48,7 @@ const AdminSelfTest = () => {
         </div>
       </div>
       <ScrollToTop />
+      </main>
       <Footer />
     </div>
   );

@@ -1,4 +1,5 @@
 import { ServiceVisitInfo } from "@/components/ServiceVisitInfo";
+import { ServiceKeyFacts, useCoreFaqs } from "@/components/ServiceKeyFacts";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
@@ -53,6 +54,7 @@ export const MAIN_SERVICES = [
 export default function LocalLanding({ slug, munich = false }: { slug: LocalSlug; munich?: boolean }) {
   const { t } = useTranslation();
   const key = LOCAL_PAGE_KEYS[slug];
+  const trainerFaqs = useCoreFaqs("trainer");
   if (!key) return null;
 
   const path = munich ? "/personal-trainer-munich" : `/${slug}`;
@@ -62,10 +64,14 @@ export default function LocalLanding({ slug, munich = false }: { slug: LocalSlug
   const description = munich ? t("auditSeo.trainerDescription") : t(`${base}.description`);
   const h1 = munich ? t("auditSeo.trainerH1") : t(`${base}.h1`);
   const body = t(`auditSeo.localBodies.${key}`, { returnObjects: true }) as string[];
-  const faqs = [1, 2, 3].map((i) => ({
-    q: t(`${base}.faq${i}q`),
-    a: t(`${base}.faq${i}a`),
-  }));
+  const isTrainerPage = key === "trainerEast";
+  const faqs = [
+    ...[1, 2, 3].map((i) => ({
+      q: t(`${base}.faq${i}q`),
+      a: t(`${base}.faq${i}a`),
+    })),
+    ...(isTrainerPage ? trainerFaqs : []),
+  ];
 
   const jsonLd = [
     {
@@ -118,7 +124,7 @@ export default function LocalLanding({ slug, munich = false }: { slug: LocalSlug
     <div className="min-h-screen bg-background">
       <SEO title={title} description={description} path={path} jsonLd={jsonLd} />
       <Navigation />
-
+      <main id="main-content">
       <article className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-4xl">
           <nav aria-label={t("localLanding.breadcrumbAria")} className="text-sm text-muted-foreground mb-6">
@@ -192,11 +198,13 @@ export default function LocalLanding({ slug, munich = false }: { slug: LocalSlug
           </div>
         </div>
 
+        {isTrainerPage && <ServiceKeyFacts service="trainer" />}
         <ServiceVisitInfo service={key} />
         <ServiceFaq title={t("localLanding.faqTitle")} items={faqs} idPrefix={slug} />
       </article>
 
       <ScrollToTop />
+      </main>
       <Footer />
     </div>
   );

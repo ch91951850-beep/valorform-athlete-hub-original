@@ -1611,16 +1611,16 @@
       "description": "Vergleiche Valorform-Coachingpläne: Fußball- und Athletik-Individualtraining in München sowie Fitness- und Elite-Athleten-Pakete – vor Ort und online."
     },
     "vo2max": {
-      "title": "VO2max-Test — Bewertung der aeroben Kapazität | Valorform",
-      "description": "Miss deine VO2max und aerobe Kapazität mit präziser Diagnostik in München. Personalisierte Ausdauer-Insights für Athlet:innen und Sportbegeisterte."
+      "title": "VO2max-Test München – 149 € | Valorform",
+      "description": "VO2max-Test in München für 149 €: Belastungstest auf Laufband oder Rad, dein VO2max-Wert und persönliche Trainingszonen. Termine nach Vereinbarung."
     },
     "lactate": {
-      "title": "Laktattest — Schwelle & Trainingszonen | Valorform",
-      "description": "Bestimme deine Laktatschwelle und persönlichen Trainingszonen mit sportwissenschaftlicher Diagnostik in München."
+      "title": "Laktattest München – 129 € | Valorform",
+      "description": "Laktattest in München für 129 €: Stufentest mit Laktatmessung, aerobe und anaerobe Schwelle, persönliche Trainingszonen. Termine nach Vereinbarung."
     },
     "perfDiag": {
-      "title": "Leistungsdiagnostik — Sportliches Profiling | Valorform",
-      "description": "Umfassende Leistungsdiagnostik zu Kraft, Power und Konditionsmarkern, verfügbar in München."
+      "title": "Leistungsdiagnostik München – 349 € | Valorform",
+      "description": "Leistungsdiagnostik in München für 349 €: wissenschaftliche Tests, Stärken-Schwächen-Profil und klare Prioritäten für dein Training."
     },
     "perfAssess": {
       "title": "Performance Assessment München | Valorform",
@@ -1643,8 +1643,8 @@
       "description": "Unsere Kernbereiche: wissenschaftlich fundiertes Personal Training, athletisches Leistungscoaching, Elite-Fußballtraining und präzise Sporternährung."
     },
     "football": {
-      "title": "Fußball Individualtraining München — Solo & Gruppe | Valorform",
-      "description": "Wissenschaftlich fundiertes Fußball-Coaching in München. Stürmer-, Duo-, Solo- und Kleingruppen-Einheiten für Amateure und Profis."
+      "title": "Fußball Individualtraining München ab 65 € | Valorform",
+      "description": "Fußball-Individualtraining in München ab 65 € pro Einheit: 45 Minuten Solo-, Duo- oder Trio-Training für Amateurspieler. Technik, Abschluss, Schnelligkeit."
     },
     "gym": {
       "title": "Kraft- & Gym-Training München | Valorform",
@@ -2355,11 +2355,11 @@
     },
     "items": {
       "protein-calculator": {
-        "name": "Protein-Rechner",
+        "name": "Proteinbedarf berechnen",
         "tagline": "Finde deinen täglichen Proteinbedarf und die Verteilung über den Tag.",
-        "metaTitle": "Protein-Rechner für Fußballer | Valorform",
+        "metaTitle": "Proteinbedarf berechnen: Rechner | Valorform",
         "metaDescription": "Berechne deinen täglichen Proteinbedarf aus Körpergewicht, Trainingsumfang und Ziel. Kostenloser Rechner mit Verteilung pro Mahlzeit.",
-        "h1": "Protein-Rechner für Athleten",
+        "h1": "Proteinbedarf berechnen",
         "intro": "Gib Körpergewicht, Trainingshäufigkeit und Ziel ein. Du erhältst deinen Tagesbedarf, die Menge pro Mahlzeit und die Menge nach dem Training.",
         "explanation": "Der Proteinbedarf richtet sich nach dem Körpergewicht, nicht nach der Tellergröße. Studien mit trainierten Athleten liegen zwischen 1,6 und 2,2 Gramm pro Kilo und Tag. Wir nutzen 1,6 g/kg zum Halten, 2,0 g/kg für den Muskelaufbau und 2,2 g/kg beim Fettabbau, weil Protein im Kaloriendefizit die Muskulatur schützt. Wer fünfmal pro Woche oder öfter trainiert, bekommt einen kleinen Zuschlag. Ebenso Athleten über 40, die mehr Protein für denselben Reiz brauchen.\n\nVerteile es. Vier Portionen mit 0,4 g/kg sind besser als eine große Mahlzeit am Abend. Eine Portion sollte innerhalb von zwei Stunden nach dem Training kommen. Zuerst echte Lebensmittel: Milch, Eier, Fleisch, Fisch, Tofu, Bohnen und Linsen. Ein Shake ist bequem, aber kein Muss.",
         "advice": {
@@ -2567,11 +2567,11 @@
         ]
       },
       "vo2-max-calculator": {
-        "name": "VO2max-Rechner",
+        "name": "Cooper-Test Tabelle & VO2max-Rechner",
         "tagline": "Schätze deine VO2max aus einem Cooper-Test und deinem Ruhepuls.",
-        "metaTitle": "VO2max-Rechner — Schätzung per Cooper-Test | Valorform",
+        "metaTitle": "Cooper-Test Tabelle & VO2max-Rechner | Valorform",
         "metaDescription": "Schätze deine VO2max aus dem 12-Minuten-Cooper-Test und dem Ruhepuls und vergleiche sie mit einer Labordiagnostik in München.",
-        "h1": "VO2max-Rechner",
+        "h1": "Cooper-Test Tabelle und VO2max-Rechner",
         "intro": "Laufe 12 Minuten so weit wie möglich, trage Distanz, Alter und Ruhepuls ein. Du erhältst zwei unabhängige VO2max-Schätzungen und deren Mittelwert.",
         "explanation": "Die Cooper-Schätzung basiert auf der 12-Minuten-Distanz, die Herzfrequenz-Schätzung auf dem Verhältnis von maximaler zu Ruheherzfrequenz. Weichen beide stark ab, war meist das Tempo schlecht eingeteilt oder der Ruhepuls ungünstig gemessen.\n\nEine Schätzung zeigt die Größenordnung. Eine Spiroergometrie im Labor zeigt dein echtes Maximum, deine Schwellen und die genauen Trainingsbereiche. Nutze den Rechner für den Verlauf, die Labordiagnostik für die Planung.",
         "advice": {
@@ -2595,11 +2595,11 @@
         ]
       },
       "heart-rate-zones-calculator": {
-        "name": "Herzfrequenzzonen-Rechner",
+        "name": "Herzfrequenzzonen berechnen",
         "tagline": "Fünf Trainingsbereiche aus Alter und Ruhepuls berechnet.",
-        "metaTitle": "Herzfrequenzzonen-Rechner (Karvonen) | Valorform",
+        "metaTitle": "Herzfrequenzzonen berechnen (Karvonen) | Valorform",
         "metaDescription": "Berechne deine fünf Herzfrequenz-Trainingsbereiche mit der Karvonen-Methode über die Herzfrequenzreserve.",
-        "h1": "Herzfrequenzzonen-Rechner",
+        "h1": "Herzfrequenzzonen berechnen",
         "intro": "Gib Alter und Ruhepuls ein. Du erhältst fünf Trainingsbereiche auf Basis der Herzfrequenzreserve, die individueller ist als ein einfacher Prozentsatz der Maximalfrequenz.",
         "explanation": "Die Karvonen-Methode rechnet mit der Herzfrequenzreserve, also der Spanne zwischen Ruhe- und Maximalpuls. Dadurch passen die Bereiche zu deinem aktuellen Fitnesszustand statt zu einer allgemeinen Tabelle.\n\nDer größte Teil der Woche gehört in Zone 1 und 2. Schwellenarbeit in Zone 4 und Intervalle in Zone 5 sind wirkungsvoll, aber zwei harte Einheiten pro Woche sind meist die Obergrenze.",
         "advice": {
@@ -2623,11 +2623,11 @@
         ]
       },
       "one-rep-max-calculator": {
-        "name": "1RM-Rechner",
+        "name": "1RM Rechner",
         "tagline": "Schätze dein Einer-Maximum und die Trainingslasten für Kraft, Hypertrophie und Schnellkraft.",
-        "metaTitle": "1RM-Rechner mit Trainingslasten | Valorform",
+        "metaTitle": "1RM Rechner: Maximalkraft berechnen | Valorform",
         "metaDescription": "Schätze dein Einer-Maximum aus einem submaximalen Satz und erhalte genaue Lasten für Maximalkraft, Hypertrophie und Schnellkraft.",
-        "h1": "1RM-Rechner",
+        "h1": "1RM Rechner",
         "intro": "Trage das bewegte Gewicht und die Zahl sauberer Wiederholungen ein. Du erhältst ein geschätztes Einer-Maximum sowie die Lasten für 90, 80 und 70 Prozent.",
         "explanation": "Die Schätzung nutzt die Epley-Formel. Am genauesten ist sie zwischen zwei und acht Wiederholungen; über zehn Wiederholungen wird der Wert ungenau, weil Kraftausdauer dominiert.\n\nNutze die Prozentlasten zur Blockplanung: Maximalkraft nahe 90 %, Hypertrophie um 80 %, Schnellkraft um 70 %, wo die Hantelgeschwindigkeit hoch bleibt. Rechne alle vier bis sechs Wochen neu, statt häufig ein echtes Maximum zu testen.",
         "advice": {
@@ -2653,7 +2653,10 @@
     },
     "relatedToolsTitle": "Kostenlose Rechner zu dieser Leistung",
     "relatedToolsBody": "Rechne die Werte vor deiner ersten Einheit selbst durch.",
-    "seeAll": "Alle Tools & Rechner ansehen"
+    "seeAll": "Alle Tools & Rechner ansehen",
+    "tableTitle": "Beispielwerte im Überblick",
+    "tableNote": "Berechnet mit den Standardwerten des Rechners für alle übrigen Angaben. Trage oben deine eigenen Werte ein, um dein genaues Ergebnis zu sehen.",
+    "matchingService": "Passende Leistung: {{service}}"
   },
   "htmlSitemap": {
     "title": "Sitemap — Alle Seiten | Valorform München",
@@ -2831,9 +2834,9 @@
         ]
       },
       "vo2max-standards": {
-        "name": "VO2max Normwerte für Fußballer",
+        "name": "VO2max Tabelle: Normwerte für Fußballer",
         "tagline": "Was ein guter Wert für die VO2max ist – nach Altersklasse und Spielposition.",
-        "metaTitle": "VO2max Normwerte für Fußballer nach Alter & Niveau | Valorform",
+        "metaTitle": "VO2max Tabelle: Normwerte nach Alter | Valorform",
         "metaDescription": "Vergleiche dein Ergebnis für die VO2max mit Werten für Aufbau, Verein, Regional und Elite – für jede Spielposition. Kostenlose Tabelle plus Tipps zur Verbesserung.",
         "intro": "Diese Seite zeigt, wie die VO2max auf vier Spielniveaus aussieht. Suche deine Altersklasse, lies die Zeile entlang, und du hast ein ehrliches Bild deines Standes. Der Abschnitt zur Verbesserung macht daraus einen Plan.",
         "method": "Direkte Messung mit Maske und Atemgasanalyse im Rampenprotokoll auf dem Laufband oder Schätzung über einen Feldtest. Die direkte Messung ist der Referenzwert; Feldschätzungen haben einen Fehler von etwa drei bis fünf Punkten.",
@@ -2925,7 +2928,7 @@
       "broad-jump-standards": {
         "name": "Standweitsprung Normwerte",
         "tagline": "Was ein guter Wert für der Standweitsprung ist – nach Altersklasse.",
-        "metaTitle": "Standweitsprung Normwerte nach Alter & Niveau | Valorform",
+        "metaTitle": "Standweitsprung Normwerte nach Alter | Valorform",
         "metaDescription": "Vergleiche dein Ergebnis für der Standweitsprung mit Werten für Aufbau, Verein, Regional und Elite. Kostenlose Tabelle plus Tipps zur Verbesserung.",
         "intro": "Diese Seite zeigt, wie der Standweitsprung auf vier Spielniveaus aussieht. Suche deine Altersklasse, lies die Zeile entlang, und du hast ein ehrliches Bild deines Standes. Der Abschnitt zur Verbesserung macht daraus einen Plan.",
         "method": "Hinter der Linie schulterbreit stehen, mit Armschwung so weit wie möglich nach vorn springen und beidbeinig landen, ohne nach hinten zu fallen. Gemessen wird von der Linie bis zur nächstgelegenen Ferse. Drei Versuche, der beste zählt.",
@@ -3026,7 +3029,7 @@
     "termsDescription": "Bedingungen für Coaching, Diagnostik, Buchungen, Zahlungen und Stornierungen bei Valorform.",
     "cookiesDescription": "Cookies, Browserspeicher und Analysen bei Valorform sowie die Verwaltung deiner Einstellungen.",
     "trainerTitle": "Personal Trainer München | Valorform",
-    "trainerDescription": "Wissenschaftlich fundiertes Personal Training in München: Kraft, Ausdauer, Leistungsdiagnostik und individuelle Betreuung.",
+    "trainerDescription": "Personal Trainer in München: individuelles Training für Kraft, Ausdauer und Fitness mit Leistungsdiagnostik. Preise je nach Paket, Termine nach Vereinbarung.",
     "trainerH1": "Personal Training in München",
     "trainerLocation": "München",
     "localBodies": {
@@ -3232,6 +3235,241 @@
         "for": "Für ambitionierte Amateur- und Nachwuchssportler in der Saison- oder Wettkampfvorbereitung, die messbaren Fortschritt wollen und konsequent trainieren.",
         "process": "Wir planen das Training rund um deine Sportart, deinen Wettkampfkalender und deine Regeneration und nutzen Tests wie Laktat und VO2max zur Steuerung der Intensität.",
         "takeaway": "Du bekommst periodisiertes Training mit klaren Prioritäten für jede Phase und regelmäßige Auswertungen deiner Daten."
+      },
+      "football_athletik": {
+        "for": "Für erwachsene Amateurfußballer aus München und Umgebung, die fitter, schneller und belastbarer in ihre Spiele gehen wollen.",
+        "process": "Jede Einheit dauert genau 45 Minuten und findet einmal pro Woche statt. Wir arbeiten an Ausdauer, Fitness, Schnelligkeit und Lauftechnik, abgestimmt auf deine Position und deine Ziele.",
+        "takeaway": "Nach jeder Einheit bekommst du klare Coaching-Punkte und Übungen für die Woche, damit das Training auch zwischen den Terminen weitergeht."
+      },
+      "football_speed": {
+        "for": "Für erwachsene Amateurspieler jeder Position, die im Antritt und in Laufduellen zulegen wollen.",
+        "process": "Jede Einheit dauert genau 45 Minuten, einmal pro Woche: Aufwärmen, Lauftechnik, kurze Sprints mit vollständigen Pausen, Richtungswechsel und fußballnahe Situationen.",
+        "takeaway": "Du bekommst Technikhinweise und kurze Übungen, die du zwischen den Terminen selbstständig wiederholen kannst."
+      },
+      "football_trainer": {
+        "for": "Für erwachsene Amateurspieler aus München, Haar, Trudering und Riem, die individuell gefördert werden wollen.",
+        "process": "Jede Einheit dauert genau 45 Minuten und findet einmal pro Woche statt, allein, zu zweit oder zu dritt. Den Schwerpunkt legst du gemeinsam mit deinem Coach fest.",
+        "takeaway": "Nach jeder Einheit bekommst du klare Coaching-Punkte und Übungen zum selbstständigen Wiederholen."
+      }
+    }
+  },
+  "facts": {
+    "title": "Dauer, Preis und Leistungsumfang",
+    "duration": "Dauer",
+    "price": "Preis",
+    "included": "Das ist enthalten",
+    "minutes": "ca. {{value}} Minuten",
+    "perAppointment": "{{price}} pro Termin",
+    "fromPerSession": "ab {{price}} pro Einheit",
+    "plansPrice": "Je nach Paket.",
+    "plansLink": "Aktuelle Pläne und Preise ansehen",
+    "insuranceA": "Valorform ist ein sportwissenschaftliches Coaching- und Diagnostikangebot und keine Arztpraxis; wir rechnen nicht mit Krankenkassen ab. Du zahlst selbst und erhältst einen Beleg. Ob deine Krankenkasse oder Zusatzversicherung einen Teil erstattet, entscheidet sie selbst. Frag am besten vor der Buchung dort nach.",
+    "items": {
+      "lactate": {
+        "included": [
+          "Stufentest mit schrittweise steigender Intensität",
+          "Laktatmessung aus einer kleinen Blutprobe am Finger auf jeder Stufe",
+          "Bestimmung deiner aeroben und anaeroben Schwelle",
+          "Persönliche Trainingszonen und eine verständliche Erklärung durch deinen Coach"
+        ],
+        "costQ": "Was kostet ein Laktattest bei Valorform?",
+        "costA": "Der Laktattest kostet {{price}} pro Termin. Zusammen mit dem VO2max-Test gibt es ein Kombi-Angebot, das günstiger ist als beide Tests einzeln. Der Preis wird in deiner gewählten Währung angezeigt; du zahlst per Karte, Wise, Revolut, Google Pay oder Apple Pay.",
+        "insuranceQ": "Zahlt die Krankenkasse den Laktattest?",
+        "worthQ": "Für wen lohnt sich ein Laktattest?",
+        "worthA": "Er lohnt sich, wenn du regelmäßig Ausdauer trainierst und deine Intensitäten nicht länger schätzen willst: für Läufer, Radfahrer, Triathleten und Fußballer, die auf ein Ziel hinarbeiten. Wer gerade erst anfängt, startet meist besser mit der Leistungsbewertung und testet später."
+      },
+      "vo2": {
+        "included": [
+          "Einweisung und Aufwärmen",
+          "Stufentest auf Laufband oder Rad bis an deine Grenze",
+          "Dein VO2max-Wert",
+          "Persönliche Trainingszonen und eine Erklärung für dein Wochentraining"
+        ],
+        "costQ": "Was kostet ein VO2max-Test bei Valorform?",
+        "costA": "Der VO2max-Test kostet {{price}} pro Termin. Zusammen mit dem Laktattest gibt es ein Kombi-Angebot, das günstiger ist als beide Tests einzeln. Der Preis wird in deiner gewählten Währung angezeigt; du zahlst per Karte, Wise, Revolut, Google Pay oder Apple Pay.",
+        "insuranceQ": "Zahlt die Krankenkasse den VO2max-Test?",
+        "worthQ": "Für wen lohnt sich ein VO2max-Test?",
+        "worthA": "Für Ausdauersportler und Fußballer, die wissen wollen, wie groß ihr aerober Motor ist, und für ehrgeizige Einsteiger, die einen verlässlichen Ausgangswert suchen. Wenn du vor allem genaue Trainingszonen brauchst, ist der Laktattest oft die passendere Wahl; beide zusammen ergeben das vollständige Bild."
+      },
+      "diagnostic": {
+        "included": [
+          "Wissenschaftliche Tests deiner körperlichen Fähigkeiten",
+          "Abgleich der Ergebnisse mit den Anforderungen deiner Sportart",
+          "Stärken-Schwächen-Profil in trainierbaren Größen",
+          "Klare Prioritäten für deinen nächsten Trainingsblock"
+        ],
+        "costQ": "Was kostet eine Leistungsdiagnostik bei Valorform?",
+        "costA": "Die Leistungsdiagnostik kostet {{price}} pro Termin. Der Preis wird in deiner gewählten Währung angezeigt; du zahlst per Karte, Wise, Revolut, Google Pay oder Apple Pay.",
+        "insuranceQ": "Zahlt die Krankenkasse die Leistungsdiagnostik?",
+        "worthQ": "Für wen lohnt sich eine Leistungsdiagnostik?",
+        "worthA": "Sie lohnt sich vor einer Saison oder einem neuen Trainingsblock, wenn du ein vollständiges Bild statt eines Einzelwerts willst. Für eine einzelne Frage, etwa nur Trainingszonen, reicht oft ein Einzeltest wie der Laktattest oder der VO2max-Test."
+      },
+      "football": {
+        "included": [
+          "45 Minuten Solo-, Duo- oder Trio-Training, einmal pro Woche",
+          "Arbeit an deinen Schwerpunkten: Technik, Abschluss, Schnelligkeit oder Entscheidungsverhalten",
+          "Coaching-Punkte nach jeder Einheit",
+          "Übungen zum selbstständigen Wiederholen"
+        ],
+        "costQ": "Was kostet Fußball-Individualtraining bei Valorform?",
+        "costA": "Eine Einheit kostet ab {{price}}; der Preis hängt davon ab, ob du allein, zu zweit oder zu dritt trainierst. Alle Preise findest du auf der Seite zum Fußball-Individualtraining in deiner gewählten Währung.",
+        "insuranceQ": "Zahlt die Krankenkasse das Fußballtraining?",
+        "worthQ": "Für wen lohnt sich Fußball-Individualtraining?",
+        "worthA": "Für Amateurspieler, die im Verein trainieren und gezielt an einzelnen Schwächen arbeiten wollen, für die im Mannschaftstraining keine Zeit bleibt, etwa der erste Kontakt, der Abschluss oder der Antritt."
+      },
+      "trainer": {
+        "included": [
+          "Erstgespräch über Ziele, Erfahrung und Zeitplan",
+          "Individueller Trainingsplan, der zu deinem Niveau passt",
+          "Persönliche Betreuung durch deinen Coach",
+          "Anpassung des Plans an deinen Fortschritt"
+        ],
+        "insuranceQ": "Zahlt die Krankenkasse Personal Training?",
+        "worthQ": "Für wen lohnt sich Personal Training?",
+        "worthA": "Für alle, die mit einem klaren Plan und persönlicher Betreuung gezielter trainieren wollen als allein: Einsteiger, Wiedereinsteiger nach einer Pause und Amateursportler mit einem konkreten Ziel."
+      }
+    }
+  },
+  "contactPage": {
+    "navLabel": "Kontakt & Anfahrt",
+    "title": "Kontakt & Anfahrt | Valorform München",
+    "description": "Valorform in Haar-Ottendichl bei München: Adresse, Karte, Öffnungszeiten, Telefon und E-Mail. Besuche nur nach Terminvereinbarung.",
+    "h1": "Kontakt und Anfahrt",
+    "intro": "So erreichst du Valorform und so findest du zu uns. Besuche sind nur nach Terminvereinbarung möglich.",
+    "addressTitle": "Adresse",
+    "areaText": "Valorform liegt in Haar-Ottendichl am östlichen Stadtrand von München, nahe Trudering und Riem.",
+    "phoneTitle": "Telefon",
+    "emailTitle": "E-Mail",
+    "mapTitle": "Karte",
+    "mapAria": "Karte mit dem Standort von Valorform in Haar-Ottendichl",
+    "formTitle": "Nachricht senden",
+    "formText": "Für Anfragen und Terminwünsche nutze bitte das Kontaktformular auf der Startseite. Wähle dort dein Thema aus, dann landet deine Nachricht direkt an der richtigen Stelle.",
+    "formLink": "Zum Kontaktformular"
+  },
+  "footballPages": {
+    "linksTitle": "Fußball für erwachsene Amateurspieler",
+    "linksIntro": "Du spielst im Verein und willst neben Beruf und Mannschaftstraining gezielt besser werden? Diese Seiten zeigen, wie das Training bei Valorform dafür aussieht.",
+    "ctaService": "Zum Fußball-Individualtraining",
+    "pages": {
+      "athletik": {
+        "linkLabel": "Athletiktraining Fußball",
+        "linkText": "Ausdauer, Fitness, Schnelligkeit und Lauftechnik für Amateurfußballer.",
+        "title": "Athletiktraining Fußball München | Valorform",
+        "description": "Athletiktraining für erwachsene Amateurfußballer in München: Ausdauer, Fitness, Schnelligkeit und Lauftechnik im Solo-, Duo- oder Trio-Training.",
+        "h1": "Athletiktraining Fußball für erwachsene Amateurspieler",
+        "intro": "Vereinstraining macht dich spielerisch besser, aber selten fitter. Beim Athletiktraining für Fußballer arbeitest du gezielt an dem, was dich über 90 Minuten trägt: Ausdauer, Fitness, Schnelligkeit und Lauftechnik.",
+        "sections": [
+          {
+            "h": "Was Athletiktraining im Fußball bedeutet",
+            "p": "Fußball besteht aus vielen kurzen, wiederholten Belastungen: antreten, abbremsen, drehen, springen und wieder antreten. Athletiktraining bereitet deinen Körper genau darauf vor. Bei Valorform besteht es aus vier Bausteinen: Ausdauer, damit du auch in der Schlussphase noch Läufe machst; allgemeine Fitness als Grundlage; Schnelligkeit für die ersten Meter; und Lauftechnik, damit du deine Kraft effizient auf den Platz bringst."
+          },
+          {
+            "h": "Für wen es gedacht ist",
+            "p": "Das Angebot richtet sich an erwachsene Amateurspieler, die neben Beruf und Verein nur begrenzt Zeit haben. Du brauchst keine Vorerfahrung im Athletiktraining. Wir starten dort, wo du gerade stehst, und steigern die Belastung schrittweise. Auch Wiedereinsteiger nach einer längeren Pause sind willkommen."
+          },
+          {
+            "h": "So läuft das Training ab",
+            "p": "Eine Einheit dauert genau 45 Minuten und findet einmal pro Woche statt, allein, zu zweit oder zu dritt. Zu Beginn besprechen wir deine Position, deinen Trainingsalltag und deine Ziele. Daraus ergibt sich der Schwerpunkt der nächsten Wochen. Nach jeder Einheit bekommst du Coaching-Punkte und Übungen, die du selbstständig wiederholen kannst. Training für ganze Mannschaften bieten wir nur auf Anfrage an."
+          },
+          {
+            "h": "Messen statt schätzen",
+            "p": "Wenn du wissen willst, wo du wirklich stehst, kannst du dein Training mit einer Leistungsdiagnostik, einem VO2max-Test oder einem Laktattest verbinden. Die Werte zeigen, welcher Baustein dir am meisten bringt, und machen Veränderungen nach einigen Wochen sichtbar. Kostenlose Vergleichswerte findest du in unseren Normwerttabellen, zum Beispiel für den 10-m- und den 30-m-Sprint."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Ersetzt Athletiktraining das Vereinstraining?",
+            "a": "Nein. Es ergänzt dein Mannschaftstraining um das, wofür dort meist die Zeit fehlt: gezielte Arbeit an Ausdauer, Fitness, Schnelligkeit und Lauftechnik."
+          },
+          {
+            "q": "Wie oft findet das Athletiktraining statt?",
+            "a": "Einmal pro Woche, jeweils genau 45 Minuten. Für die Tage dazwischen bekommst du Übungen zum selbstständigen Wiederholen."
+          },
+          {
+            "q": "Kann ich mit einem Mitspieler kommen?",
+            "a": "Ja. Du kannst allein, zu zweit oder zu dritt trainieren. Training für ganze Mannschaften gibt es auf Anfrage."
+          }
+        ]
+      },
+      "speed": {
+        "linkLabel": "Schnelligkeitstraining Fußball",
+        "linkText": "Antritt, Sprint, Richtungswechsel und Lauftechnik gezielt trainieren.",
+        "title": "Schnelligkeitstraining Fußball München | Valorform",
+        "description": "Schnelligkeitstraining für erwachsene Amateurfußballer in München: Antritt, Sprint, Richtungswechsel und Lauftechnik im Einzel- oder Kleingruppentraining.",
+        "h1": "Schnelligkeitstraining Fußball: Antritt, Sprint und Richtungswechsel",
+        "intro": "Im Amateurfußball entscheiden oft die ersten Meter: Wer zuerst am Ball ist, hat die Wahl. Schnelligkeit ist nicht nur Talent. Antritt, Lauftechnik und Richtungswechsel lassen sich auch als Erwachsener gezielt trainieren.",
+        "sections": [
+          {
+            "h": "Was Schnelligkeit im Fußball ausmacht",
+            "p": "Die meisten Sprints im Spiel sind kurz. Entscheidend sind deshalb der Antritt aus dem Stand oder aus dem Trab, das Abbremsen und der schnelle Richtungswechsel. Dazu kommt die Fähigkeit, solche Aktionen im Spiel immer wieder abzurufen. Im Schnelligkeitstraining arbeiten wir an diesen Elementen einzeln und setzen sie anschließend zusammen."
+          },
+          {
+            "h": "Lauftechnik als Grundlage",
+            "p": "Viele Amateurspieler verschenken Tempo durch ihre Lauftechnik: zu lange erste Schritte, ein zu aufrechter Oberkörper beim Antritt oder unruhige Arme. Deshalb gehört Lauftechnik in jede Einheit, bevor es um maximale Sprints geht. Du lernst, worauf du achten musst, und bekommst direkte Rückmeldung von deinem Coach."
+          },
+          {
+            "h": "So läuft das Training ab",
+            "p": "Eine Einheit dauert genau 45 Minuten und findet einmal pro Woche statt, allein, zu zweit oder zu dritt. Nach dem Aufwärmen folgen Technikübungen, kurze Sprints mit vollständigen Pausen und Richtungswechsel, zum Abschluss fußballnahe Situationen mit Ball. Schnelligkeit trainiert man ausgeruht; deshalb achten wir auf Qualität statt auf möglichst viele Wiederholungen."
+          },
+          {
+            "h": "Fortschritt sichtbar machen",
+            "p": "Mit dem kostenlosen Sprint-Rechner und den Normwerttabellen für den 10-m- und den 30-m-Sprint kannst du deine Zeiten einordnen. Wer es genauer wissen will, verbindet das Training mit einer Leistungsdiagnostik. Kraft ist eine wichtige Grundlage für den Antritt; bei Bedarf ergänzen wir das Schnelligkeitstraining deshalb um Krafttraining."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Kann ich als Erwachsener noch schneller werden?",
+            "a": "Antritt, Lauftechnik und Richtungswechsel lassen sich in jedem Alter trainieren. Wie groß der Fortschritt ausfällt, hängt von deinem Ausgangsniveau und davon ab, wie regelmäßig du übst. Ein bestimmtes Ergebnis versprechen wir nicht."
+          },
+          {
+            "q": "Brauche ich Vorerfahrung im Sprinttraining?",
+            "a": "Nein. Wir beginnen mit Lauftechnik und kurzen Sprints und steigern die Belastung schrittweise."
+          },
+          {
+            "q": "Trainieren wir mit Ball?",
+            "a": "Zum Teil. Technik und Sprints üben wir zunächst ohne Ball; danach übertragen wir sie in fußballnahe Situationen mit Ball."
+          }
+        ]
+      },
+      "trainer": {
+        "linkLabel": "Personal Trainer Fußball München",
+        "linkText": "Individuelles Fußballtraining für erwachsene Amateurspieler im Münchner Osten.",
+        "title": "Personal Trainer Fußball München | Valorform",
+        "description": "Personal Trainer für Fußballer in München: individuelles Training für erwachsene Amateurspieler. Technik, Abschluss, Schnelligkeit und Athletik in 45 Minuten.",
+        "h1": "Personal Trainer Fußball in München",
+        "intro": "Im Mannschaftstraining bekommen alle dieselben Übungen. Ein Personal Trainer für Fußball arbeitet nur mit dir: an deiner Position, deinen Schwächen und deinen Zielen. Valorform bietet dieses Individualtraining für erwachsene Amateurspieler im Münchner Osten an.",
+        "sections": [
+          {
+            "h": "Was ein Personal Trainer für Fußballer macht",
+            "p": "Du bestimmst, woran du arbeiten willst: erster Kontakt, Abschluss, der schwächere Fuß, Schnelligkeit oder Entscheidungsverhalten. Dein Coach ergänzt, was ihm im Training auffällt. So entsteht ein Plan, der zu deiner Position und deinem Niveau passt, statt eines Programms für alle."
+          },
+          {
+            "h": "Allein, zu zweit oder zu dritt",
+            "p": "Du kannst allein trainieren oder ein bis zwei Mitspieler mitbringen. Im Duo- oder Trio-Training lassen sich Zweikämpfe, Passfolgen und Abschlüsse unter Gegnerdruck üben. Für Stürmer gibt es eine eigene Einheit mit Schwerpunkt auf dem Abschluss. Training für ganze Mannschaften bieten wir nur auf Anfrage an."
+          },
+          {
+            "h": "So läuft es ab",
+            "p": "Jede Einheit dauert genau 45 Minuten und findet einmal pro Woche statt. Bitte sei pünktlich: Bei mehr als 10 Minuten Verspätung gilt die Einheit als abgesagt. Nach jeder Einheit bekommst du Coaching-Punkte und Übungen zum selbstständigen Wiederholen, damit der Fortschritt im Spiel ankommt."
+          },
+          {
+            "h": "Wo du uns findest und wie du buchst",
+            "p": "Valorform hat seinen Sitz in der Adalbert-Stifter-Str. 13 in 85540 Haar-Ottendichl, am östlichen Stadtrand von München nahe Trudering und Riem. Termine gibt es nur nach Vereinbarung. Die Preise pro Einheit findest du auf der Seite zum Fußball-Individualtraining; buchen kannst du über das Kontaktformular, per E-Mail oder telefonisch."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Für welches Niveau ist das Training gedacht?",
+            "a": "Für erwachsene Amateurspieler jeder Position. Du brauchst kein bestimmtes Niveau; wir passen die Übungen an dich an."
+          },
+          {
+            "q": "Wie schnell sehe ich Fortschritte?",
+            "a": "Das hängt von deinem Ausgangsniveau und davon ab, wie regelmäßig du zwischen den Einheiten übst. Wir versprechen kein bestimmtes Ergebnis, geben dir aber nach jeder Einheit klare Punkte, an denen du arbeiten kannst."
+          },
+          {
+            "q": "Bietet ihr auch Mannschaftstraining an?",
+            "a": "Nur auf Anfrage. Der Schwerpunkt liegt auf Einzel-, Duo- und Trio-Training."
+          }
+        ]
       }
     }
   }

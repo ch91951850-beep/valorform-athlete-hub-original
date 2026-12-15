@@ -249,7 +249,7 @@ const ProfileSettings = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
-
+      <main id="main-content">
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-2xl">
           <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-8">
@@ -466,6 +466,7 @@ const ProfileSettings = () => {
       </div>
 
       <ScrollToTop />
+      </main>
       <Footer />
     </div>
   );

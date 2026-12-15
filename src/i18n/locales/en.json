@@ -1611,16 +1611,16 @@
       "description": "Compare Valorform coaching plans: Football & Athletic Individual Coaching in Munich, plus Fitness Enthusiast and Elite Athlete packs with in-person and online options."
     },
     "vo2max": {
-      "title": "VO2 Max Test — Aerobic Capacity Assessment | Valorform",
-      "description": "Measure your VO2 max and aerobic capacity with precision testing in Munich. Personalised endurance insights for athletes and fitness enthusiasts."
+      "title": "VO2 Max Test Munich – €149 | Valorform",
+      "description": "VO2 max test in Munich for €149: graded test on treadmill or bike, your VO2 max value and personal training zones. By appointment."
     },
     "lactate": {
-      "title": "Lactate Test — Threshold & Training Zones | Valorform",
-      "description": "Identify your lactate threshold and personalised training zones with sports-science testing in Munich."
+      "title": "Lactate Test Munich – €129 | Valorform",
+      "description": "Lactate test in Munich for €129: step test with lactate sampling, aerobic and anaerobic threshold, personal training zones. By appointment."
     },
     "perfDiag": {
-      "title": "Performance Diagnostic — Athletic Profiling | Valorform",
-      "description": "Comprehensive athletic performance diagnostic covering strength, power and conditioning markers, available in Munich."
+      "title": "Performance Diagnostic Munich – €349 | Valorform",
+      "description": "Performance diagnostic in Munich for €349: scientific tests, a strengths and weaknesses profile and clear priorities for your training."
     },
     "perfAssess": {
       "title": "Performance Assessment Munich | Valorform",
@@ -1643,8 +1643,8 @@
       "description": "Explore our core areas of expertise: science-backed personal training, athletic performance coaching, elite football training, and precision sports nutrition."
     },
     "football": {
-      "title": "Football Coaching Munich — Solo & Group | Valorform",
-      "description": "Science-based football coaching in Munich. Striker, dual, solo and small-group sessions for amateurs and elite."
+      "title": "Individual Football Coaching Munich from €65 | Valorform",
+      "description": "Individual football coaching in Munich from €65 per session: 45-minute solo, duo or trio training for amateur players. Technique, finishing, speed."
     },
     "gym": {
       "title": "Strength & Gym Training Munich | Valorform",
@@ -2653,7 +2653,10 @@
     },
     "relatedToolsTitle": "Free calculators for this service",
     "relatedToolsBody": "Run the numbers yourself before your first session.",
-    "seeAll": "See all tools & calculators"
+    "seeAll": "See all tools & calculators",
+    "tableTitle": "Example values at a glance",
+    "tableNote": "Calculated with the calculator's default values for all other inputs. Enter your own values above to see your exact result.",
+    "matchingService": "Matching service: {{service}}"
   },
   "htmlSitemap": {
     "title": "Sitemap — All Pages | Valorform Munich",
@@ -3026,7 +3029,7 @@
     "termsDescription": "Terms for Valorform coaching, testing, bookings, payments and cancellations.",
     "cookiesDescription": "Cookies, browser storage and analytics on Valorform, and how to change your choices.",
     "trainerTitle": "Personal Trainer Munich | Valorform",
-    "trainerDescription": "Science-based personal training in Munich: strength, endurance, performance testing and individual coaching.",
+    "trainerDescription": "Personal trainer in Munich: individual training for strength, endurance and fitness with performance testing. Prices depend on the plan; by appointment.",
     "trainerH1": "Personal Training in Munich",
     "trainerLocation": "Munich",
     "localBodies": {
@@ -3232,6 +3235,241 @@
         "for": "For competitive amateur and aspiring athletes preparing for a season or competition who want measurable progress and are ready to train consistently.",
         "process": "We plan training around your sport, competition calendar and recovery, and use testing such as lactate and VO2 max to set intensities.",
         "takeaway": "You get periodised training with clear priorities for each phase and regular reviews of your data."
+      },
+      "football_athletik": {
+        "for": "For adult amateur footballers from Munich and the surrounding area who want to go into their matches fitter, faster and more resilient.",
+        "process": "Every session lasts exactly 45 minutes and takes place once a week. We work on endurance, fitness, speed and running technique, matched to your position and goals.",
+        "takeaway": "After every session you get clear coaching points and drills for the week, so training continues between appointments."
+      },
+      "football_speed": {
+        "for": "For adult amateur players in any position who want to gain in acceleration and running duels.",
+        "process": "Every session lasts exactly 45 minutes, once a week: warm-up, running technique, short sprints with full rests, changes of direction and football-like situations.",
+        "takeaway": "You get technique cues and short drills you can repeat on your own between appointments."
+      },
+      "football_trainer": {
+        "for": "For adult amateur players from Munich, Haar, Trudering and Riem who want individual coaching.",
+        "process": "Every session lasts exactly 45 minutes and takes place once a week, alone, in a pair or in a group of three. You set the focus together with your coach.",
+        "takeaway": "After every session you get clear coaching points and drills to repeat on your own."
+      }
+    }
+  },
+  "facts": {
+    "title": "Duration, price and what is included",
+    "duration": "Duration",
+    "price": "Price",
+    "included": "What is included",
+    "minutes": "about {{value}} minutes",
+    "perAppointment": "{{price}} per appointment",
+    "fromPerSession": "from {{price}} per session",
+    "plansPrice": "Depends on the plan.",
+    "plansLink": "See current plans and prices",
+    "insuranceA": "Valorform is a sports science coaching and testing service, not a medical practice, and we do not bill health insurers. You pay yourself and receive a receipt. Whether your health insurance or a supplementary policy reimburses part of it is their decision, so it is best to ask them before you book.",
+    "items": {
+      "lactate": {
+        "included": [
+          "Step test with gradually increasing intensity",
+          "Lactate measured from a small finger-prick blood sample at each stage",
+          "Your aerobic and anaerobic thresholds",
+          "Personal training zones and a plain-language explanation from your coach"
+        ],
+        "costQ": "How much does a lactate test cost at Valorform?",
+        "costA": "The lactate test costs {{price}} per appointment. A combined offer with the VO2 max test costs less than booking both tests separately. The price is shown in your chosen currency; you can pay by card, Wise, Revolut, Google Pay or Apple Pay.",
+        "insuranceQ": "Does health insurance pay for the lactate test?",
+        "worthQ": "Who is a lactate test worth it for?",
+        "worthA": "It is worth it if you train endurance regularly and want to stop guessing your intensities: runners, cyclists, triathletes and footballers working towards a goal. If you are just starting out, the Performance Assessment is usually the better first step, with testing later."
+      },
+      "vo2": {
+        "included": [
+          "Briefing and warm-up",
+          "Graded test on a treadmill or bike up to your limit",
+          "Your VO2 max value",
+          "Personal training zones and an explanation for your weekly training"
+        ],
+        "costQ": "How much does a VO2 max test cost at Valorform?",
+        "costA": "The VO2 max test costs {{price}} per appointment. A combined offer with the lactate test costs less than booking both tests separately. The price is shown in your chosen currency; you can pay by card, Wise, Revolut, Google Pay or Apple Pay.",
+        "insuranceQ": "Does health insurance pay for the VO2 max test?",
+        "worthQ": "Who is a VO2 max test worth it for?",
+        "worthA": "For endurance athletes and footballers who want to know the size of their aerobic engine, and for ambitious beginners who want a reliable starting value. If you mainly need precise training zones, the lactate test is often the better fit; together they give the full picture."
+      },
+      "diagnostic": {
+        "included": [
+          "Scientific tests of your physical abilities",
+          "Comparison of the results with the demands of your sport",
+          "A strengths and weaknesses profile in trainable terms",
+          "Clear priorities for your next training block"
+        ],
+        "costQ": "How much does a performance diagnostic cost at Valorform?",
+        "costA": "The performance diagnostic costs {{price}} per appointment. The price is shown in your chosen currency; you can pay by card, Wise, Revolut, Google Pay or Apple Pay.",
+        "insuranceQ": "Does health insurance pay for the performance diagnostic?",
+        "worthQ": "Who is a performance diagnostic worth it for?",
+        "worthA": "It is worth it before a season or a new training block, when you want the full picture rather than a single value. For one specific question, such as training zones only, a single test like the lactate test or the VO2 max test is often enough."
+      },
+      "football": {
+        "included": [
+          "45 minutes of solo, duo or trio training, once a week",
+          "Work on your priorities: technique, finishing, speed or decision-making",
+          "Coaching points after every session",
+          "Drills to repeat on your own"
+        ],
+        "costQ": "How much does individual football coaching cost at Valorform?",
+        "costA": "A session costs from {{price}}; the price depends on whether you train alone, in a pair or in a group of three. All prices are on the individual football coaching page in your chosen currency.",
+        "insuranceQ": "Does health insurance pay for football coaching?",
+        "worthQ": "Who is individual football coaching worth it for?",
+        "worthA": "For amateur players who train with a club and want to work on specific weaknesses there is no time for in team training, such as first touch, finishing or acceleration."
+      },
+      "trainer": {
+        "included": [
+          "First conversation about goals, experience and schedule",
+          "An individual training plan that fits your level",
+          "Personal guidance from your coach",
+          "Plan adjustments as you progress"
+        ],
+        "insuranceQ": "Does health insurance pay for personal training?",
+        "worthQ": "Who is personal training worth it for?",
+        "worthA": "For anyone who wants to train with more focus than alone, with a clear plan and personal guidance: beginners, people returning after a break and amateur athletes with a specific goal."
+      }
+    }
+  },
+  "contactPage": {
+    "navLabel": "Contact & Directions",
+    "title": "Contact & Directions | Valorform Munich",
+    "description": "Valorform in Haar-Ottendichl near Munich: address, map, opening hours, phone and email. Visits by appointment only.",
+    "h1": "Contact and directions",
+    "intro": "How to reach Valorform and how to find us. Visits are by appointment only.",
+    "addressTitle": "Address",
+    "areaText": "Valorform is in Haar-Ottendichl on the eastern edge of Munich, close to Trudering and Riem.",
+    "phoneTitle": "Phone",
+    "emailTitle": "Email",
+    "mapTitle": "Map",
+    "mapAria": "Map showing Valorform's location in Haar-Ottendichl",
+    "formTitle": "Send a message",
+    "formText": "For enquiries and appointment requests, please use the contact form on the homepage. Choose your topic there and your message reaches the right place directly.",
+    "formLink": "Go to the contact form"
+  },
+  "footballPages": {
+    "linksTitle": "Football for adult amateur players",
+    "linksIntro": "You play for a club and want to improve alongside work and team training? These pages show what training at Valorform looks like for that.",
+    "ctaService": "Individual football coaching",
+    "pages": {
+      "athletik": {
+        "linkLabel": "Athletic training for football",
+        "linkText": "Endurance, fitness, speed and running technique for amateur footballers.",
+        "title": "Athletic Training for Football Munich | Valorform",
+        "description": "Athletic training for adult amateur footballers in Munich: endurance, fitness, speed and running technique in solo, duo or trio sessions.",
+        "h1": "Athletic training for adult amateur footballers",
+        "intro": "Club training makes you a better player, but rarely a fitter one. Athletic training for footballers targets what carries you through 90 minutes: endurance, fitness, speed and running technique.",
+        "sections": [
+          {
+            "h": "What athletic training means in football",
+            "p": "Football is made of many short, repeated efforts: accelerating, braking, turning, jumping and accelerating again. Athletic training prepares your body for exactly that. At Valorform it has four building blocks: endurance, so you still make runs late in the game; general fitness as the base; speed for the first few metres; and running technique, so your effort turns into movement efficiently."
+          },
+          {
+            "h": "Who it is for",
+            "p": "It is for adult amateur players who have limited time alongside work and their club. You need no previous experience with athletic training. We start where you are now and increase the load step by step. Players returning after a longer break are welcome too."
+          },
+          {
+            "h": "How training works",
+            "p": "A session lasts exactly 45 minutes and takes place once a week, alone, in a pair or in a group of three. At the start we talk about your position, your training week and your goals. That sets the focus for the coming weeks. After every session you get coaching points and drills you can repeat on your own. Training for whole teams is available on request only."
+          },
+          {
+            "h": "Measure instead of guessing",
+            "p": "If you want to know where you really stand, you can combine training with a performance diagnostic, a VO2 max test or a lactate test. The values show which building block will help you most and make changes visible after a few weeks. You can find free reference values in our benchmark tables, for example for the 10 m and 30 m sprint."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Does athletic training replace club training?",
+            "a": "No. It adds what team training usually has no time for: focused work on endurance, fitness, speed and running technique."
+          },
+          {
+            "q": "How often does athletic training take place?",
+            "a": "Once a week, exactly 45 minutes each time. For the days in between you get drills to repeat on your own."
+          },
+          {
+            "q": "Can I bring a teammate?",
+            "a": "Yes. You can train alone, in a pair or in a group of three. Training for whole teams is available on request."
+          }
+        ]
+      },
+      "speed": {
+        "linkLabel": "Speed training for football",
+        "linkText": "Train acceleration, sprinting, changes of direction and running technique.",
+        "title": "Speed Training for Football Munich | Valorform",
+        "description": "Speed training for adult amateur footballers in Munich: acceleration, sprinting, changes of direction and running technique, alone or in a small group.",
+        "h1": "Speed training for football: acceleration, sprint and change of direction",
+        "intro": "In amateur football the first few metres often decide: whoever reaches the ball first has the choice. Speed is not only talent. Acceleration, running technique and changes of direction can be trained as an adult too.",
+        "sections": [
+          {
+            "h": "What speed means in football",
+            "p": "Most sprints in a match are short. What matters is acceleration from standing or from a jog, braking and changing direction quickly. On top of that comes the ability to repeat these actions again and again during a game. In speed training we work on each element separately and then put them together."
+          },
+          {
+            "h": "Running technique as the base",
+            "p": "Many amateur players lose speed through their running technique: first steps that are too long, an upper body that is too upright when accelerating, or restless arms. That is why running technique is part of every session before maximal sprints. You learn what to pay attention to and get direct feedback from your coach."
+          },
+          {
+            "h": "How training works",
+            "p": "A session lasts exactly 45 minutes and takes place once a week, alone, in a pair or in a group of three. After the warm-up come technique drills, short sprints with full rests and changes of direction, and finally football-like situations with the ball. Speed is trained fresh, so we focus on quality rather than as many repetitions as possible."
+          },
+          {
+            "h": "Making progress visible",
+            "p": "With the free sprint calculator and the benchmark tables for the 10 m and 30 m sprint you can put your times in context. If you want more detail, combine training with a performance diagnostic. Strength is an important base for acceleration, so where needed we add strength training to the speed work."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Can I still get faster as an adult?",
+            "a": "Acceleration, running technique and changes of direction can be trained at any age. How much you improve depends on your starting level and how regularly you practise. We do not promise a specific result."
+          },
+          {
+            "q": "Do I need sprint training experience?",
+            "a": "No. We start with running technique and short sprints and increase the load step by step."
+          },
+          {
+            "q": "Do we train with the ball?",
+            "a": "Partly. We practise technique and sprints without the ball first, then transfer them into football-like situations with the ball."
+          }
+        ]
+      },
+      "trainer": {
+        "linkLabel": "Football personal trainer Munich",
+        "linkText": "Individual football training for adult amateur players in the east of Munich.",
+        "title": "Football Personal Trainer Munich | Valorform",
+        "description": "Personal trainer for footballers in Munich: individual training for adult amateur players. Technique, finishing, speed and athleticism in 45 minutes.",
+        "h1": "Football personal trainer in Munich",
+        "intro": "In team training everyone gets the same drills. A personal trainer for football works only with you: on your position, your weaknesses and your goals. Valorform offers this individual training for adult amateur players in the east of Munich.",
+        "sections": [
+          {
+            "h": "What a personal trainer for footballers does",
+            "p": "You decide what you want to work on: first touch, finishing, your weaker foot, speed or decision-making. Your coach adds what he notices in training. The result is a plan that fits your position and level instead of one programme for everyone."
+          },
+          {
+            "h": "Alone, in a pair or in a group of three",
+            "p": "You can train alone or bring one or two teammates. Duo and trio sessions allow duels, passing sequences and finishing under pressure. For strikers there is a dedicated session focused on finishing. Training for whole teams is available on request only."
+          },
+          {
+            "h": "How it works",
+            "p": "Every session lasts exactly 45 minutes and takes place once a week. Please be on time: if you are more than 10 minutes late, the session counts as cancelled. After every session you get coaching points and drills to repeat on your own, so the progress shows up in matches."
+          },
+          {
+            "h": "Where to find us and how to book",
+            "p": "Valorform is based at Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, on the eastern edge of Munich close to Trudering and Riem. Visits are by appointment only. You can find the prices per session on the individual football coaching page; book through the contact form, by email or by phone."
+          }
+        ],
+        "faq": [
+          {
+            "q": "What level is the training for?",
+            "a": "For adult amateur players in any position. You do not need a particular level; we adapt the drills to you."
+          },
+          {
+            "q": "How quickly will I see progress?",
+            "a": "That depends on your starting level and how regularly you practise between sessions. We do not promise a specific result, but after every session you get clear points to work on."
+          },
+          {
+            "q": "Do you also offer team training?",
+            "a": "On request only. The focus is on solo, duo and trio training."
+          }
+        ]
       }
     }
   }

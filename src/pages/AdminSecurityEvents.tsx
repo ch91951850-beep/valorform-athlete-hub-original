@@ -102,9 +102,11 @@ const AdminSecurityEvents = () => {
     return (
       <div className="min-h-screen bg-background">
         <Navigation />
+        <main id="main-content">
         <div className="pt-32 pb-20 px-4 text-center">
           <h1 className="text-3xl font-bold text-foreground">Admin access required</h1>
         </div>
+        </main>
         <Footer />
       </div>
     );
@@ -113,6 +115,7 @@ const AdminSecurityEvents = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
+      <main id="main-content">
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-7xl">
           <div className="flex items-center gap-3 mb-8">
@@ -206,6 +209,7 @@ const AdminSecurityEvents = () => {
         </div>
       </div>
       <ScrollToTop />
+      </main>
       <Footer />
     </div>
   );

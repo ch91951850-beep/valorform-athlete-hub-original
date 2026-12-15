@@ -102,6 +102,7 @@ const AdminCatalogHealth = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
+      <main id="main-content">
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-7xl">
           <h1 className="text-4xl font-bold text-foreground mb-2">Catalog Health</h1>
@@ -208,6 +209,7 @@ const AdminCatalogHealth = () => {
           ))}
         </div>
       </div>
+      </main>
       <Footer />
     </div>
   );

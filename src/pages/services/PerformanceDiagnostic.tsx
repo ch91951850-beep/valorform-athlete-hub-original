@@ -1,4 +1,5 @@
 import { ServiceVisitInfo } from "@/components/ServiceVisitInfo";
+import { ServiceKeyFacts, useCoreFaqs } from "@/components/ServiceKeyFacts";
 import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
@@ -22,7 +23,8 @@ const PerformanceDiagnostic = () => {
   const { addItem } = useCart();
   const { toast } = useToast();
   const { formatPrice } = useCurrencyFormat();
-  const performanceDiagnosticFaqs = t("servicePages.performanceDiagnostic.faqs", { returnObjects: true }) as { q: string; a: string }[];
+  const coreFaqs = useCoreFaqs("diagnostic");
+  const performanceDiagnosticFaqs = [...coreFaqs, ...(t("servicePages.performanceDiagnostic.faqs", { returnObjects: true }) as { q: string; a: string }[])];
 
   const handleAddToCart = () => {
     addItem({
@@ -44,7 +46,7 @@ const PerformanceDiagnostic = () => {
     <div className="min-h-screen bg-background">
       <ServicePageSEO slug="performance-diagnostic" />
       <Navigation />
-      
+      <main id="main-content">
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-4xl">
           <div className="flex items-center gap-4 mb-6">
@@ -151,11 +153,14 @@ const PerformanceDiagnostic = () => {
         </div>
       </div>
 
+      <ServiceKeyFacts service="diagnostic" />
+
       <ServiceFaq title={t("servicePages.performanceDiagnostic.faqTitle")} items={performanceDiagnosticFaqs} idPrefix="performance-diagnostic" />
 
       <ServiceVisitInfo service="performanceDiagnostic" />
       <ScrollToTop />
       <RelatedTools serviceSlug="performance-diagnostic" />
+      </main>
       <Footer />
     </div>
   );

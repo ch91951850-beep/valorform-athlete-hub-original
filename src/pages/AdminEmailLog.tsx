@@ -101,6 +101,7 @@ const AdminEmailLog = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
+      <main id="main-content">
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-7xl">
           <div className="flex items-center justify-between mb-2">
@@ -172,6 +173,7 @@ const AdminEmailLog = () => {
           </Card>
         </div>
       </div>
+      </main>
       <Footer />
     </div>
   );

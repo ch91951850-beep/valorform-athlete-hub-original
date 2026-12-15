@@ -216,7 +216,7 @@ const EliteAthletesCategory = () => {
         ogType="product"
       />
       <Navigation />
-      
+      <main id="main-content">
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-6xl">
           <h1 className="text-5xl md:text-6xl font-bold mb-6 text-foreground">{t("categories.eliteAthletes.title")}</h1>
@@ -288,6 +288,7 @@ const EliteAthletesCategory = () => {
 
       <ServiceVisitInfo service="elite" />
       <ScrollToTop />
+      </main>
       <Footer />
     </div>
   );

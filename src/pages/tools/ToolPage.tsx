@@ -10,7 +10,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { getTool, TOOLS } from "@/lib/tools/registry";
+import { getTool, TOOLS, TOOL_TABLES, toolTableRows } from "@/lib/tools/registry";
 import { getPosts } from "@/lib/blog";
 
 const SITE = "https://valorform.com";
@@ -60,6 +60,10 @@ export default function ToolPage() {
       ],
     },
   ];
+
+  const tableRows = toolTableRows(tool);
+  const tableField = tool.fields.find((f) => f.key === TOOL_TABLES[tool.slug]?.vary);
+  const matchingService = tool.relatedServices[0];
 
   const relatedTools = TOOLS.filter((x) => x.slug !== tool.slug).slice(0, 3);
 
@@ -153,6 +157,40 @@ export default function ToolPage() {
             </Card>
           </div>
 
+          {tableRows && tableField ? (
+            <section className="mt-12">
+              <h2 className="text-3xl font-bold text-foreground mb-2">{t("tools.tableTitle")}</h2>
+              <p className="text-sm text-muted-foreground mb-4">{t("tools.tableNote")}</p>
+              <div className="overflow-x-auto rounded-xl border border-border">
+                <table className="w-full text-sm">
+                  <caption className="sr-only">{name} — {t("tools.tableTitle")}</caption>
+                  <thead className="bg-muted/40">
+                    <tr>
+                      <th scope="col" className="text-left p-3 font-semibold text-foreground">
+                        {t(`tools.fields.${tableField.key}`)}{tableField.unit ? ` (${tableField.unit})` : ""}
+                      </th>
+                      {tableRows[0].results.map((r) => (
+                        <th key={r.labelKey} scope="col" className="text-right p-3 font-semibold text-foreground">
+                          {t(`tools.results.${r.labelKey}`)}{r.unit ? ` (${r.unit})` : ""}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {tableRows.map((row) => (
+                      <tr key={row.input} className="border-t border-border">
+                        <th scope="row" className="text-left p-3 font-medium text-foreground whitespace-nowrap tabular-nums">{row.input}</th>
+                        {row.results.map((r) => (
+                          <td key={r.labelKey} className="p-3 text-right text-muted-foreground whitespace-nowrap tabular-nums">{r.value}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          ) : null}
+
           <section className="mt-12">
             <h2 className="text-3xl font-bold text-foreground mb-4">{t("tools.howItWorks")}</h2>
             <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
@@ -164,7 +202,12 @@ export default function ToolPage() {
             <h2 className="text-2xl font-bold text-foreground mb-2">{t("tools.ctaTitle")}</h2>
             <p className="text-muted-foreground mb-4">{t("tools.ctaBody")}</p>
             <div className="flex flex-wrap justify-center gap-3">
-              <Button asChild><Link to="/view-plans">{t("tools.ctaPrimary")}</Link></Button>
+              {matchingService ? (
+                <Button asChild>
+                  <Link to={`/services/${matchingService}`}>{t("tools.matchingService", { service: t(`tools.serviceNames.${matchingService}`) })}</Link>
+                </Button>
+              ) : null}
+              <Button asChild variant="outline"><Link to="/view-plans">{t("tools.ctaPrimary")}</Link></Button>
               <Button asChild variant="outline"><Link to="/#contact">{t("tools.ctaSecondary")}</Link></Button>
             </div>
           </section>

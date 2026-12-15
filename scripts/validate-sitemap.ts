@@ -53,6 +53,12 @@ for (const block of blocks) {
   if (seen.has(loc)) fail(`duplicate <loc>: ${loc}`);
   seen.add(loc);
 
+  const lastmod = /<lastmod>(.*?)<\/lastmod>/.exec(block)?.[1];
+  if (!lastmod || !/^\d{4}-\d{2}-\d{2}$/.test(lastmod) || lastmod > new Date().toISOString().slice(0, 10)) fail(`${loc} has no valid <lastmod>`);
+  if (/<priority>|<changefreq>/.test(block)) fail(`${loc} still carries <priority> or <changefreq>`);
+  if (!/^https:\/\/valorform\.com\/(en|de|pl|nl)\//.test(loc)) fail(`${loc} is not a canonical language URL`);
+  if (loc.length > "https://valorform.com/xx/".length && loc.endsWith("/")) fail(`${loc} uses a trailing slash`);
+
   const alts = [...block.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
   const langs = alts.map((a) => a[1]);
   for (const required of REQUIRED_HREFLANGS) {

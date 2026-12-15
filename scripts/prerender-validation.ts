@@ -28,6 +28,29 @@ export function validatePage(html: string, path: string): void {
   const unlabeled = (html.match(/<img\b[^>]*>/g) || []).filter((img) => !/\balt="[^"]+"/.test(img));
   if (unlabeled.length) throw new Error(`${path}: ${unlabeled.length} image(s) without alt text`);
   if (/name="robots"[^>]*content="[^"]*noindex/.test(html)) throw new Error(`${path}: noindex on public page`);
+  if ((html.match(/<main[\s>]/g) || []).length !== 1) throw new Error(`${path}: expected one <main> landmark`);
+  for (const key of ['property="og:image"', 'name="twitter:image"']) {
+    const image = new RegExp(`<meta[^>]*${key}[^>]*content="([^"]+)"`).exec(html)?.[1] ?? "";
+    if (!new RegExp(`^${SITE}/assets/og-${path.slice(1, 3)}-[\\w-]+\\.jpg$`).test(image)) throw new Error(`${path}: ${key} is not this language's 1200x630 preview image`);
+  }
+  if (path.length > 4 && !html.includes('"@type":"BreadcrumbList"')) throw new Error(`${path}: missing breadcrumb data`);
+  if ((html.match(/"@type":\s*"LocalBusiness"/g) || []).length !== 1 || /"@type":\s*"Organization"/.test(html) || html.includes("#organization")) throw new Error(`${path}: business data must be one LocalBusiness entity`);
+  if (/"@type":\s*"(AggregateRating|Review)"/.test(html)) throw new Error(`${path}: review ratings are not allowed in structured data`);
+  // One URL style: pages have no trailing slash, language homepages are "/xx/".
+  const links = [...html.matchAll(/<a\b[^>]*href="(\/[^"#?]*)/g)].map((m) => m[1]);
+  const wrong = links.filter((href) => /^\/(en|de|pl|nl)$/.test(href) || (href.length > 4 && href.endsWith("/")));
+  if (wrong.length) throw new Error(`${path}: links with the wrong URL style: ${[...new Set(wrong)].slice(0, 5).join(", ")}`);
+}
+
+/** Language homepages are "/xx/" everywhere, so links to them carry the slash too. */
+export function normalizeHomeLinks(html: string): string {
+  return html.replace(/(<a\b[^>]*href=")\/(en|de|pl|nl)(["#?])/g, "$1/$2/$3");
+}
+
+/** Marked gaps such as [DURATION] that the owner still has to fill in. */
+export function openPlaceholders(html: string): string[] {
+  const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, " ");
+  return [...new Set(text.match(/\[[A-Z][A-Z_]{2,}\]/g) || [])];
 }
 
 

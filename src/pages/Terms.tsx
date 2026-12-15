@@ -16,8 +16,7 @@ const Terms = () => {
         path="/terms"
       />
       <Navigation />
-      
-      
+      <main id="main-content">
       <div className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-4xl">
           <h1 className="text-5xl md:text-6xl font-bold mb-12 text-foreground">
@@ -121,6 +120,7 @@ const Terms = () => {
       </div>
 
       <ScrollToTop />
+      </main>
       <Footer />
     </div>
   );

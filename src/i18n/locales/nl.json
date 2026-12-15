@@ -1611,16 +1611,16 @@
       "description": "Vergelijk Valorform coachingpakketten: Voetbal- en atletische individuele coaching in München, plus fitness- en elite-atletenpakketten — fysiek en online."
     },
     "vo2max": {
-      "title": "VO2max-test — Beoordeling van aerobe capaciteit | Valorform",
-      "description": "Meet je VO2max en aerobe capaciteit met precisietests in München. Persoonlijke uithoudingsinzichten voor atleten en fitnessliefhebbers."
+      "title": "VO2max-test München – € 149 | Valorform",
+      "description": "VO2max-test in München voor € 149: inspanningstest op loopband of fiets, je VO2max-waarde en persoonlijke trainingszones. Alleen op afspraak."
     },
     "lactate": {
-      "title": "Lactaattest — Drempel & trainingszones | Valorform",
-      "description": "Bepaal je lactaatdrempel en persoonlijke trainingszones met sportwetenschappelijke testen in München."
+      "title": "Lactaattest München – € 129 | Valorform",
+      "description": "Lactaattest in München voor € 129: staptest met lactaatmeting, aerobe en anaerobe drempel, persoonlijke trainingszones. Alleen op afspraak."
     },
     "perfDiag": {
-      "title": "Prestatiediagnostiek — Atletische profilering | Valorform",
-      "description": "Uitgebreide prestatiediagnostiek voor kracht, power en conditiemarkers, beschikbaar in München."
+      "title": "Prestatiediagnostiek München – € 349 | Valorform",
+      "description": "Prestatiediagnostiek in München voor € 349: wetenschappelijke tests, een profiel van sterke en zwakke punten en duidelijke prioriteiten voor je training."
     },
     "perfAssess": {
       "title": "Prestatiebeoordeling München | Valorform",
@@ -1643,8 +1643,8 @@
       "description": "Onze kernexpertise: wetenschappelijk onderbouwde personal training, atletische prestatiecoaching, elite voetbaltraining en precieze sportvoeding."
     },
     "football": {
-      "title": "Voetbaltraining München — solo & groep | Valorform",
-      "description": "Wetenschappelijk voetbalcoaching in München. Spits-, duo-, solo- en kleine groepstrainingen voor amateurs en topsporters."
+      "title": "Individuele voetbaltraining München vanaf € 65 | Valorform",
+      "description": "Individuele voetbaltraining in München vanaf € 65 per sessie: 45 minuten solo, duo of trio voor amateurspelers. Techniek, afwerken, snelheid."
     },
     "gym": {
       "title": "Kracht- & gymtraining München | Valorform",
@@ -2653,7 +2653,10 @@
     },
     "relatedToolsTitle": "Gratis calculators bij deze dienst",
     "relatedToolsBody": "Reken je waarden zelf door vóór je eerste sessie.",
-    "seeAll": "Bekijk alle tools & calculators"
+    "seeAll": "Bekijk alle tools & calculators",
+    "tableTitle": "Voorbeeldwaarden in één oogopslag",
+    "tableNote": "Berekend met de standaardwaarden van de calculator voor alle overige gegevens. Vul hierboven je eigen waarden in om je precieze resultaat te zien.",
+    "matchingService": "Passende dienst: {{service}}"
   },
   "htmlSitemap": {
     "title": "Sitemap — alle pagina's | Valorform München",
@@ -3026,7 +3029,7 @@
     "termsDescription": "Voorwaarden voor coaching, testen, boekingen, betalingen en annuleringen bij Valorform.",
     "cookiesDescription": "Cookies, browseropslag en analyses bij Valorform en het beheren van je voorkeuren.",
     "trainerTitle": "Personal trainer München | Valorform",
-    "trainerDescription": "Wetenschappelijk onderbouwde personal training in München: kracht, uithoudingsvermogen, prestatietesten en individuele begeleiding.",
+    "trainerDescription": "Personal trainer in München: individuele training voor kracht, uithoudingsvermogen en fitheid met prestatietests. Prijzen per pakket; alleen op afspraak.",
     "trainerH1": "Personal training in München",
     "trainerLocation": "München",
     "localBodies": {
@@ -3232,6 +3235,241 @@
         "for": "Voor ambitieuze amateursporters en talenten die zich op een seizoen of wedstrijd voorbereiden, meetbare vooruitgang willen en consequent trainen.",
         "process": "We plannen de training rond je sport, wedstrijdkalender en herstel en gebruiken tests zoals lactaat en VO2max om intensiteiten te bepalen.",
         "takeaway": "Je krijgt geperiodiseerde training met duidelijke prioriteiten per fase en regelmatige evaluaties van je data."
+      },
+      "football_athletik": {
+        "for": "Voor volwassen amateurvoetballers uit München en omgeving die fitter, sneller en belastbaarder aan hun wedstrijden willen beginnen.",
+        "process": "Elke sessie duurt precies 45 minuten en vindt één keer per week plaats. We werken aan uithoudingsvermogen, fitheid, snelheid en looptechniek, afgestemd op je positie en je doelen.",
+        "takeaway": "Na elke sessie krijg je duidelijke coachingpunten en oefeningen voor de week, zodat de training ook tussen de afspraken doorgaat."
+      },
+      "football_speed": {
+        "for": "Voor volwassen amateurspelers op elke positie die willen winnen in de aanzet en in loopduels.",
+        "process": "Elke sessie duurt precies 45 minuten, één keer per week: warming-up, looptechniek, korte sprints met volledige rust, richtingsveranderingen en voetbalsituaties.",
+        "takeaway": "Je krijgt techniekaanwijzingen en korte oefeningen die je tussen de afspraken zelfstandig kunt herhalen."
+      },
+      "football_trainer": {
+        "for": "Voor volwassen amateurspelers uit München, Haar, Trudering en Riem die individuele begeleiding willen.",
+        "process": "Elke sessie duurt precies 45 minuten en vindt één keer per week plaats, alleen, met z'n tweeën of met z'n drieën. Het zwaartepunt bepaal je samen met je coach.",
+        "takeaway": "Na elke sessie krijg je duidelijke coachingpunten en oefeningen om zelfstandig te herhalen."
+      }
+    }
+  },
+  "facts": {
+    "title": "Duur, prijs en wat is inbegrepen",
+    "duration": "Duur",
+    "price": "Prijs",
+    "included": "Dit is inbegrepen",
+    "minutes": "ca. {{value}} minuten",
+    "perAppointment": "{{price}} per afspraak",
+    "fromPerSession": "vanaf {{price}} per sessie",
+    "plansPrice": "Afhankelijk van het pakket.",
+    "plansLink": "Bekijk de actuele plannen en prijzen",
+    "insuranceA": "Valorform is een sportwetenschappelijke coaching- en testdienst en geen artsenpraktijk; wij declareren niet bij zorgverzekeraars. Je betaalt zelf en ontvangt een betaalbewijs. Of je zorgverzekering of een aanvullende verzekering een deel vergoedt, beslist de verzekeraar zelf. Vraag dat het liefst na voordat je boekt.",
+    "items": {
+      "lactate": {
+        "included": [
+          "Staptest met geleidelijk oplopende intensiteit",
+          "Lactaatmeting uit een klein druppeltje bloed uit de vinger bij elke stap",
+          "Bepaling van je aerobe en anaerobe drempel",
+          "Persoonlijke trainingszones en een heldere uitleg van je coach"
+        ],
+        "costQ": "Wat kost een lactaattest bij Valorform?",
+        "costA": "De lactaattest kost {{price}} per afspraak. Samen met de VO2max-test is er een combinatieaanbod dat voordeliger is dan beide tests apart. De prijs wordt in je gekozen valuta getoond; je betaalt met kaart, Wise, Revolut, Google Pay of Apple Pay.",
+        "insuranceQ": "Vergoedt de zorgverzekering de lactaattest?",
+        "worthQ": "Voor wie is een lactaattest de moeite waard?",
+        "worthA": "De test is de moeite waard als je regelmatig duurtraining doet en je intensiteiten niet langer wilt schatten: voor hardlopers, wielrenners, triatleten en voetballers die naar een doel toewerken. Wie net begint, start meestal beter met de prestatie-evaluatie en test later."
+      },
+      "vo2": {
+        "included": [
+          "Uitleg en warming-up",
+          "Staptest op loopband of fiets tot aan je grens",
+          "Je VO2max-waarde",
+          "Persoonlijke trainingszones en uitleg voor je trainingsweek"
+        ],
+        "costQ": "Wat kost een VO2max-test bij Valorform?",
+        "costA": "De VO2max-test kost {{price}} per afspraak. Samen met de lactaattest is er een combinatieaanbod dat voordeliger is dan beide tests apart. De prijs wordt in je gekozen valuta getoond; je betaalt met kaart, Wise, Revolut, Google Pay of Apple Pay.",
+        "insuranceQ": "Vergoedt de zorgverzekering de VO2max-test?",
+        "worthQ": "Voor wie is een VO2max-test de moeite waard?",
+        "worthA": "Voor duursporters en voetballers die willen weten hoe groot hun aerobe motor is, en voor ambitieuze beginners die een betrouwbare beginwaarde zoeken. Heb je vooral nauwkeurige trainingszones nodig, dan is de lactaattest vaak de betere keuze; samen geven ze het volledige beeld."
+      },
+      "diagnostic": {
+        "included": [
+          "Wetenschappelijke tests van je fysieke vaardigheden",
+          "Vergelijking van de resultaten met de eisen van jouw sport",
+          "Een profiel van sterke en zwakke punten in trainbare grootheden",
+          "Duidelijke prioriteiten voor je volgende trainingsblok"
+        ],
+        "costQ": "Wat kost prestatiediagnostiek bij Valorform?",
+        "costA": "De prestatiediagnostiek kost {{price}} per afspraak. De prijs wordt in je gekozen valuta getoond; je betaalt met kaart, Wise, Revolut, Google Pay of Apple Pay.",
+        "insuranceQ": "Vergoedt de zorgverzekering de prestatiediagnostiek?",
+        "worthQ": "Voor wie is prestatiediagnostiek de moeite waard?",
+        "worthA": "Het is de moeite waard vóór een seizoen of een nieuw trainingsblok, als je een volledig beeld wilt in plaats van één losse waarde. Voor één specifieke vraag, bijvoorbeeld alleen trainingszones, is een losse test zoals de lactaattest of de VO2max-test vaak genoeg."
+      },
+      "football": {
+        "included": [
+          "45 minuten solo-, duo- of triotraining, één keer per week",
+          "Werken aan jouw prioriteiten: techniek, afwerken, snelheid of keuzes maken",
+          "Coachingpunten na elke sessie",
+          "Oefeningen om zelfstandig te herhalen"
+        ],
+        "costQ": "Wat kost individuele voetbaltraining bij Valorform?",
+        "costA": "Een sessie kost vanaf {{price}}; de prijs hangt ervan af of je alleen, met z'n tweeën of met z'n drieën traint. Alle prijzen staan op de pagina over individuele voetbaltraining in je gekozen valuta.",
+        "insuranceQ": "Vergoedt de zorgverzekering de voetbaltraining?",
+        "worthQ": "Voor wie is individuele voetbaltraining de moeite waard?",
+        "worthA": "Voor amateurspelers die bij een club trainen en gericht willen werken aan zwakke punten waarvoor in de teamtraining geen tijd is, zoals de eerste aanname, het afwerken of de sprint over de eerste meters."
+      },
+      "trainer": {
+        "included": [
+          "Kennismakingsgesprek over doelen, ervaring en planning",
+          "Een individueel trainingsplan dat bij je niveau past",
+          "Persoonlijke begeleiding door je coach",
+          "Aanpassing van het plan aan je vooruitgang"
+        ],
+        "insuranceQ": "Vergoedt de zorgverzekering personal training?",
+        "worthQ": "Voor wie is personal training de moeite waard?",
+        "worthA": "Voor iedereen die met een duidelijk plan en persoonlijke begeleiding gerichter wil trainen dan alleen: beginners, mensen die na een pauze weer starten en amateursporters met een concreet doel."
+      }
+    }
+  },
+  "contactPage": {
+    "navLabel": "Contact & route",
+    "title": "Contact & route | Valorform München",
+    "description": "Valorform in Haar-Ottendichl bij München: adres, kaart, openingstijden, telefoon en e-mail. Bezoek alleen op afspraak.",
+    "h1": "Contact en route",
+    "intro": "Zo bereik je Valorform en zo vind je ons. Bezoek is alleen op afspraak mogelijk.",
+    "addressTitle": "Adres",
+    "areaText": "Valorform ligt in Haar-Ottendichl aan de oostrand van München, dicht bij Trudering en Riem.",
+    "phoneTitle": "Telefoon",
+    "emailTitle": "E-mail",
+    "mapTitle": "Kaart",
+    "mapAria": "Kaart met de locatie van Valorform in Haar-Ottendichl",
+    "formTitle": "Stuur een bericht",
+    "formText": "Gebruik voor vragen en afspraakverzoeken het contactformulier op de startpagina. Kies daar je onderwerp, dan komt je bericht direct op de juiste plek terecht.",
+    "formLink": "Naar het contactformulier"
+  },
+  "footballPages": {
+    "linksTitle": "Voetbal voor volwassen amateurspelers",
+    "linksIntro": "Speel je bij een club en wil je je naast werk en teamtraining gericht verbeteren? Deze pagina's laten zien hoe de training bij Valorform daarvoor is opgebouwd.",
+    "ctaService": "Individuele voetbaltraining",
+    "pages": {
+      "athletik": {
+        "linkLabel": "Atletische training voor voetballers",
+        "linkText": "Uithoudingsvermogen, fitheid, snelheid en looptechniek voor amateurvoetballers.",
+        "title": "Atletische training voetbal München | Valorform",
+        "description": "Atletische training voor volwassen amateurvoetballers in München: uithoudingsvermogen, fitheid, snelheid en looptechniek in solo-, duo- of triotraining.",
+        "h1": "Atletische training voor volwassen amateurvoetballers",
+        "intro": "Clubtraining maakt je een betere voetballer, maar zelden fitter. Bij atletische training voor voetballers werk je gericht aan wat je 90 minuten lang draagt: uithoudingsvermogen, fitheid, snelheid en looptechniek.",
+        "sections": [
+          {
+            "h": "Wat atletische training in het voetbal betekent",
+            "p": "Voetbal bestaat uit veel korte, herhaalde inspanningen: aanzetten, afremmen, draaien, springen en opnieuw aanzetten. Atletische training bereidt je lichaam precies daarop voor. Bij Valorform bestaat ze uit vier onderdelen: uithoudingsvermogen, zodat je ook in de slotfase nog loopacties maakt; algemene fitheid als basis; snelheid voor de eerste meters; en looptechniek, zodat je inspanning efficiënt in beweging wordt omgezet."
+          },
+          {
+            "h": "Voor wie het bedoeld is",
+            "p": "Het aanbod is bedoeld voor volwassen amateurspelers die naast werk en club maar beperkt tijd hebben. Je hebt geen ervaring met atletische training nodig. We beginnen waar je nu staat en bouwen de belasting stap voor stap op. Ook spelers die na een langere pauze terugkeren zijn welkom."
+          },
+          {
+            "h": "Zo verloopt de training",
+            "p": "Een sessie duurt precies 45 minuten en vindt één keer per week plaats, alleen, met z'n tweeën of met z'n drieën. Aan het begin bespreken we je positie, je trainingsweek en je doelen. Daaruit volgt het zwaartepunt voor de komende weken. Na elke sessie krijg je coachingpunten en oefeningen die je zelfstandig kunt herhalen. Training voor hele teams bieden we alleen op aanvraag aan."
+          },
+          {
+            "h": "Meten in plaats van schatten",
+            "p": "Wil je weten waar je echt staat, dan kun je je training combineren met prestatiediagnostiek, een VO2max-test of een lactaattest. De waarden laten zien welk onderdeel je het meest oplevert en maken veranderingen na een paar weken zichtbaar. Gratis vergelijkingswaarden vind je in onze normtabellen, bijvoorbeeld voor de sprint over 10 m en 30 m."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Vervangt atletische training de clubtraining?",
+            "a": "Nee. Ze vult je teamtraining aan met waarvoor daar meestal geen tijd is: gericht werken aan uithoudingsvermogen, fitheid, snelheid en looptechniek."
+          },
+          {
+            "q": "Hoe vaak vindt de atletische training plaats?",
+            "a": "Eén keer per week, telkens precies 45 minuten. Voor de dagen ertussen krijg je oefeningen om zelfstandig te herhalen."
+          },
+          {
+            "q": "Kan ik een teamgenoot meenemen?",
+            "a": "Ja. Je kunt alleen, met z'n tweeën of met z'n drieën trainen. Training voor hele teams is op aanvraag mogelijk."
+          }
+        ]
+      },
+      "speed": {
+        "linkLabel": "Snelheidstraining voor voetballers",
+        "linkText": "Gericht trainen op de eerste meters, sprint, richtingsverandering en looptechniek.",
+        "title": "Snelheidstraining voetbal München | Valorform",
+        "description": "Snelheidstraining voor volwassen amateurvoetballers in München: aanzetten, sprinten, richtingsverandering en looptechniek, individueel of in een kleine groep.",
+        "h1": "Snelheidstraining voor voetballers: aanzet, sprint en richtingsverandering",
+        "intro": "In het amateurvoetbal beslissen vaak de eerste meters: wie het eerst bij de bal is, heeft de keuze. Snelheid is niet alleen talent. Aanzetten, looptechniek en richtingsveranderingen kun je ook als volwassene gericht trainen.",
+        "sections": [
+          {
+            "h": "Wat snelheid in het voetbal inhoudt",
+            "p": "De meeste sprints in een wedstrijd zijn kort. Daarom gaat het om de aanzet vanuit stilstand of vanuit dribbelpas, het afremmen en de snelle richtingsverandering. Daarbij komt het vermogen om zulke acties in een wedstrijd steeds opnieuw uit te voeren. In de snelheidstraining werken we aan deze onderdelen afzonderlijk en voegen we ze daarna samen."
+          },
+          {
+            "h": "Looptechniek als basis",
+            "p": "Veel amateurspelers laten tempo liggen door hun looptechniek: te lange eerste passen, een te rechte romp bij de aanzet of onrustige armen. Daarom hoort looptechniek bij elke sessie, voordat het om maximale sprints gaat. Je leert waar je op moet letten en krijgt directe feedback van je coach."
+          },
+          {
+            "h": "Zo verloopt de training",
+            "p": "Een sessie duurt precies 45 minuten en vindt één keer per week plaats, alleen, met z'n tweeën of met z'n drieën. Na de warming-up volgen techniekoefeningen, korte sprints met volledige rust en richtingsveranderingen, en tot slot voetbalsituaties met bal. Snelheid train je uitgerust; daarom letten we op kwaliteit in plaats van op zo veel mogelijk herhalingen."
+          },
+          {
+            "h": "Vooruitgang zichtbaar maken",
+            "p": "Met de gratis sprintcalculator en de normtabellen voor de sprint over 10 m en 30 m kun je je tijden plaatsen. Wie het preciezer wil weten, combineert de training met prestatiediagnostiek. Kracht is een belangrijke basis voor de aanzet; waar nodig vullen we de snelheidstraining daarom aan met krachttraining."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Kan ik als volwassene nog sneller worden?",
+            "a": "Aanzetten, looptechniek en richtingsveranderingen kun je op elke leeftijd trainen. Hoe groot de vooruitgang is, hangt af van je beginniveau en van hoe regelmatig je oefent. Een bepaald resultaat beloven we niet."
+          },
+          {
+            "q": "Heb ik ervaring met sprinttraining nodig?",
+            "a": "Nee. We beginnen met looptechniek en korte sprints en bouwen de belasting stap voor stap op."
+          },
+          {
+            "q": "Trainen we met bal?",
+            "a": "Gedeeltelijk. Techniek en sprints oefenen we eerst zonder bal; daarna brengen we ze over naar voetbalsituaties met bal."
+          }
+        ]
+      },
+      "trainer": {
+        "linkLabel": "Personal trainer voetbal München",
+        "linkText": "Individuele voetbaltraining voor volwassen amateurspelers in het oosten van München.",
+        "title": "Personal trainer voetbal München | Valorform",
+        "description": "Personal trainer voor voetballers in München: individuele training voor volwassen amateurspelers. Techniek, afwerken, snelheid en atletiek in 45 minuten.",
+        "h1": "Personal trainer voetbal in München",
+        "intro": "In de teamtraining krijgt iedereen dezelfde oefeningen. Een personal trainer voor voetbal werkt alleen met jou: aan je positie, je zwakke punten en je doelen. Valorform biedt deze individuele training aan voor volwassen amateurspelers in het oosten van München.",
+        "sections": [
+          {
+            "h": "Wat een personal trainer voor voetballers doet",
+            "p": "Jij bepaalt waaraan je wilt werken: eerste aanname, afwerken, je zwakkere voet, snelheid of keuzes maken. Je coach vult aan wat hem in de training opvalt. Zo ontstaat een plan dat bij je positie en niveau past, in plaats van één programma voor iedereen."
+          },
+          {
+            "h": "Alleen, met z'n tweeën of met z'n drieën",
+            "p": "Je kunt alleen trainen of een of twee teamgenoten meenemen. In duo- of triotraining kun je duels, passcombinaties en afwerken onder druk van een tegenstander oefenen. Voor spitsen is er een eigen sessie met de nadruk op afwerken. Training voor hele teams bieden we alleen op aanvraag aan."
+          },
+          {
+            "h": "Zo gaat het in zijn werk",
+            "p": "Elke sessie duurt precies 45 minuten en vindt één keer per week plaats. Kom op tijd: bij meer dan 10 minuten vertraging geldt de sessie als geannuleerd. Na elke sessie krijg je coachingpunten en oefeningen om zelfstandig te herhalen, zodat de vooruitgang in de wedstrijd terugkomt."
+          },
+          {
+            "h": "Waar je ons vindt en hoe je boekt",
+            "p": "Valorform is gevestigd aan de Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, aan de oostrand van München, dicht bij Trudering en Riem. Bezoek is alleen op afspraak mogelijk. De prijzen per sessie vind je op de pagina over individuele voetbaltraining; boeken kan via het contactformulier, per e-mail of telefonisch."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Voor welk niveau is de training bedoeld?",
+            "a": "Voor volwassen amateurspelers op elke positie. Je hebt geen bepaald niveau nodig; we passen de oefeningen aan jou aan."
+          },
+          {
+            "q": "Hoe snel zie ik vooruitgang?",
+            "a": "Dat hangt af van je beginniveau en van hoe regelmatig je tussen de sessies oefent. We beloven geen bepaald resultaat, maar je krijgt na elke sessie duidelijke punten om aan te werken."
+          },
+          {
+            "q": "Bieden jullie ook teamtraining aan?",
+            "a": "Alleen op aanvraag. De nadruk ligt op solo-, duo- en triotraining."
+          }
+        ]
       }
     }
   }
