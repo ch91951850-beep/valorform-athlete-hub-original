@@ -52,3 +52,5 @@
 - [x] Sign-in code loads only when needed (stored sign-in, account pages, sign-up/chat/sign-out actions)
 - [ ] After the next publish: remove the four earlier football session prices (40/60/70/75 EUR) from the accepted list
 - [x] Lighthouse (phone settings, local copy of the build): German homepage 91 performance, VO2max page 89; accessibility, best practices and SEO 100
+- [x] Search covers the full text of every public page in all four languages
+- [x] Currency menu: short list per language, "Other currency" with 152 world currencies, flags instead of bracketed symbols

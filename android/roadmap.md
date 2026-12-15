@@ -1,0 +1,56 @@
+# Roadmap
+- [x] Real contact details (phone, inquiry@valorform.com, Haar-Ottendichl address) site-wide
+- [ ] Booking page: service → date + time slot → pay in chosen currency → confirmation email — BLOCKED: workspace out of Cloud credits (backend paused)
+- [ ] Performance Assessment flow: questionnaire → session → admin uploads PDF report → client emailed
+- [ ] Real service prices (waiting on Phil's price list)
+- [ ] Deploy new build to valorform.com (Phil uploads to Plesk host, incl. .htaccess)
+- [ ] Live check in EN/PL/DE/NL × each currency
+
+## Uploaded SEO audit
+- [x] Export visible page HTML for all 228 localized sitemap routes; validate metadata and output limits
+- [x] Correct localized homepage, local landing, programme, guide and legal copy; remove hidden keywords and duplicate business markup
+- [x] Add four-language privacy information and working cookie choices
+- [x] Check 32 live-preview pages, DE/PL/NL mobile layouts, 228 raw sources and 12 no-JavaScript pages
+- [x] Display confirmed hours (Mon–Fri 07:00–21:00, Sat 08:00–16:00) with appointment-only note
+- [ ] Publish/upload the corrected export to valorform.com, then check live raw HTML and Plesk permanent redirects
+- [ ] Owner/legal review of the drafted privacy information and provider retention/transfer details
+
+## Second audit pass (Dec 14)
+- [x] /de/ and /pl/ canonical point to themselves (verified on live site)
+- [x] Merge /normal-people and /elite-athletes into /categories/* with forwarding
+- [x] Expand service, local and category pages (who, process, coach, location, booking)
+- [x] Alt text on all homepage images
+- [x] Remove IP-based language choice; unprefixed URLs forward
+- [x] Titles ≤ 60, descriptions ≤ 160 on every page
+
+## Selected email security fixes
+- [x] Restrict price alert recipients and derive mismatch content on the server
+- [x] Authorize purchase receipt requests before any side effects
+- [x] Test, deploy, and mark only the two selected findings fixed
+
+## Dec 14 evening: coach experience, order email, page speed
+- [x] Add 3 years of coaching experience to the coach text (4 languages)
+- [x] Thank-you-page email and summary use the paid order, not the browser cart
+- [x] Icons to small WebP, lighter logo, self-hosted Roboto, one language per visit, hashed hero images, <main> on view-plans
+- [x] Sign-in library no longer loads for visitors; instant back/forward passes in Lighthouse (Dec 15)
+
+## Dec 15: five-section instruction file
+- [x] Speed: main landmark on every page; images, logo, fonts, route splitting, consent-gated analytics and no IP lookup were already in place
+- [x] URLs: duplicate category pages already merged; one link style; unprefixed addresses forward (hosting cannot send 301)
+- [x] Content: duration/price/included block and cost, insurance and worth-it questions on lactate, VO2max, diagnostic, football and personal-trainer pages; contact page; three football pages for adult amateurs
+- [x] Calculators: German search titles, example tables, link to the matching service
+- [x] Technical: one LocalBusiness entity, breadcrumbs, preview image per language, sitemap with lastmod
+- [ ] Waiting on Phil: appointment length for lactate test, performance diagnostic and personal training ([DURATION] shows on 16 pages)
+- [ ] Waiting on Phil: confirm "from 75 € per session" for personal training and the health-insurance answer
+- [x] Sign-in code loads only when needed (Dec 15)
+
+## Dec 15 (later): flags, checkout, sign-in code, speed test
+- [x] English and German flag icons from the uploaded 3D flags file
+- [x] Checkout: payment opens in the same tab, location preselected, all texts in four languages
+- [x] Fat Analysis and Full Body Weight pointed at an outdated price and could not be paid; fixed
+- [x] Football sessions charge 65/95/120/85 EUR (Phil's choice: site prices are right)
+- [x] Sign-in code loads only when needed (stored sign-in, account pages, sign-up/chat/sign-out actions)
+- [ ] After the next publish: remove the four earlier football session prices (40/60/70/75 EUR) from the accepted list
+- [x] Lighthouse (phone settings, local copy of the build): German homepage 91 performance, VO2max page 89; accessibility, best practices and SEO 100
+- [x] Search covers the full text of every public page in all four languages
+- [x] Currency menu: short list per language, "Other currency" with 152 world currencies, flags instead of bracketed symbols

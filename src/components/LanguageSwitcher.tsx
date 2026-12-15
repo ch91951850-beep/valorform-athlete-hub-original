@@ -15,11 +15,8 @@ import { Button } from "@/components/ui/button";
 import { splitLocalePath } from "@/lib/locale";
 import { localizedPath } from "@/lib/locale";
 import { ChevronLeft } from "lucide-react";
-import {
-  LOCALE_CURRENCIES,
-  setCurrencyOverride,
-  type CurrencyOverride,
-} from "@/components/CurrencySelector";
+import { CurrencyOptions } from "@/components/CurrencyOptions";
+import { getCurrencyOverride, setCurrencyOverride } from "@/lib/currencies";
 
 
 type Language = "en" | "de" | "pl" | "nl";
@@ -71,18 +68,10 @@ export const LanguageSwitcher = () => {
     }
   };
 
-  const handleLanguageChange = (lang: Language) => {
-    const options = LOCALE_CURRENCIES[lang] || [];
-    if (options.length > 1) {
-      // Step 2: ask which currency prices should be shown & charged in.
-      setPendingLang(lang);
-      return;
-    }
-    setIsOpen(false);
-    applyLanguage(lang);
-  };
+  // Step 2: ask which currency prices should be shown in.
+  const handleLanguageChange = (lang: Language) => setPendingLang(lang);
 
-  const handleCurrencyChange = (code: CurrencyOverride) => {
+  const handleCurrencyChange = (code: string) => {
     if (!pendingLang) return;
     setCurrencyOverride(pendingLang, code);
     setIsOpen(false);
@@ -92,7 +81,6 @@ export const LanguageSwitcher = () => {
   };
 
   const currentLang = languages.find((l) => l.code === i18n.language) || languages[0];
-  const pendingCurrencies = pendingLang ? LOCALE_CURRENCIES[pendingLang] || [] : [];
 
   const langButton = (code: Language, flag: string, label: string) => (
     <button
@@ -138,16 +126,11 @@ export const LanguageSwitcher = () => {
             >
               <ChevronLeft className="h-3 w-3" /> {languages.find((l) => l.code === pendingLang)?.name}
             </button>
-            {pendingCurrencies.map((c) => (
-              <button
-                key={c.code}
-                onClick={() => handleCurrencyChange(c.code)}
-                className="flex items-center gap-2 px-3 py-2 rounded-lg transition-all hover:bg-primary/10 text-sm font-medium text-foreground"
-              >
-                <span className="font-bold text-base">{c.symbol}</span>
-                <span>{c.label}</span>
-              </button>
-            ))}
+            <CurrencyOptions
+              lang={pendingLang}
+              selected={getCurrencyOverride(pendingLang)}
+              onSelect={handleCurrencyChange}
+            />
           </div>
         ) : (
           <div className="grid grid-cols-2 gap-2">

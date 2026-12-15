@@ -11,11 +11,41 @@ import {
 } from "@/components/ui/command";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { fold, loadSearchIndex, queryTokens, scrollToHeading, searchPages, type SearchPage } from "@/lib/siteSearch";
+
+/** Words of a result that match the query are shown in bold. */
+const Highlighted = ({ text, tokens }: { text: string; tokens: string[] }) => (
+  <>
+    {text.split(/(\s+)/).map((word, i) =>
+      tokens.some((token) => fold(word).includes(token)) ? (
+        <strong key={i} className="font-semibold text-primary group-data-[selected=true]:text-inherit group-data-[selected=true]:underline">{word}</strong>
+      ) : (
+        word
+      ),
+    )}
+  </>
+);
 
 export const SearchDialog = () => {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const [query, setQuery] = useState("");
+  const [pages, setPages] = useState<SearchPage[] | null>(null);
+  const [loading, setLoading] = useState(false);
+  const lang = (i18n.language || "en").split("-")[0];
+
+  // The page texts are downloaded the first time search is opened.
+  useEffect(() => {
+    if (!open) return;
+    let cancelled = false;
+    setLoading(true);
+    loadSearchIndex(lang)
+      .then((data) => { if (!cancelled) setPages(data); })
+      .catch(() => { if (!cancelled) setPages(null); })
+      .finally(() => { if (!cancelled) setLoading(false); });
+    return () => { cancelled = true; };
+  }, [open, lang]);
 
   // Keyboard shortcut
   useEffect(() => {
@@ -57,18 +87,25 @@ export const SearchDialog = () => {
     { group: t("search.account"), label: t("checkout.title"), path: "/checkout" },
   ], [t]);
 
+  const tokens = useMemo(() => queryTokens(query), [query]);
+
   const groups = useMemo(() => {
     const map = new Map<string, typeof searchItems>();
     searchItems.forEach((item) => {
+      if (tokens.length && !tokens.every((token) => fold(item.label).includes(token))) return;
       if (!map.has(item.group)) map.set(item.group, []);
       map.get(item.group)!.push(item);
     });
     return map;
-  }, [searchItems]);
+  }, [searchItems, tokens]);
 
-  const handleSelect = (path: string) => {
+  const hits = useMemo(() => (pages && tokens.length ? searchPages(pages, query) : []), [pages, tokens, query]);
+
+  const handleSelect = (path: string, heading?: string) => {
     setOpen(false);
+    setQuery("");
     navigate(path);
+    if (heading) scrollToHeading(heading);
   };
 
   return (
@@ -82,16 +119,20 @@ export const SearchDialog = () => {
       >
         <Search className="h-5 w-5" />
       </Button>
-      <CommandDialog open={open} onOpenChange={setOpen}>
-        <CommandInput placeholder={t("search.placeholder")} />
-        <CommandList>
-          <CommandEmpty>{t("search.noResults")}</CommandEmpty>
+      <CommandDialog open={open} onOpenChange={setOpen} shouldFilter={false}>
+        <CommandInput placeholder={t("search.placeholder")} value={query} onValueChange={setQuery} />
+        <CommandList className="max-h-[min(70vh,32rem)]">
+          {tokens.length > 0 && loading && !pages ? (
+            <p className="py-6 text-center text-sm text-muted-foreground">{t("search.loading")}</p>
+          ) : (
+            <CommandEmpty>{t("search.noResults")}</CommandEmpty>
+          )}
           {Array.from(groups.entries()).map(([group, items]) => (
             <CommandGroup key={group} heading={group}>
               {items.map((item) => (
                 <CommandItem
                   key={item.path}
-                  value={item.label}
+                  value={`link:${item.path}`}
                   onSelect={() => handleSelect(item.path)}
                 >
                   {item.label}
@@ -99,6 +140,30 @@ export const SearchDialog = () => {
               ))}
             </CommandGroup>
           ))}
+          {hits.length > 0 && (
+            <CommandGroup heading={t("search.content")}>
+              {hits.map((hit, i) => (
+                <CommandItem
+                  key={`${hit.path}#${i}`}
+                  value={`hit:${i}:${hit.path}`}
+                  onSelect={() => handleSelect(hit.path, hit.heading)}
+                  className="group flex flex-col items-start gap-0.5"
+                >
+                  <span className="text-sm font-medium">
+                    <Highlighted text={hit.title} tokens={tokens} />
+                    {hit.heading && (
+                      <span className="text-muted-foreground group-data-[selected=true]:text-inherit"> › <Highlighted text={hit.heading} tokens={tokens} /></span>
+                    )}
+                  </span>
+                  {hit.snippet && (
+                    <span className="text-xs text-muted-foreground group-data-[selected=true]:text-inherit line-clamp-2">
+                      <Highlighted text={hit.snippet} tokens={tokens} />
+                    </span>
+                  )}
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          )}
         </CommandList>
       </CommandDialog>
     </>

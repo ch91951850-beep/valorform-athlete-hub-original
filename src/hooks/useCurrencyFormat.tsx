@@ -1,28 +1,13 @@
 import { useTranslation } from "react-i18next";
 import { useState, useEffect, useCallback } from "react";
-import { getCurrencyOverride } from "@/components/CurrencySelector";
+import { FALLBACK_RATES, currencyInfo, formatCurrencyAmount, getCurrencyOverride, isKnownCurrency } from "@/lib/currencies";
 
-interface ExchangeRates {
-  EUR: number;
-  PLN: number;
-  GBP: number;
-  USD: number;
-  CHF: number;
-}
+type ExchangeRates = Record<string, number>;
 
 // Cache exchange rates globally to avoid refetching
 let cachedRates: ExchangeRates | null = null;
 let lastFetchTime: number = 0;
 const CACHE_DURATION = 3600000; // 1 hour
-
-// Sensible fallback rates relative to EUR base
-const FALLBACK_RATES: ExchangeRates = {
-  EUR: 1,
-  PLN: 4.3,
-  GBP: 0.85,
-  USD: 1.08,
-  CHF: 0.95,
-};
 
 export const useCurrencyFormat = () => {
   const { t, i18n } = useTranslation();
@@ -60,13 +45,12 @@ export const useCurrencyFormat = () => {
         );
         if (!response.ok) throw new Error("Failed to fetch exchange rates");
         const data = await response.json();
-        const rates: ExchangeRates = {
-          EUR: 1,
-          PLN: data.rates.PLN || FALLBACK_RATES.PLN,
-          GBP: data.rates.GBP || FALLBACK_RATES.GBP,
-          USD: data.rates.USD || FALLBACK_RATES.USD,
-          CHF: data.rates.CHF || FALLBACK_RATES.CHF,
-        };
+        // Every listed currency keeps its fallback unless the live value is usable.
+        const rates: ExchangeRates = { ...FALLBACK_RATES };
+        for (const [code, value] of Object.entries(data?.rates ?? {})) {
+          if (isKnownCurrency(code) && typeof value === "number" && Number.isFinite(value) && value > 0) rates[code] = value;
+        }
+        rates.EUR = 1;
         cachedRates = rates;
         lastFetchTime = Date.now();
         setExchangeRates(rates);
@@ -104,19 +88,12 @@ export const useCurrencyFormat = () => {
 
   const getCurrencySymbol = useCallback((): string => {
     const code = getCurrencyCode();
-    switch (code) {
-      case "USD": return "$";
-      case "GBP": return "£";
-      case "CHF": return "CHF";
-      case "PLN": return "zł";
-      case "EUR":
-      default: return "€";
-    }
+    return currencyInfo(code)?.symbol ?? "€";
   }, [getCurrencyCode]);
 
   const getExchangeRate = useCallback((): number => {
     const code = getCurrencyCode();
-    return exchangeRates[code as keyof ExchangeRates] ?? 1;
+    return exchangeRates[code] ?? FALLBACK_RATES[code] ?? 1;
   }, [getCurrencyCode, exchangeRates]);
 
   // NOTE: All hardcoded component prices are now treated as EUR (base currency).
@@ -134,22 +111,8 @@ export const useCurrencyFormat = () => {
 
     if (isNaN(numericAmount)) return `${symbol}0`;
 
-    const converted = numericAmount * rate;
-    const code = getCurrencyCode();
-    const rounded = Math.round(converted);
-
-    const locale =
-      code === "PLN" ? "pl-PL" :
-      code === "EUR" ? "de-DE" :
-      code === "CHF" ? "de-CH" :
-      "en-GB";
-    const formatted = rounded.toLocaleString(locale);
-
-    // Symbol placement: after for EUR / PLN / CHF; before for GBP / USD
-    if (code === "PLN" || code === "EUR") return `${formatted} ${symbol}`;
-    if (code === "CHF") return `${symbol} ${formatted}`;
-    return `${symbol}${formatted}`;
-  }, [getCurrencySymbol, getExchangeRate, getCurrencyCode]);
+    return formatCurrencyAmount(numericAmount * rate, getCurrencyCode(), i18n.language);
+  }, [getCurrencySymbol, getExchangeRate, getCurrencyCode, i18n.language]);
 
   const formatPricePerUnit = useCallback((eurAmount: number | string, unitKey: string): string => {
     const price = formatPrice(eurAmount);

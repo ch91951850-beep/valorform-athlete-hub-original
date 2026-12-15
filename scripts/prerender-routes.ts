@@ -35,6 +35,7 @@ async function main() {
     const pages: Array<[string, string]> = [];
     const failures: string[] = [];
     const placeholders: Record<string, string[]> = {};
+    const searchIndex: Record<string, Array<{ p: string; t: string; d: string; s: Array<[string, string]> }>> = {};
     for (const path of paths) {
       const page = await browser.newPage();
       await page.setViewport({ width: 1280, height: 1800 });
@@ -56,6 +57,36 @@ async function main() {
       await page.goto(`http://127.0.0.1:4179${path}`, { waitUntil: "domcontentloaded" });
       await page.waitForFunction((expected) => document.querySelector("#root h1") && document.querySelector('link[rel="canonical"]')?.getAttribute("href") === expected, { timeout: 20000 }, `${SITE}${path}`);
       if (errors.length) throw new Error(`${path}: ${errors.join("; ")}`);
+      // Site search reads the same visible text: page heading, description and each section under its heading.
+      const searchEntry = await page.evaluate(() => {
+        const clean = (text: string) => text.replace(/\u00ad/g, "").replace(/\s+/g, " ").trim();
+        const main = document.querySelector("main");
+        const sections: Array<[string, string[]]> = [["", []]];
+        const visit = (parent: Node) => {
+          parent.childNodes.forEach((child) => {
+            if (child.nodeType === Node.TEXT_NODE) {
+              const text = clean(child.textContent || "");
+              const body = sections[sections.length - 1][1];
+              if (text && body[body.length - 1] !== text) body.push(text);
+            } else if (child.nodeType === Node.ELEMENT_NODE) {
+              const tag = (child as Element).tagName.toUpperCase();
+              if (/^(SCRIPT|STYLE|SVG|NOSCRIPT|TEMPLATE|H1)$/.test(tag)) return;
+              if (/^H[2-4]$/.test(tag)) {
+                const heading = clean(child.textContent || "");
+                if (heading) sections.push([heading, []]);
+              } else visit(child);
+            }
+          });
+        };
+        visit(main ?? document.body);
+        return {
+          t: clean(document.querySelector("#root h1")?.textContent || document.title),
+          d: clean(document.querySelector('meta[name="description"]')?.getAttribute("content") || ""),
+          s: sections.map(([h, body]) => [h, body.join(" ")] as [string, string]).filter(([h, body]) => h || body),
+        };
+      });
+      const [, lang, rest] = path.match(/^\/([a-z]{2})(\/.*)?$/) ?? [];
+      if (lang) (searchIndex[lang] ??= []).push({ p: rest && rest !== "/" ? rest : "/", ...searchEntry });
       const rawHtml = await page.evaluate(() => {
         // Remove transient portals and keep the same visible content for people and crawlers.
         document.querySelectorAll('[role="dialog"], [data-radix-portal], #lcp-hero').forEach((node) => node.remove());
@@ -84,6 +115,12 @@ async function main() {
     for (const [path, html] of pages) {
       const file = join(dist, path.replace(/^\//, ""), "index.html");
       mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, html);
+    }
+    // One search file per language; SEARCH_INDEX_SYNC=1 also refreshes the copy the dev server uses.
+    const searchDirs = [join(dist, "search-index"), ...(process.env.SEARCH_INDEX_SYNC ? [resolve("public/search-index")] : [])];
+    for (const dir of searchDirs) {
+      mkdirSync(dir, { recursive: true });
+      for (const [lang, entries] of Object.entries(searchIndex)) writeFileSync(join(dir, `${lang}.json`), JSON.stringify(entries));
     }
     // Old addresses forward to their one real page instead of duplicating it.
     for (const [from, to] of Object.entries(redirects)) {
