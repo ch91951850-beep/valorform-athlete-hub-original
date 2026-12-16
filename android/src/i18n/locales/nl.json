@@ -1013,7 +1013,7 @@
   },
   "cookies": {
     "consentTitle": "Wij gebruiken cookies",
-    "consentDescription": "Wij gebruiken cookies om uw browse-ervaring te verbeteren, gepersonaliseerde inhoud te bieden en ons verkeer te analyseren.",
+    "consentDescription": "We gebruiken cookies om je browse-ervaring te verbeteren, gepersonaliseerde inhoud te bieden en ons websiteverkeer te analyseren.",
     "learnMore": "Lees ons cookiebeleid",
     "acceptAll": "Alles accepteren",
     "acceptEssential": "Alleen essentieel",
@@ -1026,9 +1026,9 @@
     "title": "Cookiebeleid",
     "description": "Dit cookiebeleid legt uit hoe Valorform cookies en vergelijkbare technologieën gebruikt.",
     "whatAreCookies": "Wat zijn cookies",
-    "whatAreCookiesText": "Cookies zijn kleine tekstbestanden die op uw apparaat worden geplaatst wanneer u onze website bezoekt.",
+    "whatAreCookiesText": "Cookies zijn kleine tekstbestanden die op je apparaat worden geplaatst wanneer je onze website bezoekt.",
     "howWeUse": "Hoe wij cookies gebruiken",
-    "howWeUseText": "Wij gebruiken cookies voor verschillende doeleinden, waaronder het onthouden van uw voorkeuren en het analyseren van websiteverkeer.",
+    "howWeUseText": "We gebruiken cookies voor verschillende doeleinden, waaronder het onthouden van je voorkeuren en het analyseren van websiteverkeer.",
     "essentialCookies": "Essentiële cookies",
     "essentialCookiesText": "Deze cookies zijn noodzakelijk voor het goed functioneren van de website.",
     "analyticsCookies": "Analytische cookies",
@@ -1036,12 +1036,12 @@
     "marketingCookies": "Marketing cookies",
     "marketingCookiesText": "Deze cookies worden gebruikt om bezoekers over websites te volgen.",
     "managePreferences": "Cookievoorkeuren beheren",
-    "managePreferencesText": "U kunt uw cookievoorkeuren op elk moment wijzigen.",
+    "managePreferencesText": "Je kunt je cookievoorkeuren op elk moment wijzigen.",
     "geoLocaleTitle": "Taalkeuze op basis van land",
-    "geoLocaleText": "Wanneer u ons adres zonder taalaanduiding opent, kiest de website een taal op basis van de taalinstelling van uw browser of uw eerdere keuze. Uw IP-adres wordt hiervoor niet gebruikt.",
+    "geoLocaleText": "Wanneer je ons adres zonder taalaanduiding opent, kiest de website een taal op basis van de taalinstelling van je browser of je eerdere keuze. Je IP-adres wordt hiervoor niet gebruikt.",
     "updatePreferences": "Voorkeuren bijwerken",
     "preferencesSaved": "Cookie-voorkeuren opgeslagen",
-    "youSelected": "U heeft geselecteerd",
+    "youSelected": "Je hebt gekozen",
     "types": {
       "title": "Soorten cookies die we gebruiken",
       "necessary": {
@@ -1054,19 +1054,19 @@
       },
       "functionality": {
         "title": "Functionaliteitscookies",
-        "text": "Deze cookies stellen onze website in staat om keuzes die u maakt (zoals taalvoorkeur) te onthouden en verbeterde, gepersonaliseerde functies te bieden."
+        "text": "Deze cookies stellen onze website in staat om keuzes die je maakt (zoals je taalvoorkeur) te onthouden en verbeterde, gepersonaliseerde functies te bieden."
       },
       "marketing": {
         "title": "Marketingcookies",
-        "text": "Deze cookies volgen uw surfgedrag om gerichte advertenties te leveren die relevant zijn voor u en uw interesses."
+        "text": "Deze cookies volgen je surfgedrag om gerichte advertenties te leveren die relevant zijn voor jou en je interesses."
       }
     },
     "managing": {
-      "title": "Beheer van uw cookie-voorkeuren",
-      "text": "U kunt uw cookie-voorkeuren op elk moment kiezen via de onderstaande opties. Houd er rekening mee dat het blokkeren van sommige soorten cookies uw ervaring op onze website kan beïnvloeden."
+      "title": "Beheer van je cookievoorkeuren",
+      "text": "Je kunt je cookievoorkeuren op elk moment kiezen via de onderstaande opties. Houd er rekening mee dat het blokkeren van sommige soorten cookies je ervaring op onze website kan beïnvloeden."
     },
     "choices": {
-      "title": "Uw cookie-keuzes",
+      "title": "Je cookiekeuzes",
       "acceptAll": "Alle cookies accepteren",
       "necessaryOnly": "Alleen noodzakelijke cookies",
       "rejectAll": "Alle cookies weigeren"
@@ -1262,7 +1262,7 @@
     "title": "Algemene Voorwaarden",
     "acceptance": {
       "title": "1. Aanvaarding van Voorwaarden",
-      "text": "Door toegang te krijgen tot en gebruik te maken van de diensten van Valorform, accepteert u de voorwaarden en bepalingen van deze overeenkomst."
+      "text": "Wanneer je toegang krijgt tot de diensten van Valorform en deze gebruikt, ga je akkoord met de voorwaarden van deze overeenkomst."
     },
     "services": {
       "title": "2. Trainingsdiensten",
@@ -1285,16 +1285,16 @@
     },
     "dataProtection": {
       "title": "6. Gegevensbescherming",
-      "text1": "Wij verzamelen en verwerken persoonsgegevens in overeenstemming met de AVG en toepasselijke gegevensbeschermingswetten. Uw gegevens worden uitsluitend gebruikt voor:",
+      "text1": "We verzamelen en verwerken persoonsgegevens in overeenstemming met de AVG en toepasselijke gegevensbeschermingswetten. Je gegevens worden uitsluitend gebruikt voor:",
       "item1": "Het leveren en verbeteren van onze trainingsdiensten",
-      "item2": "Communicatie over uw trainingsprogramma",
+      "item2": "Communicatie over je trainingsprogramma",
       "item3": "Betalingsverwerking en abonnementsbeheer",
       "item4": "Het verzenden van belangrijke service-updates en meldingen",
-      "text2": "Uw persoonlijke gegevens worden veilig opgeslagen en worden nooit gedeeld met derden zonder uw uitdrukkelijke toestemming, behalve wanneer wettelijk vereist."
+      "text2": "Je persoonlijke gegevens worden veilig opgeslagen en nooit zonder je uitdrukkelijke toestemming met derden gedeeld, behalve wanneer dat wettelijk verplicht is."
     },
     "rights": {
-      "title": "7. Uw Rechten",
-      "text": "U heeft het recht om uw persoonsgegevens op elk moment in te zien, te laten corrigeren of te laten verwijderen. U kunt ook gegevensoverdraagbaarheid aanvragen of uw toestemming voor gegevensverwerking intrekken. Neem contact met ons op via inquiry@valorform.com om deze rechten uit te oefenen."
+      "title": "7. Je rechten",
+      "text": "Je hebt het recht om je persoonsgegevens op elk moment in te zien, te laten corrigeren of te laten verwijderen. Je kunt ook gegevensoverdraagbaarheid aanvragen of je toestemming voor gegevensverwerking intrekken. Neem contact met ons op via inquiry@valorform.com om deze rechten uit te oefenen."
     },
     "ip": {
       "title": "8. Intellectueel Eigendom",
@@ -1306,7 +1306,7 @@
     },
     "contact": {
       "title": "10. Contact",
-      "text": "Voor vragen over deze voorwaarden kunt u contact met ons opnemen via inquiry@valorform.com"
+      "text": "Heb je vragen over deze voorwaarden? Neem dan contact met ons op via inquiry@valorform.com."
     }
   },
   "imprint": {

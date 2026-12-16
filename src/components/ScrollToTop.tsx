@@ -40,7 +40,7 @@ export const ScrollToTop = () => {
     <Button
       onClick={scrollToTop}
       size="icon"
-      className="fixed bottom-24 right-6 z-40 shadow-accent-glow"
+      className="fixed bottom-6 right-20 z-40 shadow-accent-glow"
       aria-label={t("a11y.scrollToTop")}
     >
       <ChevronUp className="h-5 w-5" />
