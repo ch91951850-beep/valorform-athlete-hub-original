@@ -100,3 +100,4 @@
 
 ## Checkout and cart (Dec 16)
 - [x] Payment page opens from the preview (link in a new tab) and the form is kept; quantity buttons in cart and checkout; "View cart" on added-to-cart messages (7 browser checks, simulated payment response).
+- [ ] Fix booking render crash and verify the complete development page export.

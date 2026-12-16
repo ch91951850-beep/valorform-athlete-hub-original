@@ -58,12 +58,6 @@ export default function Book() {
   });
   const [payLink, setPayLink] = useState("");
   const bookingRevision = useRef(0);
-  const bookingFingerprint = JSON.stringify([offer?.key, date, time, name, email, phone, notes]);
-  useEffect(() => {
-    // A payment link belongs to the exact booking that created it.
-    bookingRevision.current += 1;
-    setPayLink("");
-  }, [bookingFingerprint]);
   useEffect(() => {
     saveCheckoutDetails({ fullName: name, email, phone });
     try { sessionStorage.setItem(NOTES_KEY, notes); } catch { /* storage unavailable */ }
@@ -124,6 +118,13 @@ export default function Book() {
   const daySlots = useMemo(() => slotsForDay(date), [date]);
   const free = useMemo(() => new Set(taken.data ? freeSlots(date, taken.data) : []), [date, taken.data]);
   const time = free.has(params.get("time") || "") ? params.get("time")! : "";
+
+  const bookingFingerprint = JSON.stringify([offer?.key, date, time, name, email, phone, notes]);
+  useEffect(() => {
+    // A payment link belongs to the exact booking that created it.
+    bookingRevision.current += 1;
+    setPayLink("");
+  }, [bookingFingerprint]);
 
   const offers = useMemo(
     () => BOOKING_OFFERS.slice().sort((a, b) => t(a.titleKey).localeCompare(t(b.titleKey), lang)),
