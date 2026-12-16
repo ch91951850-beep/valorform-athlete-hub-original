@@ -139,7 +139,26 @@ Deno.serve(async (req) => {
       .in("status", ["awaiting_payment", "pending", "confirmed"])
       .gte("session_date", new Date().toISOString().slice(0, 10));
     if (error) return reply(500, { error: "unavailable" });
-    if ((count ?? 0) >= MAX_OPEN_PER_ACCOUNT) return reply(409, { error: "too_many" });
+    let openCount = count ?? 0;
+    // Read only this verified account's old holds. Never cancel another slot.
+    // Only Stripe-expired, unpaid checkouts (or holds without a checkout) stop counting.
+    for (let offset = 0; openCount >= MAX_OPEN_PER_ACCOUNT; offset += 100) {
+      const { data: oldHolds, error: oldError } = await admin.from("session_bookings")
+        .select("id, stripe_session_id")
+        .eq("user_id", userId).eq("status", "awaiting_payment").is("paid_at", null)
+        .gte("session_date", new Date().toISOString().slice(0, 10))
+        .lt("created_at", holdCutoff).order("id").range(offset, offset + 99);
+      if (oldError) return reply(500, { error: "unavailable" });
+      if (!oldHolds?.length) break;
+      for (const hold of oldHolds) {
+        if (!hold.stripe_session_id) { openCount--; continue; }
+        try {
+          const checkout = await stripe.checkout.sessions.retrieve(hold.stripe_session_id);
+          if (checkout.status === "expired" && checkout.payment_status === "unpaid") openCount--;
+        } catch { /* Unverified payment state still counts toward the allowance. */ }
+      }
+    }
+    if (openCount >= MAX_OPEN_PER_ACCOUNT) return reply(409, { error: "too_many" });
   }
 
   const { data: booking, error: insertError } = await admin.from("session_bookings").insert({

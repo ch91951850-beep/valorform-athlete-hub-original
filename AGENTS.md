@@ -12,7 +12,7 @@
 - `newsletter_subscribers` inserts from the browser get a database-generated `manage_token` (trigger `trg_newsletter_force_server_values`); never let a caller choose it.
 - Admin test emails go only to the signed-in admin's own address.
 - `has_role` answers only for the caller's own id (or backend calls with no end user); do not use it to look up other users' roles.
-- Newsletter sign-ups are double opt-in: public inserts must be `is_confirmed = false`; confirmation happens through `newsletter-manage` with the emailed token.
+- Newsletter inserts: `is_confirmed = false`; `newsletter-manage` confirms via emailed token. Withdrawn links show only an inactive state, never subscriber details.
 - Queue/cron helper functions in the database are not executable by `anon` or `authenticated`.
 - `android/` holds a mirror of `src/` and `supabase/functions/`; apply every change to both copies.
 - Keep `android/index.html` synchronized with the root entry; both prebuild hooks validate entry completeness to catch truncated exports before Vite.

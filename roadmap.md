@@ -106,3 +106,4 @@
 - [x] Scope expired-hold cancellation to the exact requested slot; skip completed or paid checkouts; deploy both function copies.
 - [x] Remove direct customer booking inserts so every appointment is created by the paid booking flow.
 - [x] Withdraw newsletter management-link reads immediately after opt-out; all 534 project tests pass.
+- [x] Review follow-up: exclude verified expired unpaid account holds without cancelling other slots; show a private inactive state for withdrawn newsletter links (41 regression tests and three browser checks).

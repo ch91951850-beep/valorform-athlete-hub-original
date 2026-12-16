@@ -12,6 +12,10 @@ function harness(prefix: string, kind: "create-booking" | "newsletter-manage", o
   user?: string;
   inactive?: boolean;
   race?: boolean;
+  oldAccountHolds?: { id: string; stripe_session_id: string | null }[];
+  checkoutStatus?: string;
+  paymentStatus?: string;
+  checkoutUnreadable?: boolean;
   expiredHolds?: { id: string; stripe_session_id: string | null }[];
 } = {}) {
   const filters: [string, unknown][] = [];
@@ -22,26 +26,33 @@ function harness(prefix: string, kind: "create-booking" | "newsletter-manage", o
     auth: { getClaims: async () => ({ data: { claims: options.user ? { role: "authenticated", sub: options.user } : {} } }) },
     from: () => {
       let count = false;
+      let accountPage = false;
+      let pageOffset = 0;
       let patch: Record<string, unknown> | undefined;
       const query = {
         select: (_: string, opts?: { count: string }) => { count = !!opts; return query; },
         eq: (key: string, value: unknown) => { filters.push([key, value]); return query; },
         is: (key: string, value: unknown) => { filters.push([key, value]); return query; },
         in: () => query, gte: () => query, lt: () => query,
+        order: () => query,
+        range: (offset: number) => { accountPage = true; pageOffset = offset; return query; },
         update: (value: Record<string, unknown>) => { patch = value; writes.push(value); return query; },
         insert: (value: Record<string, unknown>) => { writes.push(value); return query; },
         single: async () => ({ data: { id }, error: null }),
         maybeSingle: async () => ({ data: options.race && patch ? null : kind === "newsletter-manage"
           ? { id, email: "subscriber@example.com", topics: ["nutrition"], is_confirmed: false, unsubscribed_at: options.inactive ? "2026-12-01" : null }
           : { id, stripe_session_id: "cs_test" }, error: null }),
-        then: (resolve: (v: unknown) => void) => resolve({ data: options.expiredHolds ?? [], count: count ? 3 : null, error: null }),
+        then: (resolve: (v: unknown) => void) => resolve({ data: accountPage ? (pageOffset === 0 ? options.oldAccountHolds ?? [] : []) : options.expiredHolds ?? [], count: count ? 3 : null, error: null }),
       };
       return query;
     },
   };
   class Stripe {
     checkout = { sessions: {
-      retrieve: async () => ({ status: "expired", payment_status: "unpaid" }),
+      retrieve: async () => {
+        if (options.checkoutUnreadable) throw new Error("unavailable");
+        return { status: options.checkoutStatus ?? "expired", payment_status: options.paymentStatus ?? "unpaid" };
+      },
       expire: async () => { expired++; },
       create: async (value: Record<string, unknown>) => { sessions.push(value); return { id: "cs_test", url: "https://checkout.stripe.com/test" }; },
     } };
@@ -101,6 +112,22 @@ for (const prefix of ["supabase/functions", "android/supabase/functions"]) {
       expect((await h.send(booking)).status).toBe(409);
       expect(h.filters).toContainEqual(["user_id", "verified-user"]);
       expect(h.filters.some(([key]) => key === "guest_email")).toBe(false);
+    });
+    it("does not count an expired unpaid hold on another slot or cancel it", async () => {
+      const h = harness(prefix, "create-booking", { user: "verified-user", oldAccountHolds: [{ id, stripe_session_id: "cs_old" }] });
+      expect((await h.send(booking)).status).toBe(200);
+      expect(h.writes.some(write => write.status === "cancelled")).toBe(false);
+      expect(h.expired).toBe(0);
+    });
+    it.each([
+      { checkoutStatus: "open" },
+      { checkoutStatus: "complete" },
+      { paymentStatus: "paid" },
+      { checkoutUnreadable: true },
+    ])("keeps active, completed, paid or unreadable checkouts in the allowance: %j", async options => {
+      const h = harness(prefix, "create-booking", { user: "verified-user", oldAccountHolds: [{ id, stripe_session_id: "cs_old" }], ...options });
+      expect((await h.send(booking)).status).toBe(409);
+      expect(h.writes).toEqual([]);
     });
     it("releases expired holds only for the exact requested slot", async () => {
       const h = harness(prefix, "create-booking", { expiredHolds: [{ id, stripe_session_id: null }] });

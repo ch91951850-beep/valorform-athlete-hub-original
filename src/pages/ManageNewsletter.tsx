@@ -29,6 +29,7 @@ const ManageNewsletter = () => {
   const [state, setState] = useState<
     | { kind: "loading" }
     | { kind: "invalid" }
+    | { kind: "inactive" }
     | { kind: "loaded"; data: Loaded }
     | { kind: "saving"; data: Loaded }
     | { kind: "done"; data: Loaded; unsubscribed: boolean; confirmed?: boolean }
@@ -41,6 +42,9 @@ const ManageNewsletter = () => {
       try {
         const res = await fetch(`${FN_URL}?token=${encodeURIComponent(token)}`, { headers: HEADERS });
         const data = await res.json();
+        if (res.status === 409 && data?.error === "subscription_inactive") {
+          return setState({ kind: "inactive" });
+        }
         if (!res.ok) return setState({ kind: "invalid" });
         setState({ kind: "loaded", data: { email: data.email, topics: data.topics ?? [], unsubscribed: !!data.unsubscribed, confirmed: data.confirmed !== false } });
       } catch {
@@ -82,7 +86,7 @@ const ManageNewsletter = () => {
       });
       const data = await res.json();
       if (res.status === 409 && data?.error === "subscription_inactive") {
-        setState({ kind: "loaded", data: { ...state.data, unsubscribed: true } });
+        setState({ kind: "inactive" });
         return;
       }
       if (!res.ok) throw new Error(data?.error ?? "save_failed");
@@ -102,7 +106,7 @@ const ManageNewsletter = () => {
       });
       const data = await res.json();
       if (res.status === 409 && data?.error === "subscription_inactive") {
-        setState({ kind: "loaded", data: { ...state.data, unsubscribed: true } });
+        setState({ kind: "inactive" });
         return;
       }
       if (!res.ok) throw new Error(data?.error ?? "confirm_failed");
@@ -122,7 +126,7 @@ const ManageNewsletter = () => {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data?.error ?? "unsubscribe_failed");
-      setState({ kind: "done", data: { ...state.data, unsubscribed: true }, unsubscribed: true });
+      setState({ kind: "inactive" });
     } catch (e) {
       setState({ kind: "error", msg: (e as Error).message });
     }
@@ -190,6 +194,13 @@ const ManageNewsletter = () => {
                     </Button>
                   </div>
                 </>
+              )}
+
+              {state.kind === "inactive" && (
+                <div className="text-center">
+                  <CheckCircle2 className="w-12 h-12 mx-auto text-primary mb-4" />
+                  <h1 className="text-2xl font-bold text-foreground">{t("newsletter.inactive")}</h1>
+                </div>
               )}
 
               {state.kind === "done" && (
