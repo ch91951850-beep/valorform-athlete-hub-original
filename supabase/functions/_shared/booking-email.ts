@@ -1,7 +1,9 @@
 // Booking emails. The recipient and every detail are read from the stored
 // booking — callers pass only the booking row they loaded with a backend key.
 import { bookingConfirmed, sessionTypeLabels, normalizeLang, dateLocale } from "./email-i18n.ts";
-import { BOOKING_FROM, BOOKING_REPLY_TO } from "./booking-email-config.ts";
+import { BOOKING_ALERT_TO, BOOKING_FROM, BOOKING_REPLY_TO } from "./booking-email-config.ts";
+
+const RESEND_GATEWAY_URL = "https://connector-gateway.lovable.dev/resend/emails";
 
 export interface BookingRow {
   id: string;
@@ -43,8 +45,9 @@ const dayOf = (date: string) => new Date(`${date}T12:00:00Z`);
 // deno-lint-ignore no-explicit-any
 export async function sendBookingConfirmedEmail(admin: any, booking: BookingRow): Promise<{ ok: boolean; status: number }> {
   const key = Deno.env.get("RESEND_API_KEY");
+  const lovableKey = Deno.env.get("LOVABLE_API_KEY");
   const { email, name } = await bookingContact(admin, booking);
-  if (!key || !email) return { ok: false, status: 0 };
+  if (!key || !lovableKey || !email) return { ok: false, status: 0 };
   const lang = normalizeLang(booking.language);
   const t = bookingConfirmed[lang];
   const sessionLabel = sessionTypeLabels[lang][booking.session_type] || sessionTypeLabels.en[booking.session_type] || booking.session_type;
@@ -84,11 +87,11 @@ export async function sendBookingConfirmedEmail(admin: any, booking: BookingRow)
   </div>
 </body></html>`;
   // Resend is reached through the project's connection, like the newsletter.
-  const res = await fetch("https://connector-gateway.lovable.dev/resend/emails", {
+  const res = await fetch(RESEND_GATEWAY_URL, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${Deno.env.get("LOVABLE_API_KEY") ?? ""}`,
+      Authorization: `Bearer ${lovableKey}`,
       "X-Connection-Api-Key": key,
       "Idempotency-Key": `booking-confirmed-${booking.id}`,
     },
@@ -103,11 +106,17 @@ export async function sendBookingConfirmedEmail(admin: any, booking: BookingRow)
   return { ok: res.ok, status: res.status };
 }
 
-/** Plain notice to the project's owner. Never throws; the booking does not depend on it. */
+/** Sends the booking alert to the configured business inbox. */
 // deno-lint-ignore no-explicit-any
 export async function notifyOwnerOfBooking(admin: any, booking: BookingRow, problem?: string): Promise<void> {
+  const resendKey = Deno.env.get("RESEND_API_KEY");
+  const lovableKey = Deno.env.get("LOVABLE_API_KEY");
+  if (!resendKey || !lovableKey) {
+    console.error("booking owner notification not sent: email provider configuration missing");
+    return;
+  }
+
   try {
-    const { notifyOwner } = await import("npm:@lovable.dev/email-js@0.20.0");
     const { email, name } = await bookingContact(admin, booking);
     const service = sessionTypeLabels.en[booking.session_type] || booking.session_type;
     const day = dayOf(booking.session_date).toLocaleDateString("en-GB", {
@@ -127,17 +136,31 @@ export async function notifyOwnerOfBooking(admin: any, booking: BookingRow, prob
       "",
       `Booking ID: ${booking.id}`,
     ].filter((l, i, all) => l !== "" || all[i - 1] !== "");
-    const result = await notifyOwner(
-      {
+    const res = await fetch(RESEND_GATEWAY_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${lovableKey}`,
+        "X-Connection-Api-Key": resendKey,
+        "Idempotency-Key": `booking-${booking.id}-${problem ? "problem" : "paid"}`,
+      },
+      body: JSON.stringify({
+        from: BOOKING_FROM,
+        to: [BOOKING_ALERT_TO],
+        ...(email ? { reply_to: email } : {}),
         subject: problem ? "Paid booking needs your attention" : "New paid booking",
         text: lines.join("\n"),
-        ...(email ? { replyTo: email } : {}),
-      },
-      { apiKey: Deno.env.get("LOVABLE_API_KEY"), idempotencyKey: `booking-${booking.id}-${problem ? "problem" : "paid"}` },
-    );
-    console.log("owner notification", JSON.stringify({ sent: result.sent, reason: (result as { reason?: string }).reason }));
+      }),
+    });
+    if (!res.ok) {
+      const kind = await res.clone().json().then((b) => String(b?.name || b?.error || "")).catch(() => "");
+      console.error("booking owner notification refused", res.status, kind.slice(0, 60));
+    } else {
+      console.log("booking owner notification sent", JSON.stringify({ status: res.status }));
+    }
+    await res.body?.cancel();
   } catch (e) {
-    console.error("owner notification failed:", e instanceof Error ? e.name : "unknown");
+    console.error("booking owner notification failed:", e instanceof Error ? e.name : "unknown");
   }
 }
 
