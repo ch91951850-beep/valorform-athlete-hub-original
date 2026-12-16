@@ -55,21 +55,21 @@ const ManageNewsletter = () => {
       void unsubscribe();
     }
     // Deep link `?action=confirm` (from the welcome email) confirms the address.
-    if (initialAction === "confirm" && state.kind === "loaded" && !state.data.confirmed) {
+    if (initialAction === "confirm" && state.kind === "loaded" && !state.data.unsubscribed && !state.data.confirmed) {
       void confirmSubscription();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.kind]);
 
   const toggle = (topic: Topic) => {
-    if (state.kind !== "loaded") return;
+    if (state.kind !== "loaded" || state.data.unsubscribed) return;
     const has = state.data.topics.includes(topic);
     const next = has ? state.data.topics.filter((x) => x !== topic) : [...state.data.topics, topic];
     setState({ kind: "loaded", data: { ...state.data, topics: next } });
   };
 
   const save = async () => {
-    if (state.kind !== "loaded") return;
+    if (state.kind !== "loaded" || state.data.unsubscribed) return;
     if (state.data.topics.length === 0) {
       toast({ title: t("newsletter.topics.atLeastOne", "Select at least one topic"), variant: "destructive" });
       return;
@@ -81,6 +81,10 @@ const ManageNewsletter = () => {
         body: JSON.stringify({ token, topics: state.data.topics }),
       });
       const data = await res.json();
+      if (res.status === 409 && data?.error === "subscription_inactive") {
+        setState({ kind: "loaded", data: { ...state.data, unsubscribed: true } });
+        return;
+      }
       if (!res.ok) throw new Error(data?.error ?? "save_failed");
       setState({ kind: "done", data: { ...state.data, unsubscribed: false }, unsubscribed: false });
     } catch (e) {
@@ -89,7 +93,7 @@ const ManageNewsletter = () => {
   };
 
   const confirmSubscription = async () => {
-    if (state.kind !== "loaded") return;
+    if (state.kind !== "loaded" || state.data.unsubscribed) return;
     setState({ kind: "saving", data: state.data });
     try {
       const res = await fetch(FN_URL, {
@@ -97,6 +101,10 @@ const ManageNewsletter = () => {
         body: JSON.stringify({ token, confirm: true }),
       });
       const data = await res.json();
+      if (res.status === 409 && data?.error === "subscription_inactive") {
+        setState({ kind: "loaded", data: { ...state.data, unsubscribed: true } });
+        return;
+      }
       if (!res.ok) throw new Error(data?.error ?? "confirm_failed");
       setState({ kind: "done", data: { ...state.data, confirmed: true }, unsubscribed: false, confirmed: true });
     } catch (e) {
@@ -152,7 +160,7 @@ const ManageNewsletter = () => {
                   )}
                   {state.data.unsubscribed && (
                     <div className="mb-4 rounded-md border border-border bg-muted/40 p-3 text-sm text-muted-foreground text-center">
-                      You are currently unsubscribed. Re-select topics and Save to opt back in.
+                      {t("newsletter.inactive")}
                     </div>
                   )}
                   <p className="text-sm font-semibold text-foreground mb-2">
@@ -166,14 +174,14 @@ const ManageNewsletter = () => {
                           checked={state.data.topics.includes(topic)}
                           onChange={() => toggle(topic)}
                           className="h-4 w-4 accent-primary"
-                          disabled={state.kind === "saving"}
+                          disabled={state.kind === "saving" || state.data.unsubscribed}
                         />
                         <span>{t(`newsletter.topics.${topic}`)}</span>
                       </label>
                     ))}
                   </div>
                   <div className="flex flex-col sm:flex-row gap-3">
-                    <Button onClick={save} disabled={state.kind === "saving"} className="flex-1">
+                    <Button onClick={save} disabled={state.kind === "saving" || state.data.unsubscribed} className="flex-1">
                       {state.kind === "saving" ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
                       Save changes
                     </Button>

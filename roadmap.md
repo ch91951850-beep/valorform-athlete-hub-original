@@ -93,3 +93,7 @@
 
 ## Football checkout repair
 - [ ] Map category-page single sessions and recover older carts on checkout and retry; verify all four session types in the browser.
+
+## Selected security findings (Dec 16)
+- [x] Verify and deploy booking release authorization, private account counting, and newsletter withdrawal protection (64 tests; browser checks; deployed cancellation rejects missing/forged proof).
+- [x] Manage only the five selected findings: three fixed, two not applicable; public availability and validated cart quantities preserved.

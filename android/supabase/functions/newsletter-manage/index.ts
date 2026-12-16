@@ -58,12 +58,19 @@ Deno.serve(async (req) => {
 
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
 
+  // An old management link cannot restore consent after withdrawal.
+  if (sub.unsubscribed_at && body.unsubscribe !== true) {
+    return json({ error: "subscription_inactive" }, 409);
+  }
+
   if (body.confirm === true) {
     if (!sub.is_confirmed) {
-      const { error } = await sb.from("newsletter_subscribers")
+      const { data, error } = await sb.from("newsletter_subscribers")
         .update({ is_confirmed: true })
-        .eq("id", sub.id);
+        .eq("id", sub.id).is("unsubscribed_at", null)
+        .select("id").maybeSingle();
       if (error) return json({ error: "update_failed" }, 500);
+      if (!data) return json({ error: "subscription_inactive" }, 409);
     }
     return json({ ok: true, confirmed: true });
   }
@@ -85,10 +92,12 @@ Deno.serve(async (req) => {
     if (cleaned.length < 1 || cleaned.length > 3) {
       return json({ error: "invalid_topics" }, 400);
     }
-    const { error } = await sb.from("newsletter_subscribers")
-      .update({ topics: cleaned, unsubscribed_at: null })
-      .eq("id", sub.id);
+    const { data, error } = await sb.from("newsletter_subscribers")
+      .update({ topics: cleaned })
+      .eq("id", sub.id).is("unsubscribed_at", null)
+      .select("id").maybeSingle();
     if (error) return json({ error: "update_failed" }, 500);
+    if (!data) return json({ error: "subscription_inactive" }, 409);
     return json({ ok: true, topics: cleaned });
   }
 

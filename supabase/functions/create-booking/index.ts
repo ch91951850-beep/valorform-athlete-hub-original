@@ -7,12 +7,13 @@ import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 import { z } from "npm:zod@3.25.76";
 import { DEFAULT_ORIGIN, resolveAllowedOrigin } from "../_shared/allowed-origin.ts";
 import { BOOKING_OFFERS, CHECKOUT_MINUTES, HOLD_MINUTES } from "../_shared/booking-offers.ts";
+import { signBookingRelease, verifyBookingRelease } from "../_shared/booking-release.ts";
 import { buildProcessingFeeLine, CARD_VERIFICATION } from "../_shared/processing-fee.ts";
 
 const ADMIN_EMAIL = "admin@valorform.com";
 const LANGS = ["en", "de", "pl", "nl"] as const;
-/** One person cannot keep more than this many open appointments. */
-const MAX_OPEN_PER_EMAIL = 3;
+/** Only a verified account may query its own open appointment count. */
+const MAX_OPEN_PER_ACCOUNT = 3;
 
 const cors = (origin: string | null) => ({
   "Access-Control-Allow-Origin": resolveAllowedOrigin(origin) ?? DEFAULT_ORIGIN,
@@ -34,7 +35,7 @@ const Body = z.object({
   website: z.string().max(0).optional(),
 });
 
-const Release = z.object({ release: z.string().uuid() }).strict();
+const Release = z.object({ release: z.string().uuid(), releaseToken: z.string().regex(/^[a-f0-9]{64}$/) }).strict();
 
 Deno.serve(async (req) => {
   const headers = { ...cors(req.headers.get("origin")), "Content-Type": "application/json" };
@@ -45,9 +46,13 @@ Deno.serve(async (req) => {
   const raw = await req.json().catch(() => null);
 
   // Coming back from a cancelled payment page: give the held time back. Only
-  // the person who started that payment knows the booking's id.
+  // a server-issued capability authorizes releasing this specific booking.
   const release = Release.safeParse(raw);
   if (release.success) {
+    const releaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    if (!releaseKey || !await verifyBookingRelease(release.data.release, release.data.releaseToken, releaseKey)) {
+      return reply(403, { error: "forbidden" });
+    }
     const stripeKey = Deno.env.get("STRIPE_SECRET_KEY");
     const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
     const { data: held } = await admin.from("session_bookings")
@@ -96,12 +101,16 @@ Deno.serve(async (req) => {
     .eq("status", "awaiting_payment")
     .lt("created_at", new Date(Date.now() - HOLD_MINUTES * 60_000).toISOString());
 
-  const { count } = await admin.from("session_bookings")
-    .select("id", { count: "exact", head: true })
-    .eq("guest_email", input.email)
-    .in("status", ["awaiting_payment", "pending", "confirmed"])
-    .gte("session_date", new Date().toISOString().slice(0, 10));
-  if ((count ?? 0) >= MAX_OPEN_PER_EMAIL) return reply(409, { error: "too_many" });
+  // Never query private booking activity by a guest-supplied email address.
+  if (userId) {
+    const { count, error } = await admin.from("session_bookings")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", userId)
+      .in("status", ["awaiting_payment", "pending", "confirmed"])
+      .gte("session_date", new Date().toISOString().slice(0, 10));
+    if (error) return reply(500, { error: "unavailable" });
+    if ((count ?? 0) >= MAX_OPEN_PER_ACCOUNT) return reply(409, { error: "too_many" });
+  }
 
   const { data: booking, error: insertError } = await admin.from("session_bookings").insert({
     user_id: userId,
@@ -132,6 +141,7 @@ Deno.serve(async (req) => {
     if (fee) lineItems.push(fee);
     // The submitted email only prefills the payment page; an existing Stripe
     // customer is never looked up or attached from request data.
+    const releaseToken = await signBookingRelease(booking.id, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
     const session = await stripe.checkout.sessions.create({
       customer_email: input.email,
       line_items: lineItems,
@@ -143,7 +153,7 @@ Deno.serve(async (req) => {
         metadata: { customer_email: input.email, customer_phone: input.phone, customer_name: input.name, booking_id: booking.id },
       },
       success_url: `${base}/payment-success?session_id={CHECKOUT_SESSION_ID}&email=${encodeURIComponent(input.email)}&booked=${input.date}T${input.time}`,
-      cancel_url: `${base}/book?offer=${encodeURIComponent(input.offer)}&date=${input.date}&cancelled=${booking.id}`,
+      cancel_url: `${base}/book?offer=${encodeURIComponent(input.offer)}&date=${input.date}&cancelled=${booking.id}&releaseToken=${releaseToken}`,
       billing_address_collection: "required",
       metadata: {
         items: JSON.stringify([{ name: `${offer.name} — ${input.date} ${input.time}`.slice(0, 80), priceId: offer.priceId, qty: 1 }]),

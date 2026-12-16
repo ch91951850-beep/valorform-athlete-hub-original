@@ -1204,6 +1204,7 @@
     "consentLink": "privacy policy"
   },
   "newsletter": {
+    "inactive": "You are unsubscribed. This link cannot restart your newsletter emails.",
     "title": "Newsletter",
     "subscribe": "Subscribe",
     "subscribing": "Subscribing...",

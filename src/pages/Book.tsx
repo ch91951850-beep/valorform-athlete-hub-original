@@ -42,6 +42,7 @@ export default function Book() {
   const offer = findOffer(params.get("offer"));
   const date = DATE_RE.test(params.get("date") || "") && slotsForDay(params.get("date")!).length ? params.get("date")! : "";
   const cancelledParam = params.get("cancelled");
+  const releaseToken = params.get("releaseToken");
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -86,15 +87,15 @@ export default function Book() {
     released.current = true;
     (async () => {
       try {
-        if (UUID_RE.test(cancelledParam)) {
+        if (UUID_RE.test(cancelledParam) && /^[a-f0-9]{64}$/.test(releaseToken || "")) {
           const backend = await loadBackend();
-          await backend.functions.invoke("create-booking", { body: { release: cancelledParam } });
+          await backend.functions.invoke("create-booking", { body: { release: cancelledParam, releaseToken } });
           await queryClient.invalidateQueries({ queryKey: ["booked-slots"] });
         }
       } catch {
         /* the hold runs out by itself */
       } finally {
-        setParam({ cancelled: null });
+        setParam({ cancelled: null, releaseToken: null });
       }
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps

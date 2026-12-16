@@ -1165,6 +1165,7 @@
     "orderSummary": "Bestellübersicht"
   },
   "newsletter": {
+    "inactive": "Du bist abgemeldet. Dieser Link kann deine E-Mails nicht wieder aktivieren.",
     "title": "Newsletter",
     "subscribe": "Abonnieren",
     "subscribing": "Abonnieren...",

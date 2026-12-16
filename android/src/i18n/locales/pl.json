@@ -1128,6 +1128,7 @@
     "orderSummary": "Podsumowanie zamówienia"
   },
   "newsletter": {
+    "inactive": "Subskrypcja została anulowana. Ten link nie może ponownie włączyć newslettera.",
     "title": "Newsletter",
     "subscribe": "Subskrybuj",
     "subscribing": "Subskrybowanie...",

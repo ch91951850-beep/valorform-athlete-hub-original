@@ -1128,6 +1128,7 @@
     "orderSummary": "Besteloverzicht"
   },
   "newsletter": {
+    "inactive": "Je bent afgemeld. Deze link kan je nieuwsbriefmails niet opnieuw activeren.",
     "title": "Nieuwsbrief",
     "subscribe": "Abonneren",
     "subscribing": "Abonneren...",
