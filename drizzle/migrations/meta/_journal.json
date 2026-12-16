@@ -71,6 +71,13 @@
       "when": 1797352060825,
       "tag": "0009_booking_status_awaiting_payment",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797422384520,
+      "tag": "0010_require_backend_created_bookings",
+      "breakpoints": true
     }
   ]
 }

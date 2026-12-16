@@ -101,3 +101,8 @@
 ## Checkout and cart (Dec 16)
 - [x] Payment page opens from the preview (link in a new tab) and the form is kept; quantity buttons in cart and checkout; "View cart" on added-to-cart messages (7 browser checks, simulated payment response).
 - [x] Fix booking render crash; four-language browser checks and 43 targeted tests pass; full development export passes (280 pages + 79 forwarding stubs).
+
+## Selected security fixes (Dec 16, second pass)
+- [x] Scope expired-hold cancellation to the exact requested slot; skip completed or paid checkouts; deploy both function copies.
+- [x] Remove direct customer booking inserts so every appointment is created by the paid booking flow.
+- [x] Withdraw newsletter management-link reads immediately after opt-out; all 534 project tests pass.

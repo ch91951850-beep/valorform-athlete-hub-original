@@ -8,7 +8,12 @@ import { DEFAULT_ORIGIN, resolveAllowedOrigin } from "../../supabase/functions/_
 const id = "11111111-1111-4111-8111-111111111111";
 const secret = "test-only-private-key";
 
-function harness(prefix: string, kind: "create-booking" | "newsletter-manage", options: { user?: string; inactive?: boolean; race?: boolean } = {}) {
+function harness(prefix: string, kind: "create-booking" | "newsletter-manage", options: {
+  user?: string;
+  inactive?: boolean;
+  race?: boolean;
+  expiredHolds?: { id: string; stripe_session_id: string | null }[];
+} = {}) {
   const filters: [string, unknown][] = [];
   const writes: Record<string, unknown>[] = [];
   const sessions: Record<string, unknown>[] = [];
@@ -29,13 +34,14 @@ function harness(prefix: string, kind: "create-booking" | "newsletter-manage", o
         maybeSingle: async () => ({ data: options.race && patch ? null : kind === "newsletter-manage"
           ? { id, email: "subscriber@example.com", topics: ["nutrition"], is_confirmed: false, unsubscribed_at: options.inactive ? "2026-12-01" : null }
           : { id, stripe_session_id: "cs_test" }, error: null }),
-        then: (resolve: (v: unknown) => void) => resolve({ count: count ? 3 : null, error: null }),
+        then: (resolve: (v: unknown) => void) => resolve({ data: options.expiredHolds ?? [], count: count ? 3 : null, error: null }),
       };
       return query;
     },
   };
   class Stripe {
     checkout = { sessions: {
+      retrieve: async () => ({ status: "expired", payment_status: "unpaid" }),
       expire: async () => { expired++; },
       create: async (value: Record<string, unknown>) => { sessions.push(value); return { id: "cs_test", url: "https://checkout.stripe.com/test" }; },
     } };
@@ -48,9 +54,16 @@ function harness(prefix: string, kind: "create-booking" | "newsletter-manage", o
     DEFAULT_ORIGIN, resolveAllowedOrigin, { solo: { priceId: "price_test", sessionType: "football_training", name: "Solo" } }, 35, 31,
     async () => null, {}, signBookingRelease, verifyBookingRelease, { log: () => {}, error: () => {} },
   );
-  return { filters, writes, sessions, get expired() { return expired; }, send: (body: unknown) => handler(new Request("https://example.com/test", {
-    method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer test" }, body: JSON.stringify(body),
-  })) };
+  return {
+    filters,
+    writes,
+    sessions,
+    get expired() { return expired; },
+    get: (token: string) => handler(new Request(`https://example.com/test?token=${token}`)),
+    send: (body: unknown) => handler(new Request("https://example.com/test", {
+      method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer test" }, body: JSON.stringify(body),
+    })),
+  };
 }
 
 for (const prefix of ["supabase/functions", "android/supabase/functions"]) {
@@ -89,8 +102,27 @@ for (const prefix of ["supabase/functions", "android/supabase/functions"]) {
       expect(h.filters).toContainEqual(["user_id", "verified-user"]);
       expect(h.filters.some(([key]) => key === "guest_email")).toBe(false);
     });
+    it("releases expired holds only for the exact requested slot", async () => {
+      const h = harness(prefix, "create-booking", { expiredHolds: [{ id, stripe_session_id: null }] });
+      expect((await h.send(booking)).status).toBe(200);
+      expect(h.filters).toContainEqual(["session_date", booking.date]);
+      expect(h.filters).toContainEqual(["session_time", booking.time]);
+      expect(h.filters).toContainEqual(["paid_at", null]);
+      expect(h.writes[0]).toEqual({ status: "cancelled" });
+    });
+    it("does not cancel any hold when the requested slot has none", async () => {
+      const h = harness(prefix, "create-booking");
+      expect((await h.send(booking)).status).toBe(200);
+      expect(h.writes.some((write) => write.status === "cancelled")).toBe(false);
+    });
   });
   describe(`${prefix} newsletter withdrawal`, () => {
+    it("withdrawn management links reveal no personal details", async () => {
+      const h = harness(prefix, "newsletter-manage", { inactive: true });
+      const response = await h.get(id);
+      expect(response.status).toBe(409);
+      expect(await response.json()).toEqual({ error: "subscription_inactive" });
+    });
     it.each([{ topics: ["nutrition"] }, { confirm: true }])("old links cannot restart messages: %j", async (body) => {
       const h = harness(prefix, "newsletter-manage", { inactive: true });
       expect((await h.send({ token: id, ...body })).status).toBe(409);

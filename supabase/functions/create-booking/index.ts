@@ -95,11 +95,41 @@ Deno.serve(async (req) => {
     } catch { /* treated as a guest */ }
   }
 
-  // Times nobody finished paying for become free again.
-  await admin.from("session_bookings")
-    .update({ status: "cancelled" })
+  const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
+
+  // Expired holds are released only when their exact date and time is requested.
+  // A caller can never cancel unrelated bookings through a global cleanup pass.
+  const holdCutoff = new Date(Date.now() - HOLD_MINUTES * 60_000).toISOString();
+  const { data: expiredHolds, error: expiredError } = await admin.from("session_bookings")
+    .select("id, stripe_session_id")
+    .eq("session_date", input.date)
+    .eq("session_time", input.time)
     .eq("status", "awaiting_payment")
-    .lt("created_at", new Date(Date.now() - HOLD_MINUTES * 60_000).toISOString());
+    .is("paid_at", null)
+    .lt("created_at", holdCutoff);
+  if (expiredError) return reply(500, { error: "unavailable" });
+
+  for (const hold of expiredHolds ?? []) {
+    let closed = !hold.stripe_session_id;
+    if (hold.stripe_session_id) {
+      try {
+        const checkout = await stripe.checkout.sessions.retrieve(hold.stripe_session_id);
+        // A completed payment may still be waiting for its webhook; keep its hold.
+        if (checkout.status === "complete" || checkout.payment_status === "paid") continue;
+        if (checkout.status === "open") await stripe.checkout.sessions.expire(hold.stripe_session_id);
+        closed = true;
+      } catch { /* An unreadable payment page leaves the hold untouched. */ }
+    }
+    if (closed) {
+      await admin.from("session_bookings").update({ status: "cancelled" })
+        .eq("id", hold.id)
+        .eq("session_date", input.date)
+        .eq("session_time", input.time)
+        .eq("status", "awaiting_payment")
+        .is("paid_at", null)
+        .lt("created_at", holdCutoff);
+    }
+  }
 
   // Never query private booking activity by a guest-supplied email address.
   if (userId) {
@@ -133,7 +163,6 @@ Deno.serve(async (req) => {
   }
 
   try {
-    const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
     const origin = resolveAllowedOrigin(req.headers.get("origin")) ?? DEFAULT_ORIGIN;
     const base = `${origin}/${input.language}`;
     const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = [{ price: offer.priceId, quantity: 1 }];

@@ -4,7 +4,7 @@
 - Never log email addresses, tokens or other personal data in edge functions; log template names and ids instead.
 - Functions that email a client take a record id (e.g. `bookingId`) and resolve the recipient server-side; never accept a recipient address from the request.
 - Username sign-in goes through the `login-with-username` function; `get_email_by_username` is not callable from the browser. Why: it leaked account emails.
-- `session_bookings.status` is guarded by the `enforce_booking_status` trigger: clients create `pending` and may only set `cancelled`; confirming is admin/backend only, and an admin is treated as a client on their own booking.
+- Booking status trigger: browser clients may only cancel their own booking; staff/backend confirm; admins are clients on their own bookings.
 - Redirect URLs and CORS origins in checkout/billing functions come from `resolveAllowedOrigin` in `supabase/functions/_shared/allowed-origin.ts`; never use `endsWith`/suffix checks on an Origin. Why: look-alike hosts passed the suffix check.
 - `create-payment` rejects out-of-range quantities instead of clamping; its limits mirror the cart limits in `src/contexts/CartContext.tsx`. Duplicate price lines are merged before the limit, plan-vs-one-time comes from the Stripe price (not the request's `mode`), and `stripe-webhook` takes receipt quantities from Stripe's line items. Why: split lines and a claimed mode bypassed the limits.
 - Private files (receipts, invoices) requested from a browser session are returned as the file itself, never as a signed link; only links the backend emails to the customer are signed and long-lived. Why: a link kept working after an admin's access was removed.
@@ -61,7 +61,7 @@
 - A purchase is recorded only when `checkPaidSession` (`_shared/paid-session.ts`) passes: session complete, payment received, live mode on a live key; delayed methods are recorded on `async_payment_succeeded`. Card checkouts request bank confirmation (3D Secure). Why: a completed checkout is not always a paid one.
 
 ## Booking
-- Only `create-booking` writes bookings (as `awaiting_payment`); the webhook's `confirmPaidBooking` confirms after `checkPaidSession`.
+- Only `create-booking` inserts bookings as `awaiting_payment`; direct browser INSERT is forbidden. Expired-hold cleanup is slot-scoped and skips complete/paid checkouts; the webhook confirms after `checkPaidSession`.
 - Offers: `src/lib/booking.ts` = `_shared/booking-offers.ts`; slots: `slotsForDay` = `validate_booking_slot` trigger.
 - Booking email sender: only `_shared/booking-email-config.ts`.
 

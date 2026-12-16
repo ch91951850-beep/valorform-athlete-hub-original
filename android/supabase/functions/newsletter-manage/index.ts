@@ -49,9 +49,11 @@ Deno.serve(async (req) => {
   if (!sub) return json({ error: "not_found" }, 404);
 
   if (req.method === "GET") {
+    // Withdrawal revokes this management link immediately, including reads.
+    if (sub.unsubscribed_at) return json({ error: "subscription_inactive" }, 409);
     return json({
       email: sub.email, topics: sub.topics ?? [],
-      unsubscribed: !!sub.unsubscribed_at,
+      unsubscribed: false,
       confirmed: !!sub.is_confirmed,
     });
   }
