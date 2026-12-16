@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useCart } from "@/contexts/CartContext";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -50,6 +50,7 @@ const Checkout = () => {
   // With a single location there is nothing to choose, so it is preselected.
   const [location, setLocation] = useState<string>(LOCATION_OPTIONS.length === 1 ? LOCATION_OPTIONS[0].value : "");
   const [paymentLinks, setPaymentLinks] = useState<PaymentLink[]>([]);
+  const cartRevision = useRef(0);
   const [isLoading, setIsLoading] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [touched, setTouched] = useState<Record<keyof FieldErrors, boolean>>({ fullName: false, email: false, phone: false });
@@ -61,8 +62,10 @@ const Checkout = () => {
     saveCheckoutDetails({ fullName, email, phone });
   }, [fullName, email, phone]);
 
-  // A payment link belongs to the cart it was made for.
+  // A payment link belongs to the cart it was made for. The revision also
+  // rejects a response that arrives after the visitor edited the cart.
   useEffect(() => {
+    cartRevision.current += 1;
     setPaymentLinks([]);
   }, [items]);
 
@@ -204,6 +207,7 @@ const Checkout = () => {
       );
     } catch { /* ignore quota errors */ }
 
+    const requestRevision = cartRevision.current;
     try {
       const { data, error } = await supabase.functions.invoke("create-payment", {
         body: { items: stripeItems, customerEmail: validatedEmail, customerName: nameResult.data, customerPhone: phoneResult.data, clientIdempotencyKey: idempotencyKey, inPersonLocation: location },
@@ -217,7 +221,8 @@ const Checkout = () => {
         ? data.urls.filter((u: PaymentLink) => typeof u?.url === "string")
         : data?.url ? [{ url: data.url, mode: "payment" }] : [];
       if (links.length === 0) throw new Error(t("checkout.tryAgain"));
-
+      if (requestRevision !== cartRevision.current) return;
+ 
       if (links.length === 1 && !isFramed()) {
         // Same tab: a new tab opened after waiting for the server is blocked
         // by phones and Safari, which left visitors on a page that did nothing.

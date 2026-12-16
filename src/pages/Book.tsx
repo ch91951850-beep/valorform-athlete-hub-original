@@ -57,6 +57,13 @@ export default function Book() {
     try { return sessionStorage.getItem(NOTES_KEY) || ""; } catch { return ""; }
   });
   const [payLink, setPayLink] = useState("");
+  const bookingRevision = useRef(0);
+  const bookingFingerprint = JSON.stringify([offer?.key, date, time, name, email, phone, notes]);
+  useEffect(() => {
+    // A payment link belongs to the exact booking that created it.
+    bookingRevision.current += 1;
+    setPayLink("");
+  }, [bookingFingerprint]);
   useEffect(() => {
     saveCheckoutDetails({ fullName: name, email, phone });
     try { sessionStorage.setItem(NOTES_KEY, notes); } catch { /* storage unavailable */ }
@@ -133,6 +140,7 @@ export default function Book() {
 
   const pay = useMutation({
     mutationFn: async () => {
+      const requestRevision = bookingRevision.current;
       const backend = await loadBackend();
       const { data, error } = await backend.functions.invoke("create-booking", {
         body: { offer: offer!.key, date, time, name: name.trim(), email: email.trim(), phone: phone.trim(), notes: notes.trim() || undefined, language: lang, website },
@@ -148,11 +156,15 @@ export default function Book() {
         throw new Error(code);
       }
       if (typeof data?.url !== "string") throw new Error("failed");
-      return data.url as string;
+      return { url: data.url as string, requestRevision };
     },
     // Same tab: phones and Safari block a new window after a wait. Inside a
     // frame the payment page cannot load, so the visitor gets a link to tap.
-    onSuccess: (url) => (isFramed() ? setPayLink(url) : window.location.assign(url)),
+    onSuccess: ({ url, requestRevision }) => {
+      if (requestRevision !== bookingRevision.current) return;
+      if (isFramed()) setPayLink(url);
+      else window.location.assign(url);
+    },
     onError: (error: Error) => {
       const code = SERVER_ERRORS.includes(error.message) ? error.message : "failed";
       toast.error(t(`bookPage.errors.${code}`));
@@ -341,8 +353,8 @@ export default function Book() {
                     <Link to="/privacy" className="text-primary underline underline-offset-2">{t("bookPage.consentLink")}</Link>.
                   </p>
                   <PaymentLinkNotice url={payLink} />
-                  <Button type="submit" size="lg" disabled={pay.isPending || pay.isSuccess}>
-                    {pay.isPending || pay.isSuccess ? t("bookPage.submitting") : t("bookPage.submit")}
+                  <Button type="submit" size="lg" disabled={pay.isPending || !!payLink}>
+                    {pay.isPending ? t("bookPage.submitting") : t("bookPage.submit")}
                   </Button>
                 </CardContent>
               </Card>

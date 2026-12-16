@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { AlertCircle, RefreshCcw, MessageSquare, Loader2, RotateCw } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useCart, CartItem } from "@/contexts/CartContext";
 import { supabase } from "@/integrations/supabase/client";
 import { resolveCartPrice } from "@/lib/stripePrices";
@@ -52,10 +52,18 @@ const PaymentFailed = () => {
   const { items, addItem, clearCart } = useCart();
   const [retrying, setRetrying] = useState(false);
   const [payLink, setPayLink] = useState("");
+  const cartRevision = useRef(0);
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
   const reason = params.get("reason") || "card_declined";
   const info = DECLINE_MESSAGES[reason] || DECLINE_MESSAGES.card_declined;
   const emailParam = params.get("email") || "";
+
+  // Editing the cart withdraws the old retry link and supersedes any retry
+  // response that is still on its way back.
+  useEffect(() => {
+    cartRevision.current += 1;
+    setPayLink("");
+  }, [items]);
 
   // Recover the last checkout snapshot — same cart, currency, and resolved Stripe prices.
   useEffect(() => {
@@ -104,6 +112,8 @@ const PaymentFailed = () => {
     const idempotencyKey = snapshot?.idempotencyKey ?? `ck_${crypto.randomUUID()}`;
 
     setRetrying(true);
+    setPayLink("");
+    const requestRevision = cartRevision.current;
     try {
       const { data, error } = await supabase.functions.invoke("create-payment", {
         body: {
@@ -118,6 +128,7 @@ const PaymentFailed = () => {
       if (error) throw error;
       const urls: string[] = data?.urls?.map((u: { url: string }) => u.url) ?? (data?.url ? [data.url] : []);
       if (urls.length === 0) throw new Error("No checkout URL");
+      if (requestRevision !== cartRevision.current) return;
       // Inside a frame the payment page cannot load; offer a link to tap instead.
       if (isFramed()) { setPayLink(urls[0]); return; }
       window.location.assign(urls[0]);
