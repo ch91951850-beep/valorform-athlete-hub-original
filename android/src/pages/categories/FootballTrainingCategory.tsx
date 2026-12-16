@@ -1,3 +1,4 @@
+import { viewCartAction } from "@/lib/cartToast";
 import { KeyServiceLinks } from "@/components/KeyServiceLinks";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
@@ -120,7 +121,7 @@ const FootballTrainingCategory = () => {
       mode: "payment",
       quantity: 1,
     });
-    toast({ title: t("categoryPages.footballTraining.toastAddedTitle"), description: t("categoryPages.footballTraining.toastAddedDescription", { name, duration }) });
+    toast({ action: viewCartAction(t("cart.viewCart")), title: t("categoryPages.footballTraining.toastAddedTitle"), description: t("categoryPages.footballTraining.toastAddedDescription", { name, duration }) });
   };
 
   const renderSessionGrid = (items: { name: string; gbp: number; savingsGbp?: number }[], prefix: string) => (

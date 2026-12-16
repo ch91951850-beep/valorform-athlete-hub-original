@@ -1,3 +1,4 @@
+import { viewCartSonner } from "@/lib/cartToast";
 import { ServiceVisitInfo } from "@/components/ServiceVisitInfo";
 import { SERVICE_PRICES } from "@/lib/stripePrices";
 import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
@@ -40,7 +41,7 @@ const FatAnalysis = () => {
       quantity: 1,
       priceId: SERVICE_PRICES["fat-analysis"],
     });
-    toast.success(t("common.addedToCart"));
+    toast.success(t("common.addedToCart"), viewCartSonner(t("cart.viewCart")));
   };
 
   return (

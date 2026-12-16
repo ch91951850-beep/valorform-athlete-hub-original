@@ -304,7 +304,10 @@
     "payPlan": "Zapłać za plan miesięczny",
     "unmappedTitle": "Nie można kupić: {{items}}",
     "unmappedDesc": "Tych pozycji nie można teraz opłacić online:",
-    "contactSupport": "Skontaktuj się z nami (e-mail jest przygotowany)"
+    "contactSupport": "Skontaktuj się z nami (e-mail jest przygotowany)",
+    "openPaymentTitle": "Twoja strona płatności jest gotowa",
+    "openPaymentDesc": "Otworzy się w nowej karcie. Twoje dane pozostaną tutaj.",
+    "openPaymentButton": "Otwórz stronę płatności"
   },
   "reviews": {
     "title": "Studia Przypadków",
@@ -886,7 +889,8 @@
     "empty": "Twój koszyk jest pusty",
     "quantity": "Ilość",
     "clearCart": "Wyczyść koszyk",
-    "continueToCheckout": "Przejdź do kasy"
+    "continueToCheckout": "Przejdź do kasy",
+    "viewCart": "Zobacz koszyk"
   },
   "dialogs": {
     "selectDuration": "Wybierz preferowany czas trwania:",
@@ -3515,7 +3519,9 @@
     "openChat": "Otwórz czat wsparcia",
     "closeChat": "Zamknij czat",
     "sendMessage": "Wyślij wiadomość",
-    "mainMenu": "Menu główne"
+    "mainMenu": "Menu główne",
+    "decreaseQuantity": "Zmniejsz ilość: {{name}}",
+    "increaseQuantity": "Zwiększ ilość: {{name}}"
   },
   "notFound": {
     "title": "Nie znaleziono strony (404) | Valorform",

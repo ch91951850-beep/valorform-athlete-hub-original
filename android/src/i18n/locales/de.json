@@ -304,7 +304,10 @@
     "payPlan": "Monatsplan bezahlen",
     "unmappedTitle": "Nicht kaufbar: {{items}}",
     "unmappedDesc": "Diese Artikel können im Moment nicht online bezahlt werden:",
-    "contactSupport": "Support kontaktieren (E-Mail ist vorbereitet)"
+    "contactSupport": "Support kontaktieren (E-Mail ist vorbereitet)",
+    "openPaymentTitle": "Deine Zahlungsseite ist bereit",
+    "openPaymentDesc": "Sie öffnet sich in einem neuen Tab. Deine Angaben bleiben hier erhalten.",
+    "openPaymentButton": "Zahlungsseite öffnen"
   },
   "reviews": {
     "title": "Fallstudien",
@@ -886,7 +889,8 @@
     "empty": "Dein Warenkorb ist leer",
     "quantity": "Menge",
     "clearCart": "Warenkorb leeren",
-    "continueToCheckout": "Weiter zur Kasse"
+    "continueToCheckout": "Weiter zur Kasse",
+    "viewCart": "Warenkorb ansehen"
   },
   "dialogs": {
     "selectDuration": "Wähle deine bevorzugte Dauer:",
@@ -3515,7 +3519,9 @@
     "openChat": "Support-Chat öffnen",
     "closeChat": "Chat schließen",
     "sendMessage": "Nachricht senden",
-    "mainMenu": "Hauptmenü"
+    "mainMenu": "Hauptmenü",
+    "decreaseQuantity": "Menge von {{name}} verringern",
+    "increaseQuantity": "Menge von {{name}} erhöhen"
   },
   "notFound": {
     "title": "Seite nicht gefunden (404) | Valorform",

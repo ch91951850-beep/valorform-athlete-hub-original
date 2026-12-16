@@ -1,3 +1,4 @@
+import { viewCartAction } from "@/lib/cartToast";
 import { ServiceVisitInfo } from "@/components/ServiceVisitInfo";
 import { SERVICE_PRICES } from "@/lib/stripePrices";
 import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
@@ -41,6 +42,7 @@ const FullBodyWeight = () => {
       priceId: SERVICE_PRICES["body-weight-test"],
     });
     toast({
+      action: viewCartAction(t("cart.viewCart")),
       title: t("common.addedToCart"),
       description: `${t("services.fullBodyWeight")} ${t("common.hasBeenAdded")}`,
     });

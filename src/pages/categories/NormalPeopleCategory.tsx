@@ -1,3 +1,4 @@
+import { viewCartAction } from "@/lib/cartToast";
 import { ServiceVisitInfo } from "@/components/ServiceVisitInfo";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
@@ -88,6 +89,7 @@ const NormalPeopleCategory = () => {
       quantity: 1,
     });
     toast({
+      action: viewCartAction(t("cart.viewCart")),
       title: t("common.addedToCart"),
       description: `${selectedPlan.name} (${duration}) ${t("common.hasBeenAdded")}`,
     });

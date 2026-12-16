@@ -7,15 +7,26 @@ import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useEffect, useState } from "react";
+import { QuantityStepper } from "@/components/QuantityStepper";
+import { OPEN_CART_EVENT } from "@/lib/cartToast";
 
 export const CartDrawer = () => {
   const { items, removeItem, clearCart, itemCount } = useCart();
   const navigate = useNavigate();
   const { t } = useTranslation();
   const { formatPrice, isLoading } = useCurrencyFormat();
+  const [open, setOpen] = useState(false);
+
+  // "View cart" on an added-to-cart message opens this panel.
+  useEffect(() => {
+    const show = () => setOpen(true);
+    window.addEventListener(OPEN_CART_EVENT, show);
+    return () => window.removeEventListener(OPEN_CART_EVENT, show);
+  }, []);
 
   return (
-    <Sheet>
+    <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
         <Button variant="ghost" size="icon" className="relative text-primary hover:text-primary/80">
           <span className="sr-only">{t("cart.title")}</span>
@@ -44,7 +55,7 @@ export const CartDrawer = () => {
                         {item.packType && (
                           <p className="text-sm text-muted-foreground">{item.packType}</p>
                         )}
-                        <p className="text-sm text-muted-foreground mt-1">{t("cart.quantity")}: {item.quantity}</p>
+                        <QuantityStepper item={item} />
                         <p className="text-lg font-bold text-primary mt-2">
                           {isLoading ? (
                             <Skeleton className="h-6 w-20" />
@@ -72,7 +83,7 @@ export const CartDrawer = () => {
                 </Button>
                 <Button 
                   className="w-full shadow-accent-glow"
-                  onClick={() => navigate('/checkout')}
+                  onClick={() => { setOpen(false); navigate('/checkout'); }}
                 >
                   {t("cart.continueToCheckout")}
                 </Button>

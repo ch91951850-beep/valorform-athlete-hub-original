@@ -1,3 +1,4 @@
+import { viewCartAction } from "@/lib/cartToast";
 import { ServiceVisitInfo } from "@/components/ServiceVisitInfo";
 import { SERVICE_PRICES } from "@/lib/stripePrices";
 import { ServiceKeyFacts, useCoreFaqs } from "@/components/ServiceKeyFacts";
@@ -38,6 +39,7 @@ const LactateTest = () => {
       priceId: SERVICE_PRICES["lactate-test"],
     });
     toast({
+      action: viewCartAction(t("cart.viewCart")),
       title: t("common.addedToCart"),
       description: `${t("services.lactateTest")} ${t("common.hasBeenAdded")}`,
     });

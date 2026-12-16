@@ -1,3 +1,4 @@
+import { clearCheckoutDetails } from "@/lib/paymentRedirect";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
@@ -128,6 +129,7 @@ const PaymentSuccess = () => {
   // comes from the paid order on the server, never from this browser's cart.
   useEffect(() => {
     clearCart();
+    clearCheckoutDetails();
     // Once, on arrival: clearCart is a new function on every render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

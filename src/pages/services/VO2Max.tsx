@@ -1,3 +1,4 @@
+import { viewCartAction } from "@/lib/cartToast";
 import { ServiceVisitInfo } from "@/components/ServiceVisitInfo";
 import { SERVICE_PRICES } from "@/lib/stripePrices";
 import { ServiceKeyFacts, useCoreFaqs } from "@/components/ServiceKeyFacts";
@@ -44,6 +45,7 @@ const VO2Max = () => {
       priceId: SERVICE_PRICES["vo2max-test"],
     });
     toast({
+      action: viewCartAction(t("cart.viewCart")),
       title: t("common.addedToCart"),
       description: `${t("services.vo2Max")} ${t("common.hasBeenAdded")}`,
     });

@@ -1,3 +1,4 @@
+import { viewCartSonner } from "@/lib/cartToast";
 import { ServiceVisitInfo } from "@/components/ServiceVisitInfo";
 import { FootballAmateurLinks } from "@/components/FootballAmateurLinks";
 import { ServiceKeyFacts, useCoreFaqs } from "@/components/ServiceKeyFacts";
@@ -45,7 +46,7 @@ const FootballTraining = () => {
       quantity: 1,
       priceId,
     });
-    toast.success(t("servicePages.footballTraining.addedToCart", { name: sessionType }));
+    toast.success(t("servicePages.footballTraining.addedToCart", { name: sessionType }), viewCartSonner(t("cart.viewCart")));
   };
 
   const handleAddPlanToCart = (packType: string, duration: string, price: string) => {
@@ -64,7 +65,7 @@ const FootballTraining = () => {
       quantity: 1,
       priceId,
     });
-    toast.success(t("servicePages.footballTraining.addedToCart", { name: `${packType} (${duration})` }));
+    toast.success(t("servicePages.footballTraining.addedToCart", { name: `${packType} (${duration})` }), viewCartSonner(t("cart.viewCart")));
   };
 
   const sessionTypes = [

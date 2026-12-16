@@ -1,3 +1,4 @@
+import { viewCartSonner } from "@/lib/cartToast";
 import { ServiceVisitInfo } from "@/components/ServiceVisitInfo";
 import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
 import { Navigation } from "@/components/Navigation";
@@ -35,7 +36,7 @@ const Psychology = () => {
       quantity: 1,
       priceId,
     });
-    toast.success(t("common.addedToCart"));
+    toast.success(t("common.addedToCart"), viewCartSonner(t("cart.viewCart")));
   };
 
   return (

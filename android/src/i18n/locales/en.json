@@ -304,7 +304,10 @@
     "payPlan": "Pay for the monthly plan",
     "unmappedTitle": "Cannot be purchased: {{items}}",
     "unmappedDesc": "These items cannot be paid for online right now:",
-    "contactSupport": "Contact support (email is prepared for you)"
+    "contactSupport": "Contact support (email is prepared for you)",
+    "openPaymentTitle": "Your payment page is ready",
+    "openPaymentDesc": "It opens in a new tab. Your details stay here.",
+    "openPaymentButton": "Open payment page"
   },
   "reviews": {
     "title": "Case Studies",
@@ -886,7 +889,8 @@
     "empty": "Your cart is empty",
     "quantity": "Quantity",
     "clearCart": "Clear Cart",
-    "continueToCheckout": "Continue to Checkout"
+    "continueToCheckout": "Continue to Checkout",
+    "viewCart": "View cart"
   },
   "dialogs": {
     "selectDuration": "Select your preferred duration:",
@@ -3515,7 +3519,9 @@
     "openChat": "Open support chat",
     "closeChat": "Close chat",
     "sendMessage": "Send message",
-    "mainMenu": "Main menu"
+    "mainMenu": "Main menu",
+    "decreaseQuantity": "Decrease quantity of {{name}}",
+    "increaseQuantity": "Increase quantity of {{name}}"
   },
   "notFound": {
     "title": "Page not found (404) | Valorform",

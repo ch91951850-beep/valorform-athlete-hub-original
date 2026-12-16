@@ -1,3 +1,4 @@
+import { viewCartSonner } from "@/lib/cartToast";
 import { ServiceVisitInfo } from "@/components/ServiceVisitInfo";
 import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
 import { Navigation } from "@/components/Navigation";
@@ -40,7 +41,7 @@ const GymTraining = () => {
       quantity: 1,
       priceId,
     });
-    toast.success(`${t("services.gymTraining")} ${packType} (${duration}) ${t("common.hasBeenAdded")}`);
+    toast.success(`${t("services.gymTraining")} ${packType} (${duration}) ${t("common.hasBeenAdded")}`, viewCartSonner(t("cart.viewCart")));
   };
 
   // EUR base prices — Monthly Fitness/Gym Training Plan tiers

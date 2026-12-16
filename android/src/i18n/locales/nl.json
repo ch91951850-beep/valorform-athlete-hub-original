@@ -304,7 +304,10 @@
     "payPlan": "Maandplan betalen",
     "unmappedTitle": "Niet te koop: {{items}}",
     "unmappedDesc": "Deze artikelen kunnen nu niet online worden betaald:",
-    "contactSupport": "Neem contact op (e-mail staat klaar)"
+    "contactSupport": "Neem contact op (e-mail staat klaar)",
+    "openPaymentTitle": "Je betaalpagina staat klaar",
+    "openPaymentDesc": "Deze opent in een nieuw tabblad. Je gegevens blijven hier staan.",
+    "openPaymentButton": "Betaalpagina openen"
   },
   "reviews": {
     "title": "Praktijkvoorbeelden",
@@ -886,7 +889,8 @@
     "empty": "Je winkelwagen is leeg",
     "quantity": "Aantal",
     "clearCart": "Winkelwagen legen",
-    "continueToCheckout": "Doorgaan naar afrekenen"
+    "continueToCheckout": "Doorgaan naar afrekenen",
+    "viewCart": "Winkelwagen bekijken"
   },
   "dialogs": {
     "selectDuration": "Selecteer je voorkeursduur:",
@@ -3515,7 +3519,9 @@
     "openChat": "Supportchat openen",
     "closeChat": "Chat sluiten",
     "sendMessage": "Bericht verzenden",
-    "mainMenu": "Hoofdmenu"
+    "mainMenu": "Hoofdmenu",
+    "decreaseQuantity": "Aantal van {{name}} verlagen",
+    "increaseQuantity": "Aantal van {{name}} verhogen"
   },
   "notFound": {
     "title": "Pagina niet gevonden (404) | Valorform",

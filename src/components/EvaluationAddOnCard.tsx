@@ -1,3 +1,4 @@
+import { viewCartAction } from "@/lib/cartToast";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -29,6 +30,7 @@ export const EvaluationAddOnCard = () => {
       quantity: 1,
     });
     toast({
+      action: viewCartAction(t("cart.viewCart")),
       title: t("common.addedToCart", "Added to cart"),
       description: `${t("evaluationAddOn.title")} (${formatPrice(69)})`,
     });

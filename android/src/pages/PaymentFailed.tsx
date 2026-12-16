@@ -9,6 +9,8 @@ import { useCart, CartItem } from "@/contexts/CartContext";
 import { supabase } from "@/integrations/supabase/client";
 import { resolveCartPrice } from "@/lib/stripePrices";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
+import { isFramed } from "@/lib/paymentRedirect";
 
 const DECLINE_MESSAGES: Record<string, { title: string; body: string }> = {
   card_declined:           { title: "Card was declined",          body: "Your bank declined the charge. Please try a different card or contact your bank." },
@@ -34,6 +36,10 @@ type Snapshot = {
     duration?: string;
   }>;
   email: string;
+  // Sent again on retry so the second attempt is the same order as the first.
+  customerName?: string;
+  customerPhone?: string;
+  inPersonLocation?: string;
   idempotencyKey: string;
   savedAt: number;
 };
@@ -45,6 +51,8 @@ const PaymentFailed = () => {
   const navigate = useNavigate();
   const { items, addItem, clearCart } = useCart();
   const [retrying, setRetrying] = useState(false);
+  const [payLink, setPayLink] = useState("");
+  const { t } = useTranslation();
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
   const reason = params.get("reason") || "card_declined";
   const info = DECLINE_MESSAGES[reason] || DECLINE_MESSAGES.card_declined;
@@ -99,11 +107,20 @@ const PaymentFailed = () => {
     setRetrying(true);
     try {
       const { data, error } = await supabase.functions.invoke("create-payment", {
-        body: { items: stripeItems, customerEmail: email || undefined, clientIdempotencyKey: idempotencyKey },
+        body: {
+          items: stripeItems,
+          customerEmail: email || undefined,
+          customerName: snapshot?.customerName,
+          customerPhone: snapshot?.customerPhone,
+          inPersonLocation: snapshot?.inPersonLocation,
+          clientIdempotencyKey: idempotencyKey,
+        },
       });
       if (error) throw error;
       const urls: string[] = data?.urls?.map((u: { url: string }) => u.url) ?? (data?.url ? [data.url] : []);
       if (urls.length === 0) throw new Error("No checkout URL");
+      // Inside a frame the payment page cannot load; offer a link to tap instead.
+      if (isFramed()) { setPayLink(urls[0]); return; }
       window.location.assign(urls[0]);
       toast.success("Reopening Stripe checkout with the same cart…");
     } catch (e) {
@@ -158,6 +175,16 @@ const PaymentFailed = () => {
                 )}
               </CardContent>
             </Card>
+          )}
+
+          {payLink && (
+            <div className="rounded-lg border border-primary/50 p-4 space-y-3 mb-6" role="status">
+              <p className="font-semibold text-foreground">{t("checkout.openPaymentTitle")}</p>
+              <p className="text-sm text-muted-foreground">{t("checkout.openPaymentDesc")}</p>
+              <Button asChild className="w-full">
+                <a href={payLink} target="_blank" rel="noopener noreferrer">{t("checkout.openPaymentButton")}</a>
+              </Button>
+            </div>
           )}
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

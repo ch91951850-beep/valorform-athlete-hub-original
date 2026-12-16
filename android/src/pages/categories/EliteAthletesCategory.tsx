@@ -1,3 +1,4 @@
+import { viewCartAction } from "@/lib/cartToast";
 import { ServiceVisitInfo } from "@/components/ServiceVisitInfo";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
@@ -131,7 +132,7 @@ const EliteAthletesCategory = () => {
       quantity: 1,
       priceId,
     });
-    toast({ title: t("categoryPages.eliteAthletes.toastAddedTitle"), description: t("categoryPages.eliteAthletes.toastAddedDescription", { name: selectedPlan.name, duration }) });
+    toast({ action: viewCartAction(t("cart.viewCart")), title: t("categoryPages.eliteAthletes.toastAddedTitle"), description: t("categoryPages.eliteAthletes.toastAddedDescription", { name: selectedPlan.name, duration }) });
   };
 
   // Elite pricing data (GBP base) — 1-month tier hidden per request

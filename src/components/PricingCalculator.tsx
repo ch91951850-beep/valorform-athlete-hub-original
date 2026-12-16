@@ -1,3 +1,4 @@
+import { viewCartAction } from "@/lib/cartToast";
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -61,6 +62,7 @@ export const PricingCalculator = () => {
     });
     
     toast({
+      action: viewCartAction(t("cart.viewCart")),
       title: "Added to cart!",
       description: `${numPacks}-Pack for ${durationLabel} has been added to your cart.`,
     });

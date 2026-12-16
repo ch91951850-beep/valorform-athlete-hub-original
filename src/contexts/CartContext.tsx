@@ -19,6 +19,7 @@ interface CartContextType {
   items: CartItem[];
   addItem: (item: CartItem) => void;
   removeItem: (id: string) => void;
+  updateQuantity: (id: string, quantity: number) => void;
   clearCart: () => void;
   itemCount: number;
 }
@@ -28,7 +29,7 @@ const CART_STORAGE_KEY = 'valorform_cart';
 // Keep in sync with the checkout limits in supabase/functions/create-payment.
 const MAX_ONE_TIME_QTY = 10;
 const MAX_SUBSCRIPTION_QTY = 1;
-const maxQtyFor = (item: Pick<CartItem, 'mode'>) =>
+export const maxQtyFor = (item: Pick<CartItem, 'mode'>) =>
   item.mode === 'subscription' ? MAX_SUBSCRIPTION_QTY : MAX_ONE_TIME_QTY;
 const clampQty = (item: CartItem, qty: number) =>
   Math.min(Math.max(1, Math.floor(Number(qty)) || 1), maxQtyFor(item));
@@ -90,6 +91,11 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     setItems(prev => prev.filter(item => item.id !== id));
   };
 
+  // Stays within what checkout accepts: 1 to the limit for that kind of item.
+  const updateQuantity = (id: string, quantity: number) => {
+    setItems(prev => prev.map(item => item.id === id ? { ...item, quantity: clampQty(item, quantity) } : item));
+  };
+
   const clearCart = () => {
     setItems([]);
   };
@@ -97,7 +103,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   const itemCount = items.reduce((total, item) => total + item.quantity, 0);
 
   return (
-    <CartContext.Provider value={{ items, addItem, removeItem, clearCart, itemCount }}>
+    <CartContext.Provider value={{ items, addItem, removeItem, updateQuantity, clearCart, itemCount }}>
       {children}
     </CartContext.Provider>
   );

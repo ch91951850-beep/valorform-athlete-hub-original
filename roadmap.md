@@ -92,8 +92,11 @@
 - Open facts: [DURATION] (lactate test, performance diagnostics, RMR), [RMR_PRICE], [MEMBERSHIPS], [PARKING], [PUBLIC_TRANSPORT]
 
 ## Football checkout repair
-- [ ] Map category-page single sessions and recover older carts on checkout and retry; verify all four session types in the browser.
+- [x] Map category-page single sessions and recover older carts on checkout and retry; verify all four session types in the browser.
 
 ## Selected security findings (Dec 16)
 - [x] Verify and deploy booking release authorization, private account counting, and newsletter withdrawal protection (64 tests; browser checks; deployed cancellation rejects missing/forged proof).
 - [x] Manage only the five selected findings: three fixed, two not applicable; public availability and validated cart quantities preserved.
+
+## Checkout and cart (Dec 16)
+- [x] Payment page opens from the preview (link in a new tab) and the form is kept; quantity buttons in cart and checkout; "View cart" on added-to-cart messages (7 browser checks, simulated payment response).

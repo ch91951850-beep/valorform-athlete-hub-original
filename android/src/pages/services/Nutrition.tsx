@@ -1,3 +1,4 @@
+import { viewCartSonner } from "@/lib/cartToast";
 import { ServiceVisitInfo } from "@/components/ServiceVisitInfo";
 import { ServicePageSEO, ServiceAvailabilityBadges } from "@/components/ServicePageSEO";
 import { Navigation } from "@/components/Navigation";
@@ -39,7 +40,7 @@ const Nutrition = () => {
       quantity: 1,
       priceId,
     });
-    toast.success(`${t("services.nutrition")} ${packType} (${duration}) ${t("common.hasBeenAdded")}`);
+    toast.success(`${t("services.nutrition")} ${packType} (${duration}) ${t("common.hasBeenAdded")}`, viewCartSonner(t("cart.viewCart")));
   };
 
   // EUR base prices — Monthly Nutrition Coaching tiers

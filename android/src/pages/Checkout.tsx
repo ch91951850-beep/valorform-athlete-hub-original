@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useCart } from "@/contexts/CartContext";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -19,6 +19,8 @@ import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { MapPin, Globe } from "lucide-react";
+import { QuantityStepper } from "@/components/QuantityStepper";
+import { isFramed, loadCheckoutDetails, saveCheckoutDetails } from "@/lib/paymentRedirect";
 
 const LOCATION_OPTIONS = [
   { value: "munich", labelKey: "checkout.locationMunich" },
@@ -40,9 +42,11 @@ type PaymentLink = { url: string; mode: "payment" | "subscription" };
 const Checkout = () => {
   const { t } = useTranslation();
   const { items, clearCart, removeItem } = useCart();
-  const [email, setEmail] = useState("");
-  const [fullName, setFullName] = useState("");
-  const [phone, setPhone] = useState("");
+  // Details survive leaving for the payment page and coming back.
+  const [saved] = useState(loadCheckoutDetails);
+  const [email, setEmail] = useState(saved.email);
+  const [fullName, setFullName] = useState(saved.fullName);
+  const [phone, setPhone] = useState(saved.phone);
   // With a single location there is nothing to choose, so it is preselected.
   const [location, setLocation] = useState<string>(LOCATION_OPTIONS.length === 1 ? LOCATION_OPTIONS[0].value : "");
   const [paymentLinks, setPaymentLinks] = useState<PaymentLink[]>([]);
@@ -52,6 +56,15 @@ const Checkout = () => {
   const { toast } = useToast();
   const navigate = useNavigate();
   const { formatPrice, isLoading: isLoadingRates } = useCurrencyFormat();
+
+  useEffect(() => {
+    saveCheckoutDetails({ fullName, email, phone });
+  }, [fullName, email, phone]);
+
+  // A payment link belongs to the cart it was made for.
+  useEffect(() => {
+    setPaymentLinks([]);
+  }, [items]);
 
   const validateField = (field: keyof FieldErrors, value: string): string | undefined => {
     if (field === "email") {
@@ -182,6 +195,9 @@ const Checkout = () => {
           items,
           stripeItems,
           email: validatedEmail,
+          customerName: nameResult.data,
+          customerPhone: phoneResult.data,
+          inPersonLocation: location,
           idempotencyKey,
           savedAt: Date.now(),
         })
@@ -202,7 +218,7 @@ const Checkout = () => {
         : data?.url ? [{ url: data.url, mode: "payment" }] : [];
       if (links.length === 0) throw new Error(t("checkout.tryAgain"));
 
-      if (links.length === 1) {
+      if (links.length === 1 && !isFramed()) {
         // Same tab: a new tab opened after waiting for the server is blocked
         // by phones and Safari, which left visitors on a page that did nothing.
         toast({ title: t("checkout.redirecting") });
@@ -210,10 +226,13 @@ const Checkout = () => {
         return;
       }
 
-      // A cart with single sessions and a monthly plan needs two payments.
-      // Each one is a link the visitor taps, which no browser blocks.
+      // A cart with single sessions and a monthly plan needs two payments, and
+      // inside a frame the payment page cannot load at all. Either way each
+      // payment is a link the visitor taps, which no browser blocks.
       setPaymentLinks(links);
-      toast({ title: t("checkout.twoPaymentsTitle"), description: t("checkout.twoPaymentsDesc") });
+      toast(links.length > 1
+        ? { title: t("checkout.twoPaymentsTitle"), description: t("checkout.twoPaymentsDesc") }
+        : { title: t("checkout.openPaymentTitle"), description: t("checkout.openPaymentDesc") });
     } catch (error) {
       console.error("Checkout error:", error instanceof Error ? error.name : "unknown");
       toast({
@@ -286,6 +305,7 @@ const Checkout = () => {
                               formatPrice(item.price)
                             )}
                           </div>
+                          <QuantityStepper item={item} />
                         </div>
                         <Button
                           variant="ghost"
@@ -457,14 +477,16 @@ const Checkout = () => {
                     </p>
                   </div>
 
-                  {paymentLinks.length > 1 && (
+                  {paymentLinks.length > 0 && (
                     <div className="rounded-lg border border-primary/50 p-4 space-y-3" role="status">
-                      <p className="font-semibold text-foreground">{t("checkout.twoPaymentsTitle")}</p>
-                      <p className="text-sm text-muted-foreground">{t("checkout.twoPaymentsDesc")}</p>
+                      <p className="font-semibold text-foreground">{t(paymentLinks.length > 1 ? "checkout.twoPaymentsTitle" : "checkout.openPaymentTitle")}</p>
+                      <p className="text-sm text-muted-foreground">{t(paymentLinks.length > 1 ? "checkout.twoPaymentsDesc" : "checkout.openPaymentDesc")}</p>
                       {paymentLinks.map((link, idx) => (
                         <Button key={link.url} asChild variant={idx === 0 ? "default" : "outline"} className="w-full">
                           <a href={link.url} target="_blank" rel="noopener noreferrer">
-                            {idx + 1}. {link.mode === "subscription" ? t("checkout.payPlan") : t("checkout.paySessions")}
+                            {paymentLinks.length === 1
+                              ? t("checkout.openPaymentButton")
+                              : `${idx + 1}. ${link.mode === "subscription" ? t("checkout.payPlan") : t("checkout.paySessions")}`}
                           </a>
                         </Button>
                       ))}
@@ -475,7 +497,7 @@ const Checkout = () => {
                     onClick={handleCheckout} 
                     className="w-full shadow-accent-glow"
                     size="lg"
-                    disabled={isLoading || paymentLinks.length > 1}
+                    disabled={isLoading || paymentLinks.length > 0}
                   >
                     {isLoading ? (
                       <>

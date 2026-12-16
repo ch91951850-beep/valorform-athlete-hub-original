@@ -1,3 +1,4 @@
+import { viewCartAction } from "@/lib/cartToast";
 import {
   Dialog,
   DialogContent,
@@ -62,6 +63,7 @@ export const PlanDetailsDialog = ({ open, onOpenChange, plan }: PlanDetailsDialo
     }, 5000);
     
     toast({
+      action: viewCartAction(t("cart.viewCart")),
       title: t("common.addedToCart"),
       description: `${plan.name} ${t("common.hasBeenAdded")}`,
       duration: 5000,
