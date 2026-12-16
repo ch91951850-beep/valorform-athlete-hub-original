@@ -1,3 +1,5 @@
+import { PaymentLinkNotice } from "@/components/PaymentLinkNotice";
+import { isFramed } from "@/lib/paymentRedirect";
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -33,6 +35,7 @@ export const MyPaymentFailures = () => {
   const [loading, setLoading] = useState(true);
   const [retrying, setRetrying] = useState<string | null>(null);
   const [openingPortal, setOpeningPortal] = useState(false);
+  const [portalLink, setPortalLink] = useState("");
 
   useEffect(() => {
     if (!user?.email) return;
@@ -58,7 +61,9 @@ export const MyPaymentFailures = () => {
         body: { flow, subscriptionId, returnUrl: `${window.location.origin}/dashboard` },
       });
       if (error) throw error;
-      if (data?.url) window.location.href = data.url;
+      // Inside a frame the billing page cannot load; offer a link to tap.
+      if (data?.url && isFramed()) setPortalLink(data.url);
+      else if (data?.url) window.location.href = data.url;
       else throw new Error("No portal URL returned");
     } catch (e) {
       console.error(e);
@@ -103,6 +108,7 @@ export const MyPaymentFailures = () => {
         </CardTitle>
       </CardHeader>
       <CardContent>
+        <PaymentLinkNotice url={portalLink} kind="billing" />
         {rows.length === 0 ? (
           <div className="text-sm text-muted-foreground space-y-3">
             <p>No failed charges on your account. You're all set.</p>

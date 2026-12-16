@@ -9,7 +9,7 @@ import { useCart, CartItem } from "@/contexts/CartContext";
 import { supabase } from "@/integrations/supabase/client";
 import { resolveCartPrice } from "@/lib/stripePrices";
 import { toast } from "sonner";
-import { useTranslation } from "react-i18next";
+import { PaymentLinkNotice } from "@/components/PaymentLinkNotice";
 import { isFramed } from "@/lib/paymentRedirect";
 
 const DECLINE_MESSAGES: Record<string, { title: string; body: string }> = {
@@ -52,7 +52,6 @@ const PaymentFailed = () => {
   const { items, addItem, clearCart } = useCart();
   const [retrying, setRetrying] = useState(false);
   const [payLink, setPayLink] = useState("");
-  const { t } = useTranslation();
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
   const reason = params.get("reason") || "card_declined";
   const info = DECLINE_MESSAGES[reason] || DECLINE_MESSAGES.card_declined;
@@ -177,15 +176,7 @@ const PaymentFailed = () => {
             </Card>
           )}
 
-          {payLink && (
-            <div className="rounded-lg border border-primary/50 p-4 space-y-3 mb-6" role="status">
-              <p className="font-semibold text-foreground">{t("checkout.openPaymentTitle")}</p>
-              <p className="text-sm text-muted-foreground">{t("checkout.openPaymentDesc")}</p>
-              <Button asChild className="w-full">
-                <a href={payLink} target="_blank" rel="noopener noreferrer">{t("checkout.openPaymentButton")}</a>
-              </Button>
-            </div>
-          )}
+          <PaymentLinkNotice url={payLink} />
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button onClick={retry} size="lg" disabled={retrying || !canRetry} className="shadow-accent-glow">

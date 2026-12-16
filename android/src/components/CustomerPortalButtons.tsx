@@ -1,3 +1,5 @@
+import { PaymentLinkNotice } from "@/components/PaymentLinkNotice";
+import { isFramed } from "@/lib/paymentRedirect";
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -21,6 +23,7 @@ export const CustomerPortalButtons = () => {
   const { user } = useUserProfile();
   const [subs, setSubs] = useState<Sub[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
+  const [portalLink, setPortalLink] = useState("");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   useEffect(() => {
@@ -53,7 +56,10 @@ export const CustomerPortalButtons = () => {
       });
       if (error) throw error;
       if (data?.error) throw new Error(data.error);
-      if (data?.url) {
+      if (data?.url && isFramed()) {
+        // Inside a frame the billing page cannot load; offer a link to tap.
+        setPortalLink(data.url);
+      } else if (data?.url) {
         toast.success("Opening Stripe billing portal…");
         window.location.href = data.url;
       } else throw new Error("No portal URL returned");
@@ -84,6 +90,7 @@ export const CustomerPortalButtons = () => {
             <AlertDescription className="text-xs">{errorMsg}</AlertDescription>
           </Alert>
         )}
+        <PaymentLinkNotice url={portalLink} kind="billing" />
         {isBusy && (
           <Alert>
             <Loader2 className="h-4 w-4 animate-spin" />

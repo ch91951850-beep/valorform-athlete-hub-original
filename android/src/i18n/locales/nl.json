@@ -307,7 +307,10 @@
     "contactSupport": "Neem contact op (e-mail staat klaar)",
     "openPaymentTitle": "Je betaalpagina staat klaar",
     "openPaymentDesc": "Deze opent in een nieuw tabblad. Je gegevens blijven hier staan.",
-    "openPaymentButton": "Betaalpagina openen"
+    "openPaymentButton": "Betaalpagina openen",
+    "openBillingTitle": "Je facturatiepagina staat klaar",
+    "openBillingDesc": "Deze opent in een nieuw tabblad.",
+    "openBillingButton": "Facturatiepagina openen"
   },
   "reviews": {
     "title": "Praktijkvoorbeelden",

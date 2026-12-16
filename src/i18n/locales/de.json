@@ -307,7 +307,10 @@
     "contactSupport": "Support kontaktieren (E-Mail ist vorbereitet)",
     "openPaymentTitle": "Deine Zahlungsseite ist bereit",
     "openPaymentDesc": "Sie öffnet sich in einem neuen Tab. Deine Angaben bleiben hier erhalten.",
-    "openPaymentButton": "Zahlungsseite öffnen"
+    "openPaymentButton": "Zahlungsseite öffnen",
+    "openBillingTitle": "Deine Abrechnungsseite ist bereit",
+    "openBillingDesc": "Sie öffnet sich in einem neuen Tab.",
+    "openBillingButton": "Abrechnungsseite öffnen"
   },
   "reviews": {
     "title": "Fallstudien",

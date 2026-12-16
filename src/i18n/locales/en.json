@@ -307,7 +307,10 @@
     "contactSupport": "Contact support (email is prepared for you)",
     "openPaymentTitle": "Your payment page is ready",
     "openPaymentDesc": "It opens in a new tab. Your details stay here.",
-    "openPaymentButton": "Open payment page"
+    "openPaymentButton": "Open payment page",
+    "openBillingTitle": "Your billing page is ready",
+    "openBillingDesc": "It opens in a new tab.",
+    "openBillingButton": "Open billing page"
   },
   "reviews": {
     "title": "Case Studies",

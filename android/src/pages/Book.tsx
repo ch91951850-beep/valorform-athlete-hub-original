@@ -5,6 +5,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
 import { de, enGB, nl, pl } from "date-fns/locale";
 import { toast } from "sonner";
+import { PaymentLinkNotice } from "@/components/PaymentLinkNotice";
+import { isFramed, loadCheckoutDetails, saveCheckoutDetails } from "@/lib/paymentRedirect";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
@@ -31,6 +33,8 @@ const SERVER_ERRORS = ["slot_taken", "slot_invalid", "too_many"];
 type FieldErrors = Partial<Record<"name" | "email" | "phone", string>>;
 
 /** Online booking: service, day, time, contact details, then the payment page. The time is reserved once the payment arrived. */
+const NOTES_KEY = "valorform:bookingNotes";
+
 export default function Book() {
   const { t, i18n } = useTranslation();
   const lang = (i18n.language || "en").slice(0, 2) as keyof typeof CALENDAR_LOCALES;
@@ -44,10 +48,19 @@ export default function Book() {
   const cancelledParam = params.get("cancelled");
   const releaseToken = params.get("releaseToken");
 
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [notes, setNotes] = useState("");
+  // Details survive leaving for the payment page and coming back (this tab only).
+  const [saved] = useState(loadCheckoutDetails);
+  const [name, setName] = useState(saved.fullName);
+  const [email, setEmail] = useState(saved.email);
+  const [phone, setPhone] = useState(saved.phone);
+  const [notes, setNotes] = useState(() => {
+    try { return sessionStorage.getItem(NOTES_KEY) || ""; } catch { return ""; }
+  });
+  const [payLink, setPayLink] = useState("");
+  useEffect(() => {
+    saveCheckoutDetails({ fullName: name, email, phone });
+    try { sessionStorage.setItem(NOTES_KEY, notes); } catch { /* storage unavailable */ }
+  }, [name, email, phone, notes]);
   const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [showCancelled] = useState(!!cancelledParam);
@@ -137,8 +150,9 @@ export default function Book() {
       if (typeof data?.url !== "string") throw new Error("failed");
       return data.url as string;
     },
-    // Same tab: phones and Safari block a new window after a wait.
-    onSuccess: (url) => window.location.assign(url),
+    // Same tab: phones and Safari block a new window after a wait. Inside a
+    // frame the payment page cannot load, so the visitor gets a link to tap.
+    onSuccess: (url) => (isFramed() ? setPayLink(url) : window.location.assign(url)),
     onError: (error: Error) => {
       const code = SERVER_ERRORS.includes(error.message) ? error.message : "failed";
       toast.error(t(`bookPage.errors.${code}`));
@@ -326,6 +340,7 @@ export default function Book() {
                     {t("bookPage.consentBefore")}{" "}
                     <Link to="/privacy" className="text-primary underline underline-offset-2">{t("bookPage.consentLink")}</Link>.
                   </p>
+                  <PaymentLinkNotice url={payLink} />
                   <Button type="submit" size="lg" disabled={pay.isPending || pay.isSuccess}>
                     {pay.isPending || pay.isSuccess ? t("bookPage.submitting") : t("bookPage.submit")}
                   </Button>

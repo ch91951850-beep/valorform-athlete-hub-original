@@ -307,7 +307,10 @@
     "contactSupport": "Skontaktuj się z nami (e-mail jest przygotowany)",
     "openPaymentTitle": "Twoja strona płatności jest gotowa",
     "openPaymentDesc": "Otworzy się w nowej karcie. Twoje dane pozostaną tutaj.",
-    "openPaymentButton": "Otwórz stronę płatności"
+    "openPaymentButton": "Otwórz stronę płatności",
+    "openBillingTitle": "Twoja strona rozliczeń jest gotowa",
+    "openBillingDesc": "Otworzy się w nowej karcie.",
+    "openBillingButton": "Otwórz stronę rozliczeń"
   },
   "reviews": {
     "title": "Studia Przypadków",
