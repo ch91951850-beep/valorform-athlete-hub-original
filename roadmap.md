@@ -100,4 +100,4 @@
 
 ## Checkout and cart (Dec 16)
 - [x] Payment page opens from the preview (link in a new tab) and the form is kept; quantity buttons in cart and checkout; "View cart" on added-to-cart messages (7 browser checks, simulated payment response).
-- [ ] Fix booking render crash and verify the complete development page export.
+- [x] Fix booking render crash; four-language browser checks and 43 targeted tests pass; full development export passes (280 pages + 79 forwarding stubs).
