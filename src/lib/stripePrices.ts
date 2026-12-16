@@ -170,6 +170,32 @@ export function resolvePlan(
   return priceId ? { priceId, mode: "subscription", monthsCount: months } : null;
 }
 
+/** Resolve saved and newly-added cart items consistently on checkout and retry. */
+export function resolveCartPrice(item: {
+  id: string;
+  category: string;
+  packType?: string;
+  duration?: string;
+  priceId?: string;
+  mode?: BillingMode;
+  monthsCount?: number;
+}): PlanResolution | null {
+  if (item.priceId) {
+    return { priceId: item.priceId, mode: item.mode || "payment", monthsCount: item.monthsCount };
+  }
+  const resolved = resolvePlan(item.category, item.packType || "", item.duration || "");
+  if (resolved?.priceId) return resolved;
+  if (SERVICE_PRICES[item.id]) return { priceId: SERVICE_PRICES[item.id], mode: "payment" };
+
+  // Older category-page carts omitted packType. Recover only recognized single
+  // sessions, never map a discounted multi-session pack to a single-session price.
+  if (item.category === "football" && /^(1 session|single session)$/i.test(item.duration || "")) {
+    const match = /^football-(?:session-)?(solo|dual(?:-force)?|(?:elite-)?trio|striker(?:-special)?)(?:-|$)/i.exec(item.id);
+    if (match) return resolveFootballSession(match[1]);
+  }
+  return null;
+}
+
 // Back-compat: returns just the price ID
 export function getStripePriceId(category: string, packType: string, duration: string): string | null {
   return resolvePlan(category, packType, duration)?.priceId ?? null;

@@ -15,6 +15,7 @@ import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
 import { SEO } from "@/components/SEO";
 import { EvaluationAddOnCard } from "@/components/EvaluationAddOnCard";
 import { SeoLongform } from "@/components/SeoLongform";
+import { getFootballSessionPriceId } from "@/lib/stripePrices";
 
 interface PlanConfig {
   name: string;
@@ -114,6 +115,9 @@ const FootballTrainingCategory = () => {
       price: price,
       duration: duration,
       category: "football",
+      packType: duration === "1 Session" ? name : undefined,
+      priceId: duration === "1 Session" ? getFootballSessionPriceId(name, duration) || undefined : undefined,
+      mode: "payment",
       quantity: 1,
     });
     toast({ title: t("categoryPages.footballTraining.toastAddedTitle"), description: t("categoryPages.footballTraining.toastAddedDescription", { name, duration }) });
@@ -130,7 +134,7 @@ const FootballTrainingCategory = () => {
           )}
           {!item.savingsGbp && item.name === "1 Session" && <p className="text-xs text-muted-foreground mb-3">{t("categories.footballTraining.perHour")}</p>}
           {!item.savingsGbp && item.name !== "1 Session" && <p className="mb-3"></p>}
-          <Button size="sm" className="w-full" onClick={() => handleAddToCart(`${prefix} ${item.name}`, item.name, `£${item.gbp}`)}>
+          <Button size="sm" className="w-full" onClick={() => handleAddToCart(`${prefix} ${item.name}`, item.name, `${item.gbp} €`)}>
             {t("common.addToCart")}
           </Button>
         </div>

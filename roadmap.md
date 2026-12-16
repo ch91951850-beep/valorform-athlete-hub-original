@@ -90,3 +90,6 @@
 - [x] 5 Breadcrumb data on every subpage, one business entity (verified in export)
 - [ ] Optional guides (sports psychology routine, football decision drills): need the coach's input
 - Open facts: [DURATION] (lactate test, performance diagnostics, RMR), [RMR_PRICE], [MEMBERSHIPS], [PARKING], [PUBLIC_TRANSPORT]
+
+## Football checkout repair
+- [ ] Map category-page single sessions and recover older carts on checkout and retry; verify all four session types in the browser.

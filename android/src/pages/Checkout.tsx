@@ -11,7 +11,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Loader2, CreditCard, Trash2 } from "lucide-react";
-import { getStripePriceId, normalizeDuration, normalizePackType, resolvePlan, SERVICE_PRICES } from "@/lib/stripePrices";
+import { resolveCartPrice } from "@/lib/stripePrices";
 import { isComingSoonId } from "@/lib/comingSoon";
 import { z } from "zod";
 import { useTranslation } from "react-i18next";
@@ -121,20 +121,7 @@ const Checkout = () => {
 
 
     const stripeItems = items.map(item => {
-      // 1. Already resolved on cart-add
-      let resolved = (item.priceId && item.mode)
-        ? { priceId: item.priceId, mode: item.mode, monthsCount: item.monthsCount }
-        : resolvePlan(item.category, item.packType || "", item.duration || "");
-
-      // 2. Fallback: known service id (e.g. "psychology-session", "vo2max-test")
-      if (!resolved?.priceId && SERVICE_PRICES[item.id]) {
-        resolved = { priceId: SERVICE_PRICES[item.id], mode: "payment" };
-      }
-
-      // 3. Fallback: an explicit priceId on the cart item without mode
-      if (!resolved?.priceId && item.priceId) {
-        resolved = { priceId: item.priceId, mode: item.mode || "payment", monthsCount: item.monthsCount };
-      }
+      const resolved = resolveCartPrice(item);
 
       return {
         priceId: resolved?.priceId || "",

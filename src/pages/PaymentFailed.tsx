@@ -7,7 +7,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useCart, CartItem } from "@/contexts/CartContext";
 import { supabase } from "@/integrations/supabase/client";
-import { resolvePlan } from "@/lib/stripePrices";
+import { resolveCartPrice } from "@/lib/stripePrices";
 import { toast } from "sonner";
 
 const DECLINE_MESSAGES: Record<string, { title: string; body: string }> = {
@@ -75,7 +75,7 @@ const PaymentFailed = () => {
     // Prefer the snapshot — it locks in the exact resolved priceId / mode / currency
     // so there is no re-pricing mismatch between attempts.
     const stripeItems = snapshot?.stripeItems ?? items.map(i => {
-      const r = resolvePlan(i.category, i.packType || "", i.duration || "");
+      const r = resolveCartPrice(i);
       return {
         priceId: r?.priceId || i.priceId || "",
         mode: r?.mode || i.mode || "payment" as const,
@@ -104,7 +104,7 @@ const PaymentFailed = () => {
       if (error) throw error;
       const urls: string[] = data?.urls?.map((u: { url: string }) => u.url) ?? (data?.url ? [data.url] : []);
       if (urls.length === 0) throw new Error("No checkout URL");
-      urls.forEach((url, idx) => setTimeout(() => window.open(url, "_blank"), idx * 300));
+      window.location.assign(urls[0]);
       toast.success("Reopening Stripe checkout with the same cart…");
     } catch (e) {
       console.error(e);
