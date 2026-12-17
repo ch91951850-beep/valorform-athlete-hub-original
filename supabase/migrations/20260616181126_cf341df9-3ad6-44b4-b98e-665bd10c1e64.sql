@@ -1,32 +1,8 @@
 
--- 1. Realtime.messages RLS — scope subscriptions to per-user topics
-ALTER TABLE IF EXISTS realtime.messages ENABLE ROW LEVEL SECURITY;
+-- Supabase owns realtime.messages and project migrations cannot manage its
+-- policies. RLS is already enabled there; no client policies are added here.
 
-DROP POLICY IF EXISTS "valorform_realtime_user_topic_select" ON realtime.messages;
-DROP POLICY IF EXISTS "valorform_realtime_user_topic_insert" ON realtime.messages;
-DROP POLICY IF EXISTS "valorform_realtime_admin_all" ON realtime.messages;
-
--- Authenticated users may only read/subscribe to topics scoped to their own uid
-CREATE POLICY "valorform_realtime_user_topic_select"
-  ON realtime.messages FOR SELECT TO authenticated
-  USING (
-    (realtime.topic() = ('purchases:' || auth.uid()::text))
-    OR (realtime.topic() LIKE ('purchases:' || auth.uid()::text || ':%'))
-    OR (realtime.topic() = ('user:' || auth.uid()::text))
-    OR public.has_role(auth.uid(), 'admin')
-  );
-
--- Only the same user (or admins) may broadcast to their own user-scoped topics
-CREATE POLICY "valorform_realtime_user_topic_insert"
-  ON realtime.messages FOR INSERT TO authenticated
-  WITH CHECK (
-    (realtime.topic() = ('purchases:' || auth.uid()::text))
-    OR (realtime.topic() LIKE ('purchases:' || auth.uid()::text || ':%'))
-    OR (realtime.topic() = ('user:' || auth.uid()::text))
-    OR public.has_role(auth.uid(), 'admin')
-  );
-
--- 2. Plan-switch smoke-test audit log
+-- Plan-switch smoke-test audit log
 CREATE TABLE IF NOT EXISTS public.plan_switch_smoke_log (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   admin_user_id uuid REFERENCES auth.users(id) ON DELETE SET NULL,
