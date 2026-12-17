@@ -86,11 +86,6 @@ export default function Contact() {
           <section className="mt-8">
             <h2 className="text-2xl font-bold text-foreground mb-3">{t("contactPage.directionsTitle")}</h2>
             <p className="text-muted-foreground leading-relaxed mb-3">{t("contactPage.directionsText")}</p>
-            {/* Owner still has to supply these facts; the export reports the open placeholders. */}
-            <ul className="list-disc pl-5 text-muted-foreground leading-relaxed space-y-1">
-              <li><strong className="text-foreground">{t("contactPage.parkingLabel")}:</strong> [PARKING]</li>
-              <li><strong className="text-foreground">{t("contactPage.transportLabel")}:</strong> [PUBLIC_TRANSPORT]</li>
-            </ul>
           </section>
 
           <section className="mt-8">

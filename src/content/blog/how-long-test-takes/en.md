@@ -13,8 +13,8 @@ A VO2 max test at Valorform takes 45 to 60 minutes, the Performance Assessment 6
 
 - **VO2 max test:** 45 to 60 minutes
 - **Performance Assessment:** 60 minutes
-- **Lactate threshold test:** [DURATION]
-- **Performance diagnostics:** [DURATION]
+- **Lactate threshold test:** Confirm the appointment length when booking.
+- **Performance diagnostics:** Confirm the appointment length when booking.
 - **Football individual coaching:** 45 minutes per session
 
 Allow extra time for travel and changing. Appointments are available Monday to Friday between 07:00 and 21:00 and Saturday between 08:00 and 16:00, always by arrangement.

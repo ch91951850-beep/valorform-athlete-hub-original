@@ -23,7 +23,7 @@ The same prices appear in the [price overview](/view-plans) and on each service 
 
 ## What the €349 performance diagnostics deliver
 
-Performance diagnostics are our most comprehensive offer. They consist of scientific tests and end with a strengths and weaknesses profile and clear priorities for your training. So you do not just learn a number; you learn what is holding you back most right now and what to work on first. Length of the appointment: [DURATION]. The exact procedure is on the [performance diagnostics Munich](/services/performance-diagnostic) page.
+Performance diagnostics are our most comprehensive offer. They consist of scientific tests and end with a strengths and weaknesses profile and clear priorities for your training. So you do not just learn a number; you learn what is holding you back most right now and what to work on first. Confirm the appointment length when booking. The exact procedure is on the [performance diagnostics Munich](/services/performance-diagnostic) page.
 
 ## Which level answers which question?
 

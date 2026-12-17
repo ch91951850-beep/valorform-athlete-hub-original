@@ -13,8 +13,8 @@ Test VO2max w Valorform trwa od 45 do 60 minut, a Performance Assessment 60 minu
 
 - **Test VO2max:** 45 do 60 minut
 - **Performance Assessment:** 60 minut
-- **Test mleczanowy:** [DURATION]
-- **Diagnostyka wydolności:** [DURATION]
+- **Test mleczanowy:** Czas potwierdzimy podczas rezerwacji.
+- **Diagnostyka wydolności:** Czas potwierdzimy podczas rezerwacji.
 - **Indywidualny trening piłkarski:** 45 minut na sesję
 
 Dolicz czas na dojazd i przebranie się. Wizyty odbywają się od poniedziałku do piątku między 07:00 a 21:00 oraz w soboty między 08:00 a 16:00, zawsze po umówieniu terminu.

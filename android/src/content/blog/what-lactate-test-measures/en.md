@@ -45,7 +45,7 @@ The lactate test does not determine your maximal oxygen uptake. For that there i
 
 ## The lactate test at Valorform
 
-The [lactate threshold test Munich](/services/lactate-test) costs €129. It includes the step test with lactate sampling, the determination of the aerobic and anaerobic threshold and your personal training zones. Length of the appointment: [DURATION]. Together with the VO2 max test it costs €229. Coach Philip Owczarek leads the test in person and explains the curve to you.
+The [lactate threshold test Munich](/services/lactate-test) costs €129. It includes the step test with lactate sampling, the determination of the aerobic and anaerobic threshold and your personal training zones. Confirm the appointment length when booking. Together with the VO2 max test it costs €229. Coach Philip Owczarek leads the test in person and explains the curve to you.
 
 We test at Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, on the eastern edge of Munich, by appointment only. Request your appointment through the [contact page](/contact); all prices are in the [price overview](/view-plans).
 

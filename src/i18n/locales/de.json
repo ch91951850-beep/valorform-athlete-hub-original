@@ -3388,9 +3388,7 @@
     "servicesTitle": "Leistungen an diesem Standort",
     "servicesText": "Alle Tests und Trainingseinheiten finden nach Terminvereinbarung statt. Wähle eine Leistung, um Ablauf, Zielgruppe und Preis zu sehen.",
     "directionsTitle": "Anfahrt",
-    "directionsText": "Die Adresse lautet Adalbert-Stifter-Str. 13 in Haar-Ottendichl, am östlichen Stadtrand von München nahe Trudering und Riem. Über den Routen-Link oben bekommst du die Anfahrt von deinem Standort.",
-    "parkingLabel": "Parken",
-    "transportLabel": "Öffentliche Verkehrsmittel"
+    "directionsText": "Die Adresse lautet Adalbert-Stifter-Str. 13 in Haar-Ottendichl, am östlichen Stadtrand von München nahe Trudering und Riem. Über den Routen-Link oben bekommst du die Anfahrt von deinem Standort."
   },
   "footballPages": {
     "linksTitle": "Fußball für erwachsene Amateurspieler",
@@ -3663,8 +3661,6 @@
     },
     "experienceHeading": "Erfahrung",
     "experienceText": "3 Jahre Erfahrung als Coach.",
-    "membershipsHeading": "Mitgliedschaften",
-    "membershipsText": "[MEMBERSHIPS]",
     "howHeading": "So arbeiten wir",
     "howIntro": "Wir trainieren nicht nach Gefühl, sondern nach Messwerten. Der Ablauf ist für jede Person gleich aufgebaut:",
     "howSteps": [

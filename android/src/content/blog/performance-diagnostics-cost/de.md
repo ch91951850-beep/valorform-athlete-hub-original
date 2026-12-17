@@ -23,7 +23,7 @@ Dieselben Preise stehen in der [Preisübersicht](/view-plans) und auf den einzel
 
 ## Was die Leistungsdiagnostik für 349 € liefert
 
-Die Leistungsdiagnostik ist unser umfassendstes Angebot. Sie besteht aus wissenschaftlichen Tests und endet mit einem Stärken-Schwächen-Profil und klaren Prioritäten für dein Training. Du erfährst also nicht nur einen Messwert, sondern was dich aktuell am meisten bremst und woran du zuerst arbeiten solltest. Die Dauer des Termins: [DURATION]. Den genauen Ablauf findest du auf der Seite [Leistungsdiagnostik München](/services/performance-diagnostic).
+Die Leistungsdiagnostik ist unser umfassendstes Angebot. Sie besteht aus wissenschaftlichen Tests und endet mit einem Stärken-Schwächen-Profil und klaren Prioritäten für dein Training. Du erfährst also nicht nur einen Messwert, sondern was dich aktuell am meisten bremst und woran du zuerst arbeiten solltest. Die Dauer bestätigen wir bei der Terminvereinbarung. Den genauen Ablauf findest du auf der Seite [Leistungsdiagnostik München](/services/performance-diagnostic).
 
 ## Welche Stufe passt zu welcher Frage?
 

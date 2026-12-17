@@ -3388,9 +3388,7 @@
     "servicesTitle": "Diensten op deze locatie",
     "servicesText": "Alle tests en trainingen vinden op afspraak plaats. Kies een dienst om te zien wat die inhoudt, voor wie die is en wat die kost.",
     "directionsTitle": "Route",
-    "directionsText": "Het adres is Adalbert-Stifter-Str. 13 in Haar-Ottendichl, aan de oostrand van München bij Trudering en Riem. Via de routelink hierboven krijg je de route vanaf jouw locatie.",
-    "parkingLabel": "Parkeren",
-    "transportLabel": "Openbaar vervoer"
+    "directionsText": "Het adres is Adalbert-Stifter-Str. 13 in Haar-Ottendichl, aan de oostrand van München bij Trudering en Riem. Via de routelink hierboven krijg je de route vanaf jouw locatie."
   },
   "footballPages": {
     "linksTitle": "Voetbal voor volwassen amateurspelers",
@@ -3663,8 +3661,6 @@
     },
     "experienceHeading": "Ervaring",
     "experienceText": "3 jaar ervaring als coach.",
-    "membershipsHeading": "Lidmaatschappen",
-    "membershipsText": "[MEMBERSHIPS]",
     "howHeading": "Zo werken wij",
     "howIntro": "Wij trainen niet op gevoel, maar op meetwaarden. Het traject is voor iedereen op dezelfde manier opgebouwd:",
     "howSteps": [

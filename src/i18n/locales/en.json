@@ -3388,9 +3388,7 @@
     "servicesTitle": "Services at this location",
     "servicesText": "All tests and training sessions take place by appointment. Choose a service to see what it involves, who it is for and what it costs.",
     "directionsTitle": "Getting here",
-    "directionsText": "The address is Adalbert-Stifter-Str. 13 in Haar-Ottendichl, on the eastern edge of Munich near Trudering and Riem. Use the route link above for directions from your location.",
-    "parkingLabel": "Parking",
-    "transportLabel": "Public transport"
+    "directionsText": "The address is Adalbert-Stifter-Str. 13 in Haar-Ottendichl, on the eastern edge of Munich near Trudering and Riem. Use the route link above for directions from your location."
   },
   "footballPages": {
     "linksTitle": "Football for adult amateur players",
@@ -3663,8 +3661,6 @@
     },
     "experienceHeading": "Experience",
     "experienceText": "3 years of coaching experience.",
-    "membershipsHeading": "Memberships",
-    "membershipsText": "[MEMBERSHIPS]",
     "howHeading": "How we work",
     "howIntro": "We train by measured values, not by feel. The process is built the same way for everyone:",
     "howSteps": [

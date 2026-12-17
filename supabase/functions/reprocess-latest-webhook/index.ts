@@ -7,7 +7,7 @@ import Stripe from "https://esm.sh/stripe@18.5.0?target=denonext";
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
 
 const ALLOWED_ORIGINS = [
-  "https://xlsfqlezabkohyqoutac.lovableproject.com",
+  "https://0d050adf-3df2-48ce-9517-90d1204fb5fd.lovableproject.com",
   "https://valorform-athlete-hub.lovable.app",
   "https://valorform.com",
   "https://www.valorform.com",

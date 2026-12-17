@@ -45,7 +45,7 @@ Der Laktattest bestimmt nicht deine maximale Sauerstoffaufnahme. Dafür gibt es 
 
 ## Laktattest bei Valorform
 
-Der [Laktattest München](/services/lactate-test) kostet 129 €. Enthalten sind der Stufentest mit Laktatmessung, die Bestimmung der aeroben und anaeroben Schwelle und deine persönlichen Trainingszonen. Die Dauer des Termins: [DURATION]. Zusammen mit dem VO2max-Test kostet er 229 €. Coach Philip Owczarek leitet den Test persönlich und erklärt dir die Kurve.
+Der [Laktattest München](/services/lactate-test) kostet 129 €. Enthalten sind der Stufentest mit Laktatmessung, die Bestimmung der aeroben und anaeroben Schwelle und deine persönlichen Trainingszonen. Die Dauer bestätigen wir bei der Terminvereinbarung. Zusammen mit dem VO2max-Test kostet er 229 €. Coach Philip Owczarek leitet den Test persönlich und erklärt dir die Kurve.
 
 Wir testen in der Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, am östlichen Stadtrand von München, nur nach Terminvereinbarung. Deinen Termin fragst du über die [Kontaktseite](/contact) an; alle Preise findest du in der [Preisübersicht](/view-plans).
 

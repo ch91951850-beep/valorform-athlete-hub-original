@@ -45,7 +45,7 @@ De lactaattest bepaalt niet je maximale zuurstofopname. Daarvoor is er de [VO2ma
 
 ## Lactaattest bij Valorform
 
-De [lactaattest München](/services/lactate-test) kost € 129. Inbegrepen zijn de staptest met lactaatmeting, het bepalen van de aerobe en anaerobe drempel en je persoonlijke trainingszones. Duur van de afspraak: [DURATION]. Samen met de VO2max-test kost hij € 229. Coach Philip Owczarek leidt de test persoonlijk en legt je de curve uit.
+De [lactaattest München](/services/lactate-test) kost € 129. Inbegrepen zijn de staptest met lactaatmeting, het bepalen van de aerobe en anaerobe drempel en je persoonlijke trainingszones. We bevestigen de duur bij het maken van de afspraak. Samen met de VO2max-test kost hij € 229. Coach Philip Owczarek leidt de test persoonlijk en legt je de curve uit.
 
 Wij testen aan de Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, aan de oostrand van München, alleen op afspraak. Je afspraak vraag je aan via de [contactpagina](/contact); alle prijzen vind je in het [prijsoverzicht](/view-plans).
 

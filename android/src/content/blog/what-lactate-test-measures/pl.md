@@ -45,7 +45,7 @@ Test mleczanowy nie określa maksymalnego poboru tlenu. Do tego służy [test VO
 
 ## Test mleczanowy w Valorform
 
-[Test mleczanowy Monachium](/services/lactate-test) kosztuje 129 €. Obejmuje test stopniowany z pomiarem mleczanu, wyznaczenie progu tlenowego i beztlenowego oraz indywidualne strefy treningowe. Czas trwania wizyty: [DURATION]. Razem z testem VO2max kosztuje 229 €. Trener Philip Owczarek osobiście prowadzi test i wyjaśnia krzywą.
+[Test mleczanowy Monachium](/services/lactate-test) kosztuje 129 €. Obejmuje test stopniowany z pomiarem mleczanu, wyznaczenie progu tlenowego i beztlenowego oraz indywidualne strefy treningowe. Czas trwania potwierdzimy podczas rezerwacji. Razem z testem VO2max kosztuje 229 €. Trener Philip Owczarek osobiście prowadzi test i wyjaśnia krzywą.
 
 Testujemy przy Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, na wschodnim skraju Monachium, wyłącznie po umówieniu terminu. O termin zapytasz przez [stronę kontaktową](/contact); wszystkie ceny znajdziesz w [cenniku](/view-plans).
 

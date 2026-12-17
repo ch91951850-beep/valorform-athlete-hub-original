@@ -7,7 +7,7 @@ const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
 const ADMIN_EMAIL = "admin@valorform.com";
 
 const ALLOWED_ORIGINS = [
-  "https://xlsfqlezabkohyqoutac.lovableproject.com",
+  "https://0d050adf-3df2-48ce-9517-90d1204fb5fd.lovableproject.com",
   "https://valorform-athlete-hub.lovable.app",
   "https://valorform.com",
   "https://www.valorform.com",

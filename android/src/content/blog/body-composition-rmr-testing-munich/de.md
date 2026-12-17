@@ -13,7 +13,7 @@ Körperzusammensetzung und Ruheumsatz kannst du bei Valorform in Haar-Ottendichl
 
 - **Körperzusammensetzungs-Analyse (35 €):** Gewicht, Körperfett, Muskelmasse, BMI und Umfänge als schnelle Ausgangsbasis.
 - **Körperfettanalyse mit Bericht (49 €):** Hautfaltenmessung und Körperzusammensetzung mit schriftlichem Bericht, als Grundlage für Ernährung und Training. Details: [Körperfettanalyse München](/services/fat-analysis).
-- **Ruheumsatzmessung per Atemgasanalyse:** Preis [RMR_PRICE], Dauer [DURATION].
+- **Ruheumsatzmessung per Atemgasanalyse:** Preis und Dauer klären wir gern vor der Terminbuchung.
 
 Alle Festpreise stehen in der [Preisübersicht](/view-plans).
 

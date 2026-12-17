@@ -88,7 +88,7 @@ const AdminNewsletterLog = () => {
       lang: testLang,
       topics: testTopics,
     });
-    return `https://xlsfqlezabkohyqoutac.functions.supabase.co/send-newsletter-confirmation?${p}`;
+    return `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/send-newsletter-confirmation?${p}`;
   };
 
   const runTestSend = async () => {

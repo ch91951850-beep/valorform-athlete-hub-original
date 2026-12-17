@@ -3388,9 +3388,7 @@
     "servicesTitle": "Usługi w tej lokalizacji",
     "servicesText": "Wszystkie testy i treningi odbywają się po umówieniu terminu. Wybierz usługę, aby zobaczyć przebieg, dla kogo jest i ile kosztuje.",
     "directionsTitle": "Dojazd",
-    "directionsText": "Adres to Adalbert-Stifter-Str. 13 w Haar-Ottendichl, na wschodnim skraju Monachium, niedaleko Trudering i Riem. Link do trasy powyżej poprowadzi Cię z Twojej lokalizacji.",
-    "parkingLabel": "Parking",
-    "transportLabel": "Komunikacja publiczna"
+    "directionsText": "Adres to Adalbert-Stifter-Str. 13 w Haar-Ottendichl, na wschodnim skraju Monachium, niedaleko Trudering i Riem. Link do trasy powyżej poprowadzi Cię z Twojej lokalizacji."
   },
   "footballPages": {
     "linksTitle": "Piłka nożna dla dorosłych amatorów",
@@ -3663,8 +3661,6 @@
     },
     "experienceHeading": "Doświadczenie",
     "experienceText": "3 lata doświadczenia trenerskiego.",
-    "membershipsHeading": "Członkostwa",
-    "membershipsText": "[MEMBERSHIPS]",
     "howHeading": "Jak pracujemy",
     "howIntro": "Nie trenujemy na wyczucie, tylko według pomiarów. Proces wygląda tak samo dla każdej osoby:",
     "howSteps": [

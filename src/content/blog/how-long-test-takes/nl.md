@@ -13,8 +13,8 @@ Een VO2max-test duurt bij Valorform 45 tot 60 minuten, het Performance Assessmen
 
 - **VO2max-test:** 45 tot 60 minuten
 - **Performance Assessment:** 60 minuten
-- **Lactaattest:** [DURATION]
-- **Prestatiediagnostiek:** [DURATION]
+- **Lactaattest:** We bevestigen de duur bij het maken van de afspraak.
+- **Prestatiediagnostiek:** We bevestigen de duur bij het maken van de afspraak.
 - **Individuele voetbaltraining:** 45 minuten per sessie
 
 Reken daarnaast op tijd voor de reis en het omkleden. Afspraken zijn mogelijk van maandag tot en met vrijdag tussen 07:00 en 21:00 uur en op zaterdag tussen 08:00 en 16:00 uur, steeds op afspraak.

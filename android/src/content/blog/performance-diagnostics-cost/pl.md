@@ -23,7 +23,7 @@ Te same ceny są w [cenniku](/view-plans) i na stronach poszczególnych usług. 
 
 ## Co daje diagnostyka wydolności za 349 €
 
-Diagnostyka wydolności to nasza najszersza oferta. Składa się z testów naukowych i kończy się profilem mocnych i słabych stron oraz jasnymi priorytetami treningowymi. Dowiadujesz się więc nie tylko, ile wynosi pomiar, ale też co Cię obecnie najbardziej hamuje i nad czym pracować w pierwszej kolejności. Czas trwania wizyty: [DURATION]. Dokładny przebieg opisuje strona [Diagnostyka wydolności Monachium](/services/performance-diagnostic).
+Diagnostyka wydolności to nasza najszersza oferta. Składa się z testów naukowych i kończy się profilem mocnych i słabych stron oraz jasnymi priorytetami treningowymi. Dowiadujesz się więc nie tylko, ile wynosi pomiar, ale też co Cię obecnie najbardziej hamuje i nad czym pracować w pierwszej kolejności. Czas potwierdzimy podczas rezerwacji. Dokładny przebieg opisuje strona [Diagnostyka wydolności Monachium](/services/performance-diagnostic).
 
 ## Który poziom pasuje do którego pytania?
 

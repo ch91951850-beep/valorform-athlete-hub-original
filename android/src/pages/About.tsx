@@ -62,8 +62,6 @@ export default function About() {
                 </ul>
                 <h4 className="font-semibold text-foreground mb-2">{t("about.experienceHeading")}</h4>
                 <p className="text-muted-foreground mb-5">{t("about.experienceText")}</p>
-                <h4 className="font-semibold text-foreground mb-2">{t("about.membershipsHeading")}</h4>
-                <p className="text-muted-foreground">{t("about.membershipsText")}</p>
               </CardContent>
             </Card>
           </section>

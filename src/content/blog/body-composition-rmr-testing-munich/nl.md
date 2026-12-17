@@ -13,7 +13,7 @@ Je lichaamssamenstelling en rustmetabolisme kun je laten meten bij Valorform in 
 
 - **Analyse van de lichaamssamenstelling (€ 35):** gewicht, lichaamsvet, spiermassa, BMI en omtrekken als snel uitgangspunt.
 - **Vetpercentagemeting met rapport (€ 49):** huidplooimeting en lichaamssamenstelling met schriftelijk rapport, als basis voor voeding en training. Details: [vetpercentagemeting München](/services/fat-analysis).
-- **Meting van het rustmetabolisme via ademgasanalyse:** prijs [RMR_PRICE], duur [DURATION].
+- **Meting van het rustmetabolisme via ademgasanalyse:** Neem contact met ons op voor de actuele prijs en afspraakduur.
 
 Alle vaste prijzen staan in het [prijsoverzicht](/view-plans).
 

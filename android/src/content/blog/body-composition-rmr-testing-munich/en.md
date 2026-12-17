@@ -13,7 +13,7 @@ You can have body composition and resting metabolic rate measured at Valorform i
 
 - **Body composition analysis (€35):** weight, body fat, muscle mass, BMI and circumferences as a quick baseline.
 - **Body fat analysis with report (€49):** skinfold measurement and body composition with a written report, as a basis for nutrition and training. Details: [body fat analysis Munich](/services/fat-analysis).
-- **Resting metabolic rate by breath analysis:** price [RMR_PRICE], length [DURATION].
+- **Resting metabolic rate by breath analysis:** Contact us for the current price and appointment length.
 
 All fixed prices are in the [price overview](/view-plans).
 

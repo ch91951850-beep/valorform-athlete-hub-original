@@ -18,7 +18,7 @@ const FROM = "Valorform <newsletter@valorform.com>";
 const BASE_URL = "https://valorform.com";
 
 const ALLOWED_ORIGINS = [
-  "https://xlsfqlezabkohyqoutac.lovableproject.com",
+  "https://0d050adf-3df2-48ce-9517-90d1204fb5fd.lovableproject.com",
   "http://localhost:5173",
   "http://localhost:3000",
 ];

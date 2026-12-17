@@ -13,7 +13,7 @@ Skład ciała i spoczynkową przemianę materii zmierzysz w Valorform w Haar-Ott
 
 - **Analiza składu ciała (35 €):** masa ciała, tkanka tłuszczowa, masa mięśniowa, BMI i obwody jako szybki punkt wyjścia.
 - **Analiza tkanki tłuszczowej z raportem (49 €):** pomiar fałdów skórnych i skład ciała z pisemnym raportem, jako podstawa żywienia i treningu. Szczegóły: [Analiza tkanki tłuszczowej Monachium](/services/fat-analysis).
-- **Pomiar spoczynkowej przemiany materii metodą analizy gazów oddechowych:** cena [RMR_PRICE], czas trwania [DURATION].
+- **Pomiar spoczynkowej przemiany materii metodą analizy gazów oddechowych:** Skontaktuj się z nami, aby poznać aktualną cenę i czas trwania wizyty.
 
 Wszystkie stałe ceny znajdziesz w [cenniku](/view-plans).
 

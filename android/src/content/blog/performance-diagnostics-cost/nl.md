@@ -23,7 +23,7 @@ Dezelfde prijzen staan in het [prijsoverzicht](/view-plans) en op de afzonderlij
 
 ## Wat de prestatiediagnostiek voor € 349 oplevert
 
-De prestatiediagnostiek is ons meest uitgebreide aanbod. Ze bestaat uit wetenschappelijke tests en eindigt met een profiel van sterke en zwakke punten en duidelijke prioriteiten voor je training. Je krijgt dus niet alleen een meetwaarde, maar je weet ook wat je op dit moment het meest afremt en waaraan je eerst moet werken. Duur van de afspraak: [DURATION]. Het precieze verloop staat op de pagina [prestatiediagnostiek München](/services/performance-diagnostic).
+De prestatiediagnostiek is ons meest uitgebreide aanbod. Ze bestaat uit wetenschappelijke tests en eindigt met een profiel van sterke en zwakke punten en duidelijke prioriteiten voor je training. Je krijgt dus niet alleen een meetwaarde, maar je weet ook wat je op dit moment het meest afremt en waaraan je eerst moet werken. We bevestigen de duur bij het maken van de afspraak. Het precieze verloop staat op de pagina [prestatiediagnostiek München](/services/performance-diagnostic).
 
 ## Welk niveau past bij welke vraag?
 

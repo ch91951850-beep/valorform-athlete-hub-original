@@ -13,8 +13,8 @@ Ein VO2max-Test dauert bei Valorform 45 bis 60 Minuten, das Performance Assessme
 
 - **VO2max-Test:** 45 bis 60 Minuten
 - **Performance Assessment:** 60 Minuten
-- **Laktattest:** [DURATION]
-- **Leistungsdiagnostik:** [DURATION]
+- **Laktattest:** Die Dauer bestätigen wir bei der Terminvereinbarung.
+- **Leistungsdiagnostik:** Die Dauer bestätigen wir bei der Terminvereinbarung.
 - **Fußball-Individualtraining:** 45 Minuten pro Einheit
 
 Plane zusätzlich Zeit für Anreise und Umziehen ein. Termine gibt es Montag bis Freitag zwischen 07:00 und 21:00 Uhr und Samstag zwischen 08:00 und 16:00 Uhr, jeweils nach Vereinbarung.
