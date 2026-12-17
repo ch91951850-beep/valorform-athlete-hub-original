@@ -15,16 +15,27 @@ jobs:
 
   db-hardening:
     runs-on: ubuntu-latest
-    if: ${{ secrets.SUPABASE_DB_URL != '' }}
-    env:
-      PGPASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
-      - name: Install psql
-        run: sudo apt-get update && sudo apt-get install -y postgresql-client
-      - name: DB hardening lint
+      - name: Check database secret availability
+        id: db-config
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -n "$SUPABASE_DB_URL" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "Database hardening check skipped: SUPABASE_DB_URL is not configured."
+          fi
+      - name: Install psql
+        if: steps.db-config.outputs.configured == 'true'
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: DB hardening lint
+        if: steps.db-config.outputs.configured == 'true'
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          PGPASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
         run: |
           export PGSERVICE=
           bash scripts/security-hardening-check.sh
