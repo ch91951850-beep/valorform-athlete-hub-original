@@ -201,8 +201,22 @@ describe("uploaded SEO audit requirements", () => {
     });
     it("names one business entity with coordinates, hours and social links", () => {
       const scripts = [...readFileSync("index.html", "utf8").matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
-      expect(scripts.map((value) => value["@type"])).toEqual(["LocalBusiness"]);
-      const [business] = scripts;
+      expect(scripts).toHaveLength(2);
+      const business = scripts.find((value) => value["@type"] === "LocalBusiness");
+      const graph = scripts.find((value) => Array.isArray(value["@graph"]));
+      expect(business).toBeDefined();
+      expect(graph?.["@graph"]).toEqual(expect.arrayContaining([
+        expect.objectContaining({
+          "@type": "Person",
+          "@id": "https://valorform.com/#trainer",
+          worksFor: { "@id": "https://valorform.com/#business" },
+        }),
+        expect.objectContaining({
+          "@type": "Service",
+          "@id": "https://valorform.com/#personal-training",
+          provider: { "@id": "https://valorform.com/#business" },
+        }),
+      ]));
       expect(business.geo).toMatchObject({ latitude: 48.13205, longitude: 11.73691 });
       expect(business.telephone).toBe("+491781705249");
       expect(business.sameAs.length).toBeGreaterThanOrEqual(3);

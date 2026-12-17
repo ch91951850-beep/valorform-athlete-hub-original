@@ -61,6 +61,49 @@ const Index = () => {
         jsonLd={[
           {
             "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            "@id": "https://valorform.com/#business",
+            "name": "Valorform",
+            "alternateName": ["Valorform Munich", "Valorform Performance Training"],
+            "url": "https://valorform.com/",
+            "founder": { "@id": "https://valorform.com/#trainer" },
+            "description": "Sports performance coaching, athletic testing and personal training at the Haar-Ottendichl studio near Munich.",
+            "image": "https://valorform.com/icon-512.png",
+            "logo": "https://valorform.com/icon-512.png",
+            "priceRange": "€€",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Adalbert-Stifter-Str. 13",
+              "addressLocality": "Haar-Ottendichl",
+              "addressRegion": "Bavaria",
+              "postalCode": "85540",
+              "addressCountry": "DE"
+            },
+            "hasMap": "https://www.google.com/maps/search/?api=1&query=Valorform+Munich",
+            "sameAs": [
+              "https://www.instagram.com/valorform_performance/",
+              "https://www.youtube.com/@Valorform",
+              "https://www.tiktok.com/@valorform_performance",
+              "https://www.facebook.com/share/19CGkBPSRw/"
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "@id": "https://valorform.com/#trainer",
+            "name": "Philip Owczarek",
+            "worksFor": { "@id": "https://valorform.com/#business" }
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            "@id": "https://valorform.com/#personal-training",
+            "name": "Personal Training",
+            "serviceType": "Personal Training",
+            "provider": { "@id": "https://valorform.com/#business" },
+          },
+          {
+            "@context": "https://schema.org",
             "@type": "WebSite",
             "name": "Valorform",
             "url": "https://valorform.com/",

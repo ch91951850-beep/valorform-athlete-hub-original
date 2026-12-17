@@ -641,8 +641,8 @@
     "eliteFeedbackDesc": "Real-time coaching insights you can't get remotely",
     "fullBodyWeightBenefits": "Helps monitor growth, strength gains, and balance between muscle and fat.",
     "fullBodyWeightImpact": "Provides a baseline for adjusting training loads, nutrition, and conditioning programs.",
-    "lactateBenefits": "The test finds the exact point where your body starts to tire quickly. Knowing that point means you train at the right speed instead of always going too hard.",
-    "lactateImpact": "You last longer in games and long runs, fade less in the final minutes, and recover faster. Your Leistungsdiagnostik in Munich-Trudering gives you the numbers to prove it.",
+    "lactateBenefits": "A staged lactate test measures how blood lactate changes as exercise intensity rises. Results can help estimate thresholds and inform training zones; they do not identify one exact point where fatigue begins.",
+    "lactateImpact": "Use the results to discuss training intensities with a coach. Changes in performance depend on the wider training plan, recovery, and other factors; testing alone does not guarantee longer endurance or faster recovery. Testing takes place at Haar-Ottendichl, near Munich.",
     "fatBenefits": "Extra body fat slows you down and costs energy. We measure muscle and fat separately, so you see real progress that the bathroom scale hides.",
     "fatImpact": "Better body composition means quicker sprints, easier endurance and fewer injuries. We repeat the check every few weeks so your nutrition and training stay on track.",
     "psychologyBenefits": "You learn to handle nerves, stay focused for the full 90 minutes, and bounce back after mistakes. Simple tools, used before and during training.",
@@ -861,9 +861,18 @@
       "newToVo2": "New to VO2 max?",
       "readGuide": "Read our full VO2 max guide — Cooper test, calculation & how to improve max VO2 levels"
     },
-    "footballWhatItIs": "Targeted training focused on sport-specific drills, tactical awareness, and technical skill refinement.",
-    "footballBenefits": "Accelerates strategic decision-making and automates execution under high-pressure competitive conditions.",
-    "footballImpact": "Elevates on-field efficiency, positional intelligence, and technical precision during match play.",
+    "footballWhatItIs": "Individual football training can address technical, tactical, or physical goals through agreed, sport-specific practice.",
+    "footballBenefits": "Structured practice can help players work on skills and decisions relevant to their role; transfer to matches varies by player and context.",
+    "footballImpact": "The aim is to align training with a player's goals and review relevant measures over time; a particular match-performance outcome cannot be guaranteed.",
+    "footballProgressTitle": "A practical way to track progress",
+    "footballProgressIntro": "Keep measures simple, repeatable, and compatible with team training and match schedules.",
+    "footballProgressSteps": [
+      "Choose one specific goal and a related starting measure, such as a timed sprint split when acceleration is the goal.",
+      "Record the date, session duration, and whole-session effort rating (RPE). The calculator's weekly figure assumes every session is alike.",
+      "Repeat the same measure under comparable conditions and discuss the trend with your coach. A load score is a record, not a diagnosis or injury prediction."
+    ],
+    "footballProgressToolLink": "Open the training log and load calculator",
+    "footballProgressStoriesLink": "Read client stories and reviews",
     "nutritionWhatItIs": "Custom nutritional guidance featuring personalized meal plans optimized for performance and recovery.",
     "nutritionBenefits": "Fuels sustained energy levels, sharpens mental focus, and prevents mid-game physical burnout.",
     "nutritionImpact": "Drastically accelerates muscle tissue repair, reduces soreness, and maximizes daily training capacity.",
@@ -2211,26 +2220,26 @@
         "faq3a": "Untrained men typically sit at 30–40 ml/kg/min and women at 25–35. Ambitious amateurs reach 45–55, elite endurance athletes above 70."
       },
       "trainerEast": {
-        "neighborhood": "Munich East",
-        "title": "Personal Trainer Munich East – 1:1 Coaching | Valorform",
-        "description": "Personal trainer Munich East: 1:1 coaching in Haar with periodised training plans and performance diagnostics for amateurs, runners and footballers.",
-        "h1": "Personal Trainer Munich East – Data-Driven 1:1 Coaching",
-        "intro": "Valorform is your personal trainer in Munich East. We combine sports science diagnostics with periodised 1:1 coaching — measurable progress instead of template plans.",
+        "neighborhood": "Haar-Ottendichl near Munich",
+        "title": "Personal Trainer Munich – Coaching in Haar-Ottendichl | Valorform",
+        "description": "Personal training at Valorform's studio in Haar-Ottendichl near Munich. Services, session formats and prices depend on the selected offer.",
+        "h1": "Personal Trainer Munich – at our Haar-Ottendichl studio",
+        "intro": "Valorform's studio is at Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, near Munich. Coaching format, location and included services depend on the selected offer; please confirm the details before booking.",
         "faq1q": "Where do you train with Valorform in Munich East?",
-        "faq1a": "In our studio at Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, outdoors in the parks of Munich East, or online via video coaching.",
+        "faq1a": "Our studio is at Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl. Contact us to confirm the location and format available for your selected service.",
         "faq2q": "What does personal training cost at Valorform?",
-        "faq2a": "Single athletic training sessions start at €95 and football individual coaching at €65 per 45-minute session. Monthly coaching plans are available on request; all fixed prices are on the price page.",
+        "faq2a": "Prices vary by service and package. Please check the current service page or contact us to confirm the price before booking.",
         "faq3q": "Can I start as a complete beginner?",
-        "faq3a": "Yes. Every plan is tailored to your current fitness level, your experience and your goals."
+        "faq3a": "We discuss your experience and goals first, then confirm which available service is suitable for you."
       }
     },
     "servicesTitle": "Our main services in {{location}}",
-    "servicesIntro": "Athletic training, football training and sports nutrition — delivered in {{location}} and everywhere within a 20 km radius of Munich East. Searching for “personal trainer near me” or “football training {{location}}”? You are in the right place.",
+    "servicesIntro": "Explore Valorform services for athletes in {{location}}. The studio is in Haar-Ottendichl; delivery location and format depend on the selected service.",
     "servicesCta": "View service",
-    "svcAthletic": "Athletic training in {{location}}: endurance, strength, speed and running technique built on tested VO2 max and lactate zones.",
-    "svcFootball": "Football training in {{location}}: sprint, agility, finishing and repeated-sprint endurance for amateur and ambitious players.",
-    "svcNutrition": "Sports nutrition in {{location}}: fuelling, body recomposition and recovery plans matched to your training load.",
-    "radiusNote": "In-person coaching across Munich East and the surrounding communities within roughly 20 km — including Trudering, Riem, Haar, Vaterstetten, Ottobrunn, Kirchheim and Poing."
+    "svcAthletic": "Athletic training covering endurance, strength, speed and running technique. Check the service page for current options and details.",
+    "svcFootball": "Football training options for amateur and ambitious players. Check the service page for current formats and details.",
+    "svcNutrition": "Sports nutrition options for athletes. Check the service page for current services and details.",
+    "radiusNote": "The studio is at Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl. Ask us about the location and format available for your selected service."
   },
   "blog": {
     "metaTitle": "Training & Nutrition Resources | Valorform Munich",
@@ -2273,6 +2282,11 @@
     "relatedArticles": "Related articles",
     "otherTools": "Other tools",
     "allArticles": "All articles",
+    "trainingLog": {
+      "title": "Track sessions over time",
+      "description": "Download the blank CSV and add one row per session. Session load is duration in minutes multiplied by whole-session RPE; keep notes and use comparable measures when reviewing progress. This log does not predict recovery or injury.",
+      "download": "Download training log template"
+    },
     "categories": {
       "nutrition": "Nutrition tools",
       "performance": "Performance tools",
@@ -2323,9 +2337,7 @@
       "accelSpeed": "Acceleration speed (0-10 m)",
       "accelIndex": "Acceleration index",
       "sessionLoad": "Session load",
-      "weeklyLoad": "Weekly load",
-      "monotony": "Monotony",
-      "recoveryHours": "Recovery window",
+      "weeklyLoad": "Estimated weekly load",
       "maintenanceKcal": "Maintenance calories",
       "targetKcal": "Target calories",
       "proteinG": "Protein",
@@ -2470,33 +2482,27 @@
       },
       "training-load-calculator": {
         "name": "Training Load Calculator",
-        "tagline": "Session RPE load, weekly load and how long to recover.",
+        "tagline": "Session RPE and an estimated weekly load from your inputs.",
         "metaTitle": "Training Load Calculator (Session RPE) | Valorform",
-        "metaDescription": "Calculate session and weekly training load from duration and RPE. Understand monotony, recovery needs and injury risk with Valorform's free tool.",
+        "metaDescription": "Calculate session RPE load and an estimated weekly total. The estimate assumes every weekly session is alike; it does not predict recovery or injury.",
         "h1": "Training Load Calculator",
-        "intro": "Enter session duration, how hard it felt on a 1-10 scale and how often you train. You get your session load, weekly load and a recovery window.",
-        "explanation": "Session RPE load is simply duration in minutes multiplied by your rated effort from 1 to 10. It is the most widely used load measure in team sport because it needs no equipment and tracks well against GPS data.\n\nA 90 minute session at RPE 7 gives 630 arbitrary units. Weekly load is the sum across sessions. What matters is not one big number but how the number changes. Sharp weekly jumps, usually more than about 30%, are consistently linked with higher soft-tissue injury rates.\n\nMonotony describes how similar your days are. Hard, hard, hard is worse than hard, easy, hard even at the same total. Plan easy days on purpose. Rate the session 30 minutes after it ends, not during it, or fatigue distorts the score.",
+        "intro": "Enter a session duration, whole-session effort rating from 1 to 10, and number of weekly sessions. The estimated weekly total assumes every session has the same duration and effort.",
+        "explanation": "Session-RPE load is duration in minutes multiplied by your rating of the whole session on a 1-10 scale. The result is an arbitrary-unit estimate, not a direct measure of fitness or fatigue.\n\nThis calculator estimates weekly load by multiplying one session's load by the number of sessions you enter. It assumes every session is alike. To find your actual weekly total when sessions differ, record each session and add its individual load. This tool does not calculate monotony or predict recovery needs or injury risk. RPE is subjective and can be affected by context.",
         "advice": {
-          "high": "This is a hard session. Give it a full 48 hours before the next high-intensity day, and prioritise sleep, food and fluid tonight.",
-          "moderate": "A solid session. A normal 24 hour turnaround is fine if you eat and sleep well.",
-          "low": "A light session. This is the kind of day that lets your hard days stay hard — keep some of them in the week."
+          "summary": "Use the session score as a simple record. The weekly figure is only an estimate that assumes every session is alike; it does not predict recovery or injury."
         },
         "faq": [
           {
             "q": "What is session RPE?",
-            "a": "Rate of perceived exertion on a 1-10 scale for the whole session, multiplied by the duration in minutes. It gives one number describing how demanding the session was."
+            "a": "Multiply the duration in minutes by your 1-10 rating of effort for the whole session. The result is an arbitrary-unit estimate."
           },
           {
-            "q": "What is a safe weekly increase in training load?",
-            "a": "Most practitioners keep weekly increases under roughly 10-30%. Large sudden jumps, especially after a break, are the pattern most often linked with injury."
+            "q": "How is the weekly figure calculated?",
+            "a": "It multiplies one session's load by the number of weekly sessions you enter, assuming all sessions are the same. Add each logged session separately for an actual total."
           },
           {
-            "q": "What does monotony mean?",
-            "a": "It is how similar your daily loads are across the week. High monotony with high load is the combination associated with illness and overreaching. Build in genuinely easy days."
-          },
-          {
-            "q": "When should I rate a session?",
-            "a": "About 30 minutes after finishing. Rating during the session tracks the hardest moment rather than the whole thing."
+            "q": "Can this predict recovery or injury?",
+            "a": "No. It is a basic load estimate and does not account for individual recovery, health, or injury risk."
           }
         ]
       },
@@ -3039,7 +3045,7 @@
   },
   "auditSeo": {
     "homeTitle": "Football Training & Performance Testing Munich | Valorform",
-    "homeDescription": "Individual football coaching and sports performance testing in Munich. VO2 max, lactate testing, strength training and nutrition plans for amateur athletes.",
+    "homeDescription": "Individual football coaching and sports performance testing at our Haar-Ottendichl studio near Munich.",
     "athleteAlt": "Athlete training at Valorform in Munich",
     "privacyTitle": "Privacy Policy",
     "privacyDescription": "How Valorform handles contact details, accounts, bookings, health-related assessment data, payments and website analytics.",
@@ -3047,9 +3053,9 @@
     "termsDescription": "Terms for Valorform coaching, testing, bookings, payments and cancellations.",
     "cookiesDescription": "Cookies, browser storage and analytics on Valorform, and how to change your choices.",
     "trainerTitle": "Personal Trainer Munich – 1:1 Training | Valorform",
-    "trainerDescription": "Personal trainer in Munich: individual training for strength, endurance and fitness with performance testing. Prices depend on the plan; by appointment.",
+    "trainerDescription": "Personal training at Valorform's Haar-Ottendichl studio near Munich. Services, testing, session formats and prices depend on the selected offer; by appointment.",
     "trainerH1": "Personal Trainer Munich",
-    "trainerLocation": "Munich",
+    "trainerLocation": "Haar-Ottendichl near Munich",
     "localBodies": {
       "truderingDiagnostics": [
         "Performance testing for athletes in Trudering starts with your training history and goals. VO2 max, lactate thresholds and body composition can help identify where your current training needs to change. Each test is explained before the session so you know what to expect.",
@@ -3062,9 +3068,9 @@
         "Your results are discussed with you and translated into training recommendations. Heart-rate and pace zones can guide endurance work, intervals and recovery. A follow-up test can show whether your training is producing measurable progress."
       ],
       "trainerEast": [
-        "Personal training in Munich combines strength, endurance and recovery around your goals. We work with fitness enthusiasts and amateur athletes from Trudering, Riem and the wider Munich area, with online coaching available when appropriate.",
-        "We start with your training history, movement and current fitness. Where useful, body composition, lactate or VO2 max testing provides additional information. Your programme then sets clear priorities for strength, conditioning and technique.",
-        "Regular check-ins help us adjust the programme to your progress and schedule. You can choose coaching in English, German, Polish or Dutch. Explore the service pages for current options and contact us to discuss a suitable training arrangement."
+        "Personal training is available at our Haar-Ottendichl studio near Munich. The location and format depend on the selected service; contact us to confirm what is available.",
+        "Before booking, we discuss your goals, experience and schedule. Testing or other assessments are only included when specified for the selected service.",
+        "Service inclusions, follow-up and any plan adjustments depend on the selected offer. Coaching is available in English, German, Polish and Dutch; contact us to discuss current options."
       ]
     },
     "legalSuffix": "Valorform Performance Training Munich"
@@ -3241,9 +3247,9 @@
         "takeaway": "You receive your VO2 max value and training zones you can use from your next session."
       },
       "trainerEast": {
-        "for": "For people in the east of Munich, from Haar, Trudering, Riem and nearby, who want one-to-one coaching built on measurements rather than guesswork.",
-        "process": "We start with a conversation about your goals, experience and schedule, then plan training around them. Sessions are individual; team training is available on request.",
-        "takeaway": "You get a plan that matches your level and a coach who adjusts it as you progress."
+        "for": "For people interested in personal training at our Haar-Ottendichl studio near Munich. Available formats depend on the selected service.",
+        "process": "Before booking, discuss your goals, experience and schedule with us. Location, coaching format and any assessments depend on the selected service.",
+        "takeaway": "We confirm the service details before you book. Training plans and progress reviews are included only when specified for your chosen offer."
       },
       "fitness": {
         "for": "For beginners, people returning to exercise and fitness enthusiasts who want lasting habits, guidance and accountability rather than a short-term programme.",
@@ -3338,10 +3344,10 @@
       },
       "trainer": {
         "included": [
-          "First conversation about goals, experience and schedule",
-          "An individual training plan that fits your level",
-          "Personal guidance from your coach",
-          "Plan adjustments as you progress"
+          "Discuss goals, experience and schedule before booking",
+          "Review the available services and what each includes",
+          "Confirm the location and format for your selected service",
+          "Training plans and follow-up depend on the selected offer"
         ],
         "insuranceQ": "Does health insurance pay for personal training?",
         "worthQ": "Who is personal training worth it for?",

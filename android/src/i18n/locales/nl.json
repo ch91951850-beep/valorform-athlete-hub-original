@@ -641,8 +641,8 @@
     "eliteFeedbackDesc": "Realtime coachinginzichten die je op afstand niet krijgt",
     "fullBodyWeightBenefits": "Helpt bij het monitoren van groei, krachtwinst en balans tussen spier en vet.",
     "fullBodyWeightImpact": "Biedt een basis voor het aanpassen van trainingsbelastingen, voeding en conditioneringsprogramma's.",
-    "lactateBenefits": "De test vindt het punt waarop je snel moe wordt. Als je dat kent, train je op het juiste tempo in plaats van altijd te hard.",
-    "lactateImpact": "Je houdt het langer vol, zakt niet in op het eind en herstelt sneller. De prestatiediagnostiek in München-Trudering geeft je die cijfers.",
+    "lactateBenefits": "Een lactaattest met oplopende stappen meet hoe het bloedlactaat verandert wanneer de inspanningsintensiteit stijgt. De resultaten kunnen helpen drempels in te schatten en trainingszones te bepalen; ze wijzen niet één exact moment aan waarop vermoeidheid begint.",
+    "lactateImpact": "Bespreek mogelijke trainingsintensiteiten met een coach aan de hand van de resultaten. Prestatieveranderingen hangen ook af van het trainingsplan, herstel en andere factoren; de test alleen garandeert geen groter uithoudingsvermogen of sneller herstel. De test vindt plaats in Haar-Ottendichl bij München.",
     "fatBenefits": "Te veel vet remt je af en kost energie. We meten spieren en vet apart, zodat je vooruitgang ziet die de weegschaal verbergt.",
     "fatImpact": "Een betere lichaamssamenstelling betekent snellere sprints, makkelijker uithoudingsvermogen en minder blessures. We meten regelmatig opnieuw.",
     "psychologyBenefits": "Je leert omgaan met zenuwen, 90 minuten scherp blijven en snel terugkomen na een fout. Simpele tools voor elke dag.",
@@ -861,9 +861,18 @@
       "newToVo2": "Nieuw met VO2 max?",
       "readGuide": "Lees onze volledige VO2 max-gids — Coopertest, berekening & hoe je je maximale VO2-waarde verbetert"
     },
-    "footballWhatItIs": "Doelgerichte training gericht op voetbalspecifieke oefeningen, tactisch inzicht en het verfijnen van technische vaardigheden.",
-    "footballBenefits": "Versnelt de strategische besluitvorming en automatiseert de uitvoering onder hoge wedstrijddruk.",
-    "footballImpact": "Verhoogt de efficiëntie op het veld, het positionele inzicht en de technische precisie tijdens de wedstrijd.",
+    "footballWhatItIs": "Individuele voetbaltraining kan afgesproken technische, tactische of fysieke doelen behandelen met sportspecifieke oefeningen.",
+    "footballBenefits": "Gestructureerd oefenen kan vaardigheden en beslissingen voor de rol van een speler ondersteunen; de vertaling naar wedstrijden verschilt per speler en situatie.",
+    "footballImpact": "Het doel is training af te stemmen op de doelen van een speler en relevante metingen in de tijd te volgen; een bepaalde wedstrijdprestatie kan niet worden gegarandeerd.",
+    "footballProgressTitle": "Een praktische manier om vooruitgang bij te houden",
+    "footballProgressIntro": "Houd metingen eenvoudig en herhaalbaar, en stem extra training af op teamtraining en het wedstrijdschema.",
+    "footballProgressSteps": [
+      "Kies één concreet doel en een passende beginmeting, bijvoorbeeld een getimede sprintsplit als versnelling het doel is.",
+      "Noteer de datum, sessieduur en ervaren inspanning van de hele sessie (RPE). Het weekcijfer van de calculator gaat ervan uit dat alle sessies hetzelfde zijn.",
+      "Herhaal dezelfde meting onder vergelijkbare omstandigheden en bespreek de trend met je coach. Een belastingscore is een registratie, geen diagnose of blessurevoorspelling."
+    ],
+    "footballProgressToolLink": "Open het trainingslog en de belastingcalculator",
+    "footballProgressStoriesLink": "Lees klantverhalen en reviews",
     "nutritionWhatItIs": "Op maat gemaakt voedingsadvies met gepersonaliseerde maaltijdplannen, geoptimaliseerd voor prestatie en herstel.",
     "nutritionBenefits": "Zorgt voor een constant energieniveau, scherpt de mentale focus aan en voorkomt een fysieke inzinking tijdens de wedstrijd.",
     "nutritionImpact": "Versnelt het herstel van spierweefsel drastisch, vermindert spierpijn en maximaliseert de dagelijkse trainingscapaciteit.",
@@ -2211,26 +2220,26 @@
         "faq3a": "Ongetrainde mannen zitten op 30–40 ml/kg/min en vrouwen op 25–35. Ambitieuze amateurs halen 45–55, topduursporters boven 70."
       },
       "trainerEast": {
-        "neighborhood": "München Oost",
-        "title": "Personal trainer München Oost – 1-op-1 | Valorform",
-        "description": "Personal training in München-Oost: 1-op-1 coaching, geperiodiseerde trainingsplannen en prestatiediagnostiek voor amateurs, hardlopers en voetballers.",
-        "h1": "Personal trainer München Oost – datagedreven 1-op-1 coaching",
-        "intro": "Valorform is jouw personal trainer in München-Oost. Wij combineren sportwetenschappelijke diagnostiek met geperiodiseerde 1-op-1 coaching — meetbare vooruitgang in plaats van standaardschema's.",
+        "neighborhood": "Haar-Ottendichl bij München",
+        "title": "Personal trainer München – coaching in Haar-Ottendichl | Valorform",
+        "description": "Personal training in de Valorform-studio in Haar-Ottendichl bij München. Diensten, trainingsvormen en prijzen hangen af van het gekozen aanbod.",
+        "h1": "Personal trainer München – in onze studio in Haar-Ottendichl",
+        "intro": "De Valorform-studio bevindt zich aan de Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, bij München. Coachingvorm, trainingslocatie en inbegrepen diensten hangen af van het gekozen aanbod; bevestig de details vóór het boeken.",
         "faq1q": "Waar train je met Valorform in München-Oost?",
-        "faq1a": "In onze studio aan de Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, buiten in de parken van München-Oost of online via videocoaching.",
+        "faq1a": "Onze studio bevindt zich aan de Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl. Neem contact op om de locatie en vorm van je gekozen dienst te bevestigen.",
         "faq2q": "Wat kost personal training bij Valorform?",
-        "faq2a": "Losse sessies atletische training kosten vanaf € 95, individuele voetbaltraining vanaf € 65 per sessie van 45 minuten. Maandelijkse coachingplannen zijn op aanvraag; alle vaste prijzen staan op de prijspagina.",
+        "faq2a": "De prijzen verschillen per dienst en pakket. Bekijk de actuele servicepagina of neem contact op om de prijs vóór het boeken te bevestigen.",
         "faq3q": "Kan ik als beginner meteen starten?",
-        "faq3a": "Ja. Elk plan wordt afgestemd op jouw huidige niveau, ervaring en doelen."
+        "faq3a": "We bespreken eerst je ervaring en doelen en bevestigen daarna welke beschikbare dienst bij je past."
       }
     },
     "servicesTitle": "Onze belangrijkste diensten in {{location}}",
-    "servicesIntro": "Atletiektraining, voetbaltraining en sportvoeding — in {{location}} en overal binnen een straal van 20 km rond Oost-München. Zoek je “personal trainer bij mij in de buurt” of “voetbaltraining {{location}}”? Dan ben je hier goed.",
+    "servicesIntro": "Ontdek Valorform-diensten voor sporters in {{location}}. De studio staat in Haar-Ottendichl; locatie en vorm hangen af van de gekozen dienst.",
     "servicesCta": "Bekijk dienst",
-    "svcAthletic": "Atletiektraining in {{location}}: uithoudingsvermogen, kracht, snelheid en looptechniek op basis van geteste VO2max- en lactaatzones.",
-    "svcFootball": "Voetbaltraining in {{location}}: sprint, wendbaarheid, afwerking en herhaald sprintvermogen voor amateurs en ambitieuze spelers.",
-    "svcNutrition": "Sportvoeding in {{location}}: energie-inname, lichaamsrecompositie en herstel afgestemd op je trainingsbelasting.",
-    "radiusNote": "Persoonlijke coaching in Oost-München en de omliggende gemeenten binnen ongeveer 20 km — waaronder Trudering, Riem, Haar, Vaterstetten, Ottobrunn, Kirchheim en Poing."
+    "svcAthletic": "Atletiektraining met aandacht voor uithoudingsvermogen, kracht, snelheid en looptechniek. Bekijk de servicepagina voor actuele opties en details.",
+    "svcFootball": "Voetbaltraining voor amateurspelers en ambitieuze sporters. Bekijk de servicepagina voor actuele vormen en details.",
+    "svcNutrition": "Aanbod voor sportvoeding. Bekijk de servicepagina voor actuele diensten en details.",
+    "radiusNote": "De studio staat aan de Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl. Vraag ons naar de locatie en vorm van je gekozen dienst."
   },
   "blog": {
     "metaTitle": "Trainings- en voedingsgidsen | Valorform München",
@@ -2273,6 +2282,11 @@
     "relatedArticles": "Gerelateerde artikelen",
     "otherTools": "Andere tools",
     "allArticles": "Alle artikelen",
+    "trainingLog": {
+      "title": "Houd sessies in de loop van de tijd bij",
+      "description": "Download het lege CSV-bestand en voeg per sessie een regel toe. Sessiebelasting is de duur in minuten maal de RPE van de hele sessie; noteer context en vergelijk metingen onder vergelijkbare omstandigheden. Dit log voorspelt geen herstel of blessures.",
+      "download": "Trainingslogboek downloaden"
+    },
     "categories": {
       "nutrition": "Voedingstools",
       "performance": "Prestatietools",
@@ -2323,9 +2337,7 @@
       "accelSpeed": "Versnelling (0-10 m)",
       "accelIndex": "Versnellingsindex",
       "sessionLoad": "Belasting van de sessie",
-      "weeklyLoad": "Weekbelasting",
-      "monotony": "Monotonie",
-      "recoveryHours": "Hersteltijd",
+      "weeklyLoad": "Geschatte weekbelasting",
       "maintenanceKcal": "Onderhoudscalorieën",
       "targetKcal": "Doelcalorieën",
       "proteinG": "Eiwit",
@@ -2470,33 +2482,27 @@
       },
       "training-load-calculator": {
         "name": "Trainingsbelastingcalculator",
-        "tagline": "Sessiebelasting, weekbelasting en hoe lang je moet herstellen.",
+        "tagline": "Session RPE en geschatte weekbelasting op basis van je invoer.",
         "metaTitle": "Trainingsbelastingcalculator (session RPE) | Valorform",
-        "metaDescription": "Bereken sessie- en weekbelasting uit duur en RPE. Begrijp monotonie, herstelbehoefte en blessurerisico met deze gratis tool.",
+        "metaDescription": "Bereken session-RPE-belasting en een geschatte weekbelasting. De schatting gaat uit van identieke sessies en voorspelt geen herstel of blessures.",
         "h1": "Trainingsbelastingcalculator",
-        "intro": "Vul de duur in, hoe zwaar het voelde op een schaal van 1 tot 10 en hoe vaak je traint. Je krijgt sessiebelasting, weekbelasting en hersteltijd.",
-        "explanation": "Session RPE-belasting is simpelweg de duur in minuten maal je ervaren inspanning van 1 tot 10. Het is de meest gebruikte maat in teamsport omdat er geen apparatuur voor nodig is en het goed samenloopt met GPS-data.\n\nEen sessie van 90 minuten op RPE 7 geeft 630 arbitraire eenheden. Weekbelasting is de som. Niet één groot getal telt, maar hoe het getal verandert. Sprongen van meer dan ongeveer 30% per week hangen samen met meer spierblessures.\n\nMonotonie beschrijft hoe gelijk je dagen zijn. Zwaar, zwaar, zwaar is slechter dan zwaar, licht, zwaar bij dezelfde som. Plan lichte dagen bewust in. Beoordeel de sessie 30 minuten na afloop, niet tijdens.",
+        "intro": "Vul de duur van een sessie, de ervaren inspanning van de hele sessie op een schaal van 1 tot 10 en het aantal sessies per week in. De geschatte weekbelasting gaat ervan uit dat elke sessie even lang en zwaar is.",
+        "explanation": "Session-RPE-belasting is de duur in minuten vermenigvuldigd met je inspanningsscore voor de hele sessie op een schaal van 1 tot 10. De uitkomst in arbitraire eenheden is een schatting, geen directe meting van conditie of vermoeidheid.\n\nDeze calculator schat de weekbelasting door de belasting van één sessie te vermenigvuldigen met het opgegeven aantal sessies. Daarbij wordt aangenomen dat alle sessies hetzelfde zijn. Noteer elke sessie afzonderlijk en tel de waarden op voor de werkelijke weekbelasting als sessies verschillen. De tool berekent geen monotonie en voorspelt geen herstelbehoefte of blessurerisico. RPE is subjectief en kan door de context worden beïnvloed.",
         "advice": {
-          "high": "Dit was een zware sessie. Neem volledige 48 uur tot de volgende intensieve dag en let vandaag op slaap, eten en drinken.",
-          "moderate": "Een degelijke sessie. 24 uur is prima als je goed eet en slaapt.",
-          "low": "Een lichte sessie. Juist zulke dagen houden je zware dagen zwaar."
+          "summary": "Gebruik de sessiescore als eenvoudige registratie. Het weekcijfer is slechts een schatting die ervan uitgaat dat elke sessie hetzelfde is; het voorspelt geen herstel of blessures."
         },
         "faq": [
           {
             "q": "Wat is session RPE?",
-            "a": "De ervaren inspanning van de hele sessie op een schaal van 1 tot 10, vermenigvuldigd met de duur in minuten. Eén getal voor de belasting."
+            "a": "Vermenigvuldig de duur in minuten met je inspanningsscore voor de hele sessie op een schaal van 1 tot 10. De uitkomst is een schatting in arbitraire eenheden."
           },
           {
-            "q": "Hoeveel mag de weekbelasting stijgen?",
-            "a": "In de praktijk blijft de stijging onder ongeveer 10-30%. Grote plotselinge sprongen, zeker na een pauze, zijn het patroon dat met blessures samenhangt."
+            "q": "Hoe wordt het weekcijfer berekend?",
+            "a": "De belasting van één sessie wordt vermenigvuldigd met het opgegeven aantal sessies per week, ervan uitgaande dat alle sessies hetzelfde zijn. Tel elke geregistreerde sessie afzonderlijk op voor het werkelijke totaal."
           },
           {
-            "q": "Wat betekent monotonie?",
-            "a": "Hoe gelijk je dagelijkse belasting over de week is. Hoge monotonie bij hoge belasting hangt samen met ziekte en overbelasting."
-          },
-          {
-            "q": "Wanneer beoordeel ik een sessie?",
-            "a": "Ongeveer 30 minuten na afloop. Beoordelen tijdens de sessie weerspiegelt alleen het zwaarste moment."
+            "q": "Kan dit herstel of blessures voorspellen?",
+            "a": "Nee. Het is een eenvoudige belastingschatting en houdt geen rekening met individueel herstel, gezondheid of blessurerisico."
           }
         ]
       },
@@ -3039,7 +3045,7 @@
   },
   "auditSeo": {
     "homeTitle": "Voetbaltraining & prestatiediagnostiek München | Valorform",
-    "homeDescription": "Individuele voetbaltraining en prestatietesten in München. VO2 max, lactaattesten, krachttraining en voedingsplannen voor amateursporters.",
+    "homeDescription": "Individuele voetbaltraining en prestatietests in onze studio in Haar-Ottendichl bij München.",
     "athleteAlt": "Sporter tijdens een training met Valorform in München",
     "privacyTitle": "Privacybeleid",
     "privacyDescription": "Hoe Valorform contactgegevens, accounts, boekingen, gezondheidsgegevens, betalingen en websiteanalyses verwerkt.",
@@ -3047,9 +3053,9 @@
     "termsDescription": "Voorwaarden voor coaching, testen, boekingen, betalingen en annuleringen bij Valorform.",
     "cookiesDescription": "Cookies, browseropslag en analyses bij Valorform en het beheren van je voorkeuren.",
     "trainerTitle": "Personal trainer München – 1-op-1 training | Valorform",
-    "trainerDescription": "Personal trainer in München: individuele training voor kracht, uithoudingsvermogen en fitheid met prestatietests. Prijzen per pakket; alleen op afspraak.",
+    "trainerDescription": "Personal training in de Valorform-studio in Haar-Ottendichl bij München. Diensten, tests, trainingsvormen en prijzen hangen af van het gekozen aanbod; alleen op afspraak.",
     "trainerH1": "Personal trainer München",
-    "trainerLocation": "München",
+    "trainerLocation": "Haar-Ottendichl bij München",
     "localBodies": {
       "truderingDiagnostics": [
         "Prestatietesten voor sporters uit Trudering beginnen met je trainingsgeschiedenis en doelen. VO2 max, lactaatdrempels en lichaamssamenstelling helpen bepalen waar je training moet veranderen. We leggen vooraf uit wat je van de sessie kunt verwachten.",
@@ -3062,9 +3068,9 @@
         "We bespreken de resultaten en vertalen ze naar trainingsadvies. Hartslag- en tempozones helpen bij duurtraining, intervallen en herstel. Een vervolgtest kan laten zien of je training meetbare vooruitgang oplevert."
       ],
       "trainerEast": [
-        "Personal training in München combineert kracht, uithoudingsvermogen en herstel rond je doelen. We werken met fitnessliefhebbers en amateursporters uit Trudering, Riem en de ruimere regio. Online coaching is mogelijk wanneer dat bij je doelen past.",
-        "We beginnen met je trainingsgeschiedenis, beweging en huidige conditie. Indien nuttig geven lichaamssamenstelling, lactaat- of VO2 max-testen extra informatie. Je programma legt vervolgens prioriteiten voor kracht, conditie en techniek vast.",
-        "Regelmatige gesprekken helpen het programma aan te passen aan je vooruitgang en agenda. Je kunt kiezen voor coaching in het Nederlands, Duits, Engels of Pools. Bekijk de diensten voor actuele mogelijkheden en neem contact op voor een passende training."
+        "Personal training vindt plaats in onze studio in Haar-Ottendichl bij München. Locatie en vorm hangen af van de gekozen dienst; neem contact op om de mogelijkheden te bevestigen.",
+        "Vóór het boeken bespreken we je doelen, ervaring en planning. Tests of andere analyses zijn alleen inbegrepen als ze expliciet bij de gekozen dienst staan vermeld.",
+        "Inbegrepen diensten, follow-up en eventuele planaanpassingen hangen af van het gekozen aanbod. Coaching is mogelijk in het Nederlands, Duits, Engels en Pools; neem contact op voor actuele opties."
       ]
     },
     "legalSuffix": "Valorform performancetraining München"
@@ -3241,9 +3247,9 @@
         "takeaway": "Je krijgt je VO2max-waarde en trainingszones die je vanaf je volgende training kunt gebruiken."
       },
       "trainerEast": {
-        "for": "Voor mensen in het oosten van München, uit Haar, Trudering, Riem en omgeving, die één-op-één coaching willen op basis van metingen in plaats van aannames.",
-        "process": "We beginnen met een gesprek over je doelen, ervaring en agenda en plannen daarna de training. Sessies zijn individueel; teamtraining is op aanvraag mogelijk.",
-        "takeaway": "Je krijgt een plan dat bij je niveau past en een coach die het bijstuurt naarmate je vooruitgaat."
+        "for": "Voor mensen die personal training in onze studio in Haar-Ottendichl bij München overwegen. De beschikbare vormen hangen af van de gekozen dienst.",
+        "process": "Bespreek vóór het boeken je doelen, ervaring en planning met ons. Locatie, coachingvorm en eventuele tests hangen af van de gekozen dienst.",
+        "takeaway": "We bevestigen de servicegegevens voordat je boekt. Trainingsplannen en voortgangscontroles zijn alleen inbegrepen als dat bij je gekozen aanbod staat."
       },
       "fitness": {
         "for": "Voor beginners, herstarters en fitnessliefhebbers die blijvende gewoontes, begeleiding en houvast willen in plaats van een kort programma.",
@@ -3338,10 +3344,10 @@
       },
       "trainer": {
         "included": [
-          "Kennismakingsgesprek over doelen, ervaring en planning",
-          "Een individueel trainingsplan dat bij je niveau past",
-          "Persoonlijke begeleiding door je coach",
-          "Aanpassing van het plan aan je vooruitgang"
+          "Doelen, ervaring en planning bespreken vóór het boeken",
+          "Beschikbare diensten en inbegrepen onderdelen bekijken",
+          "Locatie en vorm van je gekozen dienst bevestigen",
+          "Trainingsplannen en follow-up hangen af van het aanbod"
         ],
         "insuranceQ": "Vergoedt de zorgverzekering personal training?",
         "worthQ": "Voor wie is personal training de moeite waard?",

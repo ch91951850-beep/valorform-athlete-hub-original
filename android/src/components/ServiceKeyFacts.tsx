@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Card, CardContent } from "@/components/ui/card";
 import { useCurrencyFormat } from "@/hooks/useCurrencyFormat";
-import { DURATION_PLACEHOLDER, SERVICE_FACTS, type FactKey } from "@/data/serviceFacts";
+import { SERVICE_FACTS, type FactKey } from "@/data/serviceFacts";
 import type { FaqItem } from "@/components/ServiceFaq";
 
 function usePriceText(service: FactKey): string | null {
@@ -41,12 +41,14 @@ export function ServiceKeyFacts({ service }: { service: FactKey }) {
         <Card className="bg-card border-border">
           <CardContent className="p-6 grid gap-6 md:grid-cols-2">
             <dl className="space-y-4">
-              <div>
-                <dt className="text-sm text-muted-foreground">{t("facts.duration")}</dt>
-                <dd className="text-xl font-semibold text-foreground">
-                  {fact.durationMinutes ? t("facts.minutes", { value: fact.durationMinutes }) : DURATION_PLACEHOLDER}
-                </dd>
-              </div>
+              {fact.durationMinutes !== null ? (
+                <div>
+                  <dt className="text-sm text-muted-foreground">{t("facts.duration")}</dt>
+                  <dd className="text-xl font-semibold text-foreground">
+                    {t("facts.minutes", { value: fact.durationMinutes })}
+                  </dd>
+                </div>
+              ) : null}
               <div>
                 <dt className="text-sm text-muted-foreground">{t("facts.price")}</dt>
                 <dd className="text-xl font-semibold text-foreground">

@@ -167,15 +167,12 @@ export const TOOLS: ToolDef[] = [
     compute: (v) => {
       const load = num(v.duration) * num(v.rpe);
       const weekly = load * num(v.weeklySessions);
-      const monotony = num(v.weeklySessions) >= 6 ? 2.1 : num(v.weeklySessions) >= 4 ? 1.6 : 1.2;
       return {
         results: [
           { labelKey: "sessionLoad", value: round(load), unit: "AU" },
           { labelKey: "weeklyLoad", value: round(weekly), unit: "AU" },
-          { labelKey: "monotony", value: round(monotony, 1) },
-          { labelKey: "recoveryHours", value: round(load >= 700 ? 48 : load >= 400 ? 24 : 12), unit: "h" },
         ],
-        adviceKey: load >= 700 ? "high" : load >= 400 ? "moderate" : "low",
+        adviceKey: "summary",
       };
     },
   },

@@ -641,8 +641,8 @@
     "eliteFeedbackDesc": "Spostrzeżenia coachingowe w czasie rzeczywistym, których nie uzyskasz zdalnie",
     "fullBodyWeightBenefits": "Pomaga monitorować wzrost, przyrost siły i równowagę między mięśniami a tłuszczem.",
     "fullBodyWeightImpact": "Zapewnia punkt odniesienia do dostosowywania obciążeń treningowych, żywienia i programów kondycyjnych.",
-    "lactateBenefits": "Test znajduje moment, w którym zaczynasz szybko się męczyć. Znając go, trenujesz we właściwym tempie, a nie ciągle na maksa.",
-    "lactateImpact": "Wytrzymujesz dłużej, nie gaśniesz na koniec i szybciej wracasz do formy. Diagnostyka wydolnościowa w Monachium-Trudering daje Ci konkretne liczby.",
+    "lactateBenefits": "Test stopniowany mierzy, jak zmienia się stężenie mleczanu we krwi wraz ze wzrostem intensywności wysiłku. Wyniki mogą pomóc oszacować progi i dobrać strefy treningowe; nie wskazują jednego dokładnego momentu, w którym zaczyna się zmęczenie.",
+    "lactateImpact": "Omów z trenerem możliwe intensywności treningowe na podstawie wyników. Zmiany wydolności zależą również od całego planu treningowego, regeneracji i innych czynników; sam test nie gwarantuje lepszej wytrzymałości ani szybszej regeneracji. Test odbywa się w Haar-Ottendichl koło Monachium.",
     "fatBenefits": "Nadmiar tłuszczu spowalnia i kosztuje energię. Mierzymy mięśnie i tłuszcz osobno, więc widzisz postęp, którego waga nie pokaże.",
     "fatImpact": "Lepszy skład ciała to szybsze sprinty, łatwiejsza wytrzymałość i mniej kontuzji. Powtarzamy pomiar co kilka tygodni, by dieta i trening trzymały kurs.",
     "psychologyBenefits": "Uczysz się radzić sobie ze stresem, utrzymać skupienie przez całe 90 minut i szybko wracać po błędzie. Proste narzędzia do codziennego użytku.",
@@ -861,9 +861,18 @@
       "newToVo2": "Nowy w temacie VO2 max?",
       "readGuide": "Przeczytaj nasz pełny przewodnik po VO2 max — test Coopera, obliczenia i sposoby poprawy maksymalnego poziomu VO2"
     },
-    "footballWhatItIs": "Ukierunkowany trening skupiony na piłkarskich ćwiczeniach, świadomości taktycznej i doskonaleniu umiejętności technicznych.",
-    "footballBenefits": "Przyspiesza podejmowanie strategicznych decyzji i automatyzuje działania w warunkach wysokiej presji meczowej.",
-    "footballImpact": "Podnosi efektywność na boisku, inteligencję pozycyjną oraz precyzję techniczną podczas gry.",
+    "footballWhatItIs": "Indywidualny trening piłkarski może obejmować uzgodnione cele techniczne, taktyczne lub motoryczne i ćwiczenia związane z dyscypliną.",
+    "footballBenefits": "Ustrukturyzowany trening może wspierać umiejętności i decyzje istotne dla danej roli; przełożenie na grę zależy od zawodnika i sytuacji.",
+    "footballImpact": "Celem jest dopasowanie treningu do celów zawodnika i obserwowanie odpowiednich pomiarów w czasie; nie można zagwarantować konkretnego wyniku meczowego.",
+    "footballProgressTitle": "Praktyczny sposób monitorowania postępów",
+    "footballProgressIntro": "Wybierz proste, powtarzalne pomiary i dopasuj dodatkowy trening do zajęć zespołu oraz terminarza meczów.",
+    "footballProgressSteps": [
+      "Wybierz konkretny cel i pasujący pomiar początkowy, np. zmierzony międzyczas sprintu, jeśli pracujesz nad przyspieszeniem.",
+      "Zapisuj datę, czas trwania i odczuwany wysiłek całego treningu (RPE). Tygodniowy wynik kalkulatora zakłada, że każda jednostka jest taka sama.",
+      "Powtórz ten sam pomiar w porównywalnych warunkach i omów trend z trenerem. Wynik obciążenia to zapis, a nie diagnoza ani prognoza kontuzji."
+    ],
+    "footballProgressToolLink": "Otwórz dziennik i kalkulator obciążenia",
+    "footballProgressStoriesLink": "Przeczytaj historie klientów i opinie",
     "nutritionWhatItIs": "Spersonalizowane wsparcie dietetyczne obejmujące plany żywieniowe zoptymalizowane pod kątem wydolności i regeneracji.",
     "nutritionBenefits": "Zapewnia stabilny poziom energii, wyostrza koncentrację i zapobiega nagłemu spadkowi sił w trakcie meczu.",
     "nutritionImpact": "Drastycznie przyspiesza odbudowę tkanki mięśniowej, zmniejsza bolesność i maksymalizuje codzienne zdolności treningowe.",
@@ -2211,26 +2220,26 @@
         "faq3a": "Nietrenujący mężczyźni mają 30–40 ml/kg/min, kobiety 25–35. Ambitni amatorzy osiągają 45–55, elita ponad 70."
       },
       "trainerEast": {
-        "neighborhood": "Monachium Wschód",
-        "title": "Trener personalny Monachium Wschód 1:1 | Valorform",
-        "description": "Trening personalny w Monachium Wschód: coaching 1:1, periodyzowane plany treningowe i diagnostyka wydolnościowa dla amatorów, biegaczy i piłkarzy.",
-        "h1": "Trener personalny Monachium Wschód – coaching 1:1 oparty na danych",
-        "intro": "Valorform to Twój trener personalny we wschodnim Monachium. Łączymy diagnostykę sportową z periodyzowanym coachingiem 1:1 — mierzalny postęp zamiast szablonowych planów.",
+        "neighborhood": "Haar-Ottendichl koło Monachium",
+        "title": "Trener personalny Monachium – trening w Haar-Ottendichl | Valorform",
+        "description": "Trening personalny w studiu Valorform w Haar-Ottendichl koło Monachium. Usługi, formy treningu i ceny zależą od wybranej oferty.",
+        "h1": "Trener personalny Monachium – w naszym studiu w Haar-Ottendichl",
+        "intro": "Studio Valorform znajduje się przy Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, koło Monachium. Forma coachingu, miejsce treningu i zakres usługi zależą od wybranej oferty; przed rezerwacją potwierdź szczegóły.",
         "faq1q": "Gdzie odbywają się treningi z Valorform we wschodnim Monachium?",
-        "faq1a": "W naszym studiu przy Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, na świeżym powietrzu w parkach wschodniego Monachium lub online.",
+        "faq1a": "Nasze studio znajduje się przy Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl. Skontaktuj się z nami, aby potwierdzić miejsce i formę wybranej usługi.",
         "faq2q": "Ile kosztuje trening personalny w Valorform?",
-        "faq2a": "Pojedyncze sesje treningu atletycznego kosztują od 95 €, indywidualny trening piłkarski od 65 € za sesję 45-minutową. Miesięczne plany treningowe oferujemy na zapytanie; wszystkie stałe ceny są w cenniku.",
+        "faq2a": "Ceny zależą od usługi i pakietu. Sprawdź aktualną stronę usługi lub skontaktuj się z nami, aby potwierdzić cenę przed rezerwacją.",
         "faq3q": "Czy mogę zacząć jako początkujący?",
-        "faq3a": "Tak. Każdy plan dopasowujemy do Twojego obecnego poziomu, doświadczenia i celów."
+        "faq3a": "Najpierw omówimy Twoje doświadczenie i cele, a następnie potwierdzimy, która z dostępnych usług będzie odpowiednia."
       }
     },
     "servicesTitle": "Nasze główne usługi w {{location}}",
-    "servicesIntro": "Trening atletyczny, trening piłkarski i żywienie sportowe — w {{location}} i w całym promieniu 20 km wokół wschodniego Monachium. Szukasz „trener personalny w pobliżu” albo „trening piłkarski {{location}}”? Trafiłeś idealnie.",
+    "servicesIntro": "Poznaj usługi Valorform dla sportowców w {{location}}. Studio znajduje się w Haar-Ottendichl; miejsce i forma zależą od wybranej usługi.",
     "servicesCta": "Zobacz usługę",
-    "svcAthletic": "Trening atletyczny w {{location}}: wytrzymałość, siła, szybkość i technika biegu w oparciu o zmierzone strefy VO2max i mleczanowe.",
-    "svcFootball": "Trening piłkarski w {{location}}: przyspieszenie, zwinność, wykończenie akcji i wytrzymałość sprinterska dla amatorów i ambitnych zawodników.",
-    "svcNutrition": "Żywienie sportowe w {{location}}: energia, rekompozycja sylwetki i regeneracja dopasowane do obciążeń treningowych.",
-    "radiusNote": "Treningi stacjonarne we wschodnim Monachium i okolicznych gminach w promieniu około 20 km — m.in. Trudering, Riem, Haar, Vaterstetten, Ottobrunn, Kirchheim i Poing."
+    "svcAthletic": "Trening atletyczny obejmujący wytrzymałość, siłę, szybkość i technikę biegu. Aktualne opcje i szczegóły znajdziesz na stronie usługi.",
+    "svcFootball": "Trening piłkarski dla amatorów i ambitnych zawodników. Aktualne formy i szczegóły znajdziesz na stronie usługi.",
+    "svcNutrition": "Oferta dotycząca żywienia sportowego. Aktualne usługi i szczegóły znajdziesz na stronie usługi.",
+    "radiusNote": "Studio znajduje się przy Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl. Zapytaj nas o miejsce i formę wybranej usługi."
   },
   "blog": {
     "metaTitle": "Poradniki treningowe i żywieniowe | Valorform Monachium",
@@ -2273,6 +2282,11 @@
     "relatedArticles": "Powiązane artykuły",
     "otherTools": "Inne narzędzia",
     "allArticles": "Wszystkie artykuły",
+    "trainingLog": {
+      "title": "Śledź treningi w czasie",
+      "description": "Pobierz pusty plik CSV i dodawaj po jednym wierszu na każdy trening. Obciążenie jednostki to czas w minutach pomnożony przez RPE całego treningu; zapisuj kontekst i porównuj wyniki mierzone w podobnych warunkach. Dziennik nie przewiduje regeneracji ani kontuzji.",
+      "download": "Pobierz szablon dziennika treningowego"
+    },
     "categories": {
       "nutrition": "Narzędzia żywieniowe",
       "performance": "Narzędzia wydolnościowe",
@@ -2323,9 +2337,7 @@
       "accelSpeed": "Przyspieszenie (0-10 m)",
       "accelIndex": "Wskaźnik przyspieszenia",
       "sessionLoad": "Obciążenie jednostki",
-      "weeklyLoad": "Obciążenie tygodniowe",
-      "monotony": "Monotonia",
-      "recoveryHours": "Okno regeneracji",
+      "weeklyLoad": "Szacowane obciążenie tygodniowe",
       "maintenanceKcal": "Kalorie na utrzymanie",
       "targetKcal": "Kalorie docelowe",
       "proteinG": "Białko",
@@ -2470,33 +2482,27 @@
       },
       "training-load-calculator": {
         "name": "Kalkulator obciążenia treningowego",
-        "tagline": "Obciążenie jednostki, obciążenie tygodniowe i potrzeba regeneracji.",
+        "tagline": "Session RPE i szacowane obciążenie tygodniowe na podstawie podanych danych.",
         "metaTitle": "Kalkulator obciążenia treningowego (session RPE) | Valorform",
-        "metaDescription": "Oblicz obciążenie jednostki i tygodnia na podstawie czasu i RPE. Zrozum monotonię, regenerację i ryzyko kontuzji.",
+        "metaDescription": "Oblicz obciążenie session RPE i szacowane obciążenie tygodniowe. Szacunek zakłada identyczne treningi i nie przewiduje regeneracji ani kontuzji.",
         "h1": "Kalkulator obciążenia treningowego",
-        "intro": "Wpisz czas trwania, odczuwaną ciężkość od 1 do 10 oraz liczbę treningów w tygodniu. Otrzymasz obciążenie, sumę tygodniową i okno regeneracji.",
-        "explanation": "Obciążenie session RPE to po prostu czas w minutach pomnożony przez odczuwany wysiłek od 1 do 10. To najczęściej używana miara w sportach zespołowych, bo nie wymaga sprzętu i dobrze zgadza się z danymi GPS.\n\nJednostka 90 minut przy RPE 7 daje 630 jednostek umownych. Obciążenie tygodniowe to suma. Ważna jest nie jedna duża liczba, lecz jej zmiana. Skoki powyżej około 30% tygodniowo wiążą się z większą liczbą urazów mięśniowych.\n\nMonotonia opisuje, jak podobne są twoje dni. Ciężko, ciężko, ciężko jest gorsze niż ciężko, lekko, ciężko przy tej samej sumie. Planuj lekkie dni świadomie. Oceniaj jednostkę 30 minut po jej zakończeniu.",
+        "intro": "Podaj czas trwania treningu, odczuwany wysiłek całej jednostki w skali 1-10 oraz liczbę treningów w tygodniu. Szacowany wynik tygodniowy zakłada, że każdy trening ma taki sam czas i intensywność.",
+        "explanation": "Obciążenie session RPE to czas w minutach pomnożony przez ocenę wysiłku całego treningu w skali 1-10. Wynik w jednostkach umownych jest szacunkiem, a nie bezpośrednim pomiarem sprawności lub zmęczenia.\n\nKalkulator szacuje obciążenie tygodniowe, mnożąc obciążenie jednej jednostki przez podaną liczbę treningów. Zakłada, że wszystkie treningi są takie same. Aby obliczyć rzeczywistą sumę przy różnych treningach, zapisuj każdą jednostkę i dodawaj jej osobny wynik. Narzędzie nie oblicza monotonii ani nie przewiduje regeneracji lub ryzyka kontuzji. RPE jest subiektywne i zależy od kontekstu.",
         "advice": {
-          "high": "To była ciężka jednostka. Odczekaj pełne 48 godzin do kolejnego intensywnego dnia i zadbaj o sen, jedzenie i płyny.",
-          "moderate": "Solidna jednostka. 24 godziny przerwy wystarczą przy dobrym śnie i odżywianiu.",
-          "low": "Lekka jednostka. Takie dni sprawiają, że ciężkie dni mogą pozostać ciężkie."
+          "summary": "Używaj wyniku jednostki jako prostego zapisu. Wynik tygodniowy to tylko szacunek zakładający identyczne treningi; nie przewiduje regeneracji ani kontuzji."
         },
         "faq": [
           {
             "q": "Co jest session RPE?",
-            "a": "Odczuwany wysiłek całej jednostki w skali 1-10 pomnożony przez czas w minutach. Daje jedną liczbę opisującą obciążenie."
+            "a": "Pomnóż czas w minutach przez ocenę wysiłku całego treningu w skali 1-10. Wynik jest szacunkiem w jednostkach umownych."
           },
           {
-            "q": "O ile bezpiecznie zwiększać obciążenie tygodniowe?",
-            "a": "W praktyce wzrost utrzymuje się poniżej około 10-30%. Duże nagłe skoki, zwłaszcza po przerwie, to typowy schemat prowadzący do urazu."
+            "q": "Jak obliczany jest wynik tygodniowy?",
+            "a": "Obciążenie jednej jednostki mnoży się przez podaną liczbę treningów w tygodniu, zakładając, że wszystkie są takie same. Aby poznać rzeczywistą sumę, dodaj wyniki każdej zapisanej jednostki."
           },
           {
-            "q": "Co oznacza monotonia?",
-            "a": "To podobieństwo dziennych obciążeń w tygodniu. Wysoka monotonia przy wysokim obciążeniu wiąże się z infekcjami i przeciążeniem."
-          },
-          {
-            "q": "Kiedy oceniać jednostkę?",
-            "a": "Około 30 minut po zakończeniu. Ocena w trakcie odzwierciedla tylko najcięższy moment."
+            "q": "Czy kalkulator przewiduje regenerację lub kontuzję?",
+            "a": "Nie. To proste oszacowanie obciążenia, które nie uwzględnia indywidualnej regeneracji, stanu zdrowia ani ryzyka kontuzji."
           }
         ]
       },
@@ -3039,7 +3045,7 @@
   },
   "auditSeo": {
     "homeTitle": "Trening piłkarski i diagnostyka Monachium | Valorform",
-    "homeDescription": "Indywidualny trening piłkarski i diagnostyka sportowa w Monachium. VO2 max, test mleczanowy, trening siłowy i żywienie dla sportowców amatorów.",
+    "homeDescription": "Indywidualny trening piłkarski i diagnostyka sportowa w naszym studiu w Haar-Ottendichl koło Monachium.",
     "athleteAlt": "Sportowiec podczas treningu z Valorform w Monachium",
     "privacyTitle": "Polityka prywatności",
     "privacyDescription": "Jak Valorform przetwarza dane kontaktowe, konta, rezerwacje, dane zdrowotne, płatności i analizy witryny.",
@@ -3047,9 +3053,9 @@
     "termsDescription": "Warunki treningów, diagnostyki, rezerwacji, płatności i anulowania usług Valorform.",
     "cookiesDescription": "Pliki cookie, pamięć przeglądarki i analityka Valorform oraz zarządzanie ustawieniami.",
     "trainerTitle": "Trener personalny Monachium – trening 1:1 | Valorform",
-    "trainerDescription": "Trener personalny w Monachium: indywidualny trening siły, wytrzymałości i kondycji z diagnostyką sportową. Ceny zależą od pakietu; po umówieniu terminu.",
+    "trainerDescription": "Trening personalny w studiu Valorform w Haar-Ottendichl koło Monachium. Usługi, testy, formy treningu i ceny zależą od wybranej oferty; wyłącznie po umówieniu terminu.",
     "trainerH1": "Trener personalny Monachium",
-    "trainerLocation": "Monachium",
+    "trainerLocation": "Haar-Ottendichl koło Monachium",
     "localBodies": {
       "truderingDiagnostics": [
         "Diagnostyka sportowa dla osób z Trudering zaczyna się od historii treningów i celów. VO2 max, progi mleczanowe i skład ciała pomagają określić potrzebne zmiany. Przed sesją wyjaśniamy przebieg każdego badania.",
@@ -3062,9 +3068,9 @@
         "Omawiamy wyniki i przekładamy je na zalecenia treningowe. Strefy tętna i tempa pomagają planować wytrzymałość, interwały oraz regenerację. Kolejny test może pokazać mierzalne postępy."
       ],
       "trainerEast": [
-        "Trening personalny w Monachium łączy siłę, wytrzymałość i regenerację wokół twoich celów. Pracujemy z miłośnikami aktywności i sportowcami amatorami z Trudering, Riem i okolic. W odpowiednich przypadkach dostępne jest prowadzenie online.",
-        "Zaczynamy od historii treningów, ruchu i aktualnej kondycji. W razie potrzeby analiza składu ciała, test mleczanowy lub VO2 max dostarczają dodatkowych danych. Program ustala priorytety siłowe, kondycyjne i techniczne.",
-        "Regularne rozmowy pomagają dopasować program do postępów i planu dnia. Prowadzenie jest dostępne po polsku, niemiecku, angielsku i niderlandzku. Aktualne opcje znajdziesz na stronach usług; skontaktuj się z nami, aby omówić odpowiedni trening."
+        "Trening personalny odbywa się w studiu Valorform w Haar-Ottendichl koło Monachium. Miejsce i forma zależą od wybranej usługi; skontaktuj się z nami, aby potwierdzić dostępne opcje.",
+        "Przed rezerwacją omawiamy Twoje cele, doświadczenie i harmonogram. Testy lub inne analizy są wliczone tylko wtedy, gdy wybrana usługa wyraźnie je obejmuje.",
+        "Zakres usługi, dalsza opieka i ewentualne zmiany planu zależą od wybranej oferty. Prowadzimy po polsku, niemiecku, angielsku i niderlandzku; skontaktuj się z nami, aby poznać aktualne opcje."
       ]
     },
     "legalSuffix": "Valorform Monachium – trening"
@@ -3241,9 +3247,9 @@
         "takeaway": "Otrzymujesz wartość VO2 max i strefy treningowe, z których skorzystasz już na następnym treningu."
       },
       "trainerEast": {
-        "for": "Dla osób ze wschodniego Monachium, z Haar, Trudering, Riem i okolic, które chcą treningu indywidualnego opartego na pomiarach, a nie domysłach.",
-        "process": "Zaczynamy od rozmowy o celach, doświadczeniu i grafiku, a potem planujemy trening. Sesje są indywidualne; trening zespołowy jest dostępny na zapytanie.",
-        "takeaway": "Dostajesz plan dopasowany do Twojego poziomu i trenera, który koryguje go wraz z postępami."
+        "for": "Dla osób zainteresowanych treningiem personalnym w naszym studiu w Haar-Ottendichl koło Monachium. Dostępne formy zależą od wybranej usługi.",
+        "process": "Przed rezerwacją omów z nami swoje cele, doświadczenie i harmonogram. Miejsce, forma coachingu i ewentualne testy zależą od wybranej usługi.",
+        "takeaway": "Potwierdzamy szczegóły usługi przed rezerwacją. Plany treningowe i kontrola postępów są dostępne tylko wtedy, gdy obejmuje je wybrana oferta."
       },
       "fitness": {
         "for": "Dla początkujących, osób wracających do ruchu i entuzjastów fitnessu, którzy chcą trwałych nawyków, wsparcia i systematyczności zamiast krótkiego programu.",
@@ -3338,10 +3344,10 @@
       },
       "trainer": {
         "included": [
-          "Rozmowa wstępna o celach, doświadczeniu i harmonogramie",
-          "Indywidualny plan treningowy dopasowany do Twojego poziomu",
-          "Osobista opieka trenera",
-          "Dostosowywanie planu do Twoich postępów"
+          "Omówienie celów, doświadczenia i harmonogramu przed rezerwacją",
+          "Przegląd dostępnych usług i ich zakresu",
+          "Potwierdzenie miejsca i formy wybranej usługi",
+          "Plany treningowe i dalsza opieka zależą od oferty"
         ],
         "insuranceQ": "Czy kasa chorych pokrywa koszt treningu personalnego?",
         "worthQ": "Dla kogo trening personalny jest opłacalny?",

@@ -29,6 +29,7 @@ const FootballTraining = () => {
   const { formatPrice } = useCurrencyFormat();
   const coreFaqs = useCoreFaqs("football");
   const footballFaqs = [...coreFaqs, ...(t("servicePages.footballTraining.faqs", { returnObjects: true }) as { q: string; a: string }[])];
+  const footballProgressSteps = t("servicePages.footballProgressSteps", { returnObjects: true }) as string[];
 
   const handleAddSessionToCart = (sessionType: string, price: string, priceKey: string) => {
     const priceId = FOOTBALL_SESSION_PRICES[priceKey];
@@ -139,6 +140,24 @@ const FootballTraining = () => {
           <div className="my-8 -mx-4">
             <FootballTrainingPillars />
           </div>
+
+          <Card className="bg-card border-border mb-8">
+            <CardContent className="p-8">
+              <h2 className="text-2xl font-bold text-foreground mb-3">{t("servicePages.footballProgressTitle")}</h2>
+              <p className="text-muted-foreground mb-4">{t("servicePages.footballProgressIntro")}</p>
+              <ol className="list-decimal pl-5 space-y-2 text-muted-foreground">
+                {footballProgressSteps.map((step) => <li key={step}>{step}</li>)}
+              </ol>
+              <div className="flex flex-wrap gap-3 mt-6">
+                <Button asChild variant="outline">
+                  <Link to="/tools/training-load-calculator">{t("servicePages.footballProgressToolLink")}</Link>
+                </Button>
+                <Button asChild variant="outline">
+                  <Link to="/reviews">{t("servicePages.footballProgressStoriesLink")}</Link>
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
 
           {/* Football Training Programs - Session Packs */}
           <Card className="bg-card border-primary/50 border-2 mb-6">

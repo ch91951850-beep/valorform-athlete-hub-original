@@ -198,6 +198,20 @@ export default function ToolPage() {
             </p>
           </section>
 
+          {tool.slug === "training-load-calculator" ? (
+            <section className="mt-8 rounded-xl border border-border bg-card p-6">
+              <h2 className="text-2xl font-bold text-foreground mb-2">{t("tools.trainingLog.title")}</h2>
+              <p className="text-muted-foreground mb-4">{t("tools.trainingLog.description")}</p>
+              <a
+                href="/training-load-log-template.csv"
+                download
+                className="inline-flex items-center rounded-md bg-primary px-4 py-2 font-semibold text-primary-foreground hover:bg-primary/90"
+              >
+                {t("tools.trainingLog.download")}
+              </a>
+            </section>
+          ) : null}
+
           <section className="mt-12 rounded-xl border border-primary/30 bg-primary/5 p-6 text-center">
             <h2 className="text-2xl font-bold text-foreground mb-2">{t("tools.ctaTitle")}</h2>
             <p className="text-muted-foreground mb-4">{t("tools.ctaBody")}</p>

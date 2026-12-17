@@ -641,8 +641,8 @@
     "eliteFeedbackDesc": "Echtzeit-Coaching-Einblicke, die du remote nicht bekommst",
     "fullBodyWeightBenefits": "Hilft bei der Überwachung von Wachstum, Kraftzuwächsen und dem Gleichgewicht zwischen Muskeln und Fett.",
     "fullBodyWeightImpact": "Bietet eine Grundlage für die Anpassung von Trainingsbelastungen, Ernährung und Konditionsprogrammen.",
-    "lactateBenefits": "Der Test findet den Punkt, ab dem du schnell müde wirst. Wenn du ihn kennst, trainierst du im richtigen Tempo statt immer zu hart.",
-    "lactateImpact": "Du hältst länger durch, brichst am Ende nicht ein und erholst dich schneller. Die Leistungsdiagnostik in München-Trudering liefert dir die Zahlen dazu.",
+    "lactateBenefits": "Ein Stufentest misst, wie sich das Blutlaktat mit steigender Belastungsintensität verändert. Die Ergebnisse können helfen, Schwellen einzuordnen und Trainingsbereiche abzuleiten; sie zeigen keinen einzelnen exakten Punkt, an dem Müdigkeit beginnt.",
+    "lactateImpact": "Besprich anhand der Ergebnisse mögliche Trainingsintensitäten mit einem Coach. Leistungsänderungen hängen auch vom Trainingsplan, der Erholung und weiteren Faktoren ab; der Test allein garantiert weder mehr Ausdauer noch schnellere Erholung. Der Test findet in Haar-Ottendichl bei München statt.",
     "fatBenefits": "Zu viel Körperfett bremst dich und kostet Energie. Wir messen Muskeln und Fett getrennt. So siehst du Fortschritte, die die Waage verschweigt.",
     "fatImpact": "Eine bessere Körperzusammensetzung bedeutet schnellere Sprints, leichtere Ausdauer und weniger Verletzungen. Wir messen regelmäßig nach, damit Ernährung und Training passen.",
     "psychologyBenefits": "Du lernst, mit Nervosität umzugehen, 90 Minuten fokussiert zu bleiben und nach Fehlern schnell zurückzukommen. Einfache Werkzeuge für den Alltag.",
@@ -861,9 +861,18 @@
       "newToVo2": "Neu bei VO2 max?",
       "readGuide": "Lies unseren vollständigen VO2-Max-Leitfaden — Cooper-Test, Berechnung & wie man den maximalen VO2-Wert verbessert"
     },
-    "footballWhatItIs": "Zielgerichtetes Training mit Fokus auf fußballspezifische Übungen, taktisches Verständnis und die Verfeinerung technischer Fertigkeiten.",
-    "footballBenefits": "Beschleunigt die strategische Entscheidungsfindung und automatisiert Handlungsabläufe unter hohem Wettkampfdruck.",
-    "footballImpact": "Steigert die Effizienz auf dem Platz, die positionelle Intelligenz sowie die technische Präzision während des Spiels.",
+    "footballWhatItIs": "Individuelles Fußballtraining kann vereinbarte technische, taktische oder athletische Ziele mit sportartspezifischen Übungen aufgreifen.",
+    "footballBenefits": "Strukturiertes Üben kann Fähigkeiten und Entscheidungen für die jeweilige Rolle fördern. Der Transfer ins Spiel hängt von Person und Situation ab.",
+    "footballImpact": "Ziel ist es, das Training an den individuellen Zielen auszurichten und passende Messwerte im Verlauf zu überprüfen. Ein bestimmter Spielerfolg ist nicht garantiert.",
+    "footballProgressTitle": "Fortschritte praktisch dokumentieren",
+    "footballProgressIntro": "Nutze wenige, wiederholbare Messwerte und stimme zusätzliche Einheiten auf Mannschaftstraining und Spielplan ab.",
+    "footballProgressSteps": [
+      "Wähle ein konkretes Ziel und einen passenden Ausgangswert, zum Beispiel eine gemessene Sprintzwischenzeit für das Beschleunigungsvermögen.",
+      "Notiere Datum, Dauer und die Anstrengung der gesamten Einheit (RPE). Der Wochenwert im Rechner setzt voraus, dass alle Einheiten gleich sind.",
+      "Wiederhole dieselbe Messung unter vergleichbaren Bedingungen und bespreche den Verlauf mit deinem Coach. Ein Belastungswert ist eine Aufzeichnung, keine Diagnose oder Verletzungsprognose."
+    ],
+    "footballProgressToolLink": "Trainingsprotokoll und Belastungsrechner öffnen",
+    "footballProgressStoriesLink": "Kundenberichte und Bewertungen lesen",
     "nutritionWhatItIs": "Maßgeschneiderte Ernährungsberatung mit personalisierten Ernährungsplänen, optimiert für Leistung und Regeneration.",
     "nutritionBenefits": "Sorgt für konstant hohe Energielevels, schärft den mentalen Fokus und beugt einem Leistungsabfall während des Spiels vor.",
     "nutritionImpact": "Beschleunigt die Regeneration des Muskelgewebes drastisch, reduziert Muskelkater und maximiert die tägliche Trainingskapazität.",
@@ -2211,26 +2220,26 @@
         "faq3a": "Untrainierte Männer liegen bei 30–40 ml/kg/min, Frauen bei 25–35. Ambitionierte Amateure erreichen 45–55, Eliteathleten über 70."
       },
       "trainerEast": {
-        "neighborhood": "München Ost",
-        "title": "Personal Trainer München Ost – 1:1 Coaching | Valorform",
-        "description": "Personal Trainer München Ost: 1:1 Coaching in Haar mit periodisierten Trainingsplänen und Leistungsdiagnostik für Amateure, Läufer und Fußballer.",
-        "h1": "Personal Trainer München Ost – datengestütztes 1:1 Coaching",
-        "intro": "Valorform ist dein Personal Trainer im Münchner Osten. Wir kombinieren sportwissenschaftliche Leistungsdiagnostik mit periodisiertem 1:1 Coaching — für messbare Fortschritte statt Standardpläne.",
+        "neighborhood": "Haar-Ottendichl bei München",
+        "title": "Personal Trainer München – Coaching in Haar-Ottendichl | Valorform",
+        "description": "Personal Training im Valorform-Studio in Haar-Ottendichl bei München. Leistungen, Trainingsformate und Preise hängen vom gewählten Angebot ab.",
+        "h1": "Personal Trainer München – in unserem Studio in Haar-Ottendichl",
+        "intro": "Das Valorform-Studio befindet sich in der Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, bei München. Coaching-Format, Trainingsort und enthaltene Leistungen hängen vom gewählten Angebot ab; bitte bestätige die Details vor der Buchung.",
         "faq1q": "Wo trainiert man mit Valorform im Münchner Osten?",
-        "faq1a": "In unserem Studio in der Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl, im Freien in Parks im Münchner Osten oder online per Videocoaching.",
+        "faq1a": "Unser Studio befindet sich in der Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl. Bitte frage vor der Buchung nach Ort und Format des gewählten Angebots.",
         "faq2q": "Was kostet Personal Training bei Valorform?",
-        "faq2a": "Einzeleinheiten im Athletiktraining kosten ab 95 €, Fußball-Individualtraining ab 65 € pro 45-Minuten-Einheit. Monatliche Coaching-Pläne bieten wir auf Anfrage an; alle Festpreise stehen auf der Preisseite.",
+        "faq2a": "Die Preise hängen von der Leistung und dem Paket ab. Bitte prüfe die aktuelle Serviceseite oder frage vor der Buchung nach dem Preis.",
         "faq3q": "Kann ich als Anfänger direkt starten?",
-        "faq3a": "Ja. Jeder Plan wird an dein aktuelles Leistungsniveau, deine Erfahrung und deine Ziele individuell angepasst."
+        "faq3a": "Wir besprechen zunächst deine Erfahrung und Ziele und klären anschließend, welches aktuelle Angebot für dich infrage kommt."
       }
     },
     "servicesTitle": "Unsere Hauptleistungen in {{location}}",
-    "servicesIntro": "Athletiktraining, Fußballtraining und Sporternährung — in {{location}} und im gesamten Umkreis von 20 km rund um München Ost. Du suchst „Personal Trainer in meiner Nähe“ oder „Fußballtraining {{location}}“? Dann bist du hier richtig.",
+    "servicesIntro": "Entdecke Valorform-Angebote für Sportler in {{location}}. Das Studio liegt in Haar-Ottendichl; Ort und Format hängen von der jeweiligen Leistung ab.",
     "servicesCta": "Leistung ansehen",
-    "svcAthletic": "Athletiktraining in {{location}}: Ausdauer, Kraft, Schnelligkeit und Lauftechnik auf Basis getesteter VO2max- und Laktatzonen.",
-    "svcFootball": "Fußballtraining in {{location}}: Antritt, Agilität, Abschluss und wiederholte Sprintausdauer für Amateure und ambitionierte Spieler.",
-    "svcNutrition": "Sporternährung in {{location}}: Energieversorgung, Körperrekomposition und Regeneration passend zu deiner Trainingsbelastung.",
-    "radiusNote": "Persönliches Coaching im Münchner Osten und in den Gemeinden im Umkreis von rund 20 km — darunter Trudering, Riem, Haar, Vaterstetten, Ottobrunn, Kirchheim und Poing."
+    "svcAthletic": "Athletiktraining mit Schwerpunkten wie Ausdauer, Kraft, Schnelligkeit und Lauftechnik. Aktuelle Optionen und Details findest du auf der Serviceseite.",
+    "svcFootball": "Fußballtraining für Amateurspieler und ambitionierte Sportler. Aktuelle Formate und Details findest du auf der Serviceseite.",
+    "svcNutrition": "Angebote zur Sporternährung. Aktuelle Leistungen und Details findest du auf der Serviceseite.",
+    "radiusNote": "Das Studio befindet sich in der Adalbert-Stifter-Str. 13, 85540 Haar-Ottendichl. Frage uns nach Ort und Format des gewählten Angebots."
   },
   "blog": {
     "metaTitle": "Training & Ernährung: Ratgeber | Valorform München",
@@ -2273,6 +2282,11 @@
     "relatedArticles": "Passende Artikel",
     "otherTools": "Weitere Tools",
     "allArticles": "Alle Artikel",
+    "trainingLog": {
+      "title": "Trainingseinheiten im Verlauf dokumentieren",
+      "description": "Lade die leere CSV-Datei herunter und ergänze pro Einheit eine Zeile. Die Einheitsbelastung ergibt sich aus Dauer in Minuten mal RPE der gesamten Einheit. Notiere Kontext und nutze bei Verlaufskontrollen vergleichbare Messungen. Das Protokoll sagt weder Erholung noch Verletzungen voraus.",
+      "download": "Trainingsprotokoll herunterladen"
+    },
     "categories": {
       "nutrition": "Ernährungs-Tools",
       "performance": "Leistungs-Tools",
@@ -2323,9 +2337,7 @@
       "accelSpeed": "Beschleunigung (0-10 m)",
       "accelIndex": "Beschleunigungsindex",
       "sessionLoad": "Belastung der Einheit",
-      "weeklyLoad": "Wochenbelastung",
-      "monotony": "Monotonie",
-      "recoveryHours": "Erholungsfenster",
+      "weeklyLoad": "Geschätzte Wochenbelastung",
       "maintenanceKcal": "Erhaltungskalorien",
       "targetKcal": "Zielkalorien",
       "proteinG": "Protein",
@@ -2470,33 +2482,27 @@
       },
       "training-load-calculator": {
         "name": "Trainingsbelastungs-Rechner",
-        "tagline": "Belastung pro Einheit, Wochenbelastung und Erholungsbedarf.",
+        "tagline": "Session-RPE und geschätzte Wochenbelastung aus deinen Angaben.",
         "metaTitle": "Trainingsbelastungs-Rechner (Session RPE) | Valorform",
-        "metaDescription": "Berechne Belastung pro Einheit und Woche aus Dauer und RPE. Verstehe Monotonie, Erholungsbedarf und Verletzungsrisiko — kostenlos von Valorform.",
+        "metaDescription": "Berechne die Session-RPE-Belastung und eine geschätzte Wochenbelastung. Die Schätzung nimmt gleiche Einheiten an und sagt weder Erholung noch Verletzungen voraus.",
         "h1": "Trainingsbelastungs-Rechner",
-        "intro": "Gib Dauer, empfundene Härte von 1 bis 10 und deine Einheiten pro Woche ein. Du erhältst Belastung, Wochenbelastung und ein Erholungsfenster.",
-        "explanation": "Die Session-RPE-Belastung ist einfach die Dauer in Minuten mal die empfundene Anstrengung von 1 bis 10. Sie ist das meistgenutzte Maß im Mannschaftssport, weil sie ohne Technik auskommt und gut mit GPS-Daten übereinstimmt.\n\nEine Einheit über 90 Minuten bei RPE 7 ergibt 630 Einheiten. Die Wochenbelastung ist die Summe. Entscheidend ist nicht eine große Zahl, sondern wie sich die Zahl verändert. Sprünge von mehr als etwa 30% pro Woche gehen regelmäßig mit mehr Muskelverletzungen einher.\n\nMonotonie beschreibt, wie ähnlich sich deine Tage sind. Hart, hart, hart ist schlechter als hart, locker, hart — bei gleicher Summe. Plane lockere Tage bewusst ein. Bewerte die Einheit 30 Minuten nach Schluss, nicht mittendrin.",
+        "intro": "Gib die Dauer einer Einheit, die Anstrengung der gesamten Einheit von 1 bis 10 und die Anzahl deiner wöchentlichen Einheiten ein. Die geschätzte Wochenbelastung nimmt an, dass Dauer und Anstrengung jeder Einheit gleich sind.",
+        "explanation": "Die Session-RPE-Belastung ergibt sich aus der Dauer in Minuten mal deiner RPE-Bewertung der gesamten Einheit auf einer Skala von 1 bis 10. Das Ergebnis ist ein Schätzwert in willkürlichen Einheiten, keine direkte Messung von Fitness oder Ermüdung.\n\nDieser Rechner schätzt die Wochenbelastung, indem er die Belastung einer Einheit mit der eingegebenen Anzahl an Einheiten multipliziert. Er nimmt an, dass alle Einheiten gleich sind. Für die tatsächliche Wochenbelastung bei unterschiedlichen Einheiten solltest du jede Einheit einzeln dokumentieren und ihre Werte addieren. Das Tool berechnet weder Monotonie noch Erholungsbedarf oder Verletzungsrisiko. RPE ist subjektiv und kann vom Kontext beeinflusst werden.",
         "advice": {
-          "high": "Das war eine harte Einheit. Lass volle 48 Stunden bis zum nächsten intensiven Tag und achte heute auf Schlaf, Essen und Trinken.",
-          "moderate": "Eine solide Einheit. 24 Stunden Abstand reichen, wenn Ernährung und Schlaf passen.",
-          "low": "Eine lockere Einheit. Genau solche Tage machen deine harten Tage erst möglich — behalte einige davon in der Woche."
+          "summary": "Nutze den Einheitswert als einfache Aufzeichnung. Der Wochenwert ist nur eine Schätzung unter der Annahme gleicher Einheiten und sagt weder Erholung noch Verletzungen voraus."
         },
         "faq": [
           {
             "q": "Was ist Session RPE?",
-            "a": "Die empfundene Anstrengung der gesamten Einheit auf einer Skala von 1 bis 10, multipliziert mit der Dauer in Minuten. Ergibt eine Zahl für die Beanspruchung."
+            "a": "Multipliziere die Dauer in Minuten mit deiner RPE-Bewertung der gesamten Einheit von 1 bis 10. Das Ergebnis ist ein Schätzwert in willkürlichen Einheiten."
           },
           {
-            "q": "Wie stark darf die Wochenbelastung steigen?",
-            "a": "In der Praxis bleibt die Steigerung meist unter rund 10-30%. Große plötzliche Sprünge, besonders nach einer Pause, sind das typische Verletzungsmuster."
+            "q": "Wie wird der Wochenwert berechnet?",
+            "a": "Die Belastung einer Einheit wird mit der eingegebenen Anzahl an wöchentlichen Einheiten multipliziert. Dabei wird angenommen, dass alle Einheiten gleich sind. Für die tatsächliche Summe addierst du jede dokumentierte Einheit einzeln."
           },
           {
-            "q": "Was bedeutet Monotonie?",
-            "a": "Wie ähnlich deine Tagesbelastungen über die Woche sind. Hohe Monotonie bei hoher Belastung wird mit Infekten und Überlastung in Verbindung gebracht. Plane echte lockere Tage ein."
-          },
-          {
-            "q": "Wann bewerte ich eine Einheit?",
-            "a": "Etwa 30 Minuten nach Schluss. Eine Bewertung während der Einheit bildet nur den härtesten Moment ab."
+            "q": "Kann das Tool Erholung oder Verletzungen vorhersagen?",
+            "a": "Nein. Es liefert eine einfache Belastungsschätzung und berücksichtigt weder individuelle Erholung noch Gesundheit oder Verletzungsrisiko."
           }
         ]
       },
@@ -3039,7 +3045,7 @@
   },
   "auditSeo": {
     "homeTitle": "Fußballtraining & Leistungsdiagnostik München | Valorform",
-    "homeDescription": "Individuelles Fußballtraining und Leistungsdiagnostik in München. VO2max, Laktattest, Krafttraining und Ernährungspläne für Amateurathleten.",
+    "homeDescription": "Individuelles Fußballtraining und sportwissenschaftliche Leistungsdiagnostik in unserem Studio in Haar-Ottendichl bei München.",
     "athleteAlt": "Athlet beim Training mit Valorform in München",
     "privacyTitle": "Datenschutzerklärung",
     "privacyDescription": "Wie Valorform Kontakt-, Konto-, Buchungs- und Gesundheitsdaten, Zahlungen und Website-Analysen verarbeitet.",
@@ -3047,9 +3053,9 @@
     "termsDescription": "Bedingungen für Coaching, Diagnostik, Buchungen, Zahlungen und Stornierungen bei Valorform.",
     "cookiesDescription": "Cookies, Browserspeicher und Analysen bei Valorform sowie die Verwaltung deiner Einstellungen.",
     "trainerTitle": "Personal Trainer München – 1:1 Training | Valorform",
-    "trainerDescription": "Personal Trainer in München: individuelles Training für Kraft, Ausdauer und Fitness mit Leistungsdiagnostik. Preise je nach Paket, Termine nach Vereinbarung.",
+    "trainerDescription": "Personal Training im Valorform-Studio in Haar-Ottendichl bei München. Leistungen, Diagnostik, Trainingsformate und Preise hängen vom gewählten Angebot ab; Termine nach Vereinbarung.",
     "trainerH1": "Personal Trainer München",
-    "trainerLocation": "München",
+    "trainerLocation": "Haar-Ottendichl bei München",
     "localBodies": {
       "truderingDiagnostics": [
         "Leistungsdiagnostik für Sportler aus Trudering beginnt mit deiner Trainingsgeschichte und deinen Zielen. VO2max, Laktatschwellen und Körperzusammensetzung helfen dabei, sinnvolle Veränderungen im Training zu erkennen. Vor dem Termin erklären wir dir den Ablauf.",
@@ -3062,9 +3068,9 @@
         "Wir besprechen die Ergebnisse und leiten konkrete Trainingsempfehlungen ab. Herzfrequenz- und Tempobereiche unterstützen Grundlagentraining, Intervalle und Erholung. Ein späterer Wiederholungstest kann messbare Fortschritte zeigen."
       ],
       "trainerEast": [
-        "Personal Training in München verbindet Kraft, Ausdauer und Erholung mit deinen Zielen. Wir begleiten Fitnessbegeisterte und Amateurathleten aus Trudering, Riem und dem gesamten Münchner Raum. Bei geeigneten Zielen ist auch Online-Coaching möglich.",
-        "Am Anfang stehen Trainingsgeschichte, Bewegung und aktueller Fitnessstand. Bei Bedarf liefern Körperanalyse, Laktattest oder VO2max-Test zusätzliche Daten. Daraus entstehen klare Schwerpunkte für Kraft, Kondition und Technik.",
-        "Regelmäßige Rückmeldungen helfen uns, das Programm an Fortschritt und Alltag anzupassen. Die Betreuung ist auf Deutsch, Englisch, Polnisch und Niederländisch möglich. Aktuelle Angebote findest du auf den Serviceseiten; passende Termine besprechen wir persönlich."
+        "Personal Training findet im Valorform-Studio in Haar-Ottendichl bei München statt. Ort und Format hängen vom gewählten Angebot ab; frage uns nach den verfügbaren Möglichkeiten.",
+        "Vor der Buchung besprechen wir deine Ziele, Erfahrung und deinen Zeitplan. Tests oder andere Analysen sind nur enthalten, wenn sie für das gewählte Angebot ausdrücklich angegeben sind.",
+        "Leistungsumfang, Nachbetreuung und mögliche Plananpassungen hängen vom gewählten Angebot ab. Die Betreuung ist auf Deutsch, Englisch, Polnisch und Niederländisch möglich; kontaktiere uns zu aktuellen Optionen."
       ]
     },
     "legalSuffix": "Valorform Performance-Training München"
@@ -3241,9 +3247,9 @@
         "takeaway": "Du erhältst deinen VO2max-Wert und Trainingszonen, die du ab der nächsten Einheit nutzen kannst."
       },
       "trainerEast": {
-        "for": "Für Menschen im Münchner Osten, aus Haar, Trudering, Riem und Umgebung, die ein Individualtraining auf Basis von Messwerten statt Vermutungen wollen.",
-        "process": "Wir starten mit einem Gespräch über Ziele, Erfahrung und Zeitplan und planen das Training danach. Die Einheiten sind individuell; Teamtraining gibt es auf Anfrage.",
-        "takeaway": "Du bekommst einen Plan, der zu deinem Niveau passt, und einen Coach, der ihn mit deinem Fortschritt anpasst."
+        "for": "Für Menschen, die sich für Personal Training in unserem Studio in Haar-Ottendichl bei München interessieren. Die verfügbaren Formate hängen vom gewählten Angebot ab.",
+        "process": "Vor der Buchung besprechen wir deine Ziele, Erfahrung und deinen Zeitplan. Ort, Coaching-Format und mögliche Analysen hängen von der gewählten Leistung ab.",
+        "takeaway": "Wir bestätigen die Leistungsdetails vor deiner Buchung. Trainingspläne und Fortschrittskontrollen sind nur enthalten, wenn sie für das gewählte Angebot angegeben sind."
       },
       "fitness": {
         "for": "Für Einsteiger, Wiedereinsteiger und Fitnessbegeisterte, die dauerhafte Gewohnheiten, Anleitung und Verbindlichkeit statt eines Kurzzeitprogramms wollen.",
@@ -3338,10 +3344,10 @@
       },
       "trainer": {
         "included": [
-          "Erstgespräch über Ziele, Erfahrung und Zeitplan",
-          "Individueller Trainingsplan, der zu deinem Niveau passt",
-          "Persönliche Betreuung durch deinen Coach",
-          "Anpassung des Plans an deinen Fortschritt"
+          "Ziele, Erfahrung und Zeitplan vor der Buchung besprechen",
+          "Verfügbare Leistungen und deren Umfang prüfen",
+          "Ort und Format des gewählten Angebots bestätigen",
+          "Trainingspläne und Nachbetreuung hängen vom Angebot ab"
         ],
         "insuranceQ": "Zahlt die Krankenkasse Personal Training?",
         "worthQ": "Für wen lohnt sich Personal Training?",

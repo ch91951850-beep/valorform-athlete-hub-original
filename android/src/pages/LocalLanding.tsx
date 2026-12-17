@@ -23,11 +23,7 @@ export const LOCAL_PAGE_KEYS: Record<LocalSlug, string> = {
   "personal-trainer-muenchen-ost": "trainerEast",
 };
 
-/**
- * The three core offerings surfaced on every local landing page so
- * "<service> + <location>" and "<service> near me" queries within the
- * ~20 km Munich-East radius land on a page that actually answers them.
- */
+/** The core offerings surfaced on every local landing page. */
 export const MAIN_SERVICES = [
   {
     nameKey: "services.athleticTraining",
@@ -79,7 +75,6 @@ export default function LocalLanding({ slug, munich = false }: { slug: LocalSlug
       "@type": "Service",
       name: h1,
       serviceType: "Sports Performance Coaching",
-      areaServed: { "@type": "Place", name: `${neighborhood}, Munich` },
       provider: {
         "@type": "LocalBusiness",
         name: "Valorform",
@@ -101,12 +96,6 @@ export default function LocalLanding({ slug, munich = false }: { slug: LocalSlug
       serviceType: s.serviceType,
       url: `https://valorform.com${s.path}`,
       provider: { "@type": "LocalBusiness", name: "Valorform", url: "https://valorform.com/" },
-      areaServed: {
-        "@type": "GeoCircle",
-        geoMidpoint: { "@type": "GeoCoordinates", latitude: 48.1246, longitude: 11.6905 },
-        geoRadius: "20000",
-        name: `${neighborhood}, Munich`,
-      },
       description: t(`localLanding.${s.descKey}`, { location: neighborhood }),
     })),
     {

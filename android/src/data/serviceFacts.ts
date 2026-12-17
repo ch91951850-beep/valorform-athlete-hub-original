@@ -1,7 +1,7 @@
 /**
- * Appointment facts shown on service pages. One place to fill in what is still
- * open: a `null` duration renders the marked placeholder [DURATION] until the
- * owner supplies the real value. Prices mirror the price shown on the page.
+ * Appointment facts shown on service pages. Unconfirmed durations are omitted
+ * from the page until the owner supplies the real value. Prices mirror the
+ * price shown on the page.
  */
 import { FOOTBALL_PACKS, TEST_PRICES } from "@/data/prices";
 
@@ -25,5 +25,3 @@ export const SERVICE_FACTS: Record<FactKey, ServiceFact> = {
   football: { durationMinutes: "45", priceFrom: FOOTBALL_PACKS.solo[0].price, costFaq: true },
   trainer: { durationMinutes: null, costFaq: false },
 };
-
-export const DURATION_PLACEHOLDER = "[DURATION]";

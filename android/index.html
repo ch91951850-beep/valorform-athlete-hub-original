@@ -192,7 +192,7 @@
 
 
     <title>Football Training &amp; Performance Testing Munich | Valorform</title>
-    <meta name="description" content="Individual football coaching and sports performance testing in Munich. VO2 max, lactate testing, strength training and nutrition plans for amateur athletes." />
+    <meta name="description" content="Individual football coaching and sports performance testing at Valorform's Haar-Ottendichl studio near Munich." />
     <meta name="author" content="Valorform" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="geo.region" content="DE-BY" />
@@ -214,7 +214,7 @@
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Football Training &amp; Performance Testing Munich | Valorform" />
-    <meta name="twitter:description" content="Individual football coaching and sports performance testing in Munich. VO2 max, lactate testing, strength training and nutrition plans for amateur athletes." />
+    <meta name="twitter:description" content="Individual football coaching and sports performance testing at Valorform's Haar-Ottendichl studio near Munich." />
     <meta name="twitter:image" content="https://valorform.com/icon-512.png" />
 
     <script type="application/ld+json">
@@ -224,9 +224,10 @@
       "@id": "https://valorform.com/#business",
       "name": "Valorform",
       "url": "https://valorform.com/",
+      "founder": { "@id": "https://valorform.com/#trainer" },
       "logo": { "@type": "ImageObject", "url": "https://valorform.com/icon-512.png", "width": 512, "height": 512 },
       "image": "https://valorform.com/icon-512.png",
-      "description": "Science-based sports performance coaching, athletic testing and personal training in Munich. Lactate & VO2 max testing, body composition analysis and personalized sports nutrition.",
+      "description": "Sports performance coaching, athletic testing and personal training at Valorform's Haar-Ottendichl studio near Munich.",
       "priceRange": "€€",
       "address": {
         "@type": "PostalAddress",
@@ -244,11 +245,6 @@
       "hasMap": "https://www.google.com/maps/search/?api=1&query=Valorform+Munich",
       "telephone": "+491781705249",
       "email": "inquiry@valorform.com",
-      "areaServed": [
-        { "@type": "City", "name": "Munich" },
-        { "@type": "City", "name": "München" },
-        { "@type": "Country", "name": "Germany" }
-      ],
       "openingHoursSpecification": [
         { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "07:00", "closes": "21:00" },
         { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday"], "opens": "08:00", "closes": "16:00" }
@@ -258,6 +254,27 @@
         "https://www.youtube.com/@Valorform",
         "https://www.tiktok.com/@valorform_performance",
         "https://www.facebook.com/share/19CGkBPSRw/"
+      ]
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://valorform.com/#trainer",
+          "name": "Philip Owczarek",
+          "worksFor": { "@id": "https://valorform.com/#business" }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://valorform.com/#personal-training",
+          "name": "Personal Training",
+          "serviceType": "Personal Training",
+          "provider": { "@id": "https://valorform.com/#business" }
+        }
       ]
     }
     </script>
