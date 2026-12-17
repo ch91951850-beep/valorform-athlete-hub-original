@@ -50,10 +50,10 @@ const EXPECTED_LOCATION: Record<string, Record<string, string>> = {
   truderingDiagnostics: { en: "Trudering", de: "Trudering", nl: "Trudering", pl: "Trudering" },
   vo2Riem: { en: "Riem", de: "Riem", nl: "Riem", pl: "Riem" },
   trainerEast: {
-    en: "Munich East",
-    de: "München Ost",
-    nl: "München Oost",
-    pl: "Monachium Wschód",
+    en: "Haar-Ottendichl near Munich",
+    de: "Haar-Ottendichl bei München",
+    nl: "Haar-Ottendichl bij München",
+    pl: "Haar-Ottendichl koło Monachium",
   },
 };
 
