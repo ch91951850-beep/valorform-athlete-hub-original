@@ -27,6 +27,7 @@ CONFIG="supabase/config.toml"
 # data with the service-role key on behalf of the caller.
 PUBLIC_UNAUTHENTICATED=(
   "create-payment"            # public checkout entry — server-side price allowlist, no PII returned
+  "exchange-rates"            # public rates feed — only validated upstream values reach the fixed id=1 cache row
   "send-order-confirmation"   # called from the payment-success page with a Stripe session id
   "notify-admin-of-purchase"  # same capability model: needs a paid `cs_` session id, re-verified with Stripe, idempotent
   "handle-email-unsubscribe"  # one-click unsubscribe; authenticated by the per-subscriber unsubscribe token in the link
