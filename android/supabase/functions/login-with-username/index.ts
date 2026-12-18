@@ -5,7 +5,7 @@
 // same answer.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
-import { z } from "npm:zod@3.23.8";
+import { z } from "https://esm.sh/zod@3.23.8";
 
 const BodySchema = z.object({
   username: z.string().trim().min(3).max(30).regex(/^[a-zA-Z0-9_.-]+$/),

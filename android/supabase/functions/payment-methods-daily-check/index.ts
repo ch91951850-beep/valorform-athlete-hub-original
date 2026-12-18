@@ -3,7 +3,7 @@
 // Configuration. If Apple Pay, Google Pay, PayPal, or Link are not enabled
 // it emails the admin via the existing transactional-email pipeline.
 // Public (verify_jwt = false) so pg_cron can invoke it without a user token.
-import { createClient } from "npm:@supabase/supabase-js@2.57.2";
+import { createClient } from "npm:@supabase/supabase-js@2";
 
 const REQUIRED = ["card", "apple_pay", "google_pay", "paypal", "link"] as const;
 const PRETTY: Record<string, string> = {

@@ -12,7 +12,7 @@
 // Run: deno test --allow-net --allow-env supabase/functions/stripe-webhook/e2e_test.ts
 import 'https://deno.land/std@0.224.0/dotenv/load.ts';
 import { assert, assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
-import { createClient } from 'npm:@supabase/supabase-js@2.57.2';
+import { createClient } from 'npm:@supabase/supabase-js@2';
 
 // Inlined catalog (mirrors src/lib/stripePrices.ts getCatalogItems) so the
 // test stays self-contained and doesn't import client-side ESM.

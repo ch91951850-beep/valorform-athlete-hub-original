@@ -3,8 +3,8 @@
 // booked offer and returns its address. The time is reserved for good only
 // when the payment webhook reports the money as received.
 import Stripe from "https://esm.sh/stripe@18.5.0?target=denonext";
-import { createClient } from "npm:@supabase/supabase-js@2.57.2";
-import { z } from "npm:zod@3.25.76";
+import { createClient } from "npm:@supabase/supabase-js@2";
+import { z } from "https://esm.sh/zod@3.25.76";
 import { DEFAULT_ORIGIN, resolveAllowedOrigin } from "../_shared/allowed-origin.ts";
 import { BOOKING_OFFERS, CHECKOUT_MINUTES, HOLD_MINUTES } from "../_shared/booking-offers.ts";
 import { signBookingRelease, verifyBookingRelease } from "../_shared/booking-release.ts";

@@ -3,9 +3,9 @@
 // detects one or more mismatches.
 
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { createClient } from "npm:@supabase/supabase-js@2.57.2";
+import { createClient } from "npm:@supabase/supabase-js@2";
 import Stripe from "https://esm.sh/stripe@18.5.0?target=denonext";
-import { z } from "npm:zod@3.25.76";
+import { z } from "https://esm.sh/zod@3.25.76";
 import { INTENDED_PRICE_AMOUNTS_EUR } from "../_shared/intended-prices.ts";
 
 const corsHeaders = {

@@ -4,7 +4,7 @@
 // is admin-only, so this function uses the service role after verifying the
 // caller's identity.
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { createClient } from "npm:@supabase/supabase-js@2.57.2";
+import { createClient } from "npm:@supabase/supabase-js@2";
 
 const ALLOWED_ORIGINS = [
   "https://0d050adf-3df2-48ce-9517-90d1204fb5fd.lovableproject.com",

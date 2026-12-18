@@ -2,9 +2,9 @@
 // automatically by the verified Stripe webhook, not by anonymous browser calls.
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0?target=denonext";
-import { createClient } from "npm:@supabase/supabase-js@2.57.2";
+import { createClient } from "npm:@supabase/supabase-js@2";
 import { isServiceRoleRequest } from "../_shared/service-auth.ts";
-import { z } from "npm:zod@3.25.76";
+import { z } from "https://esm.sh/zod@3.25.76";
 
 const BodySchema = z.object({
   sessionId: z.string().regex(/^cs_[A-Za-z0-9_]+$/).max(255),
